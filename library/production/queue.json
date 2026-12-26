@@ -104,6 +104,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "39": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -3540,6 +3545,230 @@
           "target": "W0500",
           "name": "太空歌剧",
           "sub": "J03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3901",
+      "batch": 39,
+      "type": "term",
+      "lib": "",
+      "title": "科幻与幻想美学",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0501",
+          "name": "硬科幻",
+          "sub": "J03"
+        },
+        {
+          "target": "W0502",
+          "name": "反乌托邦",
+          "sub": "J03"
+        },
+        {
+          "target": "W0503",
+          "name": "乌托邦",
+          "sub": "J03"
+        },
+        {
+          "target": "W0504",
+          "name": "高幻想",
+          "sub": "J03"
+        },
+        {
+          "target": "W0505",
+          "name": "暗黑幻想",
+          "sub": "J03"
+        },
+        {
+          "target": "W0506",
+          "name": "东方幻想",
+          "sub": "J03"
+        },
+        {
+          "target": "W0507",
+          "name": "魔幻现实主义",
+          "sub": "J03"
+        },
+        {
+          "target": "W0508",
+          "name": "哥特幻想",
+          "sub": "J03"
+        },
+        {
+          "target": "W0509",
+          "name": "童话幻想",
+          "sub": "J03"
+        },
+        {
+          "target": "W0510",
+          "name": "宇宙恐怖",
+          "sub": "J03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3902",
+      "batch": 39,
+      "type": "term",
+      "lib": "",
+      "title": "抽象视觉",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0511",
+          "name": "几何抽象",
+          "sub": "K01"
+        },
+        {
+          "target": "W0512",
+          "name": "有机抽象",
+          "sub": "K01"
+        },
+        {
+          "target": "W0513",
+          "name": "抒情抽象",
+          "sub": "K01"
+        },
+        {
+          "target": "W0514",
+          "name": "流体抽象",
+          "sub": "K01"
+        },
+        {
+          "target": "W0515",
+          "name": "色块抽象",
+          "sub": "K01"
+        },
+        {
+          "target": "W0516",
+          "name": "极简抽象",
+          "sub": "K01"
+        },
+        {
+          "target": "W0517",
+          "name": "光学幻觉",
+          "sub": "K01"
+        },
+        {
+          "target": "W0518",
+          "name": "摩尔纹艺术",
+          "sub": "K01"
+        },
+        {
+          "target": "W0519",
+          "name": "拓扑视觉",
+          "sub": "K01"
+        },
+        {
+          "target": "W0520",
+          "name": "参数化几何",
+          "sub": "K01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3903",
+      "batch": 39,
+      "type": "term",
+      "lib": "",
+      "title": "生成艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0521",
+          "name": "分形艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0522",
+          "name": "算法艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0523",
+          "name": "粒子系统",
+          "sub": "K02"
+        },
+        {
+          "target": "W0524",
+          "name": "流场艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0525",
+          "name": "噪声生成",
+          "sub": "K02"
+        },
+        {
+          "target": "W0526",
+          "name": "元胞自动机",
+          "sub": "K02"
+        },
+        {
+          "target": "W0527",
+          "name": "递归图形",
+          "sub": "K02"
+        },
+        {
+          "target": "W0528",
+          "name": "Voronoi 图形",
+          "sub": "K02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3904",
+      "batch": 39,
+      "type": "term",
+      "lib": "",
+      "title": "生成艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0529",
+          "name": "反应扩散",
+          "sub": "K02"
+        },
+        {
+          "target": "W0530",
+          "name": "数学曲线",
+          "sub": "K02"
+        },
+        {
+          "target": "W0531",
+          "name": "数据艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0532",
+          "name": "着色器艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0533",
+          "name": "ASCII 艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0534",
+          "name": "点云艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0535",
+          "name": "线框艺术",
+          "sub": "K02"
+        },
+        {
+          "target": "W0536",
+          "name": "程序化纹理",
+          "sub": "K02"
         }
       ],
       "who": "Antigravity"

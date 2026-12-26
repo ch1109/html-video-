@@ -719,6 +719,22 @@
     "G3804": {
       "state": "accepted",
       "at": "2026-12-27T01:51:43"
+    },
+    "G3901": {
+      "state": "accepted",
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3902": {
+      "state": "accepted",
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3903": {
+      "state": "accepted",
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3904": {
+      "state": "accepted",
+      "at": "2026-12-27T01:59:50"
     }
   },
   "items": {
@@ -36414,6 +36430,2248 @@
       "created": false,
       "media": [],
       "at": "2026-12-27T01:51:43"
+    },
+    "G3901/硬科幻": {
+      "id": "W0501",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0501",
+        "name": "硬科幻",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0501",
+        "name": "硬科幻",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "moved",
+        "rev": 2,
+        "from": "1957年前后得名，源自北美科幻出版界",
+        "aliases": [
+          "硬核科幻",
+          "Hard SF"
+        ],
+        "en": "Hard science fiction",
+        "sources": [
+          {
+            "title": "The Encyclopedia of Science Fiction：Hard SF",
+            "url": "https://sf-encyclopedia.com/entry/hard_sf",
+            "says": "说明“硬科幻”原与科幻黄金时代传统相连，现指强调科学严谨性与物理技术推演的科幻叙事分支"
+          },
+          {
+            "title": "Historical Dictionary of Science Fiction：hard science fiction",
+            "url": "https://sfdictionary.com/view/1674/hard-science-fiction",
+            "says": "定义为不违背已知科学规律、围绕自然科学原理展开推演的科幻类型，最早用例见于1957年评论"
+          }
+        ],
+        "dest": "18",
+        "why": "“硬科幻”划定的是故事设定是否遵循已知物理科学规律与严谨推演逻辑，属于内容与叙事分类而非静止视觉画风——单看一张静态画面无法检验背后的轨道力学或科学原理是否严谨，且其视觉呈现跨度极大（洁白航天器、昏黄火星荒原、逼仄舱体或黑白月表），应移归「选题、脚本与叙事」。",
+        "sourceKey": "G3901/硬科幻",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "957562a201da121e053999a4eae79a083981b7acd09f47ba66d3824f55b60491",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/反乌托邦": {
+      "id": "W0502",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0502",
+        "name": "反乌托邦",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0502",
+        "name": "反乌托邦",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1868年见于约翰·密尔演说，20世纪广用于科幻与政治文学",
+        "aliases": [
+          "恶托邦"
+        ],
+        "en": "Dystopia",
+        "sources": [
+          {
+            "title": "The Encyclopedia of Science Fiction：Dystopias",
+            "url": "https://sf-encyclopedia.com/entry/dystopias",
+            "says": "阐述其源自19世纪政治与文学话语，用于描绘极权控制或灾难失序等负面虚构社会结构，而非统一画法"
+          },
+          {
+            "title": "Historical Dictionary of Science Fiction：dystopia",
+            "url": "https://sfdictionary.com/view/159/dystopia",
+            "says": "定义为由极权或非人道政治导致普遍苦难与不公的虚构社会状态，以及以此为背景的文学类型"
+          }
+        ],
+        "why": "已查《科幻百科全书》与《科幻历史词典》，反乌托邦界定的是“充满压迫、极权或不公的虚构社会形态”，属社会政治世界观题材而非固定视觉风格。不同作品外貌完全相反（灰暗粗野水泥、霓虹雨夜、无菌纯白大厅乃至红袍白帽田园等），遮住背景故事单看静态图无法认出统一色彩、线条或材质规律。",
+        "sourceKey": "G3901/反乌托邦",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "6c23b278e587da7d46982e299fb3ef872e7b3b1910468a53b0f330b474147ed0",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/乌托邦": {
+      "id": "W0503",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0503",
+        "name": "乌托邦",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0503",
+        "name": "乌托邦",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1516年托马斯·莫尔命名，横跨哲学与文学传统",
+        "en": "Utopia",
+        "sources": [
+          {
+            "title": "The Encyclopedia of Science Fiction：Utopias",
+            "url": "https://sf-encyclopedia.com/entry/utopias",
+            "says": "回溯托马斯·莫尔1516年创立该词，指出其本质是人类追求理想社会秩序的政治与未来学文学概念"
+          },
+          {
+            "title": "Historical Dictionary of Science Fiction：utopia",
+            "url": "https://sfdictionary.com/view/174/utopia",
+            "says": "定义为在政治、法律、风俗与生活条件上趋于理想完美的虚拟地点或社会状态"
+          }
+        ],
+        "why": "已查《科幻百科全书》与《科幻历史词典》，乌托邦是关于“完美理想社会秩序”的哲学与文学概念，并未规定统一的画面风格。不同时代的视觉想象彼此迥异，既有文艺复兴大理石古典城邦、牧歌绿野庄园，也有纯白极简穹顶与玻璃生态塔，无法在静止图里归纳出唯一稳定的画法特征。",
+        "sourceKey": "G3901/乌托邦",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "d72401cb55a51317c3f99b8e28ff4e4f195d1f2e48830bab01ac0418359b0d5e",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/高幻想": {
+      "id": "W0504",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0504",
+        "name": "高幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0504",
+        "name": "高幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1971年由劳埃德·亚历山大等在文学评论中普及",
+        "aliases": [
+          "史诗奇幻",
+          "Epic fantasy"
+        ],
+        "en": "High fantasy",
+        "sources": [
+          {
+            "title": "Historical Dictionary of Science Fiction：high fantasy",
+            "url": "https://sfdictionary.com/view/234/high-fantasy",
+            "says": "定义为设定在独立虚构次世界、常具中世纪式技术与社会风貌、围绕远征或善恶冲突展开的奇幻文学亚类型"
+          },
+          {
+            "title": "Wikipedia：High fantasy",
+            "url": "https://en.wikipedia.org/wiki/High_fantasy",
+            "says": "汇总该文学亚类型的经典书目与世界观定义，涵盖中世纪次世界设定及多元视觉插画作品"
+          }
+        ],
+        "why": "已查《科幻历史词典》与维基百科，高幻想定义的是“发生在独立虚构次世界、围绕宏大善恶冲突展开”的文学体裁边界，而非固定视觉画风。其配图跨度从明亮田园水彩绘本、古典骑士油画到厚涂暗黑概念图，遮住世界观标签无法单靠视觉特征将其与其他中世纪奇幻或历史插画区分。",
+        "sourceKey": "G3901/高幻想",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "582672df94bb3d04bf7cd480b63b668729367f0ebb75c0310553c16ab4c6e313",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/暗黑幻想": {
+      "id": "W0505",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0505",
+        "name": "暗黑幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0505",
+        "name": "暗黑幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "own",
+        "rev": 2,
+        "say": "低调深影压暗画面，枯扭黑树、破败古堡与浓雾配灰褐、焦黑和暗血红色调，盔甲残破且透着阴郁怪异气息。",
+        "signs": [
+          "大面积低调重影与浓重灰雾吞没远景轮廓",
+          "配色压低饱和度，偏炭黑、灰褐、锈铁与暗血红",
+          "常见枯死扭曲古木、破败遗迹与磨损斑驳暗色甲胄",
+          "造型融合奇幻生物、骨骸或畸变魔物并带压抑阴森感"
+        ],
+        "near": [
+          {
+            "id": "W0508",
+            "diff": "哥特幻想偏精致尖拱教堂、天鹅绒礼服、月光冷蓝与华丽颓美；暗黑幻想更粗粝阴森，重在灰雾枯木、残破甲胄与血腥压抑感"
+          },
+          {
+            "id": "W0510",
+            "diff": "宇宙恐怖突出非欧几何巨石、触手异形与渺小人类面对深渊的比例差；暗黑幻想以中世纪遗迹、骑士魔物与鬼魅怪诞为主"
+          }
+        ],
+        "from": "1970年代后普及为奇幻与恐怖交叉亚类型，活跃于全球插画与游戏美术",
+        "aliases": [
+          "黑暗奇幻",
+          "暗黑奇幻"
+        ],
+        "en": "Dark fantasy",
+        "sources": [
+          {
+            "title": "Historical Dictionary of Science Fiction：dark fantasy",
+            "url": "https://sfdictionary.com/view/255/dark-fantasy",
+            "says": "定义为融入恐怖元素、呈现阴郁或骇人主题的奇幻亚类型，收录1973年同名杂志等早期用例"
+          },
+          {
+            "title": "Wikipedia：Dark fantasy",
+            "url": "https://en.wikipedia.org/wiki/Dark_fantasy",
+            "says": "说明其将魔法及超自然奇幻要素与阴暗、不安及怪诞恐怖氛围融合，形成辨识度鲜明的压抑视觉基调"
+          }
+        ],
+        "sourceKey": "G3901/暗黑幻想",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "c224696cdd598ddd7960b99db62efc1b332af826feec9da3ffcfb47f09067852",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/东方幻想": {
+      "id": "W0506",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0506",
+        "name": "东方幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0506",
+        "name": "东方幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Eastern fantasy",
+        "sources": [
+          {
+            "title": "Wikipedia：Xianxia",
+            "url": "https://en.wikipedia.org/wiki/Xianxia",
+            "says": "说明仅中文仙侠（Xianxia）就构成独立源自道教与武侠传统的奇幻分支，侧面印证“东方幻想”并非单一画风"
+          }
+        ],
+        "why": "“东方幻想”是极其宽泛的商业与地域文化总称，既无权威统一的英文美学词条，也把中式仙侠水墨云海、日本浮世绘妖怪、敦煌飞天壁画、东南亚神庙与南亚波斯宫廷等截然不同的造型和配色传统混为一谈。仅凭该词无法在静止图里锁定单一可辨认的画面特征（具体细分应落到各文化传统或「东方幻想漫画」等明确词条）。",
+        "sourceKey": "G3901/东方幻想",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "ec37ca34c5c5497a52321ea9ff6aa0ca34e8f3ba4fb096e29808eee6b88ca359",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/魔幻现实主义": {
+      "id": "W0507",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0507",
+        "name": "魔幻现实主义",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0507",
+        "name": "魔幻现实主义",
+        "sub": "J03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "以锐利清晰的写实笔触平稳描绘日常房间或街景，在冷静光线下悄然放进一处违背常理的梦境般奇异元素。",
+        "signs": [
+          "整体采用高清晰度、边缘锐利的平实写实造型手法",
+          "背景多为寻常街道、房间、平原或朴素日常人物",
+          "画面平静置入一处悬浮、错置或奇异的非现实细节",
+          "光线冷静克制，没有夸张扭曲笔触或浓雾恐怖渲染"
+        ],
+        "near": [
+          {
+            "id": "W0035",
+            "diff": "超现实主义常呈现大幅变形、荒诞梦境荒原与强烈潜意识拼贴；魔幻现实主义死守扎实日常写实，仅轻巧夹杂一处违背常理的细节"
+          },
+          {
+            "id": "W0038",
+            "diff": "新客观主义同样笔触锐利冷静，但严格留在现实讽刺与纪实范围内；魔幻现实主义则在逼真日常里明确藏入超自然奇迹或怪事"
+          }
+        ],
+        "from": "1925年由德国评论家弗朗茨·罗在绘画领域命名，后盛行于欧美与拉美",
+        "aliases": [
+          "Magical realism",
+          "魔幻写实"
+        ],
+        "en": "Magic realism",
+        "sources": [
+          {
+            "title": "Tate：Magic realism",
+            "url": "https://www.tate.org.uk/art/art-terms/m/magic-realism",
+            "says": "记载弗朗茨·罗于1925年创立该术语，用来描述以现代写实手法表现幻想或梦境题材的绘画风格"
+          },
+          {
+            "title": "The Art Story：Magic Realism",
+            "url": "https://www.theartstory.org/movement/magic-realism/",
+            "says": "梳理其从新客观主义发展而来的视觉脉络，强调高度写实精细描绘与神秘、超自然安静异象的并置"
+          },
+          {
+            "title": "The Encyclopedia of Science Fiction：Magic Realism",
+            "url": "https://sf-encyclopedia.com/entry/magic_realism",
+            "says": "概述魔幻现实主义在欧美与拉美文学艺术中的扩展，核心是将非自然奇异现象自然地嵌进现实框架之中"
+          }
+        ],
+        "sourceKey": "G3901/魔幻现实主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "8f4c99abb6cb4b6ddc0faecbb0cb41292a162f55fc1aa6468588ad1b8679a13c",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/哥特幻想": {
+      "id": "W0508",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0508",
+        "name": "哥特幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0508",
+        "name": "哥特幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "own",
+        "rev": 2,
+        "say": "尖拱石构古堡、石像鬼与锻铁栅门浸在冷月与烛火中，配午夜蓝、深绯红、黑曜石黑与天鹅绒长袍华美颓影。",
+        "signs": [
+          "显著出现尖拱高窗、尖顶塔楼、玫瑰花窗与锻铁栅栏",
+          "冷白月光或微弱烛火在深黑背景中切出剧烈明暗对比",
+          "配色锁定午夜蓝、漆黑、深绯红、银灰与苍白肤色",
+          "常见乌鸦、枯藤爬墙、墓碑雾气与蕾丝天鹅绒华丽长袍"
+        ],
+        "near": [
+          {
+            "id": "W0006",
+            "diff": "哥特式艺术指中世纪真实教堂雕塑、圣像与彩绘玻璃历史样式；哥特幻想叠加冷月烛火、雾气废墟、乌鸦与超自然奇幻氛围"
+          },
+          {
+            "id": "W0482",
+            "diff": "暗黑学院风聚焦书桌、旧精装书、呢料西装与暖棕书房日常；哥特幻想主打破败尖拱古堡、墓园雾夜、吸血鬼式冷艳奇幻场景"
+          }
+        ],
+        "from": "源起18世纪后期英国哥特文学与哥特复兴美学，延续至当代幻想视觉",
+        "aliases": [
+          "哥特奇幻"
+        ],
+        "en": "Gothic fantasy",
+        "sources": [
+          {
+            "title": "The Encyclopedia of Science Fiction：Gothic SF",
+            "url": "https://sf-encyclopedia.com/entry/gothic_sf",
+            "says": "追溯自1764年《奥特兰托城堡》确立的哥特传统，包括孤寂古堡、阴森遗迹与浪漫超自然神秘氛围"
+          },
+          {
+            "title": "The Art Story：Gothic Art and Architecture",
+            "url": "https://www.theartstory.org/movement/gothic-art-and-architecture/",
+            "says": "阐明哥特建筑与艺术的核心视觉标识——高耸尖拱、肋拱穹顶、飞扶壁与玫瑰彩窗所形成的垂直庄严结构"
+          },
+          {
+            "title": "Wikipedia：Gothic Revival architecture",
+            "url": "https://en.wikipedia.org/wiki/Gothic_Revival_architecture",
+            "says": "介绍18至19世纪复兴中世纪尖拱与浪漫主义神秘色彩的建筑审美运动，直接滋养了现代哥特幻想布景"
+          }
+        ],
+        "sourceKey": "G3901/哥特幻想",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "16cd853e1e590e69419df8c3f7f8abff1220a44d4e1dba91da632e633fd95bab",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/童话幻想": {
+      "id": "W0509",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0509",
+        "name": "童话幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0509",
+        "name": "童话幻想",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "own",
+        "rev": 2,
+        "say": "弯绕古树、圆弧木屋与巨型蘑菇构成娇小生灵的林间世界，细密勾线配柔和水彩薄染与金色林光，自带绘本雅趣。",
+        "signs": [
+          "树干枝桠夸张盘绕弯曲，常见树洞圆门与拱顶小屋",
+          "高频出现巨大彩斑蘑菇、野花藤蔓与娇小精灵小动物",
+          "画面多带精致钢笔细线轮廓配柔和透明水彩晕染",
+          "构图常借花枝藤蔓做边框装饰，光感柔和温暖如书页"
+        ],
+        "near": [
+          {
+            "id": "W0479",
+            "diff": "仙子核是当代网络穿搭摄影感，常见薄纱裙、蝶翼饰品与柔雾粉彩；童话幻想是传统书页插画感，突出盘根树屋、细线勾勒与故事奇景"
+          },
+          {
+            "id": "W0481",
+            "diff": "森林核偏现实潮湿冷绿林地照片、苔藓蕨类与针织毛衣；童话幻想带显著拟人童话建筑、夸张比例蘑菇与古典绘本装饰线"
+          }
+        ],
+        "from": "成型于19世纪维多利亚仙灵画及1880—1920年代黄金时代童书插画（英国、北欧）",
+        "aliases": [
+          "童话奇幻",
+          "绘本童话风"
+        ],
+        "en": "Fairy tale fantasy",
+        "sources": [
+          {
+            "title": "Tate：Fairy painting",
+            "url": "https://www.tate.org.uk/art/art-terms/f/fairy-painting",
+            "says": "说明维多利亚时期盛行的仙灵画专门描绘仙子与超自然林间题材，并强调其细腻梦幻的艺术传统"
+          },
+          {
+            "title": "Wikipedia：Fairy painting",
+            "url": "https://en.wikipedia.org/wiki/Fairy_painting",
+            "says": "概述以极度精细笔法描绘仙灵及童话场景的绘画与插画门类，以逃离现实的奇幻林地意象闻名"
+          },
+          {
+            "title": "Wikipedia：Fairy tale",
+            "url": "https://en.wikipedia.org/wiki/Fairy_tale",
+            "says": "定义童话属于包含魔法、咒语与幻想生灵的民间故事传统，常伴随极具装饰感的古典童书插图"
+          }
+        ],
+        "sourceKey": "G3901/童话幻想",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "f16e169f207e2edbde0a50eb8b8a21ca8e4713293ae5e67af15cd547cb2ff960",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3901/宇宙恐怖": {
+      "id": "W0510",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0510",
+        "name": "宇宙恐怖",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0510",
+        "name": "宇宙恐怖",
+        "sub": "J03",
+        "axis": "mood",
+        "state": "own",
+        "rev": 2,
+        "say": "极度渺小的人影面对遮天蔽日的外星巨石或无边深渊，倾斜非欧几何建筑与触手多眼异形浮在幽绿紫黑冷雾中。",
+        "signs": [
+          "用极悬殊比例将微小人影压在宏大巨石或深渊之前",
+          "建筑与阶梯角度违背常规透视，呈现倾斜错乱几何",
+          "雾中隐现非人形态的触手、多眼、黏液或无定形团块",
+          "配色偏深渊黑、冷青绿、淤紫与不自然的幽暗微光"
+        ],
+        "near": [
+          {
+            "id": "W0505",
+            "diff": "暗黑幻想以中世纪遗迹、骑士、枯树与灰雾血色为主；宇宙恐怖重在渺小比例对比、违背透视的异星巨构与触手深渊异形"
+          },
+          {
+            "id": "W0018",
+            "diff": "象征主义画面偏柔和诗意、梦境神秘且少有极度压迫的巨物感；宇宙恐怖强调冷酷异星尺度、非欧空间与黏滑不可名状怪体"
+          }
+        ],
+        "from": "1920—1930年代发源于美国作家H·P·洛夫克拉夫特作品与《诡丽幻谭》插画",
+        "aliases": [
+          "洛夫克拉夫特式恐怖",
+          "Lovecraftian horror"
+        ],
+        "en": "Cosmic horror",
+        "sources": [
+          {
+            "title": "The Encyclopedia of Science Fiction：Lovecraft, H P",
+            "url": "https://sf-encyclopedia.com/entry/lovecraft_h_p",
+            "says": "阐述洛夫克拉夫特开创的“宇宙恐怖”传统，借异次元、远古外星巨物“旧日支配者”与人类渺小感营造深渊战栗"
+          },
+          {
+            "title": "The Encyclopedia of Science Fiction：Cthulhu Mythos",
+            "url": "https://sf-encyclopedia.com/entry/cthulhu_mythos",
+            "says": "梳理围绕《克苏鲁的呼唤》《疯狂山脉》等作形成的神怪视觉与文学体系，突出深海巨城与远古异星存在"
+          },
+          {
+            "title": "Historical Dictionary of Science Fiction：Lovecraftian",
+            "url": "https://sfdictionary.com/view/2518/lovecraftian",
+            "says": "定义为带有洛夫克拉夫特作品气质、尤其突出超自然与存在主义恐怖的修饰词，收录1927年早期引文"
+          }
+        ],
+        "sourceKey": "G3901/宇宙恐怖",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1移去叙事+4证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测SF Encyclopedia/SF Dictionary/Tate/TheArtStory均HTTP200且标题匹配",
+      "text": "891879696b505fa711df5f1d574e841efb0a57bc17e0fb3382eff374a31d0098",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:44"
+    },
+    "G3902/几何抽象": {
+      "id": "W0511",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0511",
+        "name": "几何抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0511",
+        "name": "几何抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "own",
+        "rev": 2,
+        "say": "完全脱离具体物象，只用可量度的圆、方、三角、多边形与直线组成平整清晰的非具象画面。",
+        "signs": [
+          "图形全部由圆、方、三角、矩形与直线构成",
+          "画面不描绘人物、建筑或自然风景等具象物",
+          "轮廓边线利落规整，很少见随意泼洒笔触",
+          "靠平面比例、叠合与色差建立非写实空间秩序"
+        ],
+        "near": [
+          {
+            "id": "W0032",
+            "diff": "至上主义限定洁净白底上悬浮少量纯色几何形；几何抽象范围更宽，可满幅排布、叠加渐变或融入多种肌理"
+          },
+          {
+            "id": "W0045",
+            "diff": "硬边绘画强调刀切般锋利边界与不透明平涂纯色且抹除肌理；几何抽象允许线框构成、半透明叠色与轻微材质"
+          }
+        ],
+        "from": "现代流派兴起于 20 世纪初欧洲（至上主义、风格派、包豪斯），传统几何纹样遍布全球",
+        "aliases": [
+          "几何抽象艺术"
+        ],
+        "en": "Geometric abstraction",
+        "sources": [
+          {
+            "title": "Wikipedia：Geometric abstraction",
+            "url": "https://en.wikipedia.org/wiki/Geometric_abstraction",
+            "says": "定义为以非写实空间中的几何图形为核心元素的抽象艺术形式，与至上主义、风格派及包豪斯密切相关"
+          },
+          {
+            "title": "The Art Story：Suprematism",
+            "url": "https://www.theartstory.org/movement/suprematism/",
+            "says": "阐释马列维奇如何将绘画压缩为纯粹方块、圆形与直线，奠定现代几何抽象的基础"
+          },
+          {
+            "title": "The Art Story：Hard-Edge Painting",
+            "url": "https://www.theartstory.org/movement/hard-edge-painting/",
+            "says": "对比战后几何抽象分支硬边绘画如何进一步强调锐利边界与均匀平涂色面"
+          }
+        ],
+        "sourceKey": "G3902/几何抽象",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "a644dd0d9c62969f174bd5fac8d545732c6a3e15376c1ef541b4493f27f9cddd",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/有机抽象": {
+      "id": "W0512",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0512",
+        "name": "有机抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0512",
+        "name": "有机抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "own",
+        "rev": 2,
+        "say": "舍弃直线棱角与规则网格，用饱满圆润、如细胞鹅卵石与植物胚芽般自在蜿蜒的曲线块面构成抽象画面。",
+        "signs": [
+          "块面轮廓圆润饱满且几乎不见僵直直角",
+          "形状使人联想到细胞、鹅卵石、骨骼或胚芽",
+          "正负形相互环抱穿插并呈现柔和生长韵律",
+          "图形边界定型清晰而非液态颜料自由晕流"
+        ],
+        "near": [
+          {
+            "id": "W0511",
+            "diff": "几何抽象采用可直尺规量的圆方三角与笔直边线；有机抽象采用不规则柔软曲线与仿生物饱满轮廓"
+          },
+          {
+            "id": "W0514",
+            "diff": "流体抽象呈现液态颜料流淌的大理石纹与气泡细胞；有机抽象是画家刻意定型安排的清晰圆润块面组合"
+          }
+        ],
+        "from": "20 世纪 30 年代起盛行于欧美现代雕塑与绘画（阿尔普、米罗、摩尔、赫普沃斯等）",
+        "aliases": [
+          "生物形态抽象",
+          "Biomorphic abstraction"
+        ],
+        "en": "Organic abstraction",
+        "sources": [
+          {
+            "title": "Wikipedia：Organic abstraction",
+            "url": "https://en.wikipedia.org/wiki/Organic_abstraction",
+            "says": "说明有机抽象以源自自然与生物体的圆润流动曲线反抗冷硬几何构成，广泛影响 20 世纪中叶绘画、雕塑与设计"
+          },
+          {
+            "title": "Tate：Biomorphic",
+            "url": "https://www.tate.org.uk/art/art-terms/b/biomorphic",
+            "says": "定义生物形态抽象指虽完全非具象但能唤起植物、细胞或人体等生命形状记忆的柔和曲线造型"
+          }
+        ],
+        "sourceKey": "G3902/有机抽象",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "6899ef0118a839424e50b21287ac42d73ab84500e83486895680d5c2a9c21fd0",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/抒情抽象": {
+      "id": "W0513",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0513",
+        "name": "抒情抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0513",
+        "name": "抒情抽象",
+        "sub": "K01",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "以轻盈自由的书写性手势笔触和通透叠染的柔和色雾铺陈非具象画面，带有即兴诗意与留白呼吸感。",
+        "signs": [
+          "清晰保留轻快灵动的挥洒运笔与刮擦轨迹",
+          "色层偏通透罩染与羽化渗融，常留有透气空白",
+          "完全摒弃规则几何边框与硬直机械分割线",
+          "笔触疏密有韵律而非全画面厚重密集堆压"
+        ],
+        "near": [
+          {
+            "id": "W0028",
+            "diff": "抽象表现主义常见满幅狂躁的飞溅滴洒与厚重粗粝堆涂；抒情抽象更轻柔舒展、讲究通透色层与书写韵律"
+          },
+          {
+            "id": "W0044",
+            "diff": "色域绘画隐藏个人运笔痕迹并靠整片平静色面并置；抒情抽象保留鲜明手势笔痕与灵动飞白节奏"
+          }
+        ],
+        "from": "1947年前后兴起于巴黎（沃尔斯、哈同、马修），1960年代末美国亦有同名流派",
+        "aliases": [
+          "Abstraction lyrique"
+        ],
+        "en": "Lyrical abstraction",
+        "sources": [
+          {
+            "title": "Wikipedia：Lyrical abstraction",
+            "url": "https://en.wikipedia.org/wiki/Lyrical_abstraction",
+            "says": "介绍战后法国与 1960 年代末美国两支抒情抽象运动，强调即兴手势、诗意色彩与反对冷硬几何束缚"
+          },
+          {
+            "title": "Tate：Tachisme",
+            "url": "https://www.tate.org.uk/art/art-terms/t/tachisme",
+            "says": "说明法国斑点派与抒情抽象紧密相连，特征为即兴泼点、书法式笔痕与自由表现性抽象构图"
+          }
+        ],
+        "sourceKey": "G3902/抒情抽象",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "d243c2792ffb3a283054f422582f02f568cbce8b4d9db593842891c39e7b7372",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/流体抽象": {
+      "id": "W0514",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0514",
+        "name": "流体抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0514",
+        "name": "流体抽象",
+        "sub": "K01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "倾倒低粘度颜料让色彩借重力自由流淌交融，形成丝绸般大理石纹带与大小不一的圆形气泡细胞。",
+        "signs": [
+          "满布丝滑连续、沿流向拉长的大理石波纹带",
+          "色层交界浮现成群圆形蜂窝状色彩细胞斑点",
+          "表面光滑平整，无硬笔刷痕与直尺几何边",
+          "多种色彩自然交错而不混成一片浑浊灰泥"
+        ],
+        "near": [
+          {
+            "id": "W0512",
+            "diff": "有机抽象由作者构图塑出轮廓定型的圆润生物块面；流体抽象靠液态颜料自由流动形成大理石纹与细胞气泡"
+          },
+          {
+            "id": "W0028",
+            "diff": "抽象表现主义多见狂放刷痕与凌空甩洒的细碎滴线；流体抽象呈现低粘度颜料倾斜摊流出的平滑液态肌理"
+          }
+        ],
+        "from": "源自 1930—1940 年代实验性倾倒与滴洒绘画，21 世纪随丙烯流体媒介在网络普及",
+        "aliases": [
+          "流体画",
+          "丙烯倾倒画",
+          "Acrylic pouring"
+        ],
+        "en": "Fluid art",
+        "sources": [
+          {
+            "title": "Wikipedia：Drip painting",
+            "url": "https://en.wikipedia.org/wiki/Drip_painting",
+            "says": "梳理将液态颜料直接倾倒、滴洒到平放画布上并借助重力形成随机抽象纹理的创作技法源流"
+          },
+          {
+            "title": "Tate：Abstract expressionism",
+            "url": "https://www.tate.org.uk/art/art-terms/a/abstract-expressionism",
+            "says": "指出战后抽象绘画将倾倒、流淌与滴洒等非传统施色方式确立为重要视觉语言"
+          },
+          {
+            "title": "The Art Story：Abstract Expressionism",
+            "url": "https://www.theartstory.org/movement/abstract-expressionism/",
+            "says": "阐述包括泼洒倾倒在内的流动性无笔刷上色实验如何推动现当代抽象肌理发展"
+          }
+        ],
+        "sourceKey": "G3902/流体抽象",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "94ea93c4adf6ac4a3b096aa1b9cd9bcead52ca3ab69907f73822b858ecf2d234",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/色块抽象": {
+      "id": "W0515",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0515",
+        "name": "色块抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0515",
+        "name": "色块抽象",
+        "sub": "K01",
+        "axis": "school",
+        "state": "alias",
+        "rev": 2,
+        "en": "Color field painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Color field",
+            "url": "https://en.wikipedia.org/wiki/Color_field",
+            "says": "定义色域绘画以大面积平涂或渗染的纯净色彩区块并置构成画面，省略前景主体与激烈笔触"
+          },
+          {
+            "title": "Tate：Colour field painting",
+            "url": "https://www.tate.org.uk/art/art-terms/c/colour-field-painting",
+            "says": "说明该流派核心是以大片连续延展的纯色块面铺满画布并弱化手绘肌理"
+          },
+          {
+            "title": "The Art Story：Color Field Painting",
+            "url": "https://www.theartstory.org/movement/color-field-painting/",
+            "says": "阐释罗斯科、纽曼等以大尺度平展色块取代动作笔触的抽象绘画传统"
+          }
+        ],
+        "to": "W0044",
+        "why": "“色块抽象”并无独立的权威艺术史英文对应词，中文语境下通常直接指代以大面积纯色区块并置构图的“色域绘画”（边界极锋利的变种则对应“硬边绘画”），遮住名字看画面无法分出独立特征。",
+        "sourceKey": "G3902/色块抽象",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "7d937cdbf52a9cfcc0f4ba28842da88543e7942934b06648070b4700ba129454",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/极简抽象": {
+      "id": "W0516",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0516",
+        "name": "极简抽象",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0516",
+        "name": "极简抽象",
+        "sub": "K01",
+        "axis": "school",
+        "state": "alias",
+        "rev": 2,
+        "en": "Minimalism",
+        "sources": [
+          {
+            "title": "Wikipedia：Minimalism",
+            "url": "https://en.wikipedia.org/wiki/Minimalism",
+            "says": "说明极简主义本身即高度精简的抽象艺术，删去繁复象征与笔触，仅保留基本几何形与平整单色表面"
+          },
+          {
+            "title": "Tate：Minimalism",
+            "url": "https://www.tate.org.uk/art/art-terms/m/minimalism",
+            "says": "指出极简主义去除多余表现与装饰，以最简单的几何形态与工业化平整表面呈现作品"
+          },
+          {
+            "title": "Guggenheim：Minimalism",
+            "url": "https://www.guggenheim.org/artwork/movement/minimalism",
+            "says": "界定极简主义是高度抽象化的视觉运动，依靠重复、简洁几何和客观材质排除叙事"
+          }
+        ],
+        "to": "W0043",
+        "why": "在视觉风格语境下，“极简抽象”与已有词条“极简主义”指向同一类画面——将元素删减到极少基本几何形或单色块并配大片平整留白，两者之间不存在稳定可辨的额外画面差异。",
+        "sourceKey": "G3902/极简抽象",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "208f70c875f68e42710fbcb4013d7e2252aa7d57520cf542a57a5689ca991b45",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/光学幻觉": {
+      "id": "W0517",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0517",
+        "name": "光学幻觉",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0517",
+        "name": "光学幻觉",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "视错觉"
+        ],
+        "en": "Optical illusion",
+        "sources": [
+          {
+            "title": "Wikipedia：Optical illusion",
+            "url": "https://en.wikipedia.org/wiki/Optical_illusion",
+            "says": "将光学幻觉界定为涵盖生理亮暗错觉、几何透视错觉、双关图与认知歧义等所有误导人眼感知的现象总称"
+          },
+          {
+            "title": "Tate：Op art",
+            "url": "https://www.tate.org.uk/art/art-terms/o/op-art",
+            "says": "说明真正形成独立视觉艺术流派的是运用高对比几何纹样制造闪烁起伏错觉的欧普艺术（Op Art）"
+          },
+          {
+            "title": "The Art Story：Op Art",
+            "url": "https://www.theartstory.org/movement/op-art/",
+            "says": "区分泛化的视觉错觉现象与 1960 年代以精密几何图案和强对比色彩为标志的欧普艺术运动"
+          }
+        ],
+        "why": "“光学幻觉”是知觉心理学现象的总称而非画法或风格，它涵盖双关插画、不可能建筑、亮度渐变与透视写真等截然不同的画面外貌；若专指黑白或互补色几何错视风格，词表已有“欧普艺术”。",
+        "sourceKey": "G3902/光学幻觉",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "a7e48ca35ff37ba157c43a63e4c63c39fc7929d62383821e41cb5b95d46a3aad",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/摩尔纹艺术": {
+      "id": "W0518",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0518",
+        "name": "摩尔纹艺术",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0518",
+        "name": "摩尔纹艺术",
+        "sub": "K01",
+        "axis": "craft",
+        "state": "variant",
+        "rev": 2,
+        "say": "两组细密平行线、网点或同心圆微角错位叠加，在交叠处涌现放大尺度的波浪状明暗干涉纹。",
+        "signs": [
+          "能看出两层重复细密线条、网格或圆环叠加",
+          "重叠处浮现更宽大的波浪、漩涡或花瓣暗带",
+          "干涉条纹随角度差呈规则连续的明暗周期起伏",
+          "由精密重复纹样构成，几乎不见随意手绘笔触"
+        ],
+        "near": [
+          {
+            "id": "W0042",
+            "diff": "欧普艺术涵盖单层变形棋盘格、渐变粗细条纹与彩色嵌套；摩尔纹艺术专门依赖双层周期网格错位叠合产生干涉暗带"
+          }
+        ],
+        "from": "词源来自法语波纹丝绸；1960年代起随欧普与动态艺术广泛用于版画、装置与数字图案",
+        "aliases": [
+          "莫列波纹艺术",
+          "干涉波纹艺术"
+        ],
+        "en": "Moiré pattern",
+        "sources": [
+          {
+            "title": "Wikipedia：Moiré pattern",
+            "url": "https://en.wikipedia.org/wiki/Moir%C3%A9_pattern",
+            "says": "解释摩尔纹是两套相似周期网格以微小角度或间距差叠加时生成的大尺度次级干涉波纹"
+          },
+          {
+            "title": "Wolfram MathWorld：Moiré Pattern",
+            "url": "https://mathworld.wolfram.com/MoirePattern.html",
+            "says": "从数学与几何角度定义叠加规则线阵或点阵产生的新周期性干涉明暗图案"
+          }
+        ],
+        "to": "W0042",
+        "why": "摩尔纹艺术是欧普艺术谱系中机制明确的子变体，在静态画面中可清楚认出双层细密规则纹样微角叠加生成的宽大干涉波纹。",
+        "sourceKey": "G3902/摩尔纹艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "4e92691126c99e9efdab8d89cec9baef16e5c4f6d3f778f7e82dab1e185327c3",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/拓扑视觉": {
+      "id": "W0519",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0519",
+        "name": "拓扑视觉",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0519",
+        "name": "拓扑视觉",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Topological visual",
+        "sources": [
+          {
+            "title": "Wikipedia：Topology",
+            "url": "https://en.wikipedia.org/wiki/Topology",
+            "says": "将拓扑定义为研究空间与几何对象在连续拉伸、扭曲、折叠下保持不变性质的数学分支，并非视觉艺术流派"
+          },
+          {
+            "title": "Wolfram MathWorld：Topology",
+            "url": "https://mathworld.wolfram.com/Topology.html",
+            "says": "从纯数学角度定义拓扑结构与连续变换，未将其界定为固定艺术风格"
+          },
+          {
+            "title": "Wolfram MathWorld：Möbius Strip",
+            "url": "https://mathworld.wolfram.com/MoebiusStrip.html",
+            "says": "莫比乌斯带仅是拓扑学众多经典曲面示例之一，说明该学科概念无法对应单一画面长相"
+          }
+        ],
+        "why": "拓扑是数学分支而非公认艺术风格，权威资料中并无“拓扑视觉”统一定义；市面上将其泛用于等高线、扭曲网格、莫比乌斯带、节点网络图等多种迥异画面，各家说法对不上。",
+        "sourceKey": "G3902/拓扑视觉",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "60ec46bd66f15667ff5c7425707ad258d44d11d94c25aa6e19090eb06632c514",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3902/参数化几何": {
+      "id": "W0520",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0520",
+        "name": "参数化几何",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0520",
+        "name": "参数化几何",
+        "sub": "K01",
+        "axis": "shape",
+        "state": "own",
+        "rev": 2,
+        "say": "由密集重复但尺寸与倾角连续渐变的肋条、折板或自适应网格拼成流畅起伏的曲面几何构成。",
+        "signs": [
+          "由大批同类几何切片、肋条或孔洞单元阵列组成",
+          "相邻单元大小、曲率或开合角度呈连续渐变",
+          "整体形成平滑双曲波浪或流体外壳般流畅轮廓",
+          "避开机械死板的等距均质方格与随意手绘杂线"
+        ],
+        "near": [
+          {
+            "id": "W0511",
+            "diff": "几何抽象多为平面独立的圆方三角与直线拼排；参数化几何是大量单元随曲面参数连续变形排列而成的流动阵列"
+          },
+          {
+            "id": "W0512",
+            "diff": "有机抽象偏整块饱满柔和、宛如生物胚胎的连续光面；参数化几何带有清晰精密的切片肋条、细分网格与算法秩序"
+          }
+        ],
+        "from": "2000年代末起随参数化设计与建筑表皮兴起（帕特里克·舒马赫 2008 年提出参数化主义）",
+        "aliases": [
+          "参数化造型",
+          "参数化主义几何"
+        ],
+        "en": "Parametric geometry",
+        "sources": [
+          {
+            "title": "Wikipedia：Parametricism",
+            "url": "https://en.wikipedia.org/wiki/Parametricism",
+            "says": "说明帕特里克·舒马赫命名的参数化主义以连续差异化、相互适配的流畅曲面与单元系统取代死板重复网格"
+          },
+          {
+            "title": "ArchDaily：Parametric Design",
+            "url": "https://www.archdaily.com/tag/parametric-design",
+            "says": "汇聚大量参数化设计与建筑表皮案例，呈现由算法约束生成的连续渐变肋条、折板与曲面阵列外观"
+          },
+          {
+            "title": "Wikipedia：Parametric design",
+            "url": "https://en.wikipedia.org/wiki/Parametric_design",
+            "says": "解释基于变量关系与数学约束自动调整形状的参数化设计方法"
+          }
+        ],
+        "sourceKey": "G3902/参数化几何",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审10词(5独立+1变体+2别名+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Guggenheim/Wolfram MathWorld/ArchDaily均HTTP200且标题匹配",
+      "text": "c06575a09738174a6bf9e6b91716166177061c8c67cd7e1624de65258fc0d495",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:46"
+    },
+    "G3903/分形艺术": {
+      "id": "W0521",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0521",
+        "name": "分形艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0521",
+        "name": "分形艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "由数学公式反复迭代生成的无限嵌套自相似螺旋、花瓣与锯齿边界，局部放大仍重复整体轮廓，常配高频色阶渐变。",
+        "signs": [
+          "大轮廓边缘镶嵌着逐级缩小、形状相似的重复卷曲",
+          "螺旋、花蕾或分叉结构呈无限向内嵌套的深度层次",
+          "细密边界处多见冷蓝、紫粉、橙黄等光滑循环渐变色",
+          "画面完全由精密计算轮廓构成，无手绘笔触或纸面肌理"
+        ],
+        "near": [
+          {
+            "id": "W0527",
+            "diff": "递归图形多为有限层级的清晰折线分叉树或嵌套方框；分形艺术以复平面逃逸集般无穷细密、边缘弯曲繁复的自相似螺旋光晕为主"
+          },
+          {
+            "id": "W0042",
+            "diff": "欧普艺术靠规则平涂条纹、棋盘格与同心圆制造视觉闪烁；分形艺术呈现自然有机或精密螺旋般的无限多尺度自相似细节"
+          }
+        ],
+        "from": "1970—1980年代兴起于欧美，随曼德勃罗分形几何理论与计算机渲染普及",
+        "aliases": [
+          "分形图形",
+          "Fractal graphics"
+        ],
+        "en": "Fractal art",
+        "sources": [
+          {
+            "title": "Wikipedia：Fractal art",
+            "url": "https://en.wikipedia.org/wiki/Fractal_art",
+            "says": "定义为通过计算分形数学对象并将计算结果渲染为静态图像、动画或介质的数字算法艺术形式，代表软件含 Ultra Fractal 与 Apophysis"
+          },
+          {
+            "title": "Wolfram MathWorld：Fractal",
+            "url": "https://mathworld.wolfram.com/Fractal.html",
+            "says": "给出分形的严格数学界定：具有非整数维数并在任意小尺度上展现精细自相似或近似自相似结构的几何对象"
+          },
+          {
+            "title": "The Nature of Code：Fractals",
+            "url": "https://natureofcode.com/fractals/",
+            "says": "系统介绍分形几何的自相似视觉特征与在图形创作中的应用（如曼德勃罗集、科赫曲线与分形树）"
+          }
+        ],
+        "sourceKey": "G3903/分形艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "013a3a8eba615bd91aacc84e65e36a33637d87c28b9c6f8b48539cf7b8e028f8",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3903/算法艺术": {
+      "id": "W0522",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0522",
+        "name": "算法艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0522",
+        "name": "算法艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "1950—1960年代随计算机绘图仪与创意编程兴起（维拉·莫尔纳、乔治·尼斯等）",
+        "aliases": [
+          "Algorist art",
+          "计算机算法艺术"
+        ],
+        "en": "Algorithmic art",
+        "sources": [
+          {
+            "title": "Wikipedia：Algorithmic art",
+            "url": "https://en.wikipedia.org/wiki/Algorithmic_art",
+            "says": "定义为由算法设计决定主要视觉形态的艺术（生成艺术的子集），涵盖绘图仪线条、分形、人工生命与程序化实时影像等多元形态"
+          },
+          {
+            "title": "Artnome：Why Love Generative Art?",
+            "url": "https://www.artnome.com/news/2018/8/8/why-love-generative-art",
+            "says": "指出算法与生成艺术的核心在于艺术家编写规则与受控随机性交由计算机执行，属于编程创作方法而非单一固定画风"
+          }
+        ],
+        "dest": "16",
+        "why": "与已入库先例 W0056「生成艺术」同理，算法艺术界定的是“由艺术家编写数学规则与程序算法自主产出作品”的创作方法论总称，而非单一可辨认的静止画风——同一类算法艺术既能画出极简黑白方格，也能画出复杂分形或流体纹路，遮住名字单看静态图无法指认。具体可辨认的静止画法已在本小类细分（如分形艺术、流场艺术、Voronoi 图形等），上位方法概念应归入「程序化视频与创意编程」。",
+        "sourceKey": "G3903/算法艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "98f5119bffd54384aaf58cd003eff00441e9b73977e4bc187e92eda44c7acaea",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3903/粒子系统": {
+      "id": "W0523",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0523",
+        "name": "粒子系统",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0523",
+        "name": "粒子系统",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "1982年由威廉·里夫斯在卢卡斯影业提出（1983年发表论文）",
+        "aliases": [
+          "粒子模拟",
+          "粒子特效系统"
+        ],
+        "en": "Particle system",
+        "sources": [
+          {
+            "title": "Wikipedia：Particle system",
+            "url": "https://en.wikipedia.org/wiki/Particle_system",
+            "says": "计算机图形学中以大量独立微小粒子按发射、运动、受力与消亡生命周期来模拟火焰、烟雾、爆炸、雨雪等模糊动态现象的技术"
+          },
+          {
+            "title": "The Nature of Code：Particle Systems",
+            "url": "https://natureofcode.com/particles/",
+            "says": "阐述粒子系统通过发射器持续生成并逐帧更新大量独立粒子状态与生命周期的程序化模拟架构"
+          }
+        ],
+        "dest": "16",
+        "why": "粒子系统是计算机图形学中以发射器、运动力学和生命周期逐帧演算火焰、烟雾、雨雪、星尘等“模糊动态对象”的仿真机制，本质上依赖时间演化的动态模拟与实时编程，没有统一的静止画风——静止截图既可能是写实火焰也可能是飘雪或抽象光点；纯静止的离散三维点群造型由本小类「点云艺术」承接，模拟系统本身应归入「程序化视频与创意编程」。",
+        "sourceKey": "G3903/粒子系统",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "3245ad66d636dfb422e9ee7ab42f4ac3df5665d68a3ce0c2237d62253bf96f5a",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3903/流场艺术": {
+      "id": "W0524",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0524",
+        "name": "流场艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0524",
+        "name": "流场艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "密布顺滑弯曲、互不相交的平行细线或变宽色带，沿隐形切线方向集体转折汇聚，形似风吹草浪、发丝或水流。",
+        "signs": [
+          "成百上千条长短不一的曲线顺着同一隐形方向流动",
+          "相邻线条平缓弯转、极少彼此生硬十字交叉",
+          "常由等宽细墨线排成或改用带转角的粗细平涂色带",
+          "整体形成柔和漩涡、波浪起伏或疏密相间的流带纹理"
+        ],
+        "near": [
+          {
+            "id": "W0514",
+            "diff": "流体抽象多为颜料彼此融合扩散的云雾色晕与柔和混色边界；流场艺术由一根根独立清晰、方向协同的连续线条或带状几何块排布而成"
+          },
+          {
+            "id": "W0529",
+            "diff": "反应扩散呈紧密蜿蜒、宽窄均等的迷宫蠕虫纹与细胞斑点；流场艺术线条方向连贯顺畅、成束流淌而无闭合细胞岛"
+          }
+        ],
+        "from": "2010年代后期至2020年代在创意编程社区流行（如泰勒·霍布斯《Fidenza》等）",
+        "aliases": [
+          "向量场流线艺术",
+          "Vector field art"
+        ],
+        "en": "Flow field art",
+        "sources": [
+          {
+            "title": "Tyler Hobbs：Flow Fields",
+            "url": "https://www.tylerxhobbs.com/words/flow-fields",
+            "says": "系统阐述生成艺术中流场的视觉构成：以二维角度网格引导大量曲线或色带顺滑前进，形成高度有机、成束转折的流畅曲线画面"
+          },
+          {
+            "title": "Wikipedia：Vector field",
+            "url": "https://en.wikipedia.org/wiki/Vector_field",
+            "says": "介绍向量场的数学定义与流线可视化形态：为平面或空间每一点指定方向与大小，常用于表现流体流动与力线分布"
+          }
+        ],
+        "sourceKey": "G3903/流场艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "a05fb84f5069f6e4387fc0a6a734410e3a126be31a0b65d91a94d6664a3559aa",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3903/噪声生成": {
+      "id": "W0525",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0525",
+        "name": "噪声生成",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0525",
+        "name": "噪声生成",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "1983年由肯·柏林发明（1985年 SIGGRAPH 发表，2001年推出 Simplex 噪声）",
+        "aliases": [
+          "柏林噪声",
+          "Perlin noise",
+          "梯度噪声"
+        ],
+        "en": "Procedural noise",
+        "sources": [
+          {
+            "title": "Wikipedia：Perlin noise",
+            "url": "https://en.wikipedia.org/wiki/Perlin_noise",
+            "says": "肯·柏林于1983年开发的梯度噪声算法，用来生成连续平滑的伪随机数值以模拟云雾、地形、火焰与自然表面变化"
+          },
+          {
+            "title": "Ken Perlin：Improving Noise (NYU)",
+            "url": "https://mrl.cs.nyu.edu/~perlin/paper445.pdf",
+            "says": "提出改进版柏林噪声函数的数学插值公式，用于消除网格方向伪影并提升实时图形生成效率"
+          },
+          {
+            "title": "The Book of Shaders：Noise",
+            "url": "https://thebookofshaders.com/11/",
+            "says": "讲解噪声函数作为图形着色器底层随机数值生成器，用来驱动图案扭曲、有机轮廓与程序动画"
+          }
+        ],
+        "dest": "16",
+        "why": "噪声生成（如 Perlin、Simplex、Value 噪声）是用来产生连续平滑伪随机数值的底层数学函数，常被拿去驱动地形高度图、云雾、大理石纹理、镜头晃动或流场方向。它属于可复用的程序化计算模块而非独立静态画风，遮住名字看最终成品（山峰、木纹、云层、流线）完全认不出统一的视觉特征，应归入「程序化视频与创意编程」。",
+        "sourceKey": "G3903/噪声生成",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "987a615c62bde52f51cd8cd209959b050fa57ce277fc6356f5b9e72934eef599",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3903/元胞自动机": {
+      "id": "W0526",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0526",
+        "name": "元胞自动机",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0526",
+        "name": "元胞自动机",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "1940年代由乌拉姆与冯·诺依曼提出，1970年康威生命游戏与1983年沃尔夫勒姆一维规则普及",
+        "aliases": [
+          "细胞自动机",
+          "生命游戏规则"
+        ],
+        "en": "Cellular automaton",
+        "sources": [
+          {
+            "title": "Wikipedia：Cellular automaton",
+            "url": "https://en.wikipedia.org/wiki/Cellular_automaton",
+            "says": "由离散网格单元组成的计算模型，每个单元按有限状态和相邻格的局部规则在离散时间步中同步演化"
+          },
+          {
+            "title": "Wolfram MathWorld：Cellular Automaton",
+            "url": "https://mathworld.wolfram.com/CellularAutomaton.html",
+            "says": "将元胞自动机定义为按离散规则迭代更新网格状态的数学系统，广泛用于复杂性与涌现行为研究"
+          },
+          {
+            "title": "Wolfram MathWorld：Rule 30",
+            "url": "https://mathworld.wolfram.com/Rule30.html",
+            "says": "说明即使同一类一维初等元胞自动机，仅改变局部规则编号便会从简单种子演化出截然不同的规则、周期或混沌图案"
+          }
+        ],
+        "dest": "16",
+        "why": "元胞自动机本质上是离散网格上的状态演化计算模型（如康威生命游戏、Rule 30、森林火灾模拟等），不同维度与规则编号生成的静态画面差异极大——既有嵌套三角分形、零散移动滑翔机，也有均匀噪点或迷宫斑块。它描述的是按时间步迭代演化的算法机制而非单一稳定的静态画风，应归入「程序化视频与创意编程」。",
+        "sourceKey": "G3903/元胞自动机",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "a430fed72745c58a8c883981592d09cf58c981e5d5724348396677327bc0ce90",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3903/递归图形": {
+      "id": "W0527",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0527",
+        "name": "递归图形",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0527",
+        "name": "递归图形",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "variant",
+        "rev": 2,
+        "say": "由简单树枝、多边形或线段按规则逐级自我复制缩放并分支套嵌而成，层级清晰可数，多呈对称几何线条轮廓。",
+        "signs": [
+          "主干不断分裂出角度与比例相似的次级小枝或子形",
+          "母图形内部嵌套着尺寸逐层缩小的相同几何轮廓",
+          "分支层级通常清晰可数，边缘由干净折线或线段组成",
+          "常见黑白单色线描或简明渐层色，少见复平面迷雾光晕"
+        ],
+        "near": [
+          {
+            "id": "W0521",
+            "diff": "典型分形艺术多为无限深邃、边界繁复弯曲的复平面彩色螺旋光晕；递归图形更简洁克制，能直接数出有限层的分支树或嵌套方框结构"
+          },
+          {
+            "id": "W0511",
+            "diff": "几何抽象自由拼置圆方三角构成平衡，不必自相似；递归图形严格遵循同一母形按比例自我嵌套或分叉展开的规则秩序"
+          }
+        ],
+        "from": "1968年林登迈尔提出 L-系统，1980—1990年代广泛用于植物分枝与分形图形绘图",
+        "aliases": [
+          "L-系统图形",
+          "Lindenmayer system graphics",
+          "自嵌套几何"
+        ],
+        "en": "Recursive graphics",
+        "sources": [
+          {
+            "title": "Wikipedia：L-system",
+            "url": "https://en.wikipedia.org/wiki/L-system",
+            "says": "林登迈尔于1968年提出的并行字符串重写系统，通过递归替换规则与海龟绘图生成自相似分枝植物与科赫曲线等递归几何图形"
+          },
+          {
+            "title": "Wolfram MathWorld：Lindenmayer System",
+            "url": "https://mathworld.wolfram.com/LindenmayerSystem.html",
+            "says": "定义 L-系统如何通过迭代应用生成规则构造出分形树、谢尔宾斯基三角与空间填充曲线等自相似图形"
+          },
+          {
+            "title": "Algorithmic Botany：Publications",
+            "url": "https://algorithmicbotany.org/papers/",
+            "says": "收录普鲁辛凯维奇与林登迈尔等人的算法植物学专著与论文，系统记录用递归重写规则建模植物分枝与叶片自相似形态"
+          }
+        ],
+        "to": "W0521",
+        "why": "权威图形学与百科中无独立的「递归图形」艺术流派词条；在视觉表现上，递归分枝树、科赫雪花、谢尔宾斯基三角及 L-系统图形均隶属于自相似「分形艺术」体系，仅表现为层级有限可数、线条简洁几何的分支与嵌套形态，遮住名字时可与繁复光晕式复平面分形区分，故判为「分形艺术」的变体。",
+        "sourceKey": "G3903/递归图形",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "df64372080aedce4fb666401cbee5703f5437513fd68118f6dab9a5536412026",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3903/Voronoi 图形": {
+      "id": "W0528",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0528",
+        "name": "Voronoi 图形",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0528",
+        "name": "Voronoi 图形",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "画面被密排的不规则凸多边形胞格无缝切分，胞格边线相交如干裂大地、长颈鹿斑纹、龟甲或蜻蜓翅脉。",
+        "signs": [
+          "全图由紧密相邻、互不重叠的不规则多边形胞格铺满",
+          "多数交汇点呈三条边线汇合的有机蜂巢或龟裂状结构",
+          "胞格内部可单色平涂，或按到中心距离呈明暗隆起渐变",
+          "大小分布随种子点疏密自然起伏，无规则正方形网格感"
+        ],
+        "near": [
+          {
+            "id": "W1264",
+            "diff": "低多边形严格用三角形平面拼出带明暗折面的三维立体轮廓；Voronoi 图形主打平面无缝铺开的五至七边形不规则胞格网纹"
+          },
+          {
+            "id": "W0559",
+            "diff": "马赛克多为大小接近的手工方形陶瓷或彩色玻璃碎片拼贴具象图；Voronoi 图形胞格是依距离切分的数学凸多边形，线条锐利精准"
+          }
+        ],
+        "from": "1908年俄国数学家格奥尔基·沃罗诺伊正式化，1996年沃利将其引入程序化细胞纹理",
+        "aliases": [
+          "沃罗诺伊图",
+          "泰森多边形纹样",
+          "细胞噪声纹样"
+        ],
+        "en": "Voronoi diagram",
+        "sources": [
+          {
+            "title": "Wikipedia：Voronoi diagram",
+            "url": "https://en.wikipedia.org/wiki/Voronoi_diagram",
+            "says": "说明依据到一组种子点的最近距离将平面划分为凸多边形胞格（Dirichlet 镶嵌），自然界中的长颈鹿纹与龟裂泥土均呈此结构"
+          },
+          {
+            "title": "Wolfram MathWorld：Voronoi Diagram",
+            "url": "https://mathworld.wolfram.com/VoronoiDiagram.html",
+            "says": "给出沃罗诺伊图与泰森多边形的几何定义及其与德劳内三角剖分的对偶关系"
+          },
+          {
+            "title": "The Book of Shaders：More noise",
+            "url": "https://thebookofshaders.com/12/",
+            "says": "演示如何基于沃利细胞噪声在片元着色器中生成无缝铺陈、可调节边界与中心距离渐变的 Voronoi 视觉纹样"
+          }
+        ],
+        "sourceKey": "G3903/Voronoi 图形",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审8词(3独立+1变体+4移去程序化视频)：ID对齐queue.json，零首页，倒序0泄名，实测Nature of Code/Artnome/Tyler Hobbs均HTTP200且标题匹配",
+      "text": "dfffcc50e75553b3d0c2a46ff621188673a7880672b373e4c2f69ce9f45696f4",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:48"
+    },
+    "G3904/反应扩散": {
+      "id": "W0529",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0529",
+        "name": "反应扩散",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0529",
+        "name": "反应扩散",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "彼此绝不交叉的等宽蜿蜒迷宫条带、珊瑚褶皱或匀称圆点簇紧密排布，视觉酷似热带鱼皮、斑马纹与脑沟回。",
+        "signs": [
+          "满布等宽蜿蜒、彼此保持均匀间隙的迷宫式曲折条带",
+          "常在条带间穿插匀称圆点、哑铃状分裂点或珊瑚分叉",
+          "黑白或双色强对比平滑过渡，无锐利直边或折角多边形",
+          "纹样呈无中心、无缝延展的有机生物表皮生长密度"
+        ],
+        "near": [
+          {
+            "id": "W0514",
+            "diff": "流体抽象色彩自由晕开混溶、带明显喷涌方向与轻重烟雾感；反应扩散宽度高度均匀、条带互不粘连融合，像严谨的生物斑纹切片"
+          },
+          {
+            "id": "W0528",
+            "diff": "Voronoi 图形由直边围成的凸多边形胞格无缝拼接；反应扩散是圆润回环的蠕虫状连续通道与孤立圆点"
+          }
+        ],
+        "from": "1952年阿兰·图灵提出形态发生反应扩散理论，1990年代皮尔逊与卡尔·西姆斯推动图形视觉化",
+        "aliases": [
+          "图灵斑纹",
+          "Turing pattern",
+          "Gray-Scott pattern"
+        ],
+        "en": "Reaction-diffusion pattern",
+        "sources": [
+          {
+            "title": "Wikipedia：Reaction–diffusion system",
+            "url": "https://en.wikipedia.org/wiki/Reaction%E2%80%93diffusion_system",
+            "says": "说明两类或多种物质在空间中化学反应与扩散形成的数学模型，可自发产生行波、迷宫条纹与生物斑点等自组织图灵图案"
+          },
+          {
+            "title": "Karl Sims：Reaction-Diffusion Tutorial",
+            "url": "https://www.karlsims.com/rd.html",
+            "says": "以 Gray-Scott 模型图解两种虚拟化学浓度在二维网格中如何形成斑点、条纹、分裂细胞与珊瑚迷宫等高辨识度有机纹理"
+          },
+          {
+            "title": "MROB：Reaction-Diffusion by the Gray-Scott Model",
+            "url": "https://www.mrob.com/pub/comp/xmorphia/",
+            "says": "系统分类皮尔逊参数空间下的各类 Gray-Scott 静止图案谱系，涵盖孤立点、虫纹、迷宫与分叉珊瑚等视觉类型"
+          }
+        ],
+        "sourceKey": "G3904/反应扩散",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "4446ff4224441639c9a05656e33bacc8d5f3fceb79b2064a59f59ddf67cc20f9",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
+    },
+    "G3904/数学曲线": {
+      "id": "W0530",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0530",
+        "name": "数学曲线",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0530",
+        "name": "数学曲线",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "参数曲线图形",
+          "繁花曲线"
+        ],
+        "en": "Mathematical curves",
+        "sources": [
+          {
+            "title": "Wolfram MathWorld：Lissajous Curve",
+            "url": "https://mathworld.wolfram.com/LissajousCurve.html",
+            "says": "利萨如曲线由两组正交简谐振动参数方程形成闭环扭结，仅是无数数学曲线中的一种特定几何造型"
+          },
+          {
+            "title": "Wolfram MathWorld：Rose Curve",
+            "url": "https://mathworld.wolfram.com/RoseCurve.html",
+            "says": "玫瑰线（rhodonea）由极坐标余弦方程生成对称花瓣形状，与利萨如曲线、螺线等外观差异明显"
+          },
+          {
+            "title": "Wolfram MathWorld：Guilloché Pattern",
+            "url": "https://mathworld.wolfram.com/GuillochePattern.html",
+            "says": "钞票防伪与机械车削常用的矶镂纹属于带内外包络线的交错繁花线纹，需以具体曲线或纹样专名区分"
+          },
+          {
+            "title": "Wikipedia：Lissajous curve",
+            "url": "https://en.wikipedia.org/wiki/Lissajous_curve",
+            "says": "维基百科仅对利萨如曲线等具体曲线有独立视觉专页，并没有名为 Mathematical curves style 的统一艺术画风条目"
+          }
+        ],
+        "why": "已核查 Wolfram MathWorld 与 Wikipedia：并没有名为「数学曲线风格」的统一视觉流派。「数学曲线」是极宽泛的几何学上位总称，涵盖抛物线、直线、螺旋线、利萨如扭结、玫瑰花瓣线、矶镂防伪网纹等形态迥异的图形，仅凭该词无法在静止画面里确定统一视觉特征。若后续需要入库，建议拆分为「利萨如曲线」「矶镂纹（Guilloché）」或「繁花曲线」等具象词条。",
+        "sourceKey": "G3904/数学曲线",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "25e83d8ea992d91b4738cb45eeab482b26084a5ccd016e2118adbf7dae8e8d0d",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
+    },
+    "G3904/数据艺术": {
+      "id": "W0531",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0531",
+        "name": "数据艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0531",
+        "name": "数据艺术",
+        "sub": "K02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1990年代后期至21世纪随大数据与媒体艺术兴起",
+        "aliases": [
+          "信息艺术",
+          "Information art",
+          "Data visualization art"
+        ],
+        "en": "Data art",
+        "sources": [
+          {
+            "title": "Wikipedia：Information art",
+            "url": "https://en.wikipedia.org/wiki/Information_art",
+            "says": "将信息艺术/数据艺术定义为以数据与信息作为核心创作媒介的新媒体艺术门类，强调数据来源与观念表达而非统一画风"
+          },
+          {
+            "title": "Aaron Koblin：Flight Patterns",
+            "url": "https://www.aaronkoblin.com/project/flight-patterns/",
+            "says": "以北美航线数据用 Processing 绘制密集发光航迹网，展示了数据艺术偏精密轨迹图的一种代表形态"
+          },
+          {
+            "title": "Refik Anadol：Unsupervised (MoMA)",
+            "url": "https://refikanadol.com/works/unsupervised/",
+            "says": "将 MoMA 馆藏数据训练生成流淌翻涌的大型 AI 数据雕塑与实时投影，视觉形态与航迹图表完全不同"
+          }
+        ],
+        "why": "与已入库的 W0049「观念艺术」和 W0055「数字艺术」类似，「数据艺术」是按“以真实数据作为创作原料”划分的跨媒介上位类别，而非单一可辨认的静止画风——同为数据艺术，既可以是密集发光的航班轨迹网、流动的 AI 数据雕塑投影，也可以是手绘明信片统计符号或实体灯光装置。遮住标签看图无法归纳出共同画法；其中偏统计图表排版的部分属于「平面设计与视觉传达」，实时演算部分属于「程序化视频与创意编程」。",
+        "sourceKey": "G3904/数据艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "2755f2eb8e35e0a464ef37324b9ce0d5b4d6f40f14bd7005b11d56174ff351be",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
+    },
+    "G3904/着色器艺术": {
+      "id": "W0532",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0532",
+        "name": "着色器艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0532",
+        "name": "着色器艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "2000年代后期至2013年 Shadertoy 平台推出后在创意编程与演示场景社区普及",
+        "aliases": [
+          "GLSL 艺术",
+          "片元着色器艺术",
+          "Shadertoy 风格"
+        ],
+        "en": "Shader art",
+        "sources": [
+          {
+            "title": "Wikipedia：Shader",
+            "url": "https://en.wikipedia.org/wiki/Shader",
+            "says": "着色器是在 GPU 上并行运行以计算图形渲染光影、颜色与几何效果的程序代码，是通用图形渲染技术而非特定视觉风格"
+          },
+          {
+            "title": "Wikipedia：Shadertoy",
+            "url": "https://en.wikipedia.org/wiki/Shadertoy",
+            "says": "介绍基于 WebGL 片元着色器的在线创作与实时演示平台，社区作品涵盖写实光线步进景观、分形、流体、体积云与极简几何等迥异画面"
+          },
+          {
+            "title": "The Book of Shaders：What is a shader?",
+            "url": "https://thebookofshaders.com/01/",
+            "says": "将着色器界定为为每个像素独立并发执行数学函数以绘出图像的底层编程工具"
+          }
+        ],
+        "dest": "16",
+        "why": "着色器艺术指的是“用 GLSL 等 GPU 着色器代码逐像素编程渲染画面”的实时技术创作方式（如 Shadertoy 社区与 Demoscene 演示），本身没有固定的静止视觉风格——同一类片元着色器既能画出写实海浪云海、发光赛博隧道，也能画出极简扁平几何或模拟水墨。它属于代码驱动渲染管线与创意编程范畴，应归入「程序化视频与创意编程」。",
+        "sourceKey": "G3904/着色器艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "8a6b960b1b604e7beb991f6ffb6cbb7b7f662390df274c6a5efbe5ffbeface05",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
+    },
+    "G3904/ASCII 艺术": {
+      "id": "W0533",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0533",
+        "name": "ASCII 艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0533",
+        "name": "ASCII 艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "整幅画面严格由等宽网格排布的英文字母、数字与标点符号拼成，全靠不同字符的笔画疏密区分明暗轮廓。",
+        "signs": [
+          "放大可见每个像素位置都是单个字母、数字或标点符号",
+          "所有字符严格按固定等宽行列矩阵对齐无错位",
+          "明暗靠密集符号（@#）与稀疏点线（.-）区分",
+          "多呈纯黑底配终端绿/白字或白底黑字的单色复古感"
+        ],
+        "near": [
+          {
+            "id": "W0080",
+            "diff": "点描用大小疏密自由分布的纯墨圆点堆出体积；ASCII 艺术用行列严格对齐的可打印键盘字符（字母、数字、斜杠符号）替代像素块"
+          },
+          {
+            "id": "W0541",
+            "diff": "扫描线艺术是在完整图像上叠加等距水平暗色细横纹模拟显像管隔行显示；ASCII 艺术没有连续底图，整幅画面直接由等宽矩阵排列的字母、数字与标点符号拼成"
+          }
+        ],
+        "from": "1960年代起随早期计算机行式打印机与电传终端兴起（1966年贝尔实验室等），1980—1990年代盛行于 BBS",
+        "aliases": [
+          "字符画",
+          "文本艺术",
+          "Character graphics"
+        ],
+        "en": "ASCII art",
+        "sources": [
+          {
+            "title": "Wikipedia：ASCII art",
+            "url": "https://en.wikipedia.org/wiki/ASCII_art",
+            "says": "使用 ASCII 标准中95个可打印字符在等宽字体网格中排布拼构图形的视觉设计技法，起源于无图形界面的早期打印机与 BBS 时代"
+          },
+          {
+            "title": "FOLDOC：ASCII art",
+            "url": "https://foldoc.org/ASCII+art",
+            "says": "计算机自由在线词典将其定义为借助 ASCII 字符集（如竖线、横线、斜杠、加号等）绘制图像与图示的字符图形技艺"
+          },
+          {
+            "title": "ASCII Art Archive：FAQ",
+            "url": "https://www.asciiart.eu/faq",
+            "says": "说明 ASCII 艺术与依赖彩色块和扩展字符的 ANSI 艺术之区别，强调纯文本等宽排列构成画面的核心视觉规范"
+          }
+        ],
+        "sourceKey": "G3904/ASCII 艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "364b0d198dd985a07f92cc8a17cb4adf81064d2116b674a3890be4b99d151820",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
+    },
+    "G3904/点云艺术": {
+      "id": "W0534",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0534",
+        "name": "点云艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0534",
+        "name": "点云艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "物体与空间由悬浮在暗底三维坐标中的海量离散微小色点构成，点间留有可见缝隙，不连成实心贴图表面。",
+        "signs": [
+          "立体轮廓完全由成千上万个互不相连的离散小圆点组成",
+          "透视空隙间可透过前排微点隐约看见后方背景或结构",
+          "边缘与遮挡背面常随扫描视角自然散落、稀疏并衰减",
+          "多为深黑虚空背景配发光青蓝、冷白或热力渐变数据色"
+        ],
+        "near": [
+          {
+            "id": "W0022",
+            "diff": "点彩主义是在亮色平面画布上并排铺设油画互补色点以光学混色；点云艺术是深色三维空间里悬浮的发光采样点，具强烈激光扫描透视感"
+          },
+          {
+            "id": "W0535",
+            "diff": "线框艺术用彼此相连的直线网格棱边勾出几何骨架；点云艺术只有孤立离散的空间采样点，没有任何连续连线"
+          }
+        ],
+        "from": "2000年代后随三维激光扫描（LiDAR）、摄影测量与深度相机普及用于数字艺术",
+        "aliases": [
+          "点云渲染",
+          "LiDAR 点云视觉"
+        ],
+        "en": "Point cloud art",
+        "sources": [
+          {
+            "title": "Wikipedia：Point cloud",
+            "url": "https://en.wikipedia.org/wiki/Point_cloud",
+            "says": "定义为三维坐标系中记录物体外表面位置（及可选颜色、法线等属性）的离散数据点集合，多由三维扫描仪与 LiDAR 获取"
+          },
+          {
+            "title": "Blender 5.3 Manual：Point Nodes",
+            "url": "https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/index.html",
+            "says": "介绍三维制作中作为独立几何表示形式存在的点云数据与节点处理、渲染控制方式"
+          },
+          {
+            "title": "Three.js Docs：PointsMaterial",
+            "url": "https://threejs.org/docs/#api/en/materials/PointsMaterial",
+            "says": "说明实时三维渲染中将顶点数组直接渲染为固定屏幕像素或带透视衰减离散点的材质表现机制"
+          }
+        ],
+        "sourceKey": "G3904/点云艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "437e81aab3ccb12b70129c25c3eeda6bb9df2c0604339500c0b59ef94311be0a",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
+    },
+    "G3904/线框艺术": {
+      "id": "W0535",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0535",
+        "name": "线框艺术",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0535",
+        "name": "线框艺术",
+        "sub": "K02",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "完全剥离三维物体的不透明实体表面与光影贴图，仅用细锐的三角或四边面网格棱边勾勒透明镂空结构。",
+        "signs": [
+          "物体表面完全镂空无填充，只留清晰连贯的网格线条",
+          "清晰显现构成三维曲面的密集三角形或四边形多边形边",
+          "常呈半透明透视状态，能同时看穿物体前后重叠的棱线",
+          "线宽均匀锐利，多见黑底荧光绿白线条或白底精细黑线"
+        ],
+        "near": [
+          {
+            "id": "W0082",
+            "diff": "建筑线稿强调正投影或透视工程比例、遮挡消隐与线宽主次层级；线框艺术突出计算机三维网格的密集三角或四边面拓扑骨架"
+          },
+          {
+            "id": "W0473",
+            "diff": "合成波固定配有深紫夜空、条纹缺口橙粉落日与霓虹地平线网格；线框艺术泛指任何剥除实体表面的纯网格镂空三维造型"
+          }
+        ],
+        "from": "1960—1980年代随早期 CAD、矢量显示器与三维计算机图形学兴起",
+        "aliases": [
+          "网格线框图",
+          "Wire-frame rendering"
+        ],
+        "en": "Wireframe art",
+        "sources": [
+          {
+            "title": "Wikipedia：Wire-frame model",
+            "url": "https://en.wikipedia.org/wiki/Wire-frame_model",
+            "says": "三维计算机图形学中仅通过连接顶点的直线或曲线来展示物体几何骨架与表面交界棱边的视觉表示形式，源于物理金属丝模型"
+          },
+          {
+            "title": "Blender 5.3 Manual：Wireframe Modifier",
+            "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/wireframe.html",
+            "says": "说明将三维网格面片转化为仅保留边缘框架线条的建模与渲染处理方式"
+          },
+          {
+            "title": "Three.js Docs：WireframeGeometry",
+            "url": "https://threejs.org/docs/#api/en/geometries/WireframeGeometry",
+            "says": "阐述提取三维几何体全部网格边线用于渲染透视纯线框模型的图形接口规范"
+          }
+        ],
+        "sourceKey": "G3904/线框艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "67bb092ef8c543fa6e5f0c0f6e9eb061e3d1d5e9f362f4345da2107327a9c08d",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
+    },
+    "G3904/程序化纹理": {
+      "id": "W0536",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0536",
+        "name": "程序化纹理",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0536",
+        "name": "程序化纹理",
+        "sub": "K02",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "1980年代起随三维实体贴图（Solid texturing）与着色器管线发展成熟",
+        "aliases": [
+          "程序贴图",
+          "过程纹理",
+          "Solid texture"
+        ],
+        "en": "Procedural texture",
+        "sources": [
+          {
+            "title": "Wikipedia：Procedural texture",
+            "url": "https://en.wikipedia.org/wiki/Procedural_texture",
+            "says": "计算机图形学中用数学算法而非位图文件实时生成的表面贴图技术，常用来制作无限分辨率的木纹、大理石、岩石与砖墙材质"
+          },
+          {
+            "title": "Blender 5.3 Manual：Texture Nodes",
+            "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/index.html",
+            "says": "列出噪声、沃罗诺伊、波纹、砖块等三维着色器节点，说明程序化纹理用于驱动三维物体材质表面凹凸、颜色与粗糙度"
+          }
+        ],
+        "dest": "06",
+        "why": "程序化纹理指的是在三维建模与材质管线中用数学节点函数替代静态位图文件来生成表面贴图（如无缝大理石、木纹、混凝土、砖块）的底层制作技术，而非一种独立的静止艺术风格——遮住名字看渲染成品，完全看不出统一的画法（它可以是写实石材，也可以是卡通波点）。按本库“建模、材质贴图与空间怎么做归三维与空间”的边界，归入「三维与空间」。",
+        "sourceKey": "G3904/程序化纹理",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审8词(4独立+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "ce3163ac1ae5c086c09404f7f350dd7c049821e76efedfc9b4a7e6acf7ef61fa",
+      "batch": 39,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T01:59:50"
     }
   }
 }
