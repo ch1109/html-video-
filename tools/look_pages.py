@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -22,7 +23,10 @@ TEXTS = {"enName": 60, "definition": 200, "fitLimit": 120, "whyItWorks": 400, "g
 LISTS = {"fitTasks": (6, 40), "howToMake": (8, 200), "commonPitfalls": (8, 160)}
 CASE = {"title": 40, "shortTitle": 12, "topicTag": 12, "storyNote": 240, "highlights": 60, "variantLabel": 12, "diffSummary": 120}
 COMPARE = {"title": 20, "subtitle": 40, "fixedNote": 200, "commonPoint": 200}
-FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", "views", "camera", "story", *TEXTS, *LISTS}
+SYNC_MODES = ("independent", "same_start", "same_timeline", "anchor")
+FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", "views", "camera", "story", "layoutCompare", "gradeNotes", "interactive", "templateMeta", *TEXTS, *LISTS}
+GRADE_ZONES = ("skin", "shadow", "highlight", "accent")
+INTERACT_STATES = ("idle", "dragging", "hover", "dropped", "cancelled", "error")
 # 机位示意画哪一种。只说明谁在动，不代表实测轨迹
 CAMERAS = {"orbit": "机位绕着主体走", "push": "机位往前靠", "pull": "机位往后退", "truck": "机位平着移", "pan": "机位不动，镜头转向", "zoom": "机位不动，焦距在变", "focus": "机位不动，焦点在变", "static": "机位不动，动的是主体"}
 # 写了等于没写的定义
@@ -144,6 +148,123 @@ def _story(raw: dict[str, Any]) -> dict[str, Any]:
     return {"topic": _str(raw.get("topic"), "题目", 40), "facts": [{"id": k, "text": t} for k, t in facts.items()], "versions": rows}
 
 
+def _coord(v: Any, name: str) -> float:
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or not 0 <= float(v) <= 100:
+        raise _bad(f"{name}须为 0 到 100 之间的有效百分比数字")
+    return float(v)
+
+
+def _layout_compare(raw: Any) -> dict[str, Any]:
+    """T02 版式对照：同一份内容配至少两种真实排法及各自视线顺序坐标。"""
+    if not isinstance(raw, dict):
+        raise _bad("layoutCompare 须为对象")
+    content_raw, modes_raw = raw.get("content"), raw.get("modes")
+    if not isinstance(content_raw, dict):
+        raise _bad("layoutCompare.content 须为对象")
+    if not isinstance(modes_raw, list) or len(modes_raw) < 2:
+        raise _bad("layoutCompare.modes 至少需要 2 种排法")
+    items = []
+    for it in (content_raw.get("items") or [])[:6]:
+        if not isinstance(it, dict):
+            raise _bad("layoutCompare.content.items 项须为对象")
+        items.append({"label": _str(it.get("label"), "条目名", 24), "value": _str(it.get("value"), "条目值", 32)})
+    content = {
+        **{k: _str(content_raw.get(k), f"版式内容 {k}", n) for k, n in (("eyebrow", 40), ("title", 40), ("longTitle", 120), ("lead", 160), ("stat", 24), ("statLabel", 32), ("imageNote", 80)) if content_raw.get(k)},
+        **({"items": items} if items else {}),
+    }
+    if not content.get("title") or not content.get("longTitle"):
+        raise _bad("layoutCompare.content 须包含 title 与 longTitle")
+    modes, seen_ids = [], set()
+    for m in modes_raw[:4]:
+        if not isinstance(m, dict) or not KEY.fullmatch(str(m.get("id") or "")):
+            raise _bad("layoutCompare.modes 每项要有英文小写编号 id")
+        if m["id"] in seen_ids:
+            raise _bad(f"layoutCompare.modes 编号重复：{m['id']}")
+        seen_ids.add(m["id"])
+        order = []
+        for s in (m.get("order") or [])[:8]:
+            if not isinstance(s, dict) or isinstance(s.get("step"), bool) or not isinstance(s.get("step"), int) or s["step"] < 1:
+                raise _bad(f"排法 {m['id']} 的视线顺序 step 须为正整数")
+            order.append({"step": s["step"], "label": _str(s.get("label"), "视线节点", 20), "x": _coord(s.get("x"), "视线 x"), "y": _coord(s.get("y"), "视线 y")})
+        modes.append({"id": m["id"], "name": _str(m.get("name"), "排法名", 24), "hint": _str(m.get("hint"), "排法说明", 100), "order": order})
+    return {"content": content, "modes": modes}
+
+
+def _grade_notes(raw: Any) -> dict[str, Any]:
+    """T05 调色前后观测说明。"""
+    if not isinstance(raw, dict):
+        raise _bad("gradeNotes 须为对象")
+    checks_raw = raw.get("checks")
+    if not isinstance(checks_raw, list) or not checks_raw:
+        raise _bad("gradeNotes.checks 至少需要 1 项观测")
+    checks = []
+    for c in checks_raw[:8]:
+        if not isinstance(c, dict) or c.get("zone") not in GRADE_ZONES:
+            raise _bad(f"gradeNotes.checks 的 zone 只认：{'、'.join(GRADE_ZONES)}")
+        checks.append({
+            "zone": c["zone"],
+            "label": _str(c.get("label"), "观测部位", 24),
+            "before": _str(c.get("before"), "调色前说明", 120),
+            "after": _str(c.get("after"), "调色后说明", 120),
+        })
+    return {"summary": _str(raw.get("summary"), "调色总述", 200), "checks": checks}
+
+
+def _interactive(raw: Any) -> dict[str, Any]:
+    """T11 交互沙盒配置（拖放吸附等）。"""
+    if not isinstance(raw, dict):
+        raise _bad("interactive 须为对象")
+    items_raw, zones_raw, states_raw = raw.get("items"), raw.get("zones"), raw.get("states")
+    if not isinstance(items_raw, list) or not items_raw or not isinstance(zones_raw, list) or not zones_raw:
+        raise _bad("interactive 须包含非空 items 与 zones")
+    states = list(states_raw) if isinstance(states_raw, list) and states_raw else list(INTERACT_STATES)
+    if bad_states := [s for s in states if s not in INTERACT_STATES]:
+        raise _bad(f"interactive.states 含未知状态：{'、'.join(map(str, bad_states))}")
+    items, item_ids = [], set()
+    for it in items_raw[:8]:
+        if not isinstance(it, dict) or not KEY.fullmatch(str(it.get("id") or "")) or it["id"] in item_ids:
+            raise _bad("interactive.items 每项要有唯一英文小写编号 id")
+        item_ids.add(it["id"])
+        items.append({"id": it["id"], "label": _str(it.get("label"), "拖动物件名", 24), "group": _str(it.get("group"), "分组", 24)})
+    zones, zone_ids = [], set()
+    for z in zones_raw[:8]:
+        if not isinstance(z, dict) or not KEY.fullmatch(str(z.get("id") or "")) or z["id"] in zone_ids:
+            raise _bad("interactive.zones 每项要有唯一英文小写编号 id")
+        zone_ids.add(z["id"])
+        zones.append({"id": z["id"], "label": _str(z.get("label"), "目标区名", 24), "accept": _str(z.get("accept"), "接收分组", 24), "x": _coord(z.get("x"), "目标区 x"), "y": _coord(z.get("y"), "目标区 y")})
+    return {
+        "kind": _str(raw.get("kind") or "drag-snap", "交互类型", 40),
+        "title": _str(raw.get("title"), "交互标题", 40),
+        "guide": _str(raw.get("guide"), "操作指引", 160),
+        "items": items, "zones": zones, "states": states,
+    }
+
+
+def _template_meta(raw: Any) -> dict[str, Any]:
+    """T12 模板试换元数据：可替换槽位、锁定项、依赖与输出边界。"""
+    if not isinstance(raw, dict):
+        raise _bad("templateMeta 须为对象")
+    slots_raw = raw.get("slots")
+    if not isinstance(slots_raw, list) or not slots_raw:
+        raise _bad("templateMeta.slots 至少需要 1 个槽位")
+    slots = []
+    for s in slots_raw[:16]:
+        if not isinstance(s, dict) or not str(s.get("key") or "").strip():
+            raise _bad("templateMeta.slots 每项要有 key")
+        slots.append({
+            "key": _str(s.get("key"), "槽位 key", 40),
+            "label": _str(s.get("label"), "槽位名", 24),
+            "effect": _str(s.get("effect"), "影响范围", 100),
+            "example": _str(s.get("example"), "示例值", 80),
+        })
+    return {
+        "slots": slots,
+        "locked": [_str(x, "锁定项", 120) for x in (raw.get("locked") or [])[:10]],
+        "deps": [_str(x, "依赖项", 120) for x in (raw.get("deps") or [])[:10]],
+        "outputNote": _str(raw.get("outputNote"), "输出边界说明", 200),
+    }
+
+
 def _views(raw: dict[str, Any], ids: list[str]) -> dict[str, Any]:
     """另外能从哪些角度看，每个角度先看哪个画面、哪一段、注意什么。"""
     from tools import look_views
@@ -152,6 +273,27 @@ def _views(raw: dict[str, Any], ids: list[str]) -> dict[str, Any]:
         if k not in look_views.TYPES or x.get("case") and x["case"] not in ids:
             raise _bad(f"角度 {k} 写错了，或者指向的画面不存在")
         out[k] = {"case": x.get("case") or "", **({"seg": int(x["seg"])} if x.get("seg") is not None else {}), "line": _str(x.get("line"), "这个角度看什么", 80)}
+    return out
+
+
+def _finite_nonneg(v: Any) -> bool:
+    return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v) and v >= 0
+
+
+def _clean_anchors(raw: Any, cid: str, pic_a: dict[str, Any], pic_b: dict[str, Any]) -> dict[str, float]:
+    """校验对照台双路锚点秒数，排除 bool、负数与超出已知视频时长的值。"""
+    if not isinstance(raw, dict) or set(raw) != {"a", "b"}:
+        raise _bad(f"对照 {cid} 的 anchors 必须包含且仅包含 a、b 两个秒数字段")
+    out: dict[str, float] = {}
+    for key, pic in (("a", pic_a), ("b", pic_b)):
+        val = raw[key]
+        if not _finite_nonneg(val):
+            raise _bad(f"对照 {cid} 的锚点 {key} 必须是非负有效数字")
+        fval = float(val)
+        dur = (pic or {}).get("duration")
+        if not isinstance(dur, bool) and isinstance(dur, (int, float)) and math.isfinite(dur) and dur > 0 and fval > float(dur):
+            raise _bad(f"对照 {cid} 的锚点 {key}={fval:g} 超出视频时长 {float(dur):g} 秒")
+        out[key] = fval
     return out
 
 
@@ -182,8 +324,18 @@ def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
         size = {(pics[i].get("width"), pics[i].get("height")) for i in near}
         if c.get("aligned") and (len(size) != 1 or any(pics[i]["mediaType"] != "image" for i in near)):
             raise _bad(f"对照 {c['id']} 说是像素对齐，但几张图尺寸不同")
-        rows.append({"id": c["id"], **{k: _str(c.get(k), f"对照的 {k}", n) for k, n in COMPARE.items() if c.get(k)}, "defaultA": c["defaultA"], "defaultB": c["defaultB"], "aligned": bool(c.get("aligned")),
-                     "diffPoints": [_str(x, "差异", 120) for x in (c.get("diffPoints") or [])[:4]], "candidatesB": c.get("candidatesB") or [c["defaultB"]]})
+        row = {"id": c["id"], **{k: _str(c.get(k), f"对照的 {k}", n) for k, n in COMPARE.items() if c.get(k)}, "defaultA": c["defaultA"], "defaultB": c["defaultB"], "aligned": bool(c.get("aligned")),
+               "diffPoints": [_str(x, "差异", 120) for x in (c.get("diffPoints") or [])[:4]], "candidatesB": c.get("candidatesB") or [c["defaultB"]]}
+        if "syncMode" in c and c.get("syncMode") is not None:
+            mode = c.get("syncMode")
+            if mode not in SYNC_MODES:
+                raise _bad(f"对照 {c['id']} 的 syncMode 只认：{'、'.join(SYNC_MODES)}")
+            row["syncMode"] = mode
+        if "anchors" in c and c.get("anchors") is not None:
+            row["anchors"] = _clean_anchors(c.get("anchors"), c["id"], pics[c["defaultA"]], pics[c["defaultB"]])
+        if row.get("syncMode") == "anchor" and "anchors" not in row:
+            raise _bad(f"对照 {c['id']} 使用 anchor 模式，必须提供 anchors（a、b 秒数）")
+        rows.append(row)
     if rows:
         out["comparisons"] = rows
     if lab := raw.get("soundLab"):
@@ -207,6 +359,14 @@ def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
         out["story"] = _story(x)
     if x := raw.get("views"):
         out["views"] = _views(x, ids)
+    if x := raw.get("layoutCompare"):
+        out["layoutCompare"] = _layout_compare(x)
+    if x := raw.get("gradeNotes"):
+        out["gradeNotes"] = _grade_notes(x)
+    if x := raw.get("interactive"):
+        out["interactive"] = _interactive(x)
+    if x := raw.get("templateMeta"):
+        out["templateMeta"] = _template_meta(x)
     return {**out, **{k: raw[k] for k in ("by", "at", "sourceKey") if raw.get(k)}}
 
 
@@ -322,10 +482,11 @@ def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, A
 
 
 def _picture(root: Path, aid: str) -> dict[str, Any] | None:
-    """代表这一条的一张画面：样片、示例，都没有才用示意。"""
+    """代表这一条的一张画面：样片、示例（前后对照优先展示处理后），都没有才用示意。"""
     if m := _media(root, f"sample:{aid}"):
         return m
-    x = next((x for x in media.view(root, aid) if not x["missing"] and x["type"] != "audio"), None)
+    rows = [x for x in media.view(root, aid) if not x["missing"] and x["type"] != "audio"]
+    x = next((x for x in rows if x.get("role") == "after"), rows[0] if rows else None)
     return _file(aid, x) if x else _media(root, f"sketch:{aid}")
 
 
@@ -337,7 +498,7 @@ def near(root: Path, a: dict[str, Any], used: set[str], count: int = 4) -> list[
     order = [r["id"] for r in rec.similar(root, a["id"], count=24) if r["id"] in where]
     order.sort(key=lambda i: where[i]["sub"] != me["sub"])
     if me["lib"]:
-        order += [i for i, p in where.items() if i not in order and p["sub"] == me["sub"]]
+        order += sorted((i for i, p in where.items() if i not in order), key=lambda i: (where[i]["sub"] != me["sub"], i))
     for i in order:
         if len(out) >= count:
             break
@@ -423,6 +584,7 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, 
         "cases": cases, "variants": variants, "nearStyles": close, "comparisons": compare,
         "soundLab": lab, "text": None if cases else words(a, spec, (libs.get(place["lib"]) or {}).get("detail") or {}),
         "slots": slots.of(root, aid), "views": p.get("views") or {}, "story": p.get("story"), "camera": {**p["camera"], "name": CAMERAS[p["camera"]["kind"]]} if p.get("camera") else None,
+        "layoutCompare": p.get("layoutCompare"), "gradeNotes": p.get("gradeNotes"), "interactive": p.get("interactive"), "templateMeta": p.get("templateMeta"),
     }
     out["view"] = views.resolve(root, a, out, lib.samples(root).get(aid), view=view, entry=entry)
     need = {"definition": "一句话定义", "coreTraits": "看得出的特点", "whyItWorks": "为什么有效", "howToMake": "怎么做", "commonPitfalls": "常见失败"}
