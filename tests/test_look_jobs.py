@@ -28,6 +28,7 @@ def env(tmp_path):
         shutil.copy(ROOT / "library" / f, root / "library" / f)
     for f in ("ledger.json", "queue.json"):
         (root / "library/production" / f).unlink(missing_ok=True)
+    (root / "library/catalog/feel.txt").unlink(missing_ok=True)
     return root, work
 
 
@@ -364,12 +365,13 @@ def test_researched_words_go_in_and_come_out(env):
     root, _ = env
     t, out = term_task(env, "针管笔画", "银尖笔画")
     before = library(root)
+    was_rev = atlas.term(root, t["items"][0]["target"])["rev"]
     assert "清线风格" in (env[1] / "公共资料/图片风格词表.md").read_text("utf-8")
     deliver(out, 词条=[term_row(t), term_row(t, 1, 结论="别名", 归到="速写", 理由="测试用，当成同一种看待")])
     assert bad(env) == ""
     round_trip(env)
     w = atlas.term(root, t["items"][0]["target"])
-    assert (w["state"], w["rev"], w["axis"]) == ("own", 2, "medium") and w["checked"]["how"] == SAW and atlas.check(root) == []
+    assert (w["state"], w["rev"], w["axis"]) == ("own", was_rev + 1, "medium") and w["checked"]["how"] == SAW and atlas.check(root) == []
     assert atlas.term(root, t["items"][1]["target"])["state"] == "alias"
     back(env, before)
 
@@ -399,13 +401,20 @@ def test_marks_go_in_and_come_out(env):
 
 def test_pictures_are_only_ordered_for_researched_words(env):
     root, work = env
-    assert [i["name"] for i in jobs._picture_wants(root)] == ["清线风格"]  # 目前只有这一个考据过
-    t, out = term_task(env, "针管笔画")
+    before_wants = jobs._picture_wants(root)
+    all_terms = atlas.terms(root)
+    assert before_wants and all(all_terms[i["term"]]["state"] == "own" for i in before_wants)
+    assert "清线风格" in [i["name"] for i in before_wants]
+    raw_name = next(t["name"] for t in all_terms.values() if t["state"] == "raw")
+    assert raw_name not in [i["name"] for i in before_wants]
+    t, out = term_task(env, raw_name)
     deliver(out, 词条=[term_row(t)])
     intake.accept(root, work, "G1801", saw=SAW)
-    n = jobs.next_pictures(root, 2)
+    after_wants = jobs._picture_wants(root)
+    assert raw_name in [i["name"] for i in after_wants] and len(after_wants) == len(before_wants) + 1
+    n = jobs.next_pictures(root, len(after_wants))
     items = [i for x in intake.tasks(root, n) for i in x["items"]]
-    it = next(i for i in items if i["name"] == "针管笔画")
-    assert len(items) == 2 and "小车站" in it["files"][0]["prompt"] and "线宽从头到尾一致" in it["files"][0]["prompt"]
+    it = next(i for i in items if i["name"] == raw_name)
+    assert len(items) == len(after_wants) and "小车站" in it["files"][0]["prompt"] and "线宽从头到尾一致" in it["files"][0]["prompt"]
     text = next(p for p in intake.brief(root, work, n)[0].glob("任务.md")).read_text("utf-8")
     assert "看图特征" in text and "造型" in text

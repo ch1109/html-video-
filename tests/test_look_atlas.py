@@ -105,7 +105,8 @@ def test_old_picture_entries_count_as_a_medium():
 
 
 def test_unstudied_words_say_so_and_moved_words_are_refused():
-    r = atlas.rule(ROOT, wid("银尖笔画"))
+    raw_id = next(i for i, t in atlas.terms(ROOT).items() if t["state"] == "raw")
+    r = atlas.rule(ROOT, raw_id)
     assert "还没有写过说明" in r["items"][0]["keep"] and r["basis"].startswith("只有名称")
     assert "不用排线" in atlas.rule(ROOT, wid("清线风格"))["items"][0]["keep"]
     assert atlas.rule(ROOT, wid("蓝晒摄影"))["name"] == "蓝晒"  # 别名换成本名
@@ -123,10 +124,11 @@ def test_context_carries_the_words(root):
 
 def test_a_studied_word_becomes_a_new_version_and_old_works_keep_theirs(root):
     i = wid("针管笔画")
+    was = atlas.term(root, i)["rev"]
     first = atlas.rule(root, i)["items"][0]["keep"]
-    assert atlas.save(root, i, own("针管笔画"))["rev"] == 2
+    assert atlas.save(root, i, own("针管笔画"))["rev"] == was + 1
     assert "第一条看得见的特征" in atlas.rule(root, i)["items"][0]["keep"]
-    assert atlas.rule(root, i, 1)["items"][0]["keep"] == first
+    assert atlas.rule(root, i, was)["items"][0]["keep"] == first
     assert atlas.check(root) == []
 
 
@@ -176,6 +178,7 @@ def test_plain_questions_are_written_down_before_the_research():
 # ---------------------------------------------------------------- 特征、组合配图、接口
 
 def test_marks_and_pictures_can_be_added_and_taken_back(root):
+    (root / "library/catalog/feel.txt").unlink(missing_ok=True)
     before = {f: f.read_bytes() for f in (root / "library").rglob("*") if f.is_file() and f.parent.name in ("atlas", "catalog")}
     traits.mark(root, "S037", {"shape": "real"})
     atlas.link(root, wid("针管笔画"), "S037", "demo", "测试用")
