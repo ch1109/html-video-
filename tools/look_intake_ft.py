@@ -56,7 +56,7 @@ MAX_ASSET = {"image": 40_000_000, "video": 400_000_000, "audio": 80_000_000}
 
 # 路径与编号规则
 F_TASK_RE = re.compile(r"^F(\d{2})-([1-5])$")
-T_TASK_RE = re.compile(r"^(?:T(\d{2})-\d+|P-\d+|M4(?:-\d+)?|A01-\d+)$")
+T_TASK_RE = re.compile(r"^(?:T(\d{2})-[a-z0-9-]+|P-[a-z0-9-]+|M4(?:-[a-z0-9-]+)?|A01-[a-z0-9-]+)$", re.I)
 ASSET_NAME_RE = re.compile(r"^[A-Z]\d{2}-\d+-\d{2}-[a-z0-9-]+\.[a-z0-9]+$")
 URL_RE = re.compile(r"^https?://[^\s<>\"…]+$")
 VAR_RE = re.compile(r"【[^【】\s][^【】]*】")
@@ -102,7 +102,7 @@ MEDIA_ROLE_ZH = {v: k for k, v in media.ROLES.items()} | {
 }
 PAIR_HINTS = ("处理前", "处理后", "before", "after", "前后", "对照", "调色前", "调色后", "原图")
 
-KINDS = ("research", "terms", "classify", "blind", "story", "cut_camera", "page", "asset", "layout_compare")
+KINDS = ("research", "terms", "classify", "blind", "story", "cut_camera", "page", "asset", "layout_compare", "grade_notes", "template_meta", "works")
 
 
 # ---------------------------------------------------------------- 通用工具与安全检查
@@ -292,6 +292,13 @@ def infer_kind(folder: Path, task_hint: str = "") -> str:
         return "page"
     if task_hint.startswith("T02"):
         return "layout_compare"
+    th_low = task_hint.lower()
+    if th_low.startswith("t05-notes"):
+        return "grade_notes"
+    if th_low.startswith("t12-meta"):
+        return "template_meta"
+    if th_low.startswith("t08-"):
+        return "works"
 
     if (folder / "研究.json").is_file():
         return "research"
@@ -304,6 +311,8 @@ def infer_kind(folder: Path, task_hint: str = "") -> str:
     if (folder / "条目.json").is_file():
         d, _ = _read_json_file(folder, "条目.json")
         if d:
+            if isinstance(d.get("作品"), list):
+                return "works"
             rows = d.get("条目")
             if isinstance(rows, list) and rows and isinstance(rows[0], dict):
                 r0 = rows[0]
@@ -315,6 +324,10 @@ def infer_kind(folder: Path, task_hint: str = "") -> str:
                     return "page"
                 if "layoutCompare" in r0:
                     return "layout_compare"
+                if "gradeNotes" in r0 and "文件" not in r0:
+                    return "grade_notes"
+                if "templateMeta" in r0:
+                    return "template_meta"
                 if "文件" in r0 or "来源和许可" in r0 or "必须看得到" in r0:
                     return "asset"
     return ""
@@ -2347,7 +2360,18 @@ def scan_asset(root: Path, folder: Path, *, task_id: str = "") -> dict[str, Any]
             except LookError as e:
                 ibad.append(f"interactive 校验失败：{e.message}")
 
-        parsed.append({"id": aid, "bad": ibad, "files": checked_files, "raw": row, **({"interactive": inter_obj} if inter_obj is not None else {})})
+        gn_obj = None
+        if row.get("gradeNotes") is not None:
+            try:
+                gn_obj = pages._grade_notes(row["gradeNotes"])
+            except LookError as e:
+                ibad.append(f"gradeNotes 校验失败：{e.message}")
+
+        parsed.append({
+            "id": aid, "bad": ibad, "files": checked_files, "raw": row,
+            **({"interactive": inter_obj} if inter_obj is not None else {}),
+            **({"gradeNotes": gn_obj} if gn_obj is not None else {}),
+        })
         if ibad:
             bad.append(f"{aid or f'第{idx}条'}：{'；'.join(ibad)}")
 
@@ -2380,8 +2404,9 @@ def import_asset(root: Path, folder: Path, *, task_id: str = "") -> list[dict[st
 
         media_dir_rel = f"library/media/{aid}"
         inter_obj = item.get("interactive")
+        gn_obj = item.get("gradeNotes")
         page_rel = f"library/pages/{aid}.json"
-        track_rels = [media_dir_rel, *([page_rel] if inter_obj is not None else [])]
+        track_rels = [media_dir_rel, *([page_rel] if (inter_obj is not None or gn_obj is not None) else [])]
         lic = item["raw"].get("来源和许可")
         lic_str = f"{lic.get('来源', '')} / {lic.get('许可', '')}" if isinstance(lic, dict) else str(lic or "")
         src_kind = "own" if "原创" in lic_str else "ai"
@@ -2410,9 +2435,14 @@ def import_asset(root: Path, folder: Path, *, task_id: str = "") -> list[dict[st
                         },
                     )
                     added += 1
-            if inter_obj is not None:
+            if inter_obj is not None or gn_obj is not None:
                 cur = pages.load(root, aid)
-                merged = {**(cur or {"v": 1, "id": aid}), "interactive": inter_obj}
+                patch: dict[str, Any] = {}
+                if inter_obj is not None:
+                    patch["interactive"] = inter_obj
+                if gn_obj is not None:
+                    patch["gradeNotes"] = gn_obj
+                merged = {**(cur or {"v": 1, "id": aid}), **patch}
                 cleaned = pages.clean(root, merged)
                 cleaned["by"] = (cur or {}).get("by") or "ft-intake"
                 cleaned["at"] = lib.now()
@@ -2516,6 +2546,364 @@ def import_layout_compare(root: Path, folder: Path, *, task_id: str = "") -> lis
     return results
 
 
+# ---------------------------------------------------------------- 6D. T05 调色观测说明（gradeNotes）
+
+def scan_grade_notes(root: Path, folder: Path, *, task_id: str = "") -> dict[str, Any]:
+    """校验 T05-notes 调色观测说明：复用 pages._grade_notes 并检查文本安全。"""
+    bad = _check_done_marker(folder)
+    warn: list[str] = []
+
+    d, err = _read_json_file(folder, "条目.json")
+    if err or d is None:
+        bad.append(err or "无法读取 条目.json")
+        return {"kind": "grade_notes", "task": task_id, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    tid = task_id or str(d.get("任务") or "").strip()
+    tb, tw = _check_text_safety(d)
+    bad += tb
+    warn += tw
+
+    rows = d.get("条目")
+    if not isinstance(rows, list) or not rows:
+        bad.append("条目.json 里缺少非空「条目」列表")
+        return {"kind": "grade_notes", "task": tid, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    all_ids = set(lib.all_ids(root))
+    parsed: list[dict[str, Any]] = []
+    for idx, row in enumerate(rows, 1):
+        ibad: list[str] = []
+        if not isinstance(row, dict):
+            bad.append(f"第 {idx} 条格式不对")
+            continue
+        aid = str(row.get("编号") or "").strip()
+        if not aid or aid not in all_ids:
+            ibad.append(f"编号不在仓库中：{aid or '空'}")
+        raw_gn = row.get("gradeNotes")
+        cleaned_gn = None
+        if not raw_gn:
+            ibad.append("缺少 gradeNotes 字段")
+        else:
+            try:
+                cleaned_gn = pages._grade_notes(raw_gn)
+            except LookError as e:
+                ibad.append(f"gradeNotes 校验失败：{e.message}")
+        parsed.append({"id": aid, "bad": ibad, "gradeNotes": cleaned_gn})
+        if ibad:
+            bad.append(f"{aid or f'第{idx}条'}：{'；'.join(ibad)}")
+
+    return {"kind": "grade_notes", "task": tid, "ok": not bad, "bad": bad, "warn": warn, "items": parsed}
+
+
+def import_grade_notes(root: Path, folder: Path, *, task_id: str = "") -> list[dict[str, Any]]:
+    """幂等增量合并 gradeNotes 到 library/pages/<id>.json（保留既有字段不覆盖，支持 rollback）。"""
+    res = scan_grade_notes(root, folder, task_id=task_id)
+    if not res["ok"]:
+        raise LookError("NOT_READY", f"调色观测校验未通过：{'；'.join(res['bad'])}")
+    tid = res["task"] or "T05-notes"
+    led = load_ledger(root)
+    results: list[dict[str, Any]] = []
+    for item in res["items"]:
+        aid, gn = item["id"], item["gradeNotes"]
+        key = f"{tid}/{aid}"
+        digest = _digest({"gradeNotes": gn})
+        if old := led["items"].get(key):
+            if old.get("digest") == digest:
+                results.append({"id": aid, "key": key, "done": True, "same": True, "why": "与已导入内容一致，已跳过"})
+                continue
+            results.append({"id": aid, "key": key, "done": False, "same": False, "why": "已导入过不同版本，请先 rollback"})
+            continue
+
+        rel = f"library/pages/{aid}.json"
+
+        def _do() -> None:
+            cur = pages.load(root, aid)
+            merged = {**(cur or {"v": 1, "id": aid}), "gradeNotes": gn}
+            cleaned = pages.clean(root, merged)
+            cleaned["by"] = (cur or {}).get("by") or "ft-intake"
+            cleaned["at"] = lib.now()
+            _atomic_write_text(Path(root) / rel, json.dumps(cleaned, ensure_ascii=False, indent=1) + "\n")
+
+        with lib.lock(root):
+            _, files = _track_write(root, tid, [rel], _do)
+            led["items"][key] = {"task": tid, "kind": "grade_notes", "id": aid, "digest": digest, "files": files, "at": lib.now()}
+            led["tasks"][tid] = {"state": "accepted", "kind": "grade_notes", "at": lib.now()}
+            _save_ledger(root, led)
+        results.append({"id": aid, "key": key, "done": True, "same": False, "why": ""})
+    return results
+
+
+# ---------------------------------------------------------------- 6E. T12 模板元数据（templateMeta）
+
+def scan_template_meta(root: Path, folder: Path, *, task_id: str = "") -> dict[str, Any]:
+    """校验 T12-meta 模板元数据：目标须有 live 样片且 slots[].key 真实存在于 sample.params 且无重复。"""
+    bad = _check_done_marker(folder)
+    warn: list[str] = []
+
+    d, err = _read_json_file(folder, "条目.json")
+    if err or d is None:
+        bad.append(err or "无法读取 条目.json")
+        return {"kind": "template_meta", "task": task_id, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    tid = task_id or str(d.get("任务") or "").strip()
+    tb, tw = _check_text_safety(d)
+    bad += tb
+    warn += tw
+
+    rows = d.get("条目")
+    if not isinstance(rows, list) or not rows:
+        bad.append("条目.json 里缺少非空「条目」列表")
+        return {"kind": "template_meta", "task": tid, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    all_ids = set(lib.all_ids(root))
+    smp_map = lib.samples(root)
+    parsed: list[dict[str, Any]] = []
+    for idx, row in enumerate(rows, 1):
+        ibad: list[str] = []
+        if not isinstance(row, dict):
+            bad.append(f"第 {idx} 条格式不对")
+            continue
+        aid = str(row.get("编号") or "").strip()
+        if not aid or aid not in all_ids:
+            ibad.append(f"编号不在仓库中：{aid or '空'}")
+        sample = smp_map.get(aid)
+        if aid in all_ids and not sample:
+            ibad.append(f"{aid} 没有对应的 live 样片")
+        raw_tm = row.get("templateMeta")
+        cleaned_tm = None
+        if not raw_tm:
+            ibad.append("缺少 templateMeta 字段")
+        else:
+            try:
+                cleaned_tm = pages._template_meta(raw_tm)
+                if sample:
+                    param_keys = {str(p.get("key") or "") for p in (sample.get("params") or [])}
+                    seen_keys: set[str] = set()
+                    for s in cleaned_tm["slots"]:
+                        sk = s["key"]
+                        if sk in seen_keys:
+                            ibad.append(f"slots[].key 重复：{sk}")
+                        elif sk not in param_keys:
+                            ibad.append(f"slots[].key 不在样片 params 中：{sk}")
+                        seen_keys.add(sk)
+            except LookError as e:
+                ibad.append(f"templateMeta 校验失败：{e.message}")
+        parsed.append({"id": aid, "bad": ibad, "templateMeta": cleaned_tm})
+        if ibad:
+            bad.append(f"{aid or f'第{idx}条'}：{'；'.join(ibad)}")
+
+    return {"kind": "template_meta", "task": tid, "ok": not bad, "bad": bad, "warn": warn, "items": parsed}
+
+
+def import_template_meta(root: Path, folder: Path, *, task_id: str = "") -> list[dict[str, Any]]:
+    """幂等增量合并 templateMeta 到 library/pages/<id>.json（保留既有字段不覆盖，支持 rollback）。"""
+    res = scan_template_meta(root, folder, task_id=task_id)
+    if not res["ok"]:
+        raise LookError("NOT_READY", f"模板元数据校验未通过：{'；'.join(res['bad'])}")
+    tid = res["task"] or "T12-meta"
+    led = load_ledger(root)
+    results: list[dict[str, Any]] = []
+    for item in res["items"]:
+        aid, tm = item["id"], item["templateMeta"]
+        key = f"{tid}/{aid}"
+        digest = _digest({"templateMeta": tm})
+        if old := led["items"].get(key):
+            if old.get("digest") == digest:
+                results.append({"id": aid, "key": key, "done": True, "same": True, "why": "与已导入内容一致，已跳过"})
+                continue
+            results.append({"id": aid, "key": key, "done": False, "same": False, "why": "已导入过不同版本，请先 rollback"})
+            continue
+
+        rel = f"library/pages/{aid}.json"
+
+        def _do() -> None:
+            cur = pages.load(root, aid)
+            merged = {**(cur or {"v": 1, "id": aid}), "templateMeta": tm}
+            cleaned = pages.clean(root, merged)
+            cleaned["by"] = (cur or {}).get("by") or "ft-intake"
+            cleaned["at"] = lib.now()
+            _atomic_write_text(Path(root) / rel, json.dumps(cleaned, ensure_ascii=False, indent=1) + "\n")
+
+        with lib.lock(root):
+            _, files = _track_write(root, tid, [rel], _do)
+            led["items"][key] = {"task": tid, "kind": "template_meta", "id": aid, "digest": digest, "files": files, "at": lib.now()}
+            led["tasks"][tid] = {"state": "accepted", "kind": "template_meta", "at": lib.now()}
+            _save_ledger(root, led)
+        results.append({"id": aid, "key": key, "done": True, "same": False, "why": ""})
+    return results
+
+
+# ---------------------------------------------------------------- 6F. T08 真实作品（works）
+
+def scan_works(root: Path, folder: Path, *, task_id: str = "") -> dict[str, Any]:
+    """校验 T08 真实作品中文交付包（对齐 T08-1/交付/条目.json），支持截图查重与 look_works.clean 校验。"""
+    from tools import look_works as works
+    bad = _check_done_marker(folder)
+    warn: list[str] = []
+
+    d, err = _read_json_file(folder, "条目.json")
+    if err or d is None:
+        bad.append(err or "无法读取 条目.json")
+        return {"kind": "works", "task": task_id, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    tid = task_id or str(d.get("任务") or "").strip()
+    tb, tw = _check_text_safety(d)
+    bad += tb
+    warn += tw
+
+    rows = d.get("作品")
+    if not isinstance(rows, list) or not rows:
+        bad.append("条目.json 里缺少非空「作品」列表")
+        return {"kind": "works", "task": tid, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    kind_map = {v: k for k, v in works.KINDS.items()}
+    seen_map = {v: k for k, v in works.SEEN.items()}
+    dim_map = {v: k for k, v in lib.DIMS.items()}
+    shot_shas: dict[str, str] = {}
+    parsed: list[dict[str, Any]] = []
+
+    for idx, row in enumerate(rows, 1):
+        ibad: list[str] = []
+        if not isinstance(row, dict):
+            bad.append(f"第 {idx} 件作品格式不对")
+            continue
+        title = str(row.get("片名") or "").strip()
+        url = str(row.get("链接") or "").strip()
+        if not title:
+            ibad.append("缺少片名")
+        if not URL_RE.fullmatch(url):
+            ibad.append(f"链接格式不合法：{url or '空'}")
+
+        raw_kinds = row.get("类型") or []
+        kinds: list[str] = []
+        if not isinstance(raw_kinds, list):
+            ibad.append("类型须为列表")
+        else:
+            for rk in raw_kinds:
+                if rk in works.KINDS:
+                    kinds.append(rk)
+                elif rk in kind_map:
+                    kinds.append(kind_map[rk])
+                else:
+                    ibad.append(f"不认识的作品类型：{rk}")
+
+        seen_raw = str(row.get("怎么看的") or "").strip()
+        seen = seen_raw if seen_raw in works.SEEN else seen_map.get(seen_raw, "")
+        if seen_raw and not seen:
+            ibad.append(f"不认识的观看方式：{seen_raw}")
+
+        heat_rows: list[dict[str, Any]] = []
+        for h in row.get("热度") or []:
+            if not isinstance(h, dict):
+                ibad.append("热度项须为对象")
+                continue
+            heat_rows.append({
+                "metric": h.get("指标"),
+                "value": h.get("数值"),
+                "at": h.get("看到的日期") or "",
+                "basis": h.get("在哪看到") or "",
+                "url": url,
+            })
+
+        clips: list[dict[str, Any]] = []
+        for cidx, c in enumerate(row.get("片段") or [], 1):
+            if not isinstance(c, dict):
+                ibad.append(f"第 {cidx} 段格式不对")
+                continue
+            dims: list[str] = []
+            for dm in c.get("维度") or []:
+                if dm in lib.DIMS:
+                    dims.append(dm)
+                elif dm in dim_map:
+                    dims.append(dim_map[dm])
+                else:
+                    ibad.append(f"第 {cidx} 段维度不认识：{dm}")
+            for sn in c.get("截图") or []:
+                sf, serr = _safe_file(folder, str(sn), 20_000_000)
+                if serr or sf is None:
+                    ibad.append(serr or f"缺少截图：{sn}")
+                    continue
+                sha = hashlib.sha256(sf.read_bytes()).hexdigest()
+                if prev := shot_shas.get(sha):
+                    ibad.append(f"截图重复（{sn} 与 {prev} 字节完全一致）")
+                else:
+                    shot_shas[sha] = str(sn)
+            clips.append({
+                "from": c.get("从"),
+                "to": c.get("到"),
+                "title": c.get("看哪里") or "",
+                "see": c.get("看到了什么") or "",
+                "why": c.get("为什么好") or "",
+                "how": c.get("怎么做") or "",
+                "refs": list(c.get("对应编号") or []),
+                "dims": dims,
+            })
+
+        work_raw: dict[str, Any] = {
+            "title": title,
+            "author": str(row.get("作者") or "").strip(),
+            "links": [{"url": url}] if url else [],
+            "kinds": kinds,
+            "published": str(row.get("发布日期") or "").strip(),
+            "seconds": row.get("片长秒"),
+            "seen": seen,
+            "access": "ok" if seen == "page" else "",
+            "say": str(row.get("讲了什么") or "").strip(),
+            "take": str(row.get("最值得学") or "").strip(),
+            "limits": str(row.get("不足") or "").strip(),
+            "tools": str(row.get("用了什么工具") or "").strip(),
+            "heat": heat_rows,
+            "clips": clips,
+            "sourceKey": f"{tid}/{idx:02d}",
+        }
+        cleaned = None
+        if not ibad:
+            try:
+                cleaned = works.clean(root, work_raw)
+                old, why = works.twin(root, cleaned)
+                if old:
+                    warn.append(f"{title[:20]} 与既有作品 {old['id']} 重复（{why}），导入时将合并")
+            except LookError as e:
+                ibad.append(e.message)
+
+        parsed.append({"id": title[:24] or f"work-{idx}", "bad": ibad, "raw": work_raw, "cleaned": cleaned, "index": idx})
+        if ibad:
+            bad.append(f"{title[:24] or f'第{idx}件'}：{'；'.join(ibad)}")
+
+    return {"kind": "works", "task": tid, "ok": not bad, "bad": bad, "warn": warn, "items": parsed}
+
+
+def import_works(root: Path, folder: Path, *, task_id: str = "") -> list[dict[str, Any]]:
+    """幂等导入 T08 真实作品到 library/works/WK-*.json（支持快照撤回）。"""
+    from tools import look_works as works
+    res = scan_works(root, folder, task_id=task_id)
+    if not res["ok"]:
+        raise LookError("NOT_READY", f"作品校验未通过：{'；'.join(res['bad'])}")
+    tid = res["task"] or "T08"
+    led = load_ledger(root)
+    results: list[dict[str, Any]] = []
+    for item in res["items"]:
+        idx = item["index"]
+        key = f"{tid}/w{idx:02d}"
+        digest = _digest(item["raw"])
+        if old := led["items"].get(key):
+            if old.get("digest") == digest:
+                results.append({"id": old.get("id") or key, "key": key, "done": True, "same": True, "why": "与已导入内容一致，已跳过"})
+                continue
+            results.append({"id": old.get("id") or key, "key": key, "done": False, "same": False, "why": "已导入过不同版本，请先 rollback"})
+            continue
+
+        def _do() -> dict[str, Any]:
+            return works.save(root, item["raw"], by="ft-intake")
+
+        with lib.lock(root):
+            saved, files = _track_write(root, tid, ["library/works"], _do)
+            led["items"][key] = {"task": tid, "kind": "works", "id": saved["id"], "digest": digest, "files": files, "at": lib.now()}
+            led["tasks"][tid] = {"state": "accepted", "kind": "works", "at": lib.now()}
+            _save_ledger(root, led)
+        results.append({"id": saved["id"], "key": key, "done": True, "same": False, "why": ""})
+    return results
+
+
 # ---------------------------------------------------------------- 统一入口与 CLI
 
 def scan(root: Path, work: Path, target: str, *, kind: str = "", field_id: str = "") -> dict[str, Any]:
@@ -2540,6 +2928,12 @@ def scan(root: Path, work: Path, target: str, *, kind: str = "", field_id: str =
         return scan_page(root, folder, task_id=task_hint)
     if k == "layout_compare":
         return scan_layout_compare(root, folder, task_id=task_hint)
+    if k == "grade_notes":
+        return scan_grade_notes(root, folder, task_id=task_hint)
+    if k == "template_meta":
+        return scan_template_meta(root, folder, task_id=task_hint)
+    if k == "works":
+        return scan_works(root, folder, task_id=task_hint)
     return scan_asset(root, folder, task_id=task_hint)
 
 
@@ -2565,6 +2959,12 @@ def accept(root: Path, work: Path, target: str, *, kind: str = "", field_id: str
         return import_page(root, folder, task_id=task_hint)
     if k == "layout_compare":
         return import_layout_compare(root, folder, task_id=task_hint)
+    if k == "grade_notes":
+        return import_grade_notes(root, folder, task_id=task_hint)
+    if k == "template_meta":
+        return import_template_meta(root, folder, task_id=task_hint)
+    if k == "works":
+        return import_works(root, folder, task_id=task_hint)
     return import_asset(root, folder, task_id=task_hint)
 
 
