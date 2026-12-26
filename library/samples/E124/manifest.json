@@ -1,0 +1,15 @@
+{
+  "id": "E124", "title": "文字弹性入场", "kind": "effect", "effect": true, "uses": ["E124"], "duration": 3.2, "poster": 2.4,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["DOM"],
+  "note": "整句一起落下，第 0.65 秒砸到底边，压扁后从中间往两边弹回，弹两下停稳。",
+  "params": [
+    {"key": "text", "label": "文字", "type": "text", "max": 28, "role": "title", "default": "好好吃饭"},
+    {"key": "amount", "label": "弹多高", "type": "number", "min": 0, "max": 1, "step": 0.05, "default": 0.55},
+    {"key": "seconds", "label": "落地到停稳（秒）", "type": "number", "min": 0.4, "max": 1.8, "step": 0.1, "default": 1.1},
+    {"key": "gap", "label": "相邻两个字差几秒", "type": "number", "min": 0, "max": 0.12, "step": 0.01, "default": 0.04},
+    {"key": "order", "label": "怎么落", "type": "choice", "options": {"整句": "整句一起落", "逐字": "一个字一个字落"}, "default": "整句"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#14392F"},
+    {"key": "ink", "label": "字的颜色", "type": "color", "default": "#F6EFDF"},
+    {"key": "accent", "label": "地面线颜色", "type": "color", "default": "#FF7A59"}
+  ]
+}
