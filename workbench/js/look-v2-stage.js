@@ -292,7 +292,7 @@ export function renderV2PrimaryStage(host, store, toast) {
     return;
   }
 
-  const own = Boolean(item.stageUrl && item.styleId === profile.id && store.live?.params?.length);
+  const own = Boolean(item.stageUrl && item.styleId === profile.id && (item.sample || store.live)?.params?.length);
   const activeSeg = item.segments?.find((s) => s.id === state.activeSegmentId) || null;
 
   if (own && state.stageMode === "live") {
@@ -304,7 +304,7 @@ export function renderV2PrimaryStage(host, store, toast) {
         <video class="lk2-video" src="${esc(item.videoUrl)}" poster="${esc(item.posterUrl || "")}" muted playsinline ${state.segmentLoop ? "" : "loop"} ${prefersReduced() ? "" : "autoplay"} preload="metadata"></video>
         <div class="lk2-stage-badges">
           <span class="lk2-badge">正在看：${esc(item.title)}</span>
-          <span class="lk2-badge lk2-badge-muted">${esc(item.durationLabel || "")} · 静音默认</span>
+          <span class="lk2-badge lk2-badge-muted">${esc([item.durationLabel, item.sourceLabel].filter(Boolean).join(" · "))}</span>
         </div>
       </div>
       <div class="lk2-stage-controls">
@@ -392,7 +392,7 @@ export function renderV2PrimaryStage(host, store, toast) {
 function filmStage(host, item) {
   host.innerHTML = `
     <div class="lk2-stage-frame lk2-film" data-film>
-      <button type="button" class="lk2-film-go"><strong>播放这一段</strong><span>${esc(clock(item.from))} 到 ${esc(clock(item.to))} · 从${esc(item.player?.site || "原网站")}加载</span></button>
+      <button type="button" class="lk2-film-go"><strong>播放这一段</strong><span>${esc(clock(item.from))} 到 ${esc(clock(item.to))} · 画面由${esc({ bilibili: "哔哩哔哩", youtube: "YouTube", vimeo: "Vimeo", tiktok: "TikTok", douyin: "抖音" }[item.player?.site] || "原网站")}提供，点了才连接</span></button>
     </div>
     <div class="lk2-stage-controls"><span class="lk2-meta-text">${esc(item.storyNote)}</span><a class="lk2-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">去原网站看</a></div>`;
   const go = host.querySelector(".lk2-film-go");
@@ -409,7 +409,9 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStar
 
 /** 换成自己的内容：参数来自样片清单，画面实时重算。改过的设置会一起写进作品。 */
 function renderLive(host, store, toast, item) {
-  const { state, live, profile } = store;
+  const { state, profile } = store, live = item.sample || store.live, main = !item.sample;
+  // 同一条的第二个样片有自己的可调项，只用来看；写进作品的始终是第一个的设置
+  const mine = main ? state : (state.other ||= {});
   const aspects = item.availableAspects;
   if (!aspects.includes(state.viewingAspect)) state.viewingAspect = aspects[0];
   host.innerHTML = `
@@ -423,15 +425,15 @@ function renderLive(host, store, toast, item) {
       </div>
     </div>`;
   const $ = (s) => host.querySelector(s);
-  const now = () => ({ params: state.params || {}, duration: state.paramSec || null });
+  const now = () => ({ params: mine.params || {}, duration: mine.paramSec || null });
   let bar;
-  const stage = lookStage($("[data-live]"), { id: profile.id, title: profile.name, aspect: state.viewingAspect, ...now(), onReady: (i) => bar?.setDuration(i.duration) });
+  const stage = lookStage($("[data-live]"), { id: live.id, title: item.title, aspect: state.viewingAspect, ...now(), onReady: (i) => bar?.setDuration(i.duration) });
   bar = transport($("[data-bar]"), { duration: live.duration, targets: () => [stage], fullscreen: () => stage.frame, audioUrl: live.audio, extra: true, marks: () => item.segments.map((s) => s.start), onTime: () => {} });
   const panel = paramPanel($("[data-params]"), live, {
     onError: (m) => toast(m, true),
-    onChange: (_all, changed, sec) => { state.params = changed; state.paramSec = sec; stage.update({ params: changed, duration: sec }, 300); },
+    onChange: (_all, changed, sec) => { mine.params = changed; mine.paramSec = sec; stage.update({ params: changed, duration: sec }, 300); },
   });
-  if (state.params && Object.keys(state.params).length || state.paramSec) panel.set(state.params || {}, state.paramSec);
+  if (mine.params && Object.keys(mine.params).length || mine.paramSec) panel.set(mine.params || {}, mine.paramSec);
   host.__lk2StageStop = () => { bar.stop(); stage.destroy(); };
   $("[data-live-reset]").addEventListener("click", () => panel.set({}, null));
   $("[data-st=to-video]").addEventListener("click", () => { state.stageMode = "video"; renderV2PrimaryStage(host, store, toast); });

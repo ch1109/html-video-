@@ -48,10 +48,19 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
     rec.warm(root, every)
     styles = [a for a in every.values() if a["kind"] == "style"]
     own = {i for i, by in lib.makers(root).items() if by == "user"}
+    from tools import look_like, look_slots
+    shown, felt = look_slots.table(root), look_like.moods(root)
     for r in rows:
         r["own"] = r["id"] in own
         if c := media.cover(root, r["id"]):
             r["cover"] = c
+        have = shown[r["id"]]["have"]
+        r["grade"] = next((g for g in ("applied", "principle") if have.get(g)), "")
+        r["films"] = have.get("film", 0)
+        t = (every[r["id"]].get("spec") or {}).get("traits") or {}
+        r["feel"] = {k: t[k] for k in ("dir", "tempo") if t.get(k)}
+        if r["id"] in felt and not r["facets"]:
+            r["facets"] = {"moods": felt[r["id"]], "basis": "ai"}
     return {"items": rows, **found, "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
             "taste": look_taste.rank(root, q.get("pid", ""), every=every),
             "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
@@ -217,8 +226,12 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
     if action == "front":
         from tools import look_front
         return look_front.act(root, b, by=by)
+    if action == "like":
+        from tools import look_like
+        return look_like.act(root, b)
     if action == "entries":
-        return cat.browse(root)
+        from tools import look_like
+        return {**cat.browse(root), "wants": look_like.wants(root), "lead": look_like.lead(root), "feelNames": {k: lib.TRAITS[k] for k in ("dir", "tempo")}}
     if action == "entry":
         return cat.entry(root, str(b.get("id") or ""))
     if action == "entryprompt":

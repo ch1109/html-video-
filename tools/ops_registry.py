@@ -973,7 +973,7 @@ def _research_ops() -> list[Op]:
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy, look_works, open_source
+    from tools import look_api, look_catalog, look_library, look_like, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy, look_works, open_source
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
@@ -1023,7 +1023,7 @@ def _look_ops() -> list[Op]:
            "read", h_search, rest=(("GET", "/api/looks"),)),
         Op("library.get", "一条资产的完整规格、样片参数、完成状态、相关资产与历史", _obj({"id": aid, "revision": S_INT}, ("id",)), "read",
            lambda ctx, a: look_api.detail(ctx.root, a["id"], a.get("revision")), rest=(("GET", "/api/looks/([SENT][0-9]{3,5})"),
-           ("GET", "/looks/(stage|code)/([SENT][0-9]{3,5})\\.html"))),
+           ("GET", "/looks/(stage|code)/([SENT][0-9]{3,5}(?:-[2-9])?)\\.html"))),
         Op("library.entry", "目录里一个条目的方法、怎么认、对应的样例和可复制要求。编号如 M01-02；没有样例会写明",
            _obj({"entryId": {"type": "string", "pattern": f"^(?:{look_catalog.ENTRY_RE.pattern})$"}, "task": {"type": "string", "maxLength": 2000}, "target": {"enum": list(look_catalog.TARGETS), "description": "要求写给谁用：通用、生图、视频、网页或代码、剪辑"}}, ("entryId",)), "read", h_entry, rest=L),
         Op("library.coverage", "34 个库各有多少条目、多少有样例、多少只有文字", NONE, "read", lambda ctx, a: {"libraries": look_catalog.coverage(ctx.root)}, rest=L),
@@ -1039,6 +1039,12 @@ def _look_ops() -> list[Op]:
         Op("work.add", "登记或更新一件真实作品。没看过画面写 seen: text，这时不能写片段和评分；看不到的数字写 null。同一件作品会自动合并",
            _obj({"work": {"type": "object", "description": "title、links[{url}] 必填；author、published、dateOf、seconds、kinds（ai/faceless/edit）、say、take、limits、seen、access、block、heat、clips[{from,to,title,see,why,refs,dims}]"}}, ("work",)),
            "library-add", lambda ctx, a: look_works.save(ctx.root, a["work"]), rest=L),
+        Op("library.makers", "喜欢某条资产或某件作品的某一段（WK-0001#c1）时，看库里哪些样片能做出来，附理由。返回空就是现在做不出来",
+           _obj({"ref": {"type": "string", "maxLength": 40}, "dims": {"type": "array", "items": dims}, "note": {"type": "string", "maxLength": 400}}, ("ref",)), "read",
+           lambda ctx, a: look_like.makers(ctx.root, a["ref"], a.get("dims"), a.get("note", "")), rest=L),
+        Op("library.want", "用户说喜欢某处、库里又没有能做出来的样片时，记成缺口，下一批任务先补。note 照抄用户原话",
+           _obj({"ref": {"type": "string", "maxLength": 40}, "dims": {"type": "array", "items": dims}, "note": {"type": "string", "maxLength": 400}, "at": {"type": "array", "items": S_NUM, "minItems": 2, "maxItems": 2, "description": "从第几秒到第几秒"}}, ("ref",)),
+           "library-add", lambda ctx, a: look_like.want(ctx.root, a), rest=L),
         Op("work.check", "检查作品库：编号、重复链接、时间码、热度来源", NONE, "read", lambda ctx, a: {"problems": look_works.check(ctx.root)}, rest=L),
         Op("resource.search", "找开源创作资源：按名称、用途搜，可只看授权能用的。等级 0 到 5 由证据算出，4 以上才有能直接用的样片",
            _obj({"query": S_STR, "type": {"enum": list(open_source.TYPES)}, "usable": {"type": "boolean"}, "minLevel": {"type": "integer", "minimum": 0, "maximum": 5}}), "read",

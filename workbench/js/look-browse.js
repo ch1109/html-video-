@@ -5,7 +5,9 @@ import { patchMix, loadSelection } from "./look-mix.js";
 import { catalog, drawHits, drawTasks, drawWays, submitTask } from "./look-catalog.js";
 import { copy } from "./look-apply.js";
 import { carry, catchFiles, drawLab } from "./research.js";
-import { coverOf, hoverPlay } from "./look-media.js";
+import { coverOf } from "./look-media.js";
+import { drawOpen, drawSee, drawWant, drawWants } from "./look-open.js";
+import { drawWall, setStill, isStill, stillButton } from "./look-wall.js";
 import { drawFront, FRONT } from "./look-front.js";
 import { drawTaste } from "./look-taste.js";
 import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
@@ -17,9 +19,9 @@ const FILTERS = [["kind", "类型"], ["mood", "气质"], ["content", "内容"], 
 const READY = { previewable: "完整样片", copyable: "可换文案", pictured: "图片、视频或声音示例", sketched: "动态示意", exported: "已验证能导出", specified: "规格完善" };
 // 旧网址里的领域名。原来的九个去向并成了五个，按领域找的改成技法页里的分组
 const OLD = { visual: { d: "craft", g: "visual" }, motion: { d: "craft", g: "motion" }, camera: { d: "craft", g: "camera" }, edit: { d: "craft", g: "edit" }, sound: { d: "craft", g: "sound" }, case: { d: "front", l: "X02" } };
-const ALL = ["d", "g", "l", "s", "v", "q", "k", "marks"];
-// g 分组，v 看作品还是看做法，f 库内三个条件，k 任务，marks 通用条件
-const blank = () => ({ q: "", d: "discover", g: "", l: "", s: "", v: "", f: ["", "", ""], k: "", marks: "", allTasks: false, kind: [], mood: [], content: [], ready: [], more: false, scroll: 0, focus: "", found: null, order: [] });
+const ALL = ["d", "g", "l", "s", "v", "w", "q", "k", "marks"];
+// g 分组，v 看作品还是看做法（没选库时是技法的入口），w 想要的效果，f 三个条件，k 任务，marks 通用条件
+const blank = () => ({ q: "", d: "discover", g: "", l: "", s: "", v: "", w: "", f: ["", "", ""], k: "", marks: "", allTasks: false, kind: [], mood: [], content: [], ready: [], more: false, scroll: 0, focus: "", shown: 0, found: null, order: [] });
 export const memory = { ...blank(), compare: [], dims: [] };
 const COPY = { copy: '<path d="M8 8h11v12H8zM5 16V4h11"/>', fav: '<path d="M12 20 4.5 12.6a4.6 4.6 0 0 1 6.5-6.5l1 1 1-1a4.6 4.6 0 0 1 6.5 6.5z"/>', cmp: '<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>', peek: '<path d="M8 5l11 7-11 7z"/>' };
 const icon = (k) => `<svg aria-hidden="true" viewBox="0 0 24 24">${COPY[k]}</svg>`;
@@ -41,29 +43,29 @@ export function discover(v, dialogs) {
   if (m.d !== "tech" && !tax.domains.some((x) => x.id === m.d)) Object.assign(m, { d: "discover", l: "", s: "" });
   const tally = {}, mates = {};
   data.items.forEach((i) => { if (i.lib) tally[i.lib] = (tally[i.lib] || 0) + 1; i.also.forEach((x) => { mates[x] = (mates[x] || 0) + 1; }); });
-  const techs = data.items.filter((i) => i.kind === "tech").length;
   body.innerHTML = `
-    <header class="lk-top">
+    <header class="lk-head">
       <h1>${env.embedded ? esc(env.scopeLabel ? `给${env.scopeLabel}选风格` : "选风格与手法") : "创作灵感库"}</h1>
+      <nav class="lk-domains" aria-label="去向">${tax.domains.filter((x) => x.id !== "mine").map((x) => `<button type="button" data-d="${x.id}" title="${esc(x.say)}">${esc(x.name)}</button>`).join("")}</nav>
       <form class="lk-ask" role="search">
         <label class="sr-only" for="lk-q">搜编号、名称或说法；也可以写一句想要什么、不要什么</label>
         <input id="lk-q" autocomplete="off" maxlength="300" value="${esc(m.q)}" placeholder="搜编号、名称，或说说想要什么、不要什么">
-        <button class="btn btn-primary" type="submit">给我三个方向</button>
+        <button class="btn" type="submit">给我三个方向</button>
       </form>
-      <div class="lk-top-acts"><button type="button" class="btn btn-ghost" data-d="tech" aria-pressed="${m.d === "tech"}">技术索引</button><button type="button" class="btn btn-ghost" data-d="mine" aria-pressed="${m.d === "mine"}">我的资产</button><button type="button" class="btn" data-a="add">＋ 收录</button>
+      <div class="lk-top-acts"><button type="button" class="btn btn-ghost" data-d="mine" aria-pressed="${m.d === "mine"}">我的资产</button><button type="button" class="btn btn-ghost" data-a="add">＋ 收录</button>
         ${data.pending ? `<button type="button" class="btn btn-ghost" data-a="pending">待确认的建议 ${data.pending}</button>` : ""}</div>
     </header>
-    <nav class="lk-domains" aria-label="去向">${tax.domains.filter((x) => x.id !== "mine").map((x) => `<button type="button" data-d="${x.id}" title="${esc(x.say)}">${esc(x.name)}</button>`).join("")}</nav>
+    <div class="lk-stagebox-open"></div>
     <div class="lk-tasks"></div>
     <div class="lk-libs"></div>
     <section class="lk-found" aria-live="polite"></section>
-    <div class="lk-filter"><div class="lk-conds"></div><output class="lk-count" aria-live="polite"></output><button type="button" class="btn btn-ghost btn-sm" data-a="more" aria-expanded="${m.more}" aria-controls="lk-more">更多筛选</button></div>
+    <div class="lk-filter"><div class="lk-conds"></div><output class="lk-count" aria-live="polite"></output><span class="lk-stillbox"></span><button type="button" class="btn btn-ghost btn-sm" data-a="more" aria-expanded="${m.more}" aria-controls="lk-more">更多筛选</button></div>
     <div class="lk-morebox" id="lk-more"${m.more ? "" : " hidden"}></div>
     <div class="lk-hits"></div>
     <div class="lk-results"></div>`;
   const $ = (s) => body.querySelector(s), input = $("#lk-q"), out = $(".lk-results"), found = $(".lk-found");
-  let hits = null, extra = null, seq = 0, stop = () => {};
-  v.cleanups.push(() => stop());
+  let hits = null, extra = null, seq = 0, stop = () => {}, closeOpen = () => {};
+  v.cleanups.push(() => { stop(); closeOpen(); });
 
   const options = { kind: Object.entries(KIND).filter(([k]) => k !== "tech"), mood: data.moods.map((x) => [x, x]), content: data.contents.map((x) => [x, x]), ready: Object.entries(READY) };
   const match = {
@@ -93,45 +95,55 @@ export function discover(v, dialogs) {
       const rows = own((i) => i.kind !== "tech"), rank = (i) => (data.samples[i.id] ? 0 : i.cover ? 1 : data.sketches[i.id]?.from === i.id ? 2 : 3);
       return [hits ? rows : rows.sort((a, b) => rank(a) - rank(b)), hits ? all.filter((i) => i.kind === "tech") : []];
     }
+    const best = (rows) => (hits ? rows : rows.sort((a, b) => (b.grade === "applied") - (a.grade === "applied") || Boolean(data.samples[b.id]) - Boolean(data.samples[a.id])));
     const codes = m.l ? [m.l] : tax.libs.filter((x) => (m.g ? x.group === m.g : x.domain === m.d)).map((x) => x.code);
-    return [own((i) => codes.includes(i.lib) && (!m.s || i.sub === m.s)), m.s ? [] : own((i) => !codes.includes(i.lib) && i.also.some((x) => codes.includes(x)))];
+    return [best(own((i) => codes.includes(i.lib) && (!m.s || i.sub === m.s))), m.s ? [] : own((i) => !codes.includes(i.lib) && i.also.some((x) => codes.includes(x)))];
   }
-  function card(i) {
+  /** 平时只有画面和名字；说明、收藏、对比在鼠标停上去或键盘走到时才出现。 */
+  function card(i, span = 4) {
     const c = coverOf(data, i), fav = data.user.favorites.includes(i.id), cmp = m.compare.includes(i.id), n = esc(i.name);
     const pic = c.type === "none" ? `<span class="lk-words-only">${esc(i.line)}</span>` : c.type === "audio" ? `<span class="lk-wave" aria-hidden="true"></span>` : c.pair ? `<img src="${c.pair[0]}" alt="" loading="lazy" decoding="async"><img class="half" src="${c.pair[1]}" alt="" loading="lazy" decoding="async">` : `<img src="${c.poster}" alt="" loading="lazy" decoding="async">`;
-    return `<li class="lk-card"><button type="button" class="lk-card-main" data-open="${i.id}"><span class="lk-pic"${c.type === "video" ? ` data-src="${c.src}"` : ""}>${pic}${c.time ? `<i>${c.time}</i>` : ""}</span><b>${n}</b><span class="mono">${i.id}</span><small>${esc(i.line)}</small><span class="lk-kindtag">${esc(c.tag)}</span></button>
-      <span class="lk-card-acts">${c.type === "video" ? `<button type="button" data-peek aria-label="播放或停止 ${n}" title="播放或停止">${icon("peek")}</button>` : ""}<button type="button" data-copy="${i.id}" aria-label="复制 ${n} 的提示词" title="复制提示词">${icon("copy")}</button><button type="button" data-fav="${i.id}" aria-pressed="${fav}" aria-label="收藏 ${n}" title="收藏">${icon("fav")}</button><button type="button" data-cmp="${i.id}" aria-pressed="${cmp}" aria-label="加入对比 ${n}" title="加入对比">${icon("cmp")}</button></span></li>`;
+    const from = c.type === "none" ? "" : c.type === "audio" ? "试听" : i.cover?.ai && !data.samples[i.id] ? "AI 图" : i.grade === "principle" ? "原理演示" : "";
+    return `<li class="lk-card" style="--span:${span}"><button type="button" class="lk-card-main" data-open="${i.id}"><span class="lk-pic"${c.type === "video" ? ` data-src="${c.src}"` : ""}>${pic}</span><span class="lk-cap"><span><b>${n}</b>${from ? `<i>${from}</i>` : ""}${c.type === "none" ? "" : `<small>${esc(i.line)}</small>`}</span></span></button>
+      <span class="lk-card-acts">${c.type === "video" && isStill() ? `<button type="button" data-peek aria-label="播放或停止 ${n}" title="播放或停止">${icon("peek")}</button>` : ""}<button type="button" data-copy="${i.id}" aria-label="复制 ${n} 的提示词" title="复制提示词">${icon("copy")}</button><button type="button" data-fav="${i.id}" aria-pressed="${fav}" aria-label="收藏 ${n}" title="收藏">${icon("fav")}</button><button type="button" data-cmp="${i.id}" aria-pressed="${cmp}" aria-label="加入对比 ${n}" title="加入对比">${icon("cmp")}</button></span></li>`;
   }
-  const grid = (rows) => `<ul class="lk-cards-grid">${rows.map(card).join("")}</ul>`;
+  v.open = (id) => { m.scroll = scroller(body)?.scrollTop || 0; m.focus = id; m.dims = []; env.go({ id }); };
 
   const isLib = () => Boolean(libs[m.l]) && m.d !== "mine";
-  /** 前沿的前三页：专题、热度、精选。第四页是库里的案例拆解，照常当作品列。 */
+  /** 专题、作品、热门、精选。最后一页是库里的案例拆解，照常当作品列。 */
   const inFront = () => m.d === "front" && !libs[m.l] && !m.q;
   const inLab = () => m.d === "lab" || (m.d === "mine" && m.l === "research");
   const inTaste = () => m.d === "mine" && m.l === "taste";
   /** 这个库现在看做法还是看作品。没有作品的库直接看做法。 */
   const ways = () => isLib() && (m.v === "ways" || m.v !== "works" && !tally[m.l]) && !m.q;
+  const filtered = () => FILTERS.some(([k]) => m[k].length) || Boolean(m.marks);
+  /** 发现页什么都没选的时候，先放一段画面，再问想要什么。 */
+  const atHome = () => m.d === "discover" && !m.q && !filtered() && !m.k && !m.found;
+  /** 技法页没选库：三个入口。旧网址带着分组的，直接到专业名称。 */
+  const door = () => (m.d === "craft" && !m.l && !m.q && !filtered() ? (["want", "see", "pro"].includes(m.v) ? m.v : m.g ? "pro" : "want") : "");
   function chrome() {
     body.querySelectorAll(".lk-domains [data-d]").forEach((x) => (x.dataset.d === m.d ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current")));
     body.querySelectorAll(".lk-top-acts [data-d]").forEach((x) => x.setAttribute("aria-pressed", m.d === x.dataset.d));
     const own = tax.libs.filter((x) => (m.g ? x.group === m.g : x.domain === m.d)), chip = (k, x, n, on) => `<button type="button" data-${k}="${x}" aria-pressed="${on}">${n}</button>`;
     const num = (x) => `${esc(x.name)} <small>${tally[x.code] || "仅做法"}</small>`, lib = libs[m.l] || (own.length === 1 && !["mine", "front"].includes(m.d) ? own[0] : null);
     if (lib && !m.l) m.l = lib.code;
-    const groups = m.d === "craft" ? `<div class="lk-tabs lk-groups" role="group" aria-label="领域">${chip("g", "", "全部", !m.g)}${tax.groups.map((x) => chip("g", x.id, esc(x.name), m.g === x.id)).join("")}</div>` : "";
-    const tabs = m.d === "front" ? `<div class="lk-tabs" role="group" aria-label="看什么">${FRONT.map(([k, n]) => chip("l", k, n, m.l === k)).join("")}</div>` : m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
+    const doors = m.d === "craft" && !m.q ? `<div class="lk-doors" role="group" aria-label="怎么找">${[["want", "我想要的效果"], ["see", "直接看"], ["pro", "专业名称"]].map(([k, n]) => chip("door", k, n, (door() || "pro") === k)).join("")}</div>` : "", pro = m.d !== "craft" || (door() || "pro") === "pro";
+    const groups = m.d === "craft" && pro ? `<div class="lk-tabs lk-groups" role="group" aria-label="领域">${chip("g", "", "全部", !m.g)}${tax.groups.map((x) => chip("g", x.id, esc(x.name), m.g === x.id)).join("")}</div>` : "";
+    const tabs = m.d === "front" ? `<div class="lk-tabs" role="group" aria-label="看什么">${FRONT.map(([k, n]) => chip("l", k, n, m.l === k)).join("")}</div>` : !pro ? "" : m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
       : own.length > 1 ? `<div class="lk-tabs">${chip("l", "", "全部", !m.l)}${own.map((x) => chip("l", x.code, num(x), m.l === x.code)).join("")}</div>` : "";
     const about = lib ? `<div class="lk-libhead"><p class="lk-libsay">${esc(lib.say)}</p><div class="lk-tabs" role="group" aria-label="看什么">${chip("v", "works", "看作品", !ways())}${chip("v", "ways", "看做法", ways())}</div></div>${ways() ? "" : `<div class="lk-subs">${lib.subs.filter((x) => data.items.some((i) => i.lib === lib.code && i.sub === x)).map((x) => chip("s", esc(x), esc(x), m.s === x)).join("")}</div>`}` : "";
-    $(".lk-libs").innerHTML = m.d === "mine" ? `<div class="lk-tabs">${MINE.filter(([k]) => !env.embedded || k !== "plates").map(([k, n]) => chip("l", k, n, (m.l || "favorites") === k)).join("")}</div>` : own.length ? groups + tabs + about : "";
+    $(".lk-libs").innerHTML = m.d === "mine" ? `<div class="lk-tabs">${MINE.filter(([k]) => !env.embedded || k !== "plates").map(([k, n]) => chip("l", k, n, (m.l || "favorites") === k)).join("")}</div>` : own.length ? doors + groups + tabs + about + (m.d === "craft" && door() === "pro" && !m.g ? `<p class="lk-gap">做视频会用到的软件和代码技术，另外放在<button type="button" class="lk-link" data-d="tech">技术索引</button></p>` : "") : "";
     const on = FILTERS.flatMap(([k]) => m[k].map((x) => [k, x, options[k].find(([y]) => y === x)?.[1] || x]));
     $(".lk-conds").innerHTML = on.map(([k, x, n]) => `<span class="lk-chip">${esc(n)}<button type="button" data-off="${k}:${esc(x)}" aria-label="去掉条件 ${esc(n)}">×</button></span>`).join("") + (on.length > 1 ? `<button type="button" class="lk-link" data-a="clear">全部清空</button>` : "");
     $(".lk-morebox").innerHTML = FILTERS.map(([k, n]) => `<fieldset><legend>${n}</legend>${options[k].map(([x, y]) => `<button type="button" data-on="${k}:${esc(x)}" aria-pressed="${m[k].includes(x)}">${esc(y)}</button>`).join("")}</fieldset>`).join("");
     if (m.marks) $(".lk-conds").insertAdjacentHTML("beforeend", m.marks.split(";").map((x) => `<span class="lk-chip">${esc(sayMark(x))}<button type="button" data-unmark="${esc(x)}" aria-label="去掉条件 ${esc(sayMark(x))}">×</button></span>`).join(""));
     drawMarks($(".lk-morebox"));
     const plain = (m.d === "mine" && ["recipes", "plates"].includes(m.l)) || m.d === "tech";
-    $(".lk-filter").hidden = ways() || inLab() || inFront() || inTaste();
+    $(".lk-filter").hidden = ways() || inLab() || inFront() || inTaste() || ["want", "see", "pro"].includes(door());
+    $(".lk-stillbox").innerHTML = stillButton();
     input.placeholder = m.d === "lab" ? "在我的研究室里找，可以用当时写的话" : "搜编号、名称，或说说想要什么、不要什么";
     $(".lk-ask button").hidden = m.d === "lab";
-    $("[data-a=more]").hidden = plain; $(".lk-morebox").hidden = plain || !m.more;
+    $("[data-a=more]").hidden = plain || door() === "see"; $(".lk-morebox").hidden = plain || !m.more || Boolean(door());
   }
   const none = () => {
     if (m.q) return ["没有找到。换个说法，或者把整句话交给“给我三个方向”。", `<button type="button" class="btn" data-a="noq">清掉搜索</button>`];
@@ -143,8 +155,19 @@ export function discover(v, dialogs) {
   const room = () => { const d = document.createElement("div"); out.replaceChildren(d); return d; };
   function draw() {
     stop(); stop = () => {}; chrome();
-    const count = $(".lk-count");
-    m.d === "discover" && !m.q ? drawTasks($(".lk-tasks"), v) : $(".lk-tasks").replaceChildren();
+    const count = $(".lk-count"), top = $(".lk-stagebox-open"), way = door();
+    count.textContent = "";
+    if (atHome() && !env.embedded) {
+      if (!top.firstChild) { const a = document.createElement("div"), b = document.createElement("div"); top.replaceChildren(a, b); drawOpen(a, v).then((f) => { if (a.isConnected) closeOpen = f; else f(); }); drawWants(b, v); }
+    } else { closeOpen(); closeOpen = () => {}; top.replaceChildren(); }
+    m.k && way !== "want" ? drawTasks($(".lk-tasks"), v) : $(".lk-tasks").replaceChildren();
+    if (way) $(".lk-hits").replaceChildren();
+    if (way === "want" || way === "see") {
+      const at = room();
+      if (way === "want" && !m.w) { m.order = []; return drawWants(at, v, "").then(() => { const d = document.createElement("div"); at.append(d); drawTasks(d, v); }); }
+      return (way === "see" ? drawSee(at, v, card) : drawWant(at, v, m.w, card)).then((f) => { if (at.isConnected) stop = f; else f(); }).catch((e) => ctx.toast(e.message, true));
+    }
+    if (way === "pro" && !m.g) { m.order = []; return out.replaceChildren(); }
     if (inLab()) { m.order = []; $(".lk-hits").replaceChildren(); return drawLab(room(), v, m.d === "lab" ? { view: m.s || "all", q: m.q } : { view: "usable", q: m.q, bare: true }); }
     if (inFront()) { m.order = []; $(".lk-hits").replaceChildren(); const at = room(); return drawFront(at, v, m.l).then((f) => { if (at.isConnected) stop = f; else f(); }); }
     if (inTaste()) { m.order = []; $(".lk-hits").replaceChildren(); const at = room(); return drawTaste(at, v).then((f) => { if (at.isConnected) stop = f; else f(); }); }
@@ -157,13 +180,22 @@ export function discover(v, dialogs) {
       return;
     }
     const [main, side] = scope(), full = main.filter((i) => data.samples[i.id]).length, ai = main.filter((i) => i.cover?.ai).length;
-    count.textContent = [`${main.length} 条`, full && `${full} 条有完整样片`, ai && `${ai} 条有 AI 示例`, m.d === "discover" && !hits && `另有 ${techs} 项技术`, extra?.unknown && `${extra.unknown} 条没有标注，没有列出来`].filter(Boolean).join("，");
-    if (tasted() && main.length) count.insertAdjacentHTML("beforeend", `<span class="lk-lean">按你的喜好排：${data.taste.used.map(esc).join("、")} <button type="button" class="lk-link" data-a="taste">改</button></span>`);
+    count.textContent = atHome() ? "" : [`${main.length} 条`, full && `${full} 条有完整样片`, ai && `${ai} 条有 AI 示例`, extra?.unknown && `${extra.unknown} 条没有标注，没有列出来`].filter(Boolean).join("，");
+    if (tasted() && main.length && !atHome()) count.insertAdjacentHTML("beforeend", `<span class="lk-lean">按你的喜好排：${data.taste.used.map(esc).join("、")} <button type="button" class="lk-link" data-a="taste">改</button></span>`);
     m.order = [...main, ...side].map((i) => i.id);
     const [text, act] = main.length || side.length ? ["", ""] : none();
     if (m.d === "mine" && m.l === "own" && main.length) count.insertAdjacentHTML("beforeend", ` <button type="button" class="lk-link" data-a="asset">再写一条</button>`);
-    out.innerHTML = (main.length ? grid(main) : side.length && m.d !== "discover" ? `<p class="lk-none">${hits ? "这里没有找到。" : "还没有专门收录，先看看有关联的。"}</p>` : "") + (side.length ? `<h2 class="lk-sideh">${m.d === "discover" ? "相关技术" : hits ? "其他地方也有" : "归在别处，但也用得上"}</h2>${grid(side)}` : "") + (text ? `<div class="lk-none"><p>${text}</p>${act}</div>` : "");
-    stop = hoverPlay(out);
+    // 随便逛的时候只放看得见的；只有示意和只有文字的收在后面，要看再展开。搜索和自己的清单全列
+    const browse = !hits && !filtered() && (m.d === "discover" || m.d === "style" && !m.l), bare = browse && m.v !== "all" ? main.filter((i) => i.grade !== "applied") : [], show = bare.length ? main.filter((i) => i.grade === "applied") : main;
+    if (browse && show.length) m.order = show.map((i) => i.id);
+    out.replaceChildren();
+    const halts = [], put = (rows, mem) => { const d = document.createElement("div"); out.append(d); halts.push(drawWall(d, rows, card, mem)); };
+    if (show.length) { if (atHome()) out.insertAdjacentHTML("beforeend", `<h2 class="lk-sideh">效果墙</h2>`); put(show, m); }
+    else if (side.length && m.d !== "discover") out.insertAdjacentHTML("beforeend", `<p class="lk-none">${hits ? "这里没有找到。" : "还没有专门收录，先看看有关联的。"}</p>`);
+    if (bare.length) out.insertAdjacentHTML("beforeend", `<p class="lk-gap">还有 ${bare.length} 个只有简单示意或文字，没放进来。<button type="button" class="lk-link" data-v="all">也放出来</button></p>`);
+    if (side.length) { out.insertAdjacentHTML("beforeend", `<h2 class="lk-sideh">${m.d === "discover" ? "相关技术" : hits ? "其他地方也有" : "归在别处，但也用得上"}</h2>`); put(side, {}); }
+    if (text) out.insertAdjacentHTML("beforeend", `<div class="lk-none"><p>${text}</p>${act}</div>`);
+    stop = () => halts.forEach((f) => f());
   }
   /** 旧集锦：另一套画法的 30 张试样，整块搬来，按需才加载。 */
   async function plates() {
@@ -227,12 +259,16 @@ export function discover(v, dialogs) {
       return;
     }
     if (s.cmp) { const on = m.compare.includes(s.cmp); if (!on && m.compare.length > 2) return ctx.toast("最多同时对比三个"); m.compare = on ? m.compare.filter((x) => x !== s.cmp) : [...m.compare, s.cmp]; patchMix({}); body.querySelectorAll(`[data-cmp="${s.cmp}"]`).forEach((x) => x.setAttribute("aria-pressed", !on)); return; }
-    const fresh = { l: "", s: "", v: "", f: ["", "", ""], k: "" };
+    const fresh = { l: "", s: "", v: "", w: "", f: ["", "", ""], k: "", shown: 0 };
+    if (s.work) { m.scroll = scroller(body)?.scrollTop || 0; return env.go({ work: s.work }); }
+    if ("w" in s) { Object.assign(m, fresh, { d: "craft", g: "", v: "want", w: s.w }); found.replaceChildren(); m.found = null; redraw(); const el = scroller(body); if (el) el.scrollTop = 0; return body.querySelector(s.w ? "[data-w=\"\"]" : "[data-w]")?.focus({ preventScroll: true }); }
+    if (s.door) { Object.assign(m, fresh, { v: s.door, g: "" }); redraw(); return body.querySelector(`[data-door="${s.door}"]`)?.focus(); }
+    if (s.feel) { const [n, x] = s.feel.split(":"); m.f = m.f.map((y, k) => (k === Number(n) ? (y === x ? "" : x) : y)); m.shown = 0; redraw(); setTimeout(() => body.querySelector(`[data-feel="${CSS.escape(s.feel)}"]`)?.focus({ preventScroll: true }), 60); return; }
     if (s.r) { m.scroll = scroller(body)?.scrollTop || 0; return env.go({ r: s.r }); }
     if (s.entry) { m.scroll = scroller(body)?.scrollTop || 0; m.focus = s.entry; return env.go({ entry: s.entry }); }
-    if ("d" in s) { env.plate = ""; Object.assign(m, fresh, { d: ["tech", "mine"].includes(s.d) && m.d === s.d ? "discover" : s.d, g: "" }); return redraw(); }
+    if ("d" in s) { env.plate = ""; m.found = null; found.replaceChildren(); Object.assign(m, fresh, { d: ["tech", "mine"].includes(s.d) && m.d === s.d ? "discover" : s.d, g: "" }); return redraw(); }
     if ("g" in s) { Object.assign(m, fresh, { g: s.g }); redraw(); return body.querySelector(`[data-g="${s.g}"]`)?.focus(); }
-    if (s.v) { m.v = s.v; redraw(); return body.querySelector(`[data-v="${s.v}"]`)?.focus(); }
+    if (s.v) { m.v = s.v; m.shown = 0; redraw(); return body.querySelector(`[data-v="${s.v}"]`)?.focus(); }
     if (s.task) { m.k = m.k === s.task ? "" : s.task; redraw(); return; }
     if (s.mark || s.unmark) { const x = s.mark || s.unmark, k = x.split(":")[0], now = m.marks.split(";").filter(Boolean); m.marks = (now.includes(x) ? now.filter((y) => y !== x) : [...now.filter((y) => y.split(":")[0] !== k), x]).join(";"); return lookup(); }
     if ("l" in s) { env.plate = ""; Object.assign(m, fresh, { l: s.l }, m.d === "craft" && libs[s.l] ? { g: libs[s.l].group } : {}); redraw(); return body.querySelector(`[data-l="${s.l}"]`)?.focus(); }
@@ -240,6 +276,7 @@ export function discover(v, dialogs) {
     if (s.on || s.off) { const [k, ...x] = (s.on || s.off).split(":"); toggle(k, x.join(":")); redraw(); if (k === "content") retaste(); return (s.on ? body.querySelector(`[data-on="${CSS.escape(s.on)}"]`) : $("[data-a=more]"))?.focus(); }
     if (s.recipe) { const r = data.recipes.find((x) => x.id === s.recipe); loadSelection(r.selection); return ctx.toast(`已载入配方「${r.name}」`); }
     const a = s.a;
+    if (a === "still") { setStill(!isStill()); draw(); return $("[data-a=still]")?.focus(); }
     if (a === "more") { m.more = !m.more; b.setAttribute("aria-expanded", m.more); return chrome(); }
     if (a === "clear") { FILTERS.forEach(([k]) => { m[k] = []; }); if (m.marks) { m.marks = ""; return lookup(); } return redraw(); }
     if (a === "tasks") { m.allTasks = true; return drawTasks($(".lk-tasks"), v); }

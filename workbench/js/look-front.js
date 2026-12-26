@@ -1,10 +1,11 @@
-/** 前沿：研究专题、可核实热度、编辑精选。三样分开看；外站作品只放链接和分析，配图是本库自己的近似样例。 */
+/** 作品与专题：研究专题、真实作品、热门、精选。外站作品用平台自己的播放器看，专题配图是本库自己的近似样例。 */
 import { looks, esc } from "./look-api.js";
 import { copy } from "./look-apply.js";
 import { coverOf, hoverPlay } from "./look-media.js";
 import { carry, SAY } from "./research.js";
+import { drawWorks, mmss } from "./look-works.js";
 
-export const FRONT = [["", "专题"], ["heat", "热度"], ["picks", "精选"], ["X02", "案例拆解"]];
+export const FRONT = [["", "专题"], ["works", "作品"], ["heat", "热门"], ["picks", "精选"], ["X02", "案例拆解"]];
 const ask = (b) => looks.act("front", b);
 const go = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}<span class="sr-only">（新窗口打开）</span></a>`;
 const num = (n) => Number(n).toLocaleString("zh-CN");
@@ -21,23 +22,29 @@ function pic(v, id, say = "") {
 // ---------------------------------------------------------------- 前沿首页
 
 export async function drawFront(host, v, tab) {
+  if (tab === "works") return drawWorks(host, v);
   host.innerHTML = `<div class="loading-state">正在打开…</div>`;
   let d;
   try { d = await ask({ do: { heat: "heat", picks: "picks" }[tab] || "list" }); } catch (e) { host.innerHTML = `<div class="lk-none"><p>没能打开：${esc(e.message)}</p><button type="button" class="btn" data-a="retry">重试</button></div>`; return () => {}; }
   if (!host.isConnected) return () => {};
-  if (tab === "heat") heatTable(host, v, d, "");
+  if (tab === "heat") hot(host, v, d);
   else if (tab === "picks") host.innerHTML = picks(v, d);
   else {
-    const row = (t) => `<li><button type="button" class="fr-topic" data-front="${t.id}"><span class="fr-strip" aria-hidden="true">${t.likes.map((x) => { const c = v.names[x] && coverOf(v.data, v.names[x]); return c?.poster ? `<img src="${c.poster}" alt="" loading="lazy" decoding="async">` : ""; }).join("")}</span><span><b>${esc(t.title)}</b><span>${esc(t.lead)}</span><small>${t.count} 件作品${t.creators ? `，${t.creators} 位作者` : ""}，${t.accessName}，截至 ${t.asOf}${t.mine && t.next ? `，下一步：${esc(t.next)}` : ""}</small></span></button></li>`;
+    const row = (t) => `<li><button type="button" class="fr-topic" data-front="${t.id}">${strip(v, t)}<span><b>${esc(t.title)}</b><span>${esc(t.question || t.lead || "")}</span><small>${[`${t.count} 件作品`, t.creators && `${t.creators} 位作者`, t.gain].filter(Boolean).map(esc).join("，")}</small>${t.lack?.length && t.count ? `<small>还差：${t.lack.map(esc).join("；")}</small>` : ""}</span></button></li>`;
+    const soon = (t) => `<li><button type="button" data-front="${t.id}"><b>${esc(t.title)}</b><span>${esc(t.gain || "")}</span></button></li>`;
+    const open = d.items.filter((t) => !t.mine && t.count), empty = d.items.filter((t) => !t.mine && !t.count);
     const mine = d.items.filter((t) => t.mine);
-    host.innerHTML = `<ul class="fr-topics">${d.items.filter((t) => !t.mine).map(row).join("")}</ul><section class="fr-own"><header><h2>我自己研究的</h2><button type="button" class="btn" data-fr="new">新建研究</button></header>
+    host.innerHTML = `<ul class="fr-topics">${open.map(row).join("")}</ul>${empty.length ? `<section class="lk-band fr-soon"><h2>题目定好了，作品还在找</h2><ul>${empty.map(soon).join("")}</ul></section>` : ""}<section class="fr-own"><header><h2>我自己研究的</h2><button type="button" class="btn" data-fr="new">新建研究</button></header>
       ${mine.length ? `<ul class="fr-topics">${mine.map(row).join("")}</ul>` : `<p class="lk-fine">看到一批想弄明白的作品，把链接贴进来，AI 会按同样的办法帮你比出哪些值得借。</p>`}</section>`;
   }
   host.onclick = (e) => { if (e.target.closest("[data-fr=new]")) createDialog(v); const f = e.target.closest("[data-front]"); if (f) { v.memory.focus = ""; v.env.go({ front: f.dataset.front }); } };
   return hoverPlay(host);
 }
 
-function heatTable(host, v, d, id) {
+/** 专题的配图。没有合适的就不留空框。 */
+const strip = (v, t) => { const p = t.likes.map((x) => v.names[x] && coverOf(v.data, v.names[x])).filter((c) => c?.poster); return p.length ? `<span class="fr-strip" aria-hidden="true">${p.map((c) => `<img src="${c.poster}" alt="" loading="lazy" decoding="async">`).join("")}</span>` : ""; };
+
+function heatTable(host, v, d, id, kind = "") {
   const one = d.ranked.length === 1, basis = [...new Set(d.ranked.map((r) => r.basis))], same = basis.length === 1 && !one, flat = d.ranked.every((r) => !r.growth);
   const say = (g) => g.split("，").filter((x) => x !== "累计").join(" ");
   host.innerHTML = `<div class="fr-heat">${d.groups.length ? `<div class="lk-tabs" role="group" aria-label="按哪个数字看">${d.groups.map((g) => `<button type="button" data-group="${esc(g.name)}" aria-pressed="${g.name === d.group}">${esc(say(g.name))} <small>${g.count}</small></button>`).join("")}</div>
@@ -49,8 +56,22 @@ function heatTable(host, v, d, id) {
     const g = e.target.closest("[data-group]")?.dataset.group;
     if (!g) return;
     e.stopPropagation();
-    try { heatTable(host, v, await ask({ do: "heat", id, group: g }), id); host.querySelector(`[data-group="${CSS.escape(g)}"]`)?.focus(); } catch (x) { v.ctx.toast(x.message, true); }
+    try { heatTable(host, v, await ask({ do: "heat", id, group: g, kind }), id, kind); host.querySelector(`[data-group="${CSS.escape(g)}"]`)?.focus(); } catch (x) { v.ctx.toast(x.message, true); }
   });
+}
+
+/** 热门：只收三类视频，只认视频平台上的数字。 */
+function hot(host, v, d) {
+  host.innerHTML = `<div class="lk-feel"><div role="group" aria-label="哪一类">${[["", "全部"], ...Object.entries(d.kinds)].map(([k, n]) => `<button type="button" data-hot="${k}" aria-pressed="${k === d.kind}">${n}</button>`).join("")}</div></div><div class="fr-hot"></div>`;
+  const box = host.querySelector(".fr-hot");
+  if (d.ranked.length || d.unverified.length) heatTable(box, v, d, "", d.kind);
+  else box.innerHTML = `<div class="lk-none"><p>这一类还没有记到热度。只收视频平台上看得到的数字，GitHub 星标和论坛得分不算。</p></div>`;
+  host.querySelector(".lk-feel").onclick = async (e) => {
+    const b = e.target.closest("[data-hot]");
+    if (!b) return;
+    e.stopPropagation();
+    try { hot(host, v, await ask({ do: "heat", kind: b.dataset.hot })); host.querySelector(`[data-hot="${b.dataset.hot}"]`).focus(); } catch (x) { v.ctx.toast(x.message, true); }
+  };
 }
 
 const picks = (v, d) => (d.items.length ? `<p class="lk-fine">按五项各 0 到 2 分评，满 8 分、没有一项是 0 才放进来。只评看过画面的；热度不算分。都是 AI 初评，还没有经人确认。</p>
@@ -73,19 +94,21 @@ export async function frontView(v, id) {
   const work = (w) => `<li id="fr-${w.id}" tabindex="-1">${pic(v, w.like, w.likeSay)}<div><h3>${esc(w.title || "还没有标题")}</h3><p class="fr-by">${esc(w.author || "作者未知")}，${w.published ? `${w.published}${w.dateOf ? `（${esc(w.dateOf)}）` : ""}` : "发布日期未知"}</p>
       ${w.say ? `<p>${esc(w.say)}</p>` : ""}${w.take ? `<p><b>借这一点：</b>${esc(w.take)}</p>` : ""}${w.limits ? `<p class="lk-fine">${esc(w.limits)}</p>` : ""}${w.block ? `<p class="lk-fine">${w.access === "gone" ? "来源已经打不开" : "打不开"}：${esc(w.block)}${w.checkedAt ? `，${w.checkedAt} 试的` : ""}</p>` : ""}
       ${w.maybe.length && d.mine ? `<p class="fr-twin">和「${w.maybe.map((i) => esc(by[i].links[0].platform)).join("、")}」上的那件标题一样。<button type="button" class="lk-link" data-join="${w.id}" data-into="${w.maybe[0]}">是同一件，合起来</button></p>` : ""}
-      <div class="lk-acts">${w.links.map((x) => go(x.url, x.platform)).join("")}<button type="button" class="lk-link" data-keep="${w.id}">存进研究室</button></div></div></li>`;
+      ${w.clips?.length ? `<ul class="fr-clips">${w.clips.map((c) => `<li><b>${mmss(c.from)}</b> ${esc(c.title)}：${esc(c.see)}</li>`).join("")}</ul>` : ""}
+      <div class="lk-acts">${w.work && w.watch ? `<button type="button" class="btn btn-sm" data-work="${w.work}">${w.clips?.length ? "看这几段" : "在这里看"}</button>` : ""}${w.links.map((x) => go(x.url, x.platform)).join("")}<button type="button" class="lk-link" data-keep="${w.id}">存进研究室</button></div></div></li>`;
   const yours = [...(d.answers.yours || [])].sort((x, y) => Boolean(y.demo) - Boolean(x.demo)), borrow = d.answers.borrow || [], drawn = (r) => r.refs.some((i) => v.names[i]);
   const sec = (k, html) => (d.answers[k]?.length ? `<section class="fr-sec"><h2>${d.asks[k]}</h2>${html}</section>` : "");
   const todo = d.mine && d.steps.some((s) => s.total !== null && s.done < s.total || s.stuck);
   body.innerHTML = `<article class="fr"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>${esc(d.title)}</h1></header>
-    <p class="fr-lead">${esc(d.lead || d.range || "")}</p><p class="lk-fine">${d.works.length} 件作品，${d.accessName}，截至 ${d.asOf}。${shown.filter((w) => w.seen === "page").length ? `其中 ${shown.filter((w) => w.seen === "page").length} 件看过画面，其余只读了文字。` : shown.length ? "都只读了文字，没有看到成片。" : ""}</p>
+    <p class="fr-lead">${esc(d.lead || d.range || "")}</p><p class="lk-fine">${d.works.length ? `${d.works.length} 件作品，` : "还没有作品，"}${d.accessName}，截至 ${d.asOf}。${shown.filter((w) => w.seen === "page").length ? `其中 ${shown.filter((w) => w.seen === "page").length} 件看过画面，其余只读了文字。` : shown.length ? "都只读了文字，没有看到成片。" : ""}</p>
+    ${d.lack?.length ? `<div class="fr-lack"><section><h2>还差什么</h2><ul>${d.lack.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>${d.look?.length ? `<section><h2>会看这几点</h2><ul>${d.look.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}${d.accept ? `<section><h2>收什么，不收什么</h2><p>收：${esc(d.accept)}。</p><p>不收：${esc(d.reject || "")}。</p></section>` : ""}</div>` : ""}
     ${todo ? `<div class="rs-call"><p><b>${d.works.length ? "还没分析完。" : "先贴几个链接。"}</b>${d.works.length ? `在 Claude Code 或 Codex 里说「${SAY}」，就会接着做。` : ""}</p>${d.works.length ? `<div><button type="button" class="btn btn-sm" data-a="say">复制这句话</button></div>` : ""}</div>` : ""}
     ${sec("borrow", `${borrow.some(drawn) ? `<ul class="fr-borrow">${borrow.filter(drawn).map((r) => `<li>${refs({ refs: r.refs.slice(0, 1) })}<div><p>${esc(r.text)}</p><small>看：${from(r.works)}</small></div></li>`).join("")}</ul>` : ""}${borrow.some((r) => !drawn(r)) ? `<ul class="fr-lines">${borrow.filter((r) => !drawn(r)).map(line).join("")}</ul>` : ""}`)}
     ${sec("yours", `<ul class="fr-yours">${yours.map((r, n) => `<li${r.demo ? ` class="has-demo"` : ""}>${r.demo ? `<figure><video src="/files/library/front/media/${esc(r.demo)}.mp4" poster="/files/library/front/media/${esc(r.demo)}.jpg" controls muted loop playsinline preload="none" aria-label="示意：${esc(r.text)}"></video><figcaption>照这段要求自己做的示意，没用原作的画面</figcaption></figure>` : ""}<p>${esc(r.text)}</p><div class="lk-acts">${r.ask ? `<button type="button" class="btn" data-ask="${n}">复制给 AI</button><details><summary>看要求全文</summary><pre>${esc(r.ask)}</pre></details>` : ""}</div></li>`).join("")}</ul>`)}
     ${sec("ways", `<ul class="fr-lines">${(d.answers.ways || []).map(line).join("")}</ul>`)}
     ${d.claims.length ? `<section class="fr-sec"><h2>这批作品有什么共同点</h2><ul class="fr-claims">${d.claims.map(claim).join("")}</ul></section>` : ""}
     ${sec("spread", `<ul class="fr-lines">${(d.answers.spread || []).map(line).join("")}</ul>`)}
-    <section class="fr-sec"><h2>作品</h2>${shown.length ? `<ul class="fr-works">${shown.map(work).join("")}</ul>` : ""}${rest.length ? (shown.length ? `<details class="fr-more"><summary>没有选进来的 ${rest.length} 件</summary><ul class="fr-works">${rest.map(work).join("")}</ul></details>` : `<ul class="fr-works">${rest.map(work).join("")}</ul>`) : ""}
+    <section class="fr-sec"${d.works.length || d.mine ? "" : " hidden"}><h2>作品</h2>${shown.length ? `<ul class="fr-works">${shown.map(work).join("")}</ul>` : ""}${rest.length ? (shown.length ? `<details class="fr-more"><summary>没有选进来的 ${rest.length} 件</summary><ul class="fr-works">${rest.map(work).join("")}</ul></details>` : `<ul class="fr-works">${rest.map(work).join("")}</ul>`) : ""}
       ${d.mine ? `<form class="fr-paste lk-form"><label>再贴几个链接<textarea class="textarea" name="text" rows="4" placeholder="https://…&#10;一行一个。后面可以写：标题 | 作者 | 发布日期 | 原作链接"></textarea></label><p class="lk-msg" role="alert"></p><button class="btn">加进来</button></form>` : ""}</section>
     ${d.works.length ? `<section class="fr-sec"><h2>热度</h2><div class="fr-heatbox"></div></section>` : ""}
     <details class="fr-more"><summary>怎么收集的</summary><p class="lk-fine">${[d.range && `范围：${d.range}`, (d.from || d.to) && `时间：${d.from || "不限"} 到 ${d.to || "不限"}`].filter(Boolean).map(esc).join("。")}</p><ol class="fr-steps">${d.steps.map((s) => `<li><b>${s.name}</b><span>${s.total === null ? s.done : `${s.done} / ${s.total}`}</span><small>${esc(s.stuck)}</small></li>`).join("")}</ol></details></article>`;
@@ -103,6 +126,7 @@ export async function frontView(v, id) {
     if (j) { e.preventDefault(); const el = body.querySelector(`#fr-${j.dataset.jump}`), box = el.closest("details"); if (box) box.open = true; el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); }
     if (s.a === "back") env.go({ d: "front" });
     if (s.a === "say") copy(ctx, SAY, "已复制，去对话里粘贴发送");
+    if (s.work) env.go({ work: s.work });
     if (s.open) env.go({ id: s.open });
     if (s.ask) copy(ctx, yours[s.ask].ask, "已复制，把【】里的换成你的内容");
     if (s.keep) { const w = by[s.keep]; carry.fill = { link: w.links[0].url, title: w.title, intent: w.take ? `想借这一点：${w.take}` : "" }; env.go({ r: "new" }); }

@@ -27,7 +27,8 @@ function saveCaseFavs(favs) {
 }
 
 export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
-  const firstCase = profile.cases[0] || null;
+  // 先放能马上播的；真实作品要点了才连原网站
+  const firstCase = profile.cases.find((c) => c.mediaType !== "film") || profile.cases[0] || null;
   const st = {
     profile,
     detailData,
@@ -113,9 +114,10 @@ export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
     getPrimaryCtaLabel() {
       const m = this.getSelectionMode();
       if (m === "partial") return `使用已选 ${st.selectedTraits.length} 项创作`;
-      if (m === "whole_plus_partial") return `使用风格＋${st.selectedTraits.length} 项特点创作`;
-      if (m === "empty") return "先选择风格或特点";
-      return "使用此风格创作";
+      const what = { style: "这个风格", effect: "这个动效", craft: "这个手法" }[profile.kind] || "这一条";
+      if (m === "whole_plus_partial") return `用${what}和 ${st.selectedTraits.length} 项特点创作`;
+      if (m === "empty") return "先选整套或一项特点";
+      return `用${what}创作`;
     },
     viewCase(caseId) {
       if (st.viewingCaseId === caseId) return;

@@ -157,7 +157,7 @@ def _media(root: Path, ref: str) -> dict[str, Any] | None:
             return None
         origin = "open" if (s.get("source") or {}).get("open") else "own"
         return {"mediaType": "live_video", "styleId": key.split("-")[0], "videoUrl": w["loop"], "posterUrl": w["poster"], "stageUrl": f"/looks/stage/{key}.html", "audioUrl": w["audio"] or "", "duration": w["duration"], "aspects": w["aspects"],
-                "origin": origin, "grade": slots.sample_grade(root, s), "rights": "own", "rightsName": "能换成你的内容", "params": len(w["params"])}
+                "origin": origin, "grade": slots.sample_grade(root, s), "rights": "own", "rightsName": "能换成你的内容", "params": len(w["params"]), **({"sample": w} if "-" in key else {})}
     if kind == "file":
         aid, _, name = key.partition("/")
         x = next((x for x in media.view(root, aid) if x["file"] == name and not x["missing"]), None) if lib.ID_RE.fullmatch(aid) else None

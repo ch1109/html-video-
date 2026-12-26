@@ -337,7 +337,12 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             from tools import look_api, look_samples
             q = {k: v[0] for k, v in qs.items()}
             own = m.group(1) == "stage"
-            page = look_api.stage(self.root, m.group(2), q) if own else look_api.code_page(self.root, m.group(2))
+            try:
+                page = look_api.stage(self.root, m.group(2), q) if own else look_api.code_page(self.root, m.group(2))
+            except look_api.LookError as exc:
+                if not own:
+                    raise
+                page = look_samples.failed(str(exc))  # 舞台嵌在页面里，出错也要是一页能报告原因的网页
             origin = f"http://{self.headers.get('Host')}"
             self._send_sandboxed(page, look_samples.CSP.format(origin=origin) if own else look_samples.CSP_UNTRUSTED)
             return

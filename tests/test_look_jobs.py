@@ -193,7 +193,7 @@ def test_topic_joins_works_claims_and_answers(env):
     v = front.view(root, front.load(root, "FT-hook"))
     assert v["claims"][0]["level"] == "trend" and len(v["works"]) == 3
     assert front.load(root, "FT-hook")["answers"]["yours"][0]["works"] == ["w1"]
-    assert front.lack(front.load(root, "FT-hook")) == ["能直接看的作品有 3 件，至少要 5 件"]
+    assert front.lack(front.load(root, "FT-hook")) == ["看过画面、标好片段的作品有 3 件，至少要 5 件"]
     back(env, before)
 
 

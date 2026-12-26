@@ -218,6 +218,12 @@ def sheet(root: Path, sample_id: str, out: Path, *, count: int = 12, times: list
     return out
 
 
+def failed(message: str) -> str:
+    """舞台没能生成时给外层页面的回话，外层会显示原因并保留上一个画面。"""
+    say = json.dumps({"avs": "error", "message": message}, ensure_ascii=False).replace("<", "\\u003c")
+    return f"<!doctype html><meta charset=utf-8><title>没能打开</title><script>parent.postMessage({say},'*')</script>"
+
+
 def loops(root: Path, ids: list[str] | None = None) -> list[dict[str, Any]]:
     """放映墙用的轻量循环：样片真实渲染后压成 640 宽 WebM，附一张海报帧。"""
     rows = []

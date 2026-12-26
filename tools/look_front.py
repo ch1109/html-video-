@@ -419,7 +419,7 @@ def lack(d: dict[str, Any]) -> list[str]:
     people, by = {_key(w["author"]) for w in ok}, {w["id"]: w for w in d["works"]}
     got = [c for c in d["claims"] if judge(c, by)["level"] == "trend"]
     a = d["answers"]
-    want = [(len(ok) < MIN_WORKS, f"能直接看的作品有 {len(ok)} 件，至少要 {MIN_WORKS} 件"), (len(people) < MIN_CREATORS, f"作者有 {len(people)} 位，至少要 {MIN_CREATORS} 位"),
+    want = [(len(ok) < MIN_WORKS, f"看过画面、标好片段的作品有 {len(ok)} 件，至少要 {MIN_WORKS} 件"), (len(people) < MIN_CREATORS, f"这些作品的作者有 {len(people)} 位，至少要 {MIN_CREATORS} 位"),
             (not got, "还没有站得住的共同规律"), (not any(c["against"] or c["note"] for c in got), "还没有反例"),
             (not any(r["refs"] for k in ("borrow", "yours") for r in a.get(k, [])), "还没有对应的可用资产"), (not a.get("yours"), "还没写换成自己的题材怎么做")]
     return [text for bad, text in want if bad]

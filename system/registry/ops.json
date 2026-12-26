@@ -1843,6 +1843,46 @@
       }
     },
     {
+      "id": "library.makers",
+      "summary": "喜欢某条资产或某件作品的某一段（WK-0001#c1）时，看库里哪些样片能做出来，附理由。返回空就是现在做不出来",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "dims": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "layout",
+                "type",
+                "color",
+                "material",
+                "motion",
+                "camera",
+                "rhythm",
+                "transition",
+                "sound",
+                "narrative"
+              ]
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "library.prompt",
       "summary": "取一条资产的完整提示词：复刻、通用、网页代码、模板、只借维度、变体、避免清单。带上参数和时长会同步写进去",
       "level": "read",
@@ -2309,6 +2349,55 @@
           }
         },
         "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "library.want",
+      "summary": "用户说喜欢某处、库里又没有能做出来的样片时，记成缺口，下一批任务先补。note 照抄用户原话",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "dims": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "layout",
+                "type",
+                "color",
+                "material",
+                "motion",
+                "camera",
+                "rhythm",
+                "transition",
+                "sound",
+                "narrative"
+              ]
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "从第几秒到第几秒"
+          }
+        },
+        "required": [
+          "ref"
+        ],
         "additionalProperties": false
       }
     },
