@@ -1,8 +1,8 @@
 {
   "v": 1,
   "id": "FT-aifilm",
-  "title": "AI 影像与画风",
-  "lead": "看做 AI 短片的人怎么定画风、管动作、收拾出错的地方。",
+  "title": "AI 电影短片如何保持镜头连续性",
+  "lead": "镜头是一段段生成的，怎么让人觉得是同一个人、同一个地方、同一件事？",
   "range": "作者自述、采访和报道",
   "from": "2024-04-01",
   "to": "2026-12-25",
@@ -14,213 +14,47 @@
   "works": [
     {
       "id": "w1",
-      "title": "Dear Upstairs Neighbors",
-      "author": "Connie He",
-      "published": "2026-01-26",
-      "links": [
-        {
-          "platform": "blog.google",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/dear-upstairs-neighbors/",
-          "why": ""
-        },
-        {
-          "platform": "No Film School",
-          "url": "https://nofilmschool.com/dear-upstairs-neighbors-hybrid-ai-short-film",
-          "why": "写明了原作链接"
-        }
-      ],
-      "heat": [],
-      "access": "ok",
-      "block": "",
-      "picked": true,
-      "seen": "text",
-      "say": "先画分镜、概念图和角色设定，用这些画训练模型。动作由动画师先做一遍粗稿，模型照着画。现实用冷色，幻想用粗笔触和霓虹色。",
-      "take": "画风靠自己的画来定，动作靠粗稿来带，文字只补充说明。",
-      "limits": "只读了文章，没看到成片。训练专用模型要有自己的画和团队。",
-      "dateOf": "制作文章那天",
-      "checkedAt": "2026-12-25"
+      "work": "WK-0001",
+      "picked": true
     },
     {
       "id": "w2",
-      "title": "The Green Crayon",
-      "author": "Abdullah W.",
-      "published": "2026-12-15",
-      "links": [
-        {
-          "platform": "higgsfield.ai",
-          "url": "https://higgsfield.ai/@abdullahw/blogs/how-i-created-an-emotional-ai-animated-short-without-dialogue-the-green-crayon",
-          "why": ""
-        }
-      ],
-      "heat": [],
-      "access": "ok",
-      "block": "",
+      "work": "WK-0002",
       "picked": true,
-      "seen": "text",
-      "say": "主角是一支绿蜡笔，黏土质感，没有对白。先定好角色、蜡笔和纸的质感、场景、灯光和颜色，再生成镜头。",
-      "take": "用低头、停顿、慢慢挪动来演情绪，不用解释。",
-      "limits": "只看到封面和文章。作者写明一共生成了 194 次，没细说失败在哪。",
       "like": "S144",
-      "likeSay": "同样是手捏黏土的质感",
-      "checkedAt": "2026-12-25"
+      "likeSay": "同样是手捏黏土的质感"
     },
     {
       "id": "w3",
-      "title": "Air Head",
-      "author": "shy kids",
-      "published": "2024-04-02",
-      "links": [
-        {
-          "platform": "No Film School",
-          "url": "https://nofilmschool.com/sora-ai-filmmaker-interview",
-          "why": ""
-        },
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=9oryIMNVtto",
-          "why": "写明了原作链接"
-        },
-        {
-          "platform": "cgpress.org",
-          "url": "https://cgpress.org/archives/shy-kid-on-using-sora-to-create-air-head.html",
-          "why": "写明了原作链接"
-        }
-      ],
-      "heat": [
-        {
-          "platform": "YouTube",
-          "url": "https://www.youtube.com/watch?v=9oryIMNVtto",
-          "metric": "播放",
-          "unit": "次",
-          "window": "累计",
-          "value": 250000,
-          "at": "2026-12-25",
-          "basis": "页面显示“25万次观看”，是约数"
-        }
-      ],
-      "access": "ok",
-      "block": "",
-      "picked": true,
-      "seen": "text",
-      "say": "主角的头是一只黄气球。气球颜色常常不对，靠后期重新上色统一。20 秒的素材往往只剪两三秒来用。",
-      "take": "主角没有脸，就少了脸前后不一样这个大麻烦。",
-      "limits": "只读了采访，没看成片。用的是 2024 年的早期工具，现在的问题可能不同。",
-      "dateOf": "采访文章那天",
-      "checkedAt": "2026-12-25"
+      "work": "WK-0003",
+      "picked": true
     },
     {
       "id": "w4",
-      "title": "Dreams of Violets",
-      "author": "Ash Koosha、Pooya Koosha",
-      "published": "2026-06",
-      "links": [
-        {
-          "platform": "烂番茄",
-          "url": "https://editorial.rottentomatoes.com/article/dreams-of-violets-ai-film-interview/",
-          "why": ""
-        }
-      ],
-      "heat": [],
-      "access": "ok",
-      "block": "",
-      "picked": true,
-      "seen": "text",
-      "say": "75 分钟的长片，画面由 AI 生成。先写剧本，按传统拍片排好每场戏；剪辑、配乐、声音和调色由人来做。",
-      "take": "先把每场戏怎么走想好，再去生成。",
-      "limits": "只读了采访。作者自己说构图和动作“还有很长的路要走”。",
-      "dateOf": "采访更新于 6 月",
-      "checkedAt": "2026-12-25"
+      "work": "WK-0004",
+      "picked": true
     },
     {
       "id": "w5",
-      "title": "A Face Only a Mother Could Love",
-      "author": "Robert Gaudette",
-      "published": "2026-06-11",
-      "links": [
-        {
-          "platform": "letsdatascience.com",
-          "url": "https://letsdatascience.com/news/runway-showcases-ai-generated-shorts-to-packed-audience-3825c8ad",
-          "why": ""
-        }
-      ],
-      "heat": [],
-      "access": "ok",
-      "block": "",
-      "picked": true,
-      "seen": "text",
-      "say": "八分钟短片，讲一个面部受伤的巴黎男人。报道说他大量重复生成，直到前后镜头对得上，接成 30 秒以上的长场面。",
-      "take": "宁可多生成几遍挑接得上的，也不把接不上的硬剪在一起。",
-      "limits": "来源是转述报道，没看到作者自己的说明。",
-      "dateOf": "放映那天",
-      "checkedAt": "2026-12-25"
+      "work": "WK-0005",
+      "picked": true
     },
     {
       "id": "w6",
-      "title": "Lily",
-      "author": "Zoubeir ElJlassi",
-      "published": "2026-01-14",
-      "links": [
-        {
-          "platform": "blog.google",
-          "url": "https://blog.google/intl/en-mena/company-news/technology/lily-the-winner-of-the-global-ai-film-award/",
-          "why": ""
-        }
-      ],
-      "heat": [],
-      "access": "ok",
-      "block": "",
-      "picked": true,
-      "seen": "text",
-      "say": "整片保持阴沉的调子。先用 AI 帮忙画分镜，定下角色长什么样，再生成画面。",
-      "take": "全片守住一种调子，比每个镜头都好看更重要。",
-      "limits": "来源是工具厂商的文章，没写画面怎么保持一致。",
-      "checkedAt": "2026-12-25"
+      "work": "WK-0006",
+      "picked": true
     },
     {
       "id": "w7",
-      "title": "Original Short Film",
-      "author": "Simon Ball",
-      "published": "2024-07-04",
-      "links": [
-        {
-          "platform": "No Film School",
-          "url": "https://nofilmschool.com/ai-short-film",
-          "why": ""
-        }
-      ],
-      "heat": [],
-      "access": "ok",
-      "block": "",
+      "work": "WK-0007",
       "picked": true,
-      "seen": "text",
-      "say": "先实拍一遍，把素材拆成单张图，再逐张转换。每张都会有点不一样，画面会闪，他就把帧率压到每秒 10 格左右。",
-      "take": "消不掉的闪动，可以变成手工感。",
-      "limits": "只读了文章。作者没公开完整做法。",
       "like": "N192",
-      "likeSay": "同样把动作放慢到一格一格",
-      "checkedAt": "2026-12-25"
+      "likeSay": "同样把动作放慢到一格一格"
     },
     {
       "id": "w8",
-      "title": "Tsukiji Memory",
-      "author": "",
-      "published": "",
-      "links": [
-        {
-          "platform": "lbbonline.com",
-          "url": "https://lbbonline.com/news/tsukiji-memory-a-one-man-production-exploring-the-lengths-of-ai-possibilities",
-          "why": ""
-        }
-      ],
-      "heat": [],
-      "access": "blocked",
-      "block": "网站拒绝读取",
-      "picked": false,
-      "seen": "",
-      "say": "",
-      "take": "",
-      "limits": "",
-      "checkedAt": "2026-12-25"
+      "work": "WK-0008",
+      "picked": false
     }
   ],
   "claims": [
@@ -396,5 +230,16 @@
         "ask": ""
       }
     ]
-  }
+  },
+  "order": 4,
+  "gain": "学习生成视频的制作方法",
+  "question": "镜头是一段段生成的，怎么让人觉得是同一个人、同一个地方、同一件事？",
+  "look": [
+    "同一个角色在不同镜头里，哪些特征没有变",
+    "两个镜头靠什么接上：动作、视线、方向、光线还是声音",
+    "哪里露出了不连续，作者怎么遮住",
+    "作者公开说过怎么做的，写明出处"
+  ],
+  "accept": "多镜头叙事短片；同一角色或地点至少出现在三个镜头里",
+  "reject": "单镜头展示、混剪、预告片拼贴"
 }

@@ -1,0 +1,332 @@
+"""详情页内容（S35）：人写的解说放 `library/pages/<编号>.json`，和资产规格分开。
+
+- 这里只写解说：定义、看点、案例说明、对照、关键段、提示词。画面只写引用，不写网址。
+- 每个画面从哪来、能不能换内容、是原理演示还是实际应用，由 build() 按真实文件判断，写的人填不了。
+- 没写的就是空，页面照实说缺什么；不用统一的客套话补位。
+- 改这里不会产生资产新修订，已经用在作品里的选择不受影响。撤回只需删掉这份文件。
+
+画面引用：sample:S056 样片，file:S056/example-xx.webp 示例文件，clip:WK-0001#c1 真实作品片段，sketch:E014 示意图。
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any
+
+from tools import look_library as lib, look_media as media, look_taxonomy as tax
+
+LookError = lib.LookError
+MEDIA = re.compile(r"(sample|file|clip|sketch):(\S{3,120})")
+KEY = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
+TEXTS = {"enName": 60, "definition": 200, "fitLimit": 120, "whyItWorks": 400, "generalPromptZh": 1200, "generalMotionZh": 600, "generalPromptEn": 2400}
+LISTS = {"fitTasks": (6, 40), "howToMake": (8, 200), "commonPitfalls": (8, 160)}
+CASE = {"title": 40, "shortTitle": 12, "topicTag": 12, "storyNote": 240, "highlights": 60, "variantLabel": 12, "diffSummary": 120}
+COMPARE = {"title": 20, "subtitle": 40, "fixedNote": 200, "commonPoint": 200}
+FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", *TEXTS, *LISTS}
+# 写了等于没写的定义
+HOLLOW = re.compile(r"通过.{0,12}(视觉语言|结构层次)|降低观众理解成本|商业科普与短片表达|可并排对比核心规律")
+_CACHE: dict[str, tuple[Any, dict[str, dict[str, Any]]]] = {}
+
+
+def _bad(text: str) -> LookError:
+    return LookError("INVALID_INPUT", text, 400)
+
+
+def folder(root: Path) -> Path:
+    return lib.base(root) / "pages"
+
+
+def load_all(root: Path) -> dict[str, dict[str, Any]]:
+    d = folder(root)
+    files = sorted(d.glob("*.json")) if d.is_dir() else []
+    stamp = tuple((f.name, f.stat().st_mtime_ns) for f in files)
+    if _CACHE.get(str(d), (None,))[0] != stamp:
+        _CACHE[str(d)] = (stamp, {r["id"]: r for f in files if (r := lib.read_json(f))})
+    return _CACHE[str(d)][1]
+
+
+def load(root: Path, aid: str) -> dict[str, Any]:
+    return load_all(root).get(aid) or {}
+
+
+# ---------------------------------------------------------------- 检查和保存
+
+def _str(v: Any, name: str, limit: int) -> str:
+    s = str(v or "").strip()
+    if len(s) > limit:
+        raise _bad(f"{name}最多 {limit} 字，现在 {len(s)} 字")
+    if hit := HOLLOW.search(s):
+        raise _bad(f"{name}是套话：“{hit[0]}”。写这个风格独有的、看得见的东西")
+    return s
+
+
+def _case(root: Path, raw: Any, name: str) -> dict[str, Any]:
+    if not isinstance(raw, dict) or not KEY.fullmatch(str(raw.get("id") or "")):
+        raise _bad(f"{name}要有英文小写编号")
+    out = {"id": raw["id"], "media": str(raw.get("media") or ""), **{k: _str(raw.get(k), f"{name}的 {k}", n) for k, n in CASE.items() if raw.get(k)}}
+    if not MEDIA.fullmatch(out["media"]) or not _media(root, out["media"]):
+        raise _bad(f"{name}的画面不存在：{out['media'] or '没写'}")
+    segs = []
+    for s in raw.get("segments") or []:
+        if not all(isinstance(s.get(k), (int, float)) for k in ("start", "end")) or not 0 <= s["start"] <= s["end"]:
+            raise _bad(f"{name}的关键段起止秒数不对")
+        segs.append({"start": s["start"], "end": s["end"], "label": _str(s.get("label"), "关键段", 16)})
+    traits = []
+    for t in raw.get("traits") or []:
+        if t.get("dim") not in lib.DIMS:
+            raise _bad(f"{name}的特点维度只认：{'、'.join(lib.DIMS.values())}")
+        traits.append({"dim": t["dim"], "label": _str(t.get("label"), "特点名", 20), "value": _str(t.get("value"), "特点说明", 160), "scope": _str(t.get("scope"), "适用范围", 30)})
+    return {**out, "segments": segs, "traits": traits}
+
+
+def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
+    a = lib.get(root, raw.get("id"))
+    if odd := set(raw) - FIELDS:
+        raise _bad(f"不认识的内容：{'、'.join(sorted(odd))}")
+    out: dict[str, Any] = {"v": 1, "id": a["id"], **{k: _str(raw.get(k), k, n) for k, n in TEXTS.items() if raw.get(k)}}
+    for k, (n, size) in LISTS.items():
+        if raw.get(k):
+            out[k] = [_str(x, k, size) for x in raw[k][:n]]
+    if raw.get("coreTraits"):
+        out["coreTraits"] = [{"label": _str(t.get("label"), "看点名", 12), "text": _str(t.get("text"), "看点", 80)} for t in raw["coreTraits"][:5]]
+    for k, name in (("cases", "案例"), ("variants", "变体")):
+        if raw.get(k):
+            out[k] = [_case(root, c, f"{name} {c.get('id')}") for c in raw[k]]
+    if raw.get("nearStyles"):
+        out["nearStyles"] = [{**_case(root, c, f"相近风格 {c.get('id')}"), "styleId": lib.get(root, c.get("styleId"))["id"]} for c in raw["nearStyles"]]
+    ids = [c["id"] for k in ("cases", "variants", "nearStyles") for c in out.get(k) or []]
+    if len(set(ids)) != len(ids):
+        raise _bad("案例编号有重复")
+    pics = {c["id"]: _media(root, c["media"]) for k in ("cases", "variants", "nearStyles") for c in out.get(k) or []}
+    rows = []
+    for c in raw.get("comparisons") or []:
+        near = [c.get("defaultA"), c.get("defaultB"), *(c.get("candidatesB") or [])]
+        if not KEY.fullmatch(str(c.get("id") or "")) or set(near) - set(ids) or c["defaultB"] not in (c.get("candidatesB") or [c["defaultB"]]):
+            raise _bad(f"对照 {c.get('id')} 里有不存在的案例")
+        size = {(pics[i].get("width"), pics[i].get("height")) for i in near}
+        if c.get("aligned") and (len(size) != 1 or any(pics[i]["mediaType"] != "image" for i in near)):
+            raise _bad(f"对照 {c['id']} 说是像素对齐，但几张图尺寸不同")
+        rows.append({"id": c["id"], **{k: _str(c.get(k), f"对照的 {k}", n) for k, n in COMPARE.items() if c.get(k)}, "defaultA": c["defaultA"], "defaultB": c["defaultB"], "aligned": bool(c.get("aligned")),
+                     "diffPoints": [_str(x, "差异", 120) for x in (c.get("diffPoints") or [])[:4]], "candidatesB": c.get("candidatesB") or [c["defaultB"]]})
+    if rows:
+        out["comparisons"] = rows
+    if lab := raw.get("soundLab"):
+        out["soundLab"] = {"scenes": [str(x) for x in lab.get("scenes") or []], "tracks": [{"id": lib.get(root, t.get("id"))["id"], "note": _str(t.get("note"), "声音说明", 40)} for t in lab.get("tracks") or []]}
+        if lost := [x for x in out["soundLab"]["scenes"] if not MEDIA.fullmatch(x) or not _media(root, x)]:
+            raise _bad(f"配声音的画面不存在：{lost[0]}")
+    return {**out, **{k: raw[k] for k in ("by", "at", "sourceKey") if raw.get(k)}}
+
+
+def save(root: Path, raw: dict[str, Any], *, by: str = "library") -> dict[str, Any]:
+    d = clean(root, raw) | {"by": raw.get("by") or by, "at": lib.now()}
+    with lib.lock(root):
+        folder(root).mkdir(parents=True, exist_ok=True)
+        lib._cache._atomic_write_json(folder(root) / f"{d['id']}.json", d)
+    return d
+
+
+def remove(root: Path, aid: str) -> None:
+    with lib.lock(root):
+        (folder(root) / f"{lib._check_id(aid)}.json").unlink(missing_ok=True)
+
+
+def check(root: Path) -> list[str]:
+    out = []
+    for i, d in load_all(root).items():
+        try:
+            if clean(root, d)["id"] != i or not (folder(root) / f"{i}.json").is_file():
+                out.append(f"{i} 的编号和文件名对不上")
+        except LookError as e:
+            out.append(f"{i} {e}")
+    return out
+
+
+# ---------------------------------------------------------------- 画面
+
+def _media(root: Path, ref: str) -> dict[str, Any] | None:
+    """一个画面的地址、来路、能不能换内容。文件不在就返回空。"""
+    from tools import look_api, look_slots as slots, look_works as works
+    m = MEDIA.fullmatch(ref)
+    if not m:
+        return None
+    kind, key = m[1], m[2]
+    if kind == "sample":
+        s = lib.samples(root).get(key)
+        w = look_api._wall(root, s) if s else None
+        if not w or not w["loop"]:
+            return None
+        origin = "open" if (s.get("source") or {}).get("open") else "own"
+        return {"mediaType": "live_video", "styleId": key, "videoUrl": w["loop"], "posterUrl": w["poster"], "stageUrl": f"/looks/stage/{key}.html", "audioUrl": w["audio"] or "", "duration": w["duration"], "aspects": w["aspects"],
+                "origin": origin, "grade": slots.sample_grade(root, s), "rights": "own", "rightsName": "能换成你的内容", "params": len(w["params"])}
+    if kind == "file":
+        aid, _, name = key.partition("/")
+        x = next((x for x in media.view(root, aid) if x["file"] == name and not x["missing"]), None) if lib.ID_RE.fullmatch(aid) else None
+        return x and _file(aid, x)
+    if kind == "clip":
+        hit = works.CLIP.fullmatch(key)
+        w = works.load_all(root).get(hit[1]) if hit else None
+        c = next((c for c in w["clips"] if c["id"] == hit[2]), None) if w else None
+        return c and _film(works.clip(w, c))
+    a = lib.load_all(root).get(key)
+    k = lib.sketch(root, a) if a else None
+    return k and {"mediaType": "video", "styleId": key, "videoUrl": k["loop"], "posterUrl": k.get("poster") or "", "duration": None, "aspects": ["16:9"], "origin": "sketch", "grade": "principle", "rights": "reference", "rightsName": "只看个大概"}
+
+
+def _file(aid: str, x: dict[str, Any]) -> dict[str, Any]:
+    from tools import look_slots as slots
+    return {"mediaType": x["type"], "styleId": aid, "videoUrl": x["url"] if x["type"] == "video" else "", "imageUrl": x["url"] if x["type"] == "image" else "", "audioUrl": x["url"] if x["type"] == "audio" else "",
+            "posterUrl": x["poster"] or (x["url"] if x["type"] == "image" else ""), "duration": x.get("seconds"), "aspects": [], "width": x.get("width"), "height": x.get("height"),
+            "origin": slots.file_origin(x), "grade": slots.file_grade(x), "rights": x.get("license") or "unknown", "rightsName": x["licenseName"]}
+
+
+def _film(c: dict[str, Any]) -> dict[str, Any]:
+    return {"mediaType": "film", "styleId": "", "work": c["work"], "player": c["player"], "url": c["url"], "posterUrl": "", "from": c["from"], "to": c["to"], "duration": round(c["to"] - c["from"], 1), "aspects": [],
+            "origin": "work", "grade": "film", "rights": "reference", "rightsName": "仅供参考，不能放进作品", "checked": c["checked"]}
+
+
+def _show(row: dict[str, Any]) -> dict[str, Any]:
+    from tools import look_slots as slots
+    sec = row.get("duration")
+    return {"segments": [], "traits": [], "storyNote": "", **row, "originName": slots.ORIGINS[row["origin"]], "gradeName": slots.GRADES[row["grade"]], "durationLabel": f"{sec:g} 秒" if sec else ""}
+
+
+# ---------------------------------------------------------------- 拼成一页
+
+def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """还没人写解说的画面也要能看：标题用文件自己的说明，不编。"""
+    aid, out = a["id"], []
+    for c in clips:
+        if (ref := f"clip:{c['ref']}") not in used:
+            out.append({"id": f"film-{c['ref'].lower().replace('#', '-')}", "media": ref, **_film(c), "title": c["title"], "shortTitle": c["title"][:8], "storyNote": c["see"], "highlights": c["why"], "by": f"{c['author']}《{c['workTitle']}》"})
+    s = lib.samples(root).get(aid)
+    if s and f"sample:{aid}" not in used and (m := _media(root, f"sample:{aid}")):
+        dur, spec = s["duration"], a.get("spec") or {}
+        out.append({"id": "sample", "media": f"sample:{aid}", **m, "title": s.get("title") or a["name"], "shortTitle": "样片", "storyNote": s.get("note") or "",
+                    "segments": [{"start": round(p["from"] * dur, 2), "end": round(p["to"] * dur, 2), "label": re.split(r"[，。；,;]", p["action"])[0][:14]} for p in (spec.get("phases") or [])[:5]]})
+    files = [x for x in media.view(root, aid) if not x["missing"]]
+    by = {x["role"]: x for x in files}
+    if by.get("before", {}).get("type") == by.get("after", {}).get("type") == "image":
+        x, y = by["before"], by["after"]
+        out.append({"id": "pair", "media": "", **_file(aid, y), "mediaType": "before_after", "beforeUrl": x["url"], "afterUrl": y["url"], "beforeLabel": x.get("subject") or "处理前", "afterLabel": y.get("subject") or "处理后", "title": "前后对照", "shortTitle": "前后对照", "storyNote": y.get("alt") or ""})
+        files = [f for f in files if f not in (x, y)]
+    if by.get("a", {}).get("type") == by.get("b", {}).get("type") == "video":
+        x, y = by["a"], by["b"]
+        out.append({"id": "cut", "media": "", **_file(aid, x), "mediaType": "ab_video", "shotAUrl": x["url"], "shotAPoster": x["poster"], "shotALabel": x.get("subject") or "前一个镜头", "shotBUrl": y["url"], "shotBPoster": y["poster"], "shotBLabel": y.get("subject") or "后一个镜头", "title": "前后两个镜头", "shortTitle": "前后镜头", "storyNote": x.get("alt") or ""})
+        files = [f for f in files if f not in (x, y)]
+    for n, x in enumerate(files, 1):
+        if x["role"] != "variant" and (ref := f"file:{aid}/{x['file']}") not in used:
+            out.append({"id": f"file-{n}", "media": ref, **_file(aid, x), "title": x.get("subject") or f"示例 {n}", "shortTitle": (x.get("subject") or f"示例 {n}")[:8], "storyNote": x.get("alt") or ""})
+    if not s and a["kind"] != "tech" and f"sketch:{aid}" not in used and (m := _media(root, f"sketch:{aid}")):
+        out.append({"id": "sketch", "media": f"sketch:{aid}", **m, "title": "动作示意", "shortTitle": "示意"})
+    for n, x in enumerate(lib.tech_demos(root, a) if a["kind"] == "tech" else [], 1):
+        if x.get("loop"):
+            out.append({"id": f"demo-{n}", "media": "", "mediaType": "video", "styleId": aid, "videoUrl": x["loop"], "posterUrl": x.get("poster") or "", "duration": None, "aspects": [], "origin": "demo", "grade": "principle", "rights": "reference", "rightsName": f"授权：{x['license']}" if x.get("license") else "",
+                        "title": x["name"], "shortTitle": x["name"][:8], "storyNote": x.get("text") or "", "demo": x["id"]})
+    return out
+
+
+def _picture(root: Path, aid: str) -> dict[str, Any] | None:
+    """代表这一条的一张画面：样片、示例，都没有才用示意。"""
+    if m := _media(root, f"sample:{aid}"):
+        return m
+    x = next((x for x in media.view(root, aid) if not x["missing"] and x["type"] != "audio"), None)
+    return _file(aid, x) if x else _media(root, f"sketch:{aid}")
+
+
+def near(root: Path, a: dict[str, Any], used: set[str], count: int = 4) -> list[dict[str, Any]]:
+    """同一个专业库里相近的几条，要有画面。宁可少，不跨库凑数。"""
+    from tools import look_recommend as rec
+    every, me, out = lib.load_all(root), tax.place(root, a), []
+    where = {i: p for i, x in every.items() if i != a["id"] and i not in used and (p := tax.place(root, x))["lib"] == me["lib"] and (me["lib"] or x["kind"] == a["kind"])}
+    order = [r["id"] for r in rec.similar(root, a["id"], count=24) if r["id"] in where]
+    order.sort(key=lambda i: where[i]["sub"] != me["sub"])
+    if me["lib"]:
+        order += [i for i, p in where.items() if i not in order and p["sub"] == me["sub"]]
+    for i in order:
+        if len(out) >= count:
+            break
+        x = every[i]
+        m = _picture(root, i)
+        if m:
+            out.append(_show({"id": f"near-{i.lower()}", **m, "styleId": i, "styleName": x["name"], "title": x["name"], "shortTitle": x["name"][:8], "diffSummary": lib.line(x)}))
+    return out
+
+
+def sound(root: Path, a: dict[str, Any], plan: dict[str, Any] | None) -> dict[str, Any] | None:
+    """声音条目的试听台：自己和同类的几条，按实测响度算出一样响时各该开多大。配什么画面要有人指定，不自动借一段。"""
+    every = lib.load_all(root)
+    first = lambda i: next((x for x in media.view(root, i) if x["type"] == "audio" and not x["missing"]), None)  # noqa: E731
+    if not first(a["id"]):
+        return None
+    if plan:
+        ask = [(t["id"], t.get("note") or "") for t in plan.get("tracks") or []]
+    else:
+        me = tax.place(root, a)
+        same = sorted((i for i, x in every.items() if i != a["id"] and x["kind"] == a["kind"] and tax.place(root, x)["lib"] == me["lib"] and first(i)), key=lambda i: (tax.place(root, every[i])["sub"] != me["sub"], i))
+        ask = [(i, lib.line(every[i])) for i in [a["id"], *same[:3]]]
+    rows = [(i, note, x) for i, note in ask if i in every and (x := first(i))]
+    loud = [x.get("lufs") for _, _, x in rows]
+    low = min(loud) if all(v is not None for v in loud) else None
+    tracks = [{"id": i, "title": every[i]["name"], "url": x["url"], "duration": x.get("seconds") or 0, "note": note, "lufs": x.get("lufs"), "gain": round(10 ** ((low - x["lufs"]) / 20), 3) if low is not None else None} for i, note, x in rows]
+    scenes = []
+    for ref in (plan or {}).get("scenes") or []:
+        if m := _media(root, ref):
+            sid = m["styleId"]
+            scenes.append({"id": sid, "name": every[sid]["name"], "url": m["videoUrl"], "poster": m["posterUrl"]})
+    return {"tracks": tracks, "scenes": scenes}
+
+
+def words(a: dict[str, Any], spec: dict[str, Any], names: dict[str, str]) -> dict[str, Any]:
+    """没有画面的条目，把做法写清楚，不放空播放器。"""
+    return {"plain": spec.get("plain") or spec.get("oneLine") or lib.line(a), "steps": [p["action"] for p in (spec.get("phases") or [])[:5] if p.get("action")] or (spec.get("steps") or [])[:5],
+            "detail": [[names.get(k, k), v] for k, v in (spec.get("detail") or {}).items()][:6]}
+
+
+def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    from tools import look_resolve, look_slots as slots, look_works as works
+    a = (every or lib.load_all(root))[aid]
+    spec = look_resolve.filled(root, a).get("spec") or {}
+    p, place = load(root, aid), tax.place(root, a)
+    libs = tax.libs(root)
+    fill = lambda rows: [_show({**c, **m, **({"by": "《{}》".format(works.load_all(root)[m["work"]]["title"])} if m["mediaType"] == "film" else {}), "styleId": c.get("styleId") or m["styleId"]}) for c in rows or [] if (m := _media(root, c["media"]))]  # noqa: E731
+    cases, variants, close = fill(p.get("cases")), fill(p.get("variants")), fill(p.get("nearStyles"))
+    for c in close:
+        c["styleName"] = (every or lib.load_all(root))[c["styleId"]]["name"]
+    used = {c["media"] for c in [*(p.get("cases") or []), *(p.get("variants") or [])]}
+    auto = [_show(c) for c in _auto(root, a, used, works.by_ref(root).get(aid, []))]
+    films = [c for c in [*cases, *auto] if c["grade"] == "film"]
+    rank = {"applied": 0, "principle": 1}
+    cases = [*films, *[c for c in cases if c["grade"] != "film"], *sorted((c for c in auto if c["grade"] != "film"), key=lambda c: rank[c["grade"]])]
+    close = close or near(root, a, {c["styleId"] for c in cases})
+    known = {c["id"] for c in [*cases, *variants, *close]}
+    compare = [c for c in p.get("comparisons") or [] if {c["defaultA"], c["defaultB"]} <= known]
+    seen = [c for c in cases if c["mediaType"] in ("live_video", "video", "image")]
+    if len(seen) > 1 and not compare:
+        compare.append({"id": "cases", "title": "换个题材看", "subtitle": "同一条，不同画面", "defaultA": seen[0]["id"], "defaultB": seen[1]["id"], "aligned": False, "diffPoints": [], "candidatesB": [c["id"] for c in seen[1:]]})
+    if seen and close and not any(set(c["candidatesB"]) & {x["id"] for x in close} for c in compare):
+        compare.append({"id": "near", "title": "和相近的比", "subtitle": close[0]["styleName"], "defaultA": seen[0]["id"], "defaultB": close[0]["id"], "aligned": False, "diffPoints": [], "candidatesB": [c["id"] for c in close]})
+    tech, fit = spec.get("tech") or {}, spec.get("fit") or {}
+    split = lambda v: [x.strip() for x in (re.split(r"[、,，;；/]", v) if isinstance(v, str) else v or []) if x and x.strip()]  # noqa: E731
+    kinds = {c["mediaType"] for c in cases}
+    lab = sound(root, a, p.get("soundLab"))
+    place_name = (libs.get(place["lib"]) or {}).get("name") or ("实现技术" if a["kind"] == "tech" else "待整理")
+    out = {
+        "id": aid, "name": a["name"], "kind": a["kind"], "revision": a["revision"], "written": bool(p), "category": place_name, "sub": place.get("sub") or "",
+        "mode": "text" if not kinds else "sound" if kinds == {"audio"} else "still" if kinds <= {"image", "before_after"} else "motion",
+        "enName": p.get("enName") or (spec.get("en") or {}).get("name") or "",
+        "definition": p.get("definition") or spec.get("oneLine") or lib.line(a),
+        "coreTraits": p.get("coreTraits") or [{"label": "", "text": x} for x in (spec.get("core") or [])[:3]],
+        "fitTasks": p.get("fitTasks") or (split(a.get("use")) or split(fit.get("types")))[:4],
+        "fitLimit": p.get("fitLimit") or (spec.get("unfit") or [""])[0],
+        "whyItWorks": p.get("whyItWorks") or spec.get("principle") or spec.get("why") or tech.get("principle") or "",
+        "howToMake": p.get("howToMake") or (tech.get("when") if a["kind"] == "tech" else spec.get("build") or list((spec.get("detail") or {}).values()) or spec.get("steps")) or [],
+        "commonPitfalls": p.get("commonPitfalls") or ([f"{x['wrong']}。改法：{x['fix']}" for x in tech.get("pitfalls") or []] if a["kind"] == "tech" else spec.get("mistakes")) or [],
+        "techParams": tech.get("params") or [],
+        "traits": [{"dim": d, "label": lib.DIMS[d], "value": x, "scope": ""} for d, x in (spec.get("dims") or {}).items()],
+        "cases": cases, "variants": variants, "nearStyles": close, "comparisons": compare,
+        "soundLab": lab, "text": None if cases else words(a, spec, (libs.get(place["lib"]) or {}).get("detail") or {}),
+        "slots": slots.of(root, aid),
+    }
+    need = {"definition": "一句话定义", "coreTraits": "看得出的特点", "whyItWorks": "为什么有效", "howToMake": "怎么做", "commonPitfalls": "常见失败"}
+    out["blank"] = [n for k, n in need.items() if not out[k]]
+    return out

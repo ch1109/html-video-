@@ -1,9 +1,8 @@
-/**
- * 新版「方案 A 详情页」差异化媒体舞台（PRD 07）。
- * 覆盖：3D空间 / 图片放大镜 / 动态文字实时中文试排 / 转场三段区间精调 / 整片视频独立时长对照 / 声音同画面无缝切轨。
- */
+/** 详情页的画面区：样片、图片、前后对照、前后镜头、声音、纯文字，以及并排比较。 */
 
 import { esc } from "./look-api.js";
+import { paramPanel } from "./look-params.js";
+import { lookStage, transport } from "./look-stage.js";
 
 const prefersReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -59,18 +58,18 @@ function renderSoundStage(host, store, toast) {
   const { state, profile } = store;
   const lab = profile.soundLab;
   const curTrack = lab.tracks.find((t) => t.id === state.soundTrackId) || lab.tracks[0];
-  const curVideo = lab.videoOptions.find((v) => v.id === state.soundVideoId) || lab.videoOptions[0];
+  const curVideo = lab.scenes.find((x) => x.id === state.soundVideoId) || lab.scenes[0];
 
   host.innerHTML = `
     <div class="lk2-stage-frame lk2-sound-frame">
-      <video class="lk2-video" src="${esc(curVideo.url)}" poster="${esc(curVideo.poster)}" muted loop playsinline ${prefersReduced() ? "" : "autoplay"}></video>
+      ${curVideo ? `<video class="lk2-video" src="${esc(curVideo.url)}" poster="${esc(curVideo.poster)}" muted loop playsinline ${prefersReduced() ? "" : "autoplay"}></video>` : ""}
       <div class="lk2-stage-badges">
         <span class="lk2-badge">配乐试听：${esc(curTrack.title)}</span>
         <span class="lk2-badge lk2-badge-muted">${state.soundPlaying ? "正在发声（仅单轨）" : "默认静音 · 点击下方试听"}</span>
       </div>
       <div class="lk2-sound-overlay">
         <div class="lk2-sound-now">
-          <strong>${esc(curTrack.id)} · ${esc(curTrack.title)}</strong>
+          <strong>${esc(curTrack.title)}</strong>
           <span>${esc(curTrack.note)}</span>
         </div>
         <audio id="lk2-active-audio" preload="metadata" src="${esc(curTrack.url)}"></audio>
@@ -83,13 +82,8 @@ function renderSoundStage(host, store, toast) {
         <span class="lk2-time mono" data-snd="time">0.0 / ${curTrack.duration.toFixed(1)}s</span>
       </div>
       <div class="lk2-ctrl-right">
-        <label class="lk2-check-inline">
-          <input type="checkbox" data-snd="norm"${state.soundLoudnessMatch ? " checked" : ""}>
-          <span>响度匹配试听</span>
-        </label>
-        <select class="lk2-select" data-snd="video" aria-label="搭配参考画面">
-          ${lab.videoOptions.map((vo) => `<option value="${esc(vo.id)}"${vo.id === curVideo.id ? " selected" : ""}>${esc(vo.label)}</option>`).join("")}
-        </select>
+        ${lab.tracks.every((x) => x.gain) ? `<label class="lk2-check-inline"><input type="checkbox" data-snd="norm"${state.soundLoudnessMatch ? " checked" : ""}> <span>调到一样响再比</span></label>` : ""}
+        ${lab.scenes.length ? `<select class="lk2-select" data-snd="video" aria-label="配着哪段画面听">${lab.scenes.map((x) => `<option value="${esc(x.id)}"${x.id === curVideo.id ? " selected" : ""}>配着「${esc(x.name)}」听</option>`).join("")}</select>` : ""}
       </div>
     </div>
     <div class="lk2-sound-tracks" role="group" aria-label="同画面切换音轨">
@@ -97,13 +91,12 @@ function renderSoundStage(host, store, toast) {
         .map(
           (t) => `
           <button type="button" class="lk2-track-btn" data-snd-track="${esc(t.id)}" aria-pressed="${t.id === curTrack.id}">
-            <strong>${esc(t.id)} · ${esc(t.title)}</strong>
+            <strong>${esc(t.title)}</strong>
             <small>${t.duration.toFixed(1)}s · ${esc(t.note)}</small>
           </button>`
         )
         .join("")}
     </div>
-    <p class="lk2-meta-text" style="margin-top:6px;">提示：切换音轨会保留当前播放时间点（按目标轨时长取模），并立刻停止旧轨，始终只听一路声音。</p>
   `;
 
   const audio = host.querySelector("#lk2-active-audio");
@@ -113,7 +106,7 @@ function renderSoundStage(host, store, toast) {
   const badgeMuted = host.querySelector(".lk2-badge-muted");
 
   const applyVolume = (tr) => {
-    audio.volume = state.soundLoudnessMatch ? tr.normGain : 1.0;
+    audio.volume = state.soundLoudnessMatch ? tr.gain : 1.0;
   };
   applyVolume(curTrack);
   if (state.soundTime > 0) {
@@ -165,7 +158,7 @@ function renderSoundStage(host, store, toast) {
   host.querySelector("[data-snd=norm]")?.addEventListener("change", (e) => {
     state.soundLoudnessMatch = e.target.checked;
     applyVolume(curTrack);
-    toast(state.soundLoudnessMatch ? "已开启响度匹配试听（均衡各轨音量）" : "已恢复原始音量");
+    toast(state.soundLoudnessMatch ? "已按实测响度调到一样响" : "已恢复原始音量");
   });
   host.querySelector("[data-snd=video]")?.addEventListener("change", (e) => {
     state.soundVideoId = e.target.value;
@@ -194,19 +187,19 @@ export function renderV2PrimaryStage(host, store, toast) {
   const { state, profile } = store;
 
   // 声音设计专用舞台
-  if (profile.mediaKind === "sound_design" && profile.soundLab) {
+  if (profile.mode === "sound" && profile.soundLab) {
     renderSoundStage(host, store, toast);
     return;
   }
 
   const item = store.getViewingCase();
   // 纯文字手法结构板（绝不放置假播放器）
-  if (!item || profile.mediaKind === "text_craft") {
-    const ts = profile.textStructure || { plain: profile.definition, steps: [], detail: [] };
+  if (!item) {
+    const ts = profile.text || { plain: profile.definition, steps: [], detail: [] };
     host.innerHTML = `
       <div class="lk2-text-board">
         <div class="lk2-tb-head">
-          <span class="lk2-tag">纯结构 / 叙事手法 · 无须示例视频</span>
+          <span class="lk2-tag">只有文字说明</span>
           <h2>${esc(profile.name)}</h2>
         </div>
         <p class="lk2-tb-plain">${esc(ts.plain || profile.definition)}</p>
@@ -220,7 +213,7 @@ export function renderV2PrimaryStage(host, store, toast) {
             ? `<dl class="lk2-tb-dl">${ts.detail.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`
             : ""
         }
-        <p class="lk2-meta-text">本条暂无配套视频或图片；右侧可直接查看适用场景、复制通用指令或带入项目。</p>
+        <p class="lk2-meta-text">还没有配套画面。</p>
       </div>
     `;
     return;
@@ -294,91 +287,17 @@ export function renderV2PrimaryStage(host, store, toast) {
     return;
   }
 
-  // 视频 / 实时沙箱舞台
-  const isIframe = state.stageMode === "live_iframe" && item.stageUrl;
-  const activeSeg = item.segments?.find((s) => s.id === state.activeSegmentId) || null;
-  const isPortrait = state.viewingAspect === "9:16";
+  if (item.mediaType === "film") {
+    filmStage(host, item);
+    return;
+  }
 
-  if (isIframe) {
-    const q = new URLSearchParams({ aspect: state.viewingAspect });
-    const extraParams = {};
-    if (profile.mediaKind === "motion_text" && state.textLabValues) {
-      Object.assign(extraParams, state.textLabValues);
-    }
-    if (profile.mediaKind === "transition") {
-      extraParams.dir = state.transLabDir;
-      extraParams.power = state.transLabPower;
-    }
-    if (Object.keys(extraParams).length) q.set("params", JSON.stringify(extraParams));
-    const iframeSrc = `${item.stageUrl}?${q}`;
-    host.innerHTML = `
-      <div class="lk2-stage-frame ${isPortrait ? "is-portrait" : ""}">
-        <div class="lk2-iframe-wrap ${isPortrait ? "is-9-16" : ""}">
-          <iframe src="${esc(iframeSrc)}" sandbox="allow-scripts" title="${esc(item.title)} 实时试演"></iframe>
-        </div>
-        <div class="lk2-stage-badges">
-          <span class="lk2-badge">实时沙箱：${esc(item.title)}</span>
-          <span class="lk2-badge lk2-badge-muted">${esc(state.viewingAspect)}</span>
-        </div>
-      </div>
-      <div class="lk2-stage-controls">
-        <div class="lk2-ctrl-left">
-          <button type="button" class="lk2-btn lk2-btn-sm" data-st="to-video">切回流畅视频</button>
-          <div class="lk2-seg-group" role="group" aria-label="画幅切换">
-            ${(item.availableAspects || ["16:9"])
-              .map((a) => `<button type="button" class="lk2-seg-btn" data-aspect="${a}" aria-pressed="${a === state.viewingAspect}">${a}</button>`)
-              .join("")}
-          </div>
-        </div>
-        <span class="lk2-meta-text">参数实时注入 ${esc(item.stageUrl)}</span>
-      </div>
-    `;
-    // 驱动工作台沙箱页外部时钟：按 1920×1080/1080×1920 逻辑尺寸等比缩放，并在 ready 后循环发送 seek
-    const iframe = host.querySelector("iframe");
-    const wrap = host.querySelector(".lk2-iframe-wrap");
-    const dur = item.duration || 10;
-    const [lw, lh] = isPortrait ? [1080, 1920] : state.viewingAspect === "1:1" ? [1080, 1080] : [1920, 1080];
-    if (iframe && wrap) {
-      iframe.style.position = "absolute";
-      iframe.style.left = "0";
-      iframe.style.top = "0";
-      iframe.style.width = `${lw}px`;
-      iframe.style.height = `${lh}px`;
-      iframe.style.transformOrigin = "0 0";
-      wrap.style.position = "relative";
-      wrap.style.overflow = "hidden";
-      const fit = () => {
-        const w = wrap.clientWidth || 1;
-        iframe.style.transform = `scale(${w / lw})`;
-      };
-      fit();
-      const ro = new ResizeObserver(fit);
-      ro.observe(wrap);
-      let raf = 0;
-      let startTs = 0;
-      let alive = true;
-      const onMsg = (e) => {
-        if (!alive || e.source !== iframe.contentWindow) return;
-        if (e.data?.avs === "ready") {
-          startTs = performance.now() - 800; // 从 0.8s 处开始直接呈现清晰文字/画面
-          const tick = (now) => {
-            if (!alive || !iframe.isConnected) return;
-            const t = ((now - startTs) / 1000) % dur;
-            iframe.contentWindow?.postMessage({ avs: "seek", t }, "*");
-            if (!prefersReduced()) raf = requestAnimationFrame(tick);
-          };
-          iframe.contentWindow?.postMessage({ avs: "seek", t: 0.8 }, "*");
-          if (!prefersReduced()) raf = requestAnimationFrame(tick);
-        }
-      };
-      window.addEventListener("message", onMsg);
-      host.__lk2StageStop = () => {
-        alive = false;
-        cancelAnimationFrame(raf);
-        ro.disconnect();
-        window.removeEventListener("message", onMsg);
-      };
-    }
+  const own = Boolean(item.stageUrl && item.styleId === profile.id && store.live?.params?.length);
+  const activeSeg = item.segments?.find((s) => s.id === state.activeSegmentId) || null;
+
+  if (own && state.stageMode === "live") {
+    renderLive(host, store, toast, item);
+    return;
   } else {
     host.innerHTML = `
       <div class="lk2-stage-frame">
@@ -396,7 +315,7 @@ export function renderV2PrimaryStage(host, store, toast) {
           <span class="lk2-time mono" data-vid="time">0.0 / ${(item.duration || 10).toFixed(1)}s</span>
         </div>
         <div class="lk2-ctrl-right">
-          ${item.stageUrl ? `<button type="button" class="lk2-ctrl-btn" data-st="to-live">实时沙箱</button>` : ""}
+          ${own ? `<button type="button" class="lk2-ctrl-btn" data-st="to-live">换成我的内容</button>` : ""}
           <button type="button" class="lk2-ctrl-btn" data-vid="full">全屏</button>
         </div>
       </div>
@@ -463,146 +382,64 @@ export function renderV2PrimaryStage(host, store, toast) {
   }
 
   host.querySelector("[data-st=to-live]")?.addEventListener("click", () => {
-    state.stageMode = "live_iframe";
+    state.stageMode = "live";
     renderV2PrimaryStage(host, store, toast);
+    host.querySelector(".lk-params :is(input,textarea,select)")?.focus({ preventScroll: true });
   });
-  host.querySelector("[data-st=to-video]")?.addEventListener("click", () => {
-    state.stageMode = "video";
-    renderV2PrimaryStage(host, store, toast);
-  });
-  host.querySelectorAll("[data-aspect]").forEach((b) =>
-    b.addEventListener("click", () => {
-      state.viewingAspect = b.dataset.aspect;
-      renderV2PrimaryStage(host, store, toast);
-    })
-  );
-
-  // 追加动态文字专属「中文试排面板」（PRD T13）
-  if (profile.mediaKind === "motion_text" && profile.textLab) {
-    renderTextLabPanel(host, store, toast);
-  }
-  // 追加转场专属「过渡区间精调」（PRD T14）
-  if (profile.mediaKind === "transition" && profile.transitionLab) {
-    renderTransitionLabPanel(host, store, toast);
-  }
 }
 
-function renderTextLabPanel(host, store, toast) {
-  const { state, profile } = store;
-  const lab = profile.textLab;
-  const key = lab.paramKey || "beat1";
-  const curVal = state.textLabValues?.[key] || "";
-  const isOverflow = curVal.length > lab.maxRecommended;
-  const wrap = document.createElement("div");
-  wrap.className = "lk2-lab-box";
-  wrap.innerHTML = `
-    <div class="lk2-lab-head">
-      <strong>中文文案实时试排</strong>
-      <div class="lk2-seg-group" role="group" aria-label="文案预设">
-        ${lab.presets
-          .map((pr) => `<button type="button" class="lk2-seg-btn" data-tl-preset="${pr.id}" aria-pressed="${pr.id === state.textLabPresetId}">${esc(pr.label)}</button>`)
-          .join("")}
+/** 真实作品：点了才加载官方播放器，直接从那几秒开始。不下载，也不存副本。 */
+function filmStage(host, item) {
+  host.innerHTML = `
+    <div class="lk2-stage-frame lk2-film" data-film>
+      <button type="button" class="lk2-film-go"><strong>播放这一段</strong><span>${esc(clock(item.from))} 到 ${esc(clock(item.to))} · 从${esc(item.player?.site || "原网站")}加载</span></button>
+    </div>
+    <div class="lk2-stage-controls"><span class="lk2-meta-text">${esc(item.storyNote)}</span><a class="lk2-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">去原网站看</a></div>`;
+  const go = host.querySelector(".lk2-film-go");
+  go.addEventListener("click", () => {
+    if (!item.player?.src) return window.open(item.url, "_blank", "noopener,noreferrer");
+    const f = document.createElement("iframe");
+    Object.assign(f, { src: item.player.src, title: item.title, allowFullscreen: true, referrerPolicy: "strict-origin-when-cross-origin" });
+    f.allow = "autoplay; fullscreen; encrypted-media";
+    host.querySelector("[data-film]").replaceChildren(f);
+    f.focus();
+  });
+}
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+/** 换成自己的内容：参数来自样片清单，画面实时重算。改过的设置会一起写进作品。 */
+function renderLive(host, store, toast, item) {
+  const { state, live, profile } = store;
+  const aspects = item.availableAspects;
+  if (!aspects.includes(state.viewingAspect)) state.viewingAspect = aspects[0];
+  host.innerHTML = `
+    <div class="lk2-live">
+      <div class="lk2-live-stage"><div data-live></div><div class="lk-transport" data-bar></div></div>
+      <div class="lk2-live-side">
+        <div class="lk2-lab-head"><strong>换成我的内容</strong><button type="button" class="lk2-link" data-st="to-video">看原样片</button></div>
+        ${aspects.length > 1 ? `<div class="lk2-seg-group" role="group" aria-label="画幅">${aspects.map((a) => `<button type="button" class="lk2-seg-btn" data-aspect="${a}" aria-pressed="${a === state.viewingAspect}">${{ "16:9": "横屏", "9:16": "竖屏", "1:1": "方形" }[a] || a}</button>`).join("")}</div>` : ""}
+        <div class="lk-tune" data-params></div>
+        <button type="button" class="lk2-btn lk2-btn-sm" data-live-reset>恢复默认</button>
       </div>
-    </div>
-    <div class="lk2-lab-row">
-      <input type="text" class="lk2-input" id="lk2-tl-input" value="${esc(curVal)}" aria-label="试排文案" placeholder="输入短标题、长中文或中英混排">
-      <button type="button" class="lk2-btn lk2-btn-primary lk2-btn-sm" data-tl-apply>更新画面并重播</button>
-    </div>
-    ${
-      isOverflow
-        ? `<div class="lk2-warn-line" role="alert">当前共 ${curVal.length} 字（超过单句上限 ${lab.maxRecommended} 字）：为避免画面截断或报错，请精简后再渲染，或点「精简试排」用前 ${lab.maxRecommended} 字预览（原文保留不丢失）。
-            <button type="button" class="lk2-link" data-tl-fit style="margin-left:8px;">按 ${lab.maxRecommended} 字精简试排</button></div>`
-        : `<p class="lk2-meta-text">当前 ${curVal.length} 字（符合单句上限 ${lab.maxRecommended} 字）。点击「更新画面并重播」将在沙箱中实时渲染。</p>`
-    }
-  `;
-  host.append(wrap);
-
-  wrap.querySelectorAll("[data-tl-preset]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const pr = lab.presets.find((p) => p.id === btn.dataset.tlPreset);
-      if (!pr) return;
-      state.textLabPresetId = pr.id;
-      state.textLabValues = { ...pr.values };
-      renderV2PrimaryStage(host, store, toast);
-    })
-  );
-  wrap.querySelector("[data-tl-fit]")?.addEventListener("click", () => {
-    const src = wrap.querySelector("#lk2-tl-input").value.trim() || curVal;
-    const fitted = src.slice(0, lab.maxRecommended);
-    state.textLabValues = { ...(state.textLabValues || {}), [key]: fitted };
-    if (key === "beat1") Object.assign(state.textLabValues, { beat2: "再拉近客户", beat3: "推掉旧流程", beat4: "挤出新时间", close: "先精简重点动词" });
-    state.stageMode = "live_iframe";
-    renderV2PrimaryStage(host, store, toast);
-    toast(`已用精简版「${fitted}」刷新实时沙箱`);
+    </div>`;
+  const $ = (s) => host.querySelector(s);
+  const now = () => ({ params: state.params || {}, duration: state.paramSec || null });
+  let bar;
+  const stage = lookStage($("[data-live]"), { id: profile.id, title: profile.name, aspect: state.viewingAspect, ...now(), onReady: (i) => bar?.setDuration(i.duration) });
+  bar = transport($("[data-bar]"), { duration: live.duration, targets: () => [stage], fullscreen: () => stage.frame, audioUrl: live.audio, extra: true, marks: () => item.segments.map((s) => s.start), onTime: () => {} });
+  const panel = paramPanel($("[data-params]"), live, {
+    onError: (m) => toast(m, true),
+    onChange: (_all, changed, sec) => { state.params = changed; state.paramSec = sec; stage.update({ params: changed, duration: sec }, 300); },
   });
-  wrap.querySelector("[data-tl-apply]")?.addEventListener("click", () => {
-    const val = wrap.querySelector("#lk2-tl-input").value.trim();
-    if (!val) return;
-    if (val.length > lab.maxRecommended) {
-      state.textLabValues = { ...(state.textLabValues || {}), [key]: val };
-      renderV2PrimaryStage(host, store, toast);
-      toast(`「${val.slice(0, 8)}…」共 ${val.length} 字，超出本模板单句上限 ${lab.maxRecommended} 字，请先精简再渲染`, true);
-      return;
-    }
-    const base = state.textLabValues || {};
-    state.textLabValues = key === "beat1"
-      ? {
-          beat1: val,
-          beat2: (base.beat2 || "再拉近客户").slice(0, 8),
-          beat3: (base.beat3 || "推掉旧流程").slice(0, 8),
-          beat4: (base.beat4 || "挤出新时间").slice(0, 8),
-          close: (base.close || "方案都是动词").slice(0, 12),
-        }
-      : { ...base, [key]: val };
-    state.stageMode = "live_iframe";
-    renderV2PrimaryStage(host, store, toast);
-    toast("已用新中文文案刷新实时沙箱并重播");
-  });
-}
-
-function renderTransitionLabPanel(host, store, toast) {
-  const { state, profile } = store;
-  const lab = profile.transitionLab;
-  const wrap = document.createElement("div");
-  wrap.className = "lk2-lab-box";
-  wrap.innerHTML = `
-    <div class="lk2-lab-head">
-      <strong>转场三段结构与过渡精调（T14）</strong>
-      <button type="button" class="lk2-btn lk2-btn-sm ${state.segmentLoop && state.activeSegmentId === "tr2" ? "lk2-btn-primary" : ""}" data-tr-loop-mid>
-        ${state.segmentLoop && state.activeSegmentId === "tr2" ? "正在循环过渡区间（1.3–3.7s）" : "单独循环过渡区间（1.3–3.7s）"}
-      </button>
-    </div>
-    <div class="lk2-tr-steps">
-      <div class="lk2-tr-step"><span>前镜头</span><strong class="mono">${lab.beforeSeg.start}–${lab.beforeSeg.end}s</strong><small>${esc(lab.beforeSeg.label)}</small></div>
-      <div class="lk2-tr-step is-mid"><span>过渡核心</span><strong class="mono">${lab.transSeg.start}–${lab.transSeg.end}s</strong><small>${esc(lab.transSeg.label)}</small></div>
-      <div class="lk2-tr-step"><span>后镜头</span><strong class="mono">${lab.afterSeg.start}–${lab.afterSeg.end}s</strong><small>${esc(lab.afterSeg.label)}</small></div>
-    </div>
-    <div class="lk2-lab-row">
-      <label class="lk2-inline-label">方向
-        <select class="lk2-select" data-tr-dir>${lab.directions.map((d) => `<option value="${d.value}"${d.value === state.transLabDir ? " selected" : ""}>${esc(d.label)}</option>`).join("")}</select>
-      </label>
-      <label class="lk2-inline-label">扭曲强度
-        <select class="lk2-select" data-tr-pow>${lab.powers.map((p) => `<option value="${p.value}"${Number(p.value) === Number(state.transLabPower) ? " selected" : ""}>${esc(p.label)}</option>`).join("")}</select>
-      </label>
-      <button type="button" class="lk2-btn lk2-btn-sm" data-tr-apply>应用到实时沙箱</button>
-    </div>
-  `;
-  host.append(wrap);
-
-  wrap.querySelector("[data-tr-loop-mid]")?.addEventListener("click", () => {
-    const active = state.segmentLoop && state.activeSegmentId === "tr2";
-    state.stageMode = "video";
-    state.activeSegmentId = active ? null : "tr2";
-    state.segmentLoop = !active;
-    renderV2PrimaryStage(host, store, toast);
-  });
-  wrap.querySelector("[data-tr-apply]")?.addEventListener("click", () => {
-    state.transLabDir = wrap.querySelector("[data-tr-dir]").value;
-    state.transLabPower = Number(wrap.querySelector("[data-tr-pow]").value);
-    state.stageMode = "live_iframe";
-    renderV2PrimaryStage(host, store, toast);
-    toast("已按新方向与扭曲强度刷新转场沙箱");
-  });
+  if (state.params && Object.keys(state.params).length || state.paramSec) panel.set(state.params || {}, state.paramSec);
+  host.__lk2StageStop = () => { bar.stop(); stage.destroy(); };
+  $("[data-live-reset]").addEventListener("click", () => panel.set({}, null));
+  $("[data-st=to-video]").addEventListener("click", () => { state.stageMode = "video"; renderV2PrimaryStage(host, store, toast); });
+  host.querySelectorAll("[data-aspect]").forEach((b) => b.addEventListener("click", () => {
+    state.viewingAspect = b.dataset.aspect;
+    host.querySelectorAll("[data-aspect]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    stage.update({ aspect: state.viewingAspect });
+  }));
 }
 
 /** 渲染双栏对照舞台（并排独立原速播放 / 像素对齐滑杆分割） */
@@ -643,7 +480,7 @@ export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sl
               ? `<video src="${esc(item.videoUrl)}" poster="${esc(item.posterUrl || "")}" muted loop playsinline ${prefersReduced() ? "" : "autoplay"} controls aria-label="${esc(item.title)}"></video>`
               : `<button type="button" class="lk2-img-zoom-btn" data-z-src="${esc(item.imageUrl)}" data-z-alt="${esc(item.title)}"><img src="${esc(item.imageUrl)}" alt="${esc(item.title)}"></button>`
           }
-          <span class="lk2-cmp-tag">${tag} · ${esc(item.styleId)} · ${esc(item.shortTitle || item.title)}</span>
+          <span class="lk2-cmp-tag">${tag} · ${esc(item.shortTitle || item.title)}</span>
         </div>
         <figcaption class="lk2-cmp-cap"><strong>${esc(item.title)}</strong><span>${esc(item.durationLabel || item.sourceLabel)}</span></figcaption>
       </figure>
@@ -656,7 +493,7 @@ export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sl
     ${
       bothVideos
         ? `<div class="lk2-cmp-vidbar">
-            <span class="lk2-meta-text">独立原速播放（不强行变速、不伪造逐帧同步）</span>
+            <span class="lk2-meta-text">各按原速播放</span>
             <div class="lk2-btn-row">
               <button type="button" class="lk2-btn lk2-btn-sm" data-cv="restart">同时从头开始</button>
               <button type="button" class="lk2-btn lk2-btn-sm" data-cv="pause-all">全部暂停</button>

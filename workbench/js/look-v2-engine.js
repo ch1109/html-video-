@@ -1,10 +1,11 @@
 /**
- * 新版「方案 A 详情页」泛化状态与提示词引擎。
- * 复用并泛化 S056 原型已验证的全部约束：浏览/选择分离、冲突保护、单一提示词、反向隔离、草稿保护、真实项目幂等交接。
+ * 详情页的状态：正在看哪个案例、选了什么、指令台。
+ * 浏览和选择分开；指令由后端 look_prompts.desk 生成；写进作品走 look-mix 与 look-apply，和库里其他入口同一条路。
  */
 
-import { DIM_LABELS, findProfileCase } from "./look-v2-profiles.js";
+import { findProfileCase } from "./look-v2-profiles.js";
 import { looks } from "./look-api.js";
+import { getMix, patchMix } from "./look-mix.js";
 
 const CASE_FAV_KEY = "avs.look.v2.casefavs";
 
@@ -25,25 +26,22 @@ function saveCaseFavs(favs) {
   }
 }
 
-export function createV2Store(profile, detailData, userFavIds = []) {
+export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
   const firstCase = profile.cases[0] || null;
   const st = {
     profile,
     detailData,
     viewingCaseId: firstCase?.id || null,
     viewingAspect: firstCase?.availableAspects?.[0] || "16:9",
-    stageMode: "video", // video | live_iframe
+    stageMode: "video", // video | live
     activeSegmentId: null,
     segmentLoop: false,
 
-    // 媒介专属互动状态
-    textLabPresetId: profile.textLab?.presets?.[0]?.id || "short",
-    textLabValues: profile.textLab ? { ...profile.textLab.presets[0].values } : null,
-    transLabDir: "right",
-    transLabPower: 1.0,
-    transLabLooping: false,
+    // 换成自己的内容：改过的参数、时长
+    params: null,
+    paramSec: null,
     soundTrackId: profile.soundLab?.tracks?.[0]?.id || null,
-    soundVideoId: profile.soundLab?.videoOptions?.[0]?.id || null,
+    soundVideoId: profile.soundLab?.scenes?.[0]?.id || null,
     soundLoudnessMatch: false,
     soundPlaying: false,
     soundTime: 0,
@@ -65,20 +63,7 @@ export function createV2Store(profile, detailData, userFavIds = []) {
     undoStack: [],
     pendingConflict: null,
 
-    // 单一提示词状态
-    prompt: {
-      entryMode: "general", // general | tool | custom
-      toolTarget: profile.mediaKind === "image_style" ? "image" : profile.mediaKind === "sound_design" ? "video" : "video",
-      lang: "zh",
-      aspect: firstCase?.availableAspects?.[0] || "16:9",
-      duration: 8,
-      userBrief: "",
-      mustKeep: "",
-      avoidText: "",
-      editedText: null,
-      dirty: false,
-      previousDraft: null,
-    },
+    prompt: { target: "general", lang: "zh", aspect: "16:9", duration: 8, brief: "", keep: "", avoid: "", text: "", error: "", loading: true, edited: null, previous: null },
 
     // 独立收藏
     favStyle: userFavIds.includes(profile.id),
@@ -102,6 +87,7 @@ export function createV2Store(profile, detailData, userFavIds = []) {
   return {
     state: st,
     profile,
+    live: detailData.sample || null,
     subscribe(fn) {
       listeners.add(fn);
       return () => listeners.delete(fn);
@@ -161,8 +147,9 @@ export function createV2Store(profile, detailData, userFavIds = []) {
         id: `${input.caseId}:${input.dim}:${input.label}`,
         caseId: input.caseId,
         caseName: input.caseName,
+        styleId: input.styleId || profile.id,
         dim: input.dim,
-        dimLabel: DIM_LABELS[input.dim] || input.dim,
+        dimLabel: dims[input.dim] || input.dim,
         label: input.label,
         value: input.value,
         scope: input.scope || "全片通用",
@@ -184,8 +171,6 @@ export function createV2Store(profile, detailData, userFavIds = []) {
         st.selectedTraits = st.selectedTraits.filter((t) => t.dim !== incoming.dim);
         st.locks = st.locks.filter((l) => l.dim !== incoming.dim);
         st.selectedTraits.push(incoming);
-      } else if (resolution === "split_shot") {
-        st.selectedTraits.push({ ...incoming, scope: "指定镜头（独立）", id: `${incoming.id}:shot` });
       } else if (!st.selectedTraits.some((t) => t.id === incoming.id)) {
         st.selectedTraits.push(incoming);
       }
@@ -212,7 +197,7 @@ export function createV2Store(profile, detailData, userFavIds = []) {
       pushUndo();
       const i = st.locks.findIndex((l) => l.dim === dim);
       if (i >= 0) st.locks.splice(i, 1);
-      else st.locks.push({ dim, label: label || DIM_LABELS[dim] || dim, value });
+      else st.locks.push({ dim, label: label || dims[dim] || dim, value });
       emit("selection");
     },
     undo() {
@@ -257,154 +242,43 @@ export function createV2Store(profile, detailData, userFavIds = []) {
       st.compareTriggerEl = null;
       if (el?.focus && document.contains(el)) requestAnimationFrame(() => el.focus({ preventScroll: true }));
     },
-    generatePrompt() {
+    /** 选了什么 → 后端拼出来的指令。请求有先后，只认最后一次。 */
+    async refreshPrompt() {
+      const p = st.prompt, n = (p.seq = (p.seq || 0) + 1);
+      if (this.getSelectionMode() === "empty") { Object.assign(p, { text: "", error: "先选整套风格，或至少选一项特点。", loading: false }); return emit("prompt"); }
+      try {
+        const r = await looks.act("desk", { id: profile.id, whole: st.includeWholeStyle, picks: st.selectedTraits.map(({ caseId, dim, label }) => ({ caseId, dim, label })), target: p.target, lang: p.lang, aspect: p.aspect, duration: p.duration, brief: p.brief, keep: p.keep, avoid: p.avoid });
+        if (n !== p.seq) return;
+        Object.assign(p, { text: r.text, error: "", loading: false });
+      } catch (e) {
+        if (n !== p.seq) return;
+        Object.assign(p, { error: e.message, loading: false });
+      }
+      emit("prompt");
+    },
+    getActivePromptText: () => st.prompt.edited ?? st.prompt.text,
+    /** 设置变了就重新生成；手改过的那一版先留着，可以找回。 */
+    setPrompt(patch) {
       const p = st.prompt;
-      const isZh = p.lang !== "en";
-      const lines = [];
-      const userLocks = String(p.mustKeep || "").split(/[、,，;；\n]+/).map((s) => s.trim()).filter(Boolean);
-      const avoids = String(p.avoidText || "").split(/[、,，;；\n]+/).map((s) => s.trim()).filter(Boolean);
-
-      if (!st.includeWholeStyle && st.selectedTraits.length === 0) {
-        return isZh ? "尚未选择风格或局部特点，请先勾选至少一项。" : "No style or trait selected yet.";
-      }
-
-      // 纯局部模式（严格隔离，绝不带入整套风格定义或原案例内容）
-      if (!st.includeWholeStyle) {
-        if (isZh) {
-          lines.push(p.entryMode === "custom" && p.userBrief.trim() ? `按以下要求创作：${p.userBrief.trim()}。` : "为【主题】创作画面，仅采用以下明确选定的局部特点。");
-          if (userLocks.length || st.locks.length) {
-            lines.push("", `必须保持：${[...userLocks, ...st.locks.map((l) => `${l.label}：${l.value}`)].join("、")}。`);
-          }
-          lines.push("", "选定的局部特点：", ...st.selectedTraits.map((t) => `- ${t.dimLabel}：${t.value}`));
-          if (avoids.length) lines.push("", `不要出现：${avoids.join("、")}。`);
-          lines.push("", "未勾选的其他特征与原案例场景、物体、配色均不得自动带入。");
-        } else {
-          lines.push(p.entryMode === "custom" && p.userBrief.trim() ? `Create for brief (keep quoted Chinese verbatim): "${p.userBrief.trim()}".` : "Create visuals for [SUBJECT] using ONLY the selected local trait(s) below.");
-          if (userLocks.length || st.locks.length) {
-            lines.push("", `Must keep: ${[...userLocks.map((w) => `"${w}"`), ...st.locks.map((l) => `${l.label}: "${l.value}"`)].join(", ")}.`);
-          }
-          lines.push("", "Selected traits only:", ...st.selectedTraits.map((t) => `- ${t.dimLabel}: ${t.value}`));
-          if (avoids.length) lines.push("", `Avoid: ${avoids.map((w) => `"${w}"`).join(", ")}.`);
-          lines.push("", "Do not carry over any unselected perspective, scene, objects, palette, or story from the reference case.");
-        }
-        return lines.join("\n").trim();
-      }
-
-      // 整套风格模式
-      if (p.entryMode === "general") {
-        lines.push(isZh ? profile.generalPromptZh : profile.generalPromptEn);
-        if (isZh && profile.generalMotionZh) lines.push("", profile.generalMotionZh);
-        if (st.selectedTraits.length) {
-          lines.push("", isZh ? "叠加的局部特点：" : "Added local traits:", ...st.selectedTraits.map((t) => `- ${t.dimLabel}：${t.value}（来源：${t.caseName}）`));
-        }
-        return lines.join("\n").trim();
-      }
-
-      if (p.entryMode === "tool") {
-        const aspectStr = p.aspect;
-        lines.push(isZh ? profile.generalPromptZh : profile.generalPromptEn);
-        lines.push("");
-        if (p.toolTarget === "image") {
-          lines.push(isZh ? `【图片生成 · ${aspectStr}】强调构图边界、光影对比与核心材质肌理，画面干净不加多余文字或水印。` : `[Image target · ${aspectStr}] Emphasize composition, lighting contrast, and tactile material quality without watermarks.`);
-        } else if (p.toolTarget === "code") {
-          lines.push(isZh ? `【代码动画 · ${aspectStr} · ${p.duration} 秒】交付单文件 HTML，暴露 window.seekTo(秒) 且同一时间输出严格一致；把主题文字、主强调色与时长做成可调参数；首帧就绪后设置 window.__ready = true。` : `[Code animation · ${aspectStr} · ${p.duration}s] Deliver one self-contained HTML exposing deterministic window.seekTo(seconds) and configurable copy/colour/duration parameters.`);
-        } else {
-          lines.push(isZh ? `【视频生成 · ${aspectStr} · ${p.duration} 秒】保持核心视角与风格规则稳定连续，给关键信息留足停稳阅读时间。` : `[Video target · ${aspectStr} · ${p.duration}s] Keep visual rules consistent throughout with readable holds.`);
-        }
-        if (st.selectedTraits.length) {
-          lines.push("", isZh ? "叠加的局部特点：" : "Added local traits:", ...st.selectedTraits.map((t) => `- ${t.dimLabel}：${t.value}`));
-        }
-        return lines.join("\n").trim();
-      }
-
-      // custom 带入我的内容
-      if (isZh) {
-        lines.push(`制作 ${p.duration} 秒、${p.aspect} 的内容：${p.userBrief.trim() || "【请填写你的主题与画面内容】"}。`);
-        if (userLocks.length || st.locks.length) {
-          lines.push(`必须保留与锁定：${[...userLocks, ...st.locks.map((l) => `${l.label}「${l.value}」`)].join("、")}。`);
-        }
-        lines.push("", profile.generalPromptZh.replace("【主题】", "上述主题").replace("【主要信息】", "核心重点"));
-        if (st.selectedTraits.length) {
-          lines.push("", "已选用的局部特点：", ...st.selectedTraits.map((t) => `- ${t.dimLabel}：${t.value}`));
-        }
-        if (avoids.length) lines.push("", `不要出现：${avoids.join("、")}。`);
-      } else {
-        lines.push(`Create a ${p.duration}-second, ${p.aspect} piece for: ${p.userBrief.trim() ? `"${p.userBrief.trim()}"` : "[YOUR_BRIEF]"}.`);
-        if (userLocks.length || st.locks.length) {
-          lines.push(`Must keep / locked: ${[...userLocks.map((w) => `"${w}"`), ...st.locks.map((l) => `${l.label} "${l.value}"`)].join(", ")}.`);
-        }
-        lines.push("", profile.generalPromptEn);
-        if (st.selectedTraits.length) {
-          lines.push("", "Selected local traits:", ...st.selectedTraits.map((t) => `- ${t.dimLabel}: ${t.value}`));
-        }
-        if (avoids.length) lines.push("", `Avoid: ${avoids.map((w) => `"${w}"`).join(", ")}.`);
-      }
-      return lines.join("\n").trim();
+      if (p.edited?.trim()) p.previous = p.edited;
+      Object.assign(p, patch, { edited: null });
+      return this.refreshPrompt();
     },
-    getActivePromptText() {
-      return st.prompt.dirty && st.prompt.editedText !== null ? st.prompt.editedText : this.generatePrompt();
+    /** 放进组合，交给统一的应用流程：合并原有选择、看冲突、可撤销。 */
+    toMix() {
+      const p = st.prompt, picks = st.selectedTraits, now = getMix(), whole = st.includeWholeStyle;
+      const own = profile.kind === "craft" && whole ? Object.fromEntries(profile.traits.map((x) => [x.dim, profile.id])) : {};
+      // 上传的图片只在本机预览，不写进作品
+      const small = () => Object.fromEntries(Object.entries({ ...st.params, ...(st.paramSec ? { _duration: st.paramSec } : {}), ...(st.viewingAspect !== "16:9" ? { _aspect: st.viewingAspect } : {}) }).filter(([, x]) => !String(x).startsWith("data:")));
+      const cut = (s) => s.split(/[、,，;；\n]+/).map((x) => x.trim()).filter(Boolean);
+      patchMix({
+        ...(whole && profile.kind === "style" ? { style: profile.id, params: small() } : {}), ...(whole && profile.kind === "effect" ? { effect: profile.id, params: small() } : {}),
+        said: { ...now.said, ...Object.fromEntries(picks.map((x) => [x.dim, x.value])) }, borrow: { ...now.borrow, ...own, ...Object.fromEntries(picks.map((x) => [x.dim, x.styleId])) },
+        locks: [...new Set([...now.locks, ...st.locks.map((l) => l.dim)])], exclude: [...new Set([...now.exclude, ...cut(p.avoid)])],
+        note: [p.brief && `内容：${p.brief}`, p.keep && `必须保留：${p.keep}`].filter(Boolean).join("；").slice(0, 400) || now.note,
+      });
     },
-    snapshotDraft(updater) {
-      const p = st.prompt;
-      if (p.dirty && p.editedText !== null && p.editedText.trim()) {
-        p.previousDraft = { text: p.editedText, savedAt: new Date().toLocaleTimeString("zh-CN") };
-      }
-      updater(p);
-      p.dirty = false;
-      p.editedText = null;
-    },
-    applyBoutiqueScenario() {
-      st.includeWholeStyle = true;
-      st.adoptedCaseId = "boutique";
-      st.selectedTraits = [
-        {
-          id: "boutique:material:纸板质感",
-          caseId: "boutique",
-          caseName: "微缩服装店",
-          dim: "material",
-          dimLabel: "表面材质",
-          label: "纸板质感",
-          value: "哑光纸板，薄层边缘露出厚度，层间有柔和接触阴影",
-          scope: "全片材质",
-        },
-      ];
-      st.locks = [{ dim: "color", label: "品牌色", value: "深蓝" }];
-      Object.assign(st.prompt, { entryMode: "custom", lang: "zh", aspect: "9:16", duration: 8, userBrief: "介绍一家微缩服装店的布局，只要陈列区、试衣区和收银台", mustKeep: "不出镜", avoidText: "人物、物流传送带", dirty: false, editedText: null });
-      emit("selection");
-    },
-    applyHangtagReverseScenario() {
-      st.includeWholeStyle = false;
-      st.adoptedCaseId = null;
-      st.selectedTraits = [
-        {
-          id: "boutique:material:纸板质感",
-          caseId: "boutique",
-          caseName: "微缩服装店",
-          dim: "material",
-          dimLabel: "表面材质",
-          label: "纸板质感",
-          value: "哑光纸板，薄层边缘露出厚度，层间有柔和接触阴影",
-          scope: "仅材质参考",
-        },
-      ];
-      st.locks = [];
-      Object.assign(st.prompt, { entryMode: "custom", lang: "zh", userBrief: "正面近景的纸艺服装吊牌", mustKeep: "正面近景", avoidText: "", dirty: false, editedText: null });
-      emit("selection");
-    },
-    buildBackendSelection(scopeObj) {
-      const VALID = new Set(["layout", "type", "color", "material", "motion", "camera", "rhythm", "transition", "sound", "narrative"]);
-      const dims = [...new Set(st.selectedTraits.map((t) => (VALID.has(t.dim) ? t.dim : "material")))];
-      const entry = { scope: scopeObj };
-      if (st.includeWholeStyle) entry.style = profile.id;
-      else if (dims.length) entry.borrow = [{ asset: profile.id, dims }];
-      else entry.style = profile.id;
-      const mode = this.getSelectionMode();
-      return {
-        entries: [entry],
-        locks: st.locks.filter((l) => VALID.has(l.dim)).map((l) => ({ dim: l.dim, note: `${l.label}：${l.value}`.slice(0, 120) })),
-        exclude: String(st.prompt.avoidText || "").split(/[、,，;；\n]+/).map((s) => s.trim()).filter(Boolean),
-        note: `[${profile.id}新版详情:${mode}] ${st.prompt.userBrief.trim() ? `文案:${st.prompt.userBrief.trim()} | ` : ""}策略:reference_only(不含未授权原媒体)`.slice(0, 380),
-      };
-    },
+    /** 能不能写进作品：技术条目和没有拆出规律的手法只能复制指令。 */
+    canApply: () => profile.kind !== "tech" && (profile.kind !== "craft" || profile.traits.length > 0 || st.selectedTraits.length > 0),
   };
 }

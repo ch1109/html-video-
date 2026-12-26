@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "id": "N008",
+  "enName": "Restrained Piano Bed",
+  "definition": "以稀疏的钢琴单音搭配极轻的弦乐长音铺底，全程不加鼓点，刻意留出中频人声通道，适合知识科普与沉稳旁白。",
+  "fitLimit": "不适合强调强烈卡点剪辑、极限运动或热烈促销的快节奏内容。",
+  "whyItWorks": "克制的音符密度避免抢走观众对文案的理解力，同时用低频温暖长音托住情绪连贯性。",
+  "generalPromptZh": "为【主题】配合克制的钢琴铺底配乐：稀疏柔和的原声钢琴单音（每小节 2–3 音），底层极轻暖弦乐长音托底，全程无鼓点、无人声，让出中频频率给旁白讲解，结尾自然余音淡出。",
+  "generalPromptEn": "Underscore [SUBJECT] with a restrained piano bed: sparse soft acoustic piano notes (2–3 per bar) over a very gentle sustained string pad, zero drums or vocals, leaving the mid-range clear for narration with a smooth natural tail fade.",
+  "fitTasks": [
+    "商业科普与深度解读",
+    "企业品牌纪录片",
+    "需要长时间人声口播的画外音"
+  ],
+  "howToMake": [
+    "配乐音量压在人声下方约 -18dB 至 -22dB。",
+    "剪辑时尽量把转场或关键结论对齐到钢琴单音落点。",
+    "结尾留出 2 秒自然余音衰减，不要突然斩断。"
+  ],
+  "commonPitfalls": [
+    "旋律过于复杂或音量太大盖过旁白。",
+    "鼓点进入过早破坏沉稳基调。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看配器",
+      "text": "每小节仅落 2–3 个钢琴单音，克制留白不炫技。"
+    },
+    {
+      "label": "看频段",
+      "text": "底层垫极轻弦乐长音，中频留给旁白人声不打架。"
+    },
+    {
+      "label": "看节奏",
+      "text": "全程没有鼓点和强打击乐，情绪平稳耐听。"
+    }
+  ],
+  "soundLab": {
+    "scenes": [
+      "sample:S230",
+      "sample:S056"
+    ],
+    "tracks": [
+      {
+        "id": "N008",
+        "note": "稀疏钢琴 + 轻弦乐，零鼓点让位旁白"
+      },
+      {
+        "id": "N153",
+        "note": "大调分解拨弦，更明亮有步进感"
+      },
+      {
+        "id": "N155",
+        "note": "持续低音长鸣 + 两次敲击，制造张力"
+      },
+      {
+        "id": "N165",
+        "note": "近处鸟鸣 + 远处车流，真实空间感"
+      }
+    ]
+  },
+  "by": "library",
+  "at": "2026-12-26T00:23:17"
+}

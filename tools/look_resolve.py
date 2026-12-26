@@ -104,7 +104,10 @@ def normalize(root: Path, project: Path | None, raw: Any, known: dict[str, dict[
             dims = b.get("dims") if isinstance(b, dict) else None
             if not isinstance(dims, list) or not dims or set(dims) - set(lib.DIMS):
                 raise LookError("INVALID_SELECTION", "借用时须写明借哪几个维度")
-            borrow.append({"asset": _ref(root, b.get("asset"), "style", "craft")[1], "dims": [d for d in lib.DIMS if d in dims]})
+            say = b.get("notes") or {}
+            if not isinstance(say, dict) or set(say) - set(dims) or any(not isinstance(x, str) or len(x) > 200 for x in say.values()):
+                raise LookError("INVALID_SELECTION", "借用的说明要对应所借的维度，每条最多 200 字")
+            borrow.append({"asset": _ref(root, b.get("asset"), "style", "craft", "effect")[1], "dims": [d for d in lib.DIMS if d in dims], **({"notes": {d: say[d].strip() for d in lib.DIMS if say.get(d, "").strip()}} if any(x.strip() for x in say.values()) else {})})
         if borrow:
             row["borrow"] = borrow
         params = e.get("params") or {}
@@ -230,6 +233,9 @@ def resolve(root: Path, project: Path | None, raw: Any, known: dict[str, dict[st
                              "改小其中一条的范围，或只借用不重叠的维度", start=start, end=end)
                 ref, how = rows[-1]
                 rule, basis = _rule(asset(ref), d)
+                # 用户在详情页点选的是某个案例里的那一项，以它为准
+                if how == "borrow" and (said := next((b["notes"][d] for e in reversed(here) for b in e.get("borrow") or [] if b["asset"] == ref and d in (b.get("notes") or {})), "")):
+                    rule, basis = said, "你在案例里选的"
                 dims[d] = {"asset": ref, "name": asset(ref)["name"], "rule": rule, "basis": basis, "level": level, "how": how}
             fx = [e["effect"] for e in here if e.get("effect")]
             if len(set(fx)) > 1:

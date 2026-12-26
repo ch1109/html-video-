@@ -1,11 +1,8 @@
-/**
- * 新版「方案 A 详情页」（正式接入工作台，独立命名空间 .lk2-*，不破坏旧版 .lk-*）。
- * 支持：六类差异化媒介预览、原地展开双栏对照、独立变体组、局部提取与冲突保护、单一指令台、真实项目交接与一键回退旧版。
- */
+/** 新版详情页：大画面、案例切换、并排比较、只取几项特点、提示词，再用到作品。内容来自后端 page，缺的照实写。 */
 
 import { looks, esc } from "./look-api.js";
-import { copy } from "./look-apply.js";
-import { DIM_LABELS, buildProfile, findProfileCase, mediaKindLabel } from "./look-v2-profiles.js";
+import { copy, openApply } from "./look-apply.js";
+import { buildProfile, findProfileCase } from "./look-v2-profiles.js";
 import { createV2Store } from "./look-v2-engine.js";
 import { renderV2CompareStage, renderV2PrimaryStage, stopAllMedia } from "./look-v2-stage.js";
 
@@ -15,8 +12,8 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
   if (!body.isConnected) return;
   looks.act("seen", { id }).then((u) => { data.user = u; }, () => {});
 
-  const profile = buildProfile(d, data);
-  const store = createV2Store(profile, d, data.user?.favorites || []);
+  const profile = buildProfile(d), DIMS = data.dims;
+  const store = createV2Store(profile, d, data.user?.favorites || [], DIMS);
   const { state } = store;
   const order = v.memory.order || [];
   const at = order.indexOf(id);
@@ -85,7 +82,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
               <label class="lk2-ext-item">
                 <input type="checkbox" data-ti="${i}">
                 <div>
-                  <div class="lk2-ext-row"><strong>${esc(t.label)}</strong><span class="lk2-tag">${esc(DIM_LABELS[t.dim] || t.dim)}</span></div>
+                  <div class="lk2-ext-row"><strong>${esc(t.label)}</strong><span class="lk2-tag">${esc(DIMS[t.dim] || t.dim)}</span></div>
                   <p>${esc(t.value)}</p>
                   <small>范围：${esc(t.scope || "通用")}</small>
                 </div>
@@ -112,7 +109,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
       ctx.closeModal();
       let conflict = false;
       picks.forEach((t, idx) => {
-        const res = store.addTrait({ caseId: item.id, caseName: item.title, dim: t.dim, label: t.label, value: t.value, scope: t.scope }, { onlyPartial: onlyPartial && idx === 0 });
+        const res = store.addTrait({ styleId: item.styleId, caseId: item.id, caseName: item.title, dim: t.dim, label: t.label, value: t.value, scope: t.scope }, { onlyPartial: onlyPartial && idx === 0 });
         if (res.conflict) conflict = true;
       });
       if (!conflict) toast(onlyPartial ? `仅使用「${item.title}」的 ${picks.map((x) => x.label).join("、")}` : `已叠加 ${picks.length} 项特点`);
@@ -133,7 +130,6 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
         </div>
         <div class="form-foot">
           <button type="button" class="btn" data-cf="cancel">保留原值</button>
-          <button type="button" class="btn" data-cf="split_shot">分配到不同镜头</button>
           <button type="button" class="btn btn-primary" data-cf="replace">${isLocked ? "解锁并替换" : "替换为新值"}</button>
         </div>
       </div>`
@@ -148,210 +144,71 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     );
   }
 
-  async function openApplyModal() {
-    const mode = store.getSelectionMode();
-    if (mode === "empty") return toast("请先选择整套风格或局部特点", true);
-    let works = [];
-    try {
-      works = (await looks.projects()).filter((p) => !p.archived);
-    } catch {
-      works = [];
-    }
-    const defaultPid = env.pid || ctx.state?.activeProjectId || works[0]?.projectId || "";
-    let pState = null;
-    const reqKey = crypto.randomUUID ? crypto.randomUUID() : `req-${Date.now()}`;
-    ctx.openModal(
-      "保存创作要求到项目",
-      `<div class="lk2-stack">
-        <div class="lk2-honest"><strong>能力边界说明</strong>：当前仅保存创作要求与指令快照到项目（<strong>assetPolicy: reference_only</strong>，不会复制未授权原图或视频进素材轨）。</div>
-        <div class="lk2-apply-grid">
-          <label>目标项目（共 ${works.length} 个）
-            <select class="select" id="lk2-pa-pid">
-              ${works.length ? works.map((p) => `<option value="${esc(p.projectId)}"${p.projectId === defaultPid ? " selected" : ""}>${esc(p.title || p.projectId)}</option>`).join("") : `<option value="">未连项目库（演练模式）</option>`}
-            </select>
-          </label>
-          <label>作用范围
-            <select class="select" id="lk2-pa-scope"><option value="project">整部作品</option></select>
-          </label>
-        </div>
-        <div class="lk2-apply-detail">
-          <div><b>选择模式</b><span>${mode === "partial" ? "仅局部特点（隔离整套视角）" : mode === "whole_plus_partial" ? "整套风格 ＋ 局部特点" : `整套「${esc(profile.name)}」`}</span></div>
-          <div><b>来源策略</b><span>${esc(profile.id)} · reference_only（不含源媒体）</span></div>
-          <div><b>我的文案</b><span>${esc(state.prompt.userBrief || "（沿用通用模板变量）")}</span></div>
-        </div>
-        <label class="lk2-check-inline"><input type="checkbox" id="lk2-pa-dry" checked> <span>演练模式（不改写真实项目文件；取消勾选可真实写入）</span></label>
-        <div id="lk2-pa-res" aria-live="polite"></div>
-        <div class="form-foot">
-          <button type="button" class="btn" data-lk2-close>关闭</button>
-          <button type="button" class="btn btn-primary" id="lk2-pa-go">确认保存创作要求</button>
-        </div>
-      </div>`
-    );
-    document.getElementById("modal-dialog")?.classList.add("modal-wide");
-    document.querySelector("[data-lk2-close]")?.addEventListener("click", () => ctx.closeModal());
-    const pidEl = document.getElementById("lk2-pa-pid");
-    const scopeEl = document.getElementById("lk2-pa-scope");
-    const dryEl = document.getElementById("lk2-pa-dry");
-    const resEl = document.getElementById("lk2-pa-res");
-    const goBtn = document.getElementById("lk2-pa-go");
-
-    const loadState = async (pid) => {
-      scopeEl.innerHTML = `<option value="project">整部作品</option>`;
-      if (!pid) { pState = null; return; }
-      try {
-        pState = await looks.project(pid, "state");
-        (pState.timeline?.scenes || []).forEach((sc) => {
-          const o = document.createElement("option");
-          o.value = `scene:${sc.id}`;
-          o.textContent = `第 ${sc.n} 幕：${(sc.text || "").slice(0, 14)}`;
-          scopeEl.appendChild(o);
-        });
-      } catch {
-        pState = null;
-      }
-    };
-    pidEl?.addEventListener("change", () => loadState(pidEl.value));
-    await loadState(pidEl?.value);
-
-    goBtn?.addEventListener("click", async () => {
-      goBtn.disabled = true;
-      const pid = pidEl?.value || "local";
-      const dry = dryEl?.checked || !pidEl?.value;
-      const [lvl, sid] = (scopeEl?.value || "project").split(":");
-      const scopeObj = lvl === "scene" ? { level: "scene", sceneId: sid } : { level: "project" };
-      try {
-        if (dry) {
-          resEl.innerHTML = `<div class="lk2-ok">已完成演练交接（幂等 ID：<span class="mono">${esc(reqKey.slice(0, 10))}</span>），未改写真实项目文件，当前文案与选择完整保留。</div>`;
-          toast("已完成项目交接演练");
-        } else {
-          const selection = store.buildBackendSelection(scopeObj);
-          pState = await looks.project(pid, "apply", { selection, baseRevision: pState?.revision || 0, requestKey: reqKey });
-          resEl.innerHTML = `<div class="lk2-ok">已真实写入项目 ${esc(pid)}（修订 r${esc(pState.revision)}）。<button type="button" class="lk2-link" id="lk2-pa-undo">撤销本次写入</button></div>`;
-          document.getElementById("lk2-pa-undo")?.addEventListener("click", async () => {
-            try {
-              pState = await looks.project(pid, "undo", { baseRevision: pState.revision });
-              resEl.innerHTML = `<p class="lk2-meta-text">已撤销本次写入。</p>`;
-              toast("已撤销项目写入");
-            } catch (ue) {
-              toast(ue.message, true);
-            }
-          });
-          toast(`已写入项目 ${pid}`);
-        }
-      } catch (e) {
-        resEl.innerHTML = `<p class="lk2-warn-line">写入失败：${esc(e.message)}。输入与选择已保留，可直接重试。</p>`;
-      } finally {
-        goBtn.disabled = false;
-      }
-    });
+  /** 用到作品：和库里其他入口同一条路，先看会改什么、有没有冲突，再写入，写完可撤销。 */
+  async function use() {
+    if (store.getSelectionMode() === "empty") return toast("先选整套风格，或至少选一项特点", true);
+    if (!store.canApply()) { toast("这一条还不能直接写进作品，先复制指令用"); return body.querySelector("#lk2-prompt-host")?.scrollIntoView({ block: "start" }); }
+    store.toMix();
+    if (env.onChoose) return env.onChoose([profile.name]);
+    try { await openApply(v); } catch (e) { toast(e.message, true); }
   }
 
+  const TARGETS = [["general", "通用"], ["video", "视频生成"], ["image", "图片生成"], ["code", "代码动画"]];
   function renderPromptDesk(host) {
-    const p = state.prompt;
-    const generated = store.generatePrompt();
-    const curText = store.getActivePromptText();
-    const mode = store.getSelectionMode();
+    const p = state.prompt, press = (k, x, name) => `<button type="button" class="lk2-seg-btn" data-set="${k}:${x}" aria-pressed="${p[k] === x}">${name}</button>`;
+    const pick = (k, name, rows) => `<label class="lk2-inline-label">${name} <select class="lk2-select" data-pf="${k}">${rows.map(([x, n]) => `<option value="${x}"${String(p[k]) === String(x) ? " selected" : ""}>${n}</option>`).join("")}</select></label>`;
     host.innerHTML = `
       <div class="lk2-prompt-desk">
         <div class="lk2-prompt-top">
-          <div>
-            <h2 class="lk2-sec-h">指令与试做</h2>
-            <p class="lk2-meta-text">单一编辑预览区，始终与上方选择一致：<strong>${esc(store.getSelectionSummary())}</strong></p>
-          </div>
+          <div><h2 class="lk2-sec-h">提示词</h2><p class="lk2-meta-text">现在选的是：<strong>${esc(store.getSelectionSummary())}</strong></p></div>
           <div class="lk2-prompt-ctrls">
-            <div class="lk2-seg-group" role="group" aria-label="生成方式">
-              <button type="button" class="lk2-seg-btn" data-pe="general" aria-pressed="${p.entryMode === "general"}">通用风格</button>
-              <button type="button" class="lk2-seg-btn" data-pe="tool" aria-pressed="${p.entryMode === "tool"}">按工具生成</button>
-              <button type="button" class="lk2-seg-btn" data-pe="custom" aria-pressed="${p.entryMode === "custom"}">带入我的内容</button>
-            </div>
-            <div class="lk2-seg-group" role="group" aria-label="语言">
-              <button type="button" class="lk2-seg-btn" data-pl="zh" aria-pressed="${p.lang === "zh"}">中文</button>
-              <button type="button" class="lk2-seg-btn" data-pl="en" aria-pressed="${p.lang === "en"}">English</button>
-            </div>
+            <div class="lk2-seg-group" role="group" aria-label="给什么工具用">${TARGETS.map(([k, n]) => press("target", k, n)).join("")}</div>
+            <div class="lk2-seg-group" role="group" aria-label="语言">${press("lang", "zh", "中文")}${press("lang", "en", "English")}</div>
           </div>
         </div>
-        ${
-          p.entryMode === "tool"
-            ? `<div class="lk2-subbar">
-                <div class="lk2-seg-group">
-                  <button type="button" class="lk2-seg-btn" data-pt="video" aria-pressed="${p.toolTarget === "video"}">视频生成</button>
-                  <button type="button" class="lk2-seg-btn" data-pt="image" aria-pressed="${p.toolTarget === "image"}">图片生成</button>
-                  <button type="button" class="lk2-seg-btn" data-pt="code" aria-pressed="${p.toolTarget === "code"}">代码动画</button>
-                </div>
-                <div class="lk2-inline-row">
-                  <label class="lk2-inline-label">画幅 <select class="lk2-select" data-pf="aspect"><option value="16:9"${p.aspect === "16:9" ? " selected" : ""}>16:9</option><option value="9:16"${p.aspect === "9:16" ? " selected" : ""}>9:16</option><option value="1:1"${p.aspect === "1:1" ? " selected" : ""}>1:1</option></select></label>
-                  ${p.toolTarget !== "image" ? `<label class="lk2-inline-label">时长 <select class="lk2-select" data-pf="duration">${[5, 8, 10, 12, 15].map((s) => `<option value="${s}"${Number(p.duration) === s ? " selected" : ""}>${s} 秒</option>`).join("")}</select></label>` : ""}
-                </div>
-              </div>`
-            : ""
-        }
-        ${
-          p.entryMode === "custom"
-            ? `<div class="lk2-subform">
-                ${
-                  profile.id === "S056"
-                    ? `<div class="lk2-inline-row"><span class="lk2-meta-text">快捷测试（PRD 6.4）：</span><button type="button" class="lk2-link" data-demo="boutique">服装店 8 秒竖屏（组合）</button><button type="button" class="lk2-link" data-demo="hangtag">纸艺吊牌（反向隔离）</button></div>`
-                    : ""
-                }
-                <div class="lk2-form-grid">
-                  <label class="lk2-wide">我想做的内容 / 文案<textarea class="lk2-textarea" rows="2" data-pf="userBrief" placeholder="写下你的主题、场景或核心脚本">${esc(p.userBrief)}</textarea></label>
-                  <label>必须保留 / 锁定词<input class="lk2-input" data-pf="mustKeep" value="${esc(p.mustKeep)}" placeholder="如：品牌色深蓝、正面近景"></label>
-                  <label>不要出现<input class="lk2-input" data-pf="avoidText" value="${esc(p.avoidText)}" placeholder="如：人物、物流传送带"></label>
-                </div>
-              </div>`
-            : ""
-        }
-        ${
-          p.previousDraft
-            ? `<div class="lk2-draft-bar"><span>已保留切换前的手改草稿（${esc(p.previousDraft.savedAt)}）</span><button type="button" class="lk2-link" data-pa="restore">恢复旧稿</button><button type="button" class="lk2-link" data-pa="dismiss">忽略</button></div>`
-            : ""
-        }
-        <textarea class="lk2-prompt-ta" id="lk2-ptext" rows="6" spellcheck="false">${esc(curText)}</textarea>
-        <div class="lk2-prompt-foot">
-          <span class="lk2-meta-text" data-pstat>${p.dirty ? "已手动修改（复制与项目交接均用改后内容）" : mode === "partial" ? `纯局部指令 · ${curText.length} 字 · 已隔离未选视角` : `规则生成 · ${curText.length} 字`}</span>
-          <div class="lk2-btn-row">
-            ${p.dirty ? `<button type="button" class="lk2-btn lk2-btn-sm" data-pa="reset">恢复自动生成</button>` : ""}
-            <button type="button" class="lk2-btn" data-pa="copy">复制当前指令</button>
-            <button type="button" class="lk2-btn lk2-btn-primary" data-pa="apply">带此指令进入项目</button>
-          </div>
+        ${p.target === "general" ? "" : `<div class="lk2-subbar"><div class="lk2-inline-row">${pick("aspect", "画幅", [["16:9", "横屏 16:9"], ["9:16", "竖屏 9:16"], ["1:1", "方形 1:1"]])}${p.target === "image" ? "" : pick("duration", "时长", [5, 8, 10, 12, 15].map((s) => [s, `${s} 秒`]))}</div></div>`}
+        <div class="lk2-form-grid">
+          <label class="lk2-wide">我要做的内容<textarea class="lk2-textarea" rows="2" maxlength="2000" data-pf="brief" placeholder="主题、场景或脚本。不填就留【主题】给你替换">${esc(p.brief)}</textarea></label>
+          <label>必须保留<input class="lk2-input" maxlength="600" data-pf="keep" value="${esc(p.keep)}" placeholder="例如：品牌色深蓝"></label>
+          <label>不要出现<input class="lk2-input" maxlength="600" data-pf="avoid" value="${esc(p.avoid)}" placeholder="例如：人物、翻页"></label>
         </div>
-      </div>
-    `;
+        <div data-pbox></div>
+      </div>`;
+    host.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => { const [k, x] = b.dataset.set.split(":"); store.setPrompt({ [k]: x }); renderPromptDesk(host); host.querySelector(`[data-set="${k}:${x}"]`)?.focus(); }));
+    let wait = 0;
+    host.querySelectorAll("[data-pf]").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      clearTimeout(wait);
+      const next = { [el.dataset.pf]: el.dataset.pf === "duration" ? Number(el.value) : el.value };
+      if (el.tagName === "SELECT") return store.setPrompt(next);
+      p[el.dataset.pf] = el.value;
+      wait = setTimeout(() => store.setPrompt(next), 350);
+    }));
+    drawPrompt();
+  }
 
-    const ta = host.querySelector("#lk2-ptext");
-    ta?.addEventListener("input", () => {
-      p.editedText = ta.value;
-      p.dirty = ta.value !== generated;
-      const stEl = host.querySelector("[data-pstat]");
-      if (stEl) stEl.textContent = p.dirty ? `已手动修改（${ta.value.length} 字）` : `规则生成 · ${ta.value.length} 字`;
-    });
-    host.querySelectorAll("[data-pe]").forEach((b) =>
-      b.addEventListener("click", () => { store.snapshotDraft((pr) => { pr.entryMode = b.dataset.pe; }); renderPromptDesk(host); })
-    );
-    host.querySelectorAll("[data-pl]").forEach((b) =>
-      b.addEventListener("click", () => { store.snapshotDraft((pr) => { pr.lang = b.dataset.pl; }); renderPromptDesk(host); })
-    );
-    host.querySelectorAll("[data-pt]").forEach((b) =>
-      b.addEventListener("click", () => { store.snapshotDraft((pr) => { pr.toolTarget = b.dataset.pt; }); renderPromptDesk(host); })
-    );
-    host.querySelectorAll("[data-pf]").forEach((el) => {
-      const k = el.dataset.pf;
-      el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
-        p[k] = k === "duration" ? Number(el.value) : el.value;
-        if (!p.dirty && ta) ta.value = store.generatePrompt();
-        if (el.tagName === "SELECT") renderPromptDesk(host);
-      });
-    });
-    host.querySelector("[data-demo=boutique]")?.addEventListener("click", () => { store.applyBoutiqueScenario(); toast("已载入服装店 8 秒竖屏组合"); });
-    host.querySelector("[data-demo=hangtag]")?.addEventListener("click", () => { store.applyHangtagReverseScenario(); toast("已载入纸艺吊牌反向隔离测试"); });
-    host.querySelector("[data-pa=restore]")?.addEventListener("click", () => { if (!p.previousDraft) return; p.editedText = p.previousDraft.text; p.dirty = true; p.previousDraft = null; renderPromptDesk(host); });
-    host.querySelector("[data-pa=dismiss]")?.addEventListener("click", () => { p.previousDraft = null; renderPromptDesk(host); });
-    host.querySelector("[data-pa=reset]")?.addEventListener("click", () => { p.dirty = false; p.editedText = null; renderPromptDesk(host); });
-    host.querySelector("[data-pa=copy]")?.addEventListener("click", () => {
-      copy(ctx, store.getActivePromptText(), store.getSelectionMode() === "partial" ? "已复制局部特点指令" : `已复制「${profile.name}」指令`);
-      looks.act("copied", { id: profile.id }).catch(() => {});
-    });
-    host.querySelector("[data-pa=apply]")?.addEventListener("click", openApplyModal);
+  /** 只换指令那一块，正在打字的输入框不动。 */
+  function drawPrompt() {
+    const box = body.querySelector("[data-pbox]"), p = state.prompt;
+    if (!box) return;
+    const now = store.getActivePromptText();
+    box.innerHTML = `
+      ${p.previous ? `<div class="lk2-draft-bar"><span>你改过的那一版还留着</span><button type="button" class="lk2-link" data-pa="restore">找回</button><button type="button" class="lk2-link" data-pa="dismiss">不要了</button></div>` : ""}
+      ${p.error ? `<p class="lk2-warn-line" role="alert">${esc(p.error)}</p>` : `<textarea class="lk2-prompt-ta" id="lk2-ptext" rows="10" spellcheck="false" aria-label="提示词，可以直接改"${p.loading ? " aria-busy=\"true\"" : ""}>${esc(now)}</textarea>`}
+      <div class="lk2-prompt-foot">
+        <span class="lk2-meta-text" data-pstat>${p.edited === null ? "改上面的选项会重新生成" : "已手动修改，只影响复制，不写进作品"}</span>
+        <div class="lk2-btn-row"><button type="button" class="lk2-btn" data-pa="reset"${p.edited === null ? " hidden" : ""}>恢复自动生成</button><button type="button" class="lk2-btn" data-pa="copy"${p.error || p.loading ? " disabled" : ""}>复制提示词</button></div>
+      </div>`;
+    const ta = box.querySelector("#lk2-ptext"), on = (k, f) => box.querySelector(`[data-pa=${k}]`)?.addEventListener("click", f);
+    ta?.addEventListener("input", () => { p.edited = ta.value === p.text ? null : ta.value; box.querySelector("[data-pa=reset]").hidden = p.edited === null; box.querySelector("[data-pstat]").textContent = p.edited === null ? "改上面的选项会重新生成" : "已手动修改，只影响复制，不写进作品"; });
+    on("restore", () => { p.edited = p.previous; p.previous = null; drawPrompt(); });
+    on("dismiss", () => { p.previous = null; drawPrompt(); });
+    on("reset", () => { p.edited = null; drawPrompt(); });
+    on("copy", copyPrompt);
+  }
+  function copyPrompt() {
+    if (!store.getActivePromptText()) return toast("提示词还在生成，稍等一下再点", true);
+    copy(ctx, store.getActivePromptText(), "已复制提示词");
+    looks.act("copied", { id: profile.id }).catch(() => {});
   }
 
   function renderComparePanel(host) {
@@ -373,17 +230,17 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
             ${
               canSlide
                 ? `<div class="lk2-seg-group"><button type="button" class="lk2-seg-btn" data-cm="side" aria-pressed="${state.compareViewMode === "side"}">并排</button><button type="button" class="lk2-seg-btn" data-cm="slider" aria-pressed="${state.compareViewMode === "slider"}">滑杆分割</button></div>`
-                : `<span class="lk2-tag">${esc(preset.tag)}</span>`
+                : ""
             }
             <button type="button" class="lk2-btn lk2-btn-sm" data-c-close>退出对照（Esc）</button>
           </div>
         </div>
-        <div class="lk2-cmp-note">${esc(preset.fixedNote)}</div>
+        ${preset.fixedNote ? `<div class="lk2-cmp-note">${esc(preset.fixedNote)}</div>` : ""}
         <div id="lk2-cmp-stage"></div>
         <div class="lk2-cmp-judge">
           <div class="lk2-cmp-points">
-            <div><span class="lk2-eyebrow">共同点</span><p>${esc(preset.commonPoint)}</p></div>
-            <div><span class="lk2-eyebrow">关键差异</span><ul>${preset.diffPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+            ${preset.commonPoint ? `<div><span class="lk2-eyebrow">共同点</span><p>${esc(preset.commonPoint)}</p></div>` : ""}
+            ${preset.diffPoints.length ? `<div><span class="lk2-eyebrow">差在哪</span><ul>${preset.diffPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
           </div>
           <div class="lk2-cmp-acts">
             <div class="lk2-cmp-side">
@@ -434,7 +291,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
       b.addEventListener("click", () => {
         const c = findProfileCase(profile, b.dataset.pick);
         if (!c) return;
-        if (c.styleId !== profile.id) toast(`「${c.title}」属独立风格 ${c.styleId}，已记录偏好`);
+        if (c.styleId !== profile.id) env.go({ id: c.styleId });
         else { store.adoptCase(c.id); store.viewCase(c.id); toast(`已选用「${c.title}」`); }
       })
     );
@@ -447,8 +304,8 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     const cases = profile.cases || [];
     const canCompare = profile.comparisons?.length > 0;
     const isAdopted = viewing && state.adoptedCaseId === viewing.id;
-    const showCaseGrid = cases.length > 1 && profile.mediaKind !== "sound_design";
-    const showSoundSection = profile.mediaKind === "sound_design" && cases.length > 1;
+    const showCaseGrid = cases.length > 1 && profile.mode !== "sound";
+    const showSoundSection = false;
     const showComparisons = Boolean(profile.comparisons?.length);
     const showNear = Boolean(profile.nearStyles?.length);
     const showSecondSec = showCaseGrid || showSoundSection || showComparisons || showNear;
@@ -462,8 +319,8 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     const secondSub = showSoundSection
       ? "切换试听不同音轨不会改动你的选择与文案。"
       : showCaseGrid
-        ? "点击切换预览不会覆盖已选特点；受控单变量变体独立归入对照台。"
-        : "以下为同专业库下的独立风格参考，可并排对照或点开查看详情。";
+        ? "切换着看，不会改动你已经选的。"
+        : "同一个专业库里的几条，可以并排比。";
 
     body.innerHTML = `
       <article class="lk2-page" data-id="${esc(id)}">
@@ -485,7 +342,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
                 <div class="lk2-stage-col">
                   <div id="lk2-primary-stage"></div>
                   ${
-                    cases.length > 1 && profile.mediaKind !== "sound_design"
+                    cases.length > 1 && profile.mode !== "sound"
                       ? `<div class="lk2-thumb-strip" style="--cols:${Math.min(cases.length, 4)}" role="group" aria-label="案例切换">
                           ${cases
                             .map(
@@ -501,7 +358,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
                 </div>
                 <aside class="lk2-summary-col">
                   <div>
-                    <span class="lk2-kind-label">${esc(mediaKindLabel(profile.mediaKind))}</span>
+                    <span class="lk2-kind-label">${esc(`${profile.kindName} · ${profile.category}`)}</span>
                     <div class="lk2-name-row">
                       <h1 tabindex="-1">${esc(profile.name)}</h1>
                       ${profile.enName ? `<span class="lk2-en">${esc(profile.enName)}</span>` : ""}
@@ -511,7 +368,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
                   <ul class="lk2-traits">${profile.coreTraits.map((t) => `<li><strong>${esc(t.label)}</strong><span>${esc(t.text)}</span></li>`).join("")}</ul>
                   <div class="lk2-fit">
                     <span class="lk2-eyebrow">适合用于</span>
-                    <p>${esc(profile.fitTasks.join("、"))}。</p>
+                    <p>${profile.fitTasks.length ? `${esc(profile.fitTasks.join("、"))}。` : "还没写。"}</p>
                     ${profile.fitLimit ? `<p class="lk2-meta-text">不适合：${esc(profile.fitLimit.replace(/^不适合/, ""))}</p>` : ""}
                   </div>
                   ${
@@ -584,7 +441,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
                 ${
                   showNear
                     ? `<div class="lk2-near-wrap${showCaseGrid ? "" : " is-solo"}">
-                        ${showCaseGrid ? `<h3>相近风格参考（独立风格 ID，不计入上方案例数）</h3>` : ""}
+                        ${showCaseGrid ? `<h3>相近的几条</h3>` : ""}
                         <div class="lk2-near-grid" style="--cols:${Math.min(Math.max(profile.nearStyles.length, 2), 4)}">
                           ${profile.nearStyles
                             .map((ns) => {
@@ -594,7 +451,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
                                   <img src="${esc(ns.posterUrl || ns.imageUrl)}" alt="${esc(ns.title)}" loading="lazy">
                                 </button>
                                 <div class="lk2-near-body">
-                                  <button type="button" class="lk2-near-title" data-open-style="${esc(ns.styleId)}"><strong>${esc(ns.styleId)} · ${esc(ns.styleName)}</strong></button>
+                                  <button type="button" class="lk2-near-title" data-open-style="${esc(ns.styleId)}"><strong>${esc(ns.styleName)}</strong></button>
                                   <span class="lk2-meta-text">${esc(ns.sourceLabel || "")}</span>
                                   <p>${esc(ns.diffSummary)}</p>
                                   <div class="lk2-near-acts">
@@ -618,14 +475,14 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
         <section class="lk2-sec">
           <h2 class="lk2-sec-h">制作细节与来源</h2>
           <div class="lk2-acc">
-            <details><summary>为什么这种做法成立？</summary><div class="lk2-acc-body"><p>${esc(profile.whyItWorks)}</p></div></details>
-            ${profile.howToMake?.length ? `<details><summary>怎么做出这种效果？</summary><div class="lk2-acc-body"><ul>${profile.howToMake.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></details>` : ""}
-            ${profile.commonPitfalls?.length ? `<details><summary>常见失败与避坑</summary><div class="lk2-acc-body"><ul>${profile.commonPitfalls.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></details>` : ""}
+            ${profile.whyItWorks ? `<details><summary>为什么有效</summary><div class="lk2-acc-body"><p>${esc(profile.whyItWorks)}</p></div></details>` : ""}
+            ${profile.howToMake?.length ? `<details><summary>怎么做</summary><div class="lk2-acc-body"><ul>${profile.howToMake.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></details>` : ""}
+            ${profile.commonPitfalls?.length ? `<details><summary>常见失败</summary><div class="lk2-acc-body"><ul>${profile.commonPitfalls.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></details>` : ""}
             ${profile.techParams?.length ? `<details><summary>常用参数参考（${profile.techParams.length} 项）</summary><div class="lk2-acc-body"><table class="lk2-param-table"><thead><tr><th>参数</th><th>常用值</th><th>改了会怎样</th></tr></thead><tbody>${profile.techParams.map((tp) => `<tr><td><code>${esc(tp.name)}</code></td><td>${esc(tp.value || "")}</td><td>${esc(tp.effect || "")}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
             <details>
-              <summary>内部编号、权限与更多操作</summary>
+              <summary>编号和更多操作</summary>
               <div class="lk2-acc-body lk2-stack">
-                <p class="lk2-meta-text">编号：<span class="mono">${esc(profile.id)}</span> · 修订 r${esc(d.asset.revision)} · 当前以 <strong>reference_only</strong> 模式对接项目（不拷贝未授权媒体）。</p>
+                <p class="lk2-meta-text">编号：<span class="mono">${esc(profile.id)}</span> · 修订 r${esc(d.asset.revision)}</p>${profile.blank.length || profile.slots.lack.length ? `<p class="lk2-meta-text">还缺：${esc([...profile.blank, ...profile.slots.lack].join("、"))}</p>` : ""}
                 <div class="lk2-btn-row">
                   ${profile.hasSample ? `<button type="button" class="lk2-btn lk2-btn-sm" data-more="export-mp4">导出样片 MP4</button><button type="button" class="lk2-btn lk2-btn-sm" data-more="export-html">下载离线 HTML</button>` : ""}
                   <button type="button" class="lk2-btn lk2-btn-sm" data-nav="legacy">切回旧版完整详情</button>
@@ -648,9 +505,6 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     body.querySelector("[data-nav=back]")?.addEventListener("click", () => env.go({}));
     body.querySelectorAll("[data-step]").forEach((b) =>
       b.addEventListener("click", () => env.go({ id: order[at + Number(b.dataset.step)] }))
-    );
-    body.querySelectorAll("[data-pilot]").forEach((b) =>
-      b.addEventListener("click", () => env.go({ id: b.dataset.pilot }))
     );
     body.querySelector("[data-more=export-html]")?.addEventListener("click", async () => {
       try {
@@ -684,8 +538,8 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     );
     body.querySelector("[data-act=extract]")?.addEventListener("click", () => openExtractor(viewing.id));
     body.querySelector("[data-act=adopt]")?.addEventListener("click", () => { store.adoptCase(viewing.id); toast(`已选用「${viewing.title}」`); });
-    body.querySelector("[data-act=apply]")?.addEventListener("click", openApplyModal);
-    body.querySelector("[data-act=copy]")?.addEventListener("click", () => copy(ctx, store.getActivePromptText(), `已复制「${profile.name}」指令`));
+    body.querySelector("[data-act=apply]")?.addEventListener("click", use);
+    body.querySelector("[data-act=copy]")?.addEventListener("click", copyPrompt);
     body.querySelector("[data-act=compare]")?.addEventListener("click", (e) => store.openCompare(profile.comparisons[0]?.id, null, null, e.currentTarget));
     body.querySelector("[data-act=fav]")?.addEventListener("click", () => store.toggleStyleFav(data));
     body.querySelector("[data-sel=drop-whole]")?.addEventListener("click", () => store.setIncludeWhole(false));
@@ -717,8 +571,11 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
 
   store.subscribe((_s, reason) => {
     if (reason === "conflict") return showConflictModal();
+    if (reason === "prompt") return drawPrompt();
     render();
+    if (reason === "selection") store.setPrompt({});
   });
 
   render();
+  store.refreshPrompt();
 }

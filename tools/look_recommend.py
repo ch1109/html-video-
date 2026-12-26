@@ -381,6 +381,13 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
                 if n > 0:
                     why.append(f"合你记下的喜好：{liked['why'][i]}")
             rows.append({"id": i, "score": score + plus, "asset": a, "facets": f, "why": why, "cost": cost, "costNote": cost_note, "conditions": cond})
+    if rows:  # 同样合适时，先给有真实画面可看的：真实作品片段、看过的成品样片、示例图
+        from tools import look_slots
+        box = look_slots._all(root)
+        for r in rows:
+            have = look_slots.of(root, r["id"], box)["have"]
+            r["score"] += 0.6 * bool(have["film"]) + 0.6 * bool(have["applied"])
+            r["shown"] = have
     rows.sort(key=lambda r: (-r["score"], r["id"]))
     picked: list[dict[str, Any]] = []
     while rows and len(picked) < count:

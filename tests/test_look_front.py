@@ -12,6 +12,7 @@ REPO = Path(__file__).resolve().parents[1]
 @pytest.fixture
 def root(tmp_path):
     shutil.copytree(REPO / "library" / "front", tmp_path / "library" / "front", ignore=shutil.ignore_patterns("media"))
+    shutil.copytree(REPO / "library" / "works", tmp_path / "library" / "works")
     return tmp_path
 
 
@@ -91,23 +92,42 @@ def test_scores_need_eyes_and_picks_ignore_heat(root):
     assert mine()[0]["total"] == 8
 
 
-def test_shipped_topics_hold_their_own_claims():
-    """随库专题照样按规则判；配图和示意都真的在。"""
-    items = fr.listing(REPO)["items"]
-    assert {"FT-portfolio", "FT-aifilm", "FT-vibe"} <= {t["id"] for t in items}
-    every = lib.load_all(REPO)
-    for i in ("FT-portfolio", "FT-aifilm", "FT-vibe"):
+TEN = ["FT-faceless", "FT-adcreative", "FT-kinetic", "FT-aifilm", "FT-dense", "FT-hook", "FT-texture", "FT-sound", "FT-motion", "FT-newtech"]
+
+
+def test_ten_topics_say_what_they_still_lack():
+    """十个专题按用户给的顺序列出；没到标准的写清还差什么，空专题不装作做完。"""
+    items = [t for t in fr.listing(REPO)["items"] if t["id"].startswith("FT-")]
+    assert [t["id"] for t in items] == TEN
+    for t in items:
+        d = fr.load(REPO, t["id"])
+        assert t["question"] and t["gain"] and d["accept"] and d["reject"] and d["look"]
+        assert t["lack"] == fr.lack(d)
+        if sum(bool(w.get("ready")) for w in d["works"]) < fr.MIN_WORKS:
+            assert any("至少要 5 件" in x for x in t["lack"])
+        with pytest.raises(lib.LookError):
+            fr.paste(REPO, t["id"], "https://a.com")
+
+
+def test_retired_topics_stay_readable():
+    """下架的两个专题不再列出，但旧链接还能打开，结论照旧按证据判。"""
+    shown, every = {t["id"] for t in fr.listing(REPO)["items"]}, lib.load_all(REPO)
+    for i in ("FT-portfolio", "FT-vibe"):
         v = view(REPO, i)
-        assert set(v["answers"]) == set(fr.ASKS) and any(c["level"] == "trend" for c in v["claims"]) and any(c["level"] != "trend" for c in v["claims"])
-        assert all(c["against"] or c["note"] or c["level"] != "trend" for c in v["claims"])  # 趋势要给反例，找不到要说
+        assert i not in shown and v["retired"]
+        assert set(v["answers"]) == set(fr.ASKS) and any(c["level"] == "trend" for c in v["claims"])
+        assert all(c["against"] or c["note"] or c["level"] != "trend" for c in v["claims"])
         for w in v["works"]:
             assert w["links"] and all(x["url"].startswith("https://") for x in w["links"]) and (not w.get("like") or w["like"] in every)
             assert not (w.get("review") and w["seen"] != "page")
-        for r in v["answers"]["yours"]:
-            assert not r.get("demo") or (REPO / "library/front/media" / f"{r['demo']}.mp4").is_file()
-        with pytest.raises(lib.LookError):
-            fr.paste(REPO, i, "https://a.com")
-    assert len({(w["work"]) + str(w["topic"]) for w in fr.act(REPO, {"do": "heat"})["ranked"]}) == len(fr.act(REPO, {"do": "heat"})["ranked"])
+
+
+def test_hot_only_counts_video_platforms():
+    from tools import look_works as works
+    h = fr.act(REPO, {"do": "heat"})
+    assert set(h["kinds"]) == {"ai", "faceless", "edit"}
+    assert not {"GitHub", "Hacker News"} & {x["platform"] for w in h["ranked"] for x in w.get("heat", [])}
+    assert works.check(REPO) == []
 
 
 def test_agents_can_fill_but_not_merge_or_promote(root):

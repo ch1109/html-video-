@@ -2444,6 +2444,10 @@
                               ]
                             },
                             "minItems": 1
+                          },
+                          "notes": {
+                            "type": "object",
+                            "description": "维度 → 具体要借的那句话，写了就以它为准"
                           }
                         },
                         "required": [
@@ -2777,6 +2781,10 @@
                               ]
                             },
                             "minItems": 1
+                          },
+                          "notes": {
+                            "type": "object",
+                            "description": "维度 → 具体要借的那句话，写了就以它为准"
                           }
                         },
                         "required": [
@@ -5230,6 +5238,93 @@
       }
     },
     {
+      "id": "resource.add",
+      "summary": "登记或更新一条开源资源的来源、用途和授权。授权要写依据的文件和原文；运行和改造的等级要有证据，填不了",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "object",
+            "description": "url、name、types（A 到 I）必填；commit、use、value、rights[{part,state,what,from}]、safety、deps、limits"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "resource.check",
+      "summary": "检查开源台账：授权写法、证据文件有没有丢或被改",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "resource.get",
+      "summary": "一条开源资源的授权依据、证据、每个部分到了哪一级和还差什么",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^OS-[a-z0-9][a-z0-9-]{1,40}$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "resource.search",
+      "summary": "找开源创作资源：按名称、用途搜，可只看授权能用的。等级 0 到 5 由证据算出，4 以上才有能直接用的样片",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ]
+          },
+          "usable": {
+            "type": "boolean"
+          },
+          "minLevel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "review.record",
       "summary": "独立评审者提交对最新一版的结论。制作者不得自评，也不得代用户填写人工复核。videoSha256 由评审者对所看文件计算，不符即拒收；是否批准仍由用户决定",
       "level": "project",
@@ -5943,6 +6038,82 @@
           "input",
           "name"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "work.add",
+      "summary": "登记或更新一件真实作品。没看过画面写 seen: text，这时不能写片段和评分；看不到的数字写 null。同一件作品会自动合并",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "work": {
+            "type": "object",
+            "description": "title、links[{url}] 必填；author、published、dateOf、seconds、kinds（ai/faceless/edit）、say、take、limits、seen、access、block、heat、clips[{from,to,title,see,why,refs,dims}]"
+          }
+        },
+        "required": [
+          "work"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "work.check",
+      "summary": "检查作品库：编号、重复链接、时间码、热度来源",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "work.get",
+      "summary": "一件真实作品：片源、热度、值得看的片段（起止秒、看什么、为什么好、对应哪个资产）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^WK-\\d{4}$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "work.search",
+      "summary": "找真实作品：按片名、作者、看点搜，或带 ref（资产或做法编号）看哪些片段用到了它。只能参考，不能放进作品",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "ai",
+              "faceless",
+              "edit"
+            ]
+          },
+          "ref": {
+            "type": "string"
+          }
+        },
+        "required": [],
         "additionalProperties": false
       }
     }

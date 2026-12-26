@@ -973,17 +973,18 @@ def _research_ops() -> list[Op]:
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy
+    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy, look_works, open_source
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
     dims = {"enum": list(look_library.DIMS)}
+    wid, oid = {"type": "string", "pattern": f"^{look_works.WID.pattern}$"}, {"type": "string", "pattern": f"^{open_source.OID.pattern}$"}
     scope = {**_obj({"level": {"enum": list(look_resolve.LEVELS)}, "sceneId": S_STR, "shotId": S_STR, "start": S_INT, "end": S_INT}, ("level",)),
              "description": "整部 project / 一幕 scene / 镜头 shot / 时间段 range（整数帧，不含末帧）"}
     selection = {**_obj({
         "entries": {"type": "array", "maxItems": 40, "items": _obj({
             "scope": scope, "style": ref, "effect": ref, "params": {"type": "object"},
-            "borrow": {"type": "array", "items": _obj({"asset": ref, "dims": {"type": "array", "items": dims, "minItems": 1}}, ("asset", "dims"))},
+            "borrow": {"type": "array", "items": _obj({"asset": ref, "dims": {"type": "array", "items": dims, "minItems": 1}, "notes": {"type": "object", "description": "维度 → 具体要借的那句话，写了就以它为准"}}, ("asset", "dims"))},
             "rules": {"type": "array", "maxItems": 20, "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）或用户看图选出的特征（SEE-…）",
                       "items": _obj({"ref": {"type": "string", "pattern": "^(" + re.sub(r"\?P<\w+>", "?:", look_rules.REF.pattern) + ")$"}, "rules": {"type": "array", "items": S_STR}}, ("ref",))}}, extra=True)},
         "exclude": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 80}, "description": "这次不要什么，如 翻页、黑底"},
@@ -1032,6 +1033,21 @@ def _look_ops() -> list[Op]:
            _obj({"items": {"type": "array", "minItems": 1, "maxItems": 20, "items": _obj({"key": {"enum": [d["key"] for d in look_taste.dims(look_library.ROOT)], "description": "哪一处"}, "value": {"type": "string", "description": "；".join(f"{d['key']} {d['name']}：" + "、".join(f"{v['id']}={v['name']}" if v["id"] != v["name"] else v["id"] for v in d["values"]) for d in look_taste.dims(look_library.ROOT))},
                  "sign": {"enum": [1, -1], "description": "1 喜欢，-1 不要"}, "scope": {"enum": list(look_taste.SCOPES), "description": "project 这部作品，scene 这类内容，global 所有作品"}, "target": {"type": "string", "description": "scope 是 project 时写作品编号，是 scene 时写内容类别"}, "why": {"type": "string", "maxLength": 200}}, ("key", "value", "sign", "scope", "why"))}}, ("items",)),
            "library-add", lambda ctx, a: {"items": look_taste.act(ctx.root, {"do": "add", "items": a["items"]}, by="agent")["items"][:len(a["items"])]}, rest=L),
+        Op("work.search", "找真实作品：按片名、作者、看点搜，或带 ref（资产或做法编号）看哪些片段用到了它。只能参考，不能放进作品",
+           _obj({"query": S_STR, "kind": {"enum": list(look_works.KINDS)}, "ref": S_STR}), "read", lambda ctx, a: {"items": look_works.search(ctx.root, a.get("query", ""), a.get("kind", ""), a.get("ref", ""))}, rest=L),
+        Op("work.get", "一件真实作品：片源、热度、值得看的片段（起止秒、看什么、为什么好、对应哪个资产）", _obj({"id": wid}, ("id",)), "read", lambda ctx, a: look_works.view(ctx.root, look_works.get(ctx.root, a["id"])), rest=L),
+        Op("work.add", "登记或更新一件真实作品。没看过画面写 seen: text，这时不能写片段和评分；看不到的数字写 null。同一件作品会自动合并",
+           _obj({"work": {"type": "object", "description": "title、links[{url}] 必填；author、published、dateOf、seconds、kinds（ai/faceless/edit）、say、take、limits、seen、access、block、heat、clips[{from,to,title,see,why,refs,dims}]"}}, ("work",)),
+           "library-add", lambda ctx, a: look_works.save(ctx.root, a["work"]), rest=L),
+        Op("work.check", "检查作品库：编号、重复链接、时间码、热度来源", NONE, "read", lambda ctx, a: {"problems": look_works.check(ctx.root)}, rest=L),
+        Op("resource.search", "找开源创作资源：按名称、用途搜，可只看授权能用的。等级 0 到 5 由证据算出，4 以上才有能直接用的样片",
+           _obj({"query": S_STR, "type": {"enum": list(open_source.TYPES)}, "usable": {"type": "boolean"}, "minLevel": {"type": "integer", "minimum": 0, "maximum": 5}}), "read",
+           lambda ctx, a: {"items": open_source.search(ctx.root, a.get("query", ""), a.get("type", ""), bool(a.get("usable")), a.get("minLevel", 0))}, rest=L),
+        Op("resource.get", "一条开源资源的授权依据、证据、每个部分到了哪一级和还差什么", _obj({"id": oid}, ("id",)), "read", lambda ctx, a: open_source.view(ctx.root, open_source.load(ctx.root, a["id"])), rest=L),
+        Op("resource.add", "登记或更新一条开源资源的来源、用途和授权。授权要写依据的文件和原文；运行和改造的等级要有证据，填不了",
+           _obj({"resource": {"type": "object", "description": "url、name、types（A 到 I）必填；commit、use、value、rights[{part,state,what,from}]、safety、deps、limits"}}, ("resource",)), "library-add",
+           lambda ctx, a: open_source.save(ctx.root, a["resource"]), rest=L),
+        Op("resource.check", "检查开源台账：授权写法、证据文件有没有丢或被改", NONE, "read", lambda ctx, a: {"problems": open_source.check(ctx.root)}, rest=L),
         Op("library.recommend", "按内容、气质和要避开的手法给出三个差异明确的方向，附理由、条件、风险和成本",
            _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent, "projectId": S_PID}), "read", lib_op("recommend"), rest=L),
         Op("library.add", "把用户说的一句灵感收录成新资产（编号自动续编，标为尚未验证）",
@@ -1374,7 +1390,7 @@ SCOPED_EXCLUDE = frozenset({"edit.clone", "studio.overview", "studio.ledger", "s
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
                             "task.deliver", "task.release", "task.attach", "task.note", "library.add", "library.propose",
-                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture", "research.trial", "front.get", "front.add", "front.fill", "library.taste", "library.like"})
+                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture", "research.trial", "front.get", "front.add", "front.fill", "library.taste", "library.like", "work.search", "work.get", "work.add", "work.check", "resource.search", "resource.get", "resource.add", "resource.check"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:

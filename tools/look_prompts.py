@@ -192,6 +192,7 @@ def _measured(facts: dict[str, Any], spec: dict[str, Any], f: Fill) -> list[str]
 
 
 VARS = re.compile(r"【([^【】]{1,20})】")
+KEEP_OUT = ("示例里的题材、物件、文案和剧情都不要带过来", "Do not carry over the subject, objects, copy or story of any example")
 STILL = ("V01", "V02", "V03", "V05")  # 这些库的特征不靠运动也成立，可以直接生图
 
 
@@ -320,9 +321,12 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
         v = spec["variants"][min(max(0, variant), len(spec["variants"]) - 1)]
         return "\n".join([f"做一段约 {_num(sec)} 秒的动画，方向是「{f(v['name'])}」。", "", "## 保留", f(v["keep"]), *_list(F("core")[:4]), "", "## 改变", f(v["change"]), *([f(v["how"])] if v.get("how") else []),
                           "", "## 适合", f(v["fit"]), "", "## 运动与节奏", *_list([D.get("motion", ""), D.get("rhythm", "")]), "", "## 避免", *_list(F("mistakes")[:4])])
-    if kind == "general" and "【" in (a.get("prompt") or ""):  # 有人写好的带变量提示词，就以它为准，不再混入示例画面
-        L = [a["prompt"], "", "## 必须成立", *_list(F("core")), "", "## 可以按内容调整", *_list(F("adaptable")), "", "## 避免", *_list(F("mistakes")[:5])]
-        return "\n".join([*L, "", "## 先把这些换成你的内容", *[f"- 【{x}】" for x in dict.fromkeys(VARS.findall(a["prompt"]))], "- 没有给出的，先问我，不要自行编造"])
+    from tools import look_pages
+    page = look_pages.load(root, a["id"])
+    said = "\n\n".join(x for x in (page.get("generalPromptZh"), page.get("generalMotionZh")) if x) or (a.get("prompt") if "【" in (a.get("prompt") or "") else "")
+    if kind == "general" and said:  # 有人写好的带变量提示词，就以它为准，不再混入示例画面
+        L = [said, "", "## 必须成立", *_list(F("core")), "", "## 可以按内容调整", *_list(F("adaptable")), "", "## 避免", *_list(F("mistakes")[:5])]
+        return "\n".join([*L, "", "## 先把这些换成你的内容", *[f"- 【{x}】" for x in dict.fromkeys(VARS.findall(said))], "- 没有给出的，先问我，不要自行编造", f"- {KEEP_OUT[0]}"])
     if kind == "general":
         L = [f"制作一段动画，画面规律如下。题材、文案和素材由我提供，不要套用任何示例主题。", "", "## 效果", f(spec.get("plain") or spec["oneLine"]), "", "## 必须成立", *_list(F("core")), "", "## 各项规则"]
         L += [f"- {lib.DIMS[d]}：{x}" for d, x in D.items() if d != "sound"]
@@ -431,6 +435,56 @@ def _tech(root: Path, s: dict[str, Any], kind: str, demo: str) -> str:
     if x and x["basis"] == "simulated":
         L += ["- 注意：现有演示是模拟画面，实际接入须先取得该工具的授权"]
     return "\n".join(L)
+
+
+TARGETS = {"general": "通用", "video": "视频生成", "image": "图片生成", "code": "代码动画"}
+_SEP = re.compile(r"[、,，;；\n]+")
+
+
+def desk(root: Path, b: dict[str, Any]) -> dict[str, Any]:
+    """详情页指令台：整套风格、只取几项、带上用户自己的内容，三种情况都在这里拼。
+
+    picks 只认页面上真有的特点（案例编号＋维度＋名称），原文由这里去取。只取几项时，不带入整套风格和案例内容。
+    """
+    from tools import look_pages
+    aid, lang, target = lib._check_id(b.get("id")), b.get("lang") or "zh", b.get("target") or "general"
+    if lang not in ("zh", "en") or target not in TARGETS:
+        raise LookError("INVALID_PARAM", "没有这种提示词")
+    zh, aspect, sec = lang == "zh", b.get("aspect") or "16:9", b.get("duration") or 8
+    if aspect not in RATIO or not isinstance(sec, (int, float)) or not 1 <= sec <= 60:
+        raise LookError("INVALID_PARAM", "画幅或时长不对")
+    page = look_pages.build(root, aid)
+    rows = {(c["id"], t["dim"], t["label"]): t for k in ("cases", "variants", "nearStyles") for c in page[k] for t in c["traits"]} | {("", t["dim"], t["label"]): t for t in page["traits"]}
+    picks = []
+    for p in b.get("picks") or []:
+        key = (p.get("caseId") or "", p.get("dim"), p.get("label"))
+        if key not in rows:
+            raise LookError("INVALID_PARAM", "选中的特点已经不在这一页，请刷新后重选")
+        picks.append(rows[key])
+    whole, brief = bool(b.get("whole", True)), str(b.get("brief") or "").strip()[:2000]
+    if not whole and not picks:
+        raise LookError("INVALID_PARAM", "先选整套风格，或至少选一项特点")
+    cut = lambda v: [x.strip() for x in _SEP.split(str(v or "")[:600]) if x.strip()]
+    keep, avoid = cut(b.get("keep")), cut(b.get("avoid"))
+    names = lib.DIMS if zh else DIM_EN
+    want = {"image": (f"输出：一张 {aspect} 的静态图，不加水印", f"Output: one still image, {aspect}, no watermark"),
+            "video": (f"输出：{_num(sec)} 秒、{aspect} 的视频，重要信息要停够读完的时间", f"Output: a {_num(sec)}-second {aspect} video; hold key information long enough to read"),
+            "code": (f"输出：{_num(sec)} 秒、{aspect} 的单文件 HTML，提供 window.seekTo(秒)，同一时间画面必须相同，首帧就绪后设 window.__ready = true", f"Output: one self-contained HTML file, {_num(sec)} s, {aspect}; expose window.seekTo(seconds), identical output for the same time, set window.__ready = true after the first frame")}.get(target)
+    L = [f"按以下要求创作：{brief}" if brief and zh else f'Create for this brief (keep quoted Chinese verbatim): "{brief}"' if brief else "为【主题】创作画面。" if zh else "Create visuals for [SUBJECT]."]
+    if want:
+        L.append(want[0 if zh else 1])
+    if whole:
+        L += ["", make(root, aid, "general", lang=lang)["text"] if "general" in kinds(root, subject(root, aid), lang) else make(root, aid, "main", lang=lang)["text"]]
+    if picks:
+        L += ["", ("## 另外加上这几项，与上面冲突时以这几项为准" if whole else "## 只采用下面这几项") if zh else ("## Also apply these; they win over the rules above" if whole else "## Apply only these"), *[f"- {names[t['dim']]}：{t['value']}" if zh else f"- {names[t['dim']]}: {t['value']}" for t in picks]]
+    if keep:
+        L += ["", "## 必须保留" if zh else "## Must keep", *_list(keep)]
+    if avoid:
+        L += ["", "## 不要出现" if zh else "## Avoid", *_list(avoid)]
+    if not whole:
+        L += ["", "## 不要带入" if zh else "## Do not bring in", *_list(["没选的视角、版式、配色、字体和节奏，都沿用我现有作品的设定", KEEP_OUT[0]] if zh else ["Any perspective, layout, palette, type or rhythm not listed above; keep my project's own settings", KEEP_OUT[1]])]
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(L)).strip()
+    return {"id": aid, "text": text, "lang": lang, "target": target, "whole": whole, "picks": len(picks), "sha": hashlib.sha256(text.encode()).hexdigest()[:16]}
 
 
 def lint(root: Path, aid: str) -> list[str]:

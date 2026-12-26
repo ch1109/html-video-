@@ -282,6 +282,60 @@ def rows(root: Path) -> list[dict[str, Any]]:
     return [view(root, d) for f in sorted(base(root).glob("OS-*.json")) if (d := lib.read_json(f, None))]
 
 
+TEXTS = {"name": 60, "use": 200, "value": 300, "safety": 300, "next": 300}
+
+
+def save(root: Path, raw: dict[str, Any], *, by: str = "agent") -> dict[str, Any]:
+    """登记或更新一条资源的来源、用途和授权。运行、改造、导出要有证据文件，走 keep，不能在这里填。"""
+    if odd := set(raw) - {"id", "url", "commit", "types", "rights", "deps", "limits", "judge", "checked", "sourceKey", *TEXTS}:
+        raise _bad(f"这里不收：{'、'.join(sorted(odd))}")
+    hit = REPO.fullmatch(str(raw.get("url") or ""))
+    if not hit:
+        raise _bad("现在只收 GitHub 仓库的首页地址")
+    oid = raw.get("id") or "OS-" + re.sub(r"[^a-z0-9]+", "-", hit[2].lower()).strip("-")[:40]
+    if not OID.fullmatch(oid):
+        raise _bad(f"编号不对：{oid}")
+    same = next((d for f in base(root).glob("OS-*.json") if (d := lib.read_json(f, {}) or {}).get("url", "").rstrip("/").lower() == raw["url"].rstrip("/").lower()), None)
+    old = same or lib.read_json(base(root) / f"{oid}.json", None) or {}
+    if old and old.get("url", "").rstrip("/").lower() != raw["url"].rstrip("/").lower():
+        raise _bad(f"{oid} 已经是另一个仓库")
+    rec = {**old, **{k: str(raw[k]).strip()[:n] for k, n in TEXTS.items() if raw.get(k)}, **{k: raw[k] for k in ("judge", "deps", "limits", "checked", "sourceKey") if raw.get(k)}, "id": old.get("id") or oid, "url": raw["url"].rstrip("/")}
+    if raw.get("commit"):
+        if not COMMIT.fullmatch(str(raw["commit"])):
+            raise _bad("提交号要写完整的 40 位")
+        if old.get("parts") and old.get("commit") != raw["commit"]:
+            raise _bad("已经有用它做出来的样片，换版本要另外评估，不能直接改提交号")
+        rec["commit"] = raw["commit"]
+    if raw.get("types"):
+        if set(raw["types"]) - set(TYPES):
+            raise _bad(f"类型只认 {'、'.join(f'{k} {v}' for k, v in TYPES.items())}")
+        rec["types"] = list(raw["types"])
+    if raw.get("rights"):
+        for r in raw["rights"]:
+            if r.get("part") not in PARTS or r.get("state") not in RIGHTS or not r.get("from") or not r.get("what"):
+                raise _bad("授权每一条都要写清：哪部分、什么状态、依据的文件、原文怎么说")
+        # 已核实的授权不能被外部交付改松
+        if old.get("parts") and rights({"rights": raw["rights"]}) != rights(old):
+            raise _bad("这条资源已经在用，授权结论要人工改")
+        rec["rights"] = [{**{k: str(r[k])[:300] for k in ("part", "state", "what", "from")}, "at": str(r.get("at") or date.today().isoformat())[:10], **({"apart": True} if r.get("apart") else {})} for r in raw["rights"]]
+    if not rec.get("name") or not rec.get("types"):
+        raise _bad("要有名称和类型")
+    rec.setdefault("by", by)
+    with lib.lock(root):
+        base(root).mkdir(parents=True, exist_ok=True)
+        lib._cache._atomic_write_json(base(root) / f"{rec['id']}.json", rec)
+    return view(root, rec)
+
+
+def search(root: Path, q: str = "", kind: str = "", usable: bool = False, min_level: int = 0) -> list[dict[str, Any]]:
+    """等级高的在前。星标数不参与排序。"""
+    words = [x for x in re.split(r"[\s,，、]+", str(q or "").lower()) if x]
+    got = [r for r in rows(root) if (not kind or kind in r["types"]) and r["level"] >= min_level and (not usable or r["rightsState"] in REUSABLE)
+           and all(w in " ".join([r["id"], r.get("name", ""), r.get("use", ""), r.get("value", ""), *r["typeNames"], *(p.get("name", "") for p in r["parts"])]).lower() for w in words)]
+    got.sort(key=lambda r: (-r["level"], -r["ready"], r["id"]))
+    return [{**{k: r.get(k) for k in ("id", "name", "use", "level", "levelName", "rightsState", "rightsName", "typeNames", "ready", "url")}, "assets": [p["adapted"]["asset"] for p in r["parts"] if p["level"] >= 4][:40]} for r in got]
+
+
 def keep(root: Path, oid: str, src: Path, name: str) -> dict[str, str]:
     """把一份证据（压缩过的画面或短片）收进库里，返回引用。"""
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,60}\.(jpg|webp|webm|mp4|json)", name):

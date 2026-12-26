@@ -1,0 +1,136 @@
+{
+  "v": 1,
+  "id": "S211",
+  "enName": "Liquid Contact Transition",
+  "definition": "一道带折射高光的透明水膜平滑扫过画面，膜外的前后镜头保持稳定不变形，流经之处自然完成场景切换。",
+  "fitLimit": "不适合极快节奏卡点混剪（每镜不足 1 秒时水膜来不及看清）。",
+  "whyItWorks": "利用物理流体边界把「替换画面」变成「揭开新一层」，观众眼睛会自然跟随高光边缘完成空间过渡。",
+  "generalPromptZh": "为【前镜头】与【后镜头】制作液态印相转场。一道带轻微折射高光的透明水膜平滑扫过画面，仅在水膜内部产生局部折射推移，膜外两镜头均保持清晰不变形。推进结束后后镜头稳定停住。",
+  "generalMotionZh": "建议过渡时长占 2 秒左右，推进方向顺应画面视线流向。",
+  "generalPromptEn": "Create a Liquid Contact transition between [SHOT_A] and [SHOT_B]. Sweep a translucent refractive film smoothly across the frame; confine distortion strictly inside the film edge with subtle specular thickness while both outside regions remain crisp.",
+  "fitTasks": [
+    "昼夜或状态前后对比",
+    "两组摄影作品无缝转场",
+    "品牌视觉章节切换"
+  ],
+  "howToMake": [
+    "固定前镜头静止区间（建议 1–1.5s）。",
+    "设置水膜从一侧平滑推进（建议 1.8–2.4s），仅对膜内像素施加折射位移。",
+    "后镜头到来后立刻恢复静止无畸变。"
+  ],
+  "commonPitfalls": [
+    "扭曲强度过高导致人物或文字整屏糊掉。",
+    "推进速度过快退化成普通擦除。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看衔接",
+      "text": "前后两张画面始终通过连续水膜过渡，不生硬黑切。"
+    },
+    {
+      "label": "看边界",
+      "text": "折射扭曲严格限制在水膜内部，膜外主体清晰不歪。"
+    },
+    {
+      "label": "看质感",
+      "text": "水膜前缘带微弱厚度高光，推开底图形成触感衔接。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "s211-main",
+      "media": "sample:S211",
+      "title": "液态印相（8s 往返演示）",
+      "shortTitle": "液态印相",
+      "topicTag": "材质转场",
+      "storyNote": "演示水膜从左到右把清晨画面替换为傍晚，再平滑换回的完整周期。",
+      "highlights": "支持单独循环过渡区间 · 方向与扭曲试调",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.3,
+          "label": "前镜静止"
+        },
+        {
+          "start": 1.3,
+          "end": 3.7,
+          "label": "过渡 · 水膜扫过"
+        },
+        {
+          "start": 3.7,
+          "end": 5.3,
+          "label": "后镜静止"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "transition",
+          "label": "折射水膜边界衔接",
+          "value": "仅在推进膜带内做折射位移，膜外保持清晰，前缘带微弱高光厚度",
+          "scope": "转场切点"
+        },
+        {
+          "dim": "rhythm",
+          "label": "静→扫→静三段结构",
+          "value": "前镜停稳、匀速扫过、后镜定格，给足前后内容对比时间",
+          "scope": "转场节奏"
+        }
+      ]
+    },
+    {
+      "id": "e014-alt",
+      "media": "sample:E014",
+      "title": "共享边界变形（4s 同类对比）",
+      "shortTitle": "共享边界变形",
+      "topicTag": "独立转场 E014",
+      "storyNote": "同一个白框从小卡片连续长大为大页面，标题位置可追踪，适合界面与文档展开。",
+      "highlights": "容器连续变形 · 标题锚点保持",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.2,
+          "label": "小卡静止"
+        },
+        {
+          "start": 1.2,
+          "end": 2.1,
+          "label": "过渡 · 外壳长大"
+        },
+        {
+          "start": 2.1,
+          "end": 4,
+          "label": "大页停读"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "transition",
+          "label": "共享容器连续变形",
+          "value": "旧内容先退、外壳连续缩放、标题持续可追踪，最后新内容淡入",
+          "scope": "UI 与卡片展开"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "trans-cmp",
+      "title": "换一种转场方案",
+      "subtitle": "S211（8s）vs E014（4s）",
+      "fixedNote": "对比两类典型转场：前者适合任意两幅画面质感过渡，后者适合存在共享元素（标题/白框）的连续展开",
+      "commonPoint": "都在切点处提供明确的视觉引导，避免生硬跳帧。",
+      "defaultA": "s211-main",
+      "defaultB": "e014-alt",
+      "aligned": false,
+      "diffPoints": [
+        "S211 用外部水膜介质替换画面，对前后构图无强制要求。",
+        "E014 要求前后存在可追踪的同一容器或标题，更适合 UI/信息页。"
+      ],
+      "candidatesB": [
+        "e014-alt"
+      ]
+    }
+  ],
+  "by": "library",
+  "at": "2026-12-26T00:21:41"
+}

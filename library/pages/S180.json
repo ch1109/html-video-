@@ -1,0 +1,152 @@
+{
+  "v": 1,
+  "id": "S180",
+  "enName": "Verb Theater",
+  "definition": "让每句话里的核心动词占满画幅，并直接按字面含义做出物理运动——拆就裂开、拉就拽近、推就顶走。",
+  "fitLimit": "不适合大段抒情散文或没有明确动作词的抽象概念。",
+  "whyItWorks": "文字同时承担「语义」和「动作」两层信息，观众几乎不需要费力阅读就能瞬间记住核心动作。",
+  "generalPromptZh": "制作动态文字动画表达【核心观点】。将每句拆出的核心动词放大为画幅视觉主角，并让文字严格按词义做出物理运动（如拆→裂开、推→顶走、稳→定格）。同屏不超过三种高对比配色，句间利落切底，结尾并排回顾重点。",
+  "generalMotionZh": "每个动词完成动作后留足 0.8–1.2 秒静止阅读期，确保短标题、长中文和中英混排都不被意外截断。",
+  "generalPromptEn": "Create a Verb Theater kinetic typography sequence for [MESSAGE]. Make the core verb of each line fill the frame and physically perform its literal meaning (split, pull, push, lock). Keep at most three high-contrast colours per screen and end with a clean recap.",
+  "fitTasks": [
+    "商业观点开场金句",
+    "方法论拆解短片",
+    "口播重音强调字幕"
+  ],
+  "howToMake": [
+    "每句话只提炼 1 个核心动词作为主角字。",
+    "让排版容器或字形按动词物理含义运动（裂开、推挤、压缩、拉近）。",
+    "句与句之间用高对比色底快切，结尾并排回看强化记忆。"
+  ],
+  "commonPitfalls": [
+    "一句话里塞入太长文案导致重点动词被淹没。",
+    "动作与词义无关（比如写“稳住”却不停晃动）。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看动作",
+      "text": "每镜由句中动词决定运动方式，不套用千篇一律的淡入淡出。"
+    },
+    {
+      "label": "看层级",
+      "text": "动词作为画面最大视觉锚点，其余说明字退居清晰辅位。"
+    },
+    {
+      "label": "看克制",
+      "text": "同屏色彩不超过三种，靠高对比底色切换制造章节节奏。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "s180-main",
+      "media": "sample:S180",
+      "title": "动词剧场（10s 可改文案）",
+      "shortTitle": "动词剧场",
+      "topicTag": "动态文字",
+      "storyNote": "演示四句商业方法论如何通过动词字面动作 + 换底色形成强烈记忆点。",
+      "highlights": "支持短标题 / 长中文 / 中英混排试排",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.9,
+          "label": "首句动词破题"
+        },
+        {
+          "start": 1.9,
+          "end": 7.6,
+          "label": "换底连切动作"
+        },
+        {
+          "start": 7.6,
+          "end": 8.4,
+          "label": "并排回看标红"
+        },
+        {
+          "start": 8.4,
+          "end": 10,
+          "label": "结论顶入定格"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "type",
+          "label": "特大动词主体层级",
+          "value": "核心动词放大占满画幅主体，其余修饰词缩至副层级并保持清晰可读",
+          "scope": "标题与口播强调"
+        },
+        {
+          "dim": "motion",
+          "label": "词义驱动物理动作",
+          "value": "动作与动词语义直接绑定，避免无意义的统一淡入淡出",
+          "scope": "动态文字"
+        },
+        {
+          "dim": "rhythm",
+          "label": "三色快切＋回看收尾",
+          "value": "每句切换高对比色底，结尾并排汇总所有动词强化记忆",
+          "scope": "动态文字"
+        }
+      ]
+    },
+    {
+      "id": "s222-alt",
+      "media": "sample:S222",
+      "title": "铅字重力场（8s 同类对比）",
+      "shortTitle": "铅字重力场",
+      "topicTag": "独立风格 S222",
+      "storyNote": "黑色字块带重力砸落在基线上，歪倒碰撞后转正归位，适合表达「分量感」与严肃观点。",
+      "highlights": "重力碰撞 · 基线归位",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.4,
+          "label": "首行砸落碰撞"
+        },
+        {
+          "start": 2.4,
+          "end": 3.6,
+          "label": "上行堆叠落位"
+        },
+        {
+          "start": 3.6,
+          "end": 4.6,
+          "label": "字块转正归位"
+        },
+        {
+          "start": 4.6,
+          "end": 8,
+          "label": "稳稳停读"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "motion",
+          "label": "重力坠落与转正归位",
+          "value": "字块像铅字一样受重力下落碰撞，最后利落对齐回基线停读",
+          "scope": "标题开场"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "text-cmp",
+      "title": "同一句话换演绎方式",
+      "subtitle": "S180（10s）vs S222（8s）",
+      "fixedNote": "两条动态文字视频时长不同（10s vs 8s），默认分别以原速播放，不强行变速或伪造同步",
+      "commonPoint": "都把汉字本身当成画面主角，无需额外配图即可支撑高完播开场。",
+      "defaultA": "s180-main",
+      "defaultB": "s222-alt",
+      "aligned": false,
+      "diffPoints": [
+        "S180 强调「动词语义 × 换底快切」，轻快犀利。",
+        "S222 强调「重力碰撞 × 归位停读」，更有印刷分量感。"
+      ],
+      "candidatesB": [
+        "s222-alt"
+      ]
+    }
+  ],
+  "by": "library",
+  "at": "2026-12-26T00:21:41"
+}

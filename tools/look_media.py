@@ -15,7 +15,7 @@ from typing import Any
 
 from tools import look_library as lib
 
-ROLES = {"example": "示例", "before": "处理前", "after": "处理后", "a": "前一个镜头", "b": "后一个镜头", "video": "演示", "audio": "试听", "cut": "剪法对照"}
+ROLES = {"example": "示例", "before": "处理前", "after": "处理后", "a": "前一个镜头", "b": "后一个镜头", "video": "演示", "audio": "试听", "cut": "剪法对照", "variant": "只变一项的对照"}
 TYPES = {".png": "image", ".jpg": "image", ".jpeg": "image", ".webp": "image", ".mp4": "video", ".mov": "video", ".webm": "video", ".mp3": "audio", ".wav": "audio", ".m4a": "audio", ".ogg": "audio"}
 SOURCES = {"ai": "AI 生成", "own": "自己制作", "stock": "授权素材"}
 LICENSES = {"own": "自有，可用于作品", "pd": "公有领域，可用于作品", "ai": "AI 生成，商用前核对所用工具的条款", "reference": "仅供参考，不可用于作品", "unknown": "授权待确认"}
@@ -131,6 +131,13 @@ def compress(src: Path, out: Path, stem: str) -> dict[str, Any]:
     return {"file": name, "type": "audio", "seconds": info["seconds"]}
 
 
+def lufs(path: Path) -> float | None:
+    """整段响度。试听对比要按它把几条调到一样响，不能凭感觉给数。"""
+    r = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", "-i", str(path), "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, timeout=120)
+    hit = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    return float(hit[-1]) if hit and float(hit[-1]) > -70 else None
+
+
 def add(root: Path, aid: str, src: Path, meta: dict[str, Any], code: Path | None = None) -> dict[str, Any]:
     """加一个示例文件。sourceKey 相同视为同一个文件的新版本，替换而不是多出一份。
 
@@ -148,6 +155,8 @@ def add(root: Path, aid: str, src: Path, meta: dict[str, Any], code: Path | None
             return old
         stem = f"{meta['role']}-{hashlib.sha256(f'{key}{digest}'.encode()).hexdigest()[:8]}"
         row = {**{k: meta[k] for k in KEEP if meta.get(k) not in (None, "")}, "sourceKey": key, **compress(Path(src), dst, stem), **({"code": f"{stem}.html.txt"} if code else {}), "sha": digest, "at": lib.now()}
+        if row["type"] == "audio" and (loud := lufs(dst / row["file"])) is not None:
+            row["lufs"] = loud
         if code:
             (dst / row["code"]).write_bytes(code.read_bytes())
         rows = [row if x is old else x for x in rows] if old else [*rows, row]

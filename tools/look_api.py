@@ -101,7 +101,8 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
     techs = {x["name"]: i for i, x in every.items() if x["kind"] == "tech"}
     a["place"] = tax.place(root, a)
     a["entries"] = cat.for_asset(root, aid)
-    return {"asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "codeFacts": look_web.facts(code) if code else None, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
+    from tools import look_pages
+    return {"page": look_pages.build(root, aid) if revision is None else None, "asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "codeFacts": look_web.facts(code) if code else None, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
             "sample": _wall(root, m) if m else None,
             "live": {**_wall(root, live), "sketch": bool(live.get("sketch")), "sharp": live.get("scale", 3) > 1, "from": s["shown"], "vendor": live.get("tech") or []} if live and (live.get("sketch") or s["shown"] != aid) else None,
@@ -195,6 +196,8 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
     if action == "prompt":
         return prompts.make(root, b.get("id"), b.get("kind") or "replica", lang=b.get("lang") or "zh", params=b.get("params"), duration=b.get("duration"), aspect=b.get("aspect") or "", dims=b.get("dims"),
                             variant=int(b.get("variant") or 0), demo=str(b.get("demo") or ""), original=bool(b.get("original")))
+    if action == "desk":
+        return prompts.desk(root, b)
     if action == "promptedit":
         return prompts.save_edit(root, b.get("id"), b.get("kind"), b.get("lang") or "zh", b.get("text"))
     if action == "variant":
@@ -205,6 +208,12 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return use.clone(root, None, b, by=by)
     if action == "export":
         return use.export(root, None, b)
+    if action == "work":
+        from tools import look_works
+        return look_works.view(root, look_works.get(root, b.get("id")))
+    if action == "works":
+        from tools import look_works
+        return {"items": look_works.listing(root, b.get("kind") or ""), "kinds": look_works.KINDS}
     if action == "front":
         from tools import look_front
         return look_front.act(root, b, by=by)

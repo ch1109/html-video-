@@ -1,0 +1,142 @@
+{
+  "v": 1,
+  "id": "S233",
+  "enName": "Vertical Shaft Narrative",
+  "definition": "以一根纵向贯穿的管道作为视觉主轴，镜头随流程逐层向下推进，每层分流扣减并同步更新顶部读数，直到底部定格结果。",
+  "fitLimit": "不适合没有先后损耗关系或需要横向对比多个平行对象的主题。",
+  "whyItWorks": "把枯燥的减法报表转化为「跟着液体下潜」的连续空间叙事，观众更容易看懂每一笔去向的比例分量。",
+  "generalPromptZh": "用纵向深井整片风格讲述【主题的总量与分流去向】。画面中央设一根纵向贯穿的主管，顶部固定当前读数。镜头随内容逐层向下推进，每层向侧方分出一股并同步扣减数字与主管宽度，最后落底定格展示剩余结论。",
+  "generalMotionZh": "开场亮相 1 秒，中段逐层减速停靠供读数，结尾全景/结果停稳至少 2 秒。",
+  "generalPromptEn": "Produce a Vertical Shaft full-video narrative showing how [TOTAL_VALUE] flows and narrows through layers. Keep a fixed top readout while the scene scrolls upward along a central pipe that splits side branches proportionally at each layer before settling on the final remainder.",
+  "fitTasks": [
+    "成本与预算去向拆解",
+    "转化漏斗与损耗科普",
+    "一笔钱花到哪了短片"
+  ],
+  "howToMake": [
+    "开场先在顶部亮出起始总量。",
+    "逐层按真实比例侧向分流，管道宽度与顶部数字同步扣减。",
+    "到底部放缓停稳，留足 2–3 秒展示最终剩余值。"
+  ],
+  "commonPitfalls": [
+    "管道宽窄变化与数字扣减不成比例。",
+    "下潜速度太快导致层名来不及读完。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看主轴",
+      "text": "一根连续纵管贯穿全片，观众始终知道自己处在第几层。"
+    },
+    {
+      "label": "看读数",
+      "text": "顶部读数位置固定不变，场景向上滑行并同步扣减。"
+    },
+    {
+      "label": "看比例",
+      "text": "每层分走一股后，管道宽度真实收窄，数量变化直观可见。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "s233-main",
+      "media": "sample:S233",
+      "title": "纵向深井（11s 账单去向）",
+      "shortTitle": "纵向深井",
+      "topicTag": "纵向空间叙事",
+      "storyNote": "演示 1000 元账单逐层分流扣减到最后剩余的完整 11 秒竖向短片。",
+      "highlights": "纵向主轴 · 比例收窄 · 读数固定",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1.1,
+          "label": "顶部总数亮相"
+        },
+        {
+          "start": 1.1,
+          "end": 7.5,
+          "label": "逐层分流扣减"
+        },
+        {
+          "start": 7.5,
+          "end": 11,
+          "label": "落底定格结论"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "单一纵向主轴贯穿",
+          "value": "中心管道贯穿全片，信息沿上下轴线依次展开，极适合竖屏观看",
+          "scope": "整片结构"
+        },
+        {
+          "dim": "camera",
+          "label": "读数固定、世界向上滑",
+          "value": "顶部关键数值锁定视线锚点，背景层稳定上移形成下潜体感",
+          "scope": "整片运镜"
+        },
+        {
+          "dim": "rhythm",
+          "label": "减速停靠＋落底长留",
+          "value": "经过每个分流节点短暂停稳，底部留足时间消化结果",
+          "scope": "整片节奏"
+        }
+      ]
+    },
+    {
+      "id": "s230-alt",
+      "media": "sample:S230",
+      "title": "横向时间长桌（13s 空间叙事）",
+      "shortTitle": "横向长桌",
+      "topicTag": "独立风格 S230",
+      "storyNote": "镜头沿连续长桌横向平移，每站摆一件实物和一句话，用一条墨线串联时间发展。",
+      "highlights": "横向平移 · 实物陈列 · 时间线",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "label": "纵向切入横移"
+        },
+        {
+          "start": 2,
+          "end": 11,
+          "label": "逐站停靠讲述"
+        },
+        {
+          "start": 11,
+          "end": 13,
+          "label": "终站停稳收束"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "camera",
+          "label": "连续桌面横向平移",
+          "value": "用一条水平墨线与桌沿串联各个时间站点，不硬切镜头",
+          "scope": "时间线叙事"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "full-vid-cmp",
+      "title": "比较整片空间方向",
+      "subtitle": "S233（11s）vs S230（13s）",
+      "fixedNote": "两条整片时长不同（11 秒 vs 13 秒），默认各自独立原速播放，不强行变速、不伪造逐帧同步；可选「同时从头开始」",
+      "commonPoint": "都采用「单轴连续运镜」把多节点信息串成一个完整世界。",
+      "defaultA": "s233-main",
+      "defaultB": "s230-alt",
+      "aligned": false,
+      "diffPoints": [
+        "S233 纵向深井擅长表达「总量递减 / 漏斗去向」，天然适配竖屏。",
+        "S230 横向时间长桌擅长表达「时间演变 / 事件串联」，更适合横屏。"
+      ],
+      "candidatesB": [
+        "s230-alt"
+      ]
+    }
+  ],
+  "by": "library",
+  "at": "2026-12-26T00:21:41"
+}

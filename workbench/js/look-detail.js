@@ -8,7 +8,6 @@ import { promptDesk } from "./look-prompts.js";
 import { api } from "./api.js";
 import { clock, coverOf, mediaStage } from "./look-media.js";
 import { webPreview } from "./look-web.js";
-import { PILOT_V2_IDS } from "./look-v2-profiles.js";
 import { detailViewV2 } from "./look-detail-v2.js";
 
 const V2_MODE_KEY = "avs.look.detail.mode";

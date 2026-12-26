@@ -1,0 +1,344 @@
+{
+  "v": 1,
+  "id": "S056",
+  "enName": "Isometric Miniature",
+  "definition": "用固定的斜俯视角，把场景做成一座小沙盘。近处和远处的物件保持一致的比例，观众能一眼看清各部分的位置与联系。",
+  "fitLimit": "不适合需要真人出镜表演，或频繁在步骤间来回跳转的叙事。",
+  "whyItWorks": "等距画法取消了近大远小的透视变形，画面里每个区域的视觉权重相对平等，观众不用跟着镜头大幅转动就能同时读懂空间布局与前后关系。",
+  "generalPromptZh": "用等距微缩风格表现【主题】。采用等距正交投影，固定斜俯视方向，让相同大小的物体在远近位置保持一致比例。将场景归纳为清晰的微缩模型，保留辨识主体所需的轮廓。通过顶面、侧面明暗和接触阴影分隔层次，突出【主要信息】。根据主题决定物体、材质、配色与空间布局。",
+  "generalMotionZh": "让动作引导观众看清【关键关系】。根据内容选择局部联动、逐步组装或平移跟随。保持投影方向、物件比例和空间关系稳定，给重点信息留出读完的时间。",
+  "generalPromptEn": "Present [SUBJECT] in an Isometric Miniature style. Use a true isometric orthographic projection with a fixed elevated oblique angle so identically sized objects keep consistent proportions. Simplify into a clean miniature diorama keeping recognizable silhouettes, separated by lit top faces, shaded sides, and soft contact shadows to highlight [KEY_INFO].",
+  "fitTasks": [
+    "讲清一间店怎么运转",
+    "展示一座工厂如何分工",
+    "呈现多个地点如何连接"
+  ],
+  "howToMake": [
+    "固定 30° 等距正交投影，确保水平平行边斜率严格一致。",
+    "每个几何块只展现顶面、左面、右面三个可见面，并用同一颜色的三档明度区分受光。",
+    "物体底部贴紧柔和接触阴影，帮助眼睛判断高低与贴合关系。",
+    "若做动态，保持视角方向不旋转；按内容需要选择逐步搭建、局部亮起或跟随平移。"
+  ],
+  "commonPitfalls": [
+    "远处的物件画得更小，破坏了等距一致比例。",
+    "三个面明度几乎一致，立体层次消失。",
+    "动态镜头随意旋转，斜线网格不再对齐。",
+    "表面贴上过度繁杂的写实纹理或炫光，削弱沙盘辨识度。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看空间",
+      "text": "同方向的平行边保持平行，远端不明显缩小。"
+    },
+    {
+      "label": "看造型",
+      "text": "保留能辨认物体的轮廓，简化零碎细节。"
+    },
+    {
+      "label": "看层次",
+      "text": "用可见顶面、侧面和接触阴影区分前后与高低。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "parcel",
+      "media": "sample:S056",
+      "title": "包裹经过四站",
+      "shortTitle": "包裹四站",
+      "topicTag": "流程串联",
+      "storyNote": "用一件红色包裹沿传送带走过四座台座，每站搭好积木后盖章推进，最后拉远展示全貌。",
+      "highlights": "单物体引导视线跨越节点 · 可直接换文案",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.09,
+          "label": "首站搭成盖章"
+        },
+        {
+          "start": 2.09,
+          "end": 8.47,
+          "label": "沿带逐站推进"
+        },
+        {
+          "start": 8.47,
+          "end": 9.57,
+          "label": "镜头拉远看全貌"
+        },
+        {
+          "start": 9.57,
+          "end": 11,
+          "label": "落版出现标题"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "四站斜线排布",
+          "value": "四块等大台座沿斜线等距排开，前站突出，后站预留连接方向",
+          "scope": "线性 3–5 步流程"
+        },
+        {
+          "dim": "camera",
+          "label": "跟随平移后拉远",
+          "value": "固定斜俯视角不旋转，跟随主体平推到终点后一次拉远展示全局",
+          "scope": "动态视频"
+        },
+        {
+          "dim": "motion",
+          "label": "逐块落下组装",
+          "value": "模型构件自上而下依次落位，间隔利落、不弹跳",
+          "scope": "动态视频"
+        },
+        {
+          "dim": "rhythm",
+          "label": "搭完停留读字",
+          "value": "每站搭建完成后停留 1 秒以上，结尾全景停稳供阅读标题",
+          "scope": "动态视频"
+        },
+        {
+          "dim": "color",
+          "label": "暖米灰底＋四色阶调",
+          "value": "暖米灰底配合高辨识度点缀色，每个块体按顶亮、左中、右暗三档区分明度",
+          "scope": "通用"
+        }
+      ]
+    },
+    {
+      "id": "boutique",
+      "media": "file:S056/example-f934b904.webp",
+      "title": "微缩服装店",
+      "shortTitle": "服装店",
+      "topicTag": "空间分区",
+      "storyNote": "无屋顶剖面把服装店拆成陈列区、试衣区与收银台三大块，无需人物即可读懂动线。",
+      "highlights": "无人物空间分区 · 深蓝主色区隔",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "开放式三区分区",
+          "value": "无屋顶剖面盒体内并列陈列、试衣与收银三区，靠地面区块一眼分清功能",
+          "scope": "门店与空间讲解"
+        },
+        {
+          "dim": "color",
+          "label": "暖灰底＋深蓝分区",
+          "value": "奶白与浅木作为空间底色，以克制的深蓝色标记核心功能区和视觉焦点",
+          "scope": "通用"
+        },
+        {
+          "dim": "material",
+          "label": "纸板质感",
+          "value": "哑光纸板，薄层边缘露出厚度，层间有柔和接触阴影",
+          "scope": "可单独迁移到任意视角"
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "media": "file:S056/example-9bddebcc.webp",
+      "title": "山脚小车站",
+      "shortTitle": "山脚车站",
+      "topicTag": "自然地形",
+      "storyNote": "把大片橄榄绿阶梯山坡与红顶候车亭、铁轨组合在一起，呈现自然地形与几何建筑共存的户外表达。",
+      "highlights": "阶梯山坡 · 铁轨与建筑共存",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "阶梯高低错落",
+          "value": "以方块台阶堆积出山坡背景，与前景水平铁轨形成清晰的前后高低层次",
+          "scope": "地理与故事场景"
+        },
+        {
+          "dim": "color",
+          "label": "橄榄绿＋暖红焦点",
+          "value": "灰白、橄榄绿与木色铺开环境底色，用暖红顶棚锁定核心建筑位置",
+          "scope": "通用"
+        },
+        {
+          "dim": "material",
+          "label": "积木块三面明度",
+          "value": "哑光纸板与积木块相结合，顶面亮、左右两面明度拉开的阶调非常鲜明",
+          "scope": "通用"
+        }
+      ]
+    },
+    {
+      "id": "datacenter",
+      "media": "file:S056/example-a327df05.webp",
+      "title": "微缩数据中心",
+      "shortTitle": "数据中心",
+      "topicTag": "科技信息流",
+      "storyNote": "展示等距微缩如何脱离暖系零售场景，靠冷调机柜阵列与地板发光线路清楚交代抽象的数据流向。",
+      "highlights": "机柜网格 · 青黄数据流向",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "对称阵列＋线路引导",
+          "value": "整齐排列的功能单元围绕中心通道展开，用地板细线连接起终点形成直观流向",
+          "scope": "技术架构与系统原理"
+        },
+        {
+          "dim": "color",
+          "label": "冷调灰白＋青黄信号",
+          "value": "以深蓝灰与雾白稳住底色，用少量青蓝与暖黄线条点亮关键路径和状态",
+          "scope": "科技与企业科普"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "cafe-paper",
+      "media": "file:S056/variant-bc770491.webp",
+      "title": "咖啡馆 · 纸板日光版",
+      "shortTitle": "咖啡·日光",
+      "variantLabel": "纸板日光",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "material",
+          "label": "纸板质感",
+          "value": "哑光纸板，薄层边缘露出厚度，层间有柔和接触阴影",
+          "scope": "可单独迁移到任意视角"
+        }
+      ]
+    },
+    {
+      "id": "cafe-night",
+      "media": "file:S056/variant-371443de.webp",
+      "title": "咖啡馆 · 夜间暖灯版",
+      "shortTitle": "咖啡·夜间",
+      "variantLabel": "夜间暖灯",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "material",
+          "label": "夜间暖灯氛围",
+          "value": "深暮蓝灰环境光压低对比，门窗与吧台透出柔和暖琥珀光晕",
+          "scope": "可叠加到任意建筑场景"
+        }
+      ]
+    },
+    {
+      "id": "cafe-brandblue",
+      "media": "file:S056/variant-3f2aa6a9.webp",
+      "title": "咖啡馆 · 品牌深蓝版",
+      "shortTitle": "咖啡·深蓝",
+      "variantLabel": "品牌深蓝",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "color",
+          "label": "品牌深蓝强调色",
+          "value": "暖米白与浅木底色不变，仅以沉稳深蓝 #1D3E6B 作为唯一强调色",
+          "scope": "商业与科技品牌"
+        }
+      ]
+    }
+  ],
+  "nearStyles": [
+    {
+      "id": "sim-s150",
+      "media": "file:S150/example-a7b9dbf6.webp",
+      "title": "S150 · 小镇火车站",
+      "shortTitle": "S150 移轴",
+      "diffSummary": "带明显近大远小透视与浅景深虚化，像实拍微缩模型",
+      "segments": [],
+      "traits": [],
+      "styleId": "S150"
+    },
+    {
+      "id": "sim-s057",
+      "media": "file:S057/example-609f84eb.webp",
+      "title": "S057 · 黏土小车站",
+      "shortTitle": "S057 黏土",
+      "diffSummary": "圆润手工黏土质感＋平视透视构图，材质可叠加到等距",
+      "segments": [],
+      "traits": [],
+      "styleId": "S057"
+    },
+    {
+      "id": "sim-s208",
+      "media": "file:S208/example-39093a4d.webp",
+      "title": "S208 · 剖屋小车站",
+      "shortTitle": "S208 剖屋",
+      "diffSummary": "打开外墙展现上下多层室内分工，适合建筑结构拆解",
+      "segments": [],
+      "traits": [],
+      "styleId": "S208"
+    },
+    {
+      "id": "sim-s156",
+      "media": "file:S156/example-8c16f918.webp",
+      "title": "S156 · 夜景小车站",
+      "shortTitle": "S156 夜景",
+      "diffSummary": "深色夜景背景＋暖光吊灯＋高密度室内陈设",
+      "segments": [],
+      "traits": [],
+      "styleId": "S156"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "cross-topic",
+      "title": "换个题材看",
+      "subtitle": "同风格跨题材",
+      "fixedNote": "共享核心规律：30° 等距正交投影、一致比例、简化轮廓与接触阴影",
+      "commonPoint": "都让人一眼看清各功能区的相对位置，无需真人出镜。",
+      "defaultA": "parcel",
+      "defaultB": "boutique",
+      "aligned": false,
+      "diffPoints": [
+        "A 靠单一移动物体（包裹）串联步骤顺序，适合线性流程。",
+        "B 靠开放式三区空间分区直接表达动线，适合门店介绍。"
+      ],
+      "candidatesB": [
+        "boutique",
+        "station",
+        "datacenter"
+      ]
+    },
+    {
+      "id": "single-var",
+      "title": "看哪里不一样",
+      "subtitle": "同主体单变量",
+      "fixedNote": "单变量变体组独立展示（不占主画廊名额）｜固定条件：同一咖啡馆几何、等距机位与哑光纸板；唯一主变量：光影氛围 / 主色板",
+      "commonPoint": "构图、机位、建筑结构与纸板肌理完全一致，拖动滑杆可直接对比差异。",
+      "defaultA": "cafe-paper",
+      "defaultB": "cafe-night",
+      "aligned": true,
+      "diffPoints": [
+        "B（夜间暖灯）仅改变环境光色与窗灯，适合温馨值守氛围。",
+        "可切 C（品牌深蓝），验证仅替换主强调色对品牌感的改变。"
+      ],
+      "candidatesB": [
+        "cafe-night",
+        "cafe-brandblue"
+      ]
+    },
+    {
+      "id": "near-style",
+      "title": "和相近风格比",
+      "subtitle": "同题材 · 独立风格 ID",
+      "fixedNote": "A 来自 S056 等距微缩（山脚小车站）；B 来自独立风格 ID 的真实库内「小车站」作品",
+      "commonPoint": "都围绕「小车站」呈现微缩或简化世界的空间魅力。",
+      "defaultA": "station",
+      "defaultB": "sim-s150",
+      "aligned": false,
+      "diffPoints": [
+        "S056 严格正交平行且全局清晰，优先服务信息理解。",
+        "右侧独立风格引入透视、景深或不同材质语言。"
+      ],
+      "candidatesB": [
+        "sim-s150",
+        "sim-s057",
+        "sim-s208",
+        "sim-s156"
+      ]
+    }
+  ],
+  "by": "library",
+  "at": "2026-12-26T00:21:41"
+}

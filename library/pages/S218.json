@@ -1,0 +1,156 @@
+{
+  "v": 1,
+  "id": "S218",
+  "enName": "Pencil Engineering Notebook",
+  "definition": "以工程方格纸为底，用克制的靛蓝手绘线条勾勒结构轮廓并配以稀疏斜线阴影，让物体构造与印刷体标注清晰分层。",
+  "fitLimit": "不适合需要浓烈色彩情绪或高饱和度照片级质感的场景。",
+  "whyItWorks": "单色靛蓝线条去掉了色彩噪声，观众的注意力自然落在几何结构、零件关系和文字标注上。",
+  "generalPromptZh": "用铅笔工程簿风格描绘【主题】。浅米色细方格纸底，以克制的靛蓝手绘线条勾勒清晰结构轮廓，用稀疏单向斜线排线表现转折与阴影。图形保持手绘质感，引出线与标注预留规整印刷体空间，突出【关键构造】。",
+  "generalPromptEn": "Illustrate [SUBJECT] in a Pencil Engineering Notebook style on pale cream grid paper. Use restrained indigo hand-drawn contour lines with sparse unidirectional hatching for shading, keeping clean separation between sketched structure and crisp printed callouts highlighting [KEY_STRUCTURE].",
+  "fitTasks": [
+    "产品结构拆解图",
+    "商业原理与构造科普",
+    "工艺步骤静帧配图"
+  ],
+  "howToMake": [
+    "准备浅米/浅灰细网格工程纸底图，保持线条低对比度不干扰主体。",
+    "主体轮廓用均匀偏细的靛蓝铅笔笔触绘制，重要结构线略加重。",
+    "阴影采用单一方向的稀疏平行排线（hatching），严禁大面积涂黑。",
+    "尺寸线与说明文字改用清晰无衬线印刷体，确保远看仍可读。"
+  ],
+  "commonPitfalls": [
+    "手写字潦草导致标注难以辨认。",
+    "斜线阴影太密把主体糊成一团。",
+    "网格底太深喧宾夺主。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看笔触",
+      "text": "先画清晰结构轮廓，再用稀疏平行斜线交代明暗转折。"
+    },
+    {
+      "label": "看分层",
+      "text": "手绘图形与规整印刷体标注严格区分，互不抢戏。"
+    },
+    {
+      "label": "看材质",
+      "text": "浅米工程方格纸底带来克制、可信的手稿研究感。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "s218-station",
+      "media": "file:S218/example-717707a8.webp",
+      "title": "山脚小车站（工程手稿）",
+      "shortTitle": "小车站",
+      "topicTag": "建筑场景",
+      "storyNote": "展示工程手绘线稿如何表达较大尺度的建筑与铁轨结构。",
+      "highlights": "方格纸底 · 建筑结构线稿",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "material",
+          "label": "靛蓝铅笔轮廓线",
+          "value": "单色靛蓝手绘线条，转角略带铅笔微颤感，用稀疏平行斜线交代阴面",
+          "scope": "静态/插画通用"
+        },
+        {
+          "dim": "material",
+          "label": "方格工程纸底",
+          "value": "温润浅米色细网格纸张，保留克制的纸纹与极淡格线",
+          "scope": "静态/版式背景"
+        }
+      ]
+    },
+    {
+      "id": "s218-grinder",
+      "media": "file:S218/example-22cce821.webp",
+      "title": "手摇咖啡磨拆解图",
+      "shortTitle": "咖啡磨拆解",
+      "topicTag": "结构拆解",
+      "storyNote": "单件产品的爆炸拆解视角，直观呈现内部齿轮、磨芯与装配顺序。",
+      "highlights": "爆炸拆解 · 零件装配关系",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "零件分层爆炸排布",
+          "value": "沿垂直轴线拉开核心部件间距，用简洁虚线连接暗示装配顺序",
+          "scope": "产品拆解与科普"
+        },
+        {
+          "dim": "color",
+          "label": "单色靛蓝克制色板",
+          "value": "主体仅使用深浅两档靛蓝配米白底，减少视觉干扰突出结构",
+          "scope": "通用"
+        }
+      ]
+    }
+  ],
+  "nearStyles": [
+    {
+      "id": "cmp-s056",
+      "media": "file:S056/example-9bddebcc.webp",
+      "title": "S056 · 山脚小车站",
+      "shortTitle": "S056 等距",
+      "diffSummary": "彩色哑光纸板沙盘，块体三面明度更直观",
+      "segments": [],
+      "traits": [],
+      "styleId": "S056"
+    },
+    {
+      "id": "cmp-s060",
+      "media": "file:S060/example-839a27c7.webp",
+      "title": "S060 · 立体书小车站",
+      "shortTitle": "S060 立体书",
+      "diffSummary": "书页翻开弹出的水彩纸雕层次感",
+      "segments": [],
+      "traits": [],
+      "styleId": "S060"
+    },
+    {
+      "id": "cmp-s057",
+      "media": "file:S057/example-609f84eb.webp",
+      "title": "S057 · 黏土小车站",
+      "shortTitle": "S057 黏土",
+      "diffSummary": "温润圆润的手工黏土体积感",
+      "segments": [],
+      "traits": [],
+      "styleId": "S057"
+    },
+    {
+      "id": "cmp-s055",
+      "media": "file:S055/example-8354d68f.webp",
+      "title": "S055 · 低多边形小车站",
+      "shortTitle": "S055 低多边形",
+      "diffSummary": "硬朗三角棱面与低角度透视全景",
+      "segments": [],
+      "traits": [],
+      "styleId": "S055"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "img-style-cmp",
+      "title": "同主体换画法",
+      "subtitle": "山脚小车站 · 跨风格",
+      "fixedNote": "固定题材「山脚小车站」，切换不同图片画法，重点对比线条、色彩、材质与信息密度",
+      "commonPoint": "都能在无真人照片的前提下清楚表达建筑与铁轨的空间关系。",
+      "defaultA": "s218-station",
+      "defaultB": "cmp-s056",
+      "aligned": false,
+      "diffPoints": [
+        "S218 用单色手绘线条与方格纸凸显「研究手稿」理性感。",
+        "右侧风格加入色块、立体体积或纸雕层次，更偏氛围与故事感。"
+      ],
+      "candidatesB": [
+        "cmp-s056",
+        "cmp-s060",
+        "cmp-s057",
+        "cmp-s055"
+      ]
+    }
+  ],
+  "by": "library",
+  "at": "2026-12-26T00:21:41"
+}

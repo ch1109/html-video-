@@ -1,6 +1,7 @@
-"""前沿研究（S34，PRD §4.5）：研究批次、热度快照、共性判断和专题。
+"""专题与研究批次（S34 PRD §4.5，S35 改版）：热度快照、共性判断、专题够不够格。
 
-随库专题放 library/front/，只读；用户自己建的批次放 research/<owner>/front/，不进 git。
+随库专题放 library/front/，只读，作品只写编号，内容在 library/works/（tools/look_works.py）。
+用户自己建的批次放 research/<owner>/front/，不进 git，作品直接写在批次里。
 趋势、精选、排名都由这里算，谁也不能直接填：填了也按证据重新判。
 """
 from __future__ import annotations
@@ -21,6 +22,7 @@ SCORES = {"clear": "辨识度", "fair": "公平对照", "swap": "换题表现", 
 ASKS = {"borrow": "哪些地方值得借", "ways": "有哪些作品用了不同方法达到类似效果", "yours": "换成我的题材怎么做", "spread": "哪些现象可能只和传播有关"}
 LEVELS = {"trend": "本批观察到的趋势", "single": "单例", "unverified": "待核实"}
 MIN_CREATORS, MAX_WORKS, APART = 3, 60, 7
+MIN_WORKS = 5  # 专题至少要有几件能看、看过画面、标了片段的作品
 
 
 def _bad(text: str, details: Any = None) -> LookError:
@@ -61,11 +63,29 @@ def _path(root: Path, fid: str, owner: str) -> Path:
     return (lib.base(root) / "front" if fid.startswith("FT-") else _mine(root, owner)) / f"{fid}.json"
 
 
+def _filled(root: Path, d: dict[str, Any]) -> dict[str, Any]:
+    """专题里的作品只写编号，读的时候把作品记录补进来。"""
+    from tools import look_works
+    every = look_works.load_all(root) if any(w.get("work") for w in d["works"]) else {}
+    rows = []
+    for w in d["works"]:
+        if "work" in w and w["work"] not in every:
+            continue
+        full = every.get(w.get("work"), {})
+        rows.append({"heat": [], "say": "", "take": "", "limits": "", "block": "", **full, **w, **({"ready": look_works.ready(full), "watch": look_works.watch(full)} if full else {})})
+    return {**d, "works": rows}
+
+
+def shipped(root: Path) -> list[dict[str, Any]]:
+    """随库专题的原文，作品只有编号。"""
+    return sorted((d for f in (lib.base(root) / "front").glob("FT-*.json") if (d := lib.read_json(f))), key=lambda d: (d.get("order", 99), d["id"]))
+
+
 def load(root: Path, fid: str, owner: str = rs.OWNER) -> dict[str, Any]:
     d = lib.read_json(_path(root, fid, owner))
     if not d:
         raise LookError("NOT_FOUND", "没有找到这个专题", 404)
-    return d
+    return _filled(root, d)
 
 
 def _change(root: Path, fid: str, owner: str) -> dict[str, Any]:
@@ -82,7 +102,7 @@ def _save(root: Path, d: dict[str, Any], owner: str) -> None:
 
 def _platform(url: str) -> str:
     host = re.sub(r"^(www|m)\.", "", rs.plain_url(url).split("/")[2])
-    return {"news.ycombinator.com": "Hacker News", "github.com": "GitHub", "youtube.com": "YouTube", "youtu.be": "YouTube", "bilibili.com": "哔哩哔哩", "xiaohongshu.com": "小红书", "vimeo.com": "Vimeo", "x.com": "X", "twitter.com": "X", "tympanus.net": "Codrops", "nofilmschool.com": "No Film School", "editorial.rottentomatoes.com": "烂番茄", "morningbrew.com": "Morning Brew"}.get(host, host)
+    return {"news.ycombinator.com": "Hacker News", "github.com": "GitHub", "youtube.com": "YouTube", "youtu.be": "YouTube", "bilibili.com": "哔哩哔哩", "b23.tv": "哔哩哔哩", "xiaohongshu.com": "小红书", "xhslink.com": "小红书", "douyin.com": "抖音", "v.douyin.com": "抖音", "tiktok.com": "TikTok", "behance.net": "Behance", "channels.weixin.qq.com": "视频号", "vimeo.com": "Vimeo", "x.com": "X", "twitter.com": "X", "tympanus.net": "Codrops", "nofilmschool.com": "No Film School", "editorial.rottentomatoes.com": "烂番茄", "morningbrew.com": "Morning Brew"}.get(host, host)
 
 
 def parse(text: str) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
@@ -298,7 +318,10 @@ def judge(c: dict[str, Any], works: dict[str, dict[str, Any]]) -> dict[str, Any]
     """共性够不够叫趋势：至少三位独立创作者，每一件都有作者、发布日期、打得开的来源。"""
     ok, gaps = {}, []
     for i, seen in c["points"].items():
-        w = works[i]
+        w = works.get(i)
+        if not w:  # 作品撤回以后，引用它的依据不再算数
+            gaps.append(f"{i} 已经撤回")
+            continue
         lack = [n for n, bad in (("作者", not w["author"]), ("发布日期", not w["published"]), ("能打开的来源", w["access"] != "ok"), ("具体依据", not seen)) if bad]
         if lack:
             gaps.append(f"「{w['title'] or w['id']}」缺{'、'.join(lack)}")
@@ -370,6 +393,18 @@ def steps(d: dict[str, Any]) -> list[dict[str, Any]]:
             row("形成专题", len(done), len(ASKS))]
 
 
+def lack(d: dict[str, Any]) -> list[str]:
+    """专题还差什么才算做完。没有达到的如实列出来，页面和派任务都看这里。"""
+    ok = [w for w in d["works"] if w.get("ready")]
+    people, by = {_key(w["author"]) for w in ok}, {w["id"]: w for w in d["works"]}
+    got = [c for c in d["claims"] if judge(c, by)["level"] == "trend"]
+    a = d["answers"]
+    want = [(len(ok) < MIN_WORKS, f"能直接看的作品有 {len(ok)} 件，至少要 {MIN_WORKS} 件"), (len(people) < MIN_CREATORS, f"作者有 {len(people)} 位，至少要 {MIN_CREATORS} 位"),
+            (not got, "还没有站得住的共同规律"), (not any(c["against"] or c["note"] for c in got), "还没有反例"),
+            (not any(r["refs"] for k in ("borrow", "yours") for r in a.get(k, [])), "还没有对应的可用资产"), (not a.get("yours"), "还没写换成自己的题材怎么做")]
+    return [text for bad, text in want if bad]
+
+
 def view(root: Path, d: dict[str, Any]) -> dict[str, Any]:
     works, every, demos = d["works"], lib.load_all(root), {}
     names: dict[str, list[str]] = {}
@@ -384,12 +419,13 @@ def view(root: Path, d: dict[str, Any]) -> dict[str, Any]:
     by = {w["id"]: w for w in works}
     refs = {r for rows in d["answers"].values() for x in rows for r in x["refs"]}
     return {**d, "accessName": ACCESS[d["access"]], "steps": steps(d), "claims": [{**c, **judge(c, by)} for c in d["claims"]], "asks": ASKS, "scoreNames": SCORES, "heat": heat(works),
-            "names": demos | {r: every[r]["name"] for r in refs if r in every}, "mine": d["id"].startswith("FB-")}
+            "names": demos | {r: every[r]["name"] for r in refs if r in every}, "mine": d["id"].startswith("FB-"), **({} if d["id"].startswith("FB-") else {"lack": lack(d)})}
 
 
 def rows(root: Path, owner: str = rs.OWNER) -> list[dict[str, Any]]:
-    files = [*sorted((lib.base(root) / "front").glob("FT-*.json")), *sorted(_mine(root, owner).glob("FB-*.json"), reverse=True)]
-    return [d for f in files if (d := lib.read_json(f))]
+    """随库专题在前，下架的不列；旧网址按编号仍然打得开。"""
+    mine = [d for f in sorted(_mine(root, owner).glob("FB-*.json"), reverse=True) if (d := lib.read_json(f))]
+    return [_filled(root, d) for d in [*[d for d in shipped(root) if not d.get("retired")], *mine]]
 
 
 def listing(root: Path, owner: str = rs.OWNER) -> dict[str, Any]:
@@ -398,7 +434,7 @@ def listing(root: Path, owner: str = rs.OWNER) -> dict[str, Any]:
         v = view(root, d)
         stuck = next((s for s in v["steps"] if s["total"] and s["done"] < s["total"] and s["name"] != "编辑复核"), None)
         out.append({"id": d["id"], "title": d["title"], "lead": d.get("lead") or d["range"], "count": len(d["works"]), "creators": len({_key(w["author"]) for w in d["works"] if w["author"]}), "asOf": d["asOf"], "accessName": v["accessName"], "mine": v["mine"],
-                    "trends": sum(c["level"] == "trend" for c in v["claims"]), "next": f"{stuck['name']} {stuck['done']}/{stuck['total']}" if stuck else "" if d["works"] else "还没有作品",
+                    "trends": sum(c["level"] == "trend" for c in v["claims"]), **{k: d[k] for k in ("gain", "question") if d.get(k)}, **({} if v["mine"] else {"lack": v["lack"], "watch": [{"work": w["work"], "title": w["title"], "url": w["watch"]} for w in d["works"] if w.get("ready")][:4]}), "next": f"{stuck['name']} {stuck['done']}/{stuck['total']}" if stuck else "" if d["works"] else "还没有作品",
                     "likes": [w["like"] for w in d["works"] if w.get("like")][:4]})
     return {"items": out}
 
@@ -428,8 +464,9 @@ def act(root: Path, b: dict[str, Any], owner: str = rs.OWNER, by: str = "user") 
         return listing(root, owner)
     if do == "get":
         return view(root, load(root, fid, owner))
-    if do == "heat":
-        return heat(load(root, fid, owner)["works"] if fid else _all(root, owner), str(b.get("group") or ""))
+    if do == "heat":  # 不指定专题就是热门：只看作品库里的三类视频
+        from tools import look_works
+        return heat(load(root, fid, owner)["works"], str(b.get("group") or "")) if fid else look_works.hot(root, str(b.get("kind") or ""), str(b.get("group") or ""))
     if do == "picks":
         return {"items": [{**{k: w.get(k) for k in ("id", "topic", "title", "author", "links", "like", "say", "take", "review")}, "total": sum(w["review"]["scores"].values())} for w in _all(root, owner) if excellent(w)], "scoreNames": SCORES}
     if do == "create":
