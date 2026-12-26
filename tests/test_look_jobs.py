@@ -406,7 +406,11 @@ def test_pictures_are_only_ordered_for_researched_words(env):
     root, work = env
     before_wants = jobs._picture_wants(root)
     all_terms = atlas.terms(root)
-    assert before_wants and all(all_terms[i["term"]]["state"] in ("own", "variant") for i in before_wants)
+    combos_by_id = {c["id"]: c for c in atlas.combos(root)}
+    assert before_wants and all(
+        (all_terms[i["term"]]["state"] in ("own", "variant") if "term" in i else all(all_terms[p["id"]]["state"] in ("own", "variant") for p in atlas._parts(root, combos_by_id[i["combo"]]) if p["id"] in all_terms))
+        for i in before_wants
+    )
     assert "清线风格" in [i["name"] for i in before_wants]
     # 选取领域 01 尚未有示范图（demo）的 raw 词，避免选到已带示范图的词（如 W0133）在考据后无需补图
     have = atlas.linked(root)

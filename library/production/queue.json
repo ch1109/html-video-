@@ -74,6 +74,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "33": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -2047,6 +2052,280 @@
           "target": "W0236",
           "name": "半调网点漫画",
           "sub": "D02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3301",
+      "batch": 33,
+      "type": "term",
+      "lib": "",
+      "title": "中国与亚洲漫画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0237",
+          "name": "中国传统连环画",
+          "sub": "D03"
+        },
+        {
+          "target": "W0238",
+          "name": "中国水墨动画",
+          "sub": "D03"
+        },
+        {
+          "target": "W0239",
+          "name": "中国剪纸动画",
+          "sub": "D03"
+        },
+        {
+          "target": "W0240",
+          "name": "国风漫画",
+          "sub": "D03"
+        },
+        {
+          "target": "W0241",
+          "name": "现代国漫",
+          "sub": "D03"
+        },
+        {
+          "target": "W0242",
+          "name": "港式漫画",
+          "sub": "D03"
+        },
+        {
+          "target": "W0243",
+          "name": "武侠漫画",
+          "sub": "D03"
+        },
+        {
+          "target": "W0244",
+          "name": "韩式条漫",
+          "sub": "D03"
+        },
+        {
+          "target": "W0245",
+          "name": "韩式商业漫画",
+          "sub": "D03"
+        },
+        {
+          "target": "W0246",
+          "name": "东方幻想漫画",
+          "sub": "D03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3302",
+      "batch": 33,
+      "type": "term",
+      "lib": "",
+      "title": "版画艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0247",
+          "name": "木刻版画",
+          "sub": "E01"
+        },
+        {
+          "target": "W0248",
+          "name": "黑白木刻",
+          "sub": "E01"
+        },
+        {
+          "target": "W0249",
+          "name": "套色木刻",
+          "sub": "E01"
+        },
+        {
+          "target": "W0250",
+          "name": "铜版画",
+          "sub": "E01"
+        },
+        {
+          "target": "W0251",
+          "name": "蚀刻版画",
+          "sub": "E01"
+        },
+        {
+          "target": "W0252",
+          "name": "石版画",
+          "sub": "E01"
+        },
+        {
+          "target": "W0253",
+          "name": "丝网印刷",
+          "sub": "E01"
+        },
+        {
+          "target": "W0254",
+          "name": "油毡版画",
+          "sub": "E01"
+        },
+        {
+          "target": "W0255",
+          "name": "美柔汀",
+          "sub": "E01"
+        },
+        {
+          "target": "W0256",
+          "name": "浮世绘木版画",
+          "sub": "E01"
+        },
+        {
+          "target": "W0257",
+          "name": "橡皮章印刷",
+          "sub": "E01"
+        },
+        {
+          "target": "W0258",
+          "name": "单版画",
+          "sub": "E01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3303",
+      "batch": 33,
+      "type": "term",
+      "lib": "",
+      "title": "复古印刷",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0259",
+          "name": "孔版印刷",
+          "sub": "E02"
+        },
+        {
+          "target": "W0260",
+          "name": "半调网点",
+          "sub": "E02"
+        },
+        {
+          "target": "W0261",
+          "name": "CMYK 错版",
+          "sub": "E02"
+        },
+        {
+          "target": "W0262",
+          "name": "报纸印刷",
+          "sub": "E02"
+        },
+        {
+          "target": "W0263",
+          "name": "旧杂志印刷",
+          "sub": "E02"
+        },
+        {
+          "target": "W0264",
+          "name": "活字印刷",
+          "sub": "E02"
+        },
+        {
+          "target": "W0265",
+          "name": "复印机影像",
+          "sub": "E02"
+        },
+        {
+          "target": "W0266",
+          "name": "蓝晒",
+          "sub": "E02"
+        },
+        {
+          "target": "W0267",
+          "name": "老式宣传画",
+          "sub": "E02"
+        },
+        {
+          "target": "W0268",
+          "name": "复古广告海报",
+          "sub": "E02"
+        },
+        {
+          "target": "W0269",
+          "name": "旧书插图",
+          "sub": "E02"
+        },
+        {
+          "target": "W0270",
+          "name": "复古票据风格",
+          "sub": "E02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3304",
+      "batch": 33,
+      "type": "term",
+      "lib": "",
+      "title": "拼贴艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0271",
+          "name": "手工纸质拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0272",
+          "name": "数字拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0273",
+          "name": "摄影蒙太奇",
+          "sub": "E03"
+        },
+        {
+          "target": "W0274",
+          "name": "超现实拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0275",
+          "name": "达达主义拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0276",
+          "name": "复古杂志拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0277",
+          "name": "报纸剪贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0278",
+          "name": "撕纸拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0279",
+          "name": "手账拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0280",
+          "name": "混合媒介拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0281",
+          "name": "几何拼贴",
+          "sub": "E03"
+        },
+        {
+          "target": "W0282",
+          "name": "档案影像拼贴",
+          "sub": "E03"
         }
       ],
       "who": "Antigravity"

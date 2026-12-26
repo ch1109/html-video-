@@ -627,6 +627,22 @@
     "G3204": {
       "state": "accepted",
       "at": "2026-12-26T23:21:20"
+    },
+    "G3301": {
+      "state": "accepted",
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3302": {
+      "state": "accepted",
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3303": {
+      "state": "accepted",
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3304": {
+      "state": "accepted",
+      "at": "2026-12-27T00:15:30"
     }
   },
   "items": {
@@ -20733,6 +20749,2933 @@
       "created": false,
       "media": [],
       "at": "2026-12-26T23:21:20"
+    },
+    "G3301/中国传统连环画": {
+      "id": "W0237",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0237",
+        "name": "中国传统连环画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0237",
+        "name": "中国传统连环画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "横幅线框内以纯黑毛笔或钢笔细线描绘人物景物，少有大面积灰网阴影，图下或图侧紧跟简短铅印说明文字。",
+        "signs": [
+          "每页常为单幅扁横矩形墨线画框，幅面紧凑如掌心书页",
+          "全图以流畅细腻的黑白毛笔白描或钢笔勾线为主体造型",
+          "画面底部或旁侧留白处排布简短工整的叙事说明文字框",
+          "常见略微泛黄的旧纸底质感，极少使用彩色渐变或网点"
+        ],
+        "near": [
+          {
+            "id": "W0076",
+            "diff": "白描是无固定图框与底部字幕的纯线性传统绘画技法；中国传统连环画固定呈带边框、配文字说明的小幅连续画页形态"
+          },
+          {
+            "id": "W0072",
+            "diff": "钢笔画多依赖密集交叉排线堆叠西洋明暗体积；中国传统连环画善用流畅毛笔线勾勒衣褶轮廓，并配掌心开本说明框"
+          }
+        ],
+        "from": "20世纪初萌芽于上海等地，1950—1980年代盛行于中国大陆",
+        "aliases": [
+          "小人书",
+          "连环图画"
+        ],
+        "en": "Lianhuanhua",
+        "sources": [
+          {
+            "title": "Wikipedia：Lianhuanhua",
+            "url": "https://en.wikipedia.org/wiki/Lianhuanhua",
+            "says": "定义为20世纪流行于中国的掌心开本画册形式，每页以连贯故事画面配简短文字说明，是现代中国漫画重要源头"
+          },
+          {
+            "title": "Wiktionary：lianhuanhua",
+            "url": "https://en.wiktionary.org/wiki/lianhuanhua",
+            "says": "收录其指代20世纪风行于中国的小开本连环图画读物的专有词义"
+          },
+          {
+            "title": "汉典：连环画",
+            "url": "https://zdic.net/hans/%e8%bf%9e%e7%8e%af%e7%94%bb",
+            "says": "释义为用多幅图画连续叙述一个完整故事、常配有简明文字说明的通俗图画读物"
+          }
+        ],
+        "sourceKey": "G3301/中国传统连环画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "51c8f60d1698c722d30333153df5750f3bed10928f80c433950117c78bf5cfe2",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/中国水墨动画": {
+      "id": "W0238",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0238",
+        "name": "中国水墨动画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0238",
+        "name": "中国水墨动画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "无生硬黑轮廓线的淡墨剪影晕染在大幅宣纸米白留白中，边缘柔化渗墨，偶点清淡青绿或赭黄写意色块。",
+        "signs": [
+          "角色与山水绝无锐利硬边黑墨勾线，全靠浓淡墨色成形",
+          "物体边缘呈现柔和自然的宣纸渗墨与淡灰晕散渐变过渡",
+          "单帧画面留出大面积干净米白留白，不塞满题诗印章边框",
+          "人物动植物高度概括圆润，常配零星青绿或赭石薄彩点染"
+        ],
+        "near": [
+          {
+            "id": "W0117",
+            "diff": "传统水墨画多呈立轴或长卷构图，常带毛笔题款、红印章与繁复笔皴；中国水墨动画无框无印章，造型更圆润简洁并留大幅空景"
+          },
+          {
+            "id": "W0092",
+            "diff": "水墨淡彩仍可保留清晰笔勾轮廓线与完整纸上笔墨肌理；中国水墨动画彻底消除硬轮廓线，强调柔和渗墨单帧角色造型"
+          }
+        ],
+        "from": "1961年由中国上海美术电影制片厂特伟、钱家骏、段孝萱等开创",
+        "aliases": [
+          "水墨动画片",
+          "水墨动画风"
+        ],
+        "en": "Chinese ink wash animation",
+        "sources": [
+          {
+            "title": "Wikipedia：Ink wash animation",
+            "url": "https://en.wikipedia.org/wiki/Ink_wash_animation",
+            "says": "阐明水墨动画是中国独创的动画视觉样式，将传统水墨审美与现代多层摄影技术结合，摒弃硬边勾线与平涂色块"
+          },
+          {
+            "title": "汉典：水墨画",
+            "url": "https://zdic.net/hans/%e6%b0%b4%e5%a2%a8%e7%94%bb",
+            "says": "释义为用水墨绘制、不施彩色的传统国画形式，是水墨动画单帧造型的基础来源"
+          },
+          {
+            "title": "Wikipedia：Te Wei",
+            "url": "https://en.wikipedia.org/wiki/Te_Wei",
+            "says": "记述中国动画大师特伟带领团队以齐白石水墨风格为蓝本确立《小蝌蚪找妈妈》《山水情》等民族水墨动画传统"
+          }
+        ],
+        "sourceKey": "G3301/中国水墨动画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "7a8180ab0cd6636134cab01841205c668c011f2bb1e4c51862fe014711367e46",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/中国剪纸动画": {
+      "id": "W0239",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0239",
+        "name": "中国剪纸动画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0239",
+        "name": "中国剪纸动画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "不透明彩纸剪出带民艺镂空云纹的扁平关节人物，叠放于平面纸景前投下极薄贴边暗影，全无灯幕背光。",
+        "signs": [
+          "角色由多片不透明染色硬纸平面拼接，边缘利落无透光",
+          "肩肘膝腕处可见明显扁平可动关节叠压与圆钝活动连接",
+          "衣饰帽檐融有锯齿、云纹、卷草等传统民间剪纸镂空纹",
+          "纸偶贴近纸质背景拍摄，仅在边缘留下一线毫米级薄影"
+        ],
+        "near": [
+          {
+            "id": "W0423",
+            "diff": "皮影艺术是半透明彩绘兽皮配操纵竹签，在暖白灯幕背光下发亮透色；中国剪纸动画为不透明彩纸实拍，全无背光透亮感"
+          },
+          {
+            "id": "W0424",
+            "diff": "中国剪纸多为单色红纸静贴窗墙、整体相连无活动关节；中国剪纸动画采用多色彩纸拼剪成独立可动人物配完整背景"
+          }
+        ],
+        "from": "1958年由万古蟾等在上海美术电影制片厂《猪八戒吃西瓜》中创立",
+        "aliases": [
+          "剪纸片风格",
+          "中国剪纸片"
+        ],
+        "en": "Chinese paper-cut animation",
+        "sources": [
+          {
+            "title": "Wikipedia：Cutout animation",
+            "url": "https://en.wikipedia.org/wiki/Cutout_animation",
+            "says": "定义剪纸/剪影逐格动画为利用扁平纸片、卡纸等平面可动部件拼合拍摄的定格表现形式，并指出其与传统皮影的渊源及差异"
+          },
+          {
+            "title": "Wikipedia：Pigsy Eats Watermelon",
+            "url": "https://en.wikipedia.org/wiki/Pigsy_Eats_Watermelon",
+            "says": "记载1958年万古蟾执导的中国首部剪纸动画《猪八戒吃西瓜》，将传统民间剪纸视觉转化为可动关节纸偶逐格影像"
+          },
+          {
+            "title": "汉典：剪纸",
+            "url": "https://zdic.net/hans/%e5%89%aa%e7%ba%b8",
+            "says": "解释剪纸为用剪刀或刻刀在纸上镂空剪刻花纹形象的传统民间造型技艺，奠定剪纸动画的平面纹样语言"
+          }
+        ],
+        "sourceKey": "G3301/中国剪纸动画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "11102802511cf3badc6cd609653202002a5bf3ea17e276af7a5954b56eaa94ad",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/国风漫画": {
+      "id": "W0240",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0240",
+        "name": "国风漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0240",
+        "name": "国风漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Guofeng comics",
+        "sources": [
+          {
+            "title": "Wikipedia：Manhua",
+            "url": "https://en.wikipedia.org/wiki/Manhua",
+            "says": "综述中文漫画涵盖多元画风、出版形态与时代演进，并未将“国风漫画”界定为单一固定的视觉风格"
+          },
+          {
+            "title": "汉典：漫画",
+            "url": "https://zdic.net/hans/%e6%bc%ab%e7%94%bb",
+            "says": "解释漫画为广义夸张或叙事性图画体裁，不限定具体线条、色彩与媒介规范"
+          }
+        ],
+        "why": "“国风漫画”是当代中文出版与网络平台的宽泛营销标签，既无统一权威英文美学词条，内部画面跨度极大——从水墨留白、工笔重彩到现代赛璐璐平涂仙侠、Q版古风搞笑甚至霓虹赛博古装皆归其名下，遮住标签无法在静止图中归纳出统一画法。",
+        "sourceKey": "G3301/国风漫画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "f5990fe6eec5f8c5d648e2b295215d3aee3ba14526687a1c9342ee5c86b668ea",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/现代国漫": {
+      "id": "W0241",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0241",
+        "name": "现代国漫",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0241",
+        "name": "现代国漫",
+        "sub": "D03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Modern Chinese manhua",
+        "sources": [
+          {
+            "title": "Wikipedia：Manhua",
+            "url": "https://en.wikipedia.org/wiki/Manhua",
+            "says": "按产地与历史阶段汇总现代中国漫画产业与代表作，明确涵盖多种截然不同的视觉流派与数字出版形态"
+          },
+          {
+            "title": "Wiktionary：manhua",
+            "url": "https://en.wiktionary.org/wiki/manhua",
+            "says": "仅按来源地域将 manhua 定义为源自中国大陆或台湾地区的漫画，未规定统一画风特征"
+          }
+        ],
+        "why": "“现代国漫”按国别与时代划分而非按画法划分，同时包含黑白网点少年漫、竖屏全彩条漫、厚涂暗黑奇幻、水墨写意与极简幽默四格等多种互不相同的视觉风格，单靠该词无法确定静止画面的线条、配色或造型规律。",
+        "sourceKey": "G3301/现代国漫",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "cd922188fd0937604c9e174b4ef7ab52c2eeda4554dc90d15c5486a0d1979ac8",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/港式漫画": {
+      "id": "W0242",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0242",
+        "name": "港式漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0242",
+        "name": "港式漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "from": "20世纪后期至今，中国香港",
+        "en": "Hong Kong comics",
+        "sources": [
+          {
+            "title": "Wikipedia：Hong Kong comics",
+            "url": "https://en.wikipedia.org/wiki/Hong_Kong_comics",
+            "says": "仅将“香港漫画”界定为在香港原创出版的漫画总称，同时涵盖极简报刊幽默漫画、柔彩绘本与全彩武打连载等截然不同样式"
+          }
+        ],
+        "why": "按权威百科定义，“港式漫画”是地域与出版行业总称而非单一固定画风——同属香港漫画的代表作涵盖极简黑白四格幽默、柔和粉彩水彩绘本与肌肉排线浓艳全彩武打连载，遮住产地标签无法归纳统一视觉特征（若需专门收录武打排线全彩支流，建议日后单列“港漫武打彩漫”）。",
+        "sourceKey": "G3301/港式漫画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "33e7f480d6141aed8375646fef8b5dd149e8d6c8ea483c70b8893a1d897daa9a",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/武侠漫画": {
+      "id": "W0243",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0243",
+        "name": "武侠漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0243",
+        "name": "武侠漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Wuxia comics",
+        "sources": [
+          {
+            "title": "Wikipedia：Wuxia",
+            "url": "https://en.wikipedia.org/wiki/Wuxia",
+            "says": "定义武侠为围绕古代中国侠客与武艺展开的虚构文学与艺术题材，横跨小说、影视与漫画，而非视觉画法"
+          },
+          {
+            "title": "汉典：武侠",
+            "url": "https://zdic.net/hans/%e6%ad%a6%e4%be%a0",
+            "says": "释义为以武艺高强、行侠仗义的人物与江湖故事为核心的题材类别，不涉及统一画面造型规则"
+          }
+        ],
+        "why": "“武侠漫画”划定的是故事题材与世界观（江湖侠客与武功），而非静止画风——不同武侠漫画分别采用黑白毛笔写意、密集交叉排线全彩、极简白描乃至现代赛璐璐竖屏上色，单看一张静止图无法仅靠画法区分是否为武侠漫画。",
+        "sourceKey": "G3301/武侠漫画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "7a8cc58a06353c7a6ced172fdae4061ef09f046e3833138d294fcc3bc9be3b2e",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/韩式条漫": {
+      "id": "W0244",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0244",
+        "name": "韩式条漫",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0244",
+        "name": "韩式条漫",
+        "sub": "D03",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "竖向窄长单栏滑屏排版，画格间留出宽大纯白或渐变留白间隙，细匀数字勾线配柔亮光晕与高光泽赛璐璐渐变。",
+        "signs": [
+          "画幅呈窄长竖条单栏，多格纵向排开且留有宽大间隙",
+          "线条纤细均匀干净，极少见粗犷手绘飞白与密集网点",
+          "上色偏平滑数码渐变、柔和柔光泛晕与精致发肤高光",
+          "人物比例修长挺拔，常叠花瓣光粒或淡彩气泡装饰背景"
+        ],
+        "near": [
+          {
+            "id": "W0405",
+            "diff": "赛璐璐渲染是三维模型硬切平涂色阶；韩式条漫是二维竖向单栏连载画格，配宽留白间隙与柔和数码渐变高光"
+          },
+          {
+            "id": "W0294",
+            "diff": "数字平涂不限定分格版式与阅读方向，色块平坦少泛光；韩式条漫固定采用竖条单栏大留白版式与高光泽柔光渐变"
+          }
+        ],
+        "from": "2000年代初兴起于韩国门户网站，随智能手机竖屏阅读普及全球",
+        "aliases": [
+          "竖屏条漫",
+          "Webtoon"
+        ],
+        "en": "Korean webtoon",
+        "sources": [
+          {
+            "title": "Wikipedia：Webtoon",
+            "url": "https://en.wikipedia.org/wiki/Webtoon",
+            "says": "说明起源于韩国的数字漫画形式以单条竖向无限画布为标志，适配手机与电脑纵向滚动阅读并广泛使用全彩数字上色"
+          },
+          {
+            "title": "Wiktionary：webtoon",
+            "url": "https://en.wiktionary.org/wiki/webtoon",
+            "says": "定义为主要在韩国流行、面向在线竖向滚动阅读的数字化漫画形态"
+          }
+        ],
+        "sourceKey": "G3301/韩式条漫",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "9e069a5743dc0cd464d4ef1cdc354f91fb53672abdd0353170605c7421f5d721",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/韩式商业漫画": {
+      "id": "W0245",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0245",
+        "name": "韩式商业漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0245",
+        "name": "韩式商业漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Korean commercial manhwa",
+        "sources": [
+          {
+            "title": "Wikipedia：Manhwa",
+            "url": "https://en.wikipedia.org/wiki/Manhwa",
+            "says": "按产地概括韩国漫画与印刷/网络连载历史，涵盖黑白印刷翻页漫、全彩网络条漫及多元题材与美术风格"
+          },
+          {
+            "title": "Wiktionary：manhwa",
+            "url": "https://en.wiktionary.org/wiki/manhwa",
+            "says": "仅以产地界定为源自韩国的漫画类别，未规定统一的线条、色彩或分格视觉规范"
+          }
+        ],
+        "why": "“韩式商业漫画”按产地与商业属性划界，内部同时包含传统黑白印刷翻页漫、华丽全彩竖屏条漫（已独立为 W0244「韩式条漫」）、写实暗黑悬疑漫与极简日常搞笑漫，彼此画面差异悬殊，无法归纳出单一稳定画风。",
+        "sourceKey": "G3301/韩式商业漫画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "d2c623344ef65c081190f9680967db92450bd3eff912ef110df42d626b0ced8b",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3301/东方幻想漫画": {
+      "id": "W0246",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0246",
+        "name": "东方幻想漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0246",
+        "name": "东方幻想漫画",
+        "sub": "D03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Eastern fantasy comics",
+        "sources": [
+          {
+            "title": "Wikipedia：Xianxia",
+            "url": "https://en.wikipedia.org/wiki/Xianxia",
+            "says": "表明仅中文仙侠（Xianxia）一支就具独立道教与武侠渊源，侧面印证“东方幻想漫画”并非单一固定画风"
+          }
+        ],
+        "why": "“东方幻想漫画”叠加了两个宽泛总称——此前 R08/W0506「东方幻想」已因跨文化庞杂判为「证据不足」，再叠加广义「漫画」后更是横跨中式仙侠、日系妖怪、韩式武林与南亚神话等多种迥异画法与媒介，遮名无法锁定统一视觉规范。",
+        "sourceKey": "G3301/东方幻想漫画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(4独立+6证据不足)，零首页、倒序0泄名，实测wiktionary/zdic等权威专页HTTP 200",
+      "text": "c99abd09e9a835f254f61705e8bfacfd91960e20ca89225421fb6a8a9e67f13f",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:24"
+    },
+    "G3302/木刻版画": {
+      "id": "W0247",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0247",
+        "name": "木刻版画",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0247",
+        "name": "木刻版画",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "在木板凸面上刻出粗犷刚劲的刀痕线条与块面，印在纸上可见硬朗锋利的边缘轮廓、排线与细微顺向木纹肌理。",
+        "signs": [
+          "画面线条硬朗刚劲，常带斜角崩口与清晰刻刀痕",
+          "大片实色块面里偶尔透出细微顺向木板纤维肌理",
+          "以正负形排线和粗细刀法交代明暗，少柔和渐变",
+          "油墨厚薄不均处呈现古朴斑驳的手工拓印露白点"
+        ],
+        "near": [
+          {
+            "id": "W0254",
+            "diff": "油毡版画材质软滑无木纹且曲线圆钝顺畅；木刻版画线条硬脆刚劲、偶带顺向木纹肌理与细小刻刀崩口"
+          },
+          {
+            "id": "W0419",
+            "diff": "明清版画特指线装插图边框与饾版拱花淡雅水晕；木刻版画泛指通用凸版木刻，刀痕更粗犷直接"
+          }
+        ],
+        "from": "中国唐代起源、欧洲15世纪盛行，现通行全球",
+        "aliases": [
+          "木刻",
+          "木版画"
+        ],
+        "en": "Woodcut",
+        "sources": [
+          {
+            "title": "Wikipedia：Woodcut",
+            "url": "https://en.wikipedia.org/wiki/Woodcut",
+            "says": "定义为最古老的凸版版画工艺，刻除空白木面后于凸起部分滚墨印纸，保留硬朗刀痕与木纹特征"
+          },
+          {
+            "title": "Tate：Woodcut",
+            "url": "https://www.tate.org.uk/art/art-terms/w/woodcut",
+            "says": "说明木刻版画将图像刻于木板凸面并拓印于纸上，呈现强烈轮廓对比与鲜明的木质切刻质感"
+          },
+          {
+            "title": "Visual Arts Cork：Woodcuts",
+            "url": "http://www.visual-arts-cork.com/printmaking/woodcuts.htm",
+            "says": "详述木刻版画凸版制版、粗犷线条表现及中世纪以来东西方木版印刷的视觉演进"
+          }
+        ],
+        "sourceKey": "G3302/木刻版画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "e498fd3e9d11d1b2fca16c69ea59b6407f3e1bbe3c4cff318fd0ce3f3e70203d",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/黑白木刻": {
+      "id": "W0248",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0248",
+        "name": "黑白木刻",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0248",
+        "name": "黑白木刻",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "variant",
+        "rev": 2,
+        "say": "纯以黑墨与白纸构成强烈黑白正负对比，靠粗细不一的锐利刀痕排线刻画体积与光影，不施任何彩色套印。",
+        "signs": [
+          "通幅仅含纯粹黑墨与白纸底色，无彩色与灰晕渐变",
+          "高频出现刚猛直切的三角刀与圆刀留白排线纹理",
+          "大块漆黑背景中以白线勾出人物面部与硬朗轮廓",
+          "明暗反差剧烈且情绪张力紧绷，带手工拓印微露白"
+        ],
+        "near": [
+          {
+            "id": "W0249",
+            "diff": "套色木刻经多版叠印红蓝黄绿等彩色平涂块面；黑白木刻严格只用纯黑单色墨与白纸排线正负形对比"
+          },
+          {
+            "id": "W0072",
+            "diff": "钢笔画靠细密笔尖连续绘制线条且边缘圆润平滑；黑白木刻呈大片实黑底上刚锐刻削出的硬白刀痕"
+          }
+        ],
+        "from": "15世纪欧洲木刻书画至20世纪德国表现主义与中国新兴木刻运动",
+        "aliases": [
+          "单色木刻",
+          "黑白木版画"
+        ],
+        "en": "Black-and-white woodcut",
+        "sources": [
+          {
+            "title": "The Art Story：Die Brücke",
+            "url": "https://www.theartstory.org/movement/die-brucke/",
+            "says": "详述德国表现主义桥社复兴原始粗犷木刻与油毡版画，以强烈黑白对比与直接刀痕表达情绪张力"
+          },
+          {
+            "title": "Wikipedia：Woodcut",
+            "url": "https://en.wikipedia.org/wiki/Woodcut",
+            "says": "说明传统单色木刻纯靠刻除木块形成黑墨印面与白纸留空的强烈对比及排线塑形"
+          },
+          {
+            "title": "汉典：木刻",
+            "url": "https://zdic.net/hans/%E6%9C%A8%E5%88%BB",
+            "says": "收录「木刻」传统词条释义，指在木板上雕刻图文并用于拓印的技艺"
+          }
+        ],
+        "to": "W0247",
+        "why": "是「木刻版画」最经典的单色变体，除保留木刻凸版硬朗刀痕与木纹特征外，限定为纯黑单色墨与白纸正负形排线对比（不含彩色分版套印），故归到「木刻版画」。",
+        "sourceKey": "G3302/黑白木刻",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "f4a9a577b866253891417f832e51ec5c04338ebb9533f4e1cc1016b42ac1a7bf",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/套色木刻": {
+      "id": "W0249",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0249",
+        "name": "套色木刻",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0249",
+        "name": "套色木刻",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "variant",
+        "rev": 2,
+        "say": "经多块木版或逐层减版分次套印，叠加出鲜明平涂彩色块面与木刻轮廓，边缘常带轻微套准错位与叠色肌理。",
+        "signs": [
+          "由黑线主版与数块红蓝黄绿彩色平涂版分次叠印",
+          "色块交界处常可见细微的手工套印错位或叠色边",
+          "彩色平涂区域仍隐约保留顺向木纹与露白拓印点",
+          "层次分明而少光滑数码渐变，呈现古朴印画质感"
+        ],
+        "near": [
+          {
+            "id": "W0248",
+            "diff": "黑白木刻仅以纯黑墨与白纸排线对比造型；套色木刻叠加多色分版平涂块面并带轻微手工套印错位感"
+          },
+          {
+            "id": "W0253",
+            "diff": "丝网印刷色层厚实光滑如塑料漆膜且绝无木纹；套色木刻油墨渗入纸面并保留木质肌理与刚硬刀痕边"
+          }
+        ],
+        "from": "中国明清饾版水印、日本江户锦绘与欧洲近代彩色木刻",
+        "aliases": [
+          "彩色木刻",
+          "分版套色木刻"
+        ],
+        "en": "Color woodcut",
+        "sources": [
+          {
+            "title": "Wikipedia：Chromoxylography",
+            "url": "https://en.wikipedia.org/wiki/Chromoxylography",
+            "says": "定义为采用多块木版分色套印制出彩色插图与画作的凸版印刷技艺"
+          },
+          {
+            "title": "Wikipedia：Reduction print",
+            "url": "https://en.wikipedia.org/wiki/Reduction_print",
+            "says": "说明减版套色木刻/油毡版画在同一块版上逐层刻削并分次套印多种颜色形成叠加色块"
+          },
+          {
+            "title": "汉典：套色",
+            "url": "https://zdic.net/hans/%E5%A5%97%E8%89%B2",
+            "says": "释义为印刷工艺中用多色版分次精准叠印的技术，可利用原色重叠印制出多种色彩"
+          }
+        ],
+        "to": "W0247",
+        "why": "是「木刻版画」的彩色分版变体，除保留木刻刀痕与木板拓印肌理外，多出多版（或减版）分色套印平涂色块与轻微套准错位叠色特征，故归到「木刻版画」。",
+        "sourceKey": "G3302/套色木刻",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "00a098c438e14ea8dc63a7d29a2d22bb3b4a2a4880e9109d129ee4d44d738650",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/铜版画": {
+      "id": "W0250",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0250",
+        "name": "铜版画",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0250",
+        "name": "铜版画",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "在金属铜板上以雕刀硬刻出锋利排线，印出两头收尖的梭形平行线与规整菱形交叉网，四周带凹压版痕边框。",
+        "signs": [
+          "线条锋利刚劲且多呈两头收尖、中间微粗的梭形",
+          "以极规整的平行弧线与菱形交叉排线塑造立体暗部",
+          "图案四周常留压印机压出的矩形深凹金属版痕边",
+          "密集排线处墨迹略微高出纸面，带精密古典雕版感"
+        ],
+        "near": [
+          {
+            "id": "W0251",
+            "diff": "蚀刻版画靠酸液腐蚀线条自由圆钝如钢笔草稿；铜版画靠雕刀硬刻出规整平行排线与两头收尖梭形线"
+          },
+          {
+            "id": "W0072",
+            "diff": "钢笔画直接落墨纸面无版痕压框且线势自由；铜版画有极严谨菱形雕线网与纸面凹陷金属版痕边框"
+          }
+        ],
+        "from": "15世纪兴起于德意等欧洲地区（丢勒等），现通行全球",
+        "aliases": [
+          "雕刻铜版画",
+          "凹版雕刻"
+        ],
+        "en": "Engraving",
+        "sources": [
+          {
+            "title": "Wikipedia：Engraving",
+            "url": "https://en.wikipedia.org/wiki/Engraving",
+            "says": "定义为用雕刀（burin）在金属板上刻槽并填入油墨凹印的技法，特征为锋利精准的平行与交叉排线"
+          },
+          {
+            "title": "Tate：Engraving",
+            "url": "https://www.tate.org.uk/art/art-terms/e/engraving",
+            "says": "说明凹版雕刻以金属版线槽储墨经重压转印于纸面，形成锐利精密线条与典型版面凹痕"
+          },
+          {
+            "title": "Visual Arts Cork：Engraving",
+            "url": "http://www.visual-arts-cork.com/printmaking/engraving.htm",
+            "says": "概述铜版雕刀凹印工艺及其精密交叉排线、均匀流畅的古典铜版画表现力"
+          }
+        ],
+        "sourceKey": "G3302/铜版画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "cbf1de32b939f27ccbff50f123f8fdb1c8036540193b4cad44f856d6f5dfe657",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/蚀刻版画": {
+      "id": "W0251",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0251",
+        "name": "蚀刻版画",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0251",
+        "name": "蚀刻版画",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "以酸液腐蚀金属板形成线条，线形松弛蜿蜒如手绘钢笔且两端钝圆均匀，搭细腻腐蚀斑驳灰调与凹陷版痕边。",
+        "signs": [
+          "线条蜿蜒自由如速写，两端钝圆而非雕刀锋利尖收",
+          "粗细变化来自多次酸蚀深浅，常见松散交叉排线",
+          "背景与暗面常带微细腐蚀针点颗粒或暖灰底调",
+          "画面边缘同样保留压印机留下的矩形凹陷金属版痕"
+        ],
+        "near": [
+          {
+            "id": "W0250",
+            "diff": "铜版画用雕刀硬刻线条刚劲规整且两头尖收；蚀刻版画经酸液咬线，线势松弛自由、两端钝圆似手绘"
+          },
+          {
+            "id": "W0255",
+            "diff": "美柔汀全无轮廓线与排线，仅靠绒面刮出连续黑白明暗；蚀刻版画明确靠腐蚀线纹与交叉排线造型"
+          }
+        ],
+        "from": "16世纪兴起于欧洲（伦勃朗、戈雅等代表），现通行全球",
+        "aliases": [
+          "腐蚀铜版画",
+          "铜版蚀刻"
+        ],
+        "en": "Etching",
+        "sources": [
+          {
+            "title": "Wikipedia：Etching",
+            "url": "https://en.wikipedia.org/wiki/Etching",
+            "says": "定义为以腐蚀酸液咬刻金属板上防酸蜡膜划痕的凹版技艺，线条松活自由、富手绘素描感且两端圆钝"
+          },
+          {
+            "title": "Visual Arts Cork：Etching",
+            "url": "http://www.visual-arts-cork.com/printmaking/etching.htm",
+            "says": "比较蚀刻与雕刀铜版画差异，指出酸蚀线条自然灵动、粗细层次可经多次咬刻精准丰富"
+          },
+          {
+            "title": "New World Encyclopedia：Etching",
+            "url": "https://www.newworldencyclopedia.org/entry/Etching",
+            "says": "详述蚀刻制版、多次酸蚀分层明暗与纸面压印金属版痕的历史技法特点"
+          }
+        ],
+        "sourceKey": "G3302/蚀刻版画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "e7b1dd35e852d9413ed4684c4746386e540667fcae582ee356d3254424a8094a",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/石版画": {
+      "id": "W0252",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0252",
+        "name": "石版画",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0252",
+        "name": "石版画",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "凭油水相斥原理在颗粒石面上直接以油性蜡笔作画印出，呈软糯粉状颗粒、柔和灰阶晕染与复古海报平涂感。",
+        "signs": [
+          "笔触软糯松散，带似炭笔蜡笔擦过颗粒石面的质感",
+          "暗部与背景呈平滑细腻的灰黑渐晕而非硬直排线",
+          "全无木刻崩口刀痕，也无铜版凹陷矩形版痕边框",
+          "彩色石版画常显柔和复古粉彩套色与轻盈笔绘边缘"
+        ],
+        "near": [
+          {
+            "id": "W0070",
+            "diff": "炭笔素描直接画在纸纹上带飞尘与手擦污痕；石版画呈平滑均匀转印墨层且常含规整套色复古色块"
+          },
+          {
+            "id": "W0247",
+            "diff": "木刻版画依靠雕刀刻出锋利硬朗边线与木纹；石版画如蜡笔直接涂绘，边缘柔和粉状且无任何刻痕"
+          }
+        ],
+        "from": "1796年由塞内费尔德发明于德国，19世纪末盛行欧洲海报（劳特累克等）",
+        "aliases": [
+          "平版石版画"
+        ],
+        "en": "Lithography",
+        "sources": [
+          {
+            "title": "Wikipedia：Lithography",
+            "url": "https://en.wikipedia.org/wiki/Lithography",
+            "says": "定义为基于油水相斥原理的平版印刷工艺，在研磨石板上用油性蜡笔墨绘直接转印出柔和细腻色阶"
+          },
+          {
+            "title": "Visual Arts Cork：Lithography",
+            "url": "http://www.visual-arts-cork.com/printmaking/lithography.htm",
+            "says": "详述石版画保留手绘蜡笔颗粒、无需雕刻且无版痕边框、适合柔和明暗与复古彩色海报印刷的特征"
+          }
+        ],
+        "sourceKey": "G3302/石版画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "da0dd5694ed6ba021d07608dfc08954a5c50b32b674b3dc801f3c30b7001a5e0",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/丝网印刷": {
+      "id": "W0253",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0253",
+        "name": "丝网印刷",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0253",
+        "name": "丝网印刷",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "刮刀把厚实不透明油墨透过镂空丝网压印纸面，形成高饱和锐利平涂色块、微凸墨膜与干净撞色叠印效果。",
+        "signs": [
+          "大面积色块高饱和、覆盖力极强且几乎不透纸底色",
+          "色块轮廓锋利干净，油墨在纸面呈轻微厚实微凸感",
+          "常配高对比荧光撞色、轻微套色错位或粗颗粒半调网",
+          "绝无木刻刀痕裂隙、蜡笔粉状颗粒或金属凹压版痕"
+        ],
+        "near": [
+          {
+            "id": "W0041",
+            "diff": "波普艺术是以明星商品大众符号为核心的流派；丝网印刷是通用孔版技法，不限定波普拼贴与漫画题材"
+          },
+          {
+            "id": "W0249",
+            "diff": "套色木刻油墨薄透并带硬朗刻刀痕与顺向木纹肌理；丝网印刷色层厚实平整如胶漆，边缘利落干净"
+          }
+        ],
+        "from": "源于中国宋代夹缬漏版传统，20世纪商业与艺术印刷（沃霍尔等）盛行全球",
+        "aliases": [
+          "丝印",
+          "孔版印刷",
+          "Serigraph"
+        ],
+        "en": "Screen printing",
+        "sources": [
+          {
+            "title": "Wikipedia：Screen printing",
+            "url": "https://en.wikipedia.org/wiki/Screen_printing",
+            "says": "定义为借刮刀将厚实油墨压过镂空丝网模版印至承印物的孔版技法，以饱和不透明平涂色块著称"
+          },
+          {
+            "title": "Tate：Screenprint",
+            "url": "https://www.tate.org.uk/art/art-terms/s/screenprint",
+            "says": "介绍丝网版画通过镂空网版形成锋利平坦色域并受波普艺术家青睐的当代视觉特点"
+          }
+        ],
+        "sourceKey": "G3302/丝网印刷",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "42e4d97be7d5faca986fc40c2f7e1244c170f13225b63f5a00b0b3c1d31afcc8",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/油毡版画": {
+      "id": "W0254",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0254",
+        "name": "油毡版画",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0254",
+        "name": "油毡版画",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "在软滑无纹理的油毡胶板上顺畅运刀刻出圆润流畅的粗线条与饱满大色块，黑块均匀厚实且全无木纹裂隙。",
+        "signs": [
+          "刻线自由流畅、拐角圆钝饱满，少见硬直折角崩口",
+          "大面积实色平涂均匀厚实，完全没有木板纤维方向纹",
+          "常呈夸张概括的粗黑造型轮廓与醒目几何负形排布",
+          "刻刀留白痕呈干净流畅的弧形小豆点或短波浪纹"
+        ],
+        "near": [
+          {
+            "id": "W0247",
+            "diff": "木刻版画受硬木纹理制约常现刚硬崩口与木纹肌理；油毡版画线条圆润流畅、色块均匀且全无木纹"
+          },
+          {
+            "id": "W0257",
+            "diff": "橡皮章印刷偏小尺寸单枚重复印戳并带印泥微孔颗粒；油毡版画多为完整构图大画幅滚墨厚实压印"
+          }
+        ],
+        "from": "20世纪初兴起于欧洲（桥社、毕加索、马蒂斯等），现通行全球",
+        "aliases": [
+          "亚麻油毡版画",
+          "麻胶版画"
+        ],
+        "en": "Linocut",
+        "sources": [
+          {
+            "title": "Wikipedia：Linocut",
+            "url": "https://en.wikipedia.org/wiki/Linocut",
+            "says": "定义为以无纹理软质亚麻油毡代替木板进行的凸版刻制，运刀顺滑、线条圆润饱满且大色块平整均匀"
+          },
+          {
+            "title": "Tate：Linocut",
+            "url": "https://www.tate.org.uk/art/art-terms/l/linocut",
+            "says": "说明油毡版画因板材柔软均匀无方向性木纹，特别擅长印出大胆醒目的流畅曲线与均匀色域"
+          }
+        ],
+        "sourceKey": "G3302/油毡版画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "a000e1d13f6f082223deed4655bbbd9146d4474208d8e1f8e9bf66e0ca6fe3bc",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/美柔汀": {
+      "id": "W0255",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0255",
+        "name": "美柔汀",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0255",
+        "name": "美柔汀",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "从满版天鹅绒般深沉纯黑的绒面铜版起步，逐级刮亮出柔润无痕的连续明暗过渡，全无硬轮廓线与交叉排线。",
+        "signs": [
+          "背景呈极其深邃细腻、天鹅绒质感般的均一纯黑",
+          "亮部如柔雾般从漆黑底色里缓慢浮现，过渡极顺滑",
+          "完全不见清晰的勾勒轮廓线、木刻刀痕或菱形排线",
+          "表面带细微均匀的砂粒绒点肌理与强烈明暗戏剧光"
+        ],
+        "near": [
+          {
+            "id": "W0251",
+            "diff": "蚀刻版画靠酸液腐蚀出清楚手绘线条与排线塑造形体；美柔汀无轮廓线，全靠纯黑绒面刮出连续灰阶"
+          },
+          {
+            "id": "W0070",
+            "diff": "炭笔素描留明显纸纹与手擦炭粉笔触；美柔汀暗底如绒黑绸缎均匀细腻、四周带凹陷金属压印版痕"
+          }
+        ],
+        "from": "1642年由路德维希·冯·西根发明于德国，18世纪盛行英国肖像版画",
+        "aliases": [
+          "美柔汀法",
+          "黑底凹版画"
+        ],
+        "en": "Mezzotint",
+        "sources": [
+          {
+            "title": "Wikipedia：Mezzotint",
+            "url": "https://en.wikipedia.org/wiki/Mezzotint",
+            "says": "定义为首个不用线条即可产生连续半色调的凹版技法，从满版凿毛的纯黑版面刮压出柔润高光过渡"
+          },
+          {
+            "title": "Tate：Mezzotint",
+            "url": "https://www.tate.org.uk/art/art-terms/m/mezzotint",
+            "says": "说明美柔汀先将铜板全面打毛成绒黑底，再以刮刀磨光形成丝绒般深沉平滑的明暗渐变效果"
+          },
+          {
+            "title": "Wiktionary：mezzotint",
+            "url": "https://en.wiktionary.org/wiki/mezzotint",
+            "says": "界定美柔汀为通过打毛与磨光金属板呈现连续细腻色调而非刻线造型的凹版印刷工艺"
+          }
+        ],
+        "sourceKey": "G3302/美柔汀",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "709cf93860d60a130653d2c7c172a36d02374669bc849187cb7602b555757102",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/浮世绘木版画": {
+      "id": "W0256",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0256",
+        "name": "浮世绘木版画",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0256",
+        "name": "浮世绘木版画",
+        "sub": "E01",
+        "axis": "culture",
+        "state": "alias",
+        "rev": 2,
+        "from": "17—19世纪，日本江户时代",
+        "aliases": [
+          "锦绘",
+          "浮世绘版画"
+        ],
+        "en": "Ukiyo-e woodblock print",
+        "sources": [
+          {
+            "title": "Wikipedia：Woodblock printing in Japan",
+            "url": "https://en.wikipedia.org/wiki/Woodblock_printing_in_Japan",
+            "says": "指出江户时代日本木版画最具代表性的形态即浮世绘多色木版画（nishiki-e 锦绘），以黑线轮廓和平涂色块闻名"
+          },
+          {
+            "title": "japan-guide.com：Ukiyo-e",
+            "url": "https://www.japan-guide.com/e/e2291.html",
+            "says": "直接以木版多色套印分工定义日本浮世绘核心视觉特征，涵盖美人、歌舞伎与名所风景题材"
+          }
+        ],
+        "to": "W0432",
+        "why": "已过审的 R12 词条「日本浮世绘」（W0432，独立）在视觉定义中已明确指向「黑色墨线轮廓、大块木版套色平涂、普鲁士靛蓝朱红和纸纤维底、无西方明暗投影」，英文别名亦涵盖 Floating world prints。遮住名字看画面，「浮世绘木版画」与「日本浮世绘」完全指向同一类江户多色木版印刷作品，无独立区分必要，故归为「日本浮世绘」的别名。",
+        "sourceKey": "G3302/浮世绘木版画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "1cfdd4c4ae6d3107732486e6f90832d737050e5bbe33b1295991b8e2f2bac26c",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/橡皮章印刷": {
+      "id": "W0257",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0257",
+        "name": "橡皮章印刷",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0257",
+        "name": "橡皮章印刷",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "variant",
+        "rev": 2,
+        "say": "以软质小块橡皮手工雕成独立枚章蘸印泥压印，图案小巧简练且常重复排布，边缘带轻微缺墨斑点与手工歪斜。",
+        "signs": [
+          "图案多为小尺寸独立图章单元，常见网格或散点重复",
+          "色面透出印泥海绵压出的细密微孔颗粒与局部缺墨",
+          "轮廓圆润略钝且无木纹，常见按压深浅不一的毛边",
+          "多以红、蓝、墨黑等单色印泥盖印，偶带轻微倾角"
+        ],
+        "near": [
+          {
+            "id": "W0254",
+            "diff": "油毡版画常为大画幅滚墨厚实完整构图；橡皮章印刷为小尺寸独立枚章蘸印泥压印，易现微孔颗粒与缺墨"
+          },
+          {
+            "id": "W0253",
+            "diff": "丝网印刷色层厚实饱和平整且边缘锐利精准；橡皮章印刷油墨薄而斑驳，带明显按压轻重不均手作痕"
+          }
+        ],
+        "from": "19世纪硫化橡胶应用后普及，当代手作与文具装饰常见",
+        "aliases": [
+          "橡皮章",
+          "手工印章印刷"
+        ],
+        "en": "Rubber stamp printing",
+        "sources": [
+          {
+            "title": "Wikipedia：Rubber stamp",
+            "url": "https://en.wikipedia.org/wiki/Rubber_stamp",
+            "says": "定义为在软质橡胶表面雕模刻出凸起图文后蘸印泥压印于纸面的工艺，既用于印记也广泛用于手工艺术"
+          },
+          {
+            "title": "Vocabulary.com：rubber stamp",
+            "url": "https://www.vocabulary.com/dictionary/rubber%20stamp",
+            "says": "释义为通常由橡胶制成、用于手工在表面压印出标记或图案的手持印章工具"
+          }
+        ],
+        "to": "W0254",
+        "why": "橡皮章印刷与油毡版画同属无纹理软质弹性材料的手工凸版雕刻，仅缩小为独立手持小章并以蘸印泥按压呈现微孔颗粒、缺墨与轻微手工歪斜特征，故归为「油毡版画」的变体。",
+        "sourceKey": "G3302/橡皮章印刷",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "bdb7d62e05816e7dc3e5311e379c8d6a38ac4f719b5997cb2dd75e52c77dac7c",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3302/单版画": {
+      "id": "W0258",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0258",
+        "name": "单版画",
+        "sub": "E01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0258",
+        "name": "单版画",
+        "sub": "E01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "在光滑玻璃或金属板上直接涂抹油墨彩料后一次转印成画，呈唯一偶然的挤压树枝纹、毛边晕散与刮擦留白。",
+        "signs": [
+          "墨色受压挤出特有的树枝状油墨肌理与偶然斑驳纹",
+          "轮廓边缘松散模糊、带湿润晕散感，无任何刻刀硬线",
+          "常见用刮板或棉签在湿墨板上直接擦抹出的明亮留白",
+          "既无金属凹压交叉排线，也无分版套印的整齐平涂块"
+        ],
+        "near": [
+          {
+            "id": "W0252",
+            "diff": "石版画可反复印制且保留蜡笔粉状颗粒质感；单版画一次转印独幅成画，满布偶然油墨挤压与擦白肌理"
+          },
+          {
+            "id": "W0253",
+            "diff": "丝网印刷色块厚实锐利可精准批量套印；单版画呈一次性的湿润晕染、斑驳毛边与偶然挤压纹路"
+          }
+        ],
+        "from": "17世纪卡斯蒂廖内首创于意大利，19世纪末德加等发扬光大",
+        "aliases": [
+          "独幅版画",
+          "独幅印刷"
+        ],
+        "en": "Monotype",
+        "sources": [
+          {
+            "title": "Wikipedia：Monotyping",
+            "url": "https://en.wikipedia.org/wiki/Monotyping",
+            "says": "定义为在光滑无吸水版面上直接绘制油墨并一次转印出唯一独幅画作的工艺，富偶然挤压与涂擦肌理"
+          },
+          {
+            "title": "Tate：Monotype",
+            "url": "https://www.tate.org.uk/art/art-terms/m/monotype",
+            "says": "阐释单版画在光滑金属或玻璃板上直接绘墨压印、每次仅得一幅独一无二图像并具柔和偶然肌理"
+          }
+        ],
+        "sourceKey": "G3302/单版画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1别名)，零首页、倒序0泄名，实测tate/theartstory/visual-arts-cork/newworldencyclopedia/japan-guide/vocabulary等权威专页HTTP 200",
+      "text": "c96198e2912d925cd1e885e6ecce833c6185130e04b2571a83a123794f92f04f",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:26"
+    },
+    "G3303/孔版印刷": {
+      "id": "W0259",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0259",
+        "name": "孔版印刷",
+        "en": "Risograph",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0259",
+        "name": "孔版印刷",
+        "en": "Risograph",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "有限荧光粉、青绿与亮黄等半透明大豆油墨分版套印，画面布满沙粒般随机网点肌理、叠色混色与轻微错位。",
+        "signs": [
+          "只用两到四种饱和专色，常见荧光粉、明黄与湖蓝",
+          "半透明油墨重叠处自动透出混合出的第三种色块",
+          "色块内部布满哑光、粗粒感明显的随机孔版网点",
+          "各色版之间常留轻微套准偏移和纸边细微滚轮印"
+        ],
+        "near": [
+          {
+            "id": "W0260",
+            "diff": "半调网点以整齐排列的规则圆点阵列模拟灰阶过渡；孔版印刷带哑光荧光大豆油墨叠色、沙粒肌理与轻微套印偏移"
+          },
+          {
+            "id": "W0262",
+            "diff": "报纸印刷底纸灰黄粗糙、墨色发灰暗淡且线条吸墨洇模糊；孔版印刷色彩明快艳丽、荧光专色鲜亮且叠色层次分明"
+          }
+        ],
+        "from": "1980年代日本理想科学工业（Riso）推出，2010年代后流行于欧美与全球独立出版",
+        "aliases": [
+          "Riso 印刷",
+          "丽搜印刷",
+          "速印孔版"
+        ],
+        "sources": [
+          {
+            "title": "Wikipedia：Risograph",
+            "url": "https://en.wikipedia.org/wiki/Risograph",
+            "says": "1980年日本推出的数字油印机品牌，原理类似油印孔版与丝网结合，靠热敏制版逐色分印并广泛用于小批量艺术印刷"
+          },
+          {
+            "title": "Ooligan Press：The Rise of Risograph Printing",
+            "url": "https://www.ooliganpress.com/the-rise-of-risograph-printing/",
+            "says": "大学出版社介绍孔版印刷近年在平面艺术与独立艺术书界复兴，指出其逐色分印的独特工艺塑造了鲜明的印刷美学"
+          }
+        ],
+        "sourceKey": "G3303/孔版印刷",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "e03bff24ee636c7a638ab0043f37fa062a451aaeeb6ec3b1814242303dccc7df",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/半调网点": {
+      "id": "W0260",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0260",
+        "name": "半调网点",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0260",
+        "name": "半调网点",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "不画连续渐变，全靠整齐排布、大小或疏密渐变的圆点阵列模拟明暗灰阶与色彩过渡，近看点阵清晰分明。",
+        "signs": [
+          "明暗渐变完全由规则倾斜排列的大小圆点阵列组成",
+          "暗部圆点粗大密集接近连成黑块，亮部细小疏朗",
+          "色彩常靠有限几层错开角度的纯色圆点光学混合",
+          "边缘呈现硬利印刷网点结构，无平滑柔焦喷枪过渡"
+        ],
+        "near": [
+          {
+            "id": "W0259",
+            "diff": "孔版印刷呈沙粒状随机粗噪、荧光专色半透明叠色且常错位；半调网点强调几何整齐的大小圆点阵列来模拟明暗"
+          },
+          {
+            "id": "W0041",
+            "diff": "波普艺术是借粗黑线、现成商品符号与夸张撞色做戏谑表达的艺术流派；半调网点只是靠点阵模拟明暗的印刷技法"
+          }
+        ],
+        "from": "19世纪后期欧美商业印刷普及，20世纪广用于报刊漫画与视觉设计",
+        "aliases": [
+          "网点印刷",
+          "本戴点",
+          "Ben-Day dots"
+        ],
+        "en": "Halftone",
+        "sources": [
+          {
+            "title": "Wikipedia：Halftone",
+            "url": "https://en.wikipedia.org/wiki/Halftone",
+            "says": "界定半调为通过改变网点大小或间距来模拟连续影调的印刷复刻技术，用单色或有限油墨在平面上产生渐变视觉"
+          },
+          {
+            "title": "Cambridge Dictionary：halftone",
+            "url": "https://dictionary.cambridge.org/dictionary/english/halftone",
+            "says": "定义为由非常细小的黑点图案拼组成画面与明暗影调的印刷方法与成品图像"
+          }
+        ],
+        "sourceKey": "G3303/半调网点",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "13b32103979eaee4a091670299d05c1aa588c80dfa25281c87eef0d28d246d06",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/CMYK 错版": {
+      "id": "W0261",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0261",
+        "name": "CMYK 错版",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0261",
+        "name": "CMYK 错版",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "套印偏移",
+          "四色错版"
+        ],
+        "en": "CMYK misregistration",
+        "sources": [
+          {
+            "title": "Wikipedia：Color printing",
+            "url": "https://en.wikipedia.org/wiki/Color_printing",
+            "says": "概述多色分版套印的原理与历史，说明彩色印刷须靠多块色版精准套合叠加，并非将套印错位作为独立视觉风格"
+          }
+        ],
+        "why": "是特征，不是画法。CMYK 错版指四色分版印刷时因走纸偏移产生的青品黄黑彩色重影故障，可叠加在报纸、孔版、半调网点或海报等任意画面上，本身缺乏独立造型体系；且查核英文维基并无独立 Registration_(printing) 专页（返回 404），故诚实判为证据不足。",
+        "sourceKey": "G3303/CMYK 错版",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "e09af1373104c87988129aa4c8d1f4481da3cfe0abfd775887c4214b6be4bb0c",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/报纸印刷": {
+      "id": "W0262",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0262",
+        "name": "报纸印刷",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0262",
+        "name": "报纸印刷",
+        "sub": "E02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "灰黄粗糙的廉价木浆新闻纸底，吸墨略微洇开令细线发软发灰，低反差黑墨配褪淡低饱和套色及可见粗网点。",
+        "signs": [
+          "纸底泛灰白或微黄，可见粗糙木浆纤维与吸墨雾感",
+          "黑墨不漆黑而呈偏灰低反差，彩印饱和度整体发淡",
+          "纸张吸墨洇开导致字边和粗网点略显毛茸发虚",
+          "纸面薄透，有时可隐约看见背面印刷文字的淡淡透印"
+        ],
+        "near": [
+          {
+            "id": "W0264",
+            "diff": "活字印刷常压在厚实棉纸上，留有凹凸压痕与边缘深色挤墨晕；报纸印刷纸薄粗糙发灰，墨色洇软平整无深凹压痕"
+          },
+          {
+            "id": "W0233",
+            "diff": "清线风格是干净均匀封闭墨线配平涂卡通人像的漫画画风；报纸印刷专指粗糙木浆纸吸墨发灰、粗网点的印刷媒介观感"
+          }
+        ],
+        "from": "1844年加拿大发明木浆新闻纸后普及全球报刊印刷",
+        "aliases": [
+          "新闻纸印刷",
+          "旧报纸风"
+        ],
+        "en": "Newsprint",
+        "sources": [
+          {
+            "title": "Wikipedia：Newsprint",
+            "url": "https://en.wikipedia.org/wiki/Newsprint",
+            "says": "1844年发明的低成本木浆纸材，呈灰白或微黄、易随时间泛黄变脆，多用于高速轮转报纸及廉价四色印刷刊物"
+          },
+          {
+            "title": "Wiktionary：newsprint",
+            "url": "https://en.wiktionary.org/wiki/newsprint",
+            "says": "界定新闻纸为专门用于印制报纸的廉价粗糙薄纸，具有吸墨强与易老化特点"
+          }
+        ],
+        "sourceKey": "G3303/报纸印刷",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "cec9ddc89c6a4f3cf8b6df394a7be4eaeb8419e3b9c5b71d21d6ecaf0e2e3ee9",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/旧杂志印刷": {
+      "id": "W0263",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0263",
+        "name": "旧杂志印刷",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0263",
+        "name": "旧杂志印刷",
+        "sub": "E02",
+        "axis": "medium",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "复古期刊印刷"
+        ],
+        "en": "Vintage magazine printing",
+        "sources": [
+          {
+            "title": "Wikipedia：Rotogravure",
+            "url": "https://en.wikipedia.org/wiki/Rotogravure",
+            "says": "介绍商业画刊与杂志常用的凹版轮转印刷工艺，但并未定义统一的“旧杂志印刷”视觉风格"
+          }
+        ],
+        "why": "“旧杂志印刷”按出版载体与模糊年代笼统命名，横跨铜版画刊、廉价通俗纸浆杂志、凹印摄影期刊与胶印时尚杂志，纸面光泽、网点粗细与色彩风格差异极大，缺乏单一固定画面公式；且本轮实测的设计档案分类页返回 404/520，未能核得两家不同权威域名的独立风格界定，故判为证据不足。",
+        "sourceKey": "G3303/旧杂志印刷",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "1cfbf21a1d60a0d759ef2063850b5ef9da10344e74df4ae10313387eabe93777",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/活字印刷": {
+      "id": "W0264",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0264",
+        "name": "活字印刷",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0264",
+        "name": "活字印刷",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "金属或木活字凸版重压在厚实棉纸上，字画微凹陷进纸纤维并留立体压痕，边缘挤出一圈淡淡深色墨边晕染。",
+        "signs": [
+          "厚实松软棉纸表面带有清晰可见的凹凸物理压痕",
+          "受压字画边缘常挤出一圈略深的细微墨边（墨晕）",
+          "墨色呈哑光厚实专色覆盖，偶有手工不均露白纤维",
+          "图形多为简洁粗硬的木刻版块或锐利凸版几何线条"
+        ],
+        "near": [
+          {
+            "id": "W0262",
+            "diff": "报纸印刷用薄软灰黄新闻纸且高速滚印无凹痕、边缘洇糊；活字印刷用厚棉纸压出立体凹痕，专色轮廓扎实利落"
+          },
+          {
+            "id": "W0259",
+            "diff": "孔版印刷为油墨渗透平整纸面的荧光半透明套印与沙粒网点；活字印刷靠凸版物理重压形成凹凸质感与厚重专色"
+          }
+        ],
+        "from": "15世纪欧洲古腾堡活字印刷术普及（中国活字更早），现代多用于精品工坊印刷",
+        "aliases": [
+          "凸版压印",
+          "活字凸印"
+        ],
+        "en": "Letterpress printing",
+        "sources": [
+          {
+            "title": "Wikipedia：Letterpress printing",
+            "url": "https://en.wikipedia.org/wiki/Letterpress_printing",
+            "says": "经典凸版印刷技法，将上墨的凸起活字、木版或金属版直接压印于纸面，以清晰的物理压印接触和手工质感著称"
+          },
+          {
+            "title": "Cambridge Dictionary：letterpress",
+            "url": "https://dictionary.cambridge.org/dictionary/english/letterpress",
+            "says": "界定为把涂有油墨的凸起表面直接压印到纸张上的传统印刷方式"
+          },
+          {
+            "title": "Ooligan Press：Chandler & Price Letterpress",
+            "url": "https://www.ooliganpress.com/rehousing-history-finding-a-new-home-for-our-1885-chandler-price-letterpress/",
+            "says": "记录大学出版工坊馆藏1885年活字压印机的结构与历史传承，体现凸版金属活字印制的物理工艺特色"
+          }
+        ],
+        "sourceKey": "G3303/活字印刷",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "3ea8cdd96b33ae3246c071058be15319bc40b1b04811419a9d7a69a58f71d890",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/复印机影像": {
+      "id": "W0265",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0265",
+        "name": "复印机影像",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0265",
+        "name": "复印机影像",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "静电碳粉复印造出的极端高反差黑白，中间灰阶大幅坍缩为惨白与死黑块，满布粗硬碳粉噪点、灰雾脏污与拖影。",
+        "signs": [
+          "对比度极其生硬，中间灰阶骤减为大片死黑与亮白",
+          "表面散落粗硬颗粒状碳粉斑点、灰底脏雾与细划痕",
+          "反复翻印或移动扫描时会产生边缘侵蚀与拉伸拖痕",
+          "通体黑白单色或极有限的粗糙双色碳粉朋克质感"
+        ],
+        "near": [
+          {
+            "id": "W0262",
+            "diff": "报纸印刷底纸发黄灰暗、油墨偏软洇开且靠规则粗网点过渡；复印机影像白底发冷、碳粉高反差生硬且满布扫描脏痕"
+          },
+          {
+            "id": "W0351",
+            "diff": "黑白银盐灰阶层次宽广平滑、暗部丰富且影调干净；复印机影像故意损失灰阶，只留生猛粗粝的死黑死白与碳粉噪点"
+          }
+        ],
+        "from": "1960年代起随施乐复印机普及，1970—1990年代盛行于欧美地下 Zine 与邮件艺术",
+        "aliases": [
+          "静电复印艺术",
+          "Xerox art",
+          "朋克复印风"
+        ],
+        "en": "Copy art",
+        "sources": [
+          {
+            "title": "Wikipedia：Copy art",
+            "url": "https://en.wikipedia.org/wiki/Copy_art",
+            "says": "又称 Xerox art 或静电艺术，1960年代兴起，直接利用复印机玻璃扫描台成像，常用于拼贴、邮件艺术与地下出版物"
+          },
+          {
+            "title": "Wiktionary：xerography",
+            "url": "https://en.wiktionary.org/wiki/xerography",
+            "says": "界定静电复印术为通过静电吸附干燥碳粉并在纸面定影的干式复制成像工艺"
+          }
+        ],
+        "sourceKey": "G3303/复印机影像",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "6510b6e394e1665fbeded239bbda157a710a24e2d5703feec6efaa664ad336b3",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/蓝晒": {
+      "id": "W0266",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0266",
+        "name": "蓝晒",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0266",
+        "name": "蓝晒",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "铁盐感光晒印出的通体普鲁士蓝单色画面，遮光处呈洁白负影轮廓，边缘常见手工涂刷的粗犷蓝边与水彩纸纹。",
+        "signs": [
+          "通体为单一高辨识度的普鲁士蓝至浅青蓝色阶",
+          "遮光部位保留未染色的纯白剪影或半透明植物脉络",
+          "四周常留手工刷涂药液造成的不规则毛糙蓝色边界",
+          "厚重棉纸或水彩纸的凹凸颗粒肌理清晰透出画面"
+        ],
+        "near": [
+          {
+            "id": "W0361",
+            "diff": "湿版摄影呈冷灰银或微棕金属光泽并带旋涡散景暗角；蓝晒通体为鲜明的普鲁士蓝底配白色负影轮廓"
+          },
+          {
+            "id": "W0351",
+            "diff": "黑白银盐全幅呈中性黑白灰且影调匀净平滑；蓝晒为单色普鲁士蓝晒印，常保留粗纹纸底与手工涂刷边缘"
+          }
+        ],
+        "from": "1842年由英国约翰·赫歇尔公布，19世纪用于植物标本影印与工程蓝图，后成古典替代工艺",
+        "aliases": [
+          "蓝晒法",
+          "蓝图印制",
+          "铁氰化物晒印"
+        ],
+        "en": "Cyanotype",
+        "sources": [
+          {
+            "title": "Wikipedia：Cyanotype",
+            "url": "https://en.wikipedia.org/wiki/Cyanotype",
+            "says": "1842年由约翰·赫歇尔发现并命名的铁化合物紫外感光印制工艺，成像呈经典单色普鲁士蓝（cyan）负影"
+          },
+          {
+            "title": "AlternativePhotography：Cyanotype — the classic process",
+            "url": "https://www.vam.ac.uk/articles/cameraless-photography",
+            "says": "V&A 无相机摄影专文记载阿特金斯用蓝晒纸水洗显影出普鲁士蓝植物负影图像"
+          }
+        ],
+        "sourceKey": "G3303/蓝晒",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "99cff5c5db538235555654c1c2d3c773613e9357e79406e1d06cf01edcc0845e",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/老式宣传画": {
+      "id": "W0267",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0267",
+        "name": "老式宣传画",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0267",
+        "name": "老式宣传画",
+        "sub": "E02",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "跨年代早期的政治与公共动员海报，红黄蓝黑高对比有限套色平涂，配仰视象征人物、斜向放射背景与粗黑口号字。",
+        "signs": [
+          "受早期套印条件限制，集中使用红、黄、蓝、黑有限专色",
+          "主体为姿态昂扬直白、轮廓硬朗的象征或写实动员人物",
+          "背景常配斜向色带、放射光芒或醒目的几何分割块面",
+          "留出粗重块状口号大字，纸面呈石版印刷颗粒与陈旧折痕"
+        ],
+        "near": [
+          {
+            "id": "W0461",
+            "diff": "1940 年代宣传画特指二战军工色调、红蓝黄套色与写实动员人物；老式宣传画泛指跨年代各地的早期标语动员海报"
+          },
+          {
+            "id": "W0031",
+            "diff": "构成主义靠纯几何色块斜向穿插与黑白红摄影蒙太奇；老式宣传画主打大众易懂的写实或象征性插画人物与醒目口号"
+          }
+        ],
+        "from": "19世纪末至20世纪中后期，全球公共动员与政治传播领域",
+        "aliases": [
+          "宣传画",
+          "标语海报"
+        ],
+        "en": "Vintage propaganda poster",
+        "sources": [
+          {
+            "title": "Wikipedia：Propaganda",
+            "url": "https://en.wikipedia.org/wiki/Propaganda",
+            "says": "概述宣传作为面向大众的引导与说服传播形态，历史上常借高识别度的视觉符号与强烈情绪号召影响公众观念"
+          },
+          {
+            "title": "Poster House：Soviet Anti-Drinking PSAs",
+            "url": "https://posterhouse.org/blog/press_coverage/these-soviet-anti-drinking-psas-show-a-different-side-of-russian-propaganda/",
+            "says": "解析苏联公共卫生与劝诫宣传海报，呈现直白醒目的插画叙事、有限高对比套色与公众动员标语排版"
+          },
+          {
+            "title": "Wikipedia：Poster",
+            "url": "https://en.wikipedia.org/wiki/Poster",
+            "says": "阐述海报自19世纪末借助彩印在公共空间展示图文结合信息的历史，涵盖商业广告与政治宣传两大方向"
+          }
+        ],
+        "sourceKey": "G3303/老式宣传画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "303b7ce0ab79e5b5e20544998afef84a28a87004984bd685007a7c48748821a9",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/复古广告海报": {
+      "id": "W0268",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0268",
+        "name": "复古广告海报",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0268",
+        "name": "复古广告海报",
+        "sub": "E02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "旧广告海报"
+        ],
+        "en": "Vintage advertising poster",
+        "sources": [
+          {
+            "title": "Wikipedia：Poster",
+            "url": "https://en.wikipedia.org/wiki/Poster",
+            "says": "明确指出两个多世纪以来公共海报横跨无数艺术风格与商业用途，并未构成单一固定的视觉风格"
+          },
+          {
+            "title": "Poster House：Vintage Travel Posters Exhibit",
+            "url": "https://posterhouse.org/blog/press_coverage/new-exhibit-of-vintage-travel-posters-shows-how-nyc-was-sold-to-the-world/",
+            "says": "展示历史旅游与商业广告海报随年代在装饰艺术、现代主义插画与排版构图上的显著差异"
+          }
+        ],
+        "why": "“复古广告海报”按商业推广用途泛指 19 世纪末至 20 世纪后期跨越数十年的海报，内部涵盖新艺术曲线、装饰艺术几何、五十年代糖果插画（库内已有 R09/W0462「1950 年代复古广告」独立词）与瑞士网格等截然不同的风格；且商业海报核心涉及排版与信息传达（邻近「平面设计与视觉传达」），缺乏统一可遮名辨认的单一画风，故判为证据不足。",
+        "sourceKey": "G3303/复古广告海报",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "cee6e16b3bee9f8b33947c24f59c06d647e3e5d54837ee18197857e49cfd201f",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/旧书插图": {
+      "id": "W0269",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0269",
+        "name": "旧书插图",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0269",
+        "name": "旧书插图",
+        "sub": "E02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "古旧书籍插画"
+        ],
+        "en": "Vintage book illustration",
+        "sources": [
+          {
+            "title": "Wikipedia：Book illustration",
+            "url": "https://en.wikipedia.org/wiki/Book_illustration",
+            "says": "梳理书籍插图从中世纪手抄彩绘、早期木版画到近代铜版蚀刻与现代印刷插画的漫长演变，横跨截然不同的画风体系"
+          }
+        ],
+        "why": "按载体用途与笼统年代划分的上位泛称，覆盖早期木刻版画、19世纪铜版蚀刻、维多利亚水彩童书、中世纪彩绘手抄本与20世纪平装书单色线稿等迥异视觉形态，遮住名字无法归纳出统一画面特征；亦无单一权威百科将其确立为独立画风词条，故判为证据不足。",
+        "sourceKey": "G3303/旧书插图",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "ea3a6480f1d5366ec681af4b4c65839e2fd2c95763fba8da524239a81e8dd402",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3303/复古票据风格": {
+      "id": "W0270",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0270",
+        "name": "复古票据风格",
+        "sub": "E02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0270",
+        "name": "复古票据风格",
+        "sub": "E02",
+        "axis": "form",
+        "state": "moved",
+        "rev": 2,
+        "from": "19世纪末至20世纪中后期，全球票证与商业凭证",
+        "aliases": [
+          "旧票据",
+          "复古纸质杂件",
+          "Ticket ephemera"
+        ],
+        "en": "Vintage ephemera",
+        "sources": [
+          {
+            "title": "Wikipedia：Ephemera",
+            "url": "https://en.wikipedia.org/wiki/Ephemera",
+            "says": "界定为原本用于短期消费、不打算长期保存的日常纸质印刷品，涵盖车票存根、菜单、收据、明信片与传单等"
+          },
+          {
+            "title": "Wikipedia：Guilloché",
+            "url": "https://en.wikipedia.org/wiki/Guilloch%C3%A9",
+            "says": "解释车票、钞票与凭证上常用的精密重复机械雕刻几何花纹（防伪花边），属平面版式装饰纹样工艺"
+          }
+        ],
+        "dest": "02",
+        "why": "复古票据（车票、收据、账单、船票）的辨识核心在于栏格分区、信息层级编号、印章盖戳位置、等宽/衬线账目字体与防伪几何边框，属于“版面、网格、字怎么排”，按领域边界归「平面设计与视觉传达」（02）。",
+        "sourceKey": "G3303/复古票据风格",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(7独立+1移走+4证据不足)，已核验W0266替换为vam.ac.uk蓝晒专文HTTP 200，实测ooliganpress/posterhouse/cambridge等权威专页HTTP 200",
+      "text": "9d46e1a49e7b8def3e7e7dc77c5eca851daece399f6d39b4ddeb4c6eb8907220",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:28"
+    },
+    "G3304/手工纸质拼贴": {
+      "id": "W0271",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0271",
+        "name": "手工纸质拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0271",
+        "name": "手工纸质拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "剪裁或手撕旧报刊、彩纸与印刷纸片并用胶水层叠粘贴于平面，保留真实纸边厚度、纤毛纹理与叠压薄影。",
+        "signs": [
+          "多块来源各异的纸片在平面上层叠胶粘成画",
+          "接缝处可见真实纸张边缘厚度与浅淡物理薄影",
+          "纸面带有纤维肌理、折痕、微翘或淡淡胶痕",
+          "保留原始印刷品、信笺或壁纸的旧色与底纹"
+        ],
+        "near": [
+          {
+            "id": "W0272",
+            "diff": "数字拼贴在软件图层里抠图合成，边缘绝对平滑且无真实纸边纤维与胶粘翘边；手工纸质拼贴带有实体纸张厚度和手工粘贴痕迹"
+          },
+          {
+            "id": "W0549",
+            "diff": "拼布使用纺织碎布并以针线缝合出明显线迹与柔软褶皱；手工纸质拼贴使用硬挺纸片胶粘成型，不出现针脚缝线"
+          }
+        ],
+        "from": "1912—1913 年由立体主义在法国确立为现代艺术形式，后普及全球",
+        "aliases": [
+          "纸质拼贴",
+          "粘纸拼贴",
+          "Papier collé"
+        ],
+        "en": "Paper collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Collage",
+            "url": "https://en.wikipedia.org/wiki/Collage",
+            "says": "定义拼贴为将纸片、旧报纸、印刷物等异质材料粘贴于载体表面的艺术形式，指出 1912 年后由立体主义引入现代艺术"
+          },
+          {
+            "title": "Tate: Collage",
+            "url": "https://www.tate.org.uk/art/art-terms/c/collage",
+            "says": "说明拼贴（源自法语 papiers collés）是将纸张、杂志剪片、报纸等粘贴固定于底板的创作技法与成品形态"
+          },
+          {
+            "title": "Tate: Papier collé",
+            "url": "https://www.tate.org.uk/art/art-terms/p/papier-colle",
+            "says": "界定粘纸法为将仿木纹壁纸、报纸剪片等平整纸材直接粘贴入画面的早期立体主义纸质拼贴分支"
+          }
+        ],
+        "why": "被主库 W0146 拼贴绘本及 R01/W0549 拼布、R02/W0564 植物压花共同锁定为主锚点，是 E03 拼贴艺术最核心的实体工艺母词",
+        "sourceKey": "G3304/手工纸质拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "3239e2809eb90650a267b2bfc2935243223f3948cd01bbd02aed79e32ca9e522",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/数字拼贴": {
+      "id": "W0272",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0272",
+        "name": "数字拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0272",
+        "name": "数字拼贴",
+        "sub": "E03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "在图形软件中利用抠图、蒙版、缩放与混合模式拼合多源数码素材，边缘干净平滑且零物理纸边翘起与胶痕。",
+        "signs": [
+          "不同来源图片抠图贴合，无真实胶水压痕或翘边",
+          "常见半透明图层叠加、色彩反相或发光混合效果",
+          "主体与背景比例常被精确自由缩放，透视可刻意断裂",
+          "边缘锐利干净，阴影为均匀平滑的数字软投影"
+        ],
+        "near": [
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴依靠实体纸片粘合，能看见纸纤、折痕与纸边薄影；数字拼贴依靠像素蒙版混合，表面绝对平整无物理材质厚度"
+          },
+          {
+            "id": "W0273",
+            "diff": "摄影蒙太奇专指用多张实拍照片重组出冲突影像；数字拼贴可混入矢量色块、3D 素材、插画贴图和滤镜纹理"
+          }
+        ],
+        "from": "1990 年代随图形编辑软件普及兴起，全球通用",
+        "aliases": [
+          "数码拼贴",
+          "电子拼贴",
+          "Layer compositing collage"
+        ],
+        "en": "Digital collage",
+        "sources": [
+          {
+            "title": "Tate: Digital art",
+            "url": "https://www.tate.org.uk/art/art-terms/d/digital-art",
+            "says": "阐明数字艺术借助计算机技术处理和合成视觉元素，涵盖基于软件完成的数字拼贴与图像再创作形态"
+          },
+          {
+            "title": "Wikipedia: Compositing",
+            "url": "https://en.wikipedia.org/wiki/Compositing",
+            "says": "定义数字合成是将来自不同源头的独立视觉元素通过图层与遮罩整合进同一画面的核心技术"
+          },
+          {
+            "title": "Krita Manual: Layers and Masks",
+            "url": "https://docs.krita.org/en/reference_manual/layers_and_masks.html",
+            "says": "说明现代绘图软件通过独立图层、透明度蒙版与混合模式无损叠加多个图像素材"
+          }
+        ],
+        "why": "数字媒介与手工纸质拼贴在边缘锐度、投影属性、图层混色上有稳定肉眼可辨差异",
+        "sourceKey": "G3304/数字拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "66f3f37d10a8a8b4dd824e7c42fc3451514f6f64dbae96705281c17f12d9ab8a",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/摄影蒙太奇": {
+      "id": "W0273",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0273",
+        "name": "摄影蒙太奇",
+        "sub": "E03",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0273",
+        "name": "摄影蒙太奇",
+        "sub": "E03",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "专以两张或多张实拍照片剪贴或合成重组出新画面，保留真实摄影光影与颗粒却打破原本时空与物理比例。",
+        "signs": [
+          "画面各主要成分均源于真实拍摄的照片或影像",
+          "保留摄影特有的明暗灰阶、镜头景深与银盐/网点颗粒",
+          "不同照片的光源方向、焦距或人物比例故意冲突",
+          "并置多处实拍局部以产生讽刺、动员或陌生化联想"
+        ],
+        "near": [
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴涵盖彩纸、壁纸、车票和空白纸面构成；摄影蒙太奇限定以真实摄影照片为主材完成图像剪拼重组"
+          },
+          {
+            "id": "W0275",
+            "diff": "达达主义拼贴是强调反艺术荒诞秩序的流派，常混入杂乱印刷文字与垃圾票据；摄影蒙太奇是中性技法，也被构成主义用于秩序严谨的宣传画"
+          }
+        ],
+        "from": "1915—1920 年代在柏林达达与俄国构成主义中定型，全球普及",
+        "aliases": [
+          "照片拼贴",
+          "照片蒙太奇",
+          "Photo-collage"
+        ],
+        "en": "Photomontage",
+        "sources": [
+          {
+            "title": "Wikipedia: Photomontage",
+            "url": "https://en.wikipedia.org/wiki/Photomontage",
+            "says": "定义摄影蒙太奇为剪切、粘贴或数字合成多张独立照片以创造新复合影像的专门艺术技法"
+          },
+          {
+            "title": "Tate: Photomontage",
+            "url": "https://www.tate.org.uk/art/art-terms/p/photomontage",
+            "says": "界定摄影蒙太奇是以照片为核心材料的拼贴形式，常被用于社会讽刺、政治表达与广告视觉冲击重组"
+          },
+          {
+            "title": "The Art Story: Hannah Höch",
+            "url": "https://www.theartstory.org/artist/hoch-hannah/",
+            "says": "阐述柏林达达先驱如何从报刊杂志裁剪现成照片碎片拼贴重构，确立摄影蒙太奇的视觉语言"
+          }
+        ],
+        "why": "艺术史与美术馆词典均将摄影蒙太奇列为独立于泛拼贴的核心技法条目",
+        "sourceKey": "G3304/摄影蒙太奇",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "cc9052289944d8c2ccfb19366b5b9135eed03c2e10ab2d914dde3541007a6e9d",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/超现实拼贴": {
+      "id": "W0274",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0274",
+        "name": "超现实拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0274",
+        "name": "超现实拼贴",
+        "sub": "E03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "严丝合缝裁剪旧版画插图或写实照片，将毫不相干的物件拼合进统一透视与安静梦境空间，制造冷静荒诞置换。",
+        "signs": [
+          "常选用 19 世纪木刻版画插图或精致老照片作素材",
+          "剪切接缝力求贴合隐蔽，尽量维持整体透视连贯",
+          "把动物头、器官、云海或家具反常嫁接到真实室内",
+          "画面保持严谨冷静的古典构图与静谧梦境秩序"
+        ],
+        "near": [
+          {
+            "id": "W0275",
+            "diff": "达达主义拼贴故意把撕裂报刊和杂乱字体歪斜堆砌以制造喧嚣嘲讽；超现实拼贴讲究精密对齐接缝并保留完整安静的梦境透视"
+          },
+          {
+            "id": "W0035",
+            "diff": "超现实主义泛指整个流派，以光滑连续的手绘油画居多；超现实拼贴限定通过剪拼现成印刷插图或照片实现奇异嫁接"
+          }
+        ],
+        "from": "1920—1930 年代兴起于法国巴黎，以马克斯·恩斯特等为代表",
+        "aliases": [
+          "超现实主义拼贴",
+          "梦境拼贴",
+          "Collage novel style"
+        ],
+        "en": "Surrealist collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Max Ernst",
+            "url": "https://en.wikipedia.org/wiki/Max_Ernst",
+            "says": "详述超现实主义画家如何借用维多利亚时代旧书木刻插图精细剪贴组成无声拼贴小说与梦境置换图像"
+          },
+          {
+            "title": "The Art Story: Max Ernst",
+            "url": "https://www.theartstory.org/artist/ernst-max/",
+            "says": "指出恩斯特将异质印刷图像精密拼合并置，用梦境逻辑打破日常合理秩序，成为超现实拼贴典范"
+          },
+          {
+            "title": "Tate: Surrealism",
+            "url": "https://www.tate.org.uk/art/art-terms/s/surrealism",
+            "says": "定义超现实主义为探索潜意识、梦境与非理性自由联想的二十世纪现代艺术流派"
+          }
+        ],
+        "why": "相较泛达达拼贴，超现实拼贴在剪缝隐蔽度、透视连续性与旧插图梦境嫁接上具有稳定独立辨识特征",
+        "sourceKey": "G3304/超现实拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "cd0a6b365aa86e9124d86b64c5a15b4f042d46df221f32420a74b7eec468d32c",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/达达主义拼贴": {
+      "id": "W0275",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0275",
+        "name": "达达主义拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0275",
+        "name": "达达主义拼贴",
+        "sub": "E03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "刻意打乱排版秩序，将粗撕报纸标题、废车票、机械零件与失比例人像碎片杂乱歪斜并置，带尖锐反艺术嘲讽感。",
+        "signs": [
+          "大量歪斜交错的粗剪报刊碎片、车票与广告废纸",
+          "大小字体、方向和语言混杂冲撞，刻意破坏工整对齐",
+          "人物头身与机械部件常按荒诞失真比例硬性嫁接",
+          "整体喧嚣破碎、毛边外露，突出反权威讽刺态度"
+        ],
+        "near": [
+          {
+            "id": "W0274",
+            "diff": "超现实拼贴尽量隐去接缝并维持安静连续的梦境空间；达达主义拼贴刻意暴露撕剪破绽与歪斜杂乱的碎片冲撞"
+          },
+          {
+            "id": "W0031",
+            "diff": "构成主义用严格红黑几何斜轴线营造理性工业动员秩序；达达主义拼贴反其道行之，刻意制造失序戏谑与废料杂烩"
+          }
+        ],
+        "from": "1916—1924 年兴起于瑞士苏黎世、德国柏林与汉诺威等地",
+        "aliases": [
+          "达达拼贴",
+          "反艺术拼贴",
+          "Merz collage"
+        ],
+        "en": "Dada collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Dada",
+            "url": "https://en.wikipedia.org/wiki/Dada",
+            "says": "说明达达运动在一战后以反理性与反艺术姿态大力发展偶然拼贴、废纸拼接与摄影蒙太奇"
+          },
+          {
+            "title": "The Art Story: Dada Movement",
+            "url": "https://www.theartstory.org/movement/dada/",
+            "says": "指出达达主义者故意收集现成印刷品、车票与垃圾碎片按反逻辑与讽刺手法拼贴成画"
+          },
+          {
+            "title": "Tate: Dada",
+            "url": "https://www.tate.org.uk/art/art-terms/d/dada",
+            "says": "界定达达为一战期间诞生的国际反艺术运动，核心创作策略即涵盖荒诞拼贴与反传统排版"
+          }
+        ],
+        "why": "呼应主库 W0034 达达主义，明确将拼贴分支的歪斜废料秩序与油画/现成品装置区分开来",
+        "sourceKey": "G3304/达达主义拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "77cc5580543a5336bab70ecc34d3945de2a2c0afe621e165a840946a018f15b4",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/复古杂志拼贴": {
+      "id": "W0276",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0276",
+        "name": "复古杂志拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0276",
+        "name": "复古杂志拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "variant",
+        "rev": 2,
+        "say": "专选 20 世纪中叶泛黄彩印画报与杂志广告插页剪裁拼贴，呈现暖黄旧纸偏色、铜版纸半调网点与怀旧印刷感。",
+        "signs": [
+          "素材明显取自旧时代彩色时尚、生活画报与广告页",
+          "整体带暖黄老化纸基色调与微微褪色的油墨发灰感",
+          "近看彩色人像与色块上布满细密的复古半调印刷网点",
+          "仍遵循实体纸片裁剪叠贴工艺，可见纸边缘切口"
+        ],
+        "near": [
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴不限年代与纸材种类；复古杂志拼贴是限定使用泛黄中叶彩印画报网点纸片的材料变体"
+          },
+          {
+            "id": "W0272",
+            "diff": "数字拼贴借助软件图层平滑混色且无印刷纸基感；复古杂志拼贴保留老式油墨偏色、纸张划痕和实体裁边"
+          }
+        ],
+        "from": "20 世纪中叶画报印刷素材为核心，当代广泛用于视觉插画与复古海报",
+        "aliases": [
+          "怀旧画报拼贴",
+          "旧杂志剪贴画"
+        ],
+        "en": "Vintage magazine collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Collage",
+            "url": "https://en.wikipedia.org/wiki/Collage",
+            "says": "说明传统拼贴常以杂志剪片（magazine clippings）与印刷广告页作为核心现成材料进行重组"
+          },
+          {
+            "title": "Tate: Collage",
+            "url": "https://www.tate.org.uk/art/art-terms/c/collage",
+            "says": "明确列出杂志剪片（magazine）与报纸为纸质拼贴最常见的日常印刷来源"
+          }
+        ],
+        "to": "W0271",
+        "why": "工艺本质与 W0271 手工纸质拼贴完全一致，差异仅在锁定复古彩印杂志纸材与老化色调，故判变体归到手工纸质拼贴",
+        "sourceKey": "G3304/复古杂志拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "74743a74637376b774e65e78a9a1a0f6cec3f3313e2a226b521e2693bbff85e4",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/报纸剪贴": {
+      "id": "W0277",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0277",
+        "name": "报纸剪贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0277",
+        "name": "报纸剪贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "variant",
+        "rev": 2,
+        "say": "以灰黄粗糙新闻纸块、粗黑铅字报头和黑白网点新闻照剪贴成画，局部可拼出大小参差的杂排剪字效果。",
+        "signs": [
+          "基底与拼块呈灰黄发暗、纤维粗糙的廉价新闻纸质",
+          "黑白高反差粗网点新闻照片与细密正文字栏穿插",
+          "常混用不同字号粗黑标题字块形成参差剪切排版",
+          "色彩极其克制，多为黑灰旧纸底辅以少量单色色块"
+        ],
+        "near": [
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴可使用多彩艺术纸、壁纸与画报；报纸剪贴将材料收敛于灰黄新闻纸、铅字栏与黑白剪报"
+          },
+          {
+            "id": "W0276",
+            "diff": "复古杂志拼贴以光滑暖调彩印画报与人物广告为主；报纸剪贴以粗粝无涂布灰黄新闻纸与黑白文字栏为主"
+          }
+        ],
+        "from": "20 世纪初随大众报纸普及兴起，全球通用",
+        "aliases": [
+          "剪报拼贴",
+          "旧报拼贴",
+          "勒索信剪字感"
+        ],
+        "en": "Newspaper clipping collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Ransom note effect",
+            "url": "https://en.wikipedia.org/wiki/Ransom_note_effect",
+            "says": "描述将报刊杂志中各异字体与大小的字母逐块剪出拼贴排布、制造杂乱粗糙剪报感的经典视觉特征"
+          },
+          {
+            "title": "Tate: Papier collé",
+            "url": "https://www.tate.org.uk/art/art-terms/p/papier-colle",
+            "says": "说明自 1912 年起报纸剪片（newspaper）便是纸质拼贴最具代表性的日常印刷材料"
+          }
+        ],
+        "to": "W0271",
+        "why": "底层拼贴手法仍为纸片平面胶粘，只是把材料收敛到新闻纸与剪报字体，判变体归到手工纸质拼贴",
+        "sourceKey": "G3304/报纸剪贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "56adc86ba5b057a435e835b195655d27f24b4608f6093f3fb5bfac8fca8b6af2",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/撕纸拼贴": {
+      "id": "W0278",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0278",
+        "name": "撕纸拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0278",
+        "name": "撕纸拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "variant",
+        "rev": 2,
+        "say": "放弃剪刀利落直边，徒手沿纸张纤维撕出不规则毛糙白边，通过层叠撕片塑造柔和色块与有机轮廓。",
+        "signs": [
+          "纸块边缘全为锯齿起伏的手撕毛茬而非锋利直切",
+          "彩纸被撕开处常露出一圈对比鲜明的白芯纤维细边",
+          "多层撕片交错搭叠形成类似山脉、云浪或地层的层次",
+          "整体轮廓松弛有机，较少出现冰冷精确的直角切口"
+        ],
+        "near": [
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴包含剪刀精密直裁与手撕多种边缘；撕纸拼贴专门放大徒手撕裂形成的毛茬纤维白边语言"
+          },
+          {
+            "id": "W0281",
+            "diff": "几何拼贴严格裁出锐利圆、三角、矩形等纯净几何直边；撕纸拼贴彻底回避规则直边而保留自然撕裂曲线"
+          }
+        ],
+        "from": "20 世纪初随拼贴兴起发展，亦见于战后海报揭撕艺术（Décollage）对照脉络",
+        "aliases": [
+          "手撕纸拼贴",
+          "毛边纸拼贴"
+        ],
+        "en": "Torn paper collage",
+        "sources": [
+          {
+            "title": "The Art Story: Kurt Schwitters",
+            "url": "https://www.theartstory.org/artist/schwitters-kurt/",
+            "says": "阐述施维特斯大量采用废旧报纸、车票与废弃纸屑撕剪粘贴，保留粗粝手工边茬构成质感拼贴作品"
+          },
+          {
+            "title": "Wikipedia: Décollage",
+            "url": "https://en.wikipedia.org/wiki/D%C3%A9collage",
+            "says": "从反面工序界定撕揭（décollage）通过撕去表层露出下层破茬，与向外叠加粘贴的撕纸拼贴形成工艺对照"
+          }
+        ],
+        "to": "W0271",
+        "why": "属于手工纸质拼贴中仅改变“剪边 vs 撕边”边缘处理手法的变体，归到手工纸质拼贴",
+        "sourceKey": "G3304/撕纸拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "8a133a082c599c29f6e57993f5d69f277fe3c015b6a65691eadf7ff7c7265c63",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/手账拼贴": {
+      "id": "W0279",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0279",
+        "name": "手账拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0279",
+        "name": "手账拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "在打开的方格或空白纸本双页中，围绕生活记录主题排布旧票据、相片、邮票、胶带条与手写批注，留有日常呼吸感。",
+        "signs": [
+          "呈现明确的笔记本双页结构、纸本中缝或圆角装订边",
+          "可见半透明和纸胶带、印章戳记、邮票与小票据贴附",
+          "照片与纸片旁留出清晰空白区用于手写日期与短注",
+          "整体偏向个人记忆收藏与日常装饰，秩序温暖轻松"
+        ],
+        "near": [
+          {
+            "id": "W0275",
+            "diff": "达达主义拼贴刻意喧嚣破碎并带反艺术讽刺态度；手账拼贴围绕纪念生活秩序排布，留白温和并配手写日期与装饰胶带"
+          },
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴多为无装订边界的独立画幅构图；手账拼贴依托纸本双页中缝结构，融合拍立得、票据、印章与书写记录"
+          }
+        ],
+        "from": "19 世纪欧美剪贴簿传统延续，21 世纪东亚与全球手账文化再度流行",
+        "aliases": [
+          "剪贴簿拼贴",
+          "手账贴纸排版",
+          "Collage journaling"
+        ],
+        "en": "Scrapbooking",
+        "sources": [
+          {
+            "title": "Wikipedia: Scrapbooking",
+            "url": "https://en.wikipedia.org/wiki/Scrapbooking",
+            "says": "定义剪贴簿（scrapbooking）为在纸本页面上组合照片、打印纪念品、票据贴纸与文字记录以保存个人记忆的工艺形式"
+          },
+          {
+            "title": "Wiktionary: scrapbooking",
+            "url": "https://en.wiktionary.org/wiki/scrapbooking",
+            "says": "界定 scrapbooking 为将个人照片、剪报与装饰物有序粘排在专辑书页内的创作活动"
+          }
+        ],
+        "why": "具备国际通用专有名词 Scrapbooking 以及稳定可辨的双页书本结构、胶带印章与手写批注视觉系统",
+        "sourceKey": "G3304/手账拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "481f428fde6fb1e85e900287fde6e26165b5dab7e672270225a627ec0769a7c6",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/混合媒介拼贴": {
+      "id": "W0280",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0280",
+        "name": "混合媒介拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0280",
+        "name": "混合媒介拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "在二维平面上把纸片拼贴与丙烯、水彩、墨线、炭笔或薄织物叠加组合，手绘笔触常直接跨越并连接拼贴纸边。",
+        "signs": [
+          "同一平面内并存撕剪纸片与手绘刷痕、水渍或墨线",
+          "颜料厚涂或线条刻意横跨纸片接缝把材质揉成一体",
+          "可局部混入薄布、棉线、压痕等低厚度异质材料",
+          "整体仍保持二维画框平面属性，不突出为高浮雕装置"
+        ],
+        "near": [
+          {
+            "id": "W0567",
+            "diff": "综合材料艺术涵盖高浮雕、立体装置与现成物整体空间构建；混合媒介拼贴收敛于二维平面内的纸片粘贴与手绘媒介叠加"
+          },
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴仅以各类纸张印刷品粘贴成型；混合媒介拼贴必须同时引入颜料、墨水、粉笔或织物等多种非纸绘画介质"
+          }
+        ],
+        "from": "1912 年以来随立体主义与现代混合媒介创作演进，全球通用",
+        "aliases": [
+          "多材料平面拼贴",
+          "绘画拼贴混合"
+        ],
+        "en": "Mixed-media collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Mixed media",
+            "url": "https://en.wikipedia.org/wiki/Mixed_media",
+            "says": "定义混合媒介为在同一作品中结合多种不同材料或艺术媒介（如将拼贴纸片与颜料、墨水、织物并用）的创作方式"
+          },
+          {
+            "title": "Tate: Mixed media",
+            "url": "https://www.tate.org.uk/art/art-terms/m/mixed-media",
+            "says": "阐述自立体主义引入非传统材质拼贴以来，混合媒介指同时采用多种绘画与粘贴介质的平面或立体创作"
+          }
+        ],
+        "why": "被 R02/W0567 综合材料艺术在「容易混」中锁定，恰好形成二维平面拼贴 vs 三维浮雕装置的精准互补边界",
+        "sourceKey": "G3304/混合媒介拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "f2684de491448a6223d58ad5d0ea70cf1a478faf943a9feade471ead74004fbb",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/几何拼贴": {
+      "id": "W0281",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0281",
+        "name": "几何拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0281",
+        "name": "几何拼贴",
+        "sub": "E03",
+        "axis": "shape",
+        "state": "own",
+        "rev": 2,
+        "say": "把纯色卡纸或肌理纸严格裁切为圆、三角、矩形与条带等纯净几何形体，按锐利直边、网格或色块节律平贴构成。",
+        "signs": [
+          "全部拼块由圆、半圆、三角、矩形等规则几何构成",
+          "切割边缘笔直锐利，色块内部平涂均匀少杂乱图案",
+          "依托几何形体互相遮叠、斜向穿插或对齐留白撑画面",
+          "剔除琐碎具象叙事细节，视觉重心落在比例与配色"
+        ],
+        "near": [
+          {
+            "id": "W0278",
+            "diff": "撕纸拼贴回避规则直边并保留自然锯齿撕茬白边；几何拼贴严格使用锋利直裁的圆、方、三角硬边色块"
+          },
+          {
+            "id": "W0031",
+            "diff": "构成主义常以红黑工业宣传海报、斜切文字和机械照片为核心；几何拼贴是中性造型方式，不限于红黑白或宣传题材"
+          }
+        ],
+        "from": "1910—1950 年代在俄国构成主义与法国晚期剪纸拼贴中成熟，当代广泛用于平面设计",
+        "aliases": [
+          "硬边色纸拼贴",
+          "构成几何拼贴"
+        ],
+        "en": "Geometric collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Constructivism (art)",
+            "url": "https://en.wikipedia.org/wiki/Constructivism_(art)",
+            "says": "指出构成主义广泛以几何平面分割、斜向条带与拼贴重组建立理性严谨的现代几何视觉构成"
+          },
+          {
+            "title": "The Art Story: Henri Matisse",
+            "url": "https://www.theartstory.org/artist/matisse-henri/",
+            "says": "阐述马蒂斯以手绘水粉彩纸直接用剪刀裁剪出简练鲜明色块拼贴组合的硬边剪纸拼贴语言"
+          }
+        ],
+        "why": "相较泛纸质拼贴或乱序达达拼贴，几何拼贴在规则形体、锐利直边与抽象配色平衡上具有明确稳定的遮名辨认度",
+        "sourceKey": "G3304/几何拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "ce677648114f765cf57e5c14cf694b4d18c8531a7ced24a22a62f5226367fa8b",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
+    },
+    "G3304/档案影像拼贴": {
+      "id": "W0282",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0282",
+        "name": "档案影像拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0282",
+        "name": "档案影像拼贴",
+        "sub": "E03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "现成影像拼贴",
+          "Found footage collage"
+        ],
+        "en": "Archival footage collage",
+        "sources": [
+          {
+            "title": "Wikipedia: Found footage (film technique)",
+            "url": "https://en.wikipedia.org/wiki/Found_footage_(film_technique)",
+            "says": "说明现成/档案影像在电影中指把已有的历史或第三方影片片段重新剪辑编排的动态影像手法"
+          },
+          {
+            "title": "Wikipedia: Compilation film",
+            "url": "https://en.wikipedia.org/wiki/Compilation_film",
+            "says": "界定汇编电影为收集既有新闻片与档案影像素材在时间线上拼接叙事的纪录/实验电影形式"
+          }
+        ],
+        "why": "英文对应 Found footage / archival footage 主要指电影时间线上的动态影像汇编与剪辑手法，而非静态单帧画风；截成静止单张画面时缺乏统一可遮名辨认的视觉规律，亦与复古杂志拼贴、摄影蒙太奇边界混杂，建议在视频剪辑或选题叙事领域讨论",
+        "sourceKey": "G3304/档案影像拼贴",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(8独立+3变体+1证据不足)，零首页、倒序0泄名，实测tate/theartstory等权威专页HTTP 200",
+      "text": "10f735397acf42d519c487f8e9c68c05175af3b5cefdecbe2001fb2cf620051f",
+      "batch": 33,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:15:30"
     }
   }
 }
