@@ -105,6 +105,13 @@ def test_gaps_become_batches_and_new_kinds_are_tried_first(env):
 @pytest.mark.parametrize("kind", list(jobs.TYPES))
 def test_every_brief_is_self_contained(env, kind):
     root, work = env
+    if kind == "term" and not jobs._wants(root, "term"):
+        # 领域 01 全量考据清零后，在隔离副本中构造 2 条未考据词条以继续验证词条考据简报生成
+        d = atlas.load(root, "01")
+        for idx in (-1, -2):
+            d["terms"][idx] = {k: v for k, v in d["terms"][idx].items() if k in ("id", "name", "sub", "axis")}
+            d["terms"][idx]["state"] = "raw"
+        atlas._write(root, "01", d)
     n = jobs.next_batch(root, kind, 1, {})
     d = intake.brief(root, work, n)[0]
     text = (d / "任务.md").read_text("utf-8")
@@ -404,21 +411,36 @@ def test_marks_go_in_and_come_out(env):
 
 def test_pictures_are_only_ordered_for_researched_words(env):
     root, work = env
-    before_wants = jobs._picture_wants(root)
+    have = atlas.linked(root)
     all_terms = atlas.terms(root)
     combos_by_id = {c["id"]: c for c in atlas.combos(root)}
+    combo_part_ids = {p["id"] for c in combos_by_id.values() for p in atlas._parts(root, c)}
+    raw_name = next(
+        (
+            t["name"] for tid, t in all_terms.items()
+            if t.get("field") == "01" and t["state"] == "raw" and not any(x["role"] == "demo" for x in have.get(tid, []))
+        ),
+        None,
+    )
+    if raw_name is None:
+        # 领域 01 全量考据清零后，在隔离副本中挑选一条无示范图且非组合部件的独立词重置为 raw，保持原有验证逻辑不变
+        d = atlas.load(root, "01")
+        for idx, t in enumerate(d["terms"]):
+            tid = t["id"]
+            if t.get("state") == "own" and t.get("name") != "清线风格" and tid not in combo_part_ids and not any(x["role"] == "demo" for x in have.get(tid, [])):
+                raw_name = t["name"]
+                d["terms"][idx] = {k: v for k, v in t.items() if k in ("id", "name", "sub", "axis")}
+                d["terms"][idx]["state"] = "raw"
+                atlas._write(root, "01", d)
+                break
+        all_terms = atlas.terms(root)
+    before_wants = jobs._picture_wants(root)
     assert before_wants and all(
         (all_terms[i["term"]]["state"] in ("own", "variant") if "term" in i else all(all_terms[p["id"]]["state"] in ("own", "variant") for p in atlas._parts(root, combos_by_id[i["combo"]]) if p["id"] in all_terms))
         for i in before_wants
     )
     assert "清线风格" in [i["name"] for i in before_wants]
-    # 选取领域 01 尚未有示范图（demo）的 raw 词，避免选到已带示范图的词（如 W0133）在考据后无需补图
-    have = atlas.linked(root)
-    raw_name = next(
-        t["name"] for tid, t in all_terms.items()
-        if t.get("field") == "01" and t["state"] == "raw" and not any(x["role"] == "demo" for x in have.get(tid, []))
-    )
-    assert raw_name not in [i["name"] for i in before_wants]
+    assert raw_name and raw_name not in [i["name"] for i in before_wants]
     t, out = term_task(env, raw_name)
     deliver(out, 词条=[term_row(t)])
     intake.accept(root, work, "G1801", saw=SAW)

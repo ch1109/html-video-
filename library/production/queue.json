@@ -109,6 +109,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "40": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -3769,6 +3774,194 @@
           "target": "W0536",
           "name": "程序化纹理",
           "sub": "K02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G4001",
+      "batch": 40,
+      "type": "term",
+      "lib": "",
+      "title": "实验数字艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0537",
+          "name": "数据弯曲",
+          "sub": "K03"
+        },
+        {
+          "target": "W0538",
+          "name": "像素排序",
+          "sub": "K03"
+        },
+        {
+          "target": "W0539",
+          "name": "色差错位",
+          "sub": "K03"
+        },
+        {
+          "target": "W0540",
+          "name": "数字融化",
+          "sub": "K03"
+        },
+        {
+          "target": "W0541",
+          "name": "扫描线艺术",
+          "sub": "K03"
+        },
+        {
+          "target": "W0542",
+          "name": "CRT 显示器美学",
+          "sub": "K03"
+        },
+        {
+          "target": "W0543",
+          "name": "反馈影像",
+          "sub": "K03"
+        },
+        {
+          "target": "W0544",
+          "name": "光绘艺术",
+          "sub": "K03"
+        },
+        {
+          "target": "W0545",
+          "name": "光栅艺术",
+          "sub": "K03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G4002",
+      "batch": 40,
+      "type": "term",
+      "lib": "",
+      "title": "材料与手工",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0546",
+          "name": "羊毛毡",
+          "sub": "L01"
+        },
+        {
+          "target": "W0547",
+          "name": "针织",
+          "sub": "L01"
+        },
+        {
+          "target": "W0548",
+          "name": "钩织",
+          "sub": "L01"
+        },
+        {
+          "target": "W0549",
+          "name": "拼布",
+          "sub": "L01"
+        },
+        {
+          "target": "W0550",
+          "name": "布艺",
+          "sub": "L01"
+        },
+        {
+          "target": "W0551",
+          "name": "毛绒",
+          "sub": "L01"
+        },
+        {
+          "target": "W0552",
+          "name": "黏土",
+          "sub": "L01"
+        },
+        {
+          "target": "W0553",
+          "name": "陶瓷",
+          "sub": "L01"
+        },
+        {
+          "target": "W0554",
+          "name": "木雕",
+          "sub": "L01"
+        },
+        {
+          "target": "W0555",
+          "name": "石雕",
+          "sub": "L01"
+        },
+        {
+          "target": "W0556",
+          "name": "金属雕塑",
+          "sub": "L01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G4003",
+      "batch": 40,
+      "type": "term",
+      "lib": "",
+      "title": "材料与手工",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0557",
+          "name": "玻璃艺术",
+          "sub": "L01"
+        },
+        {
+          "target": "W0558",
+          "name": "彩色玻璃",
+          "sub": "L01"
+        },
+        {
+          "target": "W0559",
+          "name": "马赛克",
+          "sub": "L01"
+        },
+        {
+          "target": "W0560",
+          "name": "沙画",
+          "sub": "L01"
+        },
+        {
+          "target": "W0561",
+          "name": "糖画",
+          "sub": "L01"
+        },
+        {
+          "target": "W0562",
+          "name": "蜡雕",
+          "sub": "L01"
+        },
+        {
+          "target": "W0563",
+          "name": "浮雕",
+          "sub": "L01"
+        },
+        {
+          "target": "W0564",
+          "name": "植物压花",
+          "sub": "L01"
+        },
+        {
+          "target": "W0565",
+          "name": "树脂艺术",
+          "sub": "L01"
+        },
+        {
+          "target": "W0566",
+          "name": "微缩模型",
+          "sub": "L01"
+        },
+        {
+          "target": "W0567",
+          "name": "综合材料艺术",
+          "sub": "L01"
         }
       ],
       "who": "Antigravity"

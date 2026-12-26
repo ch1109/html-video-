@@ -735,6 +735,18 @@
     "G3904": {
       "state": "accepted",
       "at": "2026-12-27T01:59:50"
+    },
+    "G4001": {
+      "state": "accepted",
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4002": {
+      "state": "accepted",
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4003": {
+      "state": "accepted",
+      "at": "2026-12-27T02:05:48"
     }
   },
   "items": {
@@ -38672,6 +38684,2097 @@
       "created": false,
       "media": [],
       "at": "2026-12-27T01:59:50"
+    },
+    "G4001/数据弯曲": {
+      "id": "W0537",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0537",
+        "name": "数据弯曲",
+        "en": "Databending",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0537",
+        "name": "数据弯曲",
+        "en": "Databending",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "variant",
+        "rev": 2,
+        "say": "原图底稿仍在，但被改写的原始字节撕开横向错位带、偏色条纹与规则回声重影块。",
+        "signs": [
+          "画面中部出现整段水平错位与断层偏移带",
+          "原有物体轮廓仍可隐约辨认但局部色相骤变",
+          "常见重复回声般的残影条纹与锯齿噪声线",
+          "失真集中于横向数据行而非随机贴纸涂鸦"
+        ],
+        "near": [
+          {
+            "id": "W0057",
+            "diff": "故障艺术是各类数字与模拟错误的总称；数据弯曲专指直接改写文件字节导致的横带偏移、回声重影与偏色断层"
+          },
+          {
+            "id": "W0487",
+            "diff": "Glitchcore 常堆叠高饱和荧光粉青、闪光贴纸与过曝噪点；数据弯曲保留原图基调并呈现原始字节错码结构"
+          }
+        ],
+        "from": "2000年代起随数字艺术与网络故障美学兴起，无单一国别",
+        "aliases": [
+          "数据篡改",
+          "文件弯曲"
+        ],
+        "sources": [
+          {
+            "title": "Wikipedia：Databending",
+            "url": "https://en.wikipedia.org/wiki/Databending",
+            "says": "定义为用非对应格式软件（如音频编辑器或文本编辑器）修改原始媒体文件数据，借误读字节制造视觉失真的故障技法"
+          },
+          {
+            "title": "Glitchology：Databending",
+            "url": "https://glitchology.com/databending/",
+            "says": "说明数据弯曲受电路弯曲启发但作用于数据层，指用非对应类型软件（如音频编辑器）读取原始图像或视频字节并处理存回，借真实数据损坏与误读而非仿滤镜产生故障画面"
+          }
+        ],
+        "to": "W0057",
+        "why": "数据弯曲是故障艺术的具体子技法变体，单张静止图可认出原始字节被误读造成的横带偏移、偏色与回声条纹。",
+        "sourceKey": "G4001/数据弯曲",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "7d6873190324038af31739b2ce7eede5260b81a519ee18cdbff87a146b47b8d6",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/像素排序": {
+      "id": "W0538",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0538",
+        "name": "像素排序",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0538",
+        "name": "像素排序",
+        "sub": "K03",
+        "axis": "craft",
+        "state": "variant",
+        "rev": 2,
+        "say": "按亮度或色相阈值把局部行列像素顺次拉直重排，在清晰主体旁拖出条码般的平行拉丝带。",
+        "signs": [
+          "局部像素沿水平或垂直方向被拉成平行色丝",
+          "拉丝区间由亮度或颜色阈值切出清晰起止边",
+          "同一条带内色彩按明暗或色相顺序平滑排列",
+          "画面未命中阈值的区域仍保留原本锐利细节"
+        ],
+        "near": [
+          {
+            "id": "W0057",
+            "diff": "故障艺术包含坏块、通道分离、模拟噪点等多类失真；像素排序是秩序极强的阈值分段线性像素重排拉丝"
+          },
+          {
+            "id": "W0537",
+            "diff": "数据弯曲靠篡改文件字节引发难以预测的错格与偏色断层；像素排序不改变原有像素颜色，只按规则重新排队"
+          }
+        ],
+        "from": "2010年代初由德国艺术家 Kim Asendorf 以 Processing 开源脚本推广",
+        "aliases": [
+          "像素重排"
+        ],
+        "en": "Pixel sorting",
+        "sources": [
+          {
+            "title": "GitHub：kimasendorf/ASDFPixelSort",
+            "url": "https://github.com/kimasendorf/ASDFPixelSort",
+            "says": "原作者 Kim Asendorf 开源的 Processing 像素排序脚本，展示按亮度、黑白阈值沿行列重排像素区间的核心方法"
+          },
+          {
+            "title": "Wikipedia：Glitch art",
+            "url": "https://en.wikipedia.org/wiki/Glitch_art",
+            "says": "概述利用数字与模拟错误进行审美创作的故障艺术谱系，涵盖算法重排与损坏数据产生的视觉失真"
+          }
+        ],
+        "to": "W0057",
+        "why": "像素排序属于故障艺术谱系中辨识度极高的算法变体，单张图即可清楚认出由阈值边界切出的规则平行像素拉丝。",
+        "sourceKey": "G4001/像素排序",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "773a348273ba0f5029089689ab585025e3c5f86a66a5fea99fae966393248c45",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/色差错位": {
+      "id": "W0539",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0539",
+        "name": "色差错位",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0539",
+        "name": "色差错位",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "光学现象早于摄影；数字 RGB 通道偏移随电子影像后期普及",
+        "aliases": [
+          "RGB 分离",
+          "RGB split",
+          "色散紫边"
+        ],
+        "en": "Chromatic aberration",
+        "sources": [
+          {
+            "title": "Wikipedia：Chromatic aberration",
+            "url": "https://en.wikipedia.org/wiki/Chromatic_aberration",
+            "says": "解释色差是镜头无法将不同波长色光聚焦于同一点的光学像差，在高对比边缘表现为红蓝或紫绿色边"
+          },
+          {
+            "title": "HyperPhysics：Chromatic Aberration",
+            "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/geoopt/aber2.html",
+            "says": "佐治亚州立大学物理系教材解释因短波蓝光折射率高于长波红光，透镜无法将不同色光聚焦于同一点，色差强弱取决于玻璃色散并需借消色差或复消色差镜组校正"
+          },
+          {
+            "title": "PCMag Encyclopedia：chromatic aberration",
+            "url": "https://www.pcmag.com/encyclopedia/term/chromatic-aberration",
+            "says": "定义为光学系统对各色光折射率不同导致图像边缘出现彩色重影边缘的失真现象"
+          }
+        ],
+        "dest": "10",
+        "why": "“色差错位”既指镜头色散导致的边缘紫边与绿边缺陷，也指后期故意平移红绿蓝通道的 RGB 分离特效；它是可叠加在任意画面上的光学或合成处理效果，并非独立画风。",
+        "sourceKey": "G4001/色差错位",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "0d8a0726b0a864eba3c1aa1e4c7ca773390a8d30a4a95c508b22ed5997eec10f",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/数字融化": {
+      "id": "W0540",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0540",
+        "name": "数字融化",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0540",
+        "name": "数字融化",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Digital melting",
+        "sources": [
+          {
+            "title": "Wikipedia：Compression artifact",
+            "url": "https://en.wikipedia.org/wiki/Compression_artifact",
+            "says": "其中 Artistic use 章节说明删减视频关键帧制造像素拖移融化感的技术被称为 datamoshing，而非统一的“数字融化”画风"
+          },
+          {
+            "title": "Monoskop：Glitch",
+            "url": "https://monoskop.org/Glitch",
+            "says": "故障艺术文献目录未将“数字融化”列为独立术语或流派，多以压缩损坏、datamoshing 与液化变形分别指称"
+          }
+        ],
+        "why": "查了维基百科压缩伪影词条与 Monoskop 故障艺术文献，未见权威机构将“数字融化”定为统一视觉风格；该说法常混指视频关键帧损坏（datamoshing）、像素排序垂落或液化滤镜，各处所指对不上。",
+        "sourceKey": "G4001/数字融化",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "70b761132c8d3519cd2cf43f39a8bbbf42169255dadb0f6a4ca73e7a1648a372",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/扫描线艺术": {
+      "id": "W0541",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0541",
+        "name": "扫描线艺术",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0541",
+        "name": "扫描线艺术",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "variant",
+        "rev": 2,
+        "say": "整幅画面被间距均匀、明暗相间的平行水平细线均匀切割，呈现出老式电子屏幕的条纹质感。",
+        "signs": [
+          "全图覆盖等距排列的水平平行暗线与亮线",
+          "条纹笔直贯穿主体与背景且厚度基本一致",
+          "未额外加入明显弧面畸变或厚重外壳暗角",
+          "细线叠加后削弱连续纯色块的平滑无缝感"
+        ],
+        "near": [
+          {
+            "id": "W0542",
+            "diff": "CRT 显示器美学还包含弧面四角畸变、荧光粉点阵栅格与高亮泛晕；扫描线艺术仅提取等距水平暗线这一层纹样"
+          },
+          {
+            "id": "W0369",
+            "diff": "VHS 录像带常见随机雪花带、画面横向撕裂偏移与偏色拖尾；扫描线艺术保持规整均匀、稳定不乱跳的水平条纹"
+          }
+        ],
+        "from": "源自 20 世纪模拟光栅扫描电视与显示技术，数字叠层用法兴于复古游戏视觉",
+        "aliases": [
+          "扫描线效果"
+        ],
+        "en": "Scanline art",
+        "sources": [
+          {
+            "title": "Wikipedia：Scan line",
+            "url": "https://en.wikipedia.org/wiki/Scan_line",
+            "says": "说明扫描线是光栅扫描显示系统（如阴极射线管电视）中横向扫过的单行图像或行间暗隙，常在低分辨率信号下清晰可见"
+          },
+          {
+            "title": "PCMag Encyclopedia：scan line",
+            "url": "https://www.pcmag.com/encyclopedia/term/scan-line",
+            "says": "定义为电子束或打印头在光栅图像上横向绘制的单条水平行，逐行堆叠形成完整显示画面"
+          }
+        ],
+        "to": "W0542",
+        "why": "扫描线只是 CRT 逐行扫描成像中的单一水平条纹特征，剥离了曲面玻屏、荫罩点阵与发光泛晕等要素，属于 CRT 显示器美学的局部变体。",
+        "sourceKey": "G4001/扫描线艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "ae7a6246f27e2c5d5b1a7547ce0233d0451c50ea023d61e68e20c7c7c7f1c07d",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/CRT 显示器美学": {
+      "id": "W0542",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0542",
+        "name": "CRT 显示器美学",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0542",
+        "name": "CRT 显示器美学",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "隔着微凸玻璃屏观看发光图像，呈现四角暗角畸变、水平扫描暗线、三色荧光点阵与高亮泛晕。",
+        "signs": [
+          "画面边缘带微凸圆弧桶形畸变与四角压暗",
+          "横向铺开等距细密的水平扫描暗线间隔",
+          "近看可见红绿蓝荧光粉圆点或竖条荫罩网格",
+          "亮部与高对比边缘向外晕开柔和光晕渗色"
+        ],
+        "near": [
+          {
+            "id": "W0369",
+            "diff": "VHS 录像带侧重磁带跟踪噪点、横向撕裂错位与偏色拖尾；CRT 显示器美学侧重弧面玻璃、扫描线与三色荧光点阵"
+          },
+          {
+            "id": "W0057",
+            "diff": "故障艺术依靠人为损坏编码与信号制造错位崩坏；CRT 显示器美学忠实还原正常老式显像管的物理发光特征"
+          }
+        ],
+        "from": "源自 20 世纪中叶至 2000 年代初广泛使用的阴极射线管电视与显示器",
+        "aliases": [
+          "阴极射线管美学",
+          "显像管美学"
+        ],
+        "en": "CRT display aesthetic",
+        "sources": [
+          {
+            "title": "Wikipedia：Cathode-ray tube",
+            "url": "https://en.wikipedia.org/wiki/Cathode-ray_tube",
+            "says": "说明阴极射线管通过电子枪向涂有荧光粉的弧面玻璃屏发射电子束并逐行扫描发光成像"
+          },
+          {
+            "title": "PCMag Encyclopedia：CRT",
+            "url": "https://www.pcmag.com/encyclopedia/term/crt",
+            "says": "解释 CRT 显示器利用磁场偏转电子束轰击红绿蓝荧光点并借扫描线刷新画面的传统显示原理"
+          },
+          {
+            "title": "Wikipedia：Shadow mask",
+            "url": "https://en.wikipedia.org/wiki/Shadow_mask",
+            "says": "介绍彩色显像管内用于将三束电子精准引导至红绿蓝荧光粉点或条纹的金属荫罩网孔结构"
+          }
+        ],
+        "sourceKey": "G4001/CRT 显示器美学",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "b24fe082e8c20b7b3c6331d09cab022cd81f021d7d7c3b6654cd6b822a96db00",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/反馈影像": {
+      "id": "W0543",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0543",
+        "name": "反馈影像",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0543",
+        "name": "反馈影像",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "1960年代起由白南准、沃苏尔卡夫妇等录像艺术先驱发展",
+        "aliases": [
+          "视频反馈",
+          "影像回授"
+        ],
+        "en": "Video feedback",
+        "sources": [
+          {
+            "title": "Wikipedia：Video feedback",
+            "url": "https://en.wikipedia.org/wiki/Video_feedback",
+            "says": "定义为摄像机对准播放自身信号的显示器所形成的帧延迟递归循环，随时间持续演变为不断缩放旋转的动态图像"
+          }
+        ],
+        "dest": "16",
+        "why": "反馈影像依靠摄像机与显示器之间的实时闭环及逐帧延迟递归，在时间流动中持续演化生成动态图案，本质属于会动才成立的视频反馈过程。",
+        "sourceKey": "G4001/反馈影像",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "e65deb63386ad422d2704b348deed11948f2cc1fc441d7d068a50ee04edf8dd5",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/光绘艺术": {
+      "id": "W0544",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0544",
+        "name": "光绘艺术",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0544",
+        "name": "光绘艺术",
+        "sub": "K03",
+        "axis": "craft",
+        "state": "variant",
+        "rev": 2,
+        "say": "漆黑或暗夜背景里悬浮着锐利明亮的连续光轨线条与手绘光环，暗部主体仅被光束局部扫亮。",
+        "signs": [
+          "背景压得很暗甚至接近纯黑以衬托发光轨迹",
+          "画面中央悬浮着连续弯曲的手绘光带或符号",
+          "光轨粗细均匀并带明亮中心与彩色外缘光晕",
+          "几乎看不见挥动光源的人手或手电筒本身"
+        ],
+        "near": [
+          {
+            "id": "W0381",
+            "diff": "普通长曝光记录环境里车流、流水等被动运动轨迹；光绘艺术是在暗处主动挥舞光源写画悬空光形或局部补光"
+          }
+        ],
+        "from": "1889年见于马雷运动摄影实验，1935年曼·雷与1949年毕加索推广为艺术手法",
+        "aliases": [
+          "光绘摄影",
+          "光线涂鸦"
+        ],
+        "en": "Light painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Light painting",
+            "url": "https://en.wikipedia.org/wiki/Light_painting",
+            "says": "定义为在长曝光打开快门期间移动手持光源或移动相机，在暗景画面中直接绘制光轨或局部照亮主体的摄影技法"
+          },
+          {
+            "title": "Light Painting Photography：History",
+            "url": "https://lightpaintingphotography.com/light-painting-history/",
+            "says": "梳理从 1889 年马雷、1914 年吉尔布雷斯到曼·雷和毕加索运用长曝光移动光源在空中绘画的演变"
+          }
+        ],
+        "to": "W0381",
+        "why": "光绘艺术是长曝光成像的鲜明子变体，单张静止图就能清楚认出暗景中主动挥舞光源留下的悬浮连续光轨与局部扫光痕迹。",
+        "sourceKey": "G4001/光绘艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "92fbf2e5ce3697c6657b3c0704162e7563c677d847017a97c9289e57f19490ba",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4001/光栅艺术": {
+      "id": "W0545",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0545",
+        "name": "光栅艺术",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0545",
+        "name": "光栅艺术",
+        "sub": "K03",
+        "axis": "tech",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Raster art",
+        "sources": [
+          {
+            "title": "Wikipedia：Raster graphics",
+            "url": "https://en.wikipedia.org/wiki/Raster_graphics",
+            "says": "指由矩形像素网格构成的数字位图图像（与矢量图相对），涵盖几乎所有照片与常规数字图片，本身并非一种画风"
+          },
+          {
+            "title": "Wikipedia：Lenticular printing",
+            "url": "https://en.wikipedia.org/wiki/Lenticular_printing",
+            "says": "中文亦常译作光栅印刷，是将多幅交错条纹图像覆在柱状透镜板下，随视角变化呈现立体或翻转动画的工艺"
+          },
+          {
+            "title": "MDN：Raster image",
+            "url": "https://developer.mozilla.org/en-US/docs/Glossary/Raster_image",
+            "says": "定义为用二维像素色值点阵描述图形的通用数字图像类型，放大后会呈现锯齿与方格"
+          },
+          {
+            "title": "PCMag Encyclopedia：raster graphics",
+            "url": "https://www.pcmag.com/encyclopedia/term/raster-graphics",
+            "says": "说明栅格图形是按像素行与列存储颜色的通用计算机图像格式类别"
+          }
+        ],
+        "why": "中文“光栅艺术”存在明显歧义且各家说法对不上：一指通用的像素位图图像（并非特定画风），二指依靠柱状透镜板随角度变换的立体光栅印刷，无法据此确定单一静态画面特征。",
+        "sourceKey": "G4001/光栅艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审9词(1独立+4变体+2移走+2证据不足)：ID对齐queue.json，零首页，倒序0泄名，实测Glitchology/GitHub/HyperPhysics/PCMag/Monoskop/MDN均HTTP200且标题匹配",
+      "text": "410653d5d9785b21cd509bb20498972afe149a28910d02d558e507f87cd51884",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:43"
+    },
+    "G4002/羊毛毡": {
+      "id": "W0546",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0546",
+        "name": "羊毛毡",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0546",
+        "name": "羊毛毡",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "短绒纤维杂乱缠结压实的哑光无纺块面，看不见经纬织纹或线圈，边缘圆钝蓬松并带细腻毛躁。",
+        "signs": [
+          "表面完全没有经纬交织线、V形针脚或缝合线圈",
+          "细碎短毛向各方向杂乱交错缠结并紧实压合",
+          "整体呈纯粹哑光质感，几乎不见光滑丝绸反光",
+          "体块轮廓圆润柔和，边缘常带轻微毛茸浮纤"
+        ],
+        "near": [
+          {
+            "id": "W0551",
+            "diff": "毛绒有基布与定向立绒且逆光显倒毛光泽；羊毛毡无织纹也无毛流方向，呈紧实哑光的杂乱纤维块"
+          },
+          {
+            "id": "W0547",
+            "diff": "针织由连续纱线互扣成整齐V形纵向线圈；羊毛毡没有任何线股与针圈排列，靠纤维毡合塑形"
+          }
+        ],
+        "from": "史前起源，古老的非织造织物，广泛见于欧亚草原游牧传统及现代手作",
+        "aliases": [
+          "毛毡",
+          "针毡",
+          "Needle felting",
+          "Felt"
+        ],
+        "en": "Wool felt",
+        "sources": [
+          {
+            "title": "Wikipedia：Felt",
+            "url": "https://en.wikipedia.org/wiki/Felt",
+            "says": "说明毛毡是将羊毛等天然纤维或合成纤维经揉搓、缩合与压实制成的无纺布料（Needle felting 词条亦重定向至此）"
+          },
+          {
+            "title": "Heritage Crafts：Felting",
+            "url": "https://heritagecrafts.org.uk/craft/felting/",
+            "says": "指出毛毡是已知最古老的无纺织物形式，早于机织与针织，软质可用于平面织物，硬挺者可塑成立体雕塑"
+          }
+        ],
+        "sourceKey": "G4002/羊毛毡",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "08899f27b3b1e7b0816786ca13641e7ff88b4700d584b9b3fae4283f43129ac4",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/针织": {
+      "id": "W0547",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0547",
+        "name": "针织",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0547",
+        "name": "针织",
+        "sub": "L01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "连续纱线一圈套一圈勾连出整齐纵向V形或横向波浪纹，质地平整软垂、富有弹性且少硬结疙瘩。",
+        "signs": [
+          "近看可见整齐连续、彼此套扣的纵向V形线圈",
+          "反面或起伏处常见横向波浪状的凸起弧形针脚",
+          "织面相对平滑服帖、悬垂柔顺且少大片硬挺镂空",
+          "常呈罗纹竖条、麻花拧纹等连贯浮凸肌理"
+        ],
+        "near": [
+          {
+            "id": "W0548",
+            "diff": "钩织逐针独立闭合打结，表面偏厚实颗粒感并常见几何镂空洞眼；针织是连贯平滑的V形活套线圈"
+          },
+          {
+            "id": "W0546",
+            "diff": "羊毛毡表面由杂乱短绒压实无纹路；针织清晰可见连续粗细纱线按规律行排套扣"
+          }
+        ],
+        "aliases": [
+          "棒针编织",
+          "毛线编织",
+          "纬编"
+        ],
+        "en": "Knitting",
+        "sources": [
+          {
+            "title": "Wikipedia：Knitting",
+            "url": "https://en.wikipedia.org/wiki/Knitting",
+            "says": "定义针织为用一对棒针或机器将连续纱线逐排拉套成互连活线圈织物的工艺"
+          },
+          {
+            "title": "Heritage Crafts：Knitting",
+            "url": "https://heritagecrafts.org.uk/craft/knitting/",
+            "says": "解释针织通过把活动线圈套在针上并穿过新线圈形成织面，兼具弹性与柔和织构"
+          }
+        ],
+        "sourceKey": "G4002/针织",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "912c4892e57d2055ee60b4b2c55a62145e380b5da293db59fe5ce1c923920b4b",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/钩织": {
+      "id": "W0548",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0548",
+        "name": "钩织",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0548",
+        "name": "钩织",
+        "sub": "L01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "单钩把纱线逐针锁紧成颗粒饱满的独立针结，常见厚硬立体的方格圆花与清晰通透的镂空洞眼。",
+        "signs": [
+          "每一针独立收结，表面显出略带凸点的结实纹理",
+          "常见清晰规则的网格洞眼、蕾丝扇弧或圆盘花片",
+          "多见彩色拼块祖母格，每块呈径向放射排布",
+          "织面与玩偶壳体较厚挺，支撑感明显强于软垂针织"
+        ],
+        "near": [
+          {
+            "id": "W0547",
+            "diff": "针织由连续平滑的V形活套线圈排成柔软弹性布面；钩织每针单独锁定闭合，更厚实多棱且易成镂空花片"
+          },
+          {
+            "id": "W0428",
+            "diff": "刺绣是在现成平布底面上绣出局部纹样；钩织全靠一根纱线自行钩锁成整片织物或立体玩偶结构"
+          }
+        ],
+        "from": "19世纪在爱尔兰与法国北部形成成熟手工传统，现通行全球",
+        "aliases": [
+          "钩针编织",
+          "毛线钩编"
+        ],
+        "en": "Crochet",
+        "sources": [
+          {
+            "title": "Wikipedia：Crochet",
+            "url": "https://en.wikipedia.org/wiki/Crochet",
+            "says": "指出钩织用钩针把纱线套锁成织物，与针织的关键区别在于每针在进入下一针前即已独立收束闭合"
+          },
+          {
+            "title": "Heritage Crafts：Crochet",
+            "url": "https://heritagecrafts.org.uk/craft/crochet/",
+            "says": "记录19世纪爱尔兰和法国北部的家庭钩织工艺传统及其服饰、毯面与立体手作应用"
+          }
+        ],
+        "sourceKey": "G4002/钩织",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "1a5f1fb46813711e59cf2073707ef8f18d1cabebd01bc6a46541ffa83be69e4e",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/拼布": {
+      "id": "W0549",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0549",
+        "name": "拼布",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0549",
+        "name": "拼布",
+        "sub": "L01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "多块异色印花碎布裁成三角、方格或六边形缝接成整面，接缝清晰，常伴随夹棉压缝的微鼓凹痕。",
+        "signs": [
+          "整幅画面由多块花色不同的几何碎布片拼接而成",
+          "布片交界处有清晰规整的直线缝合折痕或压线",
+          "多见碎花、条纹、波点等棉麻印花织物并排撞色",
+          "若经绗缝夹棉，表面可见按纹路凹陷的微鼓软垫感"
+        ],
+        "near": [
+          {
+            "id": "W0550",
+            "diff": "布艺泛指用整块或缝制织物做立体玩偶器物与装饰；拼布专指多块碎布按几何图案缝拼的碎片表面"
+          },
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴用撕剪纸片胶粘，边角硬挺带纸纤；拼布用纺织布片缝合，有明线针脚与柔和折皱"
+          }
+        ],
+        "from": "早期见于中国、古埃及等传统，18世纪后欧美拼布被褥体系成熟",
+        "aliases": [
+          "百衲布",
+          "拼接布艺",
+          "Pieced work"
+        ],
+        "en": "Patchwork",
+        "sources": [
+          {
+            "title": "Wikipedia：Patchwork",
+            "url": "https://en.wikipedia.org/wiki/Patchwork",
+            "says": "将拼布定义为把测算裁剪过的不同织物几何布片缝合在一起，拼成重复图案与大面积织面的针线工艺"
+          },
+          {
+            "title": "Heritage Crafts：Patchwork",
+            "url": "https://heritagecrafts.org.uk/craft/patchwork/",
+            "says": "追溯拼布约五千年的实用与装饰历史，并举1718年丝绸拼布被面等纸模拼缝实物为例"
+          },
+          {
+            "title": "Wikipedia：Quilting",
+            "url": "https://en.wikipedia.org/wiki/Quilting",
+            "says": "补充说明多层绗缝工艺如何将拼布表层、夹棉与底布缝透，形成微鼓的三维凹凸软面"
+          }
+        ],
+        "sourceKey": "G4002/拼布",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "af4b3455f4d7321f290c019dd99a899c674656c36d80f22e9b32606371a19aa5",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/布艺": {
+      "id": "W0550",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0550",
+        "name": "布艺",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0550",
+        "name": "布艺",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "以棉麻丝呢等看得清经纬织纹的布料缝制或垂挂塑形，常见自然垂褶、包边折缝与细密针脚。",
+        "signs": [
+          "近看可辨认平纹、斜纹或粗麻等清楚经纬交织纹",
+          "物象由整块或裁剪布料缝制，保留包边与明线缝迹",
+          "呈现自然柔软的垂坠褶皱与织物受光哑光微光泽",
+          "可表现为平面挂布、软雕塑玩偶或生活布包靠垫"
+        ],
+        "near": [
+          {
+            "id": "W0549",
+            "diff": "拼布突出多块花色碎布的规则几何缝拼表面；布艺范围更宽，包含整块织物褶皱、布偶与软雕塑"
+          },
+          {
+            "id": "W0551",
+            "diff": "毛绒布面覆满直立细密绒毛并显倒毛光影；普通布艺直接露着清楚的平纹或粗麻经纬纱线"
+          }
+        ],
+        "aliases": [
+          "织物艺术",
+          "纤维艺术",
+          "Fabric craft",
+          "Fiber art"
+        ],
+        "en": "Textile art",
+        "sources": [
+          {
+            "title": "Wikipedia：Textile arts",
+            "url": "https://en.wikipedia.org/wiki/Textile_arts",
+            "says": "概述以天然或合成纤维及织物创作的艺术形式（亦称纤维艺术），覆盖壁挂、软雕塑与实用装饰品"
+          },
+          {
+            "title": "New World Encyclopedia：Textile",
+            "url": "https://www.newworldencyclopedia.org/entry/Textile",
+            "says": "定义织物是由天然或人造纤维纱线经机织、针织、钩编、编结或压合组成的柔性网络材料"
+          }
+        ],
+        "sourceKey": "G4002/布艺",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "31b42a3ef5924c4c92edd8650a91ae71886ae5a1cd71a62437264fd1cdb0c768",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/毛绒": {
+      "id": "W0551",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0551",
+        "name": "毛绒",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0551",
+        "name": "毛绒",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "底布上密生直立柔软长短绒毛，光线照出明暗不一的倒毛光泽，缝合线常隐匿在蓬松绒层下面。",
+        "signs": [
+          "织物表面覆满定向排列、细密柔软的直立绒毛层",
+          "受光面因毛向倒伏不同出现丝绒般的明暗光泽差",
+          "轮廓外缘呈柔软毛茸晕边，遮盖住底部织纹基布",
+          "玩偶或靠垫造型圆胖饱满，拼接缝隙半埋在绒毛里"
+        ],
+        "near": [
+          {
+            "id": "W0546",
+            "diff": "羊毛毡无基布、短纤杂乱缠结压实且纯哑光；毛绒有软底布和定向细密立绒，逆光会显绒毛光泽"
+          },
+          {
+            "id": "W0550",
+            "diff": "普通布艺表面平坦并能看清经纬纱线交织；毛绒被厚密软绒完全覆盖，表面蓬松起毛且触感厚软"
+          }
+        ],
+        "aliases": [
+          "立绒",
+          "长毛绒",
+          "Plush fabric"
+        ],
+        "en": "Plush",
+        "sources": [
+          {
+            "title": "Wikipedia：Pile (textile)",
+            "url": "https://en.wikipedia.org/wiki/Pile_(textile)",
+            "says": "解释立绒织物在底布表面形成直立线圈或纱绒，并明确将毛绒（plush）列为典型立绒面料"
+          },
+          {
+            "title": "Wiktionary：plush",
+            "url": "https://en.wiktionary.org/wiki/plush",
+            "says": "名词义指单面带有绒毛的面料，且其绒毛比天鹅绒更长、更柔软"
+          }
+        ],
+        "sourceKey": "G4002/毛绒",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "3357839a35745811bd4b380423394c20bb09d363121c610eae21bfcda13dc8c8",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/黏土": {
+      "id": "W0552",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0552",
+        "name": "黏土",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0552",
+        "name": "黏土",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "纯哑光粉感的可塑泥料捏塑而成，保留明显指纹压痕、手捏微凹与拼接圆钝边，没有硬脆玻璃釉。",
+        "signs": [
+          "表面纯哑光带细微泥粉质感，无玻璃质镜面亮釉",
+          "清楚留有指纹螺旋、手捏凹痕、刮刀抹痕或接缝",
+          "物体边缘偏圆钝厚拙，极少出现锋利刀切工业直角",
+          "色彩偏温润土褐、砖红或哑光粉彩，可见细小微粒"
+        ],
+        "near": [
+          {
+            "id": "W0553",
+            "diff": "陶瓷经高温窑烧硬化，多带光亮釉面、冰裂纹或脆硬瓷感；黏土保持未烧生泥的哑光粉质与手捏压痕"
+          },
+          {
+            "id": "W0391",
+            "diff": "软陶三维是软件模拟的整齐柔和三维渲染表面；实体黏土带有不规则微粒灰屑与自然徒手变形"
+          }
+        ],
+        "aliases": [
+          "陶土",
+          "软陶",
+          "塑形泥",
+          "Modelling clay"
+        ],
+        "en": "Clay",
+        "sources": [
+          {
+            "title": "Wikipedia：Clay",
+            "url": "https://en.wikipedia.org/wiki/Clay",
+            "says": "说明黏土是细颗粒天然土壤矿物材料，纯矿物偏浅白，含铁等杂质时呈红褐等多种自然土色"
+          },
+          {
+            "title": "New World Encyclopedia：Clay",
+            "url": "https://www.newworldencyclopedia.org/entry/Clay",
+            "says": "指出黏土颗粒极细（通常小于2微米），湿润时具备高可塑性、便于捏塑造型，干燥后变硬"
+          }
+        ],
+        "sourceKey": "G4002/黏土",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "655e60cf6c7c010fe3e10e8a12443a696253d60a1c137173d69ee150a09e2c3b",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/陶瓷": {
+      "id": "W0553",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0553",
+        "name": "陶瓷",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0553",
+        "name": "陶瓷",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "陶土或瓷土高温窑烧硬化的器物与雕塑，壁厚坚挺可见拉坯旋纹，常覆亮釉、流釉或冰裂开片。",
+        "signs": [
+          "胎体坚实完全不透光，器口与底部可见烧结颗粒",
+          "常带光滑玻璃质釉面，在斜光下反射清晰硬高光",
+          "器身常见拉坯同心圆环痕、流釉垂滴或细密冰裂纹",
+          "釉色呈现窑变斑驳、渐层过渡或釉下青花等绘制纹"
+        ],
+        "near": [
+          {
+            "id": "W0552",
+            "diff": "黏土呈未烧生泥哑光粉质，留有软润指纹压痕；陶瓷经高温烧成硬脆胎体，多覆光滑或开片釉层"
+          },
+          {
+            "id": "W0557",
+            "diff": "玻璃艺术透光折射且边缘晶莹剔透；陶瓷胎体完全不透光，仅表面釉层反射环境高光"
+          }
+        ],
+        "aliases": [
+          "陶艺",
+          "瓷器",
+          "Pottery",
+          "Ceramics"
+        ],
+        "en": "Ceramic art",
+        "sources": [
+          {
+            "title": "Wikipedia：Ceramic art",
+            "url": "https://en.wikipedia.org/wiki/Ceramic_art",
+            "says": "介绍以黏土等陶瓷材料制作的造型艺术，涵盖陶器、瓷砖、人物小像、雕塑与日常器皿"
+          },
+          {
+            "title": "Encyclopedia of Art：Ceramic Art",
+            "url": "http://www.visual-arts-cork.com/ceramics.htm",
+            "says": "定义陶瓷为以黏土坯体入窑高温烧制的造形艺术，按胎釉特性分为低火陶器、炻器与瓷器"
+          }
+        ],
+        "sourceKey": "G4002/陶瓷",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "050b5d54c52670d37c39f6c6d11ef54dd66fa0233989b714d281d8e5e63e040c",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/木雕": {
+      "id": "W0554",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0554",
+        "name": "木雕",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0554",
+        "name": "木雕",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "从天然木材中凿刻削出的立体造型，表面清晰露出连续木纹年轮与凹弧形凿痕，色泽温润偏木褐。",
+        "signs": [
+          "清晰露出连续拉长的天然木材纤维、年轮与导管孔",
+          "未打磨处可见规则排列的弧形凿刀切面与削痕",
+          "色调多为浅米木、暖棕、红木或深褐等自然暖木色",
+          "表面呈温润哑光或薄蜡丝光，少见石晶点或冷金属光"
+        ],
+        "near": [
+          {
+            "id": "W0555",
+            "diff": "石雕具粒状或脉状矿物结晶，冷硬厚重且转角钝实；木雕具连续纤维年轮与温润暖木色弧形凿痕"
+          },
+          {
+            "id": "W0563",
+            "diff": "浮雕指依附在平底板上的半立体凸凹形式，不限材质；木雕限定天然木材并常包含独立圆雕件"
+          }
+        ],
+        "aliases": [
+          "木材雕刻",
+          "Woodcarving"
+        ],
+        "en": "Wood carving",
+        "sources": [
+          {
+            "title": "Wikipedia：Wood carving",
+            "url": "https://en.wikipedia.org/wiki/Wood_carving",
+            "says": "定义木雕为用刻刀、凿子与木槌削凿木材形成立体雕像或镂空装饰构件的传统减法木工艺术"
+          },
+          {
+            "title": "Encyclopedia of Art：Wood Carving",
+            "url": "http://www.visual-arts-cork.com/sculpture/wood-carving.htm",
+            "says": "指出木雕是最古老且分布最广的雕塑门类之一，利用软硬木材实施浮雕、圆雕与片刻等技法"
+          },
+          {
+            "title": "Heritage Crafts：Wood carving",
+            "url": "https://heritagecrafts.org.uk/craft/wood-carving/",
+            "says": "梳理木雕自人类掌握锐利工具以来的悠久历史，并指出木材易腐导致早期实物留存有限"
+          }
+        ],
+        "sourceKey": "G4002/木雕",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "8babaf0a753208f4fd6e22f5e731abd088f433e72ddf92518756168e28c2ff53",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/石雕": {
+      "id": "W0555",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0555",
+        "name": "石雕",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0555",
+        "name": "石雕",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "由天然岩石打凿磨刻的沉稳雕塑，表面可见矿物斑晶、天然石脉与细密凿点痕，冷硬厚重不易弯曲。",
+        "signs": [
+          "表面呈现天然石材的斑点晶粒、孔隙或条状石脉",
+          "粗刻面保留密集凿点锤痕，抛光面显玉石般冷光",
+          "整体体量沉稳厚重，肢体与边缘偏粗实少纤细悬挑",
+          "配色多为灰白、青灰、米砂、墨黑等冷峻天然岩色"
+        ],
+        "near": [
+          {
+            "id": "W0554",
+            "diff": "木雕具连续拉长的木质纤维年轮与温润暖色调；石雕具粒状矿物晶体与冷硬沉重的天然岩质肌理"
+          },
+          {
+            "id": "W0556",
+            "diff": "金属雕塑带强镜面或缎面反射且可支撑纤细悬挑；石雕漫反射为主、质地脆重且形态更封闭敦实"
+          }
+        ],
+        "from": "史前起源，因石材耐风化而大量留存，通行世界各地",
+        "aliases": [
+          "石头雕刻",
+          "Stone sculpture"
+        ],
+        "en": "Stone carving",
+        "sources": [
+          {
+            "title": "Wikipedia：Stone carving",
+            "url": "https://en.wikipedia.org/wiki/Stone_carving",
+            "says": "定义石雕为有控制地凿除天然原石来塑造形体的工艺，凭借石材极强耐久性自史前保存至今"
+          },
+          {
+            "title": "Encyclopedia of Art：Stone Sculpture",
+            "url": "http://www.visual-arts-cork.com/sculpture/stone.htm",
+            "says": "概述石雕作为最古老的雕塑载体，利用大理石、石灰岩、砂岩与玄武岩塑造纪念碑与人物像"
+          },
+          {
+            "title": "Heritage Crafts：Stone carving",
+            "url": "https://heritagecrafts.org.uk/craft/stone-carving/",
+            "says": "描述石雕匠人凭目测结合角尺、圆规与模板在石材上雕出人物雕像与建筑柱头花饰"
+          }
+        ],
+        "sourceKey": "G4002/石雕",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "47a7f7a591456d27a1efcb0505302820cd27b18867106e4c59403b036445a514",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4002/金属雕塑": {
+      "id": "W0556",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0556",
+        "name": "金属雕塑",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0556",
+        "name": "金属雕塑",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "以青铜、铁、钢等金属铸锻或焊接成型，反射锐利冷硬金属高光，常见焊缝珠点、锻纹或绿锈包浆。",
+        "signs": [
+          "曲面反射强烈锐利的金属高光与清晰明暗交界",
+          "常见铸造青铜的暗褐绿锈包浆或抛光亮金拉丝面",
+          "焊接件可见凸起粗糙焊缝、铆钉接口或拼板折棱",
+          "可见纤细悬挑、镂空架体、薄片弯折与铸模接缝"
+        ],
+        "near": [
+          {
+            "id": "W0555",
+            "diff": "石雕表面漫反射颗粒明显、造型敦实封闭；金属雕塑高光锋利、锈色金属光泽显著且能做纤细镂空悬挑"
+          },
+          {
+            "id": "W0557",
+            "diff": "玻璃艺术靠光线穿透与折射成像、边缘清透易碎；金属雕塑完全不透光，靠表面金属反射与氧化层塑形"
+          }
+        ],
+        "aliases": [
+          "金属雕像",
+          "青铜雕塑",
+          "焊接金属雕塑"
+        ],
+        "en": "Metal sculpture",
+        "sources": [
+          {
+            "title": "Wikipedia：Bronze sculpture",
+            "url": "https://en.wikipedia.org/wiki/Bronze_sculpture",
+            "says": "指出青铜是最常用的铸造金属雕塑材料，适合制作圆雕、浮雕、小型摆件并常做鎏金或表面处理"
+          },
+          {
+            "title": "Wikipedia：Welded sculpture",
+            "url": "https://en.wikipedia.org/wiki/Welded_sculpture",
+            "says": "界定焊接雕塑为运用焊接技法拼接金属构件进行立体造型的雕塑形式"
+          },
+          {
+            "title": "Encyclopedia of Art：Bronze Sculpture",
+            "url": "http://www.visual-arts-cork.com/sculpture/bronze.htm",
+            "says": "介绍青铜雕塑凭借失蜡铸造与砂型铸造保留细腻纹理并长期存留于历史与当代雕塑创作中"
+          }
+        ],
+        "sourceKey": "G4002/金属雕塑",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，实测Heritage Crafts/NewWorldEncyclopedia/Wiktionary均HTTP200且标题匹配",
+      "text": "9fd283ffef78b944215778af7eab3d622f4c7ac4d288d7ce48f9ade23e9f2ca4",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:45"
+    },
+    "G4003/玻璃艺术": {
+      "id": "W0557",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0557",
+        "name": "玻璃艺术",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0557",
+        "name": "玻璃艺术",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "由熔融吹制或热熔玻璃塑成的透光器皿与雕塑，光线穿透折射出晶亮焦散，常见流线曲面与微气泡。",
+        "signs": [
+          "主体透明或半透明，可透过器壁看到扭曲变形背景",
+          "受光照处形成锐利白色镜面高光与桌面彩色折射斑",
+          "呈现熔融拉拽出的流畅圆润曲面与厚重折光底座",
+          "内部常封存细小圆气泡、旋转拉丝彩纹或渐层晕色"
+        ],
+        "near": [
+          {
+            "id": "W0558",
+            "diff": "彩色玻璃由多片着色玻璃借黑铅条或铜箔拼嵌成平面窗板；玻璃艺术多为吹制热熔的连续立体器物与雕塑"
+          },
+          {
+            "id": "W0565",
+            "diff": "树脂艺术带轻盈塑胶亮光且常封埋干花云雾色粉；玻璃艺术厚重冰冷、边缘折光更锐利且具热熔流线"
+          }
+        ],
+        "aliases": [
+          "艺术玻璃",
+          "琉璃艺术",
+          "吹制玻璃"
+        ],
+        "en": "Glass art",
+        "sources": [
+          {
+            "title": "Wikipedia：Glass art",
+            "url": "https://en.wikipedia.org/wiki/Glass_art",
+            "says": "指主要由或完全由玻璃构成的独立艺术作品，体量涵盖大型装置、壁挂花窗、工作室雕塑与器皿饰品"
+          },
+          {
+            "title": "New World Encyclopedia：Glass",
+            "url": "https://www.newworldencyclopedia.org/entry/Glass",
+            "says": "解释玻璃是以硅酸盐等原料熔融冷却而成的无定形透明固体，兼具雕塑、器皿与光学折射特性"
+          },
+          {
+            "title": "V&A：Glass Collections",
+            "url": "https://www.vam.ac.uk/collections/glass",
+            "says": "展示博物馆玻璃艺术藏品谱系，涵盖实用器皿、吹制工艺与受自然启发的大型玻璃雕塑"
+          }
+        ],
+        "sourceKey": "G4003/玻璃艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "eafdcc542a0dbda3c2ebcba57aa56c6cfebece085caf2b6163c246ac4089cc9a",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/彩色玻璃": {
+      "id": "W0558",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0558",
+        "name": "彩色玻璃",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0558",
+        "name": "彩色玻璃",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "粗黑铅条或铜箔将高饱和红蓝黄绿着色玻璃片严密拼嵌，逆光透射出如宝石般分隔锐利的发光色块。",
+        "signs": [
+          "画面由粗黑铅条或暗色焊线切割成封闭几何网格",
+          "网格内镶嵌宝石红、钴蓝、琥珀黄等透明着色玻璃",
+          "背光透射时色块内部通透发光且带轻微水波凹凸纹",
+          "多见于扁平窗板、玫瑰花窗或曲面拼嵌的灯罩饰件"
+        ],
+        "near": [
+          {
+            "id": "W0557",
+            "diff": "广义玻璃艺术涵盖吹制瓶器与热熔立体雕塑且无需铅条拼缝；彩色玻璃特指用铅条拼嵌着色玻璃片透光成画"
+          },
+          {
+            "id": "W0451",
+            "diff": "欧洲彩绘玻璃侧重中世纪哥特尖拱教堂与宗教人物釉彩传统；彩色玻璃不限地域题材，包含现代灯饰与几何窗板"
+          }
+        ],
+        "from": "传统见于中世纪欧洲教堂花窗，近现代扩展至室内灯饰与公共艺术",
+        "aliases": [
+          "彩绘玻璃",
+          "镶嵌彩色玻璃",
+          "Leaded glass"
+        ],
+        "en": "Stained glass",
+        "sources": [
+          {
+            "title": "Wikipedia：Stained glass",
+            "url": "https://en.wikipedia.org/wiki/Stained_glass",
+            "says": "定义彩色玻璃为着色玻璃材料及其建筑与艺术制品，传统多为扁平窗板，现代也发展出三维结构与灯饰"
+          },
+          {
+            "title": "Encyclopedia of Art：Stained Glass Art",
+            "url": "http://www.visual-arts-cork.com/stained-glass-art.htm",
+            "says": "介绍金属氧化物着色玻璃与铅条拼嵌工艺的特点及在哥特时期与现代的发展"
+          },
+          {
+            "title": "Heritage Crafts：Stained glass and glass painting",
+            "url": "https://heritagecrafts.org.uk/craft/stained-glass-and-glass-painting/",
+            "says": "记述至少一千三百年的英国彩玻窗工艺史，说明按设计稿裁切着色玻璃片并烧制组装的流程"
+          }
+        ],
+        "sourceKey": "G4003/彩色玻璃",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "b3000c97451ffe89c3c60997b419ae326d9600123e50c65fdcd091c9f51ec774",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/马赛克": {
+      "id": "W0559",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0559",
+        "name": "马赛克",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0559",
+        "name": "马赛克",
+        "sub": "L01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "无数小颗彩色石粒、玻璃片或瓷块密排嵌于灰浆面上，块间露出明显凹陷勾缝且反光起伏不平。",
+        "signs": [
+          "画面被拆成大量细小规则或不规则的硬质彩色方粒",
+          "颗粒之间留有清晰均匀的灰白或深灰水泥勾缝线",
+          "小块角度微有倾斜，斜光下各自反射出碎亮高光",
+          "边缘轮廓呈阶梯锯齿感，不靠连续细黑墨线勾画"
+        ],
+        "near": [
+          {
+            "id": "W0558",
+            "diff": "彩色玻璃靠背光穿透薄透明玻璃片显色并用铅条夹接；马赛克嵌在实心灰浆墙地表面，靠正面反射光显色"
+          },
+          {
+            "id": "W0022",
+            "diff": "点彩主义是画布上平涂的纯色圆点油画颜料且无物理凹缝；马赛克是切割硬质方块镶嵌，带真实勾缝阴影"
+          }
+        ],
+        "from": "流行于古罗马、拜占庭与伊斯兰建筑传统，现通行全球",
+        "aliases": [
+          "镶嵌画",
+          "碎砖拼画"
+        ],
+        "en": "Mosaic",
+        "sources": [
+          {
+            "title": "Wikipedia：Mosaic",
+            "url": "https://en.wikipedia.org/wiki/Mosaic",
+            "says": "定义马赛克为将规则或不规则的彩色小石块、玻璃或陶瓷片以石膏灰浆固定在表面形成的图案或图像"
+          },
+          {
+            "title": "Tate：Mosaic",
+            "url": "https://www.tate.org.uk/art/art-terms/m/mosaic",
+            "says": "指出马赛克由陶土、玻璃、陶瓷或大理石小块拼组成图，传统上镶嵌于地面与墙面"
+          },
+          {
+            "title": "Encyclopedia of Art：Mosaic Art",
+            "url": "http://www.visual-arts-cork.com/mosaic-art.htm",
+            "says": "梳理马赛克的定义、多材质拼嵌方式以及装饰艺术历史脉络"
+          }
+        ],
+        "sourceKey": "G4003/马赛克",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "25ab0d0cbf75262a2610876697041c55781a7691892454cebe1f3dd712b8bb7f",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/沙画": {
+      "id": "W0560",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0560",
+        "name": "沙画",
+        "sub": "L01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0560",
+        "name": "沙画",
+        "sub": "L01",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "松散细密的彩沙或单色沙粒铺堆于板面或灯箱成像，边缘颗粒柔和晕散，清楚留下手指拨扫留白痕。",
+        "signs": [
+          "画面由细密松散、堆积厚薄不均的真实沙粒构成",
+          "轮廓边缘呈柔软颗粒过渡，几乎没有锋利硬笔线条",
+          "常见手指、扫刷划拨出的流畅留白光道与波纹扫痕",
+          "灯箱款呈现暖黄背光透沙形成的深棕明暗剪影层次"
+        ],
+        "near": [
+          {
+            "id": "W0114",
+            "diff": "粉笔画靠粉笔摩擦粗糙黑板或纸面留下干涩擦粉痕；沙画由松散堆积的立体沙粒构成，可拨动露出底光"
+          },
+          {
+            "id": "W0113",
+            "diff": "蜡笔画质地油润微反光且牢牢附着纸面；沙画干散松动、边缘疏落并常见厚沙遮光形成的背光剪影"
+          }
+        ],
+        "from": "仪式性传统见于纳瓦霍、藏传及澳洲等文化，现代背光沙画流行全球",
+        "aliases": [
+          "干画",
+          "彩沙画",
+          "Sandpainting",
+          "Drypainting"
+        ],
+        "en": "Sand painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Sandpainting",
+            "url": "https://en.wikipedia.org/wiki/Sandpainting",
+            "says": "说明沙画是将彩沙与矿物粉倾倒铺陈在平面上制作临时或固定画面的艺术，广泛见于各文化传统"
+          },
+          {
+            "title": "Wikipedia：Sand animation",
+            "url": "https://en.wikipedia.org/wiki/Sand_animation",
+            "says": "介绍在镜头与背光灯箱下用手逐步拨改沙层图案进行现场表演或定格影像创作的现代沙画形式"
+          },
+          {
+            "title": "Wiktionary：sandpainting",
+            "url": "https://en.wiktionary.org/wiki/sandpainting",
+            "says": "定义为在平坦表面塑造粉碎彩沙、矿物与颜料以构成临时或永久图像的工艺（亦称干画）"
+          }
+        ],
+        "sourceKey": "G4003/沙画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "7d77c88be8a1d2de8cc36bb5e5de66f3f9e7ab8705b7a070b2963983079c8307",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/糖画": {
+      "id": "W0561",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0561",
+        "name": "糖画",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0561",
+        "name": "糖画",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "琥珀金褐色的半透明硬糖浆浇成连贯粗细镂空糖丝，边缘圆润反光晶亮，常粘附在细竹签上。",
+        "signs": [
+          "固定呈温热琥珀金棕或焦糖色，半透明且微透底光",
+          "完全由连续倾倒的粗外框与细交织镂空糖丝构成",
+          "糖线截面圆鼓平滑，受光面反射出晶亮糖浆高光",
+          "底部常压粘细竹签，主体多为生肖花鸟剪影轮廓"
+        ],
+        "near": [
+          {
+            "id": "W0557",
+            "diff": "玻璃艺术色彩多样且多为厚壁吹制立体容器；糖画固定琥珀糖色，是纯靠糖丝线交织的扁平镂空食品工艺"
+          },
+          {
+            "id": "W0562",
+            "diff": "蜡雕呈不透明或微透的柔和哑光蜡感，多做实心立体像；糖画半透明晶亮如焦糖，由细密连线镂空而成"
+          }
+        ],
+        "from": "中国，起源于明代（1368—1644年），盛行于民间庙会与传统街市",
+        "aliases": [
+          "倒糖人",
+          "糖稀画",
+          "Tanghua"
+        ],
+        "en": "Sugar painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Sugar painting",
+            "url": "https://en.wikipedia.org/wiki/Sugar_painting",
+            "says": "定义糖画为中国传统民间艺术与糖食工艺，用小铜勺舀取熔融热糖在平滑大理石或金属板上绘出平面图案"
+          },
+          {
+            "title": "CGTN：World's 'sweetest' paintings adorn Chinese streets",
+            "url": "https://news.cgtn.com/news/3d3d514d774d444e32457a6333566d54/index.html",
+            "says": "说明糖画起源于明代（1368—1644年），是春节与日常街头常见的以熔糖绘制的中国传统民间艺术"
+          }
+        ],
+        "sourceKey": "G4003/糖画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "cc1685c474abdb86bf54a4570473d169881f9fcf165930a909d11396d7c286b4",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/蜡雕": {
+      "id": "W0562",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0562",
+        "name": "蜡雕",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0562",
+        "name": "蜡雕",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "以蜂蜡或雕塑蜡塑形，表面温润柔和带轻微半透明蜡光，常见细腻肌理、刻刀倒角与微熔滴痕。",
+        "signs": [
+          "表皮呈柔和油脂哑光感，边缘侧光下微微透出暖晕",
+          "常见温润乳白、蜜蜡黄或接近肤色的蜡质色调",
+          "细节刻画细腻，可见细小刮刻痕、指抚痕或熔滴边",
+          "轮廓略显柔化软韧，不如石材或金属棱角刚硬锐利"
+        ],
+        "near": [
+          {
+            "id": "W0552",
+            "diff": "黏土完全不透光、表面干涩偏土粉感；蜡雕在侧光边缘微微半透明泛蜡晕，质感更温润带柔和油脂光"
+          },
+          {
+            "id": "W0565",
+            "diff": "树脂艺术硬质光亮如塑胶玻璃，常包埋异物；蜡雕温润微透、质地软韧且常见手工雕刮与微熔滴边"
+          }
+        ],
+        "aliases": [
+          "蜡塑",
+          "蜡像",
+          "Ceroplastics"
+        ],
+        "en": "Wax sculpture",
+        "sources": [
+          {
+            "title": "Wikipedia：Wax sculpture",
+            "url": "https://en.wikipedia.org/wiki/Wax_sculpture",
+            "says": "说明蜡雕是以蜡质材料塑造的立体或浮雕形象，常见于人物肖像雕像、死亡面模与群像场景"
+          },
+          {
+            "title": "V&A：Sculpture techniques",
+            "url": "https://www.vam.ac.uk/articles/sculpture-techniques",
+            "says": "介绍传统雕塑技法中，复杂的失蜡铸造（lost-wax casting）需先制作精密蜡模作为翻铸原型"
+          }
+        ],
+        "sourceKey": "G4003/蜡雕",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "4ab0685084e12a5ed5795f56900c374daf948200e63f2f55e169bbaa32099e45",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/浮雕": {
+      "id": "W0563",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0563",
+        "name": "浮雕",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0563",
+        "name": "浮雕",
+        "sub": "L01",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "造型仍附着在实心平坦背板上向前凸起或向内凹刻，仅供正面观看，全靠凹凸面投下的深浅阴影读出层次。",
+        "signs": [
+          "人物或纹样背面紧连整块平坦实心底板不可分离",
+          "只能从正面或微斜角观看，缺乏完整可绕行背面",
+          "高低起伏边缘在侧光下投出贴着底板的锐利阴影",
+          "可由石、木、金属或灰泥制成，常见建筑墙面与币面"
+        ],
+        "near": [
+          {
+            "id": "W0555",
+            "diff": "石雕特指石材媒介并包含可四面环视的独立圆雕；浮雕专指附着背景平面的半立体空间形式，不限材质"
+          },
+          {
+            "id": "W0554",
+            "diff": "木雕限定天然木材并突出木纹与凿痕；浮雕不限材料，核心特征是背板相连的单一正面高低起伏"
+          }
+        ],
+        "aliases": [
+          "浅浮雕",
+          "高浮雕",
+          "Bas-relief",
+          "Relief"
+        ],
+        "en": "Relief sculpture",
+        "sources": [
+          {
+            "title": "Wikipedia：Relief",
+            "url": "https://en.wikipedia.org/wiki/Relief",
+            "says": "定义浮雕为雕塑形体始终附着于同材质实心背景板上的造型手法，通过降低底面使前景图像凸显出来"
+          },
+          {
+            "title": "Tate：Relief",
+            "url": "https://www.tate.org.uk/art/art-terms/r/relief",
+            "says": "简明定义为壁挂式或附着平面的雕塑形式，其中三维造型元素自平坦基底向上隆起"
+          },
+          {
+            "title": "Encyclopedia of Art：Relief Sculpture",
+            "url": "http://www.visual-arts-cork.com/sculpture/relief.htm",
+            "says": "将浮雕按凸出程度划分为浅浮雕、中浮雕与高浮雕，强调其在建筑叙事与装饰中的功能"
+          }
+        ],
+        "sourceKey": "G4003/浮雕",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "89881e05748a62454a49dfa3363f6e744e91892ca636ede62afa8d5bcc67f8d3",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/植物压花": {
+      "id": "W0564",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0564",
+        "name": "植物压花",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0564",
+        "name": "植物压花",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "将真实花瓣、茎叶压平干燥后拼贴于纸面或框内，保留天然细密叶脉与微褪旧的自然花色，整体近乎扁平。",
+        "signs": [
+          "直接使用真实花瓣、草叶与细茎，非手绘笔触摹写",
+          "植物被完全压扁贴平，投影极薄且纸面几乎无厚度",
+          "近看可见真叶脉络、薄透纤维及干燥卷缩微瑕",
+          "色彩自然微褪，多呈柔和奶油黄、干粉与旧橄榄绿"
+        ],
+        "near": [
+          {
+            "id": "W0179",
+            "diff": "植物学插画是手绘水彩或钢笔精细绘制的科研图鉴；植物压花直接贴合真实压平干燥的花草标本"
+          },
+          {
+            "id": "W0271",
+            "diff": "手工纸质拼贴用撕剪纸张与旧印刷品组合；植物压花完全由压扁真实的自然花瓣叶片构成"
+          }
+        ],
+        "from": "可追溯至16世纪日本押花传统，维多利亚时期盛行欧洲",
+        "aliases": [
+          "押花",
+          "干花贴画",
+          "Oshibana"
+        ],
+        "en": "Pressed flower craft",
+        "sources": [
+          {
+            "title": "Wikipedia：Oshibana",
+            "url": "https://en.wikipedia.org/wiki/Oshibana",
+            "says": "说明押花（Pressed flower craft 重定向至此）是将花瓣叶片压平脱水后用来拼构画作的艺术，源于16世纪日本"
+          },
+          {
+            "title": "Royal Horticultural Society：Pressed flowers and leaves",
+            "url": "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-club/pressing-flowers-and-leaves",
+            "says": "提供保存花园植物与制作压花、压叶标本艺术的园艺压制方法指导"
+          }
+        ],
+        "sourceKey": "G4003/植物压花",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "df9e4e976bcc704f79decd1f659b754640e761f49181fb9695135e579725f6bc",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/树脂艺术": {
+      "id": "W0565",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0565",
+        "name": "树脂艺术",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0565",
+        "name": "树脂艺术",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "固化合成树脂浇注出如镜面般光滑亮泽的厚膜或块体，常在晶莹层内悬浮干花、金箔、珠光色雾与微小气泡。",
+        "signs": [
+          "表层呈高度平滑如镜的塑胶高光，边缘略圆润微鼓",
+          "透明厚度中常见悬浮包裹的干花、金箔或闪粉亮片",
+          "流动色粉固化后形成大理石纹、海浪白沫或云雾层",
+          "内部或表层边缘偶见极细小的圆形针尖气泡残留"
+        ],
+        "near": [
+          {
+            "id": "W0557",
+            "diff": "玻璃艺术经高温吹制成型，折光冷硬锐利且难直接封埋鲜花；树脂艺术常温浇注，偏塑胶光泽并常包埋物象"
+          },
+          {
+            "id": "W0395",
+            "diff": "树脂手办在三维渲染中指光滑卡通或潮玩角色造型质感；树脂艺术泛指滴胶浇注的装饰板、杯垫与包埋器物"
+          }
+        ],
+        "aliases": [
+          "环氧树脂艺术",
+          "滴胶艺术",
+          "Resin casting"
+        ],
+        "en": "Resin art",
+        "sources": [
+          {
+            "title": "Wikipedia：Resin casting",
+            "url": "https://en.wikipedia.org/wiki/Resin_casting",
+            "says": "定义树脂浇注为向模具倒入液态合成树脂并固化成型，广泛用于模型、收藏摆件与小批量饰品创作"
+          },
+          {
+            "title": "New World Encyclopedia：Epoxy",
+            "url": "https://www.newworldencyclopedia.org/entry/Epoxy",
+            "says": "介绍环氧树脂作为热固性聚合物在混合固化后形成高强度透明保护涂层与复合成型材料"
+          },
+          {
+            "title": "Vocabulary.com：epoxy",
+            "url": "https://www.vocabulary.com/dictionary/epoxy",
+            "says": "说明环氧树脂常指高强度工业粘合剂，亦可用于涂料与塑料等合成高分子材料"
+          }
+        ],
+        "sourceKey": "G4003/树脂艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "7e35add71143e7b697435e1891b75a864ca0abf83356fbbc6e25a943cbb454cc",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/微缩模型": {
+      "id": "W0566",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0566",
+        "name": "微缩模型",
+        "sub": "L01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0566",
+        "name": "微缩模型",
+        "sub": "L01",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "按比例缩小的三维手工场景或建筑沙盘，伴随极浅景深虚化、植绒草粉颗粒与微距下略显粗厚的边角。",
+        "signs": [
+          "物体按固定缩小比例组装成盒景、街角或沙盘生态",
+          "实拍常呈极浅景深，前景与远端快速柔焦虚化",
+          "近看可见海绵草粉、微缩砖纹与手工上色微细笔痕",
+          "材质边缘相对真实尺寸略显圆钝厚重，暴露手工尺幅"
+        ],
+        "near": [
+          {
+            "id": "W0402",
+            "diff": "微缩景观在三维渲染分类中指数字建模渲染的缩小场景；微缩模型指物理手工拼装的模型沙盘与实体微瑕"
+          },
+          {
+            "id": "W0288",
+            "diff": "纸模型只用剪折卡纸黏合，棱角扁平锋利且露纸边缘；微缩模型混用塑料、木片、植绒粉与胶水等多种微材"
+          }
+        ],
+        "aliases": [
+          "微缩场景",
+          "比例模型",
+          "Diorama",
+          "Scale model"
+        ],
+        "en": "Miniature model",
+        "sources": [
+          {
+            "title": "Wikipedia：Diorama",
+            "url": "https://en.wikipedia.org/wiki/Diorama",
+            "says": "说明微缩立体场景（diorama）是三维场景复刻，常置入玻璃展柜或由爱好者用微缩载具与人偶搭建"
+          },
+          {
+            "title": "Wikipedia：Scale model",
+            "url": "https://en.wikipedia.org/wiki/Scale_model",
+            "says": "定义比例模型为与原型几何相似的实体模型，通常按比例缩小用于展示建筑、车辆与人物场景"
+          },
+          {
+            "title": "Vocabulary.com：diorama",
+            "url": "https://www.vocabulary.com/dictionary/diorama",
+            "says": "释义为使用微缩模型、场景道具与绘景背景搭建的三维事件或自然栖息地陈列模型"
+          }
+        ],
+        "sourceKey": "G4003/微缩模型",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "e9031912f04b4c45c42b0c8bda746865aa3b7109f3f93d57bb573c6466eba5c1",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:47"
+    },
+    "G4003/综合材料艺术": {
+      "id": "W0567",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0567",
+        "name": "综合材料艺术",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0567",
+        "name": "综合材料艺术",
+        "sub": "L01",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "同一件作品中大胆并置两种以上截然不同的实体材料，如颜料、旧布、木片与现成物，肌理厚度反差强烈。",
+        "signs": [
+          "画面同时出现至少两类性质迥异的真实材料并置",
+          "常见厚堆颜料与粗麻布、金属片、碎纸或现成物拼合",
+          "各局部反光、软硬与凹凸厚度截然不同、边界清楚",
+          "表面常突破纯粹二维平面，带有真实投影与立体隆起"
+        ],
+        "near": [
+          {
+            "id": "W0280",
+            "diff": "混合媒介拼贴偏重二维平面上的撕剪粘拼构图；综合材料艺术涵盖高浮雕、立体装置与现成物整体构建"
+          },
+          {
+            "id": "W0034",
+            "diff": "达达主义是带荒诞反讽态度的现代艺术流派；综合材料艺术是中性媒介类别，不限定讽刺题材或流派"
+          }
+        ],
+        "aliases": [
+          "混合媒介",
+          "综合媒介",
+          "混合材料艺术"
+        ],
+        "en": "Mixed media",
+        "sources": [
+          {
+            "title": "Wikipedia：Mixed media",
+            "url": "https://en.wikipedia.org/wiki/Mixed_media",
+            "says": "指视觉艺术中同时采用多种媒介或材料的作品，常见于装配、拼贴与雕塑，可用颜料、布、纸、木与现成物"
+          },
+          {
+            "title": "Tate：Mixed media",
+            "url": "https://www.tate.org.uk/art/art-terms/m/mixed-media",
+            "says": "简明定义为由不同媒介或材料组合构成的作品，如毕加索早期将玻璃、木纹纸与报纸并置的作品"
+          }
+        ],
+        "sourceKey": "G4003/综合材料艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链"
+        }
+      },
+      "saw": "盲审11词(11独立)：ID对齐queue.json，零首页，倒序0泄名，全量验证非维基链接与下游links不断链",
+      "text": "fa8e3747725c05b607e41a3afa7e2f850b5453940b2346740cc11be897082296",
+      "batch": 40,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T02:05:48"
     }
   }
 }

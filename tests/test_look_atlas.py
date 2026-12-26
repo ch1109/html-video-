@@ -114,9 +114,16 @@ def test_old_picture_entries_count_as_a_medium():
     assert "SAME_KIND" in says(ROOT, "V01-02", "V01-03")  # 原来的规则不变
 
 
-def test_unstudied_words_say_so_and_moved_words_are_refused():
-    raw_id = next(i for i, t in atlas.terms(ROOT).items() if t["state"] == "raw")
-    r = atlas.rule(ROOT, raw_id)
+def test_unstudied_words_say_so_and_moved_words_are_refused(root):
+    raw_id = next((i for i, t in atlas.terms(root).items() if t["state"] == "raw"), None)
+    if raw_id is None:
+        # 全库 100% 考据清零后，在隔离副本中构造一条未考据词条以继续验证 raw 行为
+        d = atlas.load(root, "01")
+        raw_id = d["terms"][0]["id"]
+        d["terms"][0] = {k: v for k, v in d["terms"][0].items() if k in ("id", "name", "sub", "axis")}
+        d["terms"][0]["state"] = "raw"
+        atlas._write(root, "01", d)
+    r = atlas.rule(root, raw_id)
     assert "还没有写过说明" in r["items"][0]["keep"] and r["basis"].startswith("只有名称")
     assert "不用排线" in atlas.rule(ROOT, wid("清线风格"))["items"][0]["keep"]
     assert atlas.rule(ROOT, wid("蓝晒摄影"))["name"] == "蓝晒"  # 别名换成本名
