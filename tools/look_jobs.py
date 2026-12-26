@@ -192,7 +192,8 @@ def _item(root: Path, kind: str, x: dict[str, Any], n: int) -> list[str]:
         return [f"### 方向：{d['name']}", d["say"], "", f"**值得要的样子**：{d['want']}", f"**不要**：{d['skip']}", f"**可以这样搜**：{'；'.join(d['search'])}", "**数量**：先列 5 个候选比较，只深入研究最好的 1–2 个，交这 1–2 个。", "", "**已经研究过，不用再交**：", *[f"- {u}" for u in have]]
     if kind == "term":
         t = atlas.term(root, x["target"])
-        return [f"- {n}. **{t['name']}**" + (f"（{t['en']}）" if t.get("en") else "") + f"：编号 `{t['id']}`，小类 `{t['sub']}`，暂归「{atlas.AXES[t['axis']]['name']}」"]
+        ax_name = atlas.axes_of(root, t["field"])[t["axis"]]["name"]
+        return [f"- {n}. **{t['name']}**" + (f"（{t['en']}）" if t.get("en") else "") + f"：编号 `{t['id']}`，小类 `{t['sub']}`，暂归「{ax_name}」"]
     if kind == "mark":
         return [f"- {n}. 编号 `{x['target']}`，看「参考/{x['target']}」这张图"]
     a = lib.get(root, x["target"])
@@ -238,7 +239,8 @@ def example(kind: str, root: Path, t: dict[str, Any]) -> dict[str, Any]:
         return {"任务": t["id"], "样片": [{"编号": sid, "演的是什么": "……", "看完要明白": "……", "自查": {"横版没有字被切掉": "是 / 否，在第几秒看的", "竖版重新排过，不是裁横版": "……", "每个文案都换成最长也放得下": "……", "同一秒画两次一样": "……", "遮住标题也看得出这个做法有什么用": "……"}}], "没做到的": ""}
     if kind == "term":
         w = atlas.term(root, x)
-        return {"任务": t["id"], "词条": [{"编号": x, "名称": w["name"], "结论": "独立 / 变体 / 别名 / 移到别的领域 / 证据不足", "归到": "变体和别名写本名，移走写领域名，其他留空", "小类": w["sub"], "维度": atlas.AXES[w["axis"]]["name"], "英文名": "……", "别名": ["……"], "一句话": "……", "看得见的特征": ["……", "……", "……"],
+        ax_name = atlas.axes_of(root, w["field"])[w["axis"]]["name"]
+        return {"任务": t["id"], "词条": [{"编号": x, "名称": w["name"], "结论": "独立 / 变体 / 别名 / 移到别的领域 / 证据不足", "归到": "变体和别名写本名，移走写领域名，其他留空", "小类": w["sub"], "维度": ax_name, "英文名": "……", "别名": ["……"], "一句话": "……", "看得见的特征": ["……", "……", "……"],
                 "容易混": [{"词": "……", "差在哪": "……"}], "年代地域": "……", "来源": [{"标题": "……", "链接": "https://……", "它怎么说": "……"}, {"标题": "……", "链接": "https://……", "它怎么说": "……"}], "理由": "结论不是“独立”时必须写"}], "没做到的": ""}
     if kind == "mark":
         return {"任务": t["id"], "标注": [{"编号": x, "造型": " / ".join(v["name"] for v in _shape(root)), "看到了什么": "……"}], "没做到的": ""}
@@ -763,7 +765,8 @@ def _scan_page(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[
 def _scan_term(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     given, every = {str(x.get("编号")): x for x in d.get("词条") or []}, atlas.terms(root)
     by, state = {w["name"]: i for i, w in every.items()}, {v: k for k, v in atlas.STATES.items()}
-    axis, dest = {a["name"]: k for k, a in atlas.AXES.items()}, {f["name"]: f["id"] for f in atlas.fields(root)}
+    dest = {f["name"]: f["id"] for f in atlas.fields(root)}
+    axes_by_field = {f["id"]: {a["name"]: k for k, a in atlas.axes_of(root, f["id"]).items()} for f in atlas.fields(root) if f.get("atlas")}
     used, out = Counter(str(s.get("链接")) for r in given.values() for s in r.get("来源") or [] if isinstance(s, dict)), []
     for x in t["items"]:
         wid, r = x["target"], given.get(x["target"])
@@ -777,6 +780,8 @@ def _scan_term(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[
         if r.get("名称") != x["name"]:
             bad.append(f"名称和编号对不上，{wid} 是「{x['name']}」")
         st, to = state.get(str(r.get("结论")), ""), str(r.get("归到") or "").strip()
+        field_id = (every.get(wid) or {}).get("field") or "01"
+        axis = axes_by_field.get(field_id) or {a["name"]: k for k, a in atlas.axes_of(root, field_id).items()}
         raw = {"state": st, "sub": str(r.get("小类") or ""), "axis": axis.get(str(r.get("维度")), ""), "en": str(r.get("英文名") or "").strip(), "aliases": [str(v).strip() for v in r.get("别名") or [] if str(v).strip()], "say": str(r.get("一句话") or "").strip(),
                "signs": [str(v).strip() for v in r.get("看得见的特征") or [] if str(v).strip()][:5], "near": [{"id": by.get(str(n.get("词"))) or "", "name": str(n.get("词")), "diff": str(n.get("差在哪") or "").strip()} for n in r.get("容易混") or []][:2],
                "from": str(r.get("年代地域") or "").strip().replace("不确定", ""), "sources": [{"title": str(s.get("标题") or "")[:120], "url": str(s.get("链接") or "").strip(), "says": str(s.get("它怎么说") or "").strip()} for s in r.get("来源") or []], "why": str(r.get("理由") or "").strip()}
@@ -828,8 +833,9 @@ FRAME = "横版 16:9。画面里不要出现任何文字、标志、水印、名
 
 
 def _picture_wants(root: Path) -> list[dict[str, Any]]:
-    """组合案例最先，其次是组合用到的词，再让每个小类至少有两张，最后是其余。没考据的不画，免得画错。"""
-    every, have = atlas.terms(root), atlas.linked(root)
+    """组合案例最先，其次是组合用到的词，再让每个小类至少有两张，最后是其余。仅针对图片风格领域 01；没考据的不画。"""
+    every = {i: t for i, t in atlas.terms(root).items() if t.get("field") == "01"}
+    have = atlas.linked(root)
     ready = lambda t: t["state"] in ("own", "variant") and t.get("signs")  # noqa: E731
     out = [{"combo": c["id"], "name": c["name"]} for c in atlas.combos(root) if c.get("role") != "demo" and all(ready(every[p["id"]]) for p in atlas._parts(root, c) if p["id"] in every)]
     used = {p["id"] for c in atlas.combos(root) for p in atlas._parts(root, c)}
@@ -846,7 +852,7 @@ def _picture_wants(root: Path) -> list[dict[str, Any]]:
 
 
 def _picture_item(root: Path, x: dict[str, Any]) -> dict[str, Any]:
-    every = atlas.terms(root)
+    every = {i: t for i, t in atlas.terms(root).items() if t.get("field") == "01"}
     if "combo" in x:
         c = next(c for c in atlas.combos(root) if c["id"] == x["combo"])
         parts = [every[p["id"]] for p in atlas._parts(root, c) if p["id"] in every]
@@ -857,7 +863,8 @@ def _picture_item(root: Path, x: dict[str, Any]) -> dict[str, Any]:
         t = every[x["term"]]
         signs, sub, say = t["signs"], OLD_SUB[t["sub"][0]], t["say"]
         look, n = f"{t['name']}{'（' + t['en'] + '）' if t.get('en') else ''}。{say.rstrip('。')}。{'；'.join(signs)}。", t["near"][0]
-        trap = f"画成了「{every[n['id']]['name']}」。{n['diff']}"
+        near_name = every[n["id"]]["name"] if n.get("id") in every else str(n.get("name") or "")
+        trap = f"画成了「{near_name}」。{n['diff']}"
     return {**x, "sub": sub, "say": say, "check": signs, "trap": trap, "feel": True, "files": [{"key": "a", "role": "example", "ext": "png", "subject": traits.words(root)["image"]["subject"], "ratio": "16:9", "prompt": f"{look}画面内容：{SCENE}。{FRAME}"}]}
 
 

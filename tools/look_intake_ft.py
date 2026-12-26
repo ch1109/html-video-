@@ -102,7 +102,7 @@ MEDIA_ROLE_ZH = {v: k for k, v in media.ROLES.items()} | {
 }
 PAIR_HINTS = ("处理前", "处理后", "before", "after", "前后", "对照", "调色前", "调色后", "原图")
 
-KINDS = ("research", "classify", "blind", "story", "cut_camera", "page", "asset")
+KINDS = ("research", "terms", "classify", "blind", "story", "cut_camera", "page", "asset")
 
 
 # ---------------------------------------------------------------- 通用工具与安全检查
@@ -283,7 +283,7 @@ def locate(work: Path, target: str) -> Path:
 def infer_kind(folder: Path, task_hint: str = "") -> str:
     """根据任务号或交付文件名自动识别新格式类型。"""
     if m := F_TASK_RE.fullmatch(task_hint):
-        return {"1": "research", "3": "classify", "5": "blind"}.get(m[2], "")
+        return {"1": "research", "2": "terms", "3": "classify", "5": "blind"}.get(m[2], "")
     if task_hint.startswith("T10"):
         return "story"
     if task_hint.startswith(("M4", "T06", "T07")):
@@ -293,6 +293,8 @@ def infer_kind(folder: Path, task_hint: str = "") -> str:
 
     if (folder / "研究.json").is_file():
         return "research"
+    if (folder / "词条.json").is_file():
+        return "terms"
     if (folder / "归类.json").is_file():
         return "classify"
     if (folder / "盲测.json").is_file():
@@ -850,6 +852,261 @@ def import_research(root: Path, folder: Path, *, field_id: str = "", task_id: st
     return {"task": tid, "key": key, "done": True, "same": False, "field": fid, **meta}
 
 
+# ---------------------------------------------------------------- 1B. Fxx-2 补全核心词条（词条.json）
+
+TERMS_STATE_MAP = {"独立": "own", "变体": "variant", "别名": "alias"}
+
+
+def scan_terms(root: Path, folder: Path, *, field_id: str = "", task_id: str = "") -> dict[str, Any]:
+    """校验 Fxx-2 补全核心词条（词条.json + 完成.txt）。"""
+    bad = _check_done_marker(folder)
+    warn: list[str] = []
+
+    d, err = _read_json_file(folder, "词条.json")
+    if err or d is None:
+        bad.append(err or "无法读取 词条.json")
+        return {"kind": "terms", "task": task_id, "field": field_id, "ok": False, "bad": bad, "warn": warn, "data": None}
+
+    fid = field_id or _infer_field(folder, task_id, d)
+    tid = task_id or str(d.get("任务") or (f"F{fid}-2" if fid else "")).strip()
+
+    tb, tw = _check_text_safety(d)
+    bad += tb
+    warn += tw
+
+    if not re.fullmatch(r"\d{2}", fid):
+        bad.append(f"无法识别两位领域编号，请通过 --field 指定（当前：{fid or '空'}）")
+        return {"kind": "terms", "task": tid, "field": fid, "ok": False, "bad": bad, "warn": warn, "data": d}
+
+    atlas_doc = atlas.load(root, fid)
+    if not atlas_doc or not atlas_doc.get("subs"):
+        bad.append(f"领域 {fid} 的 library/atlas/{fid}.json 尚不存在，请先完成并导入 F{fid}-1")
+        return {"kind": "terms", "task": tid, "field": fid, "ok": False, "bad": bad, "warn": warn, "data": d}
+
+    rows = d.get("词条")
+    if not isinstance(rows, list) or not rows:
+        bad.append("词条.json 里缺少非空「词条」列表")
+        return {"kind": "terms", "task": tid, "field": fid, "ok": False, "bad": bad, "warn": warn, "data": d}
+
+    valid_subs = {s["id"] for s in atlas_doc.get("subs") or [] if s.get("id")}
+    ax_map = atlas.axes_of(root, fid)
+    valid_dims = {a["name"]: {str(v) for v in (a.get("values") or [])} for a in ax_map.values()}
+    existing_names = {t["name"] for t in atlas_doc.get("terms") or [] if t.get("name")}
+    batch_own_names = {
+        str(r.get("名称") or "").strip()
+        for r in rows
+        if isinstance(r, dict) and str(r.get("结论") or "独立").strip() == "独立" and str(r.get("名称") or "").strip()
+    }
+    seen_names: set[str] = set()
+    says_list: list[tuple[str, str]] = []
+
+    for idx, t in enumerate(rows, 1):
+        if not isinstance(t, dict):
+            bad.append(f"词条第 {idx} 条格式不对")
+            continue
+        name = str(t.get("名称") or "").strip()
+        if not name:
+            bad.append(f"词条第 {idx} 条缺少名称")
+        elif name in existing_names:
+            bad.append(f"词条「{name}」与领域 {fid} 已有词表重名")
+        elif name in seen_names:
+            bad.append(f"词条「{name}」在本批交付内重复")
+        else:
+            seen_names.add(name)
+
+        verdict = str(t.get("结论") or "独立").strip()
+        if verdict not in TERMS_STATE_MAP:
+            bad.append(f"词条「{name or idx}」的结论只能是 独立 / 变体 / 别名（收到：{verdict}）")
+
+        sub = str(t.get("小类") or "").strip()
+        if sub not in valid_subs:
+            bad.append(f"词条「{name or idx}」的小类「{sub}」不在领域 {fid} 已确认小类中")
+
+        dv = t.get("维度取值")
+        if not isinstance(dv, dict) or not dv:
+            bad.append(f"词条「{name or idx}」缺少「维度取值」")
+        else:
+            for dk, val in dv.items():
+                if dk not in valid_dims:
+                    bad.append(f"词条「{name or idx}」使用了未定义维度「{dk}」")
+                elif valid_dims[dk]:
+                    vals = val if isinstance(val, list) else [val]
+                    if not vals or any(str(v) not in valid_dims[dk] for v in vals):
+                        bad.append(f"词条「{name or idx}」维度「{dk}」取值非法：{val}")
+
+        plain = t.get("大白话说法")
+        if not isinstance(plain, list) or not [x for x in plain if str(x).strip()]:
+            bad.append(f"词条「{name or idx}」缺少「大白话说法」")
+
+        if verdict in ("变体", "别名"):
+            to_name = str(t.get("归到") or "").strip()
+            if not to_name or to_name == name or to_name not in (existing_names | batch_own_names):
+                bad.append(f"词条「{name or idx}」为{verdict}，须在「归到」写明已存在的本名词条")
+            if len(str(t.get("理由") or "").strip()) < 8:
+                bad.append(f"词条「{name or idx}」为{verdict}，须写明理由（>=8 字）")
+
+        if verdict == "别名":
+            srcs = t.get("来源")
+            if not isinstance(srcs, list) or not srcs:
+                bad.append(f"别名词条「{name or idx}」至少需要 1 个合法来源")
+            else:
+                hosts = {
+                    _url_host(s.get("链接"))
+                    for s in srcs
+                    if isinstance(s, dict) and _url_host(s.get("链接")) and len(str(s.get("它怎么说") or "").strip()) >= 6
+                }
+                if not hosts:
+                    bad.append(f"别名词条「{name or idx}」缺少合法链接或「它怎么说」过短")
+            continue
+
+        say = str(t.get("一句话") or "").strip()
+        if not say or len(say) > 60:
+            bad.append(f"词条「{name or idx}」的一句话必填且 <=60 字")
+        else:
+            for prev_name, prev_say in says_list:
+                if SequenceMatcher(None, say, prev_say).ratio() > 0.85:
+                    bad.append(f"词条「{name}」与「{prev_name}」的一句话几乎相同，疑似换名重复")
+            says_list.append((name, say))
+
+        signs = t.get("可辨认的特征")
+        if not isinstance(signs, list) or not (3 <= len(signs) <= 5):
+            bad.append(f"词条「{name or idx}」的「可辨认的特征」必须为 3–5 条")
+        else:
+            for s_idx, sg in enumerate(signs, 1):
+                sgt = str(sg or "").strip()
+                if not sgt or len(sgt) > 25:
+                    bad.append(f"词条「{name or idx}」第 {s_idx} 条特征为空或超过 25 字")
+
+        near = t.get("容易混")
+        if not isinstance(near, list) or not near:
+            bad.append(f"词条「{name or idx}」缺少「容易混」对照")
+        else:
+            for n in near:
+                if not isinstance(n, dict) or not str(n.get("词") or "").strip() or len(str(n.get("差在哪") or "").strip()) < 6:
+                    bad.append(f"词条「{name or idx}」的「容易混」须写清词名和差在哪（>=6 字）")
+
+        if count_vars(t.get("通用提示词")) < 2:
+            bad.append(f"词条「{name or idx}」的「通用提示词」至少需要 2 个【变量】")
+
+        srcs = t.get("来源")
+        if not isinstance(srcs, list) or len(srcs) < 2:
+            bad.append(f"词条「{name or idx}」至少需要 2 个不同网站的来源")
+        else:
+            hosts: set[str] = set()
+            for s in srcs:
+                h = _url_host(s.get("链接") if isinstance(s, dict) else "")
+                says = str((s or {}).get("它怎么说") or "").strip() if isinstance(s, dict) else ""
+                if not h or len(says) < 6:
+                    bad.append(f"词条「{name or idx}」存在不合法来源或「它怎么说」过短")
+                else:
+                    hosts.add(h)
+            if len(hosts) < 2:
+                bad.append(f"词条「{name or idx}」的来源域名不足 2 个不同网站")
+
+    return {"kind": "terms", "task": tid, "field": fid, "ok": not bad, "bad": bad, "warn": warn, "data": d}
+
+
+def import_terms(root: Path, folder: Path, *, field_id: str = "", task_id: str = "") -> dict[str, Any]:
+    """导入 Fxx-2 补全核心词条：顺序分配全局唯一 Wxxxx，幂等追加写入 library/atlas/<field>.json 并支持 rollback。"""
+    # 先快速检查是否幂等（已导入后再次 scan 会触发重名，故在 scan 前先按原始 JSON 判幂等）
+    d_peek, err_peek = _read_json_file(folder, "词条.json")
+    fid_peek = field_id or _infer_field(folder, task_id, d_peek)
+    tid_peek = task_id or str((d_peek or {}).get("任务") or (f"F{fid_peek}-2" if fid_peek else "")).strip()
+    key_peek = f"{tid_peek}/{fid_peek}"
+    led = load_ledger(root)
+    if d_peek is not None and not err_peek and (old := led["items"].get(key_peek)):
+        if old.get("digest") == _digest(d_peek):
+            return {"task": tid_peek, "key": key_peek, "done": True, "same": True, "field": fid_peek, "why": "与已导入内容一致，已跳过"}
+        raise LookError("ALREADY_IMPORTED", f"{key_peek} 已导入过不同版本，请先 rollback 再导入新版", 409)
+
+    res = scan_terms(root, folder, field_id=field_id, task_id=task_id)
+    if not res["ok"]:
+        raise LookError("NOT_READY", f"词条校验未通过：{'；'.join(res['bad'])}")
+    fid = res["field"]
+    tid = res["task"] or f"F{fid}-2"
+    d = res["data"]
+    key = f"{tid}/{fid}"
+    digest = _digest(d)
+    atlas_rel = f"library/atlas/{fid}.json"
+    atlas_path = Path(root) / atlas_rel
+
+    def _do() -> int:
+        cur = json.loads(atlas_path.read_text("utf-8"))
+        ax_map = atlas.axes_of(root, fid)
+        name_to_key = {a["name"]: k for k, a in ax_map.items()}
+        name_to_wid = {t["name"]: t["id"] for t in cur.get("terms") or [] if t.get("name") and t.get("id")}
+        start_num = _next_wid(root)
+
+        # 第一遍预分配 ID，确保同批内变体/别名也能指向同批新建独立词
+        new_ids: list[str] = []
+        for offset, t in enumerate(d["词条"]):
+            wid = f"W{start_num + offset:04d}"
+            new_ids.append(wid)
+            name_to_wid[t["名称"].strip()] = wid
+
+        added_terms = []
+        for wid, t in zip(new_ids, d["词条"]):
+            verdict = str(t.get("结论") or "独立").strip()
+            state = TERMS_STATE_MAP[verdict]
+            dv_raw = t["维度取值"]
+            first_dim = next(iter(dv_raw))
+            term_obj: dict[str, Any] = {
+                "id": wid,
+                "name": t["名称"].strip(),
+                **({"en": t["英文名"].strip()} if str(t.get("英文名") or "").strip() else {}),
+                "sub": t["小类"].strip(),
+                "axis": name_to_key[first_dim],
+                "dimValues": {
+                    name_to_key[k]: ([str(x).strip() for x in v] if isinstance(v, list) else str(v).strip())
+                    for k, v in dv_raw.items() if k in name_to_key
+                },
+                "state": state,
+                "rev": 1,
+                "aliases": [str(x).strip() for x in (t.get("别名") or []) if str(x).strip()],
+                "plain": [str(x).strip() for x in t["大白话说法"] if str(x).strip()],
+                "sources": [
+                    {"title": str(s.get("标题") or "").strip(), "url": str(s.get("链接") or "").strip(), "says": str(s.get("它怎么说") or "").strip()}
+                    for s in (t.get("来源") or [])
+                ],
+                "sourceKey": key,
+            }
+            if state in ("own", "variant"):
+                term_obj |= {
+                    "say": t["一句话"].strip(),
+                    "signs": [str(x).strip() for x in t["可辨认的特征"]],
+                    "near": [
+                        {
+                            **({"id": name_to_wid[n["词"].strip()]} if n["词"].strip() in name_to_wid else {}),
+                            "name": n["词"].strip(),
+                            "diff": n["差在哪"].strip(),
+                        }
+                        for n in t["容易混"]
+                    ],
+                    "when": str(t.get("什么时候用") or "").strip(),
+                    "avoid": str(t.get("什么时候别用") or "").strip(),
+                    "params": t.get("可以调的") or [],
+                    "prompt": t["通用提示词"].strip(),
+                }
+            if state in ("variant", "alias"):
+                to_name = str(t.get("归到") or "").strip()
+                term_obj["to"] = name_to_wid[to_name]
+                term_obj["why"] = str(t.get("理由") or "").strip()
+            added_terms.append(term_obj)
+
+        all_terms = [*(cur.get("terms") or []), *added_terms]
+        head = json.dumps({k: v for k, v in cur.items() if k != "terms"}, ensure_ascii=False, indent=1)[:-2]
+        text = head + ',\n "terms": [\n' + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in all_terms) + "\n ]\n}\n"
+        _atomic_write_text(atlas_path, text)
+        return len(added_terms)
+
+    with lib.lock(root):
+        added, files = _track_write(root, tid, [atlas_rel], _do)
+        led["items"][key] = {"task": tid, "kind": "terms", "field": fid, "digest": digest, "files": files, "at": lib.now()}
+        led["tasks"][tid] = {"state": "accepted", "kind": "terms", "at": lib.now()}
+        _save_ledger(root, led)
+    return {"task": tid, "key": key, "done": True, "same": False, "field": fid, "added": added}
+
+
 # ---------------------------------------------------------------- 2. Fxx-3 重新归类与双模型对账
 
 def _load_field_schema(root: Path, field_id: str) -> tuple[set[str], dict[str, set[str]]]:
@@ -1129,21 +1386,23 @@ def _frozen_asks_path(root: Path, field_id: str) -> Path:
 
 
 def _search_field_terms(root: Path, field_id: str, query: str, limit: int = 5) -> list[dict[str, Any]]:
-    """按领域在词条中检索前 limit 条（覆盖名称、英文名、别名、大白话说法、一句话与特征）。"""
+    """按领域在词条中检索前 limit 条（覆盖名称、英文名、别名、大白话说法、小类名称、一句话与特征）。"""
     d = atlas.load(root, field_id)
     if not d:
         return []
     q = re.sub(r"[\s,，、。；?!？！]+", "", str(query or "").lower())
     if not q:
         return []
+    sub_names = {s["id"]: str(s.get("name") or "") for s in d.get("subs") or [] if s.get("id")}
     bigrams = {q[i:i + 2] for i in range(len(q) - 1)} if len(q) >= 2 else {q}
     words = [w.lower() for w in re.split(r"[\s,，、。；?!？！]+", str(query or "").strip()) if w]
     scored: list[tuple[float, dict[str, Any]]] = []
     for t in d.get("terms") or []:
         if t.get("state") in ("alias", "moved"):
             continue
+        sub_name = sub_names.get(t.get("sub") or "", "")
         names = [str(x).lower() for x in (t.get("name"), t.get("en"), *(t.get("aliases") or []), *(t.get("plain") or [])) if x]
-        body = " ".join([str(t.get("say") or ""), *(str(x) for x in t.get("signs") or []), *(str(x) for x in t.get("plain") or [])]).lower()
+        body = " ".join([str(t.get("say") or ""), *(str(x) for x in t.get("signs") or []), *(str(x) for x in t.get("plain") or []), sub_name]).lower()
         body_clean = re.sub(r"[\s,，、。；?!？！]+", "", body)
         score = 0.0
         for w in words:
@@ -1151,12 +1410,18 @@ def _search_field_terms(root: Path, field_id: str, query: str, limit: int = 5) -
                 score += 40
             elif any(w in n or (len(n) > 1 and n in w) for n in names):
                 score += 18
+            elif sub_name and (w in sub_name.lower() or sub_name.lower() in w):
+                score += 12
             elif len(w) > 1 and w in body:
                 score += 8
         for n in names:
             nc = re.sub(r"[\s,，、。；]+", "", n)
             if nc and (nc in q or q in nc):
                 score += 24
+        if sub_name:
+            sc = re.sub(r"[\s,，、。；]+", "", sub_name.lower())
+            if sc and (sc in q or q in sc):
+                score += 10
         if body_clean:
             b_bg = {body_clean[i:i + 2] for i in range(len(body_clean) - 1)} if len(body_clean) >= 2 else {body_clean}
             score += 2.0 * len(bigrams & b_bg)
@@ -1240,7 +1505,8 @@ def scan_blind(
     top5_hits = 0
     top5_total = 0
     top5_detail: list[dict[str, Any]] = []
-    if fid and atlas.load(root, fid) and isinstance(prompts, list) and len(prompts) == 20:
+    if fid and (atlas_doc := atlas.load(root, fid)) and isinstance(prompts, list) and len(prompts) == 20:
+        sub_names = {s["id"]: str(s.get("name") or "") for s in atlas_doc.get("subs") or [] if s.get("id")}
         want_by_q = {str(x.get("say") or "").strip(): [str(w).strip() for w in (x.get("want") or [])] for x in frozen_items}
         for p in prompts:
             if not isinstance(p, dict):
@@ -1248,7 +1514,19 @@ def scan_blind(
             q = str(p.get("问") or "").strip()
             expected = want_by_q.get(q) or [str(p.get("期待") or "").strip()]
             top5 = _search_field_terms(root, fid, q, limit=5)
-            hit = any(t["id"] in expected or t["name"] in expected or any(w in t["name"] or t["name"] in w for w in expected if w) for t in top5)
+            hit = any(
+                t["id"] in expected
+                or t["name"] in expected
+                or (t.get("sub") in expected)
+                or (sub_names.get(t.get("sub") or "") in expected)
+                or any(
+                    w in t["name"] or t["name"] in w
+                    or (t.get("sub") and w == t["sub"])
+                    or (sub_names.get(t.get("sub") or "") and (w in sub_names[t["sub"]] or sub_names[t["sub"]] in w))
+                    for w in expected if w
+                )
+                for t in top5
+            )
             top5_total += 1
             top5_hits += int(hit)
             top5_detail.append({"say": q, "want": expected, "top5": [f"{t['id']}:{t['name']}" for t in top5], "hit": hit})
@@ -2136,6 +2414,8 @@ def scan(root: Path, work: Path, target: str, *, kind: str = "", field_id: str =
         raise LookError("UNKNOWN_KIND", f"无法识别交付格式，请通过 --kind 指定（可选：{', '.join(KINDS)}）")
     if k == "research":
         return scan_research(root, folder, field_id=field_id, task_id=task_hint)
+    if k == "terms":
+        return scan_terms(root, folder, field_id=field_id, task_id=task_hint)
     if k == "classify":
         return scan_classify(root, folder, field_id=field_id, task_id=task_hint)
     if k == "blind":
@@ -2157,6 +2437,8 @@ def accept(root: Path, work: Path, target: str, *, kind: str = "", field_id: str
         raise LookError("UNKNOWN_KIND", f"无法识别交付格式，请通过 --kind 指定（可选：{', '.join(KINDS)}）")
     if k == "research":
         return import_research(root, folder, field_id=field_id, task_id=task_hint)
+    if k == "terms":
+        return import_terms(root, folder, field_id=field_id, task_id=task_hint)
     if k == "classify":
         return import_classify(root, folder, field_id=field_id, task_id=task_hint)
     if k == "blind":

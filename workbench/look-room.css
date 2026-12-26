@@ -297,3 +297,16 @@ button.wk-go:hover { background: #111114; }
 .lk2-cut-pin { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--lk2-ink); opacity: .55; pointer-events: none; }
 .lk2-cut-pin.is-on { background: var(--lk2-red); opacity: 1; width: 2.5px; }
 .lk2-cut-jumps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+/* M2：多领域词条页维度标签、大白话、参数与提示词 */
+.at-dims { display: flex; flex-wrap: wrap; gap: 6px 10px; list-style: none; margin: 12px 0 0; padding: 0; }
+.at-dims li { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--bg-subtle); font-size: 12.5px; }
+.at-dims span { color: var(--ink-secondary); }
+.at-plain { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-secondary); }
+.at-plain b { color: var(--ink-primary); font-weight: 500; }
+.at-extra { margin-top: 20px; }
+.at-param-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.at-param-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border-radius: 6px; background: var(--bg-surface); font-size: 13.5px; }
+.at-param-list small { flex: 1 1 100%; color: var(--ink-secondary); font-size: 12.5px; }
+.at-prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.at-prompt p { margin: 8px 0 0; padding: 12px 14px; border-radius: 8px; background: var(--bg-surface); font-size: 13.5px; line-height: 1.65; overflow-wrap: anywhere; }

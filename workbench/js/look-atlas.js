@@ -1,21 +1,36 @@
-/** 图片风格的三种找法：看效果、按特征找、专业分类；以及词条页和组合页。没考据、没图的都照实写。 */
+/** 各领域的新分类入口：领域 01 保持看效果/按特征/专业分类三种找法；其他领域提供专业分类与按维度筛，以及词条页和组合页。 */
 import { looks, esc } from "./look-api.js";
-import { openApply } from "./look-apply.js";
+import { copy, openApply } from "./look-apply.js";
 import { coverOf } from "./look-media.js";
 import { addRules, hasRule } from "./look-mix.js";
 import { drawWall } from "./look-wall.js";
 
-let store = null;
-/** 词表一次取回，之后在本机筛。 */
-export const atlas = () => (store ||= looks.act("atlas").then((d) => {
-  const byId = Object.fromEntries(d.terms.map((t) => [t.id, t]));
-  d.terms.forEach((t) => { t.toName = byId[t.to]?.name || ""; });
-  return Object.assign(d, { byId, sub: Object.fromEntries(d.subs.map((s) => [s.id, s])), group: Object.fromEntries(d.groups.map((g) => [g.id, g])) });
-}).catch((e) => { store = null; throw e; }));
+const stores = new Map();
+/** 按领域分别取回词表并缓存，之后在本机筛。 */
+export const atlas = (field = "01") => {
+  const fid = String(field || "01");
+  if (!stores.has(fid)) {
+    stores.set(
+      fid,
+      looks.act("atlas", { field: fid }).then((d) => {
+        const byId = Object.fromEntries((d.terms || []).map((t) => [t.id, t]));
+        (d.terms || []).forEach((t) => { t.toName = byId[t.to]?.name || ""; });
+        return Object.assign(d, {
+          field: d.field || fid,
+          byId,
+          sub: Object.fromEntries((d.subs || []).map((s) => [s.id, s])),
+          group: Object.fromEntries((d.groups || []).map((g) => [g.id, g])),
+        });
+      }).catch((e) => { stores.delete(fid); throw e; })
+    );
+  }
+  return stores.get(fid);
+};
 
 export const TABS = [["effect", "看效果"], ["feel", "按特征找"], ["terms", "专业分类"]];
 const live = (t) => !["alias", "moved"].includes(t.state);
-const pics = (v, t) => t.links.filter((l) => v.names[l.id] && coverOf(v.data, v.names[l.id]).poster);
+const asList = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+const pics = (v, t) => (t.links || []).filter((l) => v.names[l.id] && coverOf(v.data, v.names[l.id]).poster);
 const refOf = (t) => `${t.id}@${t.rev || 1}`;
 const line = (t) => t.say || "待考据";
 
@@ -32,25 +47,41 @@ function drawTerms(host, v, rows) {
   return stop;
 }
 
+const tabsOf = (fid, d) => (fid === "01"
+  ? TABS
+  : [...(d.combos?.length ? [["effect", "看效果"]] : []), ["terms", "专业分类"], ["dims", "按维度筛"]]);
+
 export async function drawAtlas(host, v, m, sync) {
-  const d = await atlas(), tab = TABS.some(([k]) => k === m.v) ? m.v : "effect";
+  const fid = m.g || "01", d = await atlas(fid);
   if (!host.isConnected) return () => {};
-  const s = d.status;
-  host.innerHTML = `<div class="lk-doors at-tabs" role="group" aria-label="怎么找图片风格">${TABS.map(([k, n]) => `<button type="button" data-at="${k}" aria-pressed="${tab === k}">${n}</button>`).join("")}</div><div class="at-body"></div>
-    <p class="lk-gap">共 ${s.total} 个词，已考据 ${s.studied} 个，${s.pictures.demo} 个有示范图。<button type="button" class="lk-link" data-v="works">原来的 26 种做法和作品</button></p>`;
+  const list = tabsOf(fid, d), fallback = fid === "01" ? "effect" : "terms";
+  const tab = list.some(([k]) => k === m.v) ? m.v : fallback, s = d.status;
+  const foot = fid === "01"
+    ? `共 ${s.total} 个词，已考据 ${s.studied} 个，${s.pictures.demo} 个有示范图。<button type="button" class="lk-link" data-v="works">原来的 26 种做法和作品</button>`
+    : `共 ${s.total} 个词，分 ${d.groups.length} 个大类 ${d.subs.length} 个小类。<button type="button" class="lk-link" data-v="works">原来的做法和作品</button>`;
+  host.innerHTML = `<div class="lk-doors at-tabs" role="group" aria-label="怎么找${esc(d.name || "图片风格")}">${list.map(([k, n]) => `<button type="button" data-at="${k}" aria-pressed="${tab === k}">${n}</button>`).join("")}</div><div class="at-body"></div>
+    <p class="lk-gap">${foot}</p>`;
   const box = host.querySelector(".at-body"), halts = [];
   const go = (p, focus) => { halts.splice(0).forEach((f) => f()); Object.assign(m, p, { shown: 0 }); sync(); drawAtlas(host, v, m, sync).then((f) => { v.atlasStop = f; host.querySelector(focus)?.focus({ preventScroll: true }); }); };
   host.onclick = (e) => {
     const b = e.target.closest("button"), x = b?.dataset || {};
     if (x.at) { e.stopPropagation(); go({ v: x.at, s: "", w: "" }, `[data-at="${x.at}"]`); }
     else if ("sub" in x) { e.stopPropagation(); go({ s: x.sub }, x.sub ? `[data-sub="${x.sub}"]` : "[data-sub]"); }
-    else if (x.pickfeel) { e.stopPropagation(); const [k] = x.pickfeel.split(":"), now = m.w.split(",").filter(Boolean); go({ w: (now.includes(x.pickfeel) ? now.filter((y) => y !== x.pickfeel) : [...now.filter((y) => y.split(":")[0] !== k), x.pickfeel]).join(",") }, `[data-pickfeel="${x.pickfeel}"]`); }
+    else if (x.pickfeel) { e.stopPropagation(); const [k] = x.pickfeel.split(":"), now = m.w.split(",").filter(Boolean); go({ w: (now.includes(x.pickfeel) ? now.filter((y) => y !== x.pickfeel) : [...now.filter((y) => y.split(":")[0] !== k), x.pickfeel]).join(",") }, `[data-pickfeel="${CSS.escape(x.pickfeel)}"]`); }
     else if ("nofeel" in x) { e.stopPropagation(); go({ w: "" }, "[data-pickfeel]"); }
     else if ("mixfeel" in x) { e.stopPropagation(); addRules(chosen(d, m.w).map((c) => ({ ref: c.ref, name: `${c.dim}：${c.name}` }))); v.ctx.toast("这几项特征已加入组合"); }
+    else if (x.pickdim) {
+      e.stopPropagation();
+      const at = x.pickdim.indexOf(":"), k = at > 0 ? x.pickdim.slice(0, at) : "", now = m.w.split(",").filter(Boolean);
+      const one = Boolean(d.axes?.[k]?.one);
+      const next = now.includes(x.pickdim) ? now.filter((y) => y !== x.pickdim) : [...(one ? now.filter((y) => y.slice(0, y.indexOf(":")) !== k) : now), x.pickdim];
+      go({ w: next.join(",") }, `[data-pickdim="${CSS.escape(x.pickdim)}"]`);
+    } else if ("nodim" in x) { e.stopPropagation(); go({ w: "" }, "[data-pickdim]"); }
   };
   if (tab === "effect") effect(box, v, d, halts);
   if (tab === "feel") feel(box, v, d, m, halts);
   if (tab === "terms") terms(box, v, d, m, halts);
+  if (tab === "dims") dims(box, v, d, m, halts);
   return () => halts.splice(0).forEach((f) => f());
 }
 
@@ -82,6 +113,34 @@ function feel(box, v, d, m, halts) {
   halts.push(drawWall(wall, rows.map(([i]) => i), (i, span) => { const t = by[i], a = v.names[i]; return shot(v, t ? `data-term="${t.id}"` : `data-open="${i}"`, t?.name || a.name, t?.say || a.line, i, false, span); }, {}));
 }
 
+/** 按领域自身维度筛选词条：单选轴互斥，多选轴同维取并集、跨维取交集。 */
+function dims(box, v, d, m, halts) {
+  const pool = d.terms.filter(live), axes = Object.entries(d.axes || {});
+  const picked = new Map();
+  m.w.split(",").filter(Boolean).forEach((x) => {
+    const i = x.indexOf(":"), k = i > 0 ? x.slice(0, i) : "", val = i > 0 ? x.slice(i + 1) : "";
+    if (k && val && d.axes?.[k]) (picked.get(k) || picked.set(k, []).get(k)).push(val);
+  });
+  const hit = (skip) => pool.filter((t) => {
+    for (const [k, want] of picked) {
+      if (k === skip) continue;
+      const have = asList(t.dimValues?.[k]);
+      if (!have.some((x) => want.includes(x))) return false;
+    }
+    return true;
+  });
+  const rows = hit(""), groups = axes.map(([k, ax]) => {
+    const vals = ax.values?.length ? ax.values : [...new Set(pool.flatMap((t) => asList(t.dimValues?.[k])))];
+    const base = hit(k), sel = picked.get(k) || [];
+    const chips = vals.map((val) => [val, base.filter((t) => asList(t.dimValues?.[k]).includes(val)).length, sel.includes(val)]).filter(([, n, on]) => n || on);
+    return chips.length ? `<div role="group" aria-label="${esc(ax.name)}" title="${esc(ax.ask || "")}"><span aria-hidden="true">${esc(ax.name)}</span>${chips.map(([val, n, on]) => `<button type="button" data-pickdim="${esc(k)}:${esc(val)}" aria-pressed="${on}" title="${esc(ax.ask || "")}">${esc(val)} <small>${n}</small></button>`).join("")}</div>` : "";
+  }).filter(Boolean).join("");
+  box.innerHTML = `<div class="lk-feel">${groups}<p role="status">共 ${rows.length} 个词${picked.size ? `<button type="button" class="lk-link" data-nodim>清空</button>` : ""}</p></div><div class="at-hits"></div>`;
+  const host = box.querySelector(".at-hits");
+  if (!rows.length) { host.innerHTML = `<div class="lk-none"><p>这几个条件加起来没有词条，去掉一项试试。</p><button type="button" class="btn" data-nodim>清空</button></div>`; return; }
+  halts.push(drawTerms(host, v, rows));
+}
+
 function terms(box, v, d, m, halts) {
   const at = m.s, g = d.group[at[0]], inSub = (t, s) => t.sub === s || t.also?.includes(s), count = (s) => d.terms.filter((t) => live(t) && inSub(t, s)).length;
   if (!g) {
@@ -103,36 +162,69 @@ function terms(box, v, d, m, halts) {
 export const termHits = (rows) => (rows?.length ? `<h2 class="lk-sideh">专业词条</h2><ul class="at-words">${rows.slice(0, 6).map((t) => `<li><button type="button" data-term="${t.id}"><b>${esc(t.name)}</b>${t.say ? `<span>${esc(t.say)}</span>` : ""}<small>${esc(t.axis)}${t.via ? `，也叫${esc(t.via)}` : ""}${t.say ? "" : "，待考据"}</small></button></li>`).join("")}</ul>` : "");
 
 const lost = (v, text) => { v.body.innerHTML = `<div class="lk-none"><p>${text}</p><button type="button" class="btn" data-a="back">返回</button></div>`; v.body.onclick = (e) => e.target.dataset.a && v.env.go({}); };
-const toField = (v, p) => { Object.assign(v.memory, { d: "craft", g: v.data.taxonomy.fields?.find((f) => f.atlas)?.id || "", l: "", q: "", s: "", w: "", v: "terms", ...p }); v.env.go({}); };
+const toField = (v, field, p) => { Object.assign(v.memory, { d: "craft", g: field || "01", l: "", q: "", s: "", w: "", v: "terms", ...p }); v.env.go({}); };
 const choose = (v, rows, name) => { addRules(rows); v.env.onChoose ? v.env.onChoose(name) : openApply(v); };
 
-/** 词条页：画面、一句话、怎么认、和谁混，然后拿走。 */
+async function resolveTermAtlas(id) {
+  for (const p of stores.values()) {
+    try { const cand = await p; if (cand?.byId?.[id]) return cand; } catch { /* 忽略已失败缓存 */ }
+  }
+  let peek = null;
+  try { peek = await looks.act("atlas", { id }); } catch { return null; }
+  if (!peek) return null;
+  return atlas(peek.field || "01");
+}
+
+/** 词条页：画面、一句话、怎么认、和谁混，然后拿走。兼容领域 01 与多领域扩展字段。 */
 export async function termView(v, id) {
-  const d = await atlas(), t = d.byId[id], { body, ctx, env } = v;
+  const { body, ctx, env } = v;
+  const d = await resolveTermAtlas(id);
   if (!body.isConnected) return;
+  const t = d?.byId?.[id];
   if (!t) return lost(v, `没有词条 ${esc(id)}。`);
-  const s = d.sub[t.sub], use = d.byId[t.to] && t.state === "alias" ? d.byId[t.to] : t, have = pics(v, use), demo = have.filter((l) => l.role === "demo"), ax = d.axes[t.axis], ref = refOf(use);
+  const fid = d.field || "01", s = d.sub[t.sub], g = s && d.group[s.id[0]];
+  const use = d.byId[t.to] && t.state === "alias" ? d.byId[t.to] : t, have = pics(v, use), demo = have.filter((l) => l.role === "demo"), ax = d.axes?.[t.axis], ref = refOf(use);
   const dest = v.data.taxonomy.fields?.find((f) => f.id === t.dest)?.name || "", hero = have[0];
   const gone = t.state === "moved" ? `这个词归在「${esc(dest)}」，不是一种画面风格。${esc(t.why)}。` : t.state === "alias" ? `就是「${esc(use.name)}」的另一个叫法。${esc(t.why)}。` : "";
+  const dimEntries = Object.entries(t.dimValues || {}).filter(([, val]) => asList(val).length);
+  const nearHtml = t.near?.length ? t.near.map((n) => {
+    const label = n.id && d.byId[n.id] ? `<button type="button" class="lk-link" data-term="${n.id}">${esc(d.byId[n.id].name)}</button>` : `<strong>${esc(n.name || n.id || "")}</strong>`;
+    return `<div><dt>别和它混</dt><dd>${label}　${esc(n.diff)}</dd></div>`;
+  }).join("") : "";
+  const factsHtml = [
+    t.when ? `<div><dt>什么时候用</dt><dd>${esc(t.when)}</dd></div>` : "",
+    t.avoid ? `<div><dt>什么时候别用</dt><dd>${esc(t.avoid)}</dd></div>` : "",
+    nearHtml,
+  ].filter(Boolean).join("");
+  const paramsHtml = t.params?.length ? `<section class="at-extra"><h2 class="lk-sideh">可调参数</h2><ul class="at-param-list">${t.params.map((p) => {
+    const name = p["名称"] || p.name || "", range = p["范围"] || p.range || "", eff = p["调了会怎样"] || p.effect || "";
+    return `<li><b>${esc(name)}</b>${range ? `<span class="mono">${esc(range)}</span>` : ""}${eff ? `<small>${esc(eff)}</small>` : ""}</li>`;
+  }).join("")}</ul></section>` : "";
+  const promptHtml = t.prompt ? `<section class="at-extra at-prompt"><div class="at-prompt-head"><h2 class="lk-sideh">通用提示词</h2><button type="button" class="btn btn-sm" data-a="copyprompt">复制提示词</button></div><p>${esc(t.prompt)}</p></section>` : "";
+
   body.innerHTML = `<article class="lk-page lk-entry at-page"><button type="button" class="lk-back" data-a="back">← 返回</button>
     <div class="at-head${hero ? "" : " at-bare"}">${hero ? `<div class="at-hero">` : ""}${hero ? `<button type="button" class="at-pic" data-open="${hero.id}" aria-label="打开作品 ${esc(v.names[hero.id].name)}"><img src="${coverOf(v.data, v.names[hero.id]).poster}" alt="${esc(v.names[hero.id].name)}"></button><p class="lk-fine">${demo.length ? "" : "相近参考："}${esc(hero.note)}</p></div>` : ""}
-      <div><p class="lk-id"><button type="button" class="lk-link" data-sub="${s.id}">${esc(d.group[s.id[0]].name)}，${esc(s.name)}</button></p>
+      <div>${s && g ? `<p class="lk-id"><button type="button" class="lk-link" data-sub="${s.id}">${esc(g.name)}，${esc(s.name)}</button></p>` : ""}
         <h1 tabindex="-1">${esc(t.name)}</h1>${t.en ? `<p class="at-en" lang="en">${esc(t.en)}</p>` : ""}
-        <p class="lk-line">${gone || (t.say ? esc(t.say) : `还没有考据，目前只有名称和暂定的归类（${esc(ax.name)}）。`)}</p>
+        <p class="lk-line">${gone || (t.say ? esc(t.say) : `还没有考据，目前只有名称和暂定的归类（${esc(ax?.name || t.axis || "")}）。`)}</p>
+        ${dimEntries.length ? `<ul class="at-dims" aria-label="维度取值">${dimEntries.map(([k, val]) => `<li><span>${esc(d.axes?.[k]?.name || k)}</span><b>${esc(asList(val).join("、"))}</b></li>`).join("")}</ul>` : ""}
+        ${t.plain?.length ? `<p class="at-plain"><b>常被说成：</b>${t.plain.map(esc).join(" / ")}</p>` : ""}
         ${hero || t.state === "moved" ? "" : `<p class="at-nopic">待补图</p>`}${t.signs ? `<ul class="at-signs">${t.signs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${t.state === "variant" ? `<p>属于 <button type="button" class="lk-link" data-term="${t.to}">${esc(t.toName)}</button>。${esc(t.why)}。</p>` : ""}${t.state === "doubt" ? `<p>证据不足：${esc(t.why)}。</p>` : ""}
-        ${t.near?.length ? `<dl class="lk-facts">${t.near.map((n) => `<div><dt>别和它混</dt><dd><button type="button" class="lk-link" data-term="${n.id}">${esc(d.byId[n.id].name)}</button>　${esc(n.diff)}</dd></div>`).join("")}</dl>` : ""}
+        ${factsHtml ? `<dl class="lk-facts">${factsHtml}</dl>` : ""}
         ${t.state === "alias" ? `<div class="lk-acts lk-acts2"><button type="button" class="btn btn-primary" data-term="${use.id}">看「${esc(use.name)}」</button></div>` : t.state === "moved" ? "" : `<div class="lk-acts lk-acts2"><button type="button" class="btn btn-primary" data-a="mix">${hasRule(ref) ? "已在组合里" : "加入组合"}</button><button type="button" class="btn" data-a="use">应用到作品</button></div>`}
+        ${paramsHtml}${promptHtml}
         ${t.sources || t.from ? `<details class="at-src"><summary>来历和来源</summary>${t.from ? `<p>${esc(t.from)}</p>` : ""}<ul>${(t.sources || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><br>${esc(x.says)}</li>`).join("")}</ul></details>` : ""}</div></div>
     ${have.length > 1 ? `<section><h2 class="lk-sideh">更多画面</h2><ul class="lk-wall lk-cards-grid">${have.slice(1).map((l) => shot(v, `data-open="${l.id}"`, v.names[l.id].name, l.note, l.id, l.role === "near", 4)).join("")}</ul></section>` : ""}
-    ${(() => { const mine = d.combos.filter((c) => c.parts.some((p) => p.id === use.id) && v.names[c.asset]); return mine.length ? `<section><h2 class="lk-sideh">用到它的完整效果</h2><ul class="lk-wall lk-cards-grid">${mine.map((c) => shot(v, `data-combo="${c.id}"`, c.name, c.say, c.asset, c.role !== "demo", 4)).join("")}</ul></section>` : ""; })()}</article>`;
+    ${(() => { const mine = (d.combos || []).filter((c) => c.parts.some((p) => p.id === use.id) && v.names[c.asset]); return mine.length ? `<section><h2 class="lk-sideh">用到它的完整效果</h2><ul class="lk-wall lk-cards-grid">${mine.map((c) => shot(v, `data-combo="${c.id}"`, c.name, c.say, c.asset, c.role !== "demo", 4)).join("")}</ul></section>` : ""; })()}</article>`;
   body.onclick = (e) => {
     const b = e.target.closest("button"), x = b?.dataset || {};
     if (x.open) env.go({ id: x.open });
     else if (x.term) env.go({ term: x.term });
     else if (x.combo) env.go({ combo: x.combo });
-    else if (x.sub) toField(v, { s: x.sub });
+    else if (x.sub) toField(v, fid, { s: x.sub });
     else if (x.a === "back") env.go({});
+    else if (x.a === "copyprompt" && t.prompt) copy(ctx, t.prompt, `已复制「${t.name}」的通用提示词`);
     else if (x.a === "mix") { addRules([{ ref, name: use.name }]); b.textContent = "已在组合里"; ctx.toast(`「${use.name}」已加入组合`); }
     else if (x.a === "use") choose(v, [{ ref, name: use.name }], use.name);
   };
@@ -140,7 +232,7 @@ export async function termView(v, id) {
 
 /** 组合页：一个完整效果拆成几项，每项都能换掉或去掉，再用到作品里。 */
 export async function comboView(v, id) {
-  const d = await atlas(), c = d.combos.find((x) => x.id === id), { body, env, ctx } = v;
+  const d = await atlas("01"), c = d.combos.find((x) => x.id === id), { body, env, ctx } = v;
   if (!body.isConnected) return;
   if (!c) return lost(v, "没有这个组合。");
   const seen = (p) => p.axis.startsWith("see-");

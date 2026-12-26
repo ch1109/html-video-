@@ -290,8 +290,28 @@ const suites = {
     const now2 = await state(); ok("真的写进作品", JSON.stringify(now2.selection).includes(id("厚涂油画")), JSON.stringify(now2).slice(0, 200));
     await call(`/api/projects/${pid}/look/undo`, { baseRevision: now2.revision });
     ok("能撤销回原样", JSON.stringify((await state()).selection) === before);
+    // M2 多领域：转场（09）与选题脚本叙事（18）
+    await p.goto(`${base}/#looks?d=craft`); await p.waitForSelector('.lk-dir h2 [data-g="09"]');
+    await p.tap('.lk-dir h2 [data-g="09"]'); await p.until(() => document.querySelectorAll(".at-dir section").length === 6);
+    ok("领域 09 转场 6 大类 16 小类", (await shown(".at-dir section")) === 6 && (await shown(".at-dir section > button")) === 16);
+    await p.tap('[data-at="dims"]'); await p.until(() => document.querySelectorAll("[data-pickdim]").length > 0 && document.querySelectorAll(".at-words li").length === 16);
+    const dim0 = await p.$eval("[data-pickdim]", (n) => n.dataset.pickdim);
+    await p.tap(`[data-pickdim="${dim0}"]`);
+    ok("领域 09 按维度筛有效", await p.until(() => { const n = document.querySelectorAll(".at-words li").length; return n > 0 && n < 16; }));
+    await p.tap("[data-nodim]"); ok("领域 09 清空维度恢复全部", await p.until(() => document.querySelectorAll(".at-words li").length === 16));
+    const t09 = await p.$eval(".at-words [data-term]", (n) => n.dataset.term);
+    await p.tap(`.at-words [data-term="${t09}"]`); await p.waitForSelector(".at-signs");
+    ok("领域 09 锚点词页展示特征与维度提示词", await p.evaluate(() => document.querySelectorAll(".at-signs li").length >= 3 && document.querySelectorAll(".at-dims li").length >= 1 && Boolean(document.querySelector(".at-prompt"))));
+    await p.tap("[data-a=back]"); ok("从领域 09 词条页返回仍在领域 09", await p.until(() => /g=09/.test(location.hash) && document.querySelectorAll(".at-words li").length === 16));
+    await p.goto(`${base}/#looks?d=craft`); await p.waitForSelector('.lk-dir h2 [data-g="18"]');
+    await p.tap('.lk-dir h2 [data-g="18"]'); await p.until(() => document.querySelectorAll(".at-dir section").length === 6);
+    ok("领域 18 叙事 6 大类 14 小类", (await shown(".at-dir section")) === 6 && (await shown(".at-dir section > button")) === 14);
+    await p.tap('.at-dir [data-sub="A01"]'); await p.until(() => document.querySelectorAll(".at-words [data-term]").length > 0);
+    const t18 = await p.$eval(".at-words [data-term]", (n) => n.dataset.term);
+    await p.tap(`.at-words [data-term="${t18}"]`); await p.waitForSelector(".at-signs");
+    ok("领域 18 锚点词页正常渲染", await p.evaluate(() => document.querySelectorAll(".at-signs li").length >= 3 && document.querySelectorAll(".at-dims li").length >= 1));
     ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
-    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["d=craft", "d=craft&g=01", "d=craft&g=01&v=feel", "d=craft&g=01&v=terms&s=B", `term=${id("清线风格")}`, "combo=CB01"]) {
+    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["d=craft", "d=craft&g=01", "d=craft&g=01&v=feel", "d=craft&g=01&v=terms&s=B", "d=craft&g=09", "d=craft&g=09&v=dims", "d=craft&g=18", `term=${id("清线风格")}`, "combo=CB01"]) {
       const q = await open(`#looks?${x}`, w, h); await wait(500);
       ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.querySelector(".lk").scrollWidth <= document.querySelector(".lk").clientWidth + 1)); await q.close();
     }

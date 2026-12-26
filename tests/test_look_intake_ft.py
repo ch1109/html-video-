@@ -634,3 +634,100 @@ def test_cli_forward_via_look_intake(env, capsys):
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
     assert out["ok"] and out["kind"] == "research"
+
+
+# ---------------------------------------------------------------- 8. Fxx-2 补全核心词条（terms）
+
+def _valid_terms_doc() -> dict:
+    return {
+        "任务": "F09-2",
+        "领域": "转场",
+        "词条": [
+            {
+                "名称": "时钟扇形划像",
+                "英文名": "Clock Wipe",
+                "别名": ["表盘划像"],
+                "大白话说法": ["像钟表指针扫一圈露出新画面"],
+                "结论": "独立",
+                "归到": "",
+                "理由": "",
+                "小类": "B02",
+                "维度取值": {"连接线索": "方向", "切换方式": "遮罩", "素材条件": "运动一致"},
+                "一句话": "一条半径线绕画心作三百六十度旋转扫过整屏逐步露出下镜",
+                "可辨认的特征": [
+                    "可见一条固定在画心的旋转指针边界线",
+                    "边界线顺时针或逆时针扫满一圈完成切换",
+                    "前后两幅画面原地静止不发生整体平移",
+                ],
+                "容易混": [{"词": "线性划像", "差在哪": "时钟扇形划像边界绕中心旋转扫出扇形，线性划像是直线平行推进"}],
+                "什么时候用": "复古节目计时感或明确交代时间流转",
+                "什么时候别用": "追求隐形纪实的写实剧情段落",
+                "可以调的": [{"名称": "起始角度与旋转方向", "范围": "0到360度顺逆时针", "调了会怎样": "改变扫入起点位置"}],
+                "通用提示词": "以【画面中心】为圆心生成旋转指针边界，沿【旋转方向】在【时长秒数】内扫满一圈把【前段画面】替换为【后段画面】",
+                "来源": [
+                    {"标题": "Blender Wipe Manual", "链接": "https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/transitions/wipe.html", "它怎么说": "说明时钟划像以角度阈值绕中心扇形擦除旧条带"},
+                    {"标题": "Wikipedia Wipe", "链接": "https://en.wikipedia.org/wiki/Wipe_(transition)", "它怎么说": "把时钟划像归为按旋转射线替换前镜的经典几何划像"},
+                ],
+            },
+            {
+                "名称": "扇面扫屏",
+                "大白话说法": ["指针转圈切画面"],
+                "结论": "别名",
+                "归到": "时钟扇形划像",
+                "理由": "只是时钟扇形划像的口语别名，画面机理完全相同",
+                "小类": "B02",
+                "维度取值": {"连接线索": "方向"},
+                "来源": [
+                    {"标题": "Wikipedia Wipe", "链接": "https://en.wikipedia.org/wiki/Wipe_(transition)", "它怎么说": "词条指出旋转扇面擦除即时钟划像"},
+                ],
+            },
+        ],
+        "没做到的": "",
+    }
+
+
+def test_terms_scan_import_idempotent_rollback_and_bad_cases(env):
+    repo, work = env
+    existing = next(iter(lib.all_ids(repo)))
+    _write_research_dir(work, _valid_research_data(existing))
+    ft.accept(repo, work, "F09-1")
+    before_bytes = (repo / "library/atlas/09.json").read_bytes()
+
+    d = work / "任务/F09_转场/2/交付"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "词条.json").write_text(json.dumps(_valid_terms_doc(), ensure_ascii=False, indent=2), "utf-8")
+    (d / "完成.txt").write_text("F09-2 完成", "utf-8")
+
+    assert ft.infer_kind(d, "F09-2") == "terms"
+    res = ft.scan(repo, work, "F09-2")
+    assert res["ok"], res["bad"]
+
+    # 正常导入追加 2 词且保留原 12 锚点词
+    im1 = ft.accept(repo, work, "F09-2")
+    assert im1["done"] and not im1["same"] and im1["added"] == 2
+    doc = json.loads((repo / "library/atlas/09.json").read_text("utf-8"))
+    assert len(doc["terms"]) == 14
+    added_own = next(t for t in doc["terms"] if t["name"] == "时钟扇形划像")
+    added_alias = next(t for t in doc["terms"] if t["name"] == "扇面扫屏")
+    assert added_own["state"] == "own" and added_alias["state"] == "alias" and added_alias["to"] == added_own["id"]
+
+    # 重复导入完全幂等
+    im2 = ft.accept(repo, work, "F09-2")
+    assert im2["done"] and im2["same"]
+
+    # 撤回后完全恢复到 F09-1 导入态
+    assert ft.rollback(repo, "F09-2")[0]["done"]
+    assert (repo / "library/atlas/09.json").read_bytes() == before_bytes
+
+    # 坏样例：非法小类、重名、少域名、少变量全部拦下
+    for mutator, expect in [
+        (lambda x: x["词条"][0].update(小类="Z99"), "不在领域 09 已确认小类中"),
+        (lambda x: x["词条"][0].update(名称="水平甩镜"), "已有词表重名"),
+        (lambda x: x["词条"][0].update(来源=[{"标题": "单源", "链接": "https://only.org/a", "它怎么说": "只有一个来源网站说明"}]), "至少需要 2 个不同网站"),
+        (lambda x: x["词条"][0].update(通用提示词="只有一个【主体】变量的提示词"), "至少需要 2 个【变量】"),
+    ]:
+        bad_doc = copy.deepcopy(_valid_terms_doc())
+        mutator(bad_doc)
+        (d / "词条.json").write_text(json.dumps(bad_doc, ensure_ascii=False), "utf-8")
+        rb = ft.scan(repo, work, "F09-2")
+        assert not rb["ok"] and expect in "；".join(rb["bad"]), rb["bad"]

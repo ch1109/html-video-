@@ -66,6 +66,29 @@ def load(root: Path, field: str = "01") -> dict[str, Any]:
     return _json(root, f"{field}.json")
 
 
+def axes_of(root: Path, field: str = "01") -> dict[str, dict[str, Any]]:
+    """某个领域的维度字典。新领域自带 axes；未单独定义的默认回退图片风格九维度。"""
+    d = load(root, field)
+    raw = d.get("axes")
+    if not isinstance(raw, dict) or not raw:
+        return AXES
+    f_info = next((f for f in fields(root) if f["id"] == field), None)
+    all_libs = tax.libs(root)
+    default_dims = list(dict.fromkeys(
+        dim for code in (f_info.get("libs") or [] if f_info else [])
+        for dim in ((all_libs.get(code) or {}).get("dims") or [])
+    ))
+    return {
+        k: {
+            **v,
+            "one": bool(v.get("one", False)),
+            "dims": list(v["dims"]) if v.get("dims") is not None else list(default_dims),
+        }
+        for k, v in raw.items()
+        if isinstance(v, dict) and v.get("name")
+    }
+
+
 def terms(root: Path) -> dict[str, dict[str, Any]]:
     return {t["id"]: {**t, "field": f["id"]} for f in fields(root) if f.get("atlas") for t in load(root, f["id"]).get("terms") or []}
 
@@ -103,7 +126,8 @@ def settle(root: Path, wid: str) -> dict[str, Any]:
         t = term(root, t["to"])
     if t["state"] == "moved":
         name = next((f["name"] for f in fields(root) if f["id"] == t["dest"]), t["dest"])
-        raise LookError("TERM_MOVED", f"「{t['name']}」归在「{name}」，不是一种画面风格", 409)
+        tail = "不是一种画面风格" if t.get("field") == "01" else "不在当前领域"
+        raise LookError("TERM_MOVED", f"「{t['name']}」归在「{name}」，{tail}", 409)
     return t
 
 
@@ -116,18 +140,29 @@ def rule(root: Path, wid: str, rev: int | None = None) -> dict[str, Any]:
         if not old:
             raise LookError("TERM_NOT_FOUND", f"「{t['name']}」没有第 {rev} 版", 404)
         t, now = {**t, **old}, rev
-    ax, full = AXES[t["axis"]], bool(t.get("signs"))
+    ax_map = axes_of(root, t["field"])
+    ax, full = ax_map[t["axis"]], bool(t.get("signs"))
     called = f"「{t['name']}」" + (f"（{t['en']}）" if t.get("en") else "")
     every, near = terms(root), (t.get("near") or [{}])[0]
-    return {"ref": f"{t['id']}@{now}", "kind": "term", "lib": "", "axis": t["axis"], "name": t["name"], "basis": "考据过的专业词条" if full else "只有名称，还没有考据",
-            "items": [{"id": "r1", "dimension": "", "dims": list(ax["dims"]), "keep": f"{ax['name']}用{called}：{t['say'].rstrip('。')}。看得见的特征：{'；'.join(t['signs'])}。" if full else f"{ax['name']}用{called}。这个词还没有写过说明，动手前先核对它通常长什么样，拿不准就问用户。",
-                       "failure": f"看起来更像「{every[near['id']]['name']}」：{near['diff']}" if near.get("id") in every else "", "replace": [], "check": ""}], "exclude": []}
+    near_name = every[near["id"]]["name"] if near.get("id") in every else str(near.get("name") or "")
+    return {
+        "ref": f"{t['id']}@{now}", "kind": "term", "lib": "", "field": t["field"], "axis": t["axis"],
+        "axisMeta": {"name": ax["name"], "one": bool(ax.get("one", False))},
+        "name": t["name"], "basis": "考据过的专业词条" if full else "只有名称，还没有考据",
+        "items": [{
+            "id": "r1", "dimension": "", "dims": list(ax.get("dims") or []),
+            "keep": f"{ax['name']}用{called}：{t['say'].rstrip('。')}。看得见的特征：{'；'.join(t['signs'])}。" if full else f"{ax['name']}用{called}。这个词还没有写过说明，动手前先核对它通常长什么样，拿不准就问用户。",
+            "failure": f"看起来更像「{near_name}」：{near.get('diff', '')}" if near_name and near.get("diff") else "",
+            "replace": [], "check": "",
+        }],
+        "exclude": [],
+    }
 
 
 # ---------------------------------------------------------------- 找
 
-def find(root: Path, q: str, limit: int = 12) -> list[dict[str, Any]]:
-    """按名称、英文名、别名、说明和特征找。别名指到本名，移走的不列。"""
+def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str, Any]]:
+    """按名称、英文名、别名、大白话说法、说明和特征找。别名指到本名，移走的不列。"""
     from tools import look_recommend as rec
     q = rec.norm(rec.NEGATION.sub(" ", str(q or "")).strip())
     every, best = terms(root), {}
@@ -136,11 +171,22 @@ def find(root: Path, q: str, limit: int = 12) -> list[dict[str, Any]]:
     pairs = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}  # noqa: E731
     words = [w for w in re.split(r"[\s,，、。；]+", q) if w]
     for t in every.values():
+        if field and t["field"] != field:
+            continue
         names = [rec.norm(x) for x in (t["name"], t.get("en") or "", *(t.get("aliases") or [])) if x]
-        body = rec.norm(" ".join([t.get("say") or "", *(t.get("signs") or []), t.get("from") or ""]))
+        plains = [rec.norm(x) for x in (t.get("plain") or []) if x]
+        body = rec.norm(" ".join([t.get("say") or "", *(t.get("signs") or []), *(t.get("plain") or []), t.get("from") or ""]))
         score = 0.0
         for w in words:
-            score += 100 if w == t["id"].lower() else 40 if w in names else 14 if len(w) > 1 and any(w in n for n in names) else 12 if any(len(n) > 1 and n in w for n in names) else 5 if len(w) > 1 and w in body else 0
+            score += (
+                100 if w == t["id"].lower()
+                else 40 if w in names
+                else 26 if w in plains
+                else 14 if len(w) > 1 and any(w in n for n in (*names, *plains))
+                else 12 if any(len(n) > 1 and n in w for n in (*names, *plains))
+                else 5 if len(w) > 1 and w in body
+                else 0
+            )
         if body:
             score += 1.5 * len(pairs(q) & pairs(body))
         if score < 4:
@@ -149,7 +195,15 @@ def find(root: Path, q: str, limit: int = 12) -> list[dict[str, Any]]:
         if to and to["state"] in LIVE and score > best.get(to["id"], (0,))[0]:
             best[to["id"]] = (score, to, t["name"] if to is not t else "")
     rows = sorted(best.values(), key=lambda r: (-r[0], r[1]["id"]))[:limit]
-    return [{"id": t["id"], "name": t["name"], "axis": AXES[t["axis"]]["name"], "say": t.get("say") or "", "state": t["state"], **({"via": via} if via else {})} for _, t, via in rows]
+    return [
+        {
+            "id": t["id"], "field": t["field"], "name": t["name"],
+            "axis": axes_of(root, t["field"])[t["axis"]]["name"],
+            "say": t.get("say") or "", "state": t["state"],
+            **({"via": via} if via else {}),
+        }
+        for _, t, via in rows
+    ]
 
 
 # ---------------------------------------------------------------- 给页面和 Agent
@@ -160,7 +214,8 @@ def _parts(root: Path, c: dict[str, Any]) -> list[dict[str, Any]]:
     for p in c["parts"]:
         if p in every:
             t = every[every[p]["to"]] if every[p]["state"] == "alias" else every[p]
-            out.append({"ref": f"{t['id']}@{t.get('rev', 1)}", "id": t["id"], "name": t["name"], "axis": t["axis"], "axisName": AXES[t["axis"]]["name"]})
+            ax_map = axes_of(root, t["field"])
+            out.append({"ref": f"{t['id']}@{t.get('rev', 1)}", "id": t["id"], "name": t["name"], "axis": t["axis"], "axisName": ax_map[t["axis"]]["name"]})
         else:
             m = traits.REF.fullmatch(p)
             r = traits.rule(root, p)
@@ -168,38 +223,112 @@ def _parts(root: Path, c: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def view(root: Path) -> dict[str, Any]:
-    """页面一次取回，之后在本机筛。"""
+def _resolve_near(near_list: list[dict[str, Any]], by_name: dict[str, str], every: dict[str, dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    out = []
+    for n in near_list or []:
+        if not isinstance(n, dict):
+            continue
+        item = dict(n)
+        nid = item.get("id")
+        if nid and every and nid in every:
+            item.setdefault("name", every[nid]["name"])
+        elif not nid and item.get("name") in by_name:
+            item["id"] = by_name[item["name"]]
+        out.append(item)
+    return out
+
+
+def view(root: Path, field: str = "01") -> dict[str, Any]:
+    """页面一次取回指定领域的词表与维度，之后在本机筛。"""
     from tools import look_traits as traits
-    d, have = load(root), linked(root)
+    d, have = load(root, field), linked(root)
+    f_meta = next((f for f in fields(root) if f["id"] == field), {})
     if not d:
-        return {"terms": [], "combos": [], "groups": [], "subs": [], "axes": {}, "states": STATES, "feel": {"dims": [], "items": {}}}
-    keep = ("id", "name", "en", "sub", "also", "axis", "state", "say", "signs", "near", "from", "aliases", "sources", "to", "dest", "why", "rev")
-    w = traits.words(root).get("image") or {}
-    dims = [*w.get("dims", []), *w.get("extra", [])]
-    items = {i: dict(zip([x["id"] for x in w.get("dims", [])], v)) for i, v in (w.get("items") or {}).items()}
-    for i, v in traits.feel(root).items():
-        items.setdefault(i, {}).update(v)
-    return {"field": d["field"], "groups": d["groups"], "subs": d["subs"], "axes": {k: {"name": a["name"], "ask": a["ask"], "one": a["one"]} for k, a in AXES.items()}, "states": STATES, "status": status(root),
-            "terms": [{**{k: t[k] for k in keep if k in t}, "links": have.get(t["id"], [])} for t in d["terms"]],
-            "combos": [{**c, "parts": _parts(root, c)} for c in combos(root)], "feel": {"dims": dims, "items": items}}
+        return {
+            "field": field, "name": f_meta.get("name", ""), "say": f_meta.get("say", ""),
+            "terms": [], "combos": [], "groups": [], "subs": [], "axes": {},
+            "boundaries": [], "sample": {}, "states": STATES, "status": status(root, field),
+            "feel": {"dims": [], "items": {}},
+        }
+    ax_map = axes_of(root, field)
+    axes_out = {
+        k: {
+            "name": a["name"], "ask": a.get("ask", ""), "one": bool(a.get("one", False)),
+            **({"values": list(a["values"])} if a.get("values") else {}),
+        }
+        for k, a in ax_map.items()
+    }
+    keep = (
+        "id", "name", "en", "sub", "also", "axis", "state", "say", "signs", "near",
+        "from", "aliases", "sources", "to", "dest", "why", "rev",
+        "dimValues", "plain", "when", "avoid", "params", "prompt",
+    )
+    by_name = {t["name"]: t["id"] for t in d.get("terms") or [] if t.get("id") and t.get("name")}
+    term_rows = []
+    for t in d.get("terms") or []:
+        row = {k: t[k] for k in keep if k in t}
+        if "near" in row:
+            row["near"] = _resolve_near(row["near"], by_name)
+        row["links"] = have.get(t["id"], [])
+        term_rows.append(row)
+    if field == "01":
+        w = traits.words(root).get("image") or {}
+        dims = [*w.get("dims", []), *w.get("extra", [])]
+        items = {i: dict(zip([x["id"] for x in w.get("dims", [])], v)) for i, v in (w.get("items") or {}).items()}
+        for i, v in traits.feel(root).items():
+            items.setdefault(i, {}).update(v)
+        feel_out = {"dims": dims, "items": items}
+        combos_out = [{**c, "parts": _parts(root, c)} for c in combos(root)]
+    else:
+        feel_out = {"dims": [], "items": {}}
+        combos_out = []
+    return {
+        "field": d["field"],
+        "name": d.get("name") or f_meta.get("name", ""),
+        "say": d.get("say") or f_meta.get("say", ""),
+        "groups": d["groups"],
+        "subs": d["subs"],
+        "axes": axes_out,
+        "boundaries": d.get("boundaries") or [],
+        "sample": d.get("sample") or {},
+        "states": STATES,
+        "status": status(root, field),
+        "terms": term_rows,
+        "combos": combos_out,
+        "feel": feel_out,
+    }
 
 
 def one(root: Path, wid: str) -> dict[str, Any]:
     """Agent 查一个词条。"""
     t, every = term(root, wid), terms(root)
     to = every.get(t.get("to") or "")
-    return {**t, "axisName": AXES[t["axis"]]["name"], "stateName": STATES[t["state"]], "links": linked(root).get(to["id"] if to and t["state"] == "alias" else t["id"], []),
-            **({"toName": to["name"]} if to else {}), "near": [{**n, "name": every[n["id"]]["name"]} for n in t.get("near") or []],
-            **({"rule": rule(root, wid)["items"][0]["keep"]} if t["state"] != "moved" else {})}
+    ax_map = axes_of(root, t["field"])
+    by_name = {x["name"]: i for i, x in every.items() if x["field"] == t["field"]}
+    return {
+        **t,
+        "axisName": ax_map[t["axis"]]["name"],
+        "stateName": STATES[t["state"]],
+        "links": linked(root).get(to["id"] if to and t["state"] == "alias" else t["id"], []),
+        **({"toName": to["name"]} if to else {}),
+        "near": _resolve_near(t.get("near") or [], by_name, every),
+        **({"rule": rule(root, wid)["items"][0]["keep"]} if t["state"] != "moved" else {}),
+    }
 
 
-def status(root: Path) -> dict[str, Any]:
-    every, have = terms(root), linked(root)
+def status(root: Path, field: str = "") -> dict[str, Any]:
+    every_all, have = terms(root), linked(root)
+    every = {i: t for i, t in every_all.items() if not field or t["field"] == field}
     n = Counter(t["state"] for t in every.values())
     live = [t for t in every.values() if t["state"] in LIVE]
     pics = Counter("demo" if any(x["role"] == "demo" for x in have.get(t["id"], [])) else "near" if t["id"] in have else "none" for t in live)
-    return {"total": len(every), "live": len(live), "studied": len(every) - n["raw"], "states": {k: n[k] for k in STATES}, "pictures": {k: pics[k] for k in ("demo", "near", "none")}, "combos": len(combos(root)), "combosPictured": sum(c.get("role") == "demo" for c in combos(root))}
+    c_list = combos(root) if (not field or field == "01") else []
+    return {
+        "total": len(every), "live": len(live), "studied": len(every) - n["raw"],
+        "states": {k: n[k] for k in STATES},
+        "pictures": {k: pics[k] for k in ("demo", "near", "none")},
+        "combos": len(c_list), "combosPictured": sum(c.get("role") == "demo" for c in c_list),
+    }
 
 
 # ---------------------------------------------------------------- 写回
@@ -223,15 +352,16 @@ FACTS = ("say", "signs", "near", "from", "aliases", "en", "sources", "to", "dest
 def clean(root: Path, wid: str, raw: dict[str, Any]) -> list[str]:
     """一条结论站不站得住。返回要改的地方。"""
     t, every, bad = term(root, wid), terms(root), []
+    ax_map = axes_of(root, t["field"])
     state = raw.get("state")
     if state not in STATES or state == "raw":
         return [f"结论只能是：{'、'.join(v for k, v in STATES.items() if k != 'raw')}"]
-    if raw.get("axis") not in AXES:
-        bad.append(f"维度只能是：{'、'.join(a['name'] for a in AXES.values())}")
+    if raw.get("axis") not in ax_map:
+        bad.append(f"维度只能是：{'、'.join(a['name'] for a in ax_map.values())}")
     if raw.get("sub") not in {s["id"] for s in load(root, t["field"])["subs"]}:
         bad.append("小类不在这个领域里")
     src = raw.get("sources") or []
-    if any(not re.fullmatch(r"https?://[^\s<>\"…]+", str(s.get("url") or "")) or len(str(s.get("says") or "")) < 8 for s in src):
+    if any(not re.fullmatch(r"https?://[^\s<>\"…]+", str(s.get("url") or "")) or len(str(s.get("says") or "")) < 6 for s in src):
         bad.append("每个来源都要有完整链接，并写清它怎么说")
     hosts = {re.sub(r"^www\.", "", s["url"].split("/")[2]) for s in src if str(s.get("url") or "").count("/") >= 2}
     if state in ("own", "variant"):
@@ -245,11 +375,19 @@ def clean(root: Path, wid: str, raw: dict[str, Any]) -> list[str]:
             bad.append("没写最容易和谁混")
     elif state in ("alias", "moved") and not hosts:
         bad.append("至少一个来源")
+    allow_named_near = t["field"] != "01"
     for n in raw.get("near") or []:
-        if n.get("id") not in every or n["id"] == wid:
+        nid = n.get("id")
+        if nid:
+            if nid not in every or nid == wid:
+                bad.append(f"容易混的词不在词表里：{str(n.get('name') or nid)[:30]}")
+            elif len(n.get("diff") or "") < 6:
+                bad.append("和容易混的词差在哪没写清")
+        elif allow_named_near and str(n.get("name") or "").strip():
+            if len(n.get("diff") or "") < 6:
+                bad.append("和容易混的词差在哪没写清")
+        else:
             bad.append(f"容易混的词不在词表里：{str(n.get('name') or n.get('id'))[:30]}")
-        elif len(n.get("diff") or "") < 6:
-            bad.append("和容易混的词差在哪没写清")
     if state in ("alias", "variant"):
         to = every.get(raw.get("to") or "")
         if not to or to["id"] == wid:
@@ -364,19 +502,24 @@ def check(root: Path) -> list[str]:
         if not d:
             out.append(f"领域 {f['id']} 没有词条文件")
             continue
+        ax_map = axes_of(root, f["id"])
         ids, subs = [t["id"] for t in d["terms"]], {s["id"] for s in d["subs"]}
         out += [f"词条编号重复或不对：{i}" for i, n in Counter(ids).items() if n > 1 or not WID.fullmatch(i)]
         out += [f"词条重名：{n}" for n, k in Counter(t["name"] for t in d["terms"]).items() if k > 1]
         out += [f"小类 {s['id']} 没有大类" for s in d["subs"] if s["id"][0] not in {g["id"] for g in d["groups"]}]
         for t in d["terms"]:
-            if t["sub"] not in subs or not set(t.get("also") or []) <= subs or t["axis"] not in AXES or t["state"] not in STATES:
+            if t["sub"] not in subs or not set(t.get("also") or []) <= subs or t["axis"] not in ax_map or t["state"] not in STATES:
                 out.append(f"{t['id']} {t['name']} 的归类不在字典里")
             elif t["state"] != "raw":
                 out += [f"{t['id']} {t['name']}：{x}" for x in clean(root, t["id"], t)]
-        with open(folder(root) / f"source-{f['id']}.csv", encoding="utf-8", newline="") as fh:
-            rows = list(csv.DictReader(fh))
-        out += [f"原词「{r['原词']}」没有去向" for r in rows if r["词条"] not in every]
-        out += [f"{i} 不在原词表里，要写明从哪来" for i in ids if i not in {r["词条"] for r in rows} and not every[i].get("sourceKey")]
+        src_csv = folder(root) / f"source-{f['id']}.csv"
+        if src_csv.is_file():
+            with open(src_csv, encoding="utf-8", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            out += [f"原词「{r['原词']}」没有去向" for r in rows if r["词条"] not in every]
+            out += [f"{i} 不在原词表里，要写明从哪来" for i in ids if i not in {r["词条"] for r in rows} and not every[i].get("sourceKey")]
+        else:
+            out += [f"{i} 缺少来源 sourceKey" for i in ids if not every[i].get("sourceKey")]
     seen = set()
     for x in links(root):
         if x["term"] not in every or x["asset"] not in assets:

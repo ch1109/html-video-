@@ -203,3 +203,46 @@ def test_page_and_agent_read_the_same_words():
     one = api.act(ROOT, "atlas", {"id": wid("清线风格")})
     assert one["near"][0]["name"] == "黑色漫画" and "不用排线" in one["rule"]
     assert api.act(ROOT, "atlas", {"id": wid("航拍摄影")})["stateName"] == "移到别的领域"
+
+
+# ---------------------------------------------------------------- M2 多领域图谱（01 / 09 / 18）
+
+def test_multi_field_atlas_views_and_check():
+    """三个启用 atlas 的领域（01/09/18）全部通过 check，且各自返回独立维度、词表和统计。"""
+    assert atlas.check(ROOT) == []
+    v01 = api.act(ROOT, "atlas", {"field": "01"})
+    v09 = api.act(ROOT, "atlas", {"field": "09"})
+    v18 = api.act(ROOT, "atlas", {"field": "18"})
+    assert v01["status"]["total"] == 567 and len(v01["combos"]) == 13
+    assert v09["field"] == "09" and len(v09["groups"]) == 6 and len(v09["subs"]) == 16 and len(v09["terms"]) == 16
+    assert v09["status"]["total"] == 16 and v09["combos"] == [] and v09["feel"]["dims"] == []
+    assert "dim1" in v09["axes"] and v09["axes"]["dim1"]["one"] is True and len(v09["axes"]["dim1"]["values"]) >= 4
+    assert v18["field"] == "18" and len(v18["groups"]) == 6 and len(v18["subs"]) == 14 and len(v18["terms"]) == 20
+    assert v18["status"]["total"] == 20 and v18["combos"] == [] and v18["boundaries"]
+
+
+def test_cross_field_dim1_does_not_collide_but_same_field_single_axis_blocks():
+    """领域 09 的 dim1 与领域 18 的 dim1 互不碰撞；同领域单选维度（09:dim1）选两个会拦下。"""
+    t09 = [t["id"] for t in atlas.load(ROOT, "09")["terms"]]
+    t18 = [t["id"] for t in atlas.load(ROOT, "18")["terms"]]
+    # 09 的一条 + 18 的一条（均挂载在各自领域的 dim1）不产生 SAME_AXIS 冲突
+    cross_conflicts = says(ROOT, t09[0], t18[0])
+    assert "SAME_AXIS" not in cross_conflicts
+    # 同领域 09 两条均为单选轴 dim1（接续机制）必拦下
+    same_field = says(ROOT, t09[0], t09[1])
+    assert same_field["SAME_AXIS"]["block"] is True and "接续机制" in same_field["SAME_AXIS"]["message"]
+
+
+def test_find_matches_plain_and_one_handles_named_near():
+    """大白话字段 plain 参与检索，且无 id 的 near 项可正常解析不报错。"""
+    hits = atlas.find(ROOT, "两个画面慢慢融在一起", limit=5, field="09")
+    assert hits and hits[0]["field"] == "09" and hits[0]["name"] == "交叉叠化"
+    # 全域检索返回项带 field
+    all_hits = atlas.find(ROOT, "交叉叠化", limit=5)
+    assert any(h["field"] == "09" and h["name"] == "交叉叠化" for h in all_hits)
+    # 领域 09/18 词条 one() 和 rule() 均正常解析 near（含只有 name 的项）
+    w09 = atlas.load(ROOT, "09")["terms"][0]["id"]
+    detail09 = api.act(ROOT, "atlas", {"id": w09})
+    assert detail09["field"] == "09" and detail09["axisName"] == "接续机制" and detail09["near"] and detail09["rule"]
+    r09 = atlas.rule(ROOT, w09)
+    assert r09["field"] == "09" and r09["axisMeta"]["one"] is True and r09["items"][0]["failure"]

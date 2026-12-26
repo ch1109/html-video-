@@ -237,7 +237,7 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return {**cat.browse(root), "wants": look_like.wants(root), "lead": look_like.lead(root), "feelNames": {k: lib.TRAITS[k] for k in ("dir", "tempo")}}
     if action == "atlas":
         from tools import look_atlas
-        return look_atlas.one(root, str(b["id"])) if b.get("id") else look_atlas.view(root)
+        return look_atlas.one(root, str(b["id"])) if b.get("id") else look_atlas.view(root, str(b.get("field") or "01"))
     if action == "entry":
         return cat.entry(root, str(b.get("id") or ""))
     if action == "entryprompt":

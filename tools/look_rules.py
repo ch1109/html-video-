@@ -111,16 +111,18 @@ def check(rules: list[dict[str, Any]], exclude: list[str], locks: set[str], span
     """单独借用的规则之间、和锁定项、和“不要什么”是否打架。"""
     from tools import look_recommend as rec
     taken: dict[str, str] = {}
-    axes: dict[str, list[str]] = {}
+    axes: dict[str, tuple[dict[str, Any] | None, list[str]]] = {}
     for r in rules:
         if what := ONLY_ONE.get(r["lib"]):
             if r["lib"] in taken:
                 conflict("SAME_KIND", True, f"同一处选了两种{what}：「{taken[r['lib']]}」和「{r['name']}」", "只留一种，或分别用在不同的镜头", **span)
             taken[r["lib"]] = r["name"]
             if r["lib"] == "V01":
-                axes.setdefault("medium", []).append(r["name"])
+                axes.setdefault("01:medium", (atlas.AXES["medium"], []))[1].append(r["name"])
         elif ax := r.get("axis"):
-            axes.setdefault(ax, []).append(r["name"])
+            key_ax = f"{r.get('field') or '01'}:{ax}"
+            meta = r.get("axisMeta") or atlas.AXES.get(ax)
+            axes.setdefault(key_ax, (meta, []))[1].append(r["name"])
         for i in r["items"]:
             hit = set(i["dims"]) & locks
             if hit and hit == set(i["dims"]):
@@ -132,11 +134,13 @@ def check(rules: list[dict[str, Any]], exclude: list[str], locks: set[str], span
                 if k in taken and taken[k] != r["name"]:
                     conflict("SAME_DIM", True, f"「{taken[k]}」和「{r['name']}」都在规定同一件事（{names.get(dim_of(i['dimension']), i['dimension'])}）", "只留一条，或分别用在不同的镜头", **span)
                 taken[k] = r["name"]
-    for ax, picked in axes.items():  # 不同维度随便叠；同一维度有的只能一个，有的多了会互相冲淡
-        a = atlas.AXES[ax]
+    for key_ax, (meta, picked) in axes.items():  # 不同维度随便叠；同一维度有的只能一个，有的多了会互相冲淡
+        ax_id = key_ax.split(":", 1)[1]
+        a = meta or atlas.AXES.get(ax_id) or {"name": ax_id, "one": False}
         if len(picked) > 1:
             said = "、".join(f"「{n}」" for n in picked)
-            conflict("SAME_AXIS", a["one"], f"同一处选了 {len(picked)} 种{a['name']}：{said}" + ("" if a["one"] else "，特征会互相冲淡"), "只留一种，或分别用在不同的镜头" if a["one"] else "分清主次，或只留一种", **span)
+            one = bool(a.get("one"))
+            conflict("SAME_AXIS", one, f"同一处选了 {len(picked)} 种{a['name']}：{said}" + ("" if one else "，特征会互相冲淡"), "只留一种，或分别用在不同的镜头" if one else "分清主次，或只留一种", **span)
     for word in exclude:
         concepts = rec.concepts_in(word)
         texts = [(r["name"], " ".join(i["keep"] for i in r["items"])) for r in rules] + list(style_text.items())

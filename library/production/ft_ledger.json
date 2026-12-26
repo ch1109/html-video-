@@ -1,0 +1,54 @@
+{
+  "tasks": {
+    "F09-1": {
+      "state": "accepted",
+      "kind": "research",
+      "at": "2026-12-26T17:33:19"
+    },
+    "F18-1": {
+      "state": "accepted",
+      "kind": "research",
+      "at": "2026-12-26T17:33:19"
+    }
+  },
+  "items": {
+    "F09-1/09": {
+      "task": "F09-1",
+      "kind": "research",
+      "field": "09",
+      "digest": "2d2e479178c7f76df02b1214ba0ebb29513edf2711159e602bd621e0861e18be",
+      "files": [
+        {
+          "path": "library/atlas/09.json",
+          "sha": "685c416d680b9e20de6da650707d77a77fe3ac98ee55f5efaa8e73d25592744d",
+          "before": ""
+        },
+        {
+          "path": "library/atlas/asks-09.json",
+          "sha": "2eb898e28de172e89d19ca74d9acb4d0a19021cd61705dc978336f2315daf3de",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T17:33:19"
+    },
+    "F18-1/18": {
+      "task": "F18-1",
+      "kind": "research",
+      "field": "18",
+      "digest": "9d5bc60371aa16710a4253e87d8512150198005a54c3ddf822272cbeafdedc1e",
+      "files": [
+        {
+          "path": "library/atlas/18.json",
+          "sha": "b3a9beacbabb144b4539e642bb0fdb8e8669298f37a11d1fee2d9bf494a0d509",
+          "before": ""
+        },
+        {
+          "path": "library/atlas/asks-18.json",
+          "sha": "86aee3dc327f76bd43ec997abe91c5662fe0a4163d4210d555208c9d75dc4771",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T17:33:19"
+    }
+  }
+}
