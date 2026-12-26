@@ -384,6 +384,11 @@
       "state": "accepted",
       "kind": "layout_compare",
       "at": "2026-12-27T01:36:48"
+    },
+    "F16-1": {
+      "state": "accepted",
+      "kind": "research",
+      "at": "2026-12-27T01:42:34"
     }
   },
   "items": {
@@ -3778,6 +3783,25 @@
         }
       ],
       "at": "2026-12-27T01:36:48"
+    },
+    "F16-1/16": {
+      "task": "F16-1",
+      "kind": "research",
+      "field": "16",
+      "digest": "1a1573ee043d81afbf493b971708c57550b554c585836bbbe004c8825756d4c4",
+      "files": [
+        {
+          "path": "library/atlas/16.json",
+          "sha": "be32d757173cc4e13e1e249084b939fe9efa08021d28ad376bbe718cfaedd89d",
+          "before": ""
+        },
+        {
+          "path": "library/atlas/asks-16.json",
+          "sha": "ccd2452782b9b9bcab5f2e638ca0f6c28ce012c37a21e20ea4ab428710e60403",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T01:42:34"
     }
   }
 }
