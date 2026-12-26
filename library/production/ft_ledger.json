@@ -129,6 +129,16 @@
       "state": "accepted",
       "kind": "research",
       "at": "2026-12-26T21:27:25"
+    },
+    "F05-2": {
+      "state": "accepted",
+      "kind": "terms",
+      "at": "2026-12-26T21:46:40"
+    },
+    "F10-2": {
+      "state": "accepted",
+      "kind": "terms",
+      "at": "2026-12-26T21:46:40"
     }
   },
   "items": {
@@ -535,6 +545,34 @@
         }
       ],
       "at": "2026-12-26T21:27:25"
+    },
+    "F05-2/05": {
+      "task": "F05-2",
+      "kind": "terms",
+      "field": "05",
+      "digest": "2cc89db5cc9311843d17da64173dad64fcba43132b6efe3f987a790bfb826a6f",
+      "files": [
+        {
+          "path": "library/atlas/05.json",
+          "sha": "1b5f71f87d485c5176f15d7753d940fa857eede01189c104fdb6a16f311433a3",
+          "before": "library/production/rolled-back/ft-F05-2-20261226214640/library/atlas/05.json"
+        }
+      ],
+      "at": "2026-12-26T21:46:40"
+    },
+    "F10-2/10": {
+      "task": "F10-2",
+      "kind": "terms",
+      "field": "10",
+      "digest": "175007e9762b5a7b16f08168c7fc49669a3de26d6ebaeb7949081ccb30c3c7d5",
+      "files": [
+        {
+          "path": "library/atlas/10.json",
+          "sha": "45e8614f39591d0eae70ef16082571e8ee85bffb7521d3d7b4025cab3f9a49ee",
+          "before": "library/production/rolled-back/ft-F10-2-20261226214640/library/atlas/10.json"
+        }
+      ],
+      "at": "2026-12-26T21:46:40"
     }
   }
 }

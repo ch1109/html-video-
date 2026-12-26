@@ -59,6 +59,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "30": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -1407,6 +1412,164 @@
           "target": "W0132",
           "name": "泼彩",
           "sub": "B05"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3001",
+      "batch": 30,
+      "type": "term",
+      "lib": "",
+      "title": "儿童与绘本插画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0133",
+          "name": "经典欧洲童话绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0134",
+          "name": "复古英国儿童绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0135",
+          "name": "北欧儿童绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0136",
+          "name": "法式童话插画",
+          "sub": "C01"
+        },
+        {
+          "target": "W0137",
+          "name": "日系治愈绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0138",
+          "name": "韩系儿童插画",
+          "sub": "C01"
+        },
+        {
+          "target": "W0139",
+          "name": "美式复古儿童绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0140",
+          "name": "中国传统故事绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0141",
+          "name": "当代极简绘本",
+          "sub": "C01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3002",
+      "batch": 30,
+      "type": "term",
+      "lib": "",
+      "title": "儿童与绘本插画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0142",
+          "name": "稚拙儿童画",
+          "sub": "C01"
+        },
+        {
+          "target": "W0143",
+          "name": "彩铅绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0144",
+          "name": "水彩绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0145",
+          "name": "水粉绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0146",
+          "name": "拼贴绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0147",
+          "name": "剪纸绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0148",
+          "name": "立体纸艺绘本",
+          "sub": "C01"
+        },
+        {
+          "target": "W0149",
+          "name": "无字绘本",
+          "sub": "C01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3003",
+      "batch": 30,
+      "type": "term",
+      "lib": "",
+      "title": "商业插画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0150",
+          "name": "扁平商业插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0151",
+          "name": "几何商业插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0152",
+          "name": "矢量插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0153",
+          "name": "颗粒肌理插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0154",
+          "name": "渐变插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0155",
+          "name": "线性插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0156",
+          "name": "品牌插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0157",
+          "name": "广告插画",
+          "sub": "C02"
         }
       ],
       "who": "Antigravity"
