@@ -28,7 +28,7 @@ WID = re.compile(r"WK-\d{4}")
 CLIP = re.compile(r"(WK-\d{4})#(c\d{1,2})")
 KINDS = {"ai": "AI 视频", "faceless": "无真人出镜", "edit": "优秀剪辑"}
 # 只有这些平台上的数字才算热度；代码站和新闻站的分数不算
-VIDEO = ("哔哩哔哩", "抖音", "小红书", "YouTube", "TikTok", "Vimeo", "Behance", "视频号")
+VIDEO = ("哔哩哔哩", "抖音", "小红书", "YouTube", "TikTok", "Vimeo", "Behance", "视频号", "X")
 SEEN = {"page": "看过画面", "text": "只读了文字", "": "还没看"}
 MAX_CLIPS, MAX_SECONDS = 12, 6 * 3600
 TEXTS = {"title": 200, "author": 100, "dateOf": 60, "say": 600, "take": 600, "limits": 400, "block": 200, "tools": 300}

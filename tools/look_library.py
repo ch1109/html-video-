@@ -606,19 +606,62 @@ def bulk_add(root: Path, rows: Any, *, by: str = "user") -> dict[str, Any]:
 SHOW_RE = re.compile(rf"^([{ORDER}]\d{{3,5}})-[2-9]$")  # 同一条的另一个样片，例如 E008-2：原理演示之外的实际应用
 
 
+_MANIFEST_CACHE: dict[str, tuple[Any, dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]] = {}
+_SKETCH_CACHE: dict[str, tuple[int, dict[str, dict[str, Any]]]] = {}
+
+
+def _manifest_bundle(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    import os
+    d = base(root) / "samples"
+    key = str(d)
+    if not d.is_dir():
+        return {}, {}, {}
+    files: list[tuple[str, str, int]] = []
+    with os.scandir(d) as it:
+        for ent in it:
+            if ent.name.startswith("_") or not ent.is_dir():
+                continue
+            mf = os.path.join(ent.path, "manifest.json")
+            try:
+                st = os.stat(mf)
+            except OSError:
+                continue
+            files.append((ent.name, mf, st.st_mtime_ns))
+    files.sort()
+    stamp = tuple((n, mt) for n, _, mt in files)
+    cached = _MANIFEST_CACHE.get(key)
+    if not cached or cached[0] != stamp:
+        all_m: dict[str, dict[str, Any]] = {}
+        own_m: dict[str, dict[str, Any]] = {}
+        show_m: dict[str, dict[str, Any]] = {}
+        for name, mf, _ in files:
+            m = read_json(Path(mf))
+            if not (isinstance(m, dict) and m.get("id")):
+                continue
+            mid = m["id"]
+            all_m[mid] = m
+            if ID_RE.fullmatch(mid) and name == mid:
+                own_m[mid] = m
+            elif SHOW_RE.fullmatch(mid):
+                show_m[mid] = m
+        cached = (stamp, all_m, own_m, show_m)
+        _MANIFEST_CACHE[key] = cached
+    return cached[1], cached[2], cached[3]
+
+
 def _manifests(root: Path) -> dict[str, dict[str, Any]]:
-    rows = (read_json(f) for f in sorted((base(root) / "samples").glob("*/manifest.json")) if not f.parent.name.startswith("_"))
-    return {m["id"]: m for m in rows if isinstance(m, dict) and m.get("id")}
+    return _manifest_bundle(root)[0]
 
 
 def samples(root: Path) -> dict[str, dict[str, Any]]:
     """每条资产自己的样片，编号就是资产编号。"""
-    return {i: m for i, m in _manifests(root).items() if ID_RE.fullmatch(i) and (base(root) / "samples" / i / "manifest.json").is_file()}
+    return _manifest_bundle(root)[1]
 
 
 def shows(root: Path, aid: str = "") -> dict[str, dict[str, Any]]:
     """挂在资产下面的更多样片。只用来看和换内容，装进作品仍然用资产自己的模块。"""
-    return {i: m for i, m in _manifests(root).items() if (hit := SHOW_RE.fullmatch(i)) and (not aid or hit[1] == aid)}
+    all_shows = _manifest_bundle(root)[2]
+    return {i: m for i, m in all_shows.items() if i.startswith(f"{aid}-")} if aid else all_shows
 
 
 SIMPLIFIED = ("Blender 渲染", "实拍与剪辑", "材质与光学")  # 示意只能用简化画面代替真实渲染或实拍
@@ -626,8 +669,14 @@ SIMPLIFIED = ("Blender 渲染", "实拍与剪辑", "材质与光学")  # 示意�
 
 def sketch_index(root: Path) -> dict[str, dict[str, Any]]:
     """效果示意的清单（由 tools/look_sketch.py 生成）。示意只供看个大概，不算样片。"""
-    d = read_json(base(root) / "sketches" / "index.json", {})
-    return d if isinstance(d, dict) else {}
+    f = base(root) / "sketches" / "index.json"
+    if not f.is_file():
+        return {}
+    stamp, key = f.stat().st_mtime_ns, str(f)
+    if _SKETCH_CACHE.get(key, (None,))[0] != stamp:
+        d = read_json(f, {})
+        _SKETCH_CACHE[key] = (stamp, d if isinstance(d, dict) else {})
+    return _SKETCH_CACHE[key][1]
 
 
 def sketch(root: Path, a: dict[str, Any], index: dict[str, dict] | None = None, sample_index: dict[str, dict] | None = None) -> dict[str, Any] | None:
