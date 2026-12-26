@@ -479,8 +479,8 @@ def _words(row: dict[str, Any], sub: list[str], known: dict[str, Any], rules: di
     borrow = row.get("可单独借用")
     if not isinstance(borrow, dict) or not any(k in DIM and str(v).strip() for k, v in borrow.items()):
         bad.append(f"「可单独借用」要用这些键：{'、'.join(DIM)}")
-    if isinstance(row.get("通用提示词"), str) and "【" not in row["通用提示词"]:
-        bad.append("「通用提示词」里没有【变量】，换不了题材")
+    if isinstance(row.get("通用提示词"), str) and len(re.findall(r"【[^【】\s][^【】]*】", row["通用提示词"])) < 2:
+        bad.append("「通用提示词」至少需要两个【变量】，换不了题材")
     cases = row.get("用法例子")
     if not isinstance(cases, list) or not cases or any(not isinstance(c, dict) or not all(str(c.get(k) or "").strip() for k in ("题目", "画面", "怎么动或怎么用")) for c in cases):
         bad.append("「用法例子」每条要写题目、画面、怎么动或怎么用")
@@ -869,6 +869,10 @@ def rollback(root: Path, work: Path, which: str) -> list[dict[str, Any]]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "ft":
+        from tools import look_intake_ft
+        return look_intake_ft.main(args[1:])
     ap = argparse.ArgumentParser(description="创作灵感库的外部内容生产通道")
     ap.add_argument("cmd", choices=("next", "brief", "scan", "sheet", "accept", "reject", "status", "rollback"))
     ap.add_argument("which", nargs="?", default="", help="批次号或任务号；next 后面写任务种类")
