@@ -249,7 +249,11 @@ const suites = {
     const all = await call("/api/looks/atlas", {}), id = (n) => all.terms.find((t) => t.name === n).id;
     await p.tap('.lk-dir h2 [data-g="01"]');
     ok("默认看效果，13 个组合都在", await p.until(() => document.querySelectorAll("[data-combo]").length === 13));
-    ok("不是这个组合画的图，写明只是相近", await p.$$eval(".lk-card [data-combo]", (n) => n.length > 0 && n.every((x) => x.textContent.includes("相近参考"))));
+    const closeIds = all.combos.filter((c) => c.role === "close").map((c) => c.id);
+    ok("组合示范图与相近参考标注准确", await p.$$eval(".lk-card [data-combo]", (n, cl) => {
+      const cs = new Set(cl);
+      return n.length === 13 && n.every((x) => (cs.has(x.dataset.combo) ? x.textContent.includes("相近参考") : !x.textContent.includes("相近参考")));
+    }, closeIds));
     // 按特征找
     await p.tap('[data-at="feel"]'); await p.until(() => document.querySelector("[data-pickfeel]")); await p.all();
     const total = await shown(".at-hits .lk-card"), want = Object.values(all.feel.items).filter((x) => x.surface === "wash").length;
