@@ -274,7 +274,7 @@ const suites = {
     }
     ok("567 个词全都找得到", seen.size === 567, String(seen.size));
     await p.tap('.at-dir [data-sub="D02"]'); await p.until(() => document.querySelector(".at-words"));
-    ok("没图的写待补图", await p.$$eval(".at-words small", (n) => n.every((x) => /待补图|就是|已移到/.test(x.textContent))));
+    ok("没图的写待补图", await p.$$eval(".at-words small", (n) => n.every((x) => /待补图|就是|已移到|已归档/.test(x.textContent))));
     await p.tap(`[data-term="${id("清线风格")}"]`); await p.waitForSelector(".at-signs");
     ok("词条页有特征、易混和来源", await p.evaluate(() => document.querySelectorAll(".at-signs li").length >= 3 && /黑色漫画/.test(document.querySelector(".lk-facts").textContent) && document.querySelectorAll(".at-src a").length >= 2));
     await p.tap("[data-a=back]");

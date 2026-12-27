@@ -28,7 +28,7 @@ export const atlas = (field = "01") => {
 };
 
 export const TABS = [["effect", "看效果"], ["feel", "按特征找"], ["terms", "专业分类"]];
-const live = (t) => !["alias", "moved"].includes(t.state);
+const live = (t) => !["alias", "moved", "archive"].includes(t.state);
 const asList = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 const pics = (v, t) => (t.links || []).filter((l) => v.names[l.id] && coverOf(v.data, v.names[l.id]).poster);
 const refOf = (t) => `${t.id}@${t.rev || 1}`;
@@ -38,12 +38,12 @@ const line = (t) => t.say || "待考据";
 const shot = (v, attr, name, say, asset, near, span) => `<li class="lk-card" style="--span:${span}"><button type="button" class="lk-card-main" ${attr}><span class="lk-pic"><img src="${coverOf(v.data, v.names[asset]).poster}" alt="" loading="lazy" decoding="async"></span><span class="lk-cap"><span><b>${esc(name)}</b>${near ? "<i>相近参考</i>" : ""}<small>${esc(say)}</small></span></span></button></li>`;
 const termShot = (v) => (t, span) => { const l = pics(v, t)[0]; return shot(v, `data-term="${t.id}"`, t.name, line(t), l.id, l.role === "near", span); };
 /** 没图的用一行文字，不留空白大框。 */
-const word = (t) => `<li><button type="button" data-term="${t.id}"><b>${esc(t.name)}</b>${t.say ? `<span>${esc(t.say)}</span>` : ""}<small>${t.state === "alias" ? `就是「${esc(t.toName)}」` : t.state === "moved" ? "已移到别的领域" : `${t.say ? "" : "待考据，"}待补图`}</small></button></li>`;
-/** 一组词：有图的在前，没图的在后，并走和移走的放最后。 */
+const word = (t) => `<li><button type="button" data-term="${t.id}"><b>${esc(t.name)}</b>${t.say ? `<span>${esc(t.say)}</span>` : ""}<small>${t.state === "alias" ? `就是「${esc(t.toName)}」` : t.state === "moved" ? "已移到别的领域" : t.state === "archive" ? "已归档" : `${t.say ? "" : "待考据，"}待补图`}</small></button></li>`;
+/** 一组词：有图的在前，没图的在后，已归档、并走和移走的放最后。 */
 function drawTerms(host, v, rows) {
   const on = rows.filter(live), seen = on.filter((t) => pics(v, t).length), bare = on.filter((t) => !pics(v, t).length), gone = rows.filter((t) => !live(t));
   const stop = seen.length ? drawWall(host, seen, termShot(v), {}) : () => {};
-  host.insertAdjacentHTML("beforeend", (bare.length ? `<ul class="at-words">${bare.map(word).join("")}</ul>` : "") + (gone.length ? `<h3 class="at-gone">并到别处的</h3><ul class="at-words">${gone.map(word).join("")}</ul>` : ""));
+  host.insertAdjacentHTML("beforeend", (bare.length ? `<ul class="at-words">${bare.map(word).join("")}</ul>` : "") + (gone.length ? `<h3 class="at-gone">已归档、并走或移走的</h3><ul class="at-words">${gone.map(word).join("")}</ul>` : ""));
   return stop;
 }
 
