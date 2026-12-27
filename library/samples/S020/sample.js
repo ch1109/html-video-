@@ -59,6 +59,33 @@
     return pts;
   }
 
+  function parseHexColor(raw, fallback) {
+    var s = String(raw == null ? "" : raw).trim();
+    var m3 = /^#([0-9a-fA-F]{3})$/.exec(s);
+    if (m3) {
+      var h = m3[1];
+      return [parseInt(h[0] + h[0], 16), parseInt(h[1] + h[1], 16), parseInt(h[2] + h[2], 16)];
+    }
+    var m6 = /^#([0-9a-fA-F]{6})$/.exec(s);
+    if (m6) {
+      var v = m6[1];
+      return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)];
+    }
+    return fallback;
+  }
+
+  function mixRgb(a, b, k) {
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * k),
+      Math.round(a[1] + (b[1] - a[1]) * k),
+      Math.round(a[2] + (b[2] - a[2]) * k)
+    ];
+  }
+
+  function rgbaStr(rgb, alpha) {
+    return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + alpha.toFixed(3) + ")";
+  }
+
   AVSLook.sample("S020", { duration: 6, create: function (ctx) {
     var root = ctx.root || ctx.el || ctx.stage || ctx;
     var canvas = document.createElement("canvas");
@@ -68,6 +95,13 @@
     root.innerHTML = "";
     root.appendChild(canvas);
     var g = canvas.getContext("2d");
+
+    var defaultRgb = [56, 232, 255]; // #38e8ff
+    var accentRaw = (ctx.params && ctx.params.accent) || "#38e8ff";
+    var accentRgb = parseHexColor(accentRaw, defaultRgb);
+    var brightRgb = mixRgb(accentRgb, [235, 250, 255], 0.5);
+    var deepRgb = mixRgb(accentRgb, [48, 86, 180], 0.42);
+    var linkRgb = mixRgb(accentRgb, [255, 255, 255], 0.18);
 
     var particles = buildParticles(512);
     var duration = 6.0;
@@ -156,31 +190,51 @@
 
       projected.sort(function (a, b) { return a.rz - b.rz; });
 
-      // Subtle core glow
+      // Subtle core glow driven by accent color
       var glow = g.createRadialGradient(cx, cy, 0, cx, cy, scale * 1.35);
-      glow.addColorStop(0, "rgba(42, 200, 255, 0.12)");
-      glow.addColorStop(1, "rgba(42, 200, 255, 0)");
+      glow.addColorStop(0, rgbaStr(accentRgb, 0.14));
+      glow.addColorStop(1, rgbaStr(accentRgb, 0));
       g.fillStyle = glow;
       g.fillRect(0, 0, w, h);
+
+      // Subtle foreground constellation links driven by accent color (sampled for deterministic crispness & perf)
+      var maxLinkDist = scale * 0.44;
+      var maxLinkDist2 = maxLinkDist * maxLinkDist;
+      g.lineWidth = Math.max(0.6, 0.85 * (Math.min(w, h) / 720));
+      for (var m = 0; m < projected.length; m += 5) {
+        var pa = projected[m];
+        if (pa.rz < -0.15) continue;
+        for (var n = m + 5; n < projected.length; n += 5) {
+          var pb = projected[n];
+          if (pb.rz < -0.15) continue;
+          var dx = pa.sx - pb.sx;
+          var dy = pa.sy - pb.sy;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < maxLinkDist2) {
+            var lineAlpha = (1 - Math.sqrt(d2) / maxLinkDist) * 0.16 * Math.min(pa.alpha, pb.alpha);
+            g.beginPath();
+            g.strokeStyle = rgbaStr(linkRgb, lineAlpha);
+            g.moveTo(pa.sx, pa.sy);
+            g.lineTo(pb.sx, pb.sy);
+            g.stroke();
+          }
+        }
+      }
 
       for (var j = 0; j < projected.length; j++) {
         var q = projected[j];
         var rSize = Math.max(0.9, q.rad);
-        var color = q.hueShift > 0.72
-          ? "rgba(130, 245, 255," + q.alpha.toFixed(3) + ")"
-          : q.hueShift > 0.35
-            ? "rgba(56, 204, 255," + q.alpha.toFixed(3) + ")"
-            : "rgba(95, 148, 255," + q.alpha.toFixed(3) + ")";
+        var tone = q.hueShift > 0.72 ? brightRgb : q.hueShift > 0.35 ? accentRgb : deepRgb;
 
         // Outer soft halo
         g.beginPath();
-        g.fillStyle = color.replace(/[\d.]+\)$/, (q.alpha * 0.22).toFixed(3) + ")");
+        g.fillStyle = rgbaStr(tone, q.alpha * 0.24);
         g.arc(q.sx, q.sy, rSize * 2.6, 0, Math.PI * 2);
         g.fill();
 
         // Crisp luminous dot
         g.beginPath();
-        g.fillStyle = color;
+        g.fillStyle = rgbaStr(tone, q.alpha);
         g.arc(q.sx, q.sy, rSize, 0, Math.PI * 2);
         g.fill();
       }

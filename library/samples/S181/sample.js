@@ -1,14 +1,50 @@
 /* S181 活字印房：铅灰反字铺满字盘，中间一行亮面活字横移让出空格，红色“面”字从上方落入，拼成“见字如面旧”。 */
 AVSLook.sample("S181", {
   duration: 7,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
     const { ease, seg, lerp } = AVSLook;
+    const headline = String(params.headline ?? "活字印房").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+
+    const drawBadge = (text) => {
+      if (!text) return;
+      const pad = Math.round(Math.min(w, h) * 0.045);
+      const maxTextW = w * 0.42;
+      const minFs = Math.max(12, Math.round(16 * u));
+      let fs = Math.max(18, Math.round(30 * u));
+      ctx.save();
+      ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+      let tw = ctx.measureText(text).width;
+      if (tw > maxTextW && tw > 0) {
+        fs = Math.max(minFs, Math.floor((fs * maxTextW) / tw));
+        ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+        tw = Math.min(maxTextW, ctx.measureText(text).width);
+      }
+      const barW = Math.max(3, Math.round(4 * u));
+      const gap = Math.round(fs * 0.42);
+      const px = Math.round(fs * 0.56);
+      const py = Math.round(fs * 0.32);
+      const boxW = Math.ceil(px + barW + gap + tw + px);
+      const boxH = Math.ceil(fs + py * 2);
+      const by = h - pad - boxH;
+      const r = Math.round(Math.min(boxH * 0.28, 10 * u));
+      ctx.fillStyle = "rgba(28,29,34,0.82)";
+      ctx.strokeStyle = "rgba(255,135,135,0.34)";
+      ctx.lineWidth = Math.max(1, u * 1.2);
+      ctx.beginPath(); ctx.roundRect(pad, by, boxW, boxH, r); ctx.fill(); ctx.stroke();
+      const barH = Math.round(fs * 0.86);
+      ctx.fillStyle = "#C92A2A";
+      ctx.beginPath(); ctx.roundRect(pad + px, by + (boxH - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+      ctx.fillStyle = "#F5F2EB";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(text, pad + px + barW + gap, by + boxH * 0.5 + fs * 0.03, maxTextW);
+      ctx.restore();
+    };
 
     const bgChars = "山水风云墨纸笔砚春秋月露霜雪松竹梅兰";
 
@@ -63,6 +99,7 @@ AVSLook.sample("S181", {
         if (dropK > 0.01) {
           drawBlock(ox + 4 * size, lerp(-size, midY, dropK), "面", "red");
         }
+        drawBadge(headline);
       },
     };
   },
