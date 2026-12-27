@@ -834,11 +834,16 @@ FRAME = "横版 16:9。画面里不要出现任何文字、标志、水印、名
 
 def _picture_wants(root: Path) -> list[dict[str, Any]]:
     """组合案例最先，其次是组合用到的词，再让每个小类至少有两张，最后是其余。仅针对图片风格领域 01；没考据的不画。"""
-    every = {i: t for i, t in atlas.terms(root).items() if t.get("field") == "01"}
+    all_terms = atlas.terms(root)
+    every = {i: t for i, t in all_terms.items() if t.get("field") == "01"}
     have = atlas.linked(root)
     ready = lambda t: t["state"] in ("own", "variant") and t.get("signs")  # noqa: E731
-    out = [{"combo": c["id"], "name": c["name"]} for c in atlas.combos(root) if c.get("role") != "demo" and all(ready(every[p["id"]]) for p in atlas._parts(root, c) if p["id"] in every)]
-    used = {p["id"] for c in atlas.combos(root) for p in atlas._parts(root, c)}
+    out = [
+        {"combo": c["id"], "name": c["name"]}
+        for c in atlas.combos(root)
+        if c.get("role") != "demo" and all(ready(all_terms[p["id"]]) for p in atlas._parts(root, c) if p["id"] in all_terms)
+    ]
+    used = {p["id"] for c in atlas.combos(root) for p in atlas._parts(root, c) if p["id"] in every}
     demo = lambda i: any(x["role"] == "demo" for x in have.get(i, []))  # noqa: E731
     full = Counter(t["sub"] for i, t in every.items() if demo(i))
     rows = [t for i, t in every.items() if ready(t) and not demo(i)]
@@ -852,13 +857,17 @@ def _picture_wants(root: Path) -> list[dict[str, Any]]:
 
 
 def _picture_item(root: Path, x: dict[str, Any]) -> dict[str, Any]:
-    every = {i: t for i, t in atlas.terms(root).items() if t.get("field") == "01"}
+    all_terms = atlas.terms(root)
+    every = {i: t for i, t in all_terms.items() if t.get("field") == "01"}
     if "combo" in x:
         c = next(c for c in atlas.combos(root) if c["id"] == x["combo"])
-        parts = [every[p["id"]] for p in atlas._parts(root, c) if p["id"] in every]
-        see = [traits.rule(root, p["id"])["items"][0]["keep"] for p in atlas._parts(root, c) if p["id"] not in every]
-        signs, sub, say = [s for t in parts for s in t["signs"][:2]], OLD_SUB[parts[0]["sub"][0]], c["say"]
-        look, trap = "".join([say, *[f"{t['name']}：{'，'.join(t['signs'][:2])}。" for t in parts], *see]), "只做到其中一样，别的没合进去。几样要在同一张画里同时看得出"
+        combo_parts = atlas._parts(root, c)
+        parts = [all_terms[p["id"]] for p in combo_parts if p["id"] in all_terms]
+        # 仅对 SEE-* 特征引用调用 traits.rule，避免把跨域 W 词条（如领域 05 的 W0897）误当特征抛错
+        see = [traits.rule(root, p["id"])["items"][0]["keep"] for p in combo_parts if p["id"] not in all_terms and traits.REF.fullmatch(p["id"])]
+        base_group = next((t["sub"][0] for t in parts if t.get("field") == "01" and t.get("sub")), "A")
+        signs, sub, say = [s for t in parts for s in (t.get("signs") or [])[:2]], OLD_SUB.get(base_group, "绘画"), c["say"]
+        look, trap = "".join([say, *[f"{t['name']}：{'，'.join((t.get('signs') or [])[:2])}。" for t in parts], *see]), "只做到其中一样，别的没合进去。几样要在同一张画里同时看得出"
     else:
         t = every[x["term"]]
         signs, sub, say = t["signs"], OLD_SUB[t["sub"][0]], t["say"]

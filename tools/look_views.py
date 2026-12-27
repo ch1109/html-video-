@@ -179,6 +179,14 @@ def span(text: Any, total: float | None) -> list[float] | None:
 
 # ---------------------------------------------------------------- 对账
 
+def _interactive_kind(page: dict[str, Any] | None) -> str:
+    """提取 T11 二级交互类型（未配置返回空串）。"""
+    inter = (page or {}).get("interactive")
+    if isinstance(inter, dict):
+        return str(inter.get("kind") or "drag-snap").strip() or "drag-snap"
+    return ""
+
+
 def ledger(root: Path) -> list[dict[str, Any]]:
     from tools import look_pages as pages, look_slots as slots
     box = slots._all(root)
@@ -193,6 +201,7 @@ def ledger(root: Path) -> list[dict[str, Any]]:
             "gradeNotes": bool(v["able"]["gradeNotes"]) if v else False,
             "camera": bool(v["able"]["camera"]) if v else False,
             "templateMeta": bool(v["able"]["templateMeta"]) if v else False,
+            "interactiveKind": _interactive_kind(box["pages"].get(i)),
         })
     return out
 
@@ -231,10 +240,27 @@ def main(argv: list[str] | None = None) -> int:
             print(f"    其中：结构化版式对照 {lc} 条，普通静态图/演示 {len(mine) - lc} 条")
         elif k == "T05":
             gn = sum(1 for r in mine if r["state"] == "full" and r.get("gradeNotes"))
-            print(f"    其中：含调色观测说明 {gn} 条，缺观测说明 {max(0, n['full'] - gn)} 条")
+            missing_ids = [r["id"] for r in mine if r["state"] == "full" and not r.get("gradeNotes")]
+            print(f"    其中：含调色观测说明 {gn} 条，缺观测说明 {len(missing_ids)} 条")
+            if missing_ids:
+                print(f"    缺 gradeNotes ID（{len(missing_ids)} 条）：{'、'.join(missing_ids)}")
+            sec_t05 = [r for r in rows if r["type"] != "T05" and "T05" in (r.get("others") or [])]
+            if sec_t05:
+                sec_gn = sum(1 for r in sec_t05 if r.get("gradeNotes"))
+                sec_ids = [r["id"] for r in sec_t05]
+                print(f"    次看法 T05：{len(sec_t05)} 条（含观测说明 {sec_gn} 条，缺 {len(sec_t05) - sec_gn} 条）：{'、'.join(sec_ids)}")
         elif k == "T06":
             cam = sum(1 for r in mine if r.get("camera"))
             print(f"    其中：已标机位 {cam} 条，缺机位 {len(mine) - cam} 条")
+        elif k == "T11":
+            kinds = Counter(r.get("interactiveKind") or "未配置" for r in mine)
+            dist = "、".join(f"{name} {cnt}" for name, cnt in kinds.most_common())
+            print(f"    其中：二级交互类型分布：{dist}")
+            sec_t11 = [r for r in rows if r["type"] != "T11" and "T11" in (r.get("others") or [])]
+            if sec_t11:
+                skinds = Counter(r.get("interactiveKind") or "未配置" for r in sec_t11)
+                sdist = "、".join(f"{name} {cnt}" for name, cnt in skinds.most_common())
+                print(f"    次看法 T11：{len(sec_t11)} 条（{sdist}）")
         elif k == "T12":
             tm = sum(1 for r in mine if r.get("templateMeta"))
             print(f"    其中：含模板元数据 {tm} 条")

@@ -104,10 +104,13 @@ export function mountComposer(host, ctx) {
     document.querySelectorAll("[data-reuse]").forEach(b=> b.onclick=()=>{ctx.closeModal();reuseProject(ctx,works[b.dataset.reuse]);});
   };
   $("#specs-toggle").onclick = e => { specsOpen = !specsOpen; $("#studio-specs").hidden = !specsOpen; e.currentTarget.setAttribute("aria-expanded",String(specsOpen)); };
-  $("#pick-look").onclick = () => openLookPicker(ctx, { onChoose: (names) => {
-    const m = getMix();
-    draft.look = { entries: [mixEntry()], locks: m.locks.map((dim) => ({ dim })), note: m.note };
-    draft.lookLabel = names;
+  $("#pick-look").onclick = () => openLookPicker(ctx, { onChoose: (names, picked) => {
+    const m = picked?.mix || getMix();
+    const exclude = [...new Set([...(m.exclude || []), ...(picked?.exclude || [])])];
+    const note = picked?.note ?? m.note ?? "";
+    draft.look = picked?.look || { entries: [mixEntry()], locks: m.locks.map((dim) => ({ dim })), note, exclude };
+    if (!draft.look.exclude) draft.look.exclude = exclude;
+    draft.lookLabel = Array.isArray(names) ? names.filter(Boolean).join(" + ") : String(names || "");
     clearMix(); save(); restart();
   } });
   if ($("[data-unlook]")) $("[data-unlook]").onclick = () => { delete draft.look; delete draft.lookLabel; save(); restart(); };

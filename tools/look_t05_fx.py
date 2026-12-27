@@ -168,11 +168,34 @@ def _fx_s212_thermal(img: np.ndarray, _rng: np.random.Generator) -> np.ndarray:
     return np.clip(out, 0.0, 1.0)
 
 
-def _fx_e011_local_develop(img: np.ndarray, _rng: np.random.Generator) -> np.ndarray:
+def _validate_geom(cx: float | None = None, cy: float | None = None, rx: float | None = None, ry: float | None = None) -> dict[str, float]:
+    """校验并填充默认几何参数（默认值与历史硬编码完全一致，零回归）。"""
+    g = {
+        "cx": 0.5 if cx is None else float(cx),
+        "cy": 0.5 if cy is None else float(cy),
+        "rx": 0.34 if rx is None else float(rx),
+        "ry": 0.40 if ry is None else float(ry),
+    }
+    if not (0.0 <= g["cx"] <= 1.0 and 0.0 <= g["cy"] <= 1.0):
+        raise ValueError(f"几何中心须在 [0, 1] 范围内：cx={g['cx']}, cy={g['cy']}")
+    if not (g["rx"] > 0.0 and g["ry"] > 0.0):
+        raise ValueError(f"几何半径须大于 0：rx={g['rx']}, ry={g['ry']}")
+    return g
+
+
+def _fx_e011_local_develop(
+    img: np.ndarray,
+    _rng: np.random.Generator,
+    *,
+    cx: float = 0.5,
+    cy: float = 0.5,
+    rx: float = 0.34,
+    ry: float = 0.40,
+) -> np.ndarray:
     """局部显影：中心椭圆形区域饱和锐利显影，外围退回低反差淡冷底纸态。"""
     h, w, _ = img.shape
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    dist = np.sqrt(((xx / max(w - 1, 1) - 0.5) / 0.34) ** 2 + ((yy / max(h - 1, 1) - 0.5) / 0.40) ** 2)
+    dist = np.sqrt(((xx / max(w - 1, 1) - cx) / rx) ** 2 + ((yy / max(h - 1, 1) - cy) / ry) ** 2)
     mask = np.clip(1.0 - (dist - 0.65) / 0.65, 0.0, 1.0)
     mask = (mask * mask * (3.0 - 2.0 * mask))[..., None]
     y = _luma(img)[..., None]
@@ -235,13 +258,28 @@ def check_pair(before_path: Path, after_path: Path) -> dict[str, Any]:
     }
 
 
-def render_pair(preset: str, input_path: Path, out_before: Path, out_after: Path) -> dict[str, Any]:
+def render_pair(
+    preset: str,
+    input_path: Path,
+    out_before: Path,
+    out_after: Path,
+    *,
+    cx: float | None = None,
+    cy: float | None = None,
+    rx: float | None = None,
+    ry: float | None = None,
+) -> dict[str, Any]:
     if preset not in PRESETS:
         raise ValueError(f"未知预设：{preset}（可选：{', '.join(PRESETS)}）")
     desc, seed, fn = PRESETS[preset]
+    has_geom = any(v is not None for v in (cx, cy, rx, ry))
+    geom = _validate_geom(cx, cy, rx, ry) if has_geom else None
     src, w, h = _decode_rgb(input_path)
     rng = np.random.default_rng(seed)
-    after = fn(src, rng)
+    if preset == "e011_local_develop" and geom is not None:
+        after = _fx_e011_local_develop(src, rng, **geom)
+    else:
+        after = fn(src, rng)
     _encode_rgb(src, out_before)
     _encode_rgb(after, out_after)
     metrics = check_pair(out_before, out_after)
@@ -249,6 +287,7 @@ def render_pair(preset: str, input_path: Path, out_before: Path, out_after: Path
         "preset": preset,
         "desc": desc,
         "size": [w, h],
+        **({"geom": geom} if preset == "e011_local_develop" and geom is not None else {}),
         "shaBefore": _sha256(out_before),
         "shaAfter": _sha256(out_after),
         **metrics,
@@ -262,6 +301,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--input", default="", help="源底图路径")
     ap.add_argument("--out-before", default="", help="输出 before 图路径")
     ap.add_argument("--out-after", default="", help="输出 after 图路径")
+    ap.add_argument("--cx", type=float, default=None, help="可选椭圆中心 X（0–1，默认 0.5）")
+    ap.add_argument("--cy", type=float, default=None, help="可选椭圆中心 Y（0–1，默认 0.5）")
+    ap.add_argument("--rx", type=float, default=None, help="可选椭圆半径 X（>0，默认 0.34）")
+    ap.add_argument("--ry", type=float, default=None, help="可选椭圆半径 Y（>0，默认 0.40）")
     args = ap.parse_args(argv)
     if args.list:
         for name, (desc, seed, _) in PRESETS.items():
@@ -269,7 +312,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not (args.preset and args.input and args.out_before and args.out_after):
         ap.error("请提供 --preset / --input / --out-before / --out-after，或使用 --list")
-    res = render_pair(args.preset, Path(args.input), Path(args.out_before), Path(args.out_after))
+    res = render_pair(
+        args.preset, Path(args.input), Path(args.out_before), Path(args.out_after),
+        cx=args.cx, cy=args.cy, rx=args.rx, ry=args.ry,
+    )
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0 if res["ok"] else 1
 

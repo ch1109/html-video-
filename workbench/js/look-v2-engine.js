@@ -307,11 +307,20 @@ export function createV2Store(profile, detailData, userFavIds = [], dims = {}, k
       const small = () => Object.fromEntries(Object.entries({ ...st.params, ...(st.paramSec ? { _duration: st.paramSec } : {}), ...(st.viewingAspect !== "16:9" ? { _aspect: st.viewingAspect } : {}) }).filter(([, x]) => !String(x).startsWith("data:")));
       const cut = (s) => s.split(/[、,，;；\n]+/).map((x) => x.trim()).filter(Boolean);
       const fmtRange = (r) => (r ? `（片段 [${r[0]}, ${r[1]}) 秒）` : "");
+      const viewNoteParts = [
+        p.brief && `内容：${p.brief}`,
+        p.keep && `必须保留：${p.keep}`,
+        st.t02Mode && `版式模式：${st.t02Mode}`,
+        st.t05Note && `调色要点：${st.t05Note}`,
+      ].filter(Boolean);
+      const mergedNote = viewNoteParts.length
+        ? [...new Set([...(now.note ? [now.note] : []), ...viewNoteParts])].join("；").slice(0, 400)
+        : now.note;
       patchMix({
         ...(whole && profile.kind === "style" ? { style: profile.id, params: small() } : {}), ...(whole && profile.kind === "effect" ? { effect: profile.id, params: small() } : {}),
         said: { ...now.said, ...Object.fromEntries(picks.map((x) => [x.dim, `${x.value}${fmtRange(x.clipRange)}`])) }, borrow: { ...now.borrow, ...own, ...Object.fromEntries(picks.map((x) => [x.dim, x.styleId])) },
         locks: [...new Set([...now.locks, ...st.locks.map((l) => l.dim)])], exclude: [...new Set([...now.exclude, ...cut(p.avoid)])],
-        note: [p.brief && `内容：${p.brief}`, p.keep && `必须保留：${p.keep}`].filter(Boolean).join("；").slice(0, 400) || now.note,
+        note: mergedNote,
       });
     },
     /** 能不能写进作品：技术条目和没有拆出规律的手法只能复制指令。 */

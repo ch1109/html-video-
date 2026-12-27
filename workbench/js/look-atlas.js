@@ -250,29 +250,42 @@ export async function comboView(v, id) {
       <div><h1 tabindex="-1">${esc(c.name)}</h1><p class="lk-line">${esc(c.say)}</p><ul class="at-parts" aria-label="由这几项组成"></ul><p class="at-note lk-fine" role="status"></p>
         <div class="lk-acts lk-acts2"><button type="button" class="btn btn-primary" data-a="use">应用到作品</button><button type="button" class="btn" data-a="mix">加入组合</button><button type="button" class="btn btn-ghost" data-a="reset" hidden>恢复原样</button></div></div></div></article>`;
   const list = body.querySelector(".at-parts");
+  const isUsablePart = (p) => seen(p) || d.byId[p.id]?.state === "own";
+  const partBadge = (p) => {
+    const t = d.byId[p.id];
+    if (!t) return "跨领域/未加载";
+    return d.states?.[t.state] || "待确认";
+  };
   const draw = () => {
-    list.innerHTML = parts.map((p, n) => `<li><label><span>${esc(p.axisName)}</span><select class="select" data-n="${n}">${swaps(p)}</select></label><button type="button" class="btn btn-ghost btn-sm" data-cut="${n}" aria-label="去掉${esc(p.axisName)}：${esc(p.name)}">去掉</button></li>`).join("");
+    list.innerHTML = parts.map((p, n) => {
+      const control = isUsablePart(p)
+        ? `<select class="select" data-n="${n}">${swaps(p)}</select>`
+        : `<span class="at-part-ro" data-ro="${n}" title="${esc(d.byId[p.id]?.why || "该词条非独立确认状态，暂只读展示")}">${esc(p.name)} <small class="lk-fine">（${esc(partBadge(p))}，只读）</small></span>`;
+      return `<li><label><span>${esc(p.axisName)}</span>${control}</label><button type="button" class="btn btn-ghost btn-sm" data-cut="${n}" aria-label="去掉${esc(p.axisName)}：${esc(p.name)}">去掉</button></li>`;
+    }).join("");
+    const usable = parts.filter(isUsablePart);
+    const degraded = parts.length - usable.length;
     const raw = parts.filter((p) => d.byId[p.id]?.state === "raw").length, same = parts.map((p) => p.id).join() === c.parts.map((p) => p.id).join();
-    body.querySelector(".at-note").textContent = !parts.length ? "已经全去掉了。" : `${same ? "" : "和上面的画面已经不一样了。"}${raw ? `其中 ${raw} 项还没考据，交给 Agent 时只有名称。` : ""}`;
+    body.querySelector(".at-note").textContent = !parts.length ? "已经全去掉了。" : `${same ? "" : "和上面的画面已经不一样了。"}${degraded ? `其中 ${degraded} 项非独立词条，已降级为只读徽标，应用时不会带走死链。` : ""}${raw ? `其中 ${raw} 项还没考据，交给 Agent 时只有名称。` : ""}`;
     body.querySelector("[data-a=reset]").hidden = same;
-    ["use", "mix"].forEach((k) => { body.querySelector(`[data-a=${k}]`).disabled = !parts.length; });
+    ["use", "mix"].forEach((k) => { body.querySelector(`[data-a=${k}]`).disabled = !usable.length; });
   };
   draw();
-  const rows = () => parts.map((p) => ({ ref: p.ref, name: seen(p) ? `${p.axisName}：${p.name}` : p.name }));
+  const rows = () => parts.filter(isUsablePart).map((p) => ({ ref: p.ref, name: seen(p) ? `${p.axisName}：${p.name}` : p.name }));
   body.onchange = (e) => {
     const n = e.target.dataset.n;
     if (n === undefined) return;
     const to = e.target.value, t = d.byId[to];
     parts[n] = { ...parts[n], id: to, ref: t ? refOf(t) : to, name: e.target.selectedOptions[0].textContent };
-    draw(); list.querySelector(`[data-n="${n}"]`).focus();
+    draw(); (list.querySelector(`[data-n="${n}"]`) || list.querySelector(`[data-cut="${n}"]`))?.focus();
   };
   body.onclick = (e) => {
     const b = e.target.closest("button"), x = b?.dataset || {};
     if (x.open) env.go({ id: x.open });
     else if (x.cut) { parts.splice(Number(x.cut), 1); draw(); (list.querySelector(`[data-cut="${Math.min(Number(x.cut), parts.length - 1)}"]`) || body.querySelector("[data-a=reset]")).focus(); }
     else if (x.a === "back") env.go({});
-    else if (x.a === "reset") { parts = c.parts.map((p) => ({ ...p })); draw(); list.querySelector("select").focus(); }
-    else if (x.a === "mix") { addRules(rows()); ctx.toast(`「${c.name}」的 ${parts.length} 项已加入组合`); }
+    else if (x.a === "reset") { parts = c.parts.map((p) => ({ ...p })); draw(); (list.querySelector("select") || list.querySelector("[data-cut]"))?.focus(); }
+    else if (x.a === "mix") { const useRows = rows(); addRules(useRows); ctx.toast(`「${c.name}」的 ${useRows.length} 项已加入组合`); }
     else if (x.a === "use") choose(v, rows(), c.name);
   };
 }

@@ -63,12 +63,36 @@ export function renderV2PrimaryStage(host, store, toast, o = {}) {
   if (profile.mode === "sound" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T09" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T10" && profile.story) { host.__lk2StageStop = VIEWS.T10.mount(host, { profile }); return; }
-  if (type === "T02" && VIEWS.T02.ready(item, profile)) { host.__lk2StageStop = VIEWS.T02.mount(host, { item, profile }); return; }
-  if (profile.mode === "text" || !item) return textStage(host, profile);
-  if (item.mediaType === "before_after" || (type === "T05" && item.mediaType === "image")) {
-    host.__lk2StageStop = VIEWS.T05.mount(host, { item, profile, onZoom: openZoomDialog, hasViewLack });
+  if (type === "T02" && VIEWS.T02.ready(item, profile)) {
+    const stop = VIEWS.T02.mount(host, { item, profile });
+    state.t05Note = "";
+    const syncT02 = () => {
+      const m = host.querySelector('[data-ly-mode][aria-pressed="true"]')?.textContent?.trim() || "";
+      const isLong = host.querySelector('[data-ly-opt="long"][aria-pressed="true"]');
+      state.t02Mode = m ? `${m}${isLong ? "（长中文）" : ""}` : "";
+    };
+    const onT02Click = () => queueMicrotask(syncT02);
+    syncT02();
+    host.addEventListener("click", onT02Click);
+    host.__lk2StageStop = () => { host.removeEventListener("click", onT02Click); stop?.(); };
     return;
   }
+  if (type !== "T02") state.t02Mode = "";
+  if (profile.mode === "text" || !item) { state.t05Note = ""; return textStage(host, profile); }
+  if (item.mediaType === "before_after" || (type === "T05" && item.mediaType === "image")) {
+    const stop = VIEWS.T05.mount(host, { item, profile, onZoom: openZoomDialog, hasViewLack });
+    const syncT05 = () => {
+      const zone = host.querySelector('[data-gr-zone][aria-pressed="true"]')?.textContent?.trim() || "";
+      const summary = host.querySelector(".lk2-gr-summary")?.textContent?.trim() || "";
+      state.t05Note = zone || (summary ? summary.slice(0, 60) : "");
+    };
+    const onT05Click = () => queueMicrotask(syncT05);
+    syncT05();
+    host.addEventListener("click", onT05Click);
+    host.__lk2StageStop = () => { host.removeEventListener("click", onT05Click); stop?.(); };
+    return;
+  }
+  state.t05Note = "";
   if (type === "T11" && sampleCandidate?.interactive) {
     host.__lk2StageStop = VIEWS.T11.mount(host, { item, profile, state, live: sampleCandidate, base: { src: item.videoUrl, poster: item.posterUrl, label: item.title, badge: item.sourceLabel, duration: item.duration, segments: item.segments }, toast, redraw, hasViewLack });
     return;
@@ -130,14 +154,30 @@ function imageStage(host, item) {
 
 /** 真实作品：点了才加载官方播放器，直接从那几秒开始。不下载，也不存副本。 */
 function filmStage(host, item) {
+  const siteName = { bilibili: "哔哩哔哩", youtube: "YouTube", vimeo: "Vimeo", tiktok: "TikTok", douyin: "抖音", x: "X" }[item.player?.site] || "原网站";
+  const hasEmbed = Boolean(item.player?.src);
+  const noSeek = item.player?.seek === false;
+  const fromAt = clock(item.from);
+  const rangeTxt = `${fromAt} 到 ${clock(item.to)}`;
+  const btnTitle = hasEmbed ? "播放这一段" : "去原网站看这一段";
+  const btnSub = !hasEmbed
+    ? `${rangeTxt} · 暂不支持站内嵌入播放，打开原网站后请手动拖到 ${fromAt}`
+    : noSeek
+      ? `${rangeTxt} · 画面由${siteName}提供，该平台不支持直接跳秒，打开后请手动拖到 ${fromAt}`
+      : `${rangeTxt} · 画面由${siteName}提供，点了才连接`;
+  const ctrlNote = noSeek
+    ? `该平台不支持直接跳秒，打开后请手动拖到 ${fromAt}${item.storyNote ? ` · ${item.storyNote}` : ""}`
+    : !hasEmbed
+      ? `需在原网站观看，请手动拖到 ${fromAt}${item.storyNote ? ` · ${item.storyNote}` : ""}`
+      : item.storyNote || "";
   host.innerHTML = `
     <div class="lk2-stage-frame lk2-film" data-film>
-      <button type="button" class="lk2-film-go"><strong>播放这一段</strong><span>${esc(clock(item.from))} 到 ${esc(clock(item.to))} · 画面由${esc({ bilibili: "哔哩哔哩", youtube: "YouTube", vimeo: "Vimeo", tiktok: "TikTok", douyin: "抖音" }[item.player?.site] || "原网站")}提供，点了才连接</span></button>
+      <button type="button" class="lk2-film-go"><strong>${esc(btnTitle)}</strong><span>${esc(btnSub)}</span></button>
     </div>
-    <div class="lk2-stage-controls"><span class="lk2-meta-text">${esc(item.storyNote)}</span><a class="lk2-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">去原网站看</a></div>`;
+    <div class="lk2-stage-controls"><span class="lk2-meta-text">${esc(ctrlNote)}</span><a class="lk2-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">去原网站看</a></div>`;
   const go = host.querySelector(".lk2-film-go");
   go.addEventListener("click", () => {
-    if (!item.player?.src) return window.open(item.url, "_blank", "noopener,noreferrer");
+    if (!hasEmbed) return window.open(item.url, "_blank", "noopener,noreferrer");
     const f = document.createElement("iframe");
     Object.assign(f, { src: item.player.src, title: item.title, allowFullscreen: true, referrerPolicy: "strict-origin-when-cross-origin" });
     f.allow = "autoplay; fullscreen; encrypted-media";

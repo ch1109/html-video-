@@ -589,8 +589,8 @@ const suites = {
     await p.tap(".lk-like-ask .btn-primary"); ok("什么都没选就提示", await p.until(() => document.querySelector(".lk-like .lk-msg").textContent));
     await p.tap('.lk-like-parts input[value="transition"]'); await p.tap(".lk-like-ask .btn-primary"); ok("列出能做出来的样片，自己排第一", await p.until(() => document.querySelectorAll(".lk-like-side li").length > 1 && document.querySelector(".lk-like-side input:checked").value === "E061"));
     await p.fill(".lk-like [name=own]", "雨停之前，先别急着走"); await p.tap(".lk-like-side form .btn"); await p.tap(".lk-like [data-k=use]"); await p.waitForSelector("#lk-pid");
-    const pid = await p.$eval("#lk-pid", (n) => [...n.options].map((x) => x.value).find(Boolean)); await p.select("#lk-pid", pid); ok("写入前先看会改什么", await p.until(() => document.querySelector("#lk-diff")?.textContent.includes("甩镜横扫")));
-    await p.until(() => !document.querySelector(".lk-apply [data-a=go]").disabled); await p.tap(".lk-apply [data-a=go]"); ok("加进作品", await p.until(() => document.querySelector(".lk-state")?.textContent.includes("甩镜横扫"))); await p.tap(".lk-state [data-a=undo]"); ok("能撤销", await p.until(() => !document.querySelector(".lk-state")?.textContent.includes("甩镜横扫")));
+    const pid = await p.$eval("#lk-pid", (n) => [...n.options].map((x) => x.value).find(Boolean)); await p.select("#lk-pid", pid); ok("写入前先看会改什么", await p.until(() => document.querySelector(".lk-apply [data-a=go]")?.textContent === "应用" && !document.querySelector(".lk-apply [data-a=go]").disabled && document.querySelector("#lk-diff")?.textContent.includes("甩镜横扫")));
+    await p.tap(".lk-apply [data-a=go]"); ok("加进作品", await p.until(() => document.querySelector(".lk-state")?.textContent.includes("甩镜横扫"))); await p.tap(".lk-state [data-a=undo]"); ok("能撤销", await p.until(() => !document.querySelector(".lk-state")?.textContent.includes("甩镜横扫")));
     ok("全程没有连外站", !outside.length, outside[0]); ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
     const q = await open("#looks?id=N008", 1440, 900, "v2"); await q.until(() => document.querySelector("[data-act=like]")); await q.tap("[data-act=like]"); await q.waitForSelector(".lk-like-ask"); await q.tap('.lk-like-parts input[value="sound"]'); await q.tap(".lk-like-ask .btn-primary");
     ok("做不出来就照实说，并记下来", await q.until(() => /现在还做不出这个/.test(document.querySelector(".lk-like")?.textContent || ""))); await q.tap("[data-k=unwant]"); ok("可以不记", await q.until(() => !document.querySelector(".lk-like"))); await q.close();
@@ -605,7 +605,16 @@ const suites = {
     }
   },
 };
-await Promise.all(Object.entries(suites).filter(([k]) => !only.length || only.includes(k)).map(async ([k, fn]) => { try { await fn(); } catch (e) { count++; fails.push(`${k}: ${e.message}`); console.log(`失败  ${k}: ${e.message}`); } }));
+// 写状态用例（改动项目选择、收藏、偏好、任务单、变体或提示词）串行执行，避免与 .workbench/ 或项目目录竞争导致抖动；只读用例保留并发
+const WRITE_SUITES = new Set(["params", "prompt", "use", "browse", "atlas", "taste", "like"]);
+const selected = Object.entries(suites).filter(([k]) => !only.length || only.includes(k));
+const runOne = async ([k, fn]) => {
+  try { await fn(); } catch (e) { count++; fails.push(`${k}: ${e.message}`); console.log(`失败  ${k}: ${e.message}`); }
+};
+const readOnlySuites = selected.filter(([k]) => !WRITE_SUITES.has(k));
+const writeSuites = selected.filter(([k]) => WRITE_SUITES.has(k));
+await Promise.all(readOnlySuites.map(runOne));
+for (const entry of writeSuites) await runOne(entry);
 await browser.close();
 console.log(`\n${count - fails.length}/${count} 通过`);
 process.exit(fails.length ? 1 : 0);

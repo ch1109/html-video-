@@ -1,11 +1,37 @@
 /** 就地选取：盖在当前页面上面打开，不换页、不重画，关掉后原来的播放位置和没保存的内容都还在。 */
 import { mountLooks } from "./looks.js";
+import { getMix, mixEntry } from "./look-mix.js";
+
+/** 合并 T02 模式、T05 要点与现有备注，确保透传到 note 且不超过后端 400 字上限。 */
+export function mergeLookNote(baseNote = "", extra = {}) {
+  const parts = [
+    String(baseNote || "").trim(),
+    extra.viewMode && `版式模式：${String(extra.viewMode).trim()}`,
+    extra.gradeNote && `调色要点：${String(extra.gradeNote).trim()}`,
+    extra.note && String(extra.note).trim(),
+  ].filter(Boolean);
+  return [...new Set(parts)].join("；").slice(0, 400);
+}
+
+/** 构造统一的选择载荷（供 composer / storyboard / look-picker 共用，向下兼容旧调用）。 */
+export function buildLookSelection(extra = {}) {
+  const m = getMix();
+  const note = mergeLookNote(m.note, extra);
+  const exclude = [...new Set([...(m.exclude || []), ...(Array.isArray(extra.exclude) ? extra.exclude : [])])];
+  const look = {
+    entries: [mixEntry(extra.scope)],
+    locks: m.locks.map((dim) => ({ dim })),
+    note,
+    exclude,
+  };
+  return { look, mix: m, note, exclude };
+}
 
 function ensureCss() {
   return Promise.all(["looks", "research"].filter((n) => !document.querySelector(`link[href$="/assets/${n}.css"]`)).map((n) => new Promise((ok) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = `/assets/${n}.css`; l.onload = l.onerror = ok; document.head.append(l); })));
 }
 
-/** opts: {pid, scope, scopeLabel, onChoose, onApplied, id}。返回关闭函数。 */
+/** opts: {pid, scope, scopeLabel, onChoose, onApplied, id, note, viewMode, gradeNote, exclude}。返回关闭函数。 */
 export async function openLookPicker(ctx, opts = {}) {
   await ensureCss();
   const back = document.activeElement;
@@ -41,7 +67,7 @@ export async function openLookPicker(ctx, opts = {}) {
   dlg.showModal();
   const open = (params) => mountLooks(host, inner, {
     embedded: true, ...opts, ...params, id: params.id, compare: params.compare, close,
-    go: open, onChoose: opts.onChoose ? (names) => { opts.onChoose(names); close(); } : null, onApplied: opts.onApplied,
+    go: open, onChoose: opts.onChoose ? (names) => { opts.onChoose(names, buildLookSelection(opts)); close(); } : null, onApplied: opts.onApplied,
   }).then(() => { host.scrollTop = 0; }).catch((e) => inner.toast(e.message, true));
   await open({ id: opts.id });
   return close;
