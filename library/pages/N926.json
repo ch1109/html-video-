@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "N926",
+  "definition": "三格连续画面中，陶瓷马克杯、杯柄、木桌与窗框位置形状完全静止，只有杯口一缕白色热气逐帧向上卷曲飘散。",
+  "generalPromptEn": "Seamless 3-panel horizontal filmstrip, no borders, no text. Locked-off camera of ceramic coffee mug on wooden desk; mug, handle, and tabletop stay 100% static across all 3 frames while only delicate white steam curls upward.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "Gemini APP（只读 AI 配方对照 · 外包交付经主 Agent 抽检）",
+    "modelNote": "围绕「图生视频」展示两张合格输出（含换题材对照）与一张失败反例，不伪造可调滑杆。",
+    "outputNote": "两张合格输出均达成核心约束；失败反例直观暴露常见失控形态。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化配方提示词",
+        "text": "Seamless 3-panel horizontal filmstrip, no borders, no text. Locked-off camera of ceramic coffee mug on wooden desk; mug, handle, and tabletop stay 100% static across all 3 frames while only delicate white steam curls upward."
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A",
+        "media": "file:N926/example-ef16ad98.webp",
+        "check": "三格连续画面中，陶瓷马克杯、杯柄、木桌与窗框位置形状完全静止，只有杯口一缕白色热气逐帧向上卷曲飘散。"
+      },
+      {
+        "label": "合格输出 B（换题材）",
+        "media": "file:N926/example-fbc643c0.webp",
+        "check": "三格连续画面中，石灯笼、苔石与岸边树影完全锁定不动，仅有池塘水面一圈涟漪自中心逐帧向外柔和扩散。"
+      }
+    ],
+    "locks": [
+      "严格达成「图生视频」核心视觉约束",
+      "画幅满出血 16:9，无白边、乱码文字或水印"
+    ],
+    "freeVars": [
+      "主体题材、场景与配色可按创作任务自由替换",
+      "次要环境道具与背景氛围细节允许自然变化"
+    ],
+    "failureExample": {
+      "media": "file:N926/example-8aae6c35.webp",
+      "note": "未将主体局部运动与静止区域隔离，导致杯柄和桌面随热气产生非预期的融化与几何漂移。"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-27T19:04:00",
+  "sourceKey": "Outsource-W1-B3/X04-05"
+}

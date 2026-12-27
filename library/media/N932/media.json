@@ -1,0 +1,53 @@
+{
+  "id": "N932",
+  "items": [
+    {
+      "role": "example",
+      "subject": "演播室讲解者说完停顿后自然闭唇侧身（三帧序列）",
+      "alt": "三格序列展示演播室讲解者第1帧清晰开口发声，第2帧句尾停顿双唇自然闭合，第3帧45度侧身转头时保持闭唇且下颌边缘干净无贴片痕迹。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Studio presenter lip-sync sequence: Frame 1 speaking clearly facing camera; Frame 2 natural closed-lip pause at end of sentence; Frame 3 turning 45 degrees sideways with lips naturally closed and clean jawline.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-12/ok1",
+      "file": "example-b98bbfd1.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "a8d6e800f970829f74c64518a9d56bcd3ae6b4376b2cb243cd9231ecda62d853",
+      "at": "2026-12-27T19:04:08"
+    },
+    {
+      "role": "example",
+      "subject": "美术馆策展人说完闭唇转向展品（三帧序列，换题材）",
+      "alt": "三格序列展示展厅策展人第1帧面对镜头自然讲解，第2帧句末停顿唇线闭合，第3帧优雅侧身面向画作时唇形稳定、肤色与光影连续。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Gallery curator lip-sync sequence: Frame 1 speaking gently to camera; Frame 2 clean closed-lip pause; Frame 3 turning smoothly toward gallery artwork with closed mouth and natural facial lighting.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-12/ok2",
+      "file": "example-a8cd58db.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "e57984f5294c03b9ecb95388d33b7a1b999d4a4f769eb7184520918ef30a0405",
+      "at": "2026-12-27T19:04:08"
+    },
+    {
+      "role": "example",
+      "subject": "转头时刻嘴部贴片错位悬空的失败反例",
+      "alt": "第3帧人物侧身转头后，嘴部仍在停顿期僵硬大张，且口型贴片滑出嘴唇轮廓浮在脸颊边缘并露出明显色差方块。",
+      "tool": "Gemini APP",
+      "prompt": "3-panel filmstrip showing lip-sync failure during head turn, no text. In Frame 3 as the presenter turns sideways, a mismatched wide-open mouth patch slips off the lips onto the cheek with a harsh rectangular skin-tone seam.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-12/fail",
+      "file": "example-8ce662ec.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "92eaa017d8ee9872e74862c26bfd549c1271e042d310f2b7964d8cff4ae0854d",
+      "at": "2026-12-27T19:04:09"
+    }
+  ]
+}

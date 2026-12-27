@@ -1,0 +1,53 @@
+{
+  "id": "N930",
+  "items": [
+    {
+      "role": "example",
+      "subject": "借胡桃木门柱遮挡无痕衔接两间房（三帧序列）",
+      "alt": "三格序列展示身穿橄榄绿外套的女性自左向右穿过门框，中间帧利用前景胡桃木门柱自然划屏遮挡完成分段交接，第3帧同向走入餐厅且服装光色完全延续。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Long-take stitched transition: Frame 1 woman in olive coat walks left-to-right in sunlit living room; Frame 2 foreground walnut doorway pillar passes naturally across frame as occlusion wipe; Frame 3 same woman continues left-to-right into warm dining room.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-10/ok1",
+      "file": "example-d6a5dfa0.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "e267ca4d6bed7df085d38464e32bd7313a9ceec4aa383e8e182964223557009d",
+      "at": "2026-12-27T19:04:05"
+    },
+    {
+      "role": "example",
+      "subject": "借石灰岩石柱遮挡衔接展廊与中庭（三帧序列，换题材）",
+      "alt": "三格序列展示前推镜头沿展廊移动，中间帧借近景石灰岩石柱短遮挡完成无缝续拍，第3帧同向推入开阔雕塑中庭，行进轴线一致。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Forward gliding camera through museum corridor; Frame 2 passes close behind a limestone column creating a natural occlusion wipe; Frame 3 emerges seamlessly into a sunlit sculpture courtyard along the same motion axis.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-10/ok2",
+      "file": "example-dcb359f2.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "094db42709250e1a0de34124596bd768958c35bf81078250483df74541ab48fb",
+      "at": "2026-12-27T19:04:06"
+    },
+    {
+      "role": "example",
+      "subject": "无遮挡硬切且越轴变装的失败反例",
+      "alt": "缺少自然遮挡交接点，第3帧人物突然180度反向行走，橄榄绿外套变成亮红色，暖光客厅也跳切成了冷蓝走廊。",
+      "tool": "Gemini APP",
+      "prompt": "3-panel filmstrip showing broken long-take stitch failure, no text. No occlusion wipe between frames; in Frame 3 the woman abruptly reverses walking direction by 180 degrees, her olive coat turns bright red, and the room jumps into a cold blue hallway.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-10/fail",
+      "file": "example-a91b115c.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "717a750d6af0847c54b30f8ba9b2a51904f6a69a88767befd586e9cbfdc821b6",
+      "at": "2026-12-27T19:04:06"
+    }
+  ]
+}

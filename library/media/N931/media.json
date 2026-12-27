@@ -1,0 +1,53 @@
+{
+  "id": "N931",
+  "items": [
+    {
+      "role": "example",
+      "subject": "真人举杯动作精准迁至陶瓷机器人（双格对照）",
+      "alt": "左格为真人手握水杯抬至胸前的参考动作，右格目标角色为圆润白瓷3D机器人，手指握持水杯的接触点、手肘高度与躯干倾角完全对齐，且全程保持机器人身份。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: real person lifting clear water glass to chest height. Right: cute matte white ceramic 3D robot replicating the exact hand grip contact point, elbow angle, and posture while preserving 100% robot character identity.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-11/ok1",
+      "file": "example-728c1ddd.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "b90b85e53b175375824fa17ac57765bf362e42f87206c3a1c57a718ac28c49fe",
+      "at": "2026-12-27T19:04:07"
+    },
+    {
+      "role": "example",
+      "subject": "把杆舞者动作迁至毛衣狐狸角色（双格对照，换题材）",
+      "alt": "左格为舞者单手扶木把杆伸展的参考姿态，右格为2D赛璐璐穿针织毛衣的小狐狸，手掌搭杆接触点、抬头角度与重心完全对应且角色设定不变。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: dancer resting one hand on wooden ballet barre in poised stretch. Right: 2D cel-shaded fox character wearing knit sweater matching exact hand-to-barre contact point, spine curve, and pose while keeping fox identity intact.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-11/ok2",
+      "file": "example-fa25dbce.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "d211602ddab06d1f88df469719622df9276445728c56cb07cfdd8a76793fd36a",
+      "at": "2026-12-27T19:04:07"
+    },
+    {
+      "role": "example",
+      "subject": "抓握脱节且角色头部串回真人的失败反例",
+      "alt": "右格机器人的手掌与水杯错开导致水杯悬空，同时机器人头部一半串型变成了真人五官，动作接触点与角色身份双重失守。",
+      "tool": "Gemini APP",
+      "prompt": "Full-bleed diptych showing motion-transfer failure, no text. Right panel shows the robot's hand completely missing the floating water glass AND the robot head disturbingly morphing half-human, breaking both contact point and character identity.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-11/fail",
+      "file": "example-9ff4261e.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "f5cbd5f115db013f32100ee7986af9e64125ee15296efab11af67b5709c6aba9",
+      "at": "2026-12-27T19:04:07"
+    }
+  ]
+}

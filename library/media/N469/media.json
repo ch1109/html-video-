@@ -64,6 +64,54 @@
       "height": 720,
       "sha": "92d822972365cdaf168bf8af5c463c137a1c1a1d1fbf05024ccbee2d6eec8a24",
       "at": "2026-12-27T16:34:04"
+    },
+    {
+      "role": "example",
+      "subject": "手把蓝皮书沿物理路径插回书架（三帧序列）",
+      "alt": "三格连续画面清晰展示人手托起蓝色精装书、顺时针转正书脊避开隔板、再平稳推入书架空位，手指与隔板遮挡关系准确。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Frame 1: hand holding tilted blue hardcover book in front of oak shelf. Frame 2: hand smoothly rotates book upright approaching empty slot with accurate finger occlusion. Frame 3: book slides cleanly into bookshelf.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-06/ok1",
+      "file": "example-c9e58e50.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "036bdbb939690d3cea2610c6d86ffa1545478525d56c6dc5ac8d70f0fefc3389",
+      "at": "2026-12-27T19:04:01"
+    },
+    {
+      "role": "example",
+      "subject": "手提起黑陶壶落回石垫（三帧序列，换题材）",
+      "alt": "三格连续画面展示人手稳握黑陶茶壶提梁，沿自然弧线抬离托盘并稳稳落在深灰石垫上，接触点与遮挡连贯。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Frame 1: hand grips matte black ceramic teapot handle on wooden tray. Frame 2: hand lifts teapot in smooth physical arc across midair. Frame 3: teapot rests cleanly centered on dark slate coaster.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-06/ok2",
+      "file": "example-a090b042.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "0c63f9c9898c6eca5e7659b28a8fa1d65c9c8af013a6cfa1d6e3ffea2f13cc20",
+      "at": "2026-12-27T19:04:01"
+    },
+    {
+      "role": "example",
+      "subject": "未规划中间路径导致书本穿模半透明变形的失败反例",
+      "alt": "中间帧里蓝色精装书没有绕开书架木板，直接半透明重影穿模穿过实木隔板并出现错位双影。",
+      "tool": "Gemini APP",
+      "prompt": "3-panel filmstrip showing start-end frame interpolation failure, no text. In the middle frame the blue hardcover book ghosts semi-transparently straight through the solid wooden bookshelf plank with impossible clipping and morphing artifacts.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-06/fail",
+      "file": "example-8472abd8.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "85f192e8eeafb79ab0cf5291499f170538fa7d3b4be1ad5e810c662dd6327740",
+      "at": "2026-12-27T19:04:01"
     }
   ]
 }

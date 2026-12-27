@@ -1,0 +1,21 @@
+{
+  "id": "N913",
+  "items": [
+    {
+      "role": "example",
+      "subject": "保持顶部阅读位置固定、正文色块条逐段增量展开的三格流式呈现示意",
+      "alt": "三格极简浅色卡片以纯圆角骨架条与蓝色光标示意流式输出：顶部起始位置始终固定不变，内容行依次从 2 行、5 行增量铺展至 8 行，无文字。",
+      "tool": "Gemini Image Generation",
+      "prompt": "Clean minimalist UI 3-frame sequence illustrating incremental streaming content generation using abstract rounded gray skeleton bars and blue cursor bar: top anchored steadily across frames as lines grow from 2 to 5 to 8. Strictly no text, no letters, no numbers.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B2/M06-05/img",
+      "file": "example-a36e5b02.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "f2cac9875492dcfbdfbf73e6e5e18e882b3f8e129ed6ea99dc43c591f29fde05",
+      "at": "2026-12-27T19:03:51"
+    }
+  ]
+}

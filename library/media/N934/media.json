@@ -1,0 +1,53 @@
+{
+  "id": "N934",
+  "items": [
+    {
+      "role": "example",
+      "subject": "插画人物快走而植物墙纸纹理跨帧锁定（三帧序列）",
+      "alt": "三格连续水粉动画中，穿芥末黄外套的人物快步自左向右走过，人物衣摆与发丝边缘锐利无拖影，背景鼠尾草绿植物墙纸纹样三帧完全稳定不闪烁。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel horizontal filmstrip, no borders, no text. Hand-painted gouache animation of woman in mustard coat walking left-to-right past sage-green botanical wallpaper; across all 3 frames the wallpaper pattern stays 100% locked and flicker-free while the moving coat edge stays crisp.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-14/ok1",
+      "file": "example-793fd327.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "1a1a347136463278fb8ed847ff765462a62d1c66493873c0b8a6908ac1193edd",
+      "at": "2026-12-27T19:04:10"
+    },
+    {
+      "role": "example",
+      "subject": "保留有意阳光扫移同时锁定陶砖壁纹（三帧序列，换题材）",
+      "alt": "三格连续水彩室内动画中，午后斜射阳光按意图自左向右平滑扫过陶砖墙面，同时每块几何陶砖线条、画纸颗粒与晃动纱帘边缘保持稳定清晰。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel horizontal filmstrip, no borders, no text. Watercolor studio animation with terracotta tiled wall as golden afternoon sunlight glides smoothly across frames 1 to 3; intentional lighting shift stays smooth while every tile line and texture remains completely flicker-free.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-14/ok2",
+      "file": "example-63fbb378.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "007b1f78530bfd468fcba4a967d3d12fba88865dfd41da560d65ed2e57c1181b",
+      "at": "2026-12-27T19:04:11"
+    },
+    {
+      "role": "example",
+      "subject": "背景墙纸剧烈沸腾闪烁且运动人物糊边重影的失败反例",
+      "alt": "三格连续画面中，背景植物墙纸在第2、3帧剧烈闪烁崩解成紫黄噪点色块，同时快走人物轮廓拖出大片半透明涂抹残影。",
+      "tool": "Gemini APP",
+      "prompt": "3-panel filmstrip showing severe temporal flickering and motion smearing failure, no text. Botanical wallpaper violently boils across frames into chaotic purple-yellow blotches and scrambled pixel noise while the walking woman leaves heavy smeared ghosting trails.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-14/fail",
+      "file": "example-8fcdb2b3.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "46ab61decbcae5698d4b9d9747e4f7157f4b598b3dcad68bd09d8ad4e2c3985a",
+      "at": "2026-12-27T19:04:11"
+    }
+  ]
+}

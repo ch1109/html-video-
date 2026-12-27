@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "N932",
+  "definition": "三格序列展示演播室讲解者第1帧清晰开口发声，第2帧句尾停顿双唇自然闭合，第3帧45度侧身转头时保持闭唇且下颌边缘干净无贴片痕迹。",
+  "generalPromptEn": "Seamless 3-panel filmstrip, no text. Studio presenter lip-sync sequence: Frame 1 speaking clearly facing camera; Frame 2 natural closed-lip pause at end of sentence; Frame 3 turning 45 degrees sideways with lips naturally closed and clean jawline.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "Gemini APP（只读 AI 配方对照 · 外包交付经主 Agent 抽检）",
+    "modelNote": "围绕「口型同步」展示两张合格输出（含换题材对照）与一张失败反例，不伪造可调滑杆。",
+    "outputNote": "两张合格输出均达成核心约束；失败反例直观暴露常见失控形态。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化配方提示词",
+        "text": "Seamless 3-panel filmstrip, no text. Studio presenter lip-sync sequence: Frame 1 speaking clearly facing camera; Frame 2 natural closed-lip pause at end of sentence; Frame 3 turning 45 degrees sideways with lips naturally closed and clean jawline."
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A",
+        "media": "file:N932/example-b98bbfd1.webp",
+        "check": "三格序列展示演播室讲解者第1帧清晰开口发声，第2帧句尾停顿双唇自然闭合，第3帧45度侧身转头时保持闭唇且下颌边缘干净无贴片痕迹。"
+      },
+      {
+        "label": "合格输出 B（换题材）",
+        "media": "file:N932/example-a8cd58db.webp",
+        "check": "三格序列展示展厅策展人第1帧面对镜头自然讲解，第2帧句末停顿唇线闭合，第3帧优雅侧身面向画作时唇形稳定、肤色与光影连续。"
+      }
+    ],
+    "locks": [
+      "严格达成「口型同步」核心视觉约束",
+      "画幅满出血 16:9，无白边、乱码文字或水印"
+    ],
+    "freeVars": [
+      "主体题材、场景与配色可按创作任务自由替换",
+      "次要环境道具与背景氛围细节允许自然变化"
+    ],
+    "failureExample": {
+      "media": "file:N932/example-8ce662ec.webp",
+      "note": "未对齐句尾停顿闭唇与转头遮挡时刻，导致侧脸帧出现口型贴片错位、色差方框和违和张嘴。"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-27T19:04:09",
+  "sourceKey": "Outsource-W1-B3/X04-12"
+}

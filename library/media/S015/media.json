@@ -1,0 +1,37 @@
+{
+  "id": "S015",
+  "items": [
+    {
+      "role": "example",
+      "subject": "纯黑底亮绿等宽系统自检命令行终端画面",
+      "alt": "极暗纯黑底上严格左对齐排布高饱和亮绿色等宽短命令行（> INIT 01 OK 至 > RUN 05 OK）与发光方块光标，无乱码。",
+      "tool": "Gemini Image Generation",
+      "prompt": "Minimalist hacker terminal screen graphic design, full bleed 16:9 widescreen. Pure pitch-black background (#040704). Strictly left-aligned crisp bright neon phosphor green (#00FF41) monospace terminal lines: '> INIT 01 OK', '> SYS 02 OK', '> NET 03 OK', '> MEM 04 OK', '> RUN 05 OK', '> _' with glowing green block cursor. Zero garbled characters.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B1/S015/1",
+      "file": "example-c7ab118f.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "344ba8b38f834679b3992149cd68aaf3070e5924ed8d1a41116019a13a85fb09",
+      "at": "2026-12-27T19:03:34"
+    },
+    {
+      "role": "example",
+      "subject": "微扫描线黑底亮绿等宽卫星信号同步终端画面",
+      "alt": "带细腻横扫描线的暗黑底板上靠左竖排高饱和亮绿等宽状态行（> LINK 01 / > SYNC 02 OK / > READY）与实心光标，无多余修饰。",
+      "tool": "Gemini Image Generation",
+      "prompt": "Minimalist retro command-line console graphic, full bleed 16:9 widescreen. Pitch-black matte background with subtle horizontal scanlines. Strictly left-aligned bright emerald-green (#00FF55) monospace lines: '> LINK 01', '> SYNC 02 OK', '> SIG 98 OK', '> PING 04 OK', '> READY', '> _' with solid green cursor block.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B1/S015/2",
+      "file": "example-6bb97a0e.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "0a216cede570313449f8967f5bcebb5eac30bcf647a140acd1beffe8acc8a12f",
+      "at": "2026-12-27T19:03:35"
+    }
+  ]
+}

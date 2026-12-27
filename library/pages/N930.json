@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "N930",
+  "definition": "三格序列展示身穿橄榄绿外套的女性自左向右穿过门框，中间帧利用前景胡桃木门柱自然划屏遮挡完成分段交接，第3帧同向走入餐厅且服装光色完全延续。",
+  "generalPromptEn": "Seamless 3-panel filmstrip, no text. Long-take stitched transition: Frame 1 woman in olive coat walks left-to-right in sunlit living room; Frame 2 foreground walnut doorway pillar passes naturally across frame as occlusion wipe; Frame 3 same woman continues left-to-right into warm dining room.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "Gemini APP（只读 AI 配方对照 · 外包交付经主 Agent 抽检）",
+    "modelNote": "围绕「长镜分段」展示两张合格输出（含换题材对照）与一张失败反例，不伪造可调滑杆。",
+    "outputNote": "两张合格输出均达成核心约束；失败反例直观暴露常见失控形态。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化配方提示词",
+        "text": "Seamless 3-panel filmstrip, no text. Long-take stitched transition: Frame 1 woman in olive coat walks left-to-right in sunlit living room; Frame 2 foreground walnut doorway pillar passes naturally across frame as occlusion wipe; Frame 3 same woman continues left-to-right into war"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A",
+        "media": "file:N930/example-d6a5dfa0.webp",
+        "check": "三格序列展示身穿橄榄绿外套的女性自左向右穿过门框，中间帧利用前景胡桃木门柱自然划屏遮挡完成分段交接，第3帧同向走入餐厅且服装光色完全延续。"
+      },
+      {
+        "label": "合格输出 B（换题材）",
+        "media": "file:N930/example-dcb359f2.webp",
+        "check": "三格序列展示前推镜头沿展廊移动，中间帧借近景石灰岩石柱短遮挡完成无缝续拍，第3帧同向推入开阔雕塑中庭，行进轴线一致。"
+      }
+    ],
+    "locks": [
+      "严格达成「长镜分段」核心视觉约束",
+      "画幅满出血 16:9，无白边、乱码文字或水印"
+    ],
+    "freeVars": [
+      "主体题材、场景与配色可按创作任务自由替换",
+      "次要环境道具与背景氛围细节允许自然变化"
+    ],
+    "failureExample": {
+      "media": "file:N930/example-a91b115c.webp",
+      "note": "未在自然前景遮挡处交接分段，续拍后发生180度越轴、服装跳色和环境色温断裂。"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-27T19:04:06",
+  "sourceKey": "Outsource-W1-B3/X04-10"
+}

@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "N927",
+  "definition": "左格橡木桌上为白瓷郁金香花瓶，右格仅花瓶替换为墨绿玻璃尤加利叶花瓶，底影与桌光自然融合，旁边的咖啡杯、书本与窗光丝毫未变。",
+  "generalPromptEn": "Seamless full-bleed diptych, no text. Left: oak table with white ceramic tulip vase beside coffee cup and open notebook. Right: only the vase is replaced with an emerald glass vase holding eucalyptus with matching contact shadow, while cup, notebook, and table remain pixel-locked.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "Gemini APP（只读 AI 配方对照 · 外包交付经主 Agent 抽检）",
+    "modelNote": "围绕「局部重绘」展示两张合格输出（含换题材对照）与一张失败反例，不伪造可调滑杆。",
+    "outputNote": "两张合格输出均达成核心约束；失败反例直观暴露常见失控形态。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化配方提示词",
+        "text": "Seamless full-bleed diptych, no text. Left: oak table with white ceramic tulip vase beside coffee cup and open notebook. Right: only the vase is replaced with an emerald glass vase holding eucalyptus with matching contact shadow, while cup, notebook, and table remain pixel-locked"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A",
+        "media": "file:N927/example-53ebe119.webp",
+        "check": "左格橡木桌上为白瓷郁金香花瓶，右格仅花瓶替换为墨绿玻璃尤加利叶花瓶，底影与桌光自然融合，旁边的咖啡杯、书本与窗光丝毫未变。"
+      },
+      {
+        "label": "合格输出 B（换题材）",
+        "media": "file:N927/example-9c4a19c4.webp",
+        "check": "左格为米白布艺单人椅，右格仅座椅替换为焦糖皮质休闲椅且地毯投影准确，周围落地灯、边几、绿植与墙画完全保持原样。"
+      }
+    ],
+    "locks": [
+      "严格达成「局部重绘」核心视觉约束",
+      "画幅满出血 16:9，无白边、乱码文字或水印"
+    ],
+    "freeVars": [
+      "主体题材、场景与配色可按创作任务自由替换",
+      "次要环境道具与背景氛围细节允许自然变化"
+    ],
+    "failureExample": {
+      "media": "file:N927/example-460d4bfb.webp",
+      "note": "重绘边界留有明显矩形色差接缝、缺少桌面接触影，且遮罩外的咖啡杯被连带篡改。"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-27T19:04:02",
+  "sourceKey": "Outsource-W1-B3/X04-07"
+}

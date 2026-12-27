@@ -1,0 +1,53 @@
+{
+  "id": "N928",
+  "items": [
+    {
+      "role": "example",
+      "subject": "石拱庭院无缝扩图并延续透视光源（双格对照）",
+      "alt": "左格为局部裁切的阳光石拱庭院，右格无缝向外延展拱门顶部、两侧石柱与前景石阶，砖缝透视、暖阳方向与投影完全连贯。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: tightly cropped sunlit stone courtyard arch. Right: seamless outpainted expansion revealing full arch top, side columns, and stone steps with continuous perspective lines and matching afternoon sunlight.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-08/ok1",
+      "file": "example-dac0c4be.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "a58fadf6e108a938eb183935d83bed1d82211035185ad61aef6b5117848fef2e",
+      "at": "2026-12-27T19:04:03"
+    },
+    {
+      "role": "example",
+      "subject": "红电车秋日大道无缝扩图（双格对照，换题材）",
+      "alt": "左格为近景裁切的复古红色电车，右格自然向外扩展出轨道延伸线、两侧金黄梧桐树冠与街角建筑，原车主体零变形。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: closely cropped vintage red tram. Right: seamless outpainted wide view extending tram tracks, golden autumn plane trees, and sunlit boulevard facades while keeping the original tram identical.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-08/ok2",
+      "file": "example-41d0ae22.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "5cc7e65482f685743b53a91fe88e060708be97f028f1974484ebd6cdab861ad8",
+      "at": "2026-12-27T19:04:03"
+    },
+    {
+      "role": "example",
+      "subject": "扩图边界断裂且光色透视冲突的失败反例",
+      "alt": "右格中心原图边缘露出清晰直切接缝，向外扩展的区域突然变成冷紫霓虹夜景且地面透视错位。",
+      "tool": "Gemini APP",
+      "prompt": "Full-bleed diptych showing outpainting failure, no text. Right panel has a sharp visible crop seam around the original sunlit courtyard, while expanded outer areas abruptly turn into clashing purple neon night lighting with broken perspective.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-08/fail",
+      "file": "example-eea9ab74.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "3b68a505e608252de9cb5999a3fd33b53ba2f5bfa54dc5dca058e814d4720f73",
+      "at": "2026-12-27T19:04:04"
+    }
+  ]
+}

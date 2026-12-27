@@ -1,0 +1,37 @@
+{
+  "id": "S200",
+  "items": [
+    {
+      "role": "example",
+      "subject": "暖纸编辑风三列守恒比例桑基流量账本图",
+      "alt": "暖米白底呈现左 3 源头、中 2 汇总池到右 4 去向的桑基流量带，每条色带宽度严格按流量比例绘制且起点与各列高度严密守恒总额，无文字。",
+      "tool": "Python matplotlib (DataViz)",
+      "prompt": "Programmatic editorial Sankey flow ledger visualization (1920x1080, 16:9 full bleed, matplotlib): 3-column strictly mass-conserving Sankey diagram on warm cream paper (#F6F4EE) with cubic bezier ribbons whose widths are strictly proportional to volume summing identically to 100 across all 3 columns. Zero text, zero numbers.",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "Outsource-W1-B1/S200/1",
+      "file": "example-726c75cf.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "sha": "4ff266500aed73d88763a21ee15fd8482f1b92d7368541093e5f725e21c646d3",
+      "at": "2026-12-27T19:03:42"
+    },
+    {
+      "role": "example",
+      "subject": "深海暗色风能源电网三列守恒比例流量账本图",
+      "alt": "深蓝黑底以青绿、亮蓝、琥珀与珊瑚半透明贝塞尔流带串联 2 能源起点、3 枢纽与 3 终端，全部流带宽度严格按比例且总额守恒，无文字。",
+      "tool": "Python matplotlib (DataViz)",
+      "prompt": "Programmatic dark-mode energy Sankey flow ledger (1920x1080, 16:9 full bleed, matplotlib): 2 primary sources -> 3 bus nodes -> 3 outputs on deep navy background (#0D131E), strictly proportional semi-transparent flow ribbons conserving exact total height across columns. Zero text, zero numbers.",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "Outsource-W1-B1/S200/2",
+      "file": "example-28e61ea1.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "sha": "830c1be37bb182d3d58c4d6ff89cc0c6c362bca76cecb269a49674d14004e6bd",
+      "at": "2026-12-27T19:03:42"
+    }
+  ]
+}

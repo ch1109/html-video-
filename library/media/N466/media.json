@@ -48,6 +48,54 @@
       "height": 720,
       "sha": "ed93fc1b9caec19307074270ba09e4c44c181102a7729e076d43bc6eb2d14635",
       "at": "2026-12-27T16:34:01"
+    },
+    {
+      "role": "example",
+      "subject": "给标题留白的灯塔书封构图（水粉媒介）",
+      "alt": "低地平线构图，红色海岬灯塔置于右下三分之一处，上方留出大片浅杏色无云晴空供标题排版，全画无文字。",
+      "tool": "Gemini APP",
+      "prompt": "Book cover illustration composition in gouache, solitary red-and-white coastal lighthouse on rocky cliff placed in lower right third, expansive clean warm apricot sky occupying top half for negative-space title area, full-bleed 16:9, no text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-01/ok1",
+      "file": "example-d16623c9.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "f5ed7e732bb2a9dc2bc36d36c01223c30c5a02f5c51e39ac57bb9579eef85810",
+      "at": "2026-12-27T19:03:58"
+    },
+    {
+      "role": "example",
+      "subject": "给标题留白的拱桥池塘书封构图（水彩媒介，换题材）",
+      "alt": "石拱小桥与睡莲池塘集中在画面下半部，上方留出干净的青灰薄雾天空负空间，视角稳定，全画无文字。",
+      "tool": "Gemini APP",
+      "prompt": "Book cover illustration in delicate watercolor, stone footbridge over misty lily pond anchored in bottom half, serene pale blue-grey misty sky occupying upper half as uncluttered title negative space, full-bleed 16:9, no text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-01/ok2",
+      "file": "example-8ac489dd.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "68410fa03a2ed07eba4c7c15d0271b90787388107a5fcf7a829e55e349bd7e0f",
+      "at": "2026-12-27T19:03:58"
+    },
+    {
+      "role": "example",
+      "subject": "主体塞满全画且无留白的失败反例",
+      "alt": "灯塔、海浪、悬垂树枝、密集飞鸟与挂灯塞满画面四角，顶部和中央均无可读标题留白区域。",
+      "tool": "Gemini APP",
+      "prompt": "Overcrowded chaotic book cover illustration where lighthouse, crashing waves, overhanging branches, dense flock of birds, and hanging lanterns fill 100 percent of frame leaving zero negative space for typography, full-bleed 16:9, no text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-01/fail",
+      "file": "example-3ddbcef4.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "69509e2c0ed8df424a67cbdb092b8123ff0a0e700831a550945e37686c3688b0",
+      "at": "2026-12-27T19:03:58"
     }
   ]
 }

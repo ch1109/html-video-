@@ -1,0 +1,37 @@
+{
+  "id": "S202",
+  "items": [
+    {
+      "role": "example",
+      "subject": "暖米白科研风实线观测与虚线扇形区间预测不确定性图谱",
+      "alt": "暖米白网格底中央以竖向虚线清晰切分历史与未来：左侧深蓝实线带圆点表观测值，右侧珊瑚橙虚线配三层渐浅扇形置信区间表预测不确定性，无文字。",
+      "tool": "Python matplotlib (DataViz)",
+      "prompt": "Programmatic scientific uncertainty fan chart (1920x1080, 16:9 full bleed, matplotlib): warm paper background (#F7F5EF), crisp vertical dashed divider separating deep-navy solid observed curve with markers on left from coral-orange dashed forecast curve with 3 nested confidence uncertainty bands fanning outward on right. Zero text, zero numbers.",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "Outsource-W1-B1/S202/1",
+      "file": "example-d0decd15.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "sha": "57d3569c9e09c0313b9c30a66464810e9aea8862ab912a26b24de283db64bd14",
+      "at": "2026-12-27T19:03:42"
+    },
+    {
+      "role": "example",
+      "subject": "深蓝暗色气象遥测风实线观测与青色扇形预测不确定性图谱",
+      "alt": "深蓝黑细网格底中间以清晰竖向虚线作界：左侧冰白实线与采样点记录实测曲线，右侧亮青虚线展开三层半透明置信扇区呈现预测范围，无文字。",
+      "tool": "Python matplotlib (DataViz)",
+      "prompt": "Programmatic dark-mode telemetry forecast uncertainty chart (1920x1080, 16:9 full bleed, matplotlib): deep navy background (#0B111C), clear vertical dashed boundary separating crisp ice-white solid observed series on left from glowing cyan dashed forecast line and layered cyan uncertainty fan on right. Zero text, zero numbers.",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "Outsource-W1-B1/S202/2",
+      "file": "example-2951e322.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "sha": "a5c614c52a771e27425259c5fbc1666c00bfa45d81b6edb42599ca286d009bfd",
+      "at": "2026-12-27T19:03:43"
+    }
+  ]
+}

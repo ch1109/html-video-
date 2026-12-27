@@ -1,0 +1,53 @@
+{
+  "id": "N926",
+  "items": [
+    {
+      "role": "example",
+      "subject": "固定机位仅杯口热气升起（三帧序列）",
+      "alt": "三格连续画面中，陶瓷马克杯、杯柄、木桌与窗框位置形状完全静止，只有杯口一缕白色热气逐帧向上卷曲飘散。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel horizontal filmstrip, no borders, no text. Locked-off camera of ceramic coffee mug on wooden desk; mug, handle, and tabletop stay 100% static across all 3 frames while only delicate white steam curls upward.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-05/ok1",
+      "file": "example-ef16ad98.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "24151da58fad1d8e046ecc3df2a01121c19ea8cd40b621140edccf5ceb206b03",
+      "at": "2026-12-27T19:04:00"
+    },
+    {
+      "role": "example",
+      "subject": "固定机位仅池面涟漪扩散（三帧序列，换题材）",
+      "alt": "三格连续画面中，石灯笼、苔石与岸边树影完全锁定不动，仅有池塘水面一圈涟漪自中心逐帧向外柔和扩散。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel horizontal filmstrip, no borders, no text. Locked-off camera of tranquil stone garden pond and lantern; stone lantern and rocks stay 100% static across all 3 frames while gentle concentric water ripples expand outward.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-05/ok2",
+      "file": "example-fbc643c0.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "1b2788b1d9390164f248e823d4ebd2eda4654fbaccfcad40b7665764d947f5aa",
+      "at": "2026-12-27T19:04:00"
+    },
+    {
+      "role": "example",
+      "subject": "静止杯身与桌面随热气一起融化扭曲的失败反例",
+      "alt": "三格序列中热气上升的同时，本应静止的马克杯杯柄、杯口与木桌边缘逐帧软化变形并向上拉扯。",
+      "tool": "Gemini APP",
+      "prompt": "3-panel filmstrip showing image-to-video motion leakage failure, no text. As steam rises from the coffee mug across frames 1 to 3, the static ceramic mug handle, rim, and wooden tabletop melt, warp, and distort upward.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-05/fail",
+      "file": "example-8aae6c35.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "204b050eef61e2ac725ccbfe347573d3f90225824e8b3375af2f16284815afb5",
+      "at": "2026-12-27T19:04:00"
+    }
+  ]
+}

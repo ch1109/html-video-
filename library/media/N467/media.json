@@ -64,6 +64,54 @@
       "height": 720,
       "sha": "dea8eadd1b53eacdb21a6584cd3a8fe298904d23551fe3c215cf7980885df5e3",
       "at": "2026-12-27T16:34:02"
+    },
+    {
+      "role": "example",
+      "subject": "水粉书店质感迁至渔港（双格对照）",
+      "alt": "左格为暖棕与青灰笔触的水粉书店，右格完整保留相同水粉纸纹、笔触颗粒和色温，将主体与地点彻底替换为清晨渔港与木船。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: cozy indie bookstore painted in textured warm matte gouache. Right: bustling coastal fishing harbor with wooden boats painted in identical gouache brushwork, paper grain, and color palette, cleanly replacing subject and location.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-02/ok1",
+      "file": "example-a3e954b2.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "9ce1983941674e8c682f8732aa83758d01de0ae435fa5e9bb9f7df56fb14a593",
+      "at": "2026-12-27T19:03:59"
+    },
+    {
+      "role": "example",
+      "subject": "靛蓝朱红孔版画咖啡馆迁至高山铁桥（双格对照，换题材）",
+      "alt": "左格为靛蓝与朱红双色套印孔版画街角咖啡馆，右格沿用完全一致的网点套印质感与配色，替换为穿过高山石拱桥的蒸汽列车。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: corner cafe in indigo and vermilion risograph halftone print. Right: vintage train crossing alpine stone viaduct rendered in identical risograph halftone grain and two-ink palette.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-02/ok2",
+      "file": "example-de6ec377.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "8317873f1b39508a9f0d4963de89f8547d76784b954bd15d931b86c93cf1ec20",
+      "at": "2026-12-27T19:03:59"
+    },
+    {
+      "role": "example",
+      "subject": "参考图主体元素泄漏到目标地点的失败反例",
+      "alt": "左格为水粉书店，右格虽切换为海港，但原参考图里的木书架与成摞旧书直接泄漏漂浮在海面与船舷上。",
+      "tool": "Gemini APP",
+      "prompt": "Full-bleed diptych showing style-transfer content leakage failure, no text. Left: gouache bookstore. Right: harbor where wooden bookshelves and stacks of books from the reference image awkwardly leak onto the ocean waves and fishing boats.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-02/fail",
+      "file": "example-4a6353c4.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "d744aaeceb25d869552a8d2ba6945d50222e29b9af5dbfc59905e8d35aceaf4d",
+      "at": "2026-12-27T19:03:59"
     }
   ]
 }

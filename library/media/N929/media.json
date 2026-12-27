@@ -1,0 +1,53 @@
+{
+  "id": "N929",
+  "items": [
+    {
+      "role": "example",
+      "subject": "实拍骑行转水彩且跨帧笔触稳定（三帧序列）",
+      "alt": "三格连续画面记录骑行者沿河畔小路蹬踏前行，车轮转动与姿态连贯，三帧的水彩纸纹、色块边界与绿树色调高度一致无漂移。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Video-to-video watercolor transfer of a cyclist riding along a sunlit riverside path; pedaling pose progresses smoothly across 3 frames while watercolor brushwork, palette, and paper texture stay temporally locked.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-09/ok1",
+      "file": "example-c707b6e6.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "65e62e93bde1ea1bf650d099e2848292855cb787019084026d830a836df81596",
+      "at": "2026-12-27T19:04:04"
+    },
+    {
+      "role": "example",
+      "subject": "阳光排练室舞者转油画棒且笔触稳定（三帧序列，换题材）",
+      "alt": "三格连续画面记录舞者在阳光木地板排练室旋转起舞，裙摆与手臂动作顺滑，三帧的暖调油画棒颗粒和衣褶质感保持统一。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless 3-panel filmstrip, no text. Video-to-video warm oil-pastel transfer of a dancer twirling in a sunlit wooden studio; motion flows smoothly across 3 frames while pastel grain, dress color, and lighting remain completely consistent.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-09/ok2",
+      "file": "example-6f4f549a.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "5967eea7349e3adf996860896f3ac888991428981e931dfab21f1ea7a544dbf2",
+      "at": "2026-12-27T19:04:05"
+    },
+    {
+      "role": "example",
+      "subject": "跨帧风格剧烈漂移且车轮变形的失败反例",
+      "alt": "三格连续画面中，第1帧是浅水彩，第2帧骤变成霓虹粉漫画线稿且车轮扭曲，第3帧又变成浑浊厚油画，时间结构完全失稳。",
+      "tool": "Gemini APP",
+      "prompt": "3-panel filmstrip showing severe video-to-video temporal drift failure, no text. Frame 1 is soft watercolor cyclist, Frame 2 mutates into neon-pink comic ink with a bent wheel, Frame 3 shifts into muddy dark oil paint with melting background.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-09/fail",
+      "file": "example-5cca552d.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "d05e96ec7eafa6d47948ad7cbdf110f98f68adf267303a7895ce1dddf8383fe2",
+      "at": "2026-12-27T19:04:05"
+    }
+  ]
+}

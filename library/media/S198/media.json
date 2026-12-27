@@ -1,0 +1,37 @@
+{
+  "id": "S198",
+  "items": [
+    {
+      "role": "example",
+      "subject": "暖米白编辑风 10×10 精确百点比例人口图（四色等大圆点）",
+      "alt": "暖米白纯底居中排布恰好 10×10 共 100 颗完全等大的圆点，按朱红 28、深海军蓝 35、赭黄 22 与暖灰 15 分区着色，严禁任何文字数字。",
+      "tool": "Python matplotlib (DataViz)",
+      "prompt": "Programmatic editorial data visualization (1920x1080, 16:9 full bleed, matplotlib): exact 10x10 matrix of 100 equal-sized circles on warm cream background (#F6F3EC), grouped cleanly in vermilion (28), deep navy (35), ochre (22), and warm gray (15). Zero text, zero numbers, zero borders.",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "Outsource-W1-B1/S198/1",
+      "file": "example-3ac942c0.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "sha": "eb129bce5e8d4ad905be393431bf668098be622858e6e8070e5497f0fb36e0a8",
+      "at": "2026-12-27T19:03:41"
+    },
+    {
+      "role": "example",
+      "subject": "深炭蓝暗色风 20×5 精确百点宽屏分布图（三色等大光点）",
+      "alt": "深蓝黑画布居中展开恰好 20×5 共 100 颗等大圆点，带细腻微光晕区分亮青 18、钢蓝 44 与暗灰蓝 38 占比，无任何文字与图例。",
+      "tool": "Python matplotlib (DataViz)",
+      "prompt": "Programmatic dark-mode data visualization (1920x1080, 16:9 full bleed, matplotlib): exact 20x5 widescreen grid of 100 equal-sized circles with subtle glow on deep slate background (#0F1520), partitioned into electric cyan (18), steel blue (44), and muted slate (38). Zero text, zero numbers.",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "Outsource-W1-B1/S198/2",
+      "file": "example-c2ce08e1.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "sha": "d8661a500126c7255c96c033d3b8b90c0f2979e5e7af8b8571fdb2a5095a771d",
+      "at": "2026-12-27T19:03:41"
+    }
+  ]
+}

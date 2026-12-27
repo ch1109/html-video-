@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "N933",
+  "definition": "左格为白棚中的哑光黑配黄铜手冲壶，右格原角度与尺寸完全锁定地置入阳光胡桃木书桌，壶底接触影扎实，金属边缘带自然暖窗轮廓光与木面反光。",
+  "generalPromptEn": "Full-bleed seamless diptych, no text. Left: matte-black and brushed-brass pour-over kettle on bright white studio sweep. Right: exact same kettle placed on warm walnut study desk by sunlit window with soft dark contact shadow, golden window rim light, and warm wood bounce.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "Gemini APP（只读 AI 配方对照 · 外包交付经主 Agent 抽检）",
+    "modelNote": "围绕「背景替换」展示两张合格输出（含换题材对照）与一张失败反例，不伪造可调滑杆。",
+    "outputNote": "两张合格输出均达成核心约束；失败反例直观暴露常见失控形态。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化配方提示词",
+        "text": "Full-bleed seamless diptych, no text. Left: matte-black and brushed-brass pour-over kettle on bright white studio sweep. Right: exact same kettle placed on warm walnut study desk by sunlit window with soft dark contact shadow, golden window rim light, and warm wood bounce."
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A",
+        "media": "file:N933/example-b7c7f56b.webp",
+        "check": "左格为白棚中的哑光黑配黄铜手冲壶，右格原角度与尺寸完全锁定地置入阳光胡桃木书桌，壶底接触影扎实，金属边缘带自然暖窗轮廓光与木面反光。"
+      },
+      {
+        "label": "合格输出 B（换题材）",
+        "media": "file:N933/example-60ba1328.webp",
+        "check": "左格为白棚中留有碎发的亚麻西装女性肖像，右格置入逆光木质书房后每缕碎发边缘干净无白边，自然挂上窗外金色轮廓光与面部暖环境反光。"
+      }
+    ],
+    "locks": [
+      "严格达成「背景替换」核心视觉约束",
+      "画幅满出血 16:9，无白边、乱码文字或水印"
+    ],
+    "freeVars": [
+      "主体题材、场景与配色可按创作任务自由替换",
+      "次要环境道具与背景氛围细节允许自然变化"
+    ],
+    "failureExample": {
+      "media": "file:N933/example-6dba2b01.webp",
+      "note": "抠图边缘残留刺眼白边，未重建底座接触影导致物体悬空，且前景冷白棚光未匹配暖黄书桌环境光。"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-27T19:04:10",
+  "sourceKey": "Outsource-W1-B3/X04-13"
+}

@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "N928",
+  "definition": "左格为局部裁切的阳光石拱庭院，右格无缝向外延展拱门顶部、两侧石柱与前景石阶，砖缝透视、暖阳方向与投影完全连贯。",
+  "generalPromptEn": "Seamless full-bleed diptych, no text. Left: tightly cropped sunlit stone courtyard arch. Right: seamless outpainted expansion revealing full arch top, side columns, and stone steps with continuous perspective lines and matching afternoon sunlight.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "Gemini APP（只读 AI 配方对照 · 外包交付经主 Agent 抽检）",
+    "modelNote": "围绕「扩图重构」展示两张合格输出（含换题材对照）与一张失败反例，不伪造可调滑杆。",
+    "outputNote": "两张合格输出均达成核心约束；失败反例直观暴露常见失控形态。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化配方提示词",
+        "text": "Seamless full-bleed diptych, no text. Left: tightly cropped sunlit stone courtyard arch. Right: seamless outpainted expansion revealing full arch top, side columns, and stone steps with continuous perspective lines and matching afternoon sunlight."
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A",
+        "media": "file:N928/example-dac0c4be.webp",
+        "check": "左格为局部裁切的阳光石拱庭院，右格无缝向外延展拱门顶部、两侧石柱与前景石阶，砖缝透视、暖阳方向与投影完全连贯。"
+      },
+      {
+        "label": "合格输出 B（换题材）",
+        "media": "file:N928/example-41d0ae22.webp",
+        "check": "左格为近景裁切的复古红色电车，右格自然向外扩展出轨道延伸线、两侧金黄梧桐树冠与街角建筑，原车主体零变形。"
+      }
+    ],
+    "locks": [
+      "严格达成「扩图重构」核心视觉约束",
+      "画幅满出血 16:9，无白边、乱码文字或水印"
+    ],
+    "freeVars": [
+      "主体题材、场景与配色可按创作任务自由替换",
+      "次要环境道具与背景氛围细节允许自然变化"
+    ],
+    "failureExample": {
+      "media": "file:N928/example-eea9ab74.webp",
+      "note": "扩图边界未延续原图暖日光色与透视灭点，接缝处出现生硬切线且外扩区域光源冲突。"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-27T19:04:04",
+  "sourceKey": "Outsource-W1-B3/X04-08"
+}

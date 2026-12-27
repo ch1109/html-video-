@@ -1,0 +1,53 @@
+{
+  "id": "N927",
+  "items": [
+    {
+      "role": "example",
+      "subject": "仅替换橡木桌上的花瓶并保住周边（双格对照）",
+      "alt": "左格橡木桌上为白瓷郁金香花瓶，右格仅花瓶替换为墨绿玻璃尤加利叶花瓶，底影与桌光自然融合，旁边的咖啡杯、书本与窗光丝毫未变。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: oak table with white ceramic tulip vase beside coffee cup and open notebook. Right: only the vase is replaced with an emerald glass vase holding eucalyptus with matching contact shadow, while cup, notebook, and table remain pixel-locked.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-07/ok1",
+      "file": "example-53ebe119.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "b24da0180d3a82ca1894563fc45e81ceb7a9ffa3c365a55c7678f874eb95ef08",
+      "at": "2026-12-27T19:04:02"
+    },
+    {
+      "role": "example",
+      "subject": "仅替换客厅扶手椅并保住室内陈设（双格对照，换题材）",
+      "alt": "左格为米白布艺单人椅，右格仅座椅替换为焦糖皮质休闲椅且地毯投影准确，周围落地灯、边几、绿植与墙画完全保持原样。",
+      "tool": "Gemini APP",
+      "prompt": "Seamless full-bleed diptych, no text. Left: sunlit living room with beige fabric armchair, floor lamp, side table, and potted plant. Right: only the chair is replaced with a cognac leather lounge chair casting accurate soft shadow on the rug, leaving the rest of the room untouched.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-07/ok2",
+      "file": "example-9c4a19c4.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "842fcd1b20fefe14034d6f074cf6489ce9239249b903d3671e2ef7f4440f79a8",
+      "at": "2026-12-27T19:04:02"
+    },
+    {
+      "role": "example",
+      "subject": "重绘接缝生硬且污染未选区域的失败反例",
+      "alt": "右格新花瓶周围残留明显冷蓝矩形拼接框，花瓶悬空无底影，且遮罩外原本完好的白咖啡杯被连带改成了变形塑料杯。",
+      "tool": "Gemini APP",
+      "prompt": "Full-bleed diptych showing bad inpainting failure, no text. Right panel shows a harsh cold-blue rectangular cutout seam around the replaced vase, missing contact shadow so it floats, and the coffee cup outside the mask accidentally mutates into a distorted cup.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Outsource-W1-B3/X04-07/fail",
+      "file": "example-460d4bfb.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "b6bd0635401a38a4853e061c1cb906aa309fb736c0b60c297241c70223297a38",
+      "at": "2026-12-27T19:04:02"
+    }
+  ]
+}

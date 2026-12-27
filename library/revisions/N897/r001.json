@@ -1,0 +1,17 @@
+{
+  "id": "N897",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T19:03:30",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W1-P0 零demo小类破零：F14-B03",
+  "patch": {
+    "name": "讲者小窗（分屏演示）",
+    "summary": "主屏展示三维模型操作，右下角安全区停靠讲者画中画小窗引导视线。",
+    "lib": "D04",
+    "sub": "人物条",
+    "sourceKey": "Outsource-W1-P0/F14-B03"
+  }
+}

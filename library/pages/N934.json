@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "N934",
+  "definition": "三格连续水粉动画中，穿芥末黄外套的人物快步自左向右走过，人物衣摆与发丝边缘锐利无拖影，背景鼠尾草绿植物墙纸纹样三帧完全稳定不闪烁。",
+  "generalPromptEn": "Seamless 3-panel horizontal filmstrip, no borders, no text. Hand-painted gouache animation of woman in mustard coat walking left-to-right past sage-green botanical wallpaper; across all 3 frames the wallpaper pattern stays 100% locked and flicker-free while the moving coat edge stays crisp.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "Gemini APP（只读 AI 配方对照 · 外包交付经主 Agent 抽检）",
+    "modelNote": "围绕「跨帧去闪烁」展示两张合格输出（含换题材对照）与一张失败反例，不伪造可调滑杆。",
+    "outputNote": "两张合格输出均达成核心约束；失败反例直观暴露常见失控形态。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化配方提示词",
+        "text": "Seamless 3-panel horizontal filmstrip, no borders, no text. Hand-painted gouache animation of woman in mustard coat walking left-to-right past sage-green botanical wallpaper; across all 3 frames the wallpaper pattern stays 100% locked and flicker-free while the moving coat edge s"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A",
+        "media": "file:N934/example-793fd327.webp",
+        "check": "三格连续水粉动画中，穿芥末黄外套的人物快步自左向右走过，人物衣摆与发丝边缘锐利无拖影，背景鼠尾草绿植物墙纸纹样三帧完全稳定不闪烁。"
+      },
+      {
+        "label": "合格输出 B（换题材）",
+        "media": "file:N934/example-63fbb378.webp",
+        "check": "三格连续水彩室内动画中，午后斜射阳光按意图自左向右平滑扫过陶砖墙面，同时每块几何陶砖线条、画纸颗粒与晃动纱帘边缘保持稳定清晰。"
+      }
+    ],
+    "locks": [
+      "严格达成「跨帧去闪烁」核心视觉约束",
+      "画幅满出血 16:9，无白边、乱码文字或水印"
+    ],
+    "freeVars": [
+      "主体题材、场景与配色可按创作任务自由替换",
+      "次要环境道具与背景氛围细节允许自然变化"
+    ],
+    "failureExample": {
+      "media": "file:N934/example-8fcdb2b3.webp",
+      "note": "未抑制跨帧随机纹理抖动导致背景墙纸逐帧沸腾变色，且缺乏运动边缘保护使人物轮廓严重拖影糊边。"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-27T19:04:11",
+  "sourceKey": "Outsource-W1-B3/X04-14"
+}
