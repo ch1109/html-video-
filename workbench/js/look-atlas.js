@@ -241,7 +241,7 @@ export async function comboView(v, id) {
   const swaps = (p) => {
     const taken = new Set(parts.map((x) => x.id));
     if (seen(p)) { const k = p.axis.slice(4); return d.feel.dims.find((x) => x.id === k).values.map((x) => ({ id: `SEE-image-${k}-${x.id}`, name: x.name })).filter((x) => x.id === p.id || !taken.has(x.id)).map(opt(p)).join(""); }
-    const mates = d.terms.filter((t) => live(t) && t.axis === p.axis && (t.id === p.id || !taken.has(t.id)));
+    const mates = d.terms.filter((t) => live(t) && t.axis === p.axis && (t.id === p.id || (t.state === "own" && !taken.has(t.id))));
     return d.subs.map((s) => [s, mates.filter((t) => t.sub === s.id)]).filter(([, r]) => r.length).map(([s, r]) => `<optgroup label="${esc(s.name)}">${r.map(opt(p)).join("")}</optgroup>`).join("");
   };
   const opt = (p) => (t) => `<option value="${t.id}"${t.id === p.id ? " selected" : ""}>${esc(t.name)}</option>`;
