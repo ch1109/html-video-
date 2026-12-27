@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "id": "N469",
+  "definition": "给定起止两帧，重点查中段帧的运动路径、接触和遮挡有没有穿帮或断成两截",
+  "generalPromptZh": "锁定机位与环境光线，从【起始帧状态】沿真实物理路径过渡至【结束帧状态】，重点保护中段手部接触、运动轨迹与遮挡层次连续无断裂，不要出现文字、标志或水印。",
+  "generalPromptEn": "Lock the camera angle and lighting while transitioning smoothly from [START_FRAME_STATE] to [END_FRAME_STATE] along a realistic physical path. Keep hand contact, trajectory, and occlusion continuous with no breaks or distortion, and no text, logos, or watermarks.",
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "AI 视频生成（只读首尾帧连续动作对照）",
+    "modelNote": "锁死起始空杯与结束满杯两帧机位光位，重点单独验收中段注茶帧是否连续无断液；可参考 N222 光影藏瑕与 N224 分镜稳态思路。",
+    "outputNote": "按起始帧 → 中段动作帧 → 结束帧顺序呈现连续注茶过程，反例暴露断液或器皿畸变。",
+    "inputs": [
+      {
+        "role": "frame",
+        "label": "起始帧（空杯）",
+        "media": "file:N469/example-ec7804dc.webp"
+      },
+      {
+        "role": "frame",
+        "label": "结束帧（满杯）",
+        "media": "file:N469/example-698d1074.webp"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "起始帧 · 空琥珀玻璃杯",
+        "media": "file:N469/example-ec7804dc.webp",
+        "check": "锁定暖木桌面、窗光投影、右侧米白圆碟与左侧杯柄竖棱玻璃空杯作为基准。"
+      },
+      {
+        "label": "中段帧 · 黑茶壶连续注茶",
+        "media": "file:N469/example-582a89d8.webp",
+        "check": "机位与杯碟纹丝不动，右上黑色哑光茶壶连续倾倒金色茶汤入杯并升腾热气，杯底折光自然亮起。"
+      },
+      {
+        "label": "结束帧 · 满杯热茶",
+        "media": "file:N469/example-698d1074.webp",
+        "check": "茶壶移出画外，左侧杯柄、杯体与桌面圆碟像素级稳定，杯内满盛冒热气的琥珀茶汤。"
+      }
+    ],
+    "locks": [
+      "机位视角、焦段与桌面背景物件全程固定不动",
+      "茶杯、茶壶几何形状与手部解剖结构稳定不畸变",
+      "中段水流连续落入杯中，轨迹符合自然重力"
+    ],
+    "freeVars": [
+      "壶身倾倒幅度与注茶手腕细微姿态",
+      "杯内液位高度、茶面涟漪与轻薄热气变化",
+      "随液体注入产生的合理局部反光波动"
+    ],
+    "failureExample": {
+      "media": "file:N469/example-a74ef694.webp",
+      "note": "失败反例：左侧杯柄异常分裂重叠为多重杯柄、杯口向右畸变拉出尖嘴，且注入茶水断成数颗空中悬浮液滴。"
+    },
+    "relatedAssets": [
+      "N222",
+      "N224"
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T16:34:00",
+  "sourceKey": "Wave4-X04-MVP/F-X04-06"
+}

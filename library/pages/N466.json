@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "id": "N466",
+  "definition": "先写明主体关系和留白占比，再加媒介与光色，同提示多张比较构图是否稳稳空出标题区",
+  "generalPromptZh": "采用【构图与留白位置】表现【核心主体与动作】，以【媒介材质与光色】控制整体质感和明暗对比，保持留白区匀净无杂物，不要出现任何文字、标志或水印。",
+  "generalPromptEn": "Use [COMPOSITION_AND_NEGATIVE_SPACE] to show [CORE_SUBJECT_AND_ACTION], controlling overall texture and tonal contrast with [MEDIUM_AND_LIGHTING]. Keep the negative space clean and uncluttered, with no text, logos, or watermarks.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "AI 图像生成（只读配方对照 · 示范图由协调者生成核验）",
+    "modelNote": "先写明主体关系、视角与留白占比，再补充媒介与光色；引用既有 AI 商业案例 WK-0009 / WK-0010 同类控场思路。",
+    "outputNote": "两张合格输出均稳稳空出标题留白区，失败反例因杂物拥挤吞没留白。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "结构化构图提示词",
+        "text": "主体偏置下部或一侧，另一大片区域保持平滑低对比浅色背景用于排字；先写站位与留白占比，再写媒介材质与柔和光色，严禁在留白区生成杂物、文字或水印。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "合格输出 A（海岸灯塔）",
+        "media": "file:N466/example-4a144829.webp",
+        "check": "白灯塔与礁石稳落右下角，左上至左侧大片柔和雾蓝海天留白匀净无杂物。"
+      },
+      {
+        "label": "合格输出 B（雪夜木屋）",
+        "media": "file:N466/example-20757f23.webp",
+        "check": "暖灯木屋与积雪松树偏置右下，左侧与上方大面积浅灰白水彩雪天可供排字。"
+      }
+    ],
+    "locks": [
+      "主体严格偏置于预留区以外，不侵入标题安全区",
+      "留白区亮度与纹理平缓干净，方便后期叠加清晰文字",
+      "画幅内不生成任何乱码文字、标志或水印"
+    ],
+    "freeVars": [
+      "主体局部细微姿态与朝向变化",
+      "次要装饰元素的疏密点缀",
+      "浅色背景内部的极柔和明暗呼吸过渡"
+    ],
+    "failureExample": {
+      "media": "file:N466/example-6ab38ef7.webp",
+      "note": "失败反例：红白灯塔居中膨胀，漫天海鸥、翻涌巨浪与乌云挤满整幅画幅，没有留下可用的标题安全区。"
+    },
+    "relatedAssets": []
+  },
+  "by": "agent",
+  "at": "2026-12-27T16:34:00",
+  "sourceKey": "Wave4-X04-MVP/F-X04-01"
+}

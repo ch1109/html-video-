@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "id": "N467",
+  "definition": "固定参考图的笔触和配色质感，主动替换全新主体和地点，检查旧物件有没有串味漏进来",
+  "generalPromptZh": "以【参考风格特征】作为画风锚点，彻底更换为【新主体与新地点】，保留原本的线条粗细、纸纹颗粒与色温比例，不带入参考图里的旧物件，不要出现文字、标志或水印。",
+  "generalPromptEn": "Anchor the visual look on [REFERENCE_STYLE_TRAITS] while completely replacing the content with [NEW_SUBJECT_AND_LOCATION]. Preserve original line weight, grain, and color temperature ratios without leaking old objects from the reference, with no text, logos, or watermarks.",
+  "recipeProof": {
+    "mode": "compare",
+    "tool": "AI 图像生成（只读风格参考迁移对照）",
+    "modelNote": "固定参考图的笔触颗粒、色温倾向与边缘处理，主动把书店题材迁至海港等全新场景。",
+    "outputNote": "两张合格输出保留参考画风且无旧物件泄露，反例把书架等原图道具串味带入新场景。",
+    "inputs": [
+      {
+        "role": "ref",
+        "label": "画风锚点参考图（转角书店）",
+        "media": "file:N467/example-f87b2eee.webp"
+      },
+      {
+        "role": "prompt",
+        "label": "跨题材迁移指令",
+        "text": "仅提取参考图的笔触、颗粒、配色比例与光影温度，将地点和主体彻底更换为海港等全新户外题材，严禁保留参考图原有的室内书架、桌椅等旧物件。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "迁移输出 A（海港渔船）",
+        "media": "file:N467/example-3fdd8ba6.webp",
+        "check": "保留钢笔淡彩细线与低饱和暖旧水彩质感，场景彻底换成石砌码头与三艘渔船，无旧书架残留。"
+      },
+      {
+        "label": "迁移输出 B（山顶天文台）",
+        "media": "file:N467/example-ebc34e0a.webp",
+        "check": "同款钢笔淡彩笔触延展至山丘白色圆顶天文台与远山松柏，跨题材画风统一且不串味。"
+      }
+    ],
+    "locks": [
+      "延续参考图的线条、笔触颗粒与表面材质特征",
+      "保持相近的色温倾向、明度对比与低饱和克制度",
+      "画幅内不出现文字、水印或品牌标志"
+    ],
+    "freeVars": [
+      "全新的主体物件、地形地貌与环境建筑",
+      "随新题材自然调整的景别与透视机位",
+      "新场景内的空间光影走向与天气氛围"
+    ],
+    "failureExample": {
+      "media": "file:N467/example-62c8c97e.webp",
+      "note": "失败反例：参考图原有书店道具严重串味泄露，渔船甲板、石砌码头拱洞与堤岸上塞满了木书架与书本。"
+    },
+    "relatedAssets": []
+  },
+  "by": "agent",
+  "at": "2026-12-27T16:34:00",
+  "sourceKey": "Wave4-X04-MVP/F-X04-02"
+}

@@ -684,6 +684,23 @@ const suites = {
         ok("连着换声音，只有最后一个选中", (await p.$$eval('[data-snd-track][aria-pressed="true"]', (n) => n.map((x) => x.dataset.sndTrack))).join() === ids.at(-1)); await p.tap("[data-mode=only]"); ok("能只听声音", await p.$eval("[data-pic]", (n) => n.hidden)); await done(p, "重点落下");
       },
       async () => { const p = await v2("#looks?id=N005"); ok("叙事先看讲法", (await type(p)) === "T10"); await p.tap("[data-fact]:not(:disabled)"); ok("同一件事在两种讲法里一起标出", (await p.$$('[data-fact][aria-pressed="true"]')).length >= 2); await done(p, "叙事"); },
+      async () => {
+        for (const [w, h] of [[1440, 900], [390, 844]]) {
+          const p = await v2("#looks?id=N466", w, h);
+          const r = await p.evaluate(async () => {
+            const rp = document.querySelector(".lk2-rp");
+            const imgs = [...(rp?.querySelectorAll("img") || [])];
+            await Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((res) => { img.onload = img.onerror = res; })));
+            const loaded = imgs.length >= 3 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+            const noFake = (rp?.querySelectorAll('input[type="range"]').length || 0) === 0
+              && ![...(rp?.querySelectorAll("button") || [])].some((b) => /立即生成|一键生成|开始生成/.test(b.textContent || ""));
+            const noOver = document.documentElement.scrollWidth <= innerWidth + 1;
+            return { hasRp: Boolean(rp), loaded, imgs: imgs.length, noFake, noOver };
+          });
+          ok(`N466 X04 ${w}px recipeProof 渲染+图片加载+零溢出+零假控件`, r.hasRp && r.loaded && r.noFake && r.noOver, JSON.stringify(r));
+          await done(p, `N466-${w}`);
+        }
+      },
       ...["S056", "E124", "E068", "N024", "N283", "N163", "N005", "N001"].map((id) => async () => {
         const p = await v2(`#looks?id=${id}`, 390, 844); ok(`${id} 手机宽不溢出`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         const bare = await p.$$eval(".lk2-page button, .lk2-page select, .lk2-page input", (n) => n.filter((x) => !(x.textContent.trim() || x.ariaLabel || x.title || x.labels?.length)).map((x) => x.outerHTML.slice(0, 120))); ok(`${id} 控件都有名字`, !bare.length, bare.join(" | ")); await p.close();

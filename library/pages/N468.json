@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "id": "N468",
+  "definition": "锁定脸型、轮廓、服装和标志物，在多角度跨镜头之间逐项复核角色有没有换脸或变装",
+  "generalPromptZh": "依据【角色参考图】锁定【脸型发型与标志服饰】，在【新镜头角度与动作】下生成连续分镜，确保跨镜身份与配饰前后一致，不要出现文字、标志或水印。",
+  "generalPromptEn": "Follow [CHARACTER_REFERENCE] to lock [FACE_HAIR_AND_SIGNATURE_OUTFIT] while generating [NEW_SHOT_ANGLE_AND_ACTION]. Keep character identity and accessories consistent across shots, with no text, logos, or watermarks.",
+  "recipeProof": {
+    "mode": "multi-frame",
+    "tool": "AI 图像生成（只读多镜角色一致性对照）",
+    "modelNote": "以单张清晰角色设定图锁定脸型、发型、服装与标志邮包；可结合 N223 稳人卡座光位与 N224 分工具策略减少跨镜漂移。",
+    "outputNote": "两张跨镜输出与参考图保持同人同装同标志物，反例出现明显身份/造型漂移。",
+    "inputs": [
+      {
+        "role": "ref",
+        "label": "角色身份参考图（女邮差定妆照）",
+        "media": "file:N468/example-a289a05f.webp"
+      },
+      {
+        "role": "prompt",
+        "label": "跨镜锁定要求",
+        "text": "严格保持参考图女邮差的脸型五官、发型发色、制服颜色剪裁及斜挎邮包标志物一致，在新镜头角度与动作下保持年龄感统一。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "跨镜输出 1（推开邮局木门）",
+        "media": "file:N468/example-5a484c36.webp",
+        "check": "侧身推门动作下棕短发、圆框眼镜、芥末黄粗针织围巾、卡其风衣与深蓝铜扣斜挎邮包全部一致。"
+      },
+      {
+        "label": "跨镜输出 2（石巷回眸近景）",
+        "media": "file:N468/example-5e4578e6.webp",
+        "check": "切换至石墙小巷回眸微笑近景后，五官脸型、圆框眼镜、黄围巾与铜扣蓝背带仍严格保持同一人。"
+      }
+    ],
+    "locks": [
+      "人物脸型比例、五官辨识度与年龄感前后一致",
+      "发型、发色与帽子等头部标志轮廓稳定不变",
+      "主服装配色剪裁与斜挎邮包等标志配饰保持一致"
+    ],
+    "freeVars": [
+      "机位景别与人物正侧背转向角度",
+      "肢体姿态、步伐与手部携带动作",
+      "随新环境自然落下的边缘光与投影变化"
+    ],
+    "failureExample": {
+      "media": "file:N468/example-8e2d61a0.webp",
+      "note": "失败反例：同在木格门前却发生严重身份漂移，变为红长卷发、无眼镜、穿黑皮衣与浅绿丝巾且无邮包的陌生人。"
+    },
+    "relatedAssets": [
+      "N223",
+      "N224"
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T16:34:00",
+  "sourceKey": "Wave4-X04-MVP/F-X04-03"
+}

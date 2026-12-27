@@ -1,0 +1,69 @@
+{
+  "id": "N467",
+  "items": [
+    {
+      "role": "example",
+      "subject": "风格参考跨题材迁移",
+      "alt": "迁移输出 A（海港渔船）：延续钢笔淡彩质感切换至石砌码头三艘渔船无旧物残留",
+      "tool": "image-generator 专图生成（只读配方对照）",
+      "prompt": "严格参考【参考风格图的笔触、颗粒与色盘】，将画面主体和地点彻底替换为【全新目标主体】与【全新目标地点】，保持相同的用色克制度、边缘处理和光影氛围；严禁保留参考图中的原有道具、建筑或室内元素。横版 16:9，不要出现任何文字、标志或水印。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave4-X04-MVP/F-X04-02/x04_02_out1.png",
+      "file": "example-3fdd8ba6.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "09ed8f016c37db1d0b3014344d14a93bdd6c32706439dbcc3c773887eb064de1",
+      "at": "2026-12-27T16:34:01"
+    },
+    {
+      "role": "example",
+      "subject": "风格参考跨题材迁移",
+      "alt": "画风锚点参考图（转角书店）：钢笔淡彩细线与低饱和暖旧水彩转角书店",
+      "tool": "image-generator 专图生成（只读配方对照）",
+      "prompt": "严格参考【参考风格图的笔触、颗粒与色盘】，将画面主体和地点彻底替换为【全新目标主体】与【全新目标地点】，保持相同的用色克制度、边缘处理和光影氛围；严禁保留参考图中的原有道具、建筑或室内元素。横版 16:9，不要出现任何文字、标志或水印。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave4-X04-MVP/F-X04-02/x04_02_ref.png",
+      "file": "example-f87b2eee.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "342f460fccb6895b7ab9b005fac514315d0ab7cd6cb566a8e4638779438020af",
+      "at": "2026-12-27T16:34:01"
+    },
+    {
+      "role": "example",
+      "subject": "风格参考跨题材迁移",
+      "alt": "迁移输出 B（山顶天文台）：同款钢笔淡彩延展至山顶白色圆顶天文台与远山松柏",
+      "tool": "image-generator 专图生成（只读配方对照）",
+      "prompt": "严格参考【参考风格图的笔触、颗粒与色盘】，将画面主体和地点彻底替换为【全新目标主体】与【全新目标地点】，保持相同的用色克制度、边缘处理和光影氛围；严禁保留参考图中的原有道具、建筑或室内元素。横版 16:9，不要出现任何文字、标志或水印。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave4-X04-MVP/F-X04-02/x04_02_out2.png",
+      "file": "example-ebc34e0a.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "98a4e5b21496aa44de2362c6dcb9c469e725bbe76fc5980949e0950a43bd7dc2",
+      "at": "2026-12-27T16:34:02"
+    },
+    {
+      "role": "example",
+      "subject": "风格参考跨题材迁移",
+      "alt": "失败反例：参考图木书架与书本严重串味泄露进渔船甲板与码头拱洞",
+      "tool": "image-generator 专图生成（只读配方对照）",
+      "prompt": "严格参考【参考风格图的笔触、颗粒与色盘】，将画面主体和地点彻底替换为【全新目标主体】与【全新目标地点】，保持相同的用色克制度、边缘处理和光影氛围；严禁保留参考图中的原有道具、建筑或室内元素。横版 16:9，不要出现任何文字、标志或水印。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave4-X04-MVP/F-X04-02/x04_02_fail.png",
+      "file": "example-62c8c97e.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "dea8eadd1b53eacdb21a6584cd3a8fe298904d23551fe3c215cf7980885df5e3",
+      "at": "2026-12-27T16:34:02"
+    }
+  ]
+}
