@@ -1,0 +1,17 @@
+{
+  "id": "N472",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-card-expand-1",
+  "patch": {
+    "name": "工程模板卡原位展开详情",
+    "summary": "悬停或 Tab 聚焦查看浮起预览，点击或 Enter 展开参数清单；点击锁定模板触发权限提示，按 Esc 收回卡片列表。",
+    "lib": "M06",
+    "sub": "点击",
+    "sourceKey": "Outsource-W4B/T11-card-expand-1"
+  }
+}

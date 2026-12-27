@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "id": "N476",
+  "definition": "输入导出文件名、目标帧率与码率实时校验，试填非法字符或超出范围帧率查看当场纠错提示，按 Esc 重置表单。",
+  "interactive": {
+    "kind": "inline-validate",
+    "title": "导出任务参数即时校验",
+    "guide": "输入导出文件名、目标帧率与码率实时校验，试填非法字符或超出范围帧率查看当场纠错提示，按 Esc 重置表单。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "fields": [
+      {
+        "id": "file-slug",
+        "label": "导出文件名",
+        "rule": "仅限字母、数字或短横线",
+        "placeholder": "例：ep04-final-cut",
+        "example": "ep04-final-cut",
+        "errorHint": "请去掉空格或斜杠，仅使用字母、数字和短横线"
+      },
+      {
+        "id": "target-fps",
+        "label": "目标帧率",
+        "rule": "24 / 30 / 60 三档之一",
+        "placeholder": "例：30",
+        "example": "30",
+        "errorHint": "请输入标准帧率 24、30 或 60"
+      },
+      {
+        "id": "bitrate-mbps",
+        "label": "视频码率(Mbps)",
+        "rule": "5 到 80 之间的整数",
+        "placeholder": "例：16",
+        "example": "16",
+        "errorHint": "码率需在 5 至 80 Mbps 之间以兼顾画质与体积"
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-inline-validate-1"
+}

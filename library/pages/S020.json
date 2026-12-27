@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S020",
- "definition": "在纯深黑或深蓝黑背景上，由成百上千颗细小发光圆点构成主体群组，点阵可从完整几何体打散成无序星云，再重新聚拢拼接成另一目标轮廓，不依赖实体表面和硬轮廓线。",
- "fitLimit": "需要看清产品细小螺丝、真实接口文字或复杂人物表情的介绍片，碎点打散后会丢失清晰边界和可读细节。",
- "whyItWorks": "点与点之间留着黑色空隙，大脑会自动把密聚区域补全成物体轮廓；同一批粒子散开又重聚，能把“两个原本无关的概念来自同一套底层元素”用一次连续运动直观表现出来。",
- "generalPromptZh": "制作一幅【起始形态】与【目标形态】的粒子点阵画面，背景为纯粹深蓝黑色。完全由上千颗独立细小的发光圆点组成造型，无实体色块、无连续描边线条。粒子颜色控制在冷白、浅青与深蓝渐变色阶内，边缘略微稀疏，内部密集处自然提亮。主体居中摆放，四周保留充裕深黑留白。不要大面积浓雾炫光、不要粗连线网格、不要真实材质贴图或杂乱背景字。",
- "generalMotionZh": "4 秒连续演变：0–0.8 秒粒子密集排列成完整的起点造型并微微呼吸；0.8–1.8 秒外围粒子率先松动向四周错落飘散，结构边缘瓦解；1.8–2.8 秒同一批粒子受引聚拢，收束勾勒出目标轮廓并停留微颤 0.5 秒；2.8–4.0 秒再次向中心和四周打散为无序悬浮星云，为下一形态衔接留出空间。",
- "generalPromptEn": "Create a particle morphing visual shifting from [START_SHAPE] to [END_SHAPE] on a pure deep navy-black background. Construct the forms exclusively from roughly a thousand tiny, distinct glowing circular dots with no solid fills and no continuous outlines. Keep particle colors strictly within cool white, cyan, and deep blue hues, sparser near the edges and denser where brighter structure appears. Center the cluster with ample dark negative space around it. No oversized bloom glare, no dense wireframe spiderwebs, no photographic textures, no cluttered text.",
- "fitTasks": [
-  "算法数据汇聚与计算过程可视化",
-  "品牌符号或主题字聚散片头",
-  "音频节奏或语音信号视觉响应",
-  "宏观抽象概念转场衔接"
- ],
- "howToMake": [
-  "铺纯深蓝黑背景（亮度低于 5%），留足四边黑底空间（主体占画高约 55%–70%）。",
-  "准备 800–2000 颗细小圆形粒子，半径在 1–3px 之间略作差异，颜色限定在深蓝、浅青与冷白三档。",
-  "设计起点与终点两套轮廓（如球体→字母/标志），动效中间留出一段发散湍流过渡，避免直接直线插值。",
-  "控制粒子密度：边缘略疏、骨架中心略密，让形状在暗底上自然透出亮暗层次。",
-  "每次聚合成新形态后静止微颤 0.6–1 秒再进入下一轮打散，让观众看清最终造型。"
- ],
- "commonPitfalls": [
-  "粒子画得又大又糊还叠加刺眼炫光，整块糊成一片白雾；应缩小单点直径并收紧发光半径。",
-  "点与点之间用大片实线连成密密麻麻蜘蛛网，失去点阵通透感；如需纯粒子，应保持点体独立分离。",
-  "变形全程速度均等且不停顿，观众没来得及认出图形就已经散掉；应在成形节点加上缓入停顿。"
- ],
- "coreTraits": [
-  {
-   "label": "深黑底纯点阵",
-   "text": "背景保持纯暗不堆杂物，画面里唯一可见的造型元素是大小略有不同的细小发光圆点。"
-  },
-  {
-   "label": "无实体线框边",
-   "text": "主体轮廓完全靠点群的疏密边界显现，没有实心色块填充，也没有连续描边轮廓线。"
-  },
-  {
-   "label": "蓝青白冷色阶",
-   "text": "单颗粒子亮度不一，密集交叠处泛亮白，外围边缘偏深蓝或青蓝，形成轻薄纵深。"
-  },
-  {
-   "label": "聚散变形过渡",
-   "text": "动态中同一批粒子从一种造型散开漂移，再精确吸附收拢为第二种造型或字母形状。"
-  }
- ],
- "sourceKey": "P-1/S020",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "v": 1,
+  "id": "S020",
+  "enName": "Particle Tech",
+  "definition": "在纯深黑或深蓝黑背景上，由成百上千颗细小发光圆点构成主体群组，点阵可从完整几何体打散成无序星云，再重新聚拢拼接成另一目标轮廓，不依赖实体表面和硬轮廓线。",
+  "fitLimit": "需要看清产品细小螺丝、真实接口文字或复杂人物表情的介绍片，碎点打散后会丢失清晰边界和可读细节。",
+  "whyItWorks": "点与点之间留着黑色空隙，大脑会自动把密聚区域补全成物体轮廓；同一批粒子散开又重聚，能把“两个原本无关的概念来自同一套底层元素”用一次连续运动直观表现出来。",
+  "generalPromptZh": "制作一幅【起始形态】与【目标形态】的粒子点阵画面，背景为纯粹深蓝黑色。完全由上千颗独立细小的发光圆点组成造型，无实体色块、无连续描边线条。粒子颜色控制在冷白、浅青与深蓝渐变色阶内，边缘略微稀疏，内部密集处自然提亮。主体居中摆放，四周保留充裕深黑留白。不要大面积浓雾炫光、不要粗连线网格、不要真实材质贴图或杂乱背景字。",
+  "generalMotionZh": "4 秒连续演变：0–0.8 秒粒子密集排列成完整的起点造型并微微呼吸；0.8–1.8 秒外围粒子率先松动向四周错落飘散，结构边缘瓦解；1.8–2.8 秒同一批粒子受引聚拢，收束勾勒出目标轮廓并停留微颤 0.5 秒；2.8–4.0 秒再次向中心和四周打散为无序悬浮星云，为下一形态衔接留出空间。",
+  "generalPromptEn": "Create a particle morphing visual shifting from [START_SHAPE] to [END_SHAPE] on a pure deep navy-black background. Construct the forms exclusively from roughly a thousand tiny, distinct glowing circular dots with no solid fills and no continuous outlines. Keep particle colors strictly within cool white, cyan, and deep blue hues, sparser near the edges and denser where brighter structure appears. Center the cluster with ample dark negative space around it. No oversized bloom glare, no dense wireframe spiderwebs, no photographic textures, no cluttered text.",
+  "fitTasks": [
+    "算法数据汇聚与计算过程可视化",
+    "品牌符号或主题字聚散片头",
+    "音频节奏或语音信号视觉响应",
+    "宏观抽象概念转场衔接"
+  ],
+  "howToMake": [
+    "铺纯深蓝黑背景（亮度低于 5%），留足四边黑底空间（主体占画高约 55%–70%）。",
+    "准备 800–2000 颗细小圆形粒子，半径在 1–3px 之间略作差异，颜色限定在深蓝、浅青与冷白三档。",
+    "设计起点与终点两套轮廓（如球体→字母/标志），动效中间留出一段发散湍流过渡，避免直接直线插值。",
+    "控制粒子密度：边缘略疏、骨架中心略密，让形状在暗底上自然透出亮暗层次。",
+    "每次聚合成新形态后静止微颤 0.6–1 秒再进入下一轮打散，让观众看清最终造型。"
+  ],
+  "commonPitfalls": [
+    "粒子画得又大又糊还叠加刺眼炫光，整块糊成一片白雾；应缩小单点直径并收紧发光半径。",
+    "点与点之间用大片实线连成密密麻麻蜘蛛网，失去点阵通透感；如需纯粒子，应保持点体独立分离。",
+    "变形全程速度均等且不停顿，观众没来得及认出图形就已经散掉；应在成形节点加上缓入停顿。"
+  ],
+  "coreTraits": [
+    {
+      "label": "深黑底纯点阵",
+      "text": "背景保持纯暗不堆杂物，画面里唯一可见的造型元素是大小略有不同的细小发光圆点。"
+    },
+    {
+      "label": "无实体线框边",
+      "text": "主体轮廓完全靠点群的疏密边界显现，没有实心色块填充，也没有连续描边轮廓线。"
+    },
+    {
+      "label": "蓝青白冷色阶",
+      "text": "单颗粒子亮度不一，密集交叠处泛亮白，外围边缘偏深蓝或青蓝，形成轻薄纵深。"
+    },
+    {
+      "label": "聚散变形过渡",
+      "text": "动态中同一批粒子从一种造型散开漂移，再精确吸附收拢为第二种造型或字母形状。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S020"
 }

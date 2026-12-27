@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "id": "N477",
+  "definition": "逐项输入视频标题、话题标签与定时发布时间，填错时在输入框下方立即给出具体修改建议，按 Esc 清空。",
+  "interactive": {
+    "kind": "inline-validate",
+    "title": "移动端短视频发布前即时校验",
+    "guide": "逐项输入视频标题、话题标签与定时发布时间，填错时在输入框下方立即给出具体修改建议，按 Esc 清空。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "fields": [
+      {
+        "id": "video-title",
+        "label": "封面标题",
+        "rule": "4 到 18 个汉字",
+        "placeholder": "例：三步搞定室内单灯布光",
+        "example": "三步搞定室内单灯布光",
+        "errorHint": "标题请控制在 4 到 18 字以内，避免竖屏折行遮挡画面"
+      },
+      {
+        "id": "topic-tag",
+        "label": "主话题标签",
+        "rule": "以 # 开头且不含空格",
+        "placeholder": "例：#剪辑技巧",
+        "example": "#剪辑技巧",
+        "errorHint": "请以 # 开头并去掉标签内空格"
+      },
+      {
+        "id": "publish-time",
+        "label": "定时发布时间",
+        "rule": "HH:MM 24小时制",
+        "placeholder": "例：19:30",
+        "example": "19:30",
+        "errorHint": "请按 24 小时制填写，例如 19:30"
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-inline-validate-2"
+}

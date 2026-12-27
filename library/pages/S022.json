@@ -1,49 +1,133 @@
 {
- "v": 1,
- "id": "S022",
- "definition": "以银白金属膜或折光涂层为基础底面，随视角倾斜、折面角度或光带扫过持续折射出粉、黄、青、蓝、紫的柔和彩虹干涉光泽，不靠固定单色涂绘。",
- "fitLimit": "需要长时间阅读大段小号浅色文字的说明页，彩虹高光会干扰字形边缘，让观众眼花难读。",
- "whyItWorks": "随折面和角度跳动的粉青紫高光让平面银膜自带物理折光感，一眼就能认出“覆膜、限定卡、反光面料”这类特殊材质属性，比普通平涂渐变更具真实光学变化。",
- "generalPromptZh": "将【主体对象】呈现为银白全息镭射覆膜材质，置于干净的【背景色调】柔和背景中。材质底色为银灰金属膜，随着表面的几何折面或自然褶皱，折射出粉、浅黄、薄荷青、天蓝与淡紫交织的柔和彩虹干涉光泽，相邻折面色彩变化自然断层且不流于平涂渐变。光线干净柔和，主体居中留出适当空白。不要刺眼暗黑赛博霓虹、不要死板线性固定彩虹、不要多余文字或水印。",
- "generalMotionZh": "4 秒循环：0–4.0 秒卡片或主体在柔和同色系浅虹背景中缓慢小幅左右微倾，一道宽亮白光带自左向右（随后往返）扫过表面；随角度变化，同一位置的粉蓝黄绿虹彩带同步平缓推移，四周零星四角星芒点交替亮灭。如有主文字，保持纯深色清晰不跟着变色晃糊。",
- "generalPromptEn": "Showcase [SUBJECT] finished in an iridescent silver holographic foil material against a clean, minimal [BACKGROUND_TONE] backdrop. Keep the underlying base clearly metallic silver while angled facets or natural fabric folds refract soft pastel interference bands of pink, pale yellow, mint cyan, sky blue, and lavender that shift naturally across every crease instead of forming a flat rainbow gradient. Soft studio lighting, centered balanced composition with clean margins. No dark cyberpunk neon glow, no harsh saturated rainbow stripes, no text, letters, or watermarks.",
- "fitTasks": [
-  "限定款卡片或徽章展示",
-  "先锋服饰面料与包袋视觉",
-  "潮玩包装与音乐专辑封面",
-  "节日礼券与权益角标动效"
- ],
- "howToMake": [
-  "底材选浅银灰膜或哑银织物，保证暗处仍能看出银色金属基底而非纯彩底。",
-  "把彩虹色限定在浅粉、浅黄、薄荷青、天蓝、淡紫这组中低饱和马卡龙虹彩，避开刺眼纯红纯绿。",
-  "立体造型多做三角形折面或自然衣褶，让虹彩沿折缝突变；平面卡片则加一道宽白斜向高光扫过并配 4–6 颗四角星芒。",
-  "背景保持干净浅灰白或柔和同色系淡彩过渡，突出主体折光层次。",
-  "如放标题文字，必须用纯深黑或深海军蓝粗体，与亮彩虹底拉开足够对比。"
- ],
- "commonPitfalls": [
-  "把主体直接填成一条不随褶皱变化的固定彩虹渐变，看着像廉价网页背景图；应让虹彩紧跟折面与布褶方向断开切换。",
-  "同时叠满密密麻麻大号炫彩星光粒子，遮住材质本身银膜底色；应只保留少数轻巧四角高光点。",
-  "在彩虹高亮区域上放白色细字，完全看不清；必须改为深色粗体字。"
- ],
- "coreTraits": [
-  {
-   "label": "银白底泛七彩",
-   "text": "物体底色仍是浅银灰或淡乳白，彩虹色带附着在反光和折面上，未覆盖成不透明纯彩虹漆。"
+  "v": 1,
+  "id": "S022",
+  "enName": "Holographic Foil",
+  "definition": "以银白金属膜或折光涂层为基础底面，随视角倾斜、折面角度或光带扫过持续折射出粉、黄、青、蓝、紫的柔和彩虹干涉光泽，不靠固定单色涂绘。",
+  "fitLimit": "需要长时间阅读大段小号浅色文字的说明页，彩虹高光会干扰字形边缘，让观众眼花难读。",
+  "whyItWorks": "随折面和角度跳动的粉青紫高光让平面银膜自带物理折光感，一眼就能认出“覆膜、限定卡、反光面料”这类特殊材质属性，比普通平涂渐变更具真实光学变化。",
+  "generalPromptZh": "将【主体对象】呈现为银白全息镭射覆膜材质，置于干净的【背景色调】柔和背景中。材质底色为银灰金属膜，随着表面的几何折面或自然褶皱，折射出粉、浅黄、薄荷青、天蓝与淡紫交织的柔和彩虹干涉光泽，相邻折面色彩变化自然断层且不流于平涂渐变。光线干净柔和，主体居中留出适当空白。不要刺眼暗黑赛博霓虹、不要死板线性固定彩虹、不要多余文字或水印。",
+  "generalMotionZh": "4 秒循环：0–4.0 秒卡片或主体在柔和同色系浅虹背景中缓慢小幅左右微倾，一道宽亮白光带自左向右（随后往返）扫过表面；随角度变化，同一位置的粉蓝黄绿虹彩带同步平缓推移，四周零星四角星芒点交替亮灭。如有主文字，保持纯深色清晰不跟着变色晃糊。",
+  "generalPromptEn": "Showcase [SUBJECT] finished in an iridescent silver holographic foil material against a clean, minimal [BACKGROUND_TONE] backdrop. Keep the underlying base clearly metallic silver while angled facets or natural fabric folds refract soft pastel interference bands of pink, pale yellow, mint cyan, sky blue, and lavender that shift naturally across every crease instead of forming a flat rainbow gradient. Soft studio lighting, centered balanced composition with clean margins. No dark cyberpunk neon glow, no harsh saturated rainbow stripes, no text, letters, or watermarks.",
+  "fitTasks": [
+    "限定款卡片或徽章展示",
+    "先锋服饰面料与包袋视觉",
+    "潮玩包装与音乐专辑封面",
+    "节日礼券与权益角标动效"
+  ],
+  "howToMake": [
+    "底材选浅银灰膜或哑银织物，保证暗处仍能看出银色金属基底而非纯彩底。",
+    "把彩虹色限定在浅粉、浅黄、薄荷青、天蓝、淡紫这组中低饱和马卡龙虹彩，避开刺眼纯红纯绿。",
+    "立体造型多做三角形折面或自然衣褶，让虹彩沿折缝突变；平面卡片则加一道宽白斜向高光扫过并配 4–6 颗四角星芒。",
+    "背景保持干净浅灰白或柔和同色系淡彩过渡，突出主体折光层次。",
+    "如放标题文字，必须用纯深黑或深海军蓝粗体，与亮彩虹底拉开足够对比。"
+  ],
+  "commonPitfalls": [
+    "把主体直接填成一条不随褶皱变化的固定彩虹渐变，看着像廉价网页背景图；应让虹彩紧跟折面与布褶方向断开切换。",
+    "同时叠满密密麻麻大号炫彩星光粒子，遮住材质本身银膜底色；应只保留少数轻巧四角高光点。",
+    "在彩虹高亮区域上放白色细字，完全看不清；必须改为深色粗体字。"
+  ],
+  "coreTraits": [
+    {
+      "label": "银白底泛七彩",
+      "text": "物体底色仍是浅银灰或淡乳白，彩虹色带附着在反光和折面上，未覆盖成不透明纯彩虹漆。"
+    },
+    {
+      "label": "折面切分虹光",
+      "text": "有棱角或褶皱时，相邻三角面与布褶各自停在粉橙、青绿、蓝紫等不同色段，色彩边界利落。"
+    },
+    {
+      "label": "柔光带横扫",
+      "text": "平面卡片或平滑材质上有一条宽亮白色反光带斜向移动，周围散落星芒闪光点增强折光感。"
+    },
+    {
+      "label": "虹彩随角流动",
+      "text": "动起来时物件小幅晃动或倾斜，同一位置的粉蓝黄绿虹彩顺序同步平缓切换。"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "材质发布 · 全息折光",
+      "title": "转个角度看见七重光谱",
+      "longTitle": "在银白折光涂层表面保留大面积干净斜光带后即便标题字数拉长也能与流动彩虹光泽清晰分层互不抢戏",
+      "lead": "底面保持轻盈银白金属感，把高饱和彩虹干涉光泽集中在斜向扫光带，文字压在稳定暗色信息区保证易读。",
+      "stat": "15°–60°",
+      "statLabel": "最佳折光可视角",
+      "imageNote": "示意区：银白折光金属膜斜向扫过粉青黄紫光谱",
+      "items": [
+        {
+          "label": "基底涂层",
+          "value": "银白哑光金属膜"
+        },
+        {
+          "label": "干涉光谱",
+          "value": "粉青蓝紫流动过渡"
+        },
+        {
+          "label": "防干扰区",
+          "value": "文字衬半透明磨砂底"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "diagonal-light-split",
+        "name": "斜光留白与暗栏分层排法",
+        "hint": "主光带沿对角斜扫右上留出折光舞台，长标题与参数锚定左下稳态暗色磨砂栏，光泽再炫也不糊字。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先被右上斜向全息光带吸引",
+            "x": 72.0,
+            "y": 28.0
+          },
+          {
+            "step": 2,
+            "label": "视线顺光带落到左下主标题",
+            "x": 28.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "再读右下核心可视角数据",
+            "x": 76.0,
+            "y": 68.0
+          },
+          {
+            "step": 4,
+            "label": "最后扫读底部三栏材质要点",
+            "x": 46.0,
+            "y": 86.0
+          }
+        ]
+      },
+      {
+        "id": "full-bleed-center-pile",
+        "name": "普通满屏炫光居中叠字排法",
+        "hint": "全屏铺满高饱和彩虹渐变并把白字居中硬叠，长中文直接淹没在亮色光带里，主次和对比度同时失效。",
+        "order": [
+          {
+            "step": 1,
+            "label": "整屏亮彩分散无单一落点",
+            "x": 50.0,
+            "y": 22.0
+          },
+          {
+            "step": 2,
+            "label": "勉强辨认居中长标题",
+            "x": 50.0,
+            "y": 48.0
+          },
+          {
+            "step": 3,
+            "label": "向下费力寻找底部参数",
+            "x": 50.0,
+            "y": 78.0
+          }
+        ]
+      }
+    ]
   },
-  {
-   "label": "折面切分虹光",
-   "text": "有棱角或褶皱时，相邻三角面与布褶各自停在粉橙、青绿、蓝紫等不同色段，色彩边界利落。"
-  },
-  {
-   "label": "柔光带横扫",
-   "text": "平面卡片或平滑材质上有一条宽亮白色反光带斜向移动，周围散落星芒闪光点增强折光感。"
-  },
-  {
-   "label": "虹彩随角流动",
-   "text": "动起来时物件小幅晃动或倾斜，同一位置的粉蓝黄绿虹彩顺序同步平缓切换。"
-  }
- ],
- "sourceKey": "P-1/S022",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S022"
 }

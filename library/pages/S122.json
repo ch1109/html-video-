@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S122",
- "definition": "在干净米白纸底上不勾勒线条轮廓也不做颜色涂抹，仅凭成千上万个尺寸极小、颜色微微偏离并排铺设的实心圆点，凭借由稀到密依次弹出在视网膜上拼汇出整片风景轮廓。",
- "fitLimit": "急着交代机械结构精细尺寸、合同条文、小型二维码或大段需要一秒看清锐利笔画的小字说明，因为点阵边界天然发虚。",
- "whyItWorks": "观看初期先是满纸令人好奇的离散色斑点，可只要密过特定阈值的一瞬间，人脑立刻像完成拼图般认出树影、远山和水波——这种从混乱点阵突然“跃迁”成明确风景的顿悟瞬间特别适合演绎“从碎片汇成大局”或回忆慢慢变清晰的感动。",
- "generalPromptZh": "把【风景或记忆画面主题】绘制成新印象派点彩派视觉画作，铺以暖米白素画纸（#F5EFE2）作底。全程不使用任何轮廓线条与平滑涂抹渐变，仅靠约三千五百个大小介于画面高度 0.7% 至 1.7% 的独立实心圆色点并列拼成整体地形、植物、水天交界与【核心亮点焦点】（如旭日、小船或建筑身影）。相邻色点色彩刻意带有微妙色相和明度跳跃偏差，并在圆点间隙透出少许米白纸底呼吸缝隙。画面光影饱满通透、无硬边线描、无块面平涂、无文字叠加。",
- "generalMotionZh": "以 4.0 秒散点聚画循环为例：0.0–2.7 秒空无一物的暖米白纸底上，数千个不同冷暖色调的实心圆点彻底打破行列顺序随机分批弹出（每颗点用约 0.2 秒由小扩满），起初稀疏难辨，至第 2.0 秒轮廓骤然明朗成完整景观；2.7–3.6 秒全部色点齐聚成形后稳稳停住供观众仔细审读画面全貌；3.6–3.96 秒全屏所有圆点同时平顺缩回隐逝，恢复成素净空纸底。",
- "generalPromptEn": "Neo-Impressionist pointillist illustration of [LANDSCAPE_OR_MEMORY_SCENE] built on a warm cream paper canvas (#F5EFE2). Construct the entire composition, including terrain layers, foliage, sky gradient, reflections, and [FOCAL_ELEMENT], exclusively out of around 3,500 independent solid circular paint dots sized between 0.7% and 1.7% of frame height, without any drawn outlines or smooth blended brushstrokes. Vary adjacent dots subtly in hue and luminance for optical color mixing while leaving faint cream paper gaps between spots. Airy luminous palette, no scanning horizontal wipes, no smooth flat vector fills, and no text.",
- "fitTasks": [
-  "旅行风光回忆、日记时光慢慢倒带唤醒",
-  "大数据汇流、海量小样本最终聚成全局规律的演示",
-  "绘画艺术史讲解新印象派色彩视觉混色原理",
-  "舒缓安静、适合慢慢铺开的片尾记忆相册过渡"
- ],
- "howToMake": [
-  "底色锁定暖纸米白（#F5EFE2），不打任何草稿铅笔线条在上面。",
-  "全屏按场景轮廓分布生成 3000–4500 颗实心小圆点，单点半径约占画高 0.7%–1.7%；主体边缘处适当加密采样防止认不清外形。",
-  "选定天空、远山、近景或水面各色块时，给每一颗点的色相（±8°）与明度（±10%）加微弱随机偏移并混入 10% 互补色点做视觉点彩混色。",
-  "用随机时间打乱全部圆点的出现序号：在前 2.5–2.8 秒里让每颗点在属于自己的触发点用 0.2 秒从零放大弹出到位，绝不按扫描线逐行出现。",
-  "等整幅风景完整清晰呈现在画布上后静止保持至少 0.8–1.2 秒，再一起同时微微缩小隐退回到空米白纸。"
- ],
- "commonPitfalls": [
-  "色点严格按照从左往右或从上往下依次填满：画面立刻变成乏味的打印扫描条，失去满天星点聚像惊喜。改为彻底打乱所有点的出现次序随机亮起。",
-  "每个色区内几百个点涂成一模一样 RGB 数值：丧失点彩画特有的色彩闪烁生机，看像打碎了的矢量大色块。改为加色相明度小抖动并夹带邻近冷暖色点。",
-  "点数太少（不到一千颗）且留缝太大：到最后一秒仍然是一堆认不出哪是哪的斑点。改为边缘和亮暗交界位置必须重点加倍密度。"
- ],
- "coreTraits": [
-  {
-   "label": "千百独立小圆点",
-   "text": "哪怕放大看也没有一根连笔线条和纯色平滑渐层，最小单位全是一个个清晰的小圆形色点。"
-  },
-  {
-   "label": "近邻点微差拼色",
-   "text": "同一片草地或树影并非同一绿度，而是混排了黄绿、青绿、浅棕等相近微偏色，让眼睛自然混色。"
-  },
-  {
-   "label": "留有米白透气缝隙",
-   "text": "点与点之间保留着微微露出的暖米白纸底空隙（#F5EFE2），透出呼吸质感不闷死。"
-  },
-  {
-   "label": "错峰散点渐次浮现",
-   "text": "色点按伪随机顺序陆续弹出长满画面形成完整构图，并非像机械进度条从左往右平扫。"
-  }
- ],
- "sourceKey": "P-2b-1/S122",
- "by": "ft-intake",
- "at": "2026-12-27T14:36:29"
+  "v": 1,
+  "id": "S122",
+  "enName": "Pointillist Stipple",
+  "definition": "在干净米白纸底上不勾勒线条轮廓也不做颜色涂抹，仅凭成千上万个尺寸极小、颜色微微偏离并排铺设的实心圆点，凭借由稀到密依次弹出在视网膜上拼汇出整片风景轮廓。",
+  "fitLimit": "急着交代机械结构精细尺寸、合同条文、小型二维码或大段需要一秒看清锐利笔画的小字说明，因为点阵边界天然发虚。",
+  "whyItWorks": "观看初期先是满纸令人好奇的离散色斑点，可只要密过特定阈值的一瞬间，人脑立刻像完成拼图般认出树影、远山和水波——这种从混乱点阵突然“跃迁”成明确风景的顿悟瞬间特别适合演绎“从碎片汇成大局”或回忆慢慢变清晰的感动。",
+  "generalPromptZh": "把【风景或记忆画面主题】绘制成新印象派点彩派视觉画作，铺以暖米白素画纸（#F5EFE2）作底。全程不使用任何轮廓线条与平滑涂抹渐变，仅靠约三千五百个大小介于画面高度 0.7% 至 1.7% 的独立实心圆色点并列拼成整体地形、植物、水天交界与【核心亮点焦点】（如旭日、小船或建筑身影）。相邻色点色彩刻意带有微妙色相和明度跳跃偏差，并在圆点间隙透出少许米白纸底呼吸缝隙。画面光影饱满通透、无硬边线描、无块面平涂、无文字叠加。",
+  "generalMotionZh": "以 4.0 秒散点聚画循环为例：0.0–2.7 秒空无一物的暖米白纸底上，数千个不同冷暖色调的实心圆点彻底打破行列顺序随机分批弹出（每颗点用约 0.2 秒由小扩满），起初稀疏难辨，至第 2.0 秒轮廓骤然明朗成完整景观；2.7–3.6 秒全部色点齐聚成形后稳稳停住供观众仔细审读画面全貌；3.6–3.96 秒全屏所有圆点同时平顺缩回隐逝，恢复成素净空纸底。",
+  "generalPromptEn": "Neo-Impressionist pointillist illustration of [LANDSCAPE_OR_MEMORY_SCENE] built on a warm cream paper canvas (#F5EFE2). Construct the entire composition, including terrain layers, foliage, sky gradient, reflections, and [FOCAL_ELEMENT], exclusively out of around 3,500 independent solid circular paint dots sized between 0.7% and 1.7% of frame height, without any drawn outlines or smooth blended brushstrokes. Vary adjacent dots subtly in hue and luminance for optical color mixing while leaving faint cream paper gaps between spots. Airy luminous palette, no scanning horizontal wipes, no smooth flat vector fills, and no text.",
+  "fitTasks": [
+    "旅行风光回忆、日记时光慢慢倒带唤醒",
+    "大数据汇流、海量小样本最终聚成全局规律的演示",
+    "绘画艺术史讲解新印象派色彩视觉混色原理",
+    "舒缓安静、适合慢慢铺开的片尾记忆相册过渡"
+  ],
+  "howToMake": [
+    "底色锁定暖纸米白（#F5EFE2），不打任何草稿铅笔线条在上面。",
+    "全屏按场景轮廓分布生成 3000–4500 颗实心小圆点，单点半径约占画高 0.7%–1.7%；主体边缘处适当加密采样防止认不清外形。",
+    "选定天空、远山、近景或水面各色块时，给每一颗点的色相（±8°）与明度（±10%）加微弱随机偏移并混入 10% 互补色点做视觉点彩混色。",
+    "用随机时间打乱全部圆点的出现序号：在前 2.5–2.8 秒里让每颗点在属于自己的触发点用 0.2 秒从零放大弹出到位，绝不按扫描线逐行出现。",
+    "等整幅风景完整清晰呈现在画布上后静止保持至少 0.8–1.2 秒，再一起同时微微缩小隐退回到空米白纸。"
+  ],
+  "commonPitfalls": [
+    "色点严格按照从左往右或从上往下依次填满：画面立刻变成乏味的打印扫描条，失去满天星点聚像惊喜。改为彻底打乱所有点的出现次序随机亮起。",
+    "每个色区内几百个点涂成一模一样 RGB 数值：丧失点彩画特有的色彩闪烁生机，看像打碎了的矢量大色块。改为加色相明度小抖动并夹带邻近冷暖色点。",
+    "点数太少（不到一千颗）且留缝太大：到最后一秒仍然是一堆认不出哪是哪的斑点。改为边缘和亮暗交界位置必须重点加倍密度。"
+  ],
+  "coreTraits": [
+    {
+      "label": "千百独立小圆点",
+      "text": "哪怕放大看也没有一根连笔线条和纯色平滑渐层，最小单位全是一个个清晰的小圆形色点。"
+    },
+    {
+      "label": "近邻点微差拼色",
+      "text": "同一片草地或树影并非同一绿度，而是混排了黄绿、青绿、浅棕等相近微偏色，让眼睛自然混色。"
+    },
+    {
+      "label": "留有米白透气缝隙",
+      "text": "点与点之间保留着微微露出的暖米白纸底空隙（#F5EFE2），透出呼吸质感不闷死。"
+    },
+    {
+      "label": "错峰散点渐次浮现",
+      "text": "色点按伪随机顺序陆续弹出长满画面形成完整构图，并非像机械进度条从左往右平扫。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-1/S122"
 }

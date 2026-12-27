@@ -1,49 +1,127 @@
 {
- "v": 1,
- "id": "S031",
- "definition": "在深墨绿近黑的哑光底色上，用单一柔和金属金色细线画出严格左右中轴对称的放射光芒、同心半圆与逐级收进的阶梯竖线，画面正中嵌入双线框牌匾呈现宽字距金色衬线标题。",
- "fitLimit": "不适合休闲搞笑题材或需要排布大段说明文字的页面，强对称几何框和金属仪式感会压缩排版弹性并显得过度隆重。",
- "whyItWorks": "左右完全镜像对称与底部汇出的扇形放射线把视线强制聚拢到中央牌匾；线条由根部同步生长展开，视觉上如同剧院金色大幕缓缓拉开，瞬间撑起盛典仪式感。",
- "generalPromptZh": "装饰艺术（Art Deco）几何对称海报构图，背景采用【深底与金属线配色】（如深墨绿近黑哑光底配柔和金属香槟金细线，绝非刺眼亮黄）。画面严格左右中轴对称，中央呈现【居中对称的建筑或器物主题】或以底部正中为圆心向四周射出长短交替的金色扇形放射线与同心半圆弧。左右外沿各排布三至四条逐级内收、顶端内折的金色阶梯状竖框线收束画面。正中嵌入深色底双线细金框牌匾，内排宽字距金色渐变衬线大字【双框牌匾内的短文字】。不要不对称构图、不要放射线穿过文字区域、不要繁杂杂色纹理。",
- "generalMotionZh": "按 4.0–6.0 秒开场揭幕设计：0.0–1.5 秒底部扇形放射线、同心半圆与左右两侧阶梯竖线从根部同步镜像向外缓入缓出生长到位；1.2–1.8 秒中央双框牌匾与宽字距金色标题淡入浮现，放射线优雅停在牌匾框外；1.8–3.4 秒静稳停留供观众阅读与感受氛围；末尾线条与牌匾同步对称收拢淡出。",
- "generalPromptEn": "Art Deco symmetrical geometric poster composition set in [DARK_GROUND_AND_GOLD_PALETTE], featuring a deep matte ink-green or near-black background with refined muted metallic gold linework instead of harsh yellow. Strictly mirrored along the vertical center axis, showcasing [SYMMETRICAL_FOCAL_SUBJECT] framed by alternating long and short golden sunburst rays and concentric semicircles radiating from the bottom center. Both left and right edges close cleanly with three to four stepped vertical gold frame lines tapering inward with angled tops. Centered inside sits a dark double-bordered plaque displaying wide-tracked metallic-gradient serif lettering reading [PLAQUE_TITLE_TEXT]. No asymmetrical layouts, no rays crossing behind readable text, and no busy multicolor textures.",
- "fitTasks": [
-  "周年庆典、颁奖典礼与晚宴邀请函",
-  "剧院演出、酒店品牌与珠宝新品片头",
-  "正式晚宴章节页与嘉宾名牌卡片",
-  "复古华丽风格的短标题开场画面"
- ],
- "howToMake": [
-  "底色选极深墨绿或近黑哑光色（如 #0D1A1C），主线条统一选用带微弱金属明暗过渡的香槟金（如 #D9B25F）。",
-  "打开垂直中轴辅助线，确保画面左半边与右半边 100% 镜像对称；底部中央设放射圆心，长短交替排布 25 条左右金线并画 2–3 道同心半圆。",
-  "左右各放 3–4 条高度递减的阶梯竖线，顶端向内斜折收口，压出剧院建筑般的立体框景。",
-  "在正中叠加一块带深色底的双线细框牌匾（外框 2 px、内框 1 px），遮住穿过中心区的放射线，内排宽字距衬线短题。"
- ],
- "commonPitfalls": [
-  "左右元素位置或线条数量没有严格镜像对称，秩序感和建筑庄重感瞬间崩塌。改为只画一半再水平镜像复制。",
-  "金色直接用了高饱和亮黄色，看起来像廉价荧光黄海报。改为降低明度饱和度并叠加浅米金到暗古金的微弱渐变。",
-  "所有放射线与边框粗细一模一样，显得呆板像工程图。改为长短线粗细交替（如 3 px 与 1.5 px）配端点圆珠。",
-  "放射金线直接穿插过文字背面，导致标题发花难以识别。改为在标题背后垫实心深色双框牌匾干净隔开。"
- ],
- "coreTraits": [
-  {
-   "label": "严格中轴对称",
-   "text": "以垂直正中线为轴，左右两侧的放射光芒、立柱阶梯与装饰线条完全镜像对应。"
+  "v": 1,
+  "id": "S031",
+  "enName": "Art Deco",
+  "definition": "在深墨绿近黑的哑光底色上，用单一柔和金属金色细线画出严格左右中轴对称的放射光芒、同心半圆与逐级收进的阶梯竖线，画面正中嵌入双线框牌匾呈现宽字距金色衬线标题。",
+  "fitLimit": "不适合休闲搞笑题材或需要排布大段说明文字的页面，强对称几何框和金属仪式感会压缩排版弹性并显得过度隆重。",
+  "whyItWorks": "左右完全镜像对称与底部汇出的扇形放射线把视线强制聚拢到中央牌匾；线条由根部同步生长展开，视觉上如同剧院金色大幕缓缓拉开，瞬间撑起盛典仪式感。",
+  "generalPromptZh": "装饰艺术（Art Deco）几何对称海报构图，背景采用【深底与金属线配色】（如深墨绿近黑哑光底配柔和金属香槟金细线，绝非刺眼亮黄）。画面严格左右中轴对称，中央呈现【居中对称的建筑或器物主题】或以底部正中为圆心向四周射出长短交替的金色扇形放射线与同心半圆弧。左右外沿各排布三至四条逐级内收、顶端内折的金色阶梯状竖框线收束画面。正中嵌入深色底双线细金框牌匾，内排宽字距金色渐变衬线大字【双框牌匾内的短文字】。不要不对称构图、不要放射线穿过文字区域、不要繁杂杂色纹理。",
+  "generalMotionZh": "按 4.0–6.0 秒开场揭幕设计：0.0–1.5 秒底部扇形放射线、同心半圆与左右两侧阶梯竖线从根部同步镜像向外缓入缓出生长到位；1.2–1.8 秒中央双框牌匾与宽字距金色标题淡入浮现，放射线优雅停在牌匾框外；1.8–3.4 秒静稳停留供观众阅读与感受氛围；末尾线条与牌匾同步对称收拢淡出。",
+  "generalPromptEn": "Art Deco symmetrical geometric poster composition set in [DARK_GROUND_AND_GOLD_PALETTE], featuring a deep matte ink-green or near-black background with refined muted metallic gold linework instead of harsh yellow. Strictly mirrored along the vertical center axis, showcasing [SYMMETRICAL_FOCAL_SUBJECT] framed by alternating long and short golden sunburst rays and concentric semicircles radiating from the bottom center. Both left and right edges close cleanly with three to four stepped vertical gold frame lines tapering inward with angled tops. Centered inside sits a dark double-bordered plaque displaying wide-tracked metallic-gradient serif lettering reading [PLAQUE_TITLE_TEXT]. No asymmetrical layouts, no rays crossing behind readable text, and no busy multicolor textures.",
+  "fitTasks": [
+    "周年庆典、颁奖典礼与晚宴邀请函",
+    "剧院演出、酒店品牌与珠宝新品片头",
+    "正式晚宴章节页与嘉宾名牌卡片",
+    "复古华丽风格的短标题开场画面"
+  ],
+  "howToMake": [
+    "底色选极深墨绿或近黑哑光色（如 #0D1A1C），主线条统一选用带微弱金属明暗过渡的香槟金（如 #D9B25F）。",
+    "打开垂直中轴辅助线，确保画面左半边与右半边 100% 镜像对称；底部中央设放射圆心，长短交替排布 25 条左右金线并画 2–3 道同心半圆。",
+    "左右各放 3–4 条高度递减的阶梯竖线，顶端向内斜折收口，压出剧院建筑般的立体框景。",
+    "在正中叠加一块带深色底的双线细框牌匾（外框 2 px、内框 1 px），遮住穿过中心区的放射线，内排宽字距衬线短题。"
+  ],
+  "commonPitfalls": [
+    "左右元素位置或线条数量没有严格镜像对称，秩序感和建筑庄重感瞬间崩塌。改为只画一半再水平镜像复制。",
+    "金色直接用了高饱和亮黄色，看起来像廉价荧光黄海报。改为降低明度饱和度并叠加浅米金到暗古金的微弱渐变。",
+    "所有放射线与边框粗细一模一样，显得呆板像工程图。改为长短线粗细交替（如 3 px 与 1.5 px）配端点圆珠。",
+    "放射金线直接穿插过文字背面，导致标题发花难以识别。改为在标题背后垫实心深色双框牌匾干净隔开。"
+  ],
+  "coreTraits": [
+    {
+      "label": "严格中轴对称",
+      "text": "以垂直正中线为轴，左右两侧的放射光芒、立柱阶梯与装饰线条完全镜像对应。"
+    },
+    {
+      "label": "深底单色金线",
+      "text": "大面积深墨绿近黑底色配柔和香槟金细线，克制且富有建筑金属线条感。"
+    },
+    {
+      "label": "放射与阶梯线",
+      "text": "底部中央向上展开长短交替的扇形放射线与同心半圆，两侧以逐级内收的阶梯竖线收框。"
+    },
+    {
+      "label": "双框牌匾题字",
+      "text": "正中嵌有深色实底外粗内细双框牌匾，承载宽字距金色衬线短题，不被背景线打扰。"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "典藏特展 · 1925",
+      "title": "中轴对称里的金色秩序",
+      "longTitle": "在深墨绿哑光底色上以双线金色牌匾锁住宽字距标题后即便中文标题较长仍可借阶梯收进保持庄重对称",
+      "lead": "四周放射金线与阶梯竖框把视线层层收拢至正中牌匾，宽字距衬线标题与底部核心年份形成端庄轴线。",
+      "stat": "1925",
+      "statLabel": "装饰艺术黄金纪年",
+      "imageNote": "示意区：墨绿底色配对称金色放射线与双线牌匾",
+      "items": [
+        {
+          "label": "底色基调",
+          "value": "深墨绿近黑哑光"
+        },
+        {
+          "label": "线框语言",
+          "value": "单色柔金细线对称"
+        },
+        {
+          "label": "标题字距",
+          "value": "宽字距衬线居中锁框"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "axial-plaque-symmetry",
+        "name": "中轴双线牌匾收拢排法",
+        "hint": "严格沿垂直中轴对称布置阶梯金线，长标题折行收入中央双线牌匾内，核心年份稳压牌匾正下方。",
+        "order": [
+          {
+            "step": 1,
+            "label": "沿放射金线直达中央双线牌匾标题",
+            "x": 50.0,
+            "y": 36.0
+          },
+          {
+            "step": 2,
+            "label": "正下方落定金色纪年数字",
+            "x": 50.0,
+            "y": 62.0
+          },
+          {
+            "step": 3,
+            "label": "左右对称扫读底部三项规制",
+            "x": 50.0,
+            "y": 84.0
+          }
+        ]
+      },
+      {
+        "id": "offcenter-asym-card",
+        "name": "普通偏左散排卡片排法",
+        "hint": "把文字全推向左侧、装饰线条随意挤到右角，彻底破坏中轴对称仪式感，金色细线沦为杂乱背景。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先看左上拥挤左对齐标题",
+            "x": 24.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "视线被右上零散金线拉偏",
+            "x": 78.0,
+            "y": 30.0
+          },
+          {
+            "step": 3,
+            "label": "最后回左侧读完细碎条目",
+            "x": 28.0,
+            "y": 76.0
+          }
+        ]
+      }
+    ]
   },
-  {
-   "label": "深底单色金线",
-   "text": "大面积深墨绿近黑底色配柔和香槟金细线，克制且富有建筑金属线条感。"
-  },
-  {
-   "label": "放射与阶梯线",
-   "text": "底部中央向上展开长短交替的扇形放射线与同心半圆，两侧以逐级内收的阶梯竖线收框。"
-  },
-  {
-   "label": "双框牌匾题字",
-   "text": "正中嵌有深色实底外粗内细双框牌匾，承载宽字距金色衬线短题，不被背景线打扰。"
-  }
- ],
- "sourceKey": "P-2a/S031",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S031"
 }

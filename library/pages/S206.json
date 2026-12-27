@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S206",
+  "enName": "Urban Growth Rings",
+  "definition": "固定不动的斜角等距街区视角下，画面从整片空旷待建地块起步，随着左上角年份数字一路递增至 2020，一栋栋建筑由中心向外如树木年轮般拔地而起，且建成年代越新、楼体颜色越深。",
+  "fitLimit": "需要贴近地面展示建筑玻璃幕墙写实反光或街头人物特写的宣传片，因为等距年轮沙盘强调宏观时序演进与抽象色彩编码。",
+  "whyItWorks": "固定机位把几十年城市扩张压缩成五秒钟的“拔地而起”奇观；用“颜色越新越深”取代五颜六色的乱涂，让观众不用看复杂图例，光凭色阶由浅入深的年轮层次就能瞬间读懂一座城是怎么长大的。",
+  "generalPromptZh": "以【城市变迁或片区扩张主题】创作等距街区年轮建筑可视化画面。固定 30 度斜角等距俯瞰视角下，规整浅灰街区道路网格上错落拔起一片层次分明的【等距建筑群】，建筑从中心老城区向外围新地块如年轮般扩散排布，楼体严格按建成年代呈现由中心浅淡向边缘深邃过渡的【单一色系年代深浅】；外围仍可见少量预留空白地块，画面左上角简洁清晰地标注着【同步演进年份】与精致浅深年代色条。几何规整高级、信息一目了然，避免杂乱花哨楼色、写实杂物贴图与倾斜抖动视角。",
+  "generalMotionZh": "以 5.0 秒城市扩张为例：全程固定等距机位不动；0.0–0.6 秒呈现空旷街区网格；0.6–3.8 秒左上角年份匀速推进至 2020，建筑按年代由中心向外围逐圈拔地长起，且越晚建成的楼体颜色越深；3.8–5.0 秒完整街区年轮定格。",
+  "generalPromptEn": "Isometric architectural urban-growth rings visualization for [URBAN_EVOLUTION_THEME]. Viewed from a strictly locked 30-degree isometric camera, a neat pale street grid holds expanding rings of clean geometric [ISOMETRIC_BUILDING_BLOCKS] rising outward from the historic core; building shades follow a strict single-hue [ERA_DEPTH_COLOR_SCALE] getting progressively darker for newer years, with a few empty plots visible at the edges and a crisp [SYNCED_YEAR_COUNTER] plus mini color legend at top-left. Crisp architectural minimalism; avoid chaotic rainbow roofs, cluttered street textures, or moving camera angles.",
+  "fitTasks": [
+    "城市变迁史、新区开发历程与片区规划汇报",
+    "商业地产项目周边配套多年演变可视化",
+    "建筑纪录片与人文地理城市扩张科普短视频",
+    "园区、校园或产业带十年建设里程碑回顾"
+  ],
+  "howToMake": [
+    "锁定 30° 固定等距轴测机位，在浅米灰底面上先画出清晰街区道路与 30–50 块空白建筑基地，左上角安全区置清晰大号等宽年份数字（如 1990→2020）及一条由浅到深的年代色阶小标。",
+    "0.0–0.6 秒空地块与道路网完整呈现，年份停在起始年。",
+    "0.6–3.8 秒年份匀速递增至 2020，同步按建成年代分组让建筑从核心区向外围逐批垂直拔地生长（每栋从高度 0% 用 0.25 秒弹性升至目标层高）。",
+    "严格统一单一色系明度编码（例如由浅沙灰→浅蓝灰→中靛蓝→深海军蓝），颜色仅代表建成年代绝不混入无关花色，3.8–4.8 秒完整街区年轮定格。"
+  ],
+  "commonPitfalls": [
+    "建筑一边长、镜头一边乱转乱推：观众失去固定空间参照，完全看不出哪些地块是新长出来的。改为全程锁死固定等距视角。",
+    "给每栋楼随便涂红黄蓝绿不同颜色：破坏了“颜色代表建成年份”的清晰信息图逻辑。改为严格遵守同一色系由浅到深按年代着色。"
+  ],
+  "coreTraits": [
+    {
+      "label": "等距机位全程绝对稳固",
+      "text": "整段城市演变期间相机纹丝不动，把全部视觉变化留给拔地而起的建筑群，形成强烈时光延时对照。"
+    },
+    {
+      "label": "空白地块先露清底图",
+      "text": "开场先完整呈现规整的道路网格与空白地块，让观众看清城市从零扩张的起点。"
+    },
+    {
+      "label": "由中心向外如年轮生长",
+      "text": "最早的建筑先落位在核心十字路口，随后按年代一圈圈向外围扩散长高，结构井然有序。"
+    },
+    {
+      "label": "楼体深浅专指建成年份",
+      "text": "严格遵循单一色彩编码：早期老楼浅淡柔和，越接近 2020 年的新楼色阶越深沉醒目，与左上角年份同步。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S206"
+}

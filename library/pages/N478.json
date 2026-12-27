@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "N478",
+  "definition": "点击或按 Space 切换工作台配色以匹配环境光；点击「HDR 示波器独占」查看硬件未接入时的禁用提示，按 Esc 复位。",
+  "interactive": {
+    "kind": "toggle-switch",
+    "title": "剪辑监看暗室 / 审片亮室切换",
+    "guide": "点击或按 Space 切换工作台配色以匹配环境光；点击「HDR 示波器独占」查看硬件未接入时的禁用提示，按 Esc 复位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "modes": [
+      {
+        "id": "studio-dark",
+        "label": "暗室调色模式",
+        "theme": "dark",
+        "summary": "深灰中性底压低界面干扰，准确判断画面暗部噪点与肤色偏色。"
+      },
+      {
+        "id": "review-light",
+        "label": "亮室审片模式",
+        "theme": "light",
+        "summary": "高可读浅纸底，适合白天会议室核对脚本、批注与字幕错别字。"
+      }
+    ],
+    "lockedOption": "HDR 示波器独占"
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-toggle-switch-1"
+}

@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S043",
- "definition": "在散布短绒纤维的米色布底上，所有圆润角色与景物都由厚毛毡布片层层拼贴而成，每片布边缘内缩一圈白色虚线缝边针脚，层间落有柔和厚度投影并轻柔慢晃。",
- "fitLimit": "不适合硬朗冷峻的工业科技产品或严肃新闻报道，绒毛布料质感、圆润造型与慢悠悠的摇摆天然带有童趣亲昵感，会削弱锋利专业气质。",
- "whyItWorks": "清晰的短纤维绒毛、白色虚线针脚与布片投影三重线索一眼证明这是有真实厚度的手工布片；圆润轮廓配上柔和慢晃，让人天然感到柔软无害、温暖安心。",
- "generalPromptZh": "手工毛毡布艺拼贴插画风格，底层铺满散布细密短绒纤维的暖米色毛毡底布。画面主体【圆润毛毡主体角色或物件】及周围【四角或背景毛毡小装饰】均采用【布片与缝边配色组合】的多层厚羊毛毡布片剪裁叠加而成。每块布片表面保留真实细密绒毛质感，边缘内缩一圈清晰整齐的白色虚线手工缝线针脚，层与层重叠处落有柔和的厚度投影。所有造型尽量圆润敦实，不要光滑反光塑料面、不要实线勾边、不要尖锐硬朗机械棱角。",
- "generalMotionZh": "按 4.0 秒温柔摇摆循环设计：毛毡主体如同轻轻挂在细绳上的布偶，沿正弦曲线上下浮动约 1.7% 并左右柔和歪斜约 3 度；四周或背景的毛毡小装饰同步错拍轻摆，全程缓起缓落无急促弹跳，配八音盒或柔和拨弦声效。",
- "generalPromptEn": "Handmade wool-felt fabric collage illustration over a warm beige felt cloth backing textured with dense scattered short fibers. Construct [FELT_MAIN_SUBJECT] and [SURROUNDING_FELT_ORNAMENTS] from layered, chunky rounded pieces of thick cut wool felt in [FELT_FABRIC_PALETTE]. Every felt patch shows soft fuzzy surface texture, a neat inset perimeter of white dashed running-stitch sewing lines, and a gentle soft drop shadow cast onto the fabric layer beneath to convey real thickness. No glossy plastic surfaces, no solid unbroken outline strokes, and no sharp mechanical edges.",
- "fitTasks": [
-  "温馨节日祝福卡与生日圣诞片头",
-  "母婴、宠物与儿童启蒙温和科普",
-  "手作品牌故事与家居生活暖心短片",
-  "治愈向节目结尾卡与封面图"
- ],
- "howToMake": [
-  "底布铺暖米色（#E7D3B8）并散布大量短小随机方向纤维线，模拟真实不织布底衬。",
-  "主角色与配饰全部拆成圆润椭圆、圆角三角和软弧布片，避免出现尖角；表面覆一层柔和绒毛颗粒纹理。",
-  "在每块毛毡边缘内缩约 8%–10% 处画一圈米白（#FFF8EA）虚线缝线（2–3 px），确保是一针针断开的虚线。",
-  "给每层布片加上向下的柔和厚度投影，动画只做 4 秒周期的极小幅正弦慢晃（倾角约 3 度），像挂饰轻轻摇摆。"
- ],
- "commonPitfalls": [
-  "忘了铺短绒毛纹理和颗粒，光滑得像塑料玩具或普通圆润矢量图。改为在底布和每片色块上叠绒毛纤维质感。",
-  "把边缘装饰针脚画成了连续不断的实线，一眼假不像缝出来的。改为严格设置间隔清晰的白色虚线描边。",
-  "各层布片紧贴在一起没有落投影，完全看不出剪裁厚毛毡的叠层厚度。改为给上层布片补一层柔和短距投影。",
-  "晃动节奏做得又快又弹，像弹簧玩具失去了布艺温暖宁静的感觉。改为 4 秒一轮的柔和慢摆。"
- ],
- "coreTraits": [
-  {
-   "label": "细密绒毛布面",
-   "text": "底布与各色拼贴图形均带可见短纤维绒毛质感，哑光温暖毫无塑料反光。"
-  },
-  {
-   "label": "白色虚线缝边",
-   "text": "几乎每块布片边缘内缩处都缝有一圈整齐断开的白色虚线手工针脚。"
-  },
-  {
-   "label": "层叠厚度投影",
-   "text": "布片上下叠加时带有柔和清晰的短距离投影，直白交代剪裁毛毡的物理厚度。"
-  },
-  {
-   "label": "圆润慢晃节奏",
-   "text": "所有造型均高度圆润敦实，按约 4 秒周期小幅柔和摇摆，显得柔软无害。"
-  }
- ],
- "sourceKey": "P-2a/S043",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "v": 1,
+  "id": "S043",
+  "enName": "Wool Felt Craft",
+  "definition": "在散布短绒纤维的米色布底上，所有圆润角色与景物都由厚毛毡布片层层拼贴而成，每片布边缘内缩一圈白色虚线缝边针脚，层间落有柔和厚度投影并轻柔慢晃。",
+  "fitLimit": "不适合硬朗冷峻的工业科技产品或严肃新闻报道，绒毛布料质感、圆润造型与慢悠悠的摇摆天然带有童趣亲昵感，会削弱锋利专业气质。",
+  "whyItWorks": "清晰的短纤维绒毛、白色虚线针脚与布片投影三重线索一眼证明这是有真实厚度的手工布片；圆润轮廓配上柔和慢晃，让人天然感到柔软无害、温暖安心。",
+  "generalPromptZh": "手工毛毡布艺拼贴插画风格，底层铺满散布细密短绒纤维的暖米色毛毡底布。画面主体【圆润毛毡主体角色或物件】及周围【四角或背景毛毡小装饰】均采用【布片与缝边配色组合】的多层厚羊毛毡布片剪裁叠加而成。每块布片表面保留真实细密绒毛质感，边缘内缩一圈清晰整齐的白色虚线手工缝线针脚，层与层重叠处落有柔和的厚度投影。所有造型尽量圆润敦实，不要光滑反光塑料面、不要实线勾边、不要尖锐硬朗机械棱角。",
+  "generalMotionZh": "按 4.0 秒温柔摇摆循环设计：毛毡主体如同轻轻挂在细绳上的布偶，沿正弦曲线上下浮动约 1.7% 并左右柔和歪斜约 3 度；四周或背景的毛毡小装饰同步错拍轻摆，全程缓起缓落无急促弹跳，配八音盒或柔和拨弦声效。",
+  "generalPromptEn": "Handmade wool-felt fabric collage illustration over a warm beige felt cloth backing textured with dense scattered short fibers. Construct [FELT_MAIN_SUBJECT] and [SURROUNDING_FELT_ORNAMENTS] from layered, chunky rounded pieces of thick cut wool felt in [FELT_FABRIC_PALETTE]. Every felt patch shows soft fuzzy surface texture, a neat inset perimeter of white dashed running-stitch sewing lines, and a gentle soft drop shadow cast onto the fabric layer beneath to convey real thickness. No glossy plastic surfaces, no solid unbroken outline strokes, and no sharp mechanical edges.",
+  "fitTasks": [
+    "温馨节日祝福卡与生日圣诞片头",
+    "母婴、宠物与儿童启蒙温和科普",
+    "手作品牌故事与家居生活暖心短片",
+    "治愈向节目结尾卡与封面图"
+  ],
+  "howToMake": [
+    "底布铺暖米色（#E7D3B8）并散布大量短小随机方向纤维线，模拟真实不织布底衬。",
+    "主角色与配饰全部拆成圆润椭圆、圆角三角和软弧布片，避免出现尖角；表面覆一层柔和绒毛颗粒纹理。",
+    "在每块毛毡边缘内缩约 8%–10% 处画一圈米白（#FFF8EA）虚线缝线（2–3 px），确保是一针针断开的虚线。",
+    "给每层布片加上向下的柔和厚度投影，动画只做 4 秒周期的极小幅正弦慢晃（倾角约 3 度），像挂饰轻轻摇摆。"
+  ],
+  "commonPitfalls": [
+    "忘了铺短绒毛纹理和颗粒，光滑得像塑料玩具或普通圆润矢量图。改为在底布和每片色块上叠绒毛纤维质感。",
+    "把边缘装饰针脚画成了连续不断的实线，一眼假不像缝出来的。改为严格设置间隔清晰的白色虚线描边。",
+    "各层布片紧贴在一起没有落投影，完全看不出剪裁厚毛毡的叠层厚度。改为给上层布片补一层柔和短距投影。",
+    "晃动节奏做得又快又弹，像弹簧玩具失去了布艺温暖宁静的感觉。改为 4 秒一轮的柔和慢摆。"
+  ],
+  "coreTraits": [
+    {
+      "label": "细密绒毛布面",
+      "text": "底布与各色拼贴图形均带可见短纤维绒毛质感，哑光温暖毫无塑料反光。"
+    },
+    {
+      "label": "白色虚线缝边",
+      "text": "几乎每块布片边缘内缩处都缝有一圈整齐断开的白色虚线手工针脚。"
+    },
+    {
+      "label": "层叠厚度投影",
+      "text": "布片上下叠加时带有柔和清晰的短距离投影，直白交代剪裁毛毡的物理厚度。"
+    },
+    {
+      "label": "圆润慢晃节奏",
+      "text": "所有造型均高度圆润敦实，按约 4 秒周期小幅柔和摇摆，显得柔软无害。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S043"
 }

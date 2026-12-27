@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S017",
- "definition": "用深色重工业金属框架或岩体压暗前景构成画中画，窗外或天际展现黑底星野、蓝紫红混合星云与一颗占据大片视野的暖橙条纹巨型星球，靠比例反差烘托宇宙辽阔。",
- "fitLimit": "不适合轻快日常带货、极简干货教程或需要明亮清爽画风的产品说明；大面积深暗前景与厚重工业金属质感会让小屏画面显得压抑昏沉，也不利于展示明亮的现代商品细节。",
- "whyItWorks": "先用厚重狭窄的暗框收紧视线，再在框外突然抛出占据半边天的巨型星球和深邃星云，一近一远、一暗一亮、一渺小一庞大的三重对照，会让观众直观感到自己正站在宇宙边缘。",
- "generalPromptZh": "描绘一幅太空科幻场景，前景用深暗重工业金属框架或【前景暗部结构】压暗围出画中画视角，点缀极少量微弱暖黄或冷白小灯。框外远景为深黑星野与细密星点，弥漫低饱和蓝紫与暗红混色星云，偏上或一侧悬置一颗体积巨大的暖橙色横向条纹星球，呈现清晰的昼夜明暗交界。可安排【极小比例远望对象】形成强烈尺度对比。不要天上多颗大星拥挤堆叠、不要过饱和艳俗星云、不要均匀平亮打光。",
- "generalPromptEn": "Illustrate a deep-space sci-fi scene framed through a dark heavy industrial metal opening or [DARK FOREGROUND STRUCTURE], accented with tiny dim warm or cool indicator lights. Beyond the frame lies a pitch-black starfield with blue-violet and crimson nebula clouds, dominated by a massive warm-orange banded gas planet off-center showing a sharp day-night terminator. Optionally include [TINY DISTANT OBSERVER OR OBJECT] to emphasize immense scale. No crowded sky full of equally large planets, no oversaturated garish nebula, no flat even lighting.",
- "fitTasks": [
-  "航天发射、深空探测与天文科普视频",
-  "硬科幻设定介绍或世界观先导片",
-  "天文馆展览、太空纪录片封面及转场",
-  "探索未知主题的品牌精神宣传片"
- ],
- "howToMake": [
-  "把画面分成前景暗框与远景深空两层：前景用金属框、栏杆或深色岩壁占据画面边缘 30%–50%，整体亮度压低。",
-  "远景铺深黑星野，撒上细碎大小不一的星点，再叠加 2–3 团低透明度蓝紫与洋红/暗红混色星云。",
-  "在画面偏上或偏右的三分位放一颗直径占画幅高度 35%–60% 的巨型星球，加上横向条纹纹理和清晰昼夜明暗半球。",
-  "让星云和巨星亮面呈暖橙金与冷蓝紫互补，前景边缘仅接收微弱的星球反光轮廓。",
-  "在前景结构上点缀少量极小暖黄或冷白微灯，帮助观众标定前景物体尺寸，拉出巨星的悬殊比例。",
-  "避免在远景同时塞入四五颗同样大的行星，只留一颗视觉主角压阵。"
- ],
- "commonPitfalls": [
-  "前景没有暗色遮挡或边框，直接贴一颗大球在星空里，看起来像廉价壁纸缺乏纵深；改法是补上深色金属框、栏杆或岩体形成画中画。",
-  "星空和星球都打得一样亮，分不清远近和光源方向；改法是压暗前景，星球只保留受光一侧的暖橙亮弧，背光半球沉进深阴影。",
-  "星云颜色过饱和发俗，像颜料乱泼；改法是降低星云饱和度与亮度，让深黑夜空底透出来。",
-  "天上塞进过多大小相近的星球，观众不知道该看哪一颗；改法是删到只留 1 颗巨型主星占主导，其余只用细小星点陪衬。"
- ],
- "coreTraits": [
-  {
-   "label": "暗色前景画中画",
-   "text": "看画面最外圈或下方，是否由暗色金属舱框、栏杆或岩石剪影围出观看窗口。"
-  },
-  {
-   "label": "暖色条纹巨星主导",
-   "text": "看远景天空中，是否悬着一颗体积巨大、带横向云带纹理且明暗交界分明的星球。"
-  },
-  {
-   "label": "蓝紫红混色星云",
-   "text": "看深黑星空背景上，是否弥漫着蓝紫与暗红/洋红交织的星云和细密星点。"
-  },
-  {
-   "label": "小尺度暖灯衬比例",
-   "text": "看前景暗部中，是否点缀着极小比例的暖黄或冷白灯具反衬巨星的压倒性大小。"
-  }
- ],
- "sourceKey": "P-1/S017",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "v": 1,
+  "id": "S017",
+  "enName": "Sci-Fi Deep Space",
+  "definition": "用深色重工业金属框架或岩体压暗前景构成画中画，窗外或天际展现黑底星野、蓝紫红混合星云与一颗占据大片视野的暖橙条纹巨型星球，靠比例反差烘托宇宙辽阔。",
+  "fitLimit": "不适合轻快日常带货、极简干货教程或需要明亮清爽画风的产品说明；大面积深暗前景与厚重工业金属质感会让小屏画面显得压抑昏沉，也不利于展示明亮的现代商品细节。",
+  "whyItWorks": "先用厚重狭窄的暗框收紧视线，再在框外突然抛出占据半边天的巨型星球和深邃星云，一近一远、一暗一亮、一渺小一庞大的三重对照，会让观众直观感到自己正站在宇宙边缘。",
+  "generalPromptZh": "描绘一幅太空科幻场景，前景用深暗重工业金属框架或【前景暗部结构】压暗围出画中画视角，点缀极少量微弱暖黄或冷白小灯。框外远景为深黑星野与细密星点，弥漫低饱和蓝紫与暗红混色星云，偏上或一侧悬置一颗体积巨大的暖橙色横向条纹星球，呈现清晰的昼夜明暗交界。可安排【极小比例远望对象】形成强烈尺度对比。不要天上多颗大星拥挤堆叠、不要过饱和艳俗星云、不要均匀平亮打光。",
+  "generalPromptEn": "Illustrate a deep-space sci-fi scene framed through a dark heavy industrial metal opening or [DARK FOREGROUND STRUCTURE], accented with tiny dim warm or cool indicator lights. Beyond the frame lies a pitch-black starfield with blue-violet and crimson nebula clouds, dominated by a massive warm-orange banded gas planet off-center showing a sharp day-night terminator. Optionally include [TINY DISTANT OBSERVER OR OBJECT] to emphasize immense scale. No crowded sky full of equally large planets, no oversaturated garish nebula, no flat even lighting.",
+  "fitTasks": [
+    "航天发射、深空探测与天文科普视频",
+    "硬科幻设定介绍或世界观先导片",
+    "天文馆展览、太空纪录片封面及转场",
+    "探索未知主题的品牌精神宣传片"
+  ],
+  "howToMake": [
+    "把画面分成前景暗框与远景深空两层：前景用金属框、栏杆或深色岩壁占据画面边缘 30%–50%，整体亮度压低。",
+    "远景铺深黑星野，撒上细碎大小不一的星点，再叠加 2–3 团低透明度蓝紫与洋红/暗红混色星云。",
+    "在画面偏上或偏右的三分位放一颗直径占画幅高度 35%–60% 的巨型星球，加上横向条纹纹理和清晰昼夜明暗半球。",
+    "让星云和巨星亮面呈暖橙金与冷蓝紫互补，前景边缘仅接收微弱的星球反光轮廓。",
+    "在前景结构上点缀少量极小暖黄或冷白微灯，帮助观众标定前景物体尺寸，拉出巨星的悬殊比例。",
+    "避免在远景同时塞入四五颗同样大的行星，只留一颗视觉主角压阵。"
+  ],
+  "commonPitfalls": [
+    "前景没有暗色遮挡或边框，直接贴一颗大球在星空里，看起来像廉价壁纸缺乏纵深；改法是补上深色金属框、栏杆或岩体形成画中画。",
+    "星空和星球都打得一样亮，分不清远近和光源方向；改法是压暗前景，星球只保留受光一侧的暖橙亮弧，背光半球沉进深阴影。",
+    "星云颜色过饱和发俗，像颜料乱泼；改法是降低星云饱和度与亮度，让深黑夜空底透出来。",
+    "天上塞进过多大小相近的星球，观众不知道该看哪一颗；改法是删到只留 1 颗巨型主星占主导，其余只用细小星点陪衬。"
+  ],
+  "coreTraits": [
+    {
+      "label": "暗色前景画中画",
+      "text": "看画面最外圈或下方，是否由暗色金属舱框、栏杆或岩石剪影围出观看窗口。"
+    },
+    {
+      "label": "暖色条纹巨星主导",
+      "text": "看远景天空中，是否悬着一颗体积巨大、带横向云带纹理且明暗交界分明的星球。"
+    },
+    {
+      "label": "蓝紫红混色星云",
+      "text": "看深黑星空背景上，是否弥漫着蓝紫与暗红/洋红交织的星云和细密星点。"
+    },
+    {
+      "label": "小尺度暖灯衬比例",
+      "text": "看前景暗部中，是否点缀着极小比例的暖黄或冷白灯具反衬巨星的压倒性大小。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S017"
 }

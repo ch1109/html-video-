@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S164",
+  "enName": "Isometric Cozy Cafe",
+  "definition": "斜向等距俯瞰一间温暖精致的小咖啡馆，吧台内店员忙碌制作饮品，两位顾客错开节奏轮流推门进店、头顶浮现点单图标、接过热杯并惬意走到另一侧离开。",
+  "fitLimit": "需要特写人物面部细腻微表情的情感剧情片，因为等距微缩俯视把人物缩小成小巧棋子，重在展示空间流转而非眼神情绪。",
+  "whyItWorks": "等距剖面小屋就像打开了一只精致的娃娃屋，观众带着上帝视角的亲切感看着店员做咖啡、顾客冒出点单小气泡又端着杯子离开，这种有序运转的小店烟火气极易让人看入迷。",
+  "generalPromptZh": "以【咖啡餐饮或模拟经营主题】创作斜视等距微缩咖啡馆插画画面。温暖柔和的午后光线下，一间敞开剖面的暖木奶油色【等距迷你咖啡馆】一眼看尽全貌：中央吧台后系围裙的店员正专注制作饮品，咖啡机冒出淡淡热气；左侧门口与吧台前错开站着两位可爱的【轮流点单顾客】，其中一人头顶浮现精致小巧的咖啡杯点单气泡，另一人刚端起热杯微笑走向右侧出口。构图精致有序、色彩温润治愈，避免杂乱挡路家具、写实冷硬金属与大段文字。",
+  "generalMotionZh": "以 6.0 秒无缝经营循环为例：店员在吧台持续冲煮递杯，两位顾客错开 3.0 秒轮流推门进店、在柜台弹出点单图标、接过热饮后走向右侧离开，全程动线连贯自然。",
+  "generalPromptEn": "Isometric cozy cutaway cafe diorama for [CAFE_OR_MANAGEMENT_SIM_THEME]. Bathed in warm afternoon light, a charming warm-wood and cream [MINIATURE_ISOMETRIC_CAFE] reveals its entire layout at a glance: a barista behind the central espresso counter prepares drinks beside wispy steam while two distinct [STAGGERED_CUSTOMERS] cycle cleanly through the shop, one displaying a tiny coffee-cup order speech bubble at the counter and another carrying a fresh cup happily toward the right exit. Warm tactile diorama styling; avoid blocking foreground walls, cluttered props, or text walls.",
+  "fitTasks": [
+    "模拟经营游戏、餐饮门店小程序与点单流程宣传",
+    "咖啡茶饮品牌日常运营故事与门店文化短片",
+    "线下零售动线演示与本地生活服务趣味广告",
+    "治愈系微缩建筑插画与轻松背景循环画面"
+  ],
+  "howToMake": [
+    "以标准 30° 等距透视搭建一间暖木配奶油白墙面的迷你咖啡馆剖面（占画幅 72%–80%），清晰区隔左侧入口门、中央带咖啡机的吧台与右侧出口通道。",
+    "安排围裙店员在吧台内持续做压粉、拉花与递杯动作，咖啡机旁冒出两三缕柔和细白蒸汽。",
+    "编排两位穿搭不同的顾客错开半个周期（各 3.5 秒）走完完整动线：推门进店→站定柜台→头顶弹性冒出咖啡杯图标气泡（停留 0.8 秒）→接杯气泡变对勾→端杯从右侧欢快离店。",
+    "灯光用暖黄吊灯与斜射窗光营造午后温馨质感，整体色彩保持低饱和暖木与焦糖咖啡调。"
+  ],
+  "commonPitfalls": [
+    "顾客一进门直接瞬移或原地站着不动：丧失小店生动运转的经营乐趣。改为完整串联进门、点单气泡、拿杯与离店的连续走路动线。",
+    "店内堆满密密麻麻杂物遮挡顾客走路路径：人物被家具挡得若隐若现。改为精简前景墙体做剖面敞开，确保顾客与店员动作全程无遮挡。"
+  ],
+  "coreTraits": [
+    {
+      "label": "斜角全景一眼看透店内",
+      "text": "采用 30°–35° 等距剖面视角，门廊、点单吧台、咖啡机、餐桌与出口全在一张画面里清晰展开。"
+    },
+    {
+      "label": "进店取杯离店闭环完整",
+      "text": "每位顾客完整走完“推门进入→柜台点单→等待制作→端杯离开”四步动线，故事感自足。"
+    },
+    {
+      "label": "气泡图标无字传达点单",
+      "text": "顾客站定柜台时头顶弹出小巧咖啡杯或牛角包图标气泡，无需一行字幕即懂交互内容。"
+    },
+    {
+      "label": "双客错开保持店面活气",
+      "text": "第一位顾客拿杯走向出口时，第二位顾客恰巧推门进店，吧台始终忙碌却不拥挤堵死。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S164"
+}

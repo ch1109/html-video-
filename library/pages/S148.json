@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S148",
+  "enName": "Perpetual Marble Track",
+  "definition": "八颗色彩明快的玻璃弹珠间距均等，沿两圈立体盘旋的红橙双轨贴合滚落到底，再经右侧倾斜升举轨道平稳送回最高点，构成零断点的永动循环。",
+  "fitLimit": "需要突出单一核心静物文字或强烈情感起伏的剧情短片，因为永动循环轨道会持续牵引视线转圈，分散文字阅读专注力。",
+  "whyItWorks": "人类大脑对“严丝合缝的永动机械循环”有着天然着迷；红橙双轨上的八颗彩珠匀速滚落又被右侧斜坡稳稳抬回起点，既提供永不枯竭的可预测秩序，又用明快撞色制造出轻快的桌面玩具爽感。",
+  "generalPromptZh": "以【自动化流转或治愈循环主题】创作永动弹珠轨道 3D 视觉画面。洁净浅灰哑光棚拍空间中央，完整呈现一套立体盘旋两圈的红橙双管【闭合弹珠轨道】及右侧平缓回升斜坡；八颗色彩鲜亮、带清脆棚拍高光的【彩色玻璃弹珠】以完全均等的间距紧贴双轨槽滚动下行并经斜坡循环抬升。材质光洁精致、空间结构一目了然，避免轨道遮挡断裂、弹珠悬空穿模与杂乱背景。",
+  "generalMotionZh": "以 4.0 秒无缝循环为例：八颗等距彩色弹珠紧贴两圈红橙盘旋双轨顺畅滚落，并由右侧斜坡平稳升回顶部入口，所有弹珠真实自转、间距恒定，任意循环播放零断点。",
+  "generalPromptEn": "Clean 3D perpetual marble track loop for [MARBLE_LOOP_THEME]. Centered in a soft light-gray studio sits a complete closed-loop double-rail [SPIRAL_MARBLE_TRACK] in vivid red and orange with two downward coils connected to a smooth right-side lifting ramp. Eight glossy colorful [GLASS_MARBLES] spaced at exact equal intervals roll snugly along the rails and ascend back to the top in endless motion. Crisp architectural lighting and smooth shadows; avoid floating clipping balls, broken tracks, or messy surroundings.",
+  "fitTasks": [
+    "强迫症治愈循环背景与等待加载动画",
+    "物流供应链、自动化流程与数据流转视觉隐喻",
+    "益智玩具、STEM 教育与机械美学宣传短片",
+    "直播间中场休息或播客循环视觉衬底"
+  ],
+  "howToMake": [
+    "在浅灰白或淡暖灰洁净棚拍背景中，搭建一套由两圈向下盘旋的红橙双圆管轨道与右侧阶梯/传送升坡构成的闭合 3D 路径，整体占画幅 70%–80%。",
+    "在闭合曲线上按精确 1/8 路径总长均匀放置 8 颗高光泽彩色玻璃弹珠（直径略大于双轨间距 1.3 倍，稳稳卡在轨槽上）。",
+    "设定单颗弹珠走完相邻两珠间距恰好为 1.0 秒（整圈 8.0 秒），让所有弹珠同步沿路径推进并根据弧长计算真实滚动自转角度。",
+    "在右侧升坡段加入柔和机械推板或磁力牵引感，使弹珠由下坡自然加速平稳过渡为匀速爬升，实现 1.0 秒或 8.0 秒完美无缝循环。"
+  ],
+  "commonPitfalls": [
+    "弹珠走到拐弯处直接飘出轨道外或陷进管子里：瞬间破坏物理可信度。改为严格按双轨中心线法向偏移球半径绑定路径。",
+    "八颗弹珠挤成一团留出大半截空轨道：视觉节奏失衡且循环时明显跳帧。改为用数学等弧长采样精准平分球距。"
+  ],
+  "coreTraits": [
+    {
+      "label": "闭合全貌一眼看透",
+      "text": "整套螺旋滑道与右侧回升斜坡完整留在画幅内，观众能一口气追完每颗弹珠的全程闭环。"
+    },
+    {
+      "label": "弹珠严密贴轨滚动",
+      "text": "球体始终紧贴双轨沟槽顺切线滚动并伴随真实自转，绝不穿模悬空或偏离轨道。"
+    },
+    {
+      "label": "等距列队节奏均衡",
+      "text": "八颗彩色弹珠按相等弧长间距排布，轨道任意区段都有球在走，画面永不出现空窗冷场。"
+    },
+    {
+      "label": "首尾衔接零断点循环",
+      "text": "右侧升降坡与顶部入轨口丝滑闭合，循环播放时完全看不出起止切点，极度耐看。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S148"
+}

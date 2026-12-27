@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S228",
+  "enName": "Anchored Stage Scrollytelling",
+  "definition": "画面左侧一只花盆作为固定舞台主角纹丝不动，随着进程依次完成破土、长叶到开花的形态演进；右侧三段章节文案如精装杂志翻页般纵向依次经过居中高亮区，每切一章底色平滑换装并配有细进度标。",
+  "fitLimit": "需要大场面快剪镜头切换或全屏沉浸风景展示的户外大片，因为固定左物右文的杂志长页结构专攻理性分章阅读。",
+  "whyItWorks": "长文案视频最怕画面干瘪或每切一段就换张无关图让人眼花；把核心物件钉死在左边不动、让它随着右边三段文字翻页同步从发芽长到开花，观众既能安静读透深度文案，又能一眼看懂每段话对应的实体演变。",
+  "generalPromptZh": "以【产品长页介绍或三阶段演变主题】创作固定舞台长文案动态杂志画面。柔和雅致的纯色版面清晰分为左右两区：左侧固定舞台中央稳稳立着一只【核心演变主体物件】（如正处于抽叶向开花过渡的花盆），位置端正不动；右侧宽敞阅读区以纵向翻页结构排布三段精致短文，正居垂直中央的【当前章节文案】字迹锐利清晰，上下相邻章节柔和淡化退隐，最右边缘点缀三枚极细【章节进度指示点】。现代杂志编排克制优雅、主次分明，避免满屏密字、花哨边框与杂乱背景图。",
+  "generalMotionZh": "以 6.0 秒三章翻页为例：左侧花盆全程稳立原位，随右侧三段文案每 2.0 秒向上平滑翻页依次完成泥土、长叶、开花三次形态演变；每切一章全屏柔和底色平滑换装，最右侧进度点同步步进。",
+  "generalPromptEn": "Editorial anchored-stage scrollytelling video layout for [PRODUCT_STORY_OR_STAGES_THEME]. Split cleanly across a soft solid-tone canvas, the left stage keeps a single centered [EVOLVING_HERO_OBJECT] firmly anchored in place as it progresses from soil to leaves to bloom, while the right column scrolls vertically through three magazine-style chapters with only the centered [ACTIVE_CHAPTER_COPY] in sharp full contrast and adjacent chapters softly faded, accompanied by a sleek vertical [CHAPTER_PROGRESS_DOTS] bar at far right. Refined digital-magazine clarity; avoid dense walls of text, noisy borders, or shifting object positions.",
+  "fitTasks": [
+    "产品官网长页视频化（Scrollytelling）核心卖点拆解",
+    "品牌三阶段演进故事与动态杂志专题短片",
+    "智能硬件多模式切换配合分步文案深度演示",
+    "个人简历、年度长文总结的优雅滚动视觉包装"
+  ],
+  "howToMake": [
+    "将画布分为左 42% 固定舞台与右 50% 纵向文案流，最右侧留 4% 放 3 枚极细圆点章节进度指示器。",
+    "在左侧固定坐标稳放一只造型简洁的陶土花盆（底边位置全程 0 像素位移），内置泥土、抽芽长叶、饱满开花三个平滑变形阶段。",
+    "设计三段简洁章节标题加两行短文，按 6.0 秒三章节奏（每章 2.0 秒）在右侧自下而上平滑翻页滚动：当前章稳停在画高正中（100% 不透明度），退出章上移淡至 15%，下一章在下方隐约预告。",
+    "每次章节翻页到位时（耗时 0.45 秒），同步平滑切换柔和低饱和底色（如浅暖米→淡鼠尾草绿→柔樱粉灰），左侧花盆同步进入对应生长态，右侧进度点步进点亮。"
+  ],
+  "commonPitfalls": [
+    "右侧三段文字全部一样黑、密密麻麻同时堆满整屏：根本不知道此刻该读哪一段。改为仅把居中当前章保持清晰锐利，上下未激活章节压淡或移出焦点。",
+    "文字已经翻到第三章开花，左边花盆还停在泥土没变化：图文脱节。改为用同一个章节进度变量同步驱动翻页、底色与左侧物件形态。"
+  ],
+  "coreTraits": [
+    {
+      "label": "左侧主物锚定绝不挪窝",
+      "text": "花盆始终稳稳站在画幅左侧同一坐标，只在原位发生泥土→嫩叶→盛开的状态演变，视觉极度安定。"
+    },
+    {
+      "label": "右侧长文居中时最清晰",
+      "text": "三段文字沿右侧纵轴如滚动杂志般顺滑上移翻页，只有行至垂直居中焦点的当前章呈 100% 锐利高亮，上下段柔淡退让。"
+    },
+    {
+      "label": "物件状态严格呼应当前章",
+      "text": "第 1 段讲孕育时花盆里只有泥土微动，第 2 段切入成长时抽出绿叶，第 3 段读到收获时绽放花朵。"
+    },
+    {
+      "label": "换章背景变色且带进度条",
+      "text": "每翻过一段文字，全屏柔和低饱和底色平滑切换，边缘纤细进度指示点同步步进交代全篇位置。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S228"
+}

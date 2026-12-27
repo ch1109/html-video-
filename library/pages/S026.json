@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S026",
- "definition": "深紫黑夜空正中悬着一轮切成多道横条的橙粉大落日，两侧暗紫线框山丘夹出通道，迎面推进的洋红发光网格地面托起镀铬五段渐变配霓虹描边的粗体短标题。",
- "fitLimit": "不适合安静抒情内容或超过 6 个字的长标题，高饱和紫粉霓虹和持续前冲的网格会压过细腻情绪，字数一多镀铬渐变字也会挤成一团难以辨认。",
- "whyItWorks": "透视网格近处快、远处慢，而正中落日静止不动，观众会产生沿着公路高速向前奔跑的错觉；横条切割的落日与金属反光字自带鲜明 80 年代电子音乐海报记忆点。",
- "generalPromptZh": "80 年代合成器浪潮复古未来主义画面，背景采用【落日与深空配色】，深紫黑夜空正中悬着一轮巨大圆日，下半部被越往下越粗的多条紫红横带切开。地平线约在画面六成高度，两侧立起低矮深紫剪影【两侧地形剪影】并以洋红细发光线勾边，正中留出开阔通道。地平线以下铺满向中央灭点高速延伸的洋红发光透视网格地面，中轴线上放置【前景或中轴主体】。上方横跨特粗黑体【镀铬短标题文字】，字面呈现浅白、灰蓝、深蓝、米橙、白五段镀铬金属渐变并加亮粉霓虹外描边。不要完整无切条圆日、不要单色平涂标题、不要堆砌过多无关装饰。",
- "generalMotionZh": "以 4.0 秒无缝循环推进：洋红透视网格沿纵深方向匀速迎面滑来，模拟低机位沿地面前冲；落日下半部的横条缓慢向下位移一格回到原位，一道星光亮斑沿水平方向横穿镀铬大字并在字面中央与右侧各轻闪一次，全程无急停。",
- "generalPromptEn": "1980s synthwave retro-futuristic scene in [SUNSET_AND_NIGHT_PALETTE], with a deep violet-black night sky centering a massive circular sun sliced across its lower half by progressively thicker horizontal magenta bands. Set the horizon around sixty percent height, flanked symmetrically by [FLANKING_TERRAIN_SILHOUETTES] in dark purple silhouette outlined with thin glowing pink wireframes, leaving a wide open corridor down the middle. Stretch a glowing magenta perspective grid floor below the horizon toward the center vanishing point, placing [CENTER_AXIS_SUBJECT] along the central axis. Across the upper sun sits extra-bold typography reading [CHROME_TITLE_TEXT] filled with a five-band metallic chrome gradient (white, pale steel blue, deep navy, warm orange, white) and edged in glowing pink neon. No unsliced solid sun, no flat single-color title fills, and no cluttered extra props.",
- "fitTasks": [
-  "电子音乐派对预热与演出视觉背景",
-  "复古电影夜、街机游戏开场片头",
-  "夜跑、赛车与速度主题短片标题卡",
-  "科技或音乐播客的高辨识封面帧"
- ],
- "howToMake": [
-  "底色选极深紫黑，向上过渡到亮洋红地平线光带，再于正中放一轮上黄中橙下粉的大圆落日。",
-  "在落日下半部切出 5–6 条等距横向暗紫横带，越靠近底部越宽，并让它们在循环中缓慢下移。",
-  "地平线以下画洋红发光透视网格，左右两侧放两座暗紫剪影山丘并用细粉线勾边，中间留出视觉走廊。",
-  "短标题控制在 2–4 字内，使用特粗黑体叠加金属五段渐变和粉色外描边，配一道横向滑过的星光。"
- ],
- "commonPitfalls": [
-  "透视网格停在原地不动，丢掉了迎面推进的速度感。改为让横线按透视加速曲线持续向镜头移来。",
-  "太阳画成一整块实心圆盘，少了最具标志性的横条切片特征。改为下半部切出渐宽紫红横带。",
-  "标题用普通单色白字平涂，显得与背景发光材质格格不入。改为五段金属镀铬渐变加粉色霓虹描边。",
-  "同时塞进棕榈树、跑车、三角框和大量小图标，把中轴焦点的气势挤散。改为只保留一个核心主体配短标题。"
- ],
- "coreTraits": [
-  {
-   "label": "横条切片落日",
-   "text": "居中的橙粉黄大圆落日下半部切有多道越往下越粗的暗紫红横带，极易辨认。"
-  },
-  {
-   "label": "发光透视网格",
-   "text": "深紫黑底上铺开向地平线灭点收拢的洋红发光网格线，并持续迎面推进。"
-  },
-  {
-   "label": "镀铬霓虹大字",
-   "text": "居中短标题采用浅白到深蓝到米橙的五段金属渐变字面，外加亮粉发光细描边。"
-  },
-  {
-   "label": "中轴对称通道",
-   "text": "暗紫山丘分列左右两侧勾细粉边，太阳、主体与标题全部沿着画面正中竖轴叠放。"
-  }
- ],
- "sourceKey": "P-2a/S026",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "v": 1,
+  "id": "S026",
+  "enName": "Synthwave Retro",
+  "definition": "深紫黑夜空正中悬着一轮切成多道横条的橙粉大落日，两侧暗紫线框山丘夹出通道，迎面推进的洋红发光网格地面托起镀铬五段渐变配霓虹描边的粗体短标题。",
+  "fitLimit": "不适合安静抒情内容或超过 6 个字的长标题，高饱和紫粉霓虹和持续前冲的网格会压过细腻情绪，字数一多镀铬渐变字也会挤成一团难以辨认。",
+  "whyItWorks": "透视网格近处快、远处慢，而正中落日静止不动，观众会产生沿着公路高速向前奔跑的错觉；横条切割的落日与金属反光字自带鲜明 80 年代电子音乐海报记忆点。",
+  "generalPromptZh": "80 年代合成器浪潮复古未来主义画面，背景采用【落日与深空配色】，深紫黑夜空正中悬着一轮巨大圆日，下半部被越往下越粗的多条紫红横带切开。地平线约在画面六成高度，两侧立起低矮深紫剪影【两侧地形剪影】并以洋红细发光线勾边，正中留出开阔通道。地平线以下铺满向中央灭点高速延伸的洋红发光透视网格地面，中轴线上放置【前景或中轴主体】。上方横跨特粗黑体【镀铬短标题文字】，字面呈现浅白、灰蓝、深蓝、米橙、白五段镀铬金属渐变并加亮粉霓虹外描边。不要完整无切条圆日、不要单色平涂标题、不要堆砌过多无关装饰。",
+  "generalMotionZh": "以 4.0 秒无缝循环推进：洋红透视网格沿纵深方向匀速迎面滑来，模拟低机位沿地面前冲；落日下半部的横条缓慢向下位移一格回到原位，一道星光亮斑沿水平方向横穿镀铬大字并在字面中央与右侧各轻闪一次，全程无急停。",
+  "generalPromptEn": "1980s synthwave retro-futuristic scene in [SUNSET_AND_NIGHT_PALETTE], with a deep violet-black night sky centering a massive circular sun sliced across its lower half by progressively thicker horizontal magenta bands. Set the horizon around sixty percent height, flanked symmetrically by [FLANKING_TERRAIN_SILHOUETTES] in dark purple silhouette outlined with thin glowing pink wireframes, leaving a wide open corridor down the middle. Stretch a glowing magenta perspective grid floor below the horizon toward the center vanishing point, placing [CENTER_AXIS_SUBJECT] along the central axis. Across the upper sun sits extra-bold typography reading [CHROME_TITLE_TEXT] filled with a five-band metallic chrome gradient (white, pale steel blue, deep navy, warm orange, white) and edged in glowing pink neon. No unsliced solid sun, no flat single-color title fills, and no cluttered extra props.",
+  "fitTasks": [
+    "电子音乐派对预热与演出视觉背景",
+    "复古电影夜、街机游戏开场片头",
+    "夜跑、赛车与速度主题短片标题卡",
+    "科技或音乐播客的高辨识封面帧"
+  ],
+  "howToMake": [
+    "底色选极深紫黑，向上过渡到亮洋红地平线光带，再于正中放一轮上黄中橙下粉的大圆落日。",
+    "在落日下半部切出 5–6 条等距横向暗紫横带，越靠近底部越宽，并让它们在循环中缓慢下移。",
+    "地平线以下画洋红发光透视网格，左右两侧放两座暗紫剪影山丘并用细粉线勾边，中间留出视觉走廊。",
+    "短标题控制在 2–4 字内，使用特粗黑体叠加金属五段渐变和粉色外描边，配一道横向滑过的星光。"
+  ],
+  "commonPitfalls": [
+    "透视网格停在原地不动，丢掉了迎面推进的速度感。改为让横线按透视加速曲线持续向镜头移来。",
+    "太阳画成一整块实心圆盘，少了最具标志性的横条切片特征。改为下半部切出渐宽紫红横带。",
+    "标题用普通单色白字平涂，显得与背景发光材质格格不入。改为五段金属镀铬渐变加粉色霓虹描边。",
+    "同时塞进棕榈树、跑车、三角框和大量小图标，把中轴焦点的气势挤散。改为只保留一个核心主体配短标题。"
+  ],
+  "coreTraits": [
+    {
+      "label": "横条切片落日",
+      "text": "居中的橙粉黄大圆落日下半部切有多道越往下越粗的暗紫红横带，极易辨认。"
+    },
+    {
+      "label": "发光透视网格",
+      "text": "深紫黑底上铺开向地平线灭点收拢的洋红发光网格线，并持续迎面推进。"
+    },
+    {
+      "label": "镀铬霓虹大字",
+      "text": "居中短标题采用浅白到深蓝到米橙的五段金属渐变字面，外加亮粉发光细描边。"
+    },
+    {
+      "label": "中轴对称通道",
+      "text": "暗紫山丘分列左右两侧勾细粉边，太阳、主体与标题全部沿着画面正中竖轴叠放。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S026"
 }

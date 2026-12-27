@@ -1,72 +1,73 @@
 {
- "v": 1,
- "id": "S137",
- "definition": "利用林间雾气或林冠缝隙将斜射暖金阳光实体化为清晰可见的光柱，借亮暗交错的斜向光束拉开森林纵深与湿度氛围。",
- "fitLimit": "要求均匀无影平拍的商品白底图或明亮正午室内会议室，强斜光束会干扰均匀度。",
- "whyItWorks": "散射的“丁达尔光束”把原本看不见的空气变成可读的三维介质，斜向平行线条天然带来神圣静谧感与明确空间方向。",
- "generalPromptZh": "清晨写实森林丁达尔体积光摄影，高大密闭树林间从左上树缝斜射出数道清晰柔和的【光线色温】平行体积光柱，轻薄晨雾显影出空气湿度与纵深，光束斜照在【林间路径或主体】上投下斑驳亮斑与斜长树影，前景深暗树干自然框景、中景翠绿通透、远景薄雾朦胧，色彩真实自然。",
- "generalPromptEn": "Realistic morning forest volumetric light photograph, several clear soft [LIGHT_COLOR_TEMP] god rays piercing diagonally from canopy gaps at top-left through delicate misty air, shafts of sunlight casting crisp diagonal tree shadows and bright patches across [FOREST_PATH_OR_SUBJECT], deep-toned foreground trunks framing the shot while mid-ground moss and foliage glow vibrantly and distant trees fade softly into haze, natural lifelike colors.",
- "fitTasks": [
-  "自然纪录片与户外旅行开场",
-  "环保公益与疗愈品牌视觉",
-  "奇幻森林故事与游戏场景气氛",
-  "清晨或黄昏时间点交代镜头"
- ],
- "howToMake": [
-  "选择树冠高大密闭且带 15%–25% 空隙的自然林地或类似遮挡场景，于日出/日落低太阳角（15°–35°）拍摄。",
-  "保证空气中有轻度晨雾、水汽或可控薄烟，才能把不可见的光线显影成束。",
-  "采用侧逆光角度（光源在镜头左前或右前 35°–60°），光束与画面水平线成 30°–55° 斜角。",
-  "控制曝光保留树干暗部青苔细节与泥土亮斑层次，避免高光光心爆成白块。",
-  "后期仅轻度强化高光暖金色（+10 至 +20）并压暗前景最两侧树干，让光柱浮出。"
- ],
- "commonPitfalls": [
-  "人工 P 上去的光束方向不统一、未按太阳中心发散，显得假且生硬。",
-  "雾气太浓整片画面发白发灰，丢失前后暗树干的对比骨干。",
-  "地面没有对应光柱落点的亮斑和树影，光线显得悬浮脱节。",
-  "暖金调色过于浓橙发黄，让绿林树叶变得枯焦失真。"
- ],
- "coreTraits": [
-  {
-   "label": "实体斜射光柱",
-   "text": "左上树冠缝隙漏出数道清晰暖金平行光束，像真实有重量的光幕。"
+  "v": 1,
+  "id": "S137",
+  "enName": "Volumetric Light Forest",
+  "definition": "利用林间雾气或林冠缝隙将斜射暖金阳光实体化为清晰可见的光柱，借亮暗交错的斜向光束拉开森林纵深与湿度氛围。",
+  "fitLimit": "要求均匀无影平拍的商品白底图或明亮正午室内会议室，强斜光束会干扰均匀度。",
+  "whyItWorks": "散射的“丁达尔光束”把原本看不见的空气变成可读的三维介质，斜向平行线条天然带来神圣静谧感与明确空间方向。",
+  "generalPromptZh": "清晨写实森林丁达尔体积光摄影，高大密闭树林间从左上树缝斜射出数道清晰柔和的【光线色温】平行体积光柱，轻薄晨雾显影出空气湿度与纵深，光束斜照在【林间路径或主体】上投下斑驳亮斑与斜长树影，前景深暗树干自然框景、中景翠绿通透、远景薄雾朦胧，色彩真实自然。",
+  "generalPromptEn": "Realistic morning forest volumetric light photograph, several clear soft [LIGHT_COLOR_TEMP] god rays piercing diagonally from canopy gaps at top-left through delicate misty air, shafts of sunlight casting crisp diagonal tree shadows and bright patches across [FOREST_PATH_OR_SUBJECT], deep-toned foreground trunks framing the shot while mid-ground moss and foliage glow vibrantly and distant trees fade softly into haze, natural lifelike colors.",
+  "fitTasks": [
+    "自然纪录片与户外旅行开场",
+    "环保公益与疗愈品牌视觉",
+    "奇幻森林故事与游戏场景气氛",
+    "清晨或黄昏时间点交代镜头"
+  ],
+  "howToMake": [
+    "选择树冠高大密闭且带 15%–25% 空隙的自然林地或类似遮挡场景，于日出/日落低太阳角（15°–35°）拍摄。",
+    "保证空气中有轻度晨雾、水汽或可控薄烟，才能把不可见的光线显影成束。",
+    "采用侧逆光角度（光源在镜头左前或右前 35°–60°），光束与画面水平线成 30°–55° 斜角。",
+    "控制曝光保留树干暗部青苔细节与泥土亮斑层次，避免高光光心爆成白块。",
+    "后期仅轻度强化高光暖金色（+10 至 +20）并压暗前景最两侧树干，让光柱浮出。"
+  ],
+  "commonPitfalls": [
+    "人工 P 上去的光束方向不统一、未按太阳中心发散，显得假且生硬。",
+    "雾气太浓整片画面发白发灰，丢失前后暗树干的对比骨干。",
+    "地面没有对应光柱落点的亮斑和树影，光线显得悬浮脱节。",
+    "暖金调色过于浓橙发黄，让绿林树叶变得枯焦失真。"
+  ],
+  "coreTraits": [
+    {
+      "label": "实体斜射光柱",
+      "text": "左上树冠缝隙漏出数道清晰暖金平行光束，像真实有重量的光幕。"
+    },
+    {
+      "label": "明暗树影分层",
+      "text": "前景深暗树干、中景被照亮的薄雾光区与远景模糊林海层次分明。"
+    },
+    {
+      "label": "弯道受光引导",
+      "text": "光柱斜落在落叶泥土小径中央，把视线自然沿弯道引向森林深处。"
+    },
+    {
+      "label": "冷绿暖金平衡",
+      "text": "茂密冷暗森林绿意与斜射 3500K 暖金光线互相衬托，润泽生动。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "针叶林泥土弯道与树干苔藓机位完全不变，在上方树缝加入斜射暖金色体积光束并局部照亮路面与右侧林地。",
+    "checks": [
+      {
+        "zone": "highlight",
+        "label": "树缝透光与体积光柱",
+        "before": "阴天柔和漫射，树冠后方仅透出灰白亮斑，林间无清晰光束。",
+        "after": "同一树缝斜射出数道清晰的暖金色丁达尔光束，穿过林间薄雾形成纵深。"
+      },
+      {
+        "zone": "accent",
+        "label": "泥土弯道与枯叶受光",
+        "before": "地面泥土、落叶与苔藓色调偏冷灰均匀，缺乏明暗节奏。",
+        "after": "弯道中段与右侧苔藓被暖阳局部打亮，地面投下斜向左下方的清晰树干长影。"
+      },
+      {
+        "zone": "shadow",
+        "label": "近景树干与左侧暗部",
+        "before": "两侧粗树干树皮纹理清楚，整体处于偏暗冷绿林荫中。",
+        "after": "左侧与前景树干暗部依然沉稳保留纹理，在暖金光柱映衬下空间层次更突出。"
+      }
+    ]
   },
-  {
-   "label": "明暗树影分层",
-   "text": "前景深暗树干、中景被照亮的薄雾光区与远景模糊林海层次分明。"
-  },
-  {
-   "label": "弯道受光引导",
-   "text": "光柱斜落在落叶泥土小径中央，把视线自然沿弯道引向森林深处。"
-  },
-  {
-   "label": "冷绿暖金平衡",
-   "text": "茂密冷暗森林绿意与斜射 3500K 暖金光线互相衬托，润泽生动。"
-  }
- ],
- "gradeNotes": {
-  "summary": "针叶林泥土弯道与树干苔藓机位完全不变，在上方树缝加入斜射暖金色体积光束并局部照亮路面与右侧林地。",
-  "checks": [
-   {
-    "zone": "highlight",
-    "label": "树缝透光与体积光柱",
-    "before": "阴天柔和漫射，树冠后方仅透出灰白亮斑，林间无清晰光束。",
-    "after": "同一树缝斜射出数道清晰的暖金色丁达尔光束，穿过林间薄雾形成纵深。"
-   },
-   {
-    "zone": "accent",
-    "label": "泥土弯道与枯叶受光",
-    "before": "地面泥土、落叶与苔藓色调偏冷灰均匀，缺乏明暗节奏。",
-    "after": "弯道中段与右侧苔藓被暖阳局部打亮，地面投下斜向左下方的清晰树干长影。"
-   },
-   {
-    "zone": "shadow",
-    "label": "近景树干与左侧暗部",
-    "before": "两侧粗树干树皮纹理清楚，整体处于偏暗冷绿林荫中。",
-    "after": "左侧与前景树干暗部依然沉稳保留纹理，在暖金光柱映衬下空间层次更突出。"
-   }
-  ]
- },
- "by": "content-builder",
- "at": "2026-12-27T14:05:26",
- "sourceKey": "P-2b-2/S137"
+  "by": "content-builder",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-2/S137"
 }

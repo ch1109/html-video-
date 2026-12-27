@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S119",
+  "enName": "Mandala Petal Bloom",
+  "definition": "画布正中一颗白粉光点悄然点亮，随后由内而外按序层层绽开金、橙、玫红、紫、青五重对称几何花瓣，盛放定格后再按相反顺序优雅收拢。",
+  "fitLimit": "需要纪实抓拍、生活烟火气或直白数据汇报的视频，因为高度宗教与仪式感的对称曼陀罗图腾会显得过于神秘抽象。",
+  "whyItWorks": "径向对称图形能迅速把散乱的目光收束进圆心，五层由暖至冷的花瓣按顺序一层层打开再逆序收回，如同把一朵神圣莲花的慢镜盛开提纯为几何仪式，天然带来专注、宁静与庄重感。",
+  "generalPromptZh": "以【冥想疗愈或东方美学主题】创作曼陀罗绽放对称视觉画面。深沉静谧的暗紫黑画布正中，一枚柔和暖白粉花蕊向外依次精准绽开金、橙、玫红、深紫与松石青五层【几何对称花瓣】，各层花瓣错角交叠、带有精致纤细的微光勾边与柔润渐变层次，整体呈现庄严华丽又宁静平衡的【曼陀罗图腾结构】。居中绝对对称、留白克制，避免刺眼杂乱荧光、拥挤文字与失衡歪斜。",
+  "generalMotionZh": "以 6.0 秒开合循环为例：0.0–0.4 秒中心白粉光点亮起；0.4–2.6 秒金、橙、玫红、紫、青五层花瓣由内向外接力平滑绽开；2.6–3.4 秒整朵曼陀罗饱满盛放并极缓慢微旋；3.4–5.6 秒由外向内逆序逐层优雅收回中心光点；5.6–6.0 秒归零停顿衔接循环。",
+  "generalPromptEn": "Symmetrical blooming mandala visual for [MEDITATION_OR_AESTHETIC_THEME]. Centered on a deep serene dark-indigo backdrop, a soft ivory-pink core opens outward into five concentric layers of [GEOMETRIC_SYMMETRIC_PETALS] in gold, amber-orange, magenta, royal violet, and turquoise, each staggered cleanly with delicate luminous outlines to form an ornate balanced [MANDALA_EMBLEM_STRUCTURE]. Sacred radial symmetry with clean dark framing; avoid harsh chaotic neon, dizzying clutter, or off-center imbalance.",
+  "fitTasks": [
+    "瑜伽、冥想与身心疗愈课程开场及转场画面",
+    "东方美学香薰、精油与茶文化品牌主视觉",
+    "音乐会与艺术装置的对称几何万花筒投影",
+    "节庆祝福或文化沙龙精致片头徽章"
+  ],
+  "howToMake": [
+    "在深炭紫或深靛黑底色（#0D0A18）正中放置半径占画高 3% 的暖白粉圆点作为花蕊。",
+    "由内向外构建 5 层径向对称花瓣（每层 8–16 瓣，相邻层错开半个夹角以形成交错饱满感），依次赋色：金黄、暖橙、玫红、深紫、松石青。",
+    "0.2–2.6 秒按每层间隔 0.35 秒从内向外接力展开（花瓣沿径向伸长 0%→100% 并伴随 ±6° 极微旋展），2.6–3.4 秒全花盛放缓转停留。",
+    "3.4–5.6 秒严格按由外向内（青→紫→玫红→橙→金）的逆序逐层收回花蕊，完成 6.0 秒无缝呼吸循环。"
+  ],
+  "commonPitfalls": [
+    "五层花瓣同时缩放且旋转过快：像晕眩的催眠大风车让人头晕。改为严格错开层间起止时间，整体旋转角速度控制在 5°/秒以内。",
+    "花瓣叠在一起没有透明度或描边区分：糊成一团彩色大圆饼。改为给每层花瓣加 1–1.5px 细金/浅色勾边并微调层间阴影。"
+  ],
+  "coreTraits": [
+    {
+      "label": "严密同心径向对称",
+      "text": "五层花瓣共用同一绝对圆心，每层按 8 瓣或 12 瓣严格等角排布，秩序井然。"
+    },
+    {
+      "label": "由内向外接力绽放",
+      "text": "先亮中心花蕊，再依次由第一层金瓣、二层橙瓣推演至最外层青瓣，绝不同时一股脑弹出。"
+    },
+    {
+      "label": "五色光谱层层递进",
+      "text": "从核心暖白粉、金、橙过渡到中层玫红与外层紫、青，由暖入冷拉出华丽视觉层次。"
+    },
+    {
+      "label": "逆序收拢闭环循环",
+      "text": "盛放停留后，由最外层青瓣率先合拢，逐层退回中心白粉小点，形成呼吸般完整闭环。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S119"
+}

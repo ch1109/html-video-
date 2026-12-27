@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "N277",
- "generalPromptZh": "采用藏脸多方拼轮廓的结构：前段只拍【主角】的局部动作与随身物件，不露正脸；请三位旁观者各讲【一件绑定具体物件的小事】且彼此带反差，其中至少一方点出【一处明显缺点】；结尾让主角露面解释缺点来由，并用一个具体动作直接回应前文缺点。",
- "story": {
-  "topic": "每天帮邻居收快递的楼下大叔",
-  "facts": [
-   {
-    "id": "partial-frame",
-    "text": "门厅里只拍到一双沾灰的旧布鞋和拿胶带卷的手，他弯腰把快递箱码在纸壳垫上，没露正脸。"
-   },
-   {
-    "id": "side-a",
-    "text": "一楼住户说，雨天他总把大家的纸箱搬进门厅擦干水渍，按楼层码在墙边。"
-   },
-   {
-    "id": "side-b",
-    "text": "外卖小哥说，他记性差、说话冲，有次把一盒鸡蛋放错格子还急得直皱眉挥手。"
-   },
-   {
-    "id": "side-c",
-    "text": "三楼阿姨说，他每天清晨五点半就在楼下折平包装纸箱，声响常吵醒浅睡的人。"
-   },
-   {
-    "id": "reveal-face",
-    "text": "最后大叔推开储物间门露了正脸，把折平的纸箱塞进门后，揉着眼睛笑了一下。"
-   },
-   {
-    "id": "explain-flaw",
-    "text": "他说自己耳背又老花才爱大声说话，折纸箱是怕堆在过道挡路，说着轻手放好最后一叠。"
-   }
-  ],
-  "versions": [
-   {
-    "id": "voices-before-face",
-    "title": "先藏脸听反差再露面",
-    "line": "前段只出局部手脚，听完好话与缺点反差，最后露脸用动作回应更显真实。",
-    "beats": [
-     {
-      "fact": "partial-frame",
-      "role": "只出局部保留正脸",
-      "say": "门厅里只有一双沾灰的旧布鞋和拿胶带卷的手，他弯腰把快递箱码在纸壳垫上，没露正脸。"
-     },
-     {
-      "fact": "side-a",
-      "role": "一方说细心好的一面",
-      "say": "一楼住户说，雨天他总把大家的纸箱搬进门厅擦干水渍，按楼层码在墙边。"
-     },
-     {
-      "fact": "side-b",
-      "role": "二方反差提脾气缺点",
-      "say": "外卖小哥说他记性差、说话冲，有次把一盒鸡蛋放错格子还急得直皱眉挥手。"
-     },
-     {
-      "fact": "side-c",
-      "role": "三方再提扰民短板",
-      "say": "三楼阿姨说，他每天清晨五点半就在楼下折平包装纸箱，声响常吵醒浅睡的人。"
-     },
-     {
-      "fact": "reveal-face",
-      "role": "主角现身解开悬念",
-      "say": "储物间门推开，大叔露了正脸，把折平的纸箱塞进门后，揉着眼睛笑了一下。"
-     },
-     {
-      "fact": "explain-flaw",
-      "role": "解释缺点并用动作回应",
-      "say": "他说自己耳背又老花才爱大声说话，折纸箱是怕堆在过道挡路，说着轻手放好最后一叠。"
-     }
+  "v": 1,
+  "id": "N277",
+  "whyItWorks": "主角前段只露局部不露正脸，先靠三人带反差、含缺点的具体小事在观众脑中拼出立体又矛盾的侧写；这种延迟满足不断拉高好奇心，直到正脸揭晓瞬间完成心理拼图，人物格外鲜活。",
+  "generalPromptZh": "采用藏脸多方拼轮廓的结构：前段只拍【主角】的局部动作与随身物件，不露正脸；请三位旁观者各讲【一件绑定具体物件的小事】且彼此带反差，其中至少一方点出【一处明显缺点】；结尾让主角露面解释缺点来由，并用一个具体动作直接回应前文缺点。",
+  "generalPromptEn": "Use a hidden-face multi-witness portrait structure: early segments show only [PROTAGONIST]'s partial actions and carried objects without revealing the face. Ask three bystanders to recount [ONE_OBJECT_BOUND_STORY] each with contrasting perspectives, with at least one pointing out a [CLEAR_FLAW]. At the end reveal the protagonist explaining where the flaw came from, responding directly to it with one concrete action.",
+  "story": {
+    "topic": "每天帮邻居收快递的楼下大叔",
+    "facts": [
+      {
+        "id": "partial-frame",
+        "text": "门厅里只拍到一双沾灰的旧布鞋和拿胶带卷的手，他弯腰把快递箱码在纸壳垫上，没露正脸。"
+      },
+      {
+        "id": "side-a",
+        "text": "一楼住户说，雨天他总把大家的纸箱搬进门厅擦干水渍，按楼层码在墙边。"
+      },
+      {
+        "id": "side-b",
+        "text": "外卖小哥说，他记性差、说话冲，有次把一盒鸡蛋放错格子还急得直皱眉挥手。"
+      },
+      {
+        "id": "side-c",
+        "text": "三楼阿姨说，他每天清晨五点半就在楼下折平包装纸箱，声响常吵醒浅睡的人。"
+      },
+      {
+        "id": "reveal-face",
+        "text": "最后大叔推开储物间门露了正脸，把折平的纸箱塞进门后，揉着眼睛笑了一下。"
+      },
+      {
+        "id": "explain-flaw",
+        "text": "他说自己耳背又老花才爱大声说话，折纸箱是怕堆在过道挡路，说着轻手放好最后一叠。"
+      }
+    ],
+    "versions": [
+      {
+        "id": "voices-before-face",
+        "title": "先藏脸听反差再露面",
+        "line": "前段只出局部手脚，听完好话与缺点反差，最后露脸用动作回应更显真实。",
+        "beats": [
+          {
+            "fact": "partial-frame",
+            "role": "只出局部保留正脸",
+            "say": "门厅里只有一双沾灰的旧布鞋和拿胶带卷的手，他弯腰把快递箱码在纸壳垫上，没露正脸。"
+          },
+          {
+            "fact": "side-a",
+            "role": "一方说细心好的一面",
+            "say": "一楼住户说，雨天他总把大家的纸箱搬进门厅擦干水渍，按楼层码在墙边。"
+          },
+          {
+            "fact": "side-b",
+            "role": "二方反差提脾气缺点",
+            "say": "外卖小哥说他记性差、说话冲，有次把一盒鸡蛋放错格子还急得直皱眉挥手。"
+          },
+          {
+            "fact": "side-c",
+            "role": "三方再提扰民短板",
+            "say": "三楼阿姨说，他每天清晨五点半就在楼下折平包装纸箱，声响常吵醒浅睡的人。"
+          },
+          {
+            "fact": "reveal-face",
+            "role": "主角现身解开悬念",
+            "say": "储物间门推开，大叔露了正脸，把折平的纸箱塞进门后，揉着眼睛笑了一下。"
+          },
+          {
+            "fact": "explain-flaw",
+            "role": "解释缺点并用动作回应",
+            "say": "他说自己耳背又老花才爱大声说话，折纸箱是怕堆在过道挡路，说着轻手放好最后一叠。"
+          }
+        ]
+      },
+      {
+        "id": "face-first-intro",
+        "title": "先亮本人再听别人说",
+        "line": "一开头就解释完优点和缺点，三方后来讲的小事就只剩按顺序补充。",
+        "beats": [
+          {
+            "fact": "reveal-face",
+            "role": "开头直接亮出本人",
+            "say": "楼下大叔推开储物间门露了正脸，把折平的纸箱塞进门后，揉着眼睛笑了一下。"
+          },
+          {
+            "fact": "explain-flaw",
+            "role": "本人提前说明原委",
+            "say": "他说自己耳背又老花所以爱大声说话，折纸箱是怕堆在过道挡路，说着轻手放好最后一叠。"
+          },
+          {
+            "fact": "side-a",
+            "role": "住户补充雨天小事",
+            "say": "一楼住户提起，雨天他总把大家的纸箱搬进门厅擦干水渍，再按楼层码在墙边。"
+          },
+          {
+            "fact": "side-b",
+            "role": "小哥补充急躁小事",
+            "say": "外卖小哥提到，他记性差、说话冲，有次把一盒鸡蛋放错格子还急得皱眉挥手。"
+          },
+          {
+            "fact": "side-c",
+            "role": "阿姨补充清晨声响",
+            "say": "三楼阿姨说，他每天清晨五点半就在楼下折平包装纸箱，常吵醒浅睡的人。"
+          },
+          {
+            "fact": "partial-frame",
+            "role": "末尾切回干活局部",
+            "say": "平时大家最常看到的，就是门厅里那双沾灰的旧布鞋和拿着胶带卷码纸箱的手。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "face-first-intro",
-    "title": "先亮本人再听别人说",
-    "line": "一开头就解释完优点和缺点，三方后来讲的小事就只剩按顺序补充。",
-    "beats": [
-     {
-      "fact": "reveal-face",
-      "role": "开头直接亮出本人",
-      "say": "楼下大叔推开储物间门露了正脸，把折平的纸箱塞进门后，揉着眼睛笑了一下。"
-     },
-     {
-      "fact": "explain-flaw",
-      "role": "本人提前说明原委",
-      "say": "他说自己耳背又老花所以爱大声说话，折纸箱是怕堆在过道挡路，说着轻手放好最后一叠。"
-     },
-     {
-      "fact": "side-a",
-      "role": "住户补充雨天小事",
-      "say": "一楼住户提起，雨天他总把大家的纸箱搬进门厅擦干水渍，再按楼层码在墙边。"
-     },
-     {
-      "fact": "side-b",
-      "role": "小哥补充急躁小事",
-      "say": "外卖小哥提到，他记性差、说话冲，有次把一盒鸡蛋放错格子还急得皱眉挥手。"
-     },
-     {
-      "fact": "side-c",
-      "role": "阿姨补充清晨声响",
-      "say": "三楼阿姨说，他每天清晨五点半就在楼下折平包装纸箱，常吵醒浅睡的人。"
-     },
-     {
-      "fact": "partial-frame",
-      "role": "末尾切回干活局部",
-      "say": "平时大家最常看到的，就是门厅里那双沾灰的旧布鞋和拿着胶带卷码纸箱的手。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-3/N277",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Use a hidden-face multi-witness portrait structure: early segments show only [PROTAGONIST]'s partial actions and carried objects without revealing the face. Ask three bystanders to recount [ONE_OBJECT_BOUND_STORY] each with contrasting perspectives, with at least one pointing out a [CLEAR_FLAW]. At the end reveal the protagonist explaining where the flaw came from, responding directly to it with one concrete action."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-3/N277"
 }

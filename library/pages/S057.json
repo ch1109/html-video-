@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S057",
- "definition": "所有角色、道具与场景都用完全哑光、边角圆润厚实的软黏土材质塑造，表面可带极细微的手工捏痕与指印，置身柔和暖光环境，动作常配合挤压拉伸与每秒 12 帧的定格步进。",
- "fitLimit": "不适合精密工业硬核产品展示或严肃庄重的社会纪实议题，因为圆胖哑光的黏土质感与手工定格节奏会天然带来亲和、童趣与可爱感。",
- "whyItWorks": "全圆角、无刺眼高光和带色柔影消除了所有视觉攻击性；微弱指印与 12 帧/秒的微顿步进让人联想到匠人一格格手工摆拍，配合落地压扁、腾空拉长的形变，观众立刻信服角色是软弹可捏的。",
- "generalPromptZh": "完全哑光的软黏土 3D 场景，置于柔和温暖的【背景底色调】（如暖桃色或奶油浅色）与浅色柔和投影之中。画面中的【核心角色与场景道具】全部采用厚实圆润、无尖锐棱角的手捏黏土造型，配色温柔和谐（不超过五种主色），表面隐约可见极其细微的手工捏塑痕迹与浅指印，无任何塑料光泽反光。不要锐利硬边、不要油亮高光塑料质感、不要发黑死硬的阴影、不要过于杂乱的道具堆叠。",
- "generalMotionZh": "以 4.0 秒定格弹跳为例：全段刻意采用每秒 12 帧的微顿步进更新。0.0–1.0 秒圆润主体向上轻快弹起至最高点并微微拉长，周围几何道具缓慢旋转；1.0–2.0 秒落地时身体压扁变宽约 14% 交代柔软弹性，随即再次蹬地；2.0–3.0 秒第二次弹起并转向另一侧；3.0–4.0 秒落回起始位无缝循环。",
- "generalPromptEn": "Fully matte clay 3D scene set against a warm soft [BACKGROUND_COLOR_TONE] (such as pastel peach or warm cream) with gentle tinted shadows. Craft [MAIN_CHARACTER_AND_PROPS] with thick, rounded, chunky edges and zero sharp corners, using a gentle palette of no more than five soft hues. Add very subtle hand-sculpted imperfections and faint fingerprint marks on the dry matte clay surface with zero glossy reflections. No sharp hard edges, no shiny plastic highlights, no harsh pure-black shadows, and no cluttered background props.",
- "fitTasks": [
-  "亲和型应用引导、功能教程与吉祥物",
-  "儿童教育、绘本故事与健康习惯短片",
-  "母婴、烘焙、宠物与温暖生活方式品牌",
-  "轻松友好的产品卖点与片头动画"
- ],
- "howToMake": [
-  "将材质高光与镜面反射压到极低，做出完全哑光粉质黏土效果，必要时叠一层极弱的手工指印凹凸。",
-  "对全部模型倒大圆角并适当加厚四肢与边沿，彻底消灭尖锐硬棱和纸片般的薄边。",
-  "采用暖色柔和环境底（如桃色 #F7C9B4 到 #F3A98F）配柔和半球补光，避免阴影发黑死硬，主色控制在 5 种以内。",
-  "给弹性动作加上“腾空微拉长—落地压扁约 14%”的形变规律，强化柔软材质暗示。",
-  "输出或采样时故意压到每秒 12 格（甚至 8–12 格）一顿一顿地更新，瞬间做出手工定格摆拍味。"
- ],
- "commonPitfalls": [
-  "粗糙度没拉满，角色亮得反光像廉价搪胶塑料玩具；改法是设为完全哑光并柔和主光面积。",
-  "动作导出成 60 帧丝滑 CG 动画，丢掉了温暖的手工定格感；改法是按 12fps 步进抽帧。",
-  "角色身上留着锋利直棱或尖细锐角，与黏土物理特性违和；改法是全部改为厚实圆润的倒角造型。",
-  "阴影压成死黑一块，画面发脏显得闷重；改法是抬高暖色半球补光让阴影柔和带环境色。"
- ],
- "coreTraits": [
-  {
-   "label": "完全哑光零反光",
-   "text": "表面干爽柔和、没有刺眼塑料高光，偶见极浅的手工捏痕与指印。"
-  },
-  {
-   "label": "圆润厚实无棱角",
-   "text": "角色、道具乃至山体房屋的转角全都厚实饱满，毫无尖锐锋边。"
-  },
-  {
-   "label": "柔和带色浅影",
-   "text": "在暖桃或浅粉等柔和环境光下，投影边缘绵软且略带环境色温。"
-  },
-  {
-   "label": "定格步进与压扁",
-   "text": "动作略带 12fps 的手工顿挫感，落地与起跳伴随清晰的挤压拉伸。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S057"
+  "v": 1,
+  "id": "S057",
+  "enName": "Claymation 3D",
+  "definition": "所有角色、道具与场景都用完全哑光、边角圆润厚实的软黏土材质塑造，表面可带极细微的手工捏痕与指印，置身柔和暖光环境，动作常配合挤压拉伸与每秒 12 帧的定格步进。",
+  "fitLimit": "不适合精密工业硬核产品展示或严肃庄重的社会纪实议题，因为圆胖哑光的黏土质感与手工定格节奏会天然带来亲和、童趣与可爱感。",
+  "whyItWorks": "全圆角、无刺眼高光和带色柔影消除了所有视觉攻击性；微弱指印与 12 帧/秒的微顿步进让人联想到匠人一格格手工摆拍，配合落地压扁、腾空拉长的形变，观众立刻信服角色是软弹可捏的。",
+  "generalPromptZh": "完全哑光的软黏土 3D 场景，置于柔和温暖的【背景底色调】（如暖桃色或奶油浅色）与浅色柔和投影之中。画面中的【核心角色与场景道具】全部采用厚实圆润、无尖锐棱角的手捏黏土造型，配色温柔和谐（不超过五种主色），表面隐约可见极其细微的手工捏塑痕迹与浅指印，无任何塑料光泽反光。不要锐利硬边、不要油亮高光塑料质感、不要发黑死硬的阴影、不要过于杂乱的道具堆叠。",
+  "generalMotionZh": "以 4.0 秒定格弹跳为例：全段刻意采用每秒 12 帧的微顿步进更新。0.0–1.0 秒圆润主体向上轻快弹起至最高点并微微拉长，周围几何道具缓慢旋转；1.0–2.0 秒落地时身体压扁变宽约 14% 交代柔软弹性，随即再次蹬地；2.0–3.0 秒第二次弹起并转向另一侧；3.0–4.0 秒落回起始位无缝循环。",
+  "generalPromptEn": "Fully matte clay 3D scene set against a warm soft [BACKGROUND_COLOR_TONE] (such as pastel peach or warm cream) with gentle tinted shadows. Craft [MAIN_CHARACTER_AND_PROPS] with thick, rounded, chunky edges and zero sharp corners, using a gentle palette of no more than five soft hues. Add very subtle hand-sculpted imperfections and faint fingerprint marks on the dry matte clay surface with zero glossy reflections. No sharp hard edges, no shiny plastic highlights, no harsh pure-black shadows, and no cluttered background props.",
+  "fitTasks": [
+    "亲和型应用引导、功能教程与吉祥物",
+    "儿童教育、绘本故事与健康习惯短片",
+    "母婴、烘焙、宠物与温暖生活方式品牌",
+    "轻松友好的产品卖点与片头动画"
+  ],
+  "howToMake": [
+    "将材质高光与镜面反射压到极低，做出完全哑光粉质黏土效果，必要时叠一层极弱的手工指印凹凸。",
+    "对全部模型倒大圆角并适当加厚四肢与边沿，彻底消灭尖锐硬棱和纸片般的薄边。",
+    "采用暖色柔和环境底（如桃色 #F7C9B4 到 #F3A98F）配柔和半球补光，避免阴影发黑死硬，主色控制在 5 种以内。",
+    "给弹性动作加上“腾空微拉长—落地压扁约 14%”的形变规律，强化柔软材质暗示。",
+    "输出或采样时故意压到每秒 12 格（甚至 8–12 格）一顿一顿地更新，瞬间做出手工定格摆拍味。"
+  ],
+  "commonPitfalls": [
+    "粗糙度没拉满，角色亮得反光像廉价搪胶塑料玩具；改法是设为完全哑光并柔和主光面积。",
+    "动作导出成 60 帧丝滑 CG 动画，丢掉了温暖的手工定格感；改法是按 12fps 步进抽帧。",
+    "角色身上留着锋利直棱或尖细锐角，与黏土物理特性违和；改法是全部改为厚实圆润的倒角造型。",
+    "阴影压成死黑一块，画面发脏显得闷重；改法是抬高暖色半球补光让阴影柔和带环境色。"
+  ],
+  "coreTraits": [
+    {
+      "label": "完全哑光零反光",
+      "text": "表面干爽柔和、没有刺眼塑料高光，偶见极浅的手工捏痕与指印。"
+    },
+    {
+      "label": "圆润厚实无棱角",
+      "text": "角色、道具乃至山体房屋的转角全都厚实饱满，毫无尖锐锋边。"
+    },
+    {
+      "label": "柔和带色浅影",
+      "text": "在暖桃或浅粉等柔和环境光下，投影边缘绵软且略带环境色温。"
+    },
+    {
+      "label": "定格步进与压扁",
+      "text": "动作略带 12fps 的手工顿挫感，落地与起跳伴随清晰的挤压拉伸。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S057"
 }

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S166",
+  "enName": "Garden Seed-to-Bloom",
+  "definition": "四粒饱满种子依次落入松软土坑，蓝色水壶从左向右倾斜洒下清凉水线，四株嫩绿茎叶随水滋润破土抽高，最终依次绽放出红、黄、紫、粉四朵明艳花朵。",
+  "fitLimit": "追求极度冷酷锋利或暗黑科技感的硬核硬件发布，因为播种浇水开花的童话节奏天然偏明快清新与温柔养成。",
+  "whyItWorks": "从一粒不起眼的棕种子到淋上清水再依次开出红黄紫粉四朵明艳鲜花，短短几秒就把“投入必有绽放”的自然因果演得清清楚楚，自左向右的波浪式绽放极度顺眼解压。",
+  "generalPromptZh": "以【养成游戏或自然成长主题】创作花园种植插画视觉画面。清爽明快的浅暖晴空背景下方铺着松软深棕泥土，四株植物正呈现自左向右接力生长的生动瞬间：一只可爱的【蓝色浇水壶】正倾斜洒下晶莹水线，左侧已浇过水的土里已抽高嫩绿茎叶并依次绽放出饱满明艳的红、黄、紫、粉【四色花朵】，右侧刚入土的种子正破土冒出嫩芽。色彩清亮治愈、生长层次一目了然，避免阴暗土色、机械复制贴图与杂乱文字。",
+  "generalMotionZh": "以 4.5 秒生长过程为例：0.0–0.8 秒四粒种子依次落入土坑；0.8–2.2 秒蓝水壶自左向右巡回倾洒水滴；1.4–3.8 秒四株绿茎紧跟水流破土抽高并依次弹性绽开红、黄、紫、粉四朵鲜花；3.8–4.5 秒四花轻摇欢快定格。",
+  "generalPromptEn": "Cheerful botanical garden-planting illustration for [NURTURING_GAME_OR_GROWTH_THEME]. Above a neat cross-section of rich soft brown soil against a bright pastel sky, a charming [BLUE_WATERING_CAN] tilts to pour sparkling water streams from left to right across four planting spots; nourished shoots push upward sequentially with tender green stems and leaves, culminating in vibrant red, yellow, purple, and pink [BLOOMING_FLOWERS] opening in lively progression. Fresh storybook colors and crisp shapes; avoid muddy tones, identical copy-pasted blooms, or cluttered text.",
+  "fitTasks": [
+    "养成类小游戏、植物养护与园艺工具宣传视频",
+    "儿童自然科学启蒙与生命教育趣味动画",
+    "公益捐赠、积分种树与品牌会员成长体系演示",
+    "春季上新与花店文创清新开场卡片"
+  ],
+  "howToMake": [
+    "画面底部占画高 24%–28% 铺设松软深棕泥土剖面，背景为清透浅天蓝或暖米白净底，水平等距规划 4 个种植位。",
+    "0.0–0.8 秒四粒小巧种子错开 0.1 秒从上方落入土面小坑并轻轻埋入。",
+    "0.8–2.2 秒一只圆润亮蓝色水壶自左向右平滑移过四处土坑上方，每到一处前倾 25° 洒下细密透明水滴线。",
+    "1.4–3.8 秒每处被浇到水的土坑紧接着顶出嫩绿弯茎与两片小叶，抽高至画高 45%–55% 后，顶梢依次弹性绽开红、黄、紫、粉四朵饱满花朵；3.8–4.5 秒四花随微风轻晃定格。"
+  ],
+  "commonPitfalls": [
+    "水壶还没浇到右边，右边的花就已经自己长出来了：因果倒置显得敷衍。改为严格让每株植物的发芽起点紧跟水滴落地之后 0.2 秒。",
+    "四株花长得一模一样完全复制粘贴：画面呆板缺乏生机。改为微调四株茎高、叶片朝向与四朵花的花瓣形态和色彩。"
+  ],
+  "coreTraits": [
+    {
+      "label": "四步成长链完整闭环",
+      "text": "播种入土、提壶浇水、绿茎抽高、花苞绽放四个自然阶段一个不落，叙事逻辑清晰明朗。"
+    },
+    {
+      "label": "自左向右接力生长",
+      "text": "随蓝水壶从左往右逐一浇过，四株植物按明确时间差依次冒芽开花，拉出轻快波浪节奏。"
+    },
+    {
+      "label": "绿茎破土向上舒展",
+      "text": "嫩茎从土壤切面处自然顶出并展开对称小叶，生长带轻微摇摆弹性而非呆板直线拉伸。"
+    },
+    {
+      "label": "四色花朵压轴盛放",
+      "text": "红、黄、紫、粉四朵造型各异的花朵在顶梢依次弹性绽开，把最饱满的色彩留在收尾高潮。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S166"
+}

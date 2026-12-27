@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "N212",
- "generalPromptZh": "让镜头沿【同一条路线】以相同方向和步速在早、中、晚走三遍，每遍都拍到【四个固定位置】；安排【一个全程在场的对象】与【一个仅在单一时段出现的对象】，用光线变化或【环境声】过渡到下一时段，少用旁白总结变化，让空位和在场状态自己对照。",
- "story": {
-  "topic": "老街转角早点铺前的四个固定位置",
-  "facts": [
-   {
-    "id": "route-rule",
-    "text": "镜头从街口同方向同速度走三遍，依次经过路灯杆、蒸笼口、邮筒、街尾长椅四个位置。"
-   },
-   {
-    "id": "morning-shot",
-    "text": "早晨白光下蒸笼口冒白雾，路灯杆下修鞋老人摆出铁架，邮筒旁空着，长椅坐着等车的人。"
-   },
-   {
-    "id": "noon-trans",
-    "text": "蒸笼收盖声淡下、日头斜照砖地，蒸笼口歇火，邮筒和长椅都空着，修鞋老人低头补鞋。"
-   },
-   {
-    "id": "night-trans",
-    "text": "车铃远去、路灯亮起，第三遍蒸笼口拉了闸，修鞋老人还在路灯杆下收线，长椅空着。"
-   },
-   {
-    "id": "night-only",
-    "text": "前两遍都空着的邮筒旁，夜里停了一辆三轮车，戴草帽的收纸箱大叔弯腰捆纸板。"
-   },
-   {
-    "id": "still-compare",
-    "text": "三遍走完，邮筒旁和长椅变了又空，只有路灯杆下的修鞋老人从早待到晚。"
-   }
-  ],
-  "versions": [
-   {
-    "id": "same-route-three-times",
-    "title": "同路线靠声光走三遍",
-    "line": "镜头同路线走三遍，靠声音光线转场，四个位置谁在谁空不用旁白就看清。",
-    "beats": [
-     {
-      "fact": "route-rule",
-      "role": "确立同路线四固定点",
-      "say": "镜头沿街口同方向同速度走三遍，依次经过路灯杆、蒸笼口、邮筒和街尾长椅。"
-     },
-     {
-      "fact": "morning-shot",
-      "role": "第一遍拍清早晨状态",
-      "say": "早晨白光里，修鞋老人在路灯杆下摆出铁架，蒸笼口冒白雾，邮筒旁空着，长椅坐着等车的人。"
-     },
-     {
-      "fact": "noon-trans",
-      "role": "声光转场至午间对照",
-      "say": "蒸笼收盖声淡下、日头斜照砖地，再走一遍：蒸笼口歇火，邮筒和长椅全空，修鞋老人低头补鞋。"
-     },
-     {
-      "fact": "night-trans",
-      "role": "声光转场至夜里对照",
-      "say": "车铃远去、路灯亮起，第三遍蒸笼口拉了闸，长椅空着，修鞋老人还在路灯杆下收线。"
-     },
-     {
-      "fact": "night-only",
-      "role": "拍出仅夜里出现的人",
-      "say": "走到前两遍一直空着的邮筒旁，停着一辆三轮车，戴草帽的收纸箱大叔正在弯腰捆纸板。"
-     },
-     {
-      "fact": "still-compare",
-      "role": "落点对照常驻与空位",
-      "say": "三遍对照下来，邮筒旁和长椅变了又空，只有路灯杆下的修鞋老人从早待到晚。"
-     }
+  "v": 1,
+  "id": "N212",
+  "whyItWorks": "用同一条路线、同速走三遍并锁定四个固定点位，建立严格的时空对照组；“一直在的人”作为时间常量，“只在夜里出现的人”作为变量，让城市日夜流转在静默对比中自然显影。",
+  "generalPromptZh": "让镜头沿【同一条路线】以相同方向和步速在早、中、晚走三遍，每遍都拍到【四个固定位置】；安排【一个全程在场的对象】与【一个仅在单一时段出现的对象】，用光线变化或【环境声】过渡到下一时段，少用旁白总结变化，让空位和在场状态自己对照。",
+  "generalPromptEn": "Walk the camera along the [SAME_ROUTE] in the same direction and pace in morning, noon, and evening, capturing the [FOUR_FIXED_SPOTS] on every pass. Include one [ALWAYS_PRESENT_SUBJECT] and one [SINGLE_SLOT_SUBJECT], transitioning between times of day via lighting shifts or [AMBIENT_SOUND]. Minimize voiceover summaries so presence and absence compare themselves naturally.",
+  "story": {
+    "topic": "老街转角早点铺前的四个固定位置",
+    "facts": [
+      {
+        "id": "route-rule",
+        "text": "镜头从街口同方向同速度走三遍，依次经过路灯杆、蒸笼口、邮筒、街尾长椅四个位置。"
+      },
+      {
+        "id": "morning-shot",
+        "text": "早晨白光下蒸笼口冒白雾，路灯杆下修鞋老人摆出铁架，邮筒旁空着，长椅坐着等车的人。"
+      },
+      {
+        "id": "noon-trans",
+        "text": "蒸笼收盖声淡下、日头斜照砖地，蒸笼口歇火，邮筒和长椅都空着，修鞋老人低头补鞋。"
+      },
+      {
+        "id": "night-trans",
+        "text": "车铃远去、路灯亮起，第三遍蒸笼口拉了闸，修鞋老人还在路灯杆下收线，长椅空着。"
+      },
+      {
+        "id": "night-only",
+        "text": "前两遍都空着的邮筒旁，夜里停了一辆三轮车，戴草帽的收纸箱大叔弯腰捆纸板。"
+      },
+      {
+        "id": "still-compare",
+        "text": "三遍走完，邮筒旁和长椅变了又空，只有路灯杆下的修鞋老人从早待到晚。"
+      }
+    ],
+    "versions": [
+      {
+        "id": "same-route-three-times",
+        "title": "同路线靠声光走三遍",
+        "line": "镜头同路线走三遍，靠声音光线转场，四个位置谁在谁空不用旁白就看清。",
+        "beats": [
+          {
+            "fact": "route-rule",
+            "role": "确立同路线四固定点",
+            "say": "镜头沿街口同方向同速度走三遍，依次经过路灯杆、蒸笼口、邮筒和街尾长椅。"
+          },
+          {
+            "fact": "morning-shot",
+            "role": "第一遍拍清早晨状态",
+            "say": "早晨白光里，修鞋老人在路灯杆下摆出铁架，蒸笼口冒白雾，邮筒旁空着，长椅坐着等车的人。"
+          },
+          {
+            "fact": "noon-trans",
+            "role": "声光转场至午间对照",
+            "say": "蒸笼收盖声淡下、日头斜照砖地，再走一遍：蒸笼口歇火，邮筒和长椅全空，修鞋老人低头补鞋。"
+          },
+          {
+            "fact": "night-trans",
+            "role": "声光转场至夜里对照",
+            "say": "车铃远去、路灯亮起，第三遍蒸笼口拉了闸，长椅空着，修鞋老人还在路灯杆下收线。"
+          },
+          {
+            "fact": "night-only",
+            "role": "拍出仅夜里出现的人",
+            "say": "走到前两遍一直空着的邮筒旁，停着一辆三轮车，戴草帽的收纸箱大叔正在弯腰捆纸板。"
+          },
+          {
+            "fact": "still-compare",
+            "role": "落点对照常驻与空位",
+            "say": "三遍对照下来，邮筒旁和长椅变了又空，只有路灯杆下的修鞋老人从早待到晚。"
+          }
+        ]
+      },
+      {
+        "id": "summary-then-list",
+        "title": "先报结论再分时段说",
+        "line": "先剧透谁一直谁夜来，后面再分时段交代，少了边走边自己发现变化的乐趣。",
+        "beats": [
+          {
+            "fact": "route-rule",
+            "role": "说明路线和四个点",
+            "say": "从街口沿同方向同速度走过去，会依次看到路灯杆、蒸笼口、邮筒和街尾长椅四个位置。"
+          },
+          {
+            "fact": "still-compare",
+            "role": "开头先说出常驻结论",
+            "say": "这一整天里邮筒旁和长椅变了又空，只有路灯杆下的修鞋老人从早待到晚。"
+          },
+          {
+            "fact": "night-only",
+            "role": "提前点出夜来人物",
+            "say": "其中戴草帽的收纸箱大叔只在夜里出现，会停一辆三轮车在邮筒旁捆纸板。"
+          },
+          {
+            "fact": "morning-shot",
+            "role": "补早晨的具体情况",
+            "say": "早晨白光下，蒸笼口冒白雾，修鞋老人摆出铁架，邮筒旁空着，长椅坐着等车的人。"
+          },
+          {
+            "fact": "noon-trans",
+            "role": "补中午的具体情况",
+            "say": "等到蒸笼收盖声淡下、日头斜照砖地，蒸笼口歇了火，邮筒和长椅都空着，老人低头补鞋。"
+          },
+          {
+            "fact": "night-trans",
+            "role": "补夜里的收尾画面",
+            "say": "到了车铃远去、路灯亮起时，蒸笼口拉了闸，长椅仍空，修鞋老人还在路灯杆下收线。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "summary-then-list",
-    "title": "先报结论再分时段说",
-    "line": "先剧透谁一直谁夜来，后面再分时段交代，少了边走边自己发现变化的乐趣。",
-    "beats": [
-     {
-      "fact": "route-rule",
-      "role": "说明路线和四个点",
-      "say": "从街口沿同方向同速度走过去，会依次看到路灯杆、蒸笼口、邮筒和街尾长椅四个位置。"
-     },
-     {
-      "fact": "still-compare",
-      "role": "开头先说出常驻结论",
-      "say": "这一整天里邮筒旁和长椅变了又空，只有路灯杆下的修鞋老人从早待到晚。"
-     },
-     {
-      "fact": "night-only",
-      "role": "提前点出夜来人物",
-      "say": "其中戴草帽的收纸箱大叔只在夜里出现，会停一辆三轮车在邮筒旁捆纸板。"
-     },
-     {
-      "fact": "morning-shot",
-      "role": "补早晨的具体情况",
-      "say": "早晨白光下，蒸笼口冒白雾，修鞋老人摆出铁架，邮筒旁空着，长椅坐着等车的人。"
-     },
-     {
-      "fact": "noon-trans",
-      "role": "补中午的具体情况",
-      "say": "等到蒸笼收盖声淡下、日头斜照砖地，蒸笼口歇了火，邮筒和长椅都空着，老人低头补鞋。"
-     },
-     {
-      "fact": "night-trans",
-      "role": "补夜里的收尾画面",
-      "say": "到了车铃远去、路灯亮起时，蒸笼口拉了闸，长椅仍空，修鞋老人还在路灯杆下收线。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-3/N212",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Walk the camera along the [SAME_ROUTE] in the same direction and pace in morning, noon, and evening, capturing the [FOUR_FIXED_SPOTS] on every pass. Include one [ALWAYS_PRESENT_SUBJECT] and one [SINGLE_SLOT_SUBJECT], transitioning between times of day via lighting shifts or [AMBIENT_SOUND]. Minimize voiceover summaries so presence and absence compare themselves naturally."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-3/N212"
 }

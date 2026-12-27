@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "N278",
- "generalPromptZh": "跳过全新开箱，开场先展示【已使用一段时间的物件】的真实旧痕；为每一处磨损对应【一个具体使用场景】，将旧物与【同款新物】同框对比并主动说出【真实缺点】；避免编造耐用年数或空夸好用，结尾拍它继续回到日常使用中。",
- "story": {
-  "topic": "用旧一年的帆布买菜包",
-  "facts": [
-   {
-    "id": "worn-open",
-    "text": "桌上摊着用了一年的米白帆布买菜包，包身洗得发软，提手中段起了一排细毛球。"
-   },
-   {
-    "id": "strap-scene",
-    "text": "毛球长在手指握柄处，因为每周拎几斤土豆和豆腐走过菜市场石板路。"
-   },
-   {
-    "id": "corner-stain",
-    "text": "右下角内衬有一道洗不掉的浅褐水印，是夏天买湿海带时水顺着袋角渗进包底。"
-   },
-   {
-    "id": "new-vs-old",
-    "text": "旁边放着同款没拆洗的新包同框对比，旧包矮了半指，包口敞得更宽，装汤水袋容易歪。"
-   },
-   {
-    "id": "real-flaw",
-    "text": "旧包没有拉链也没有暗袋，钥匙一丢进去就滑到最底下，结账时总得掏半天。"
-   },
-   {
-    "id": "keep-using",
-    "text": "拍完后主人把刚买的两把青菜和一盒豆腐装进旧包，挎上肩头推门下楼。"
-   }
-  ],
-  "versions": [
-   {
-    "id": "worn-then-trace",
-    "title": "先看旧痕再比新说短板",
-    "line": "不夸耐用直接摊开毛球和水印，每处旧痕都能对上生活场景，说完缺点反倒更可信。",
-    "beats": [
-     {
-      "fact": "worn-open",
-      "role": "开场展示真实旧状态",
-      "say": "桌上摊着用了一年的米白帆布买菜包，包身洗得发软，提手中段起了一排细毛球。"
-     },
-     {
-      "fact": "strap-scene",
-      "role": "毛球对应提重物场景",
-      "say": "毛球正好长在手指常握的地方，是每周拎几斤土豆和豆腐走过石板路磨出来的。"
-     },
-     {
-      "fact": "corner-stain",
-      "role": "水印对应湿菜场景",
-      "say": "右下角内衬那道洗不掉的浅褐水印，是夏天买湿海带时水顺着袋角渗进包底留下的。"
-     },
-     {
-      "fact": "new-vs-old",
-      "role": "新旧同框对照变化",
-      "say": "摆上同款没拆洗的新包一比，旧包矮了半指，包口敞得更宽，装汤水袋更容易歪。"
-     },
-     {
-      "fact": "real-flaw",
-      "role": "坦诚说出真实缺点",
-      "say": "还有个缺点也没变：它没有拉链也没有暗袋，钥匙滑到底下，结账时总要掏半天。"
-     },
-     {
-      "fact": "keep-using",
-      "role": "继续投入日常使用",
-      "say": "说完主人还是把两把青菜和一盒豆腐装进这只旧包，挎上肩头推门下楼了。"
-     }
+  "v": 1,
+  "id": "N278",
+  "whyItWorks": "反常规跳过光鲜开箱，直接展示一年后的真实磨损与缺点，瞬间击碎观众对“软广吹捧”的防御心；每处划痕都倒叙对应具体使用场景，用时间留下的诚实证据建立极高可信度。",
+  "generalPromptZh": "跳过全新开箱，开场先展示【已使用一段时间的物件】的真实旧痕；为每一处磨损对应【一个具体使用场景】，将旧物与【同款新物】同框对比并主动说出【真实缺点】；避免编造耐用年数或空夸好用，结尾拍它继续回到日常使用中。",
+  "generalPromptEn": "Skip the brand-new unboxing and open directly on the authentic wear of a [USED_OBJECT]. Pair every scuff or mark with a [SPECIFIC_USE_SCENARIO], place the worn item beside a [MATCHING_NEW_ITEM] in the same frame, and openly name its [REAL_DOWNSIDE]. Avoid invented lifespan claims or empty praise, closing as the object returns to everyday use.",
+  "story": {
+    "topic": "用旧一年的帆布买菜包",
+    "facts": [
+      {
+        "id": "worn-open",
+        "text": "桌上摊着用了一年的米白帆布买菜包，包身洗得发软，提手中段起了一排细毛球。"
+      },
+      {
+        "id": "strap-scene",
+        "text": "毛球长在手指握柄处，因为每周拎几斤土豆和豆腐走过菜市场石板路。"
+      },
+      {
+        "id": "corner-stain",
+        "text": "右下角内衬有一道洗不掉的浅褐水印，是夏天买湿海带时水顺着袋角渗进包底。"
+      },
+      {
+        "id": "new-vs-old",
+        "text": "旁边放着同款没拆洗的新包同框对比，旧包矮了半指，包口敞得更宽，装汤水袋容易歪。"
+      },
+      {
+        "id": "real-flaw",
+        "text": "旧包没有拉链也没有暗袋，钥匙一丢进去就滑到最底下，结账时总得掏半天。"
+      },
+      {
+        "id": "keep-using",
+        "text": "拍完后主人把刚买的两把青菜和一盒豆腐装进旧包，挎上肩头推门下楼。"
+      }
+    ],
+    "versions": [
+      {
+        "id": "worn-then-trace",
+        "title": "先看旧痕再比新说短板",
+        "line": "不夸耐用直接摊开毛球和水印，每处旧痕都能对上生活场景，说完缺点反倒更可信。",
+        "beats": [
+          {
+            "fact": "worn-open",
+            "role": "开场展示真实旧状态",
+            "say": "桌上摊着用了一年的米白帆布买菜包，包身洗得发软，提手中段起了一排细毛球。"
+          },
+          {
+            "fact": "strap-scene",
+            "role": "毛球对应提重物场景",
+            "say": "毛球正好长在手指常握的地方，是每周拎几斤土豆和豆腐走过石板路磨出来的。"
+          },
+          {
+            "fact": "corner-stain",
+            "role": "水印对应湿菜场景",
+            "say": "右下角内衬那道洗不掉的浅褐水印，是夏天买湿海带时水顺着袋角渗进包底留下的。"
+          },
+          {
+            "fact": "new-vs-old",
+            "role": "新旧同框对照变化",
+            "say": "摆上同款没拆洗的新包一比，旧包矮了半指，包口敞得更宽，装汤水袋更容易歪。"
+          },
+          {
+            "fact": "real-flaw",
+            "role": "坦诚说出真实缺点",
+            "say": "还有个缺点也没变：它没有拉链也没有暗袋，钥匙滑到底下，结账时总要掏半天。"
+          },
+          {
+            "fact": "keep-using",
+            "role": "继续投入日常使用",
+            "say": "说完主人还是把两把青菜和一盒豆腐装进这只旧包，挎上肩头推门下楼了。"
+          }
+        ]
+      },
+      {
+        "id": "new-to-worn",
+        "title": "从新包起头顺着说旧",
+        "line": "前段像常规商品介绍，先讲新包样子再过渡到磨损，真实使用痕迹的抓力弱了一截。",
+        "beats": [
+          {
+            "fact": "new-vs-old",
+            "role": "先借新包介绍旧变化",
+            "say": "先看这只没拆洗的新包，和它同框一比，用过一年的旧包矮了半指、包口更宽，装汤水袋容易歪。"
+          },
+          {
+            "fact": "strap-scene",
+            "role": "交代平时买菜负荷",
+            "say": "主人每周拿它拎几斤土豆和豆腐走过菜市场石板路，手指握柄处受力最多。"
+          },
+          {
+            "fact": "corner-stain",
+            "role": "交代夏天一次渗水",
+            "say": "夏天买湿海带时水顺着袋角渗进包底，在右下角内衬留下了洗不掉的浅褐水印。"
+          },
+          {
+            "fact": "worn-open",
+            "role": "总结一年后的外观",
+            "say": "一年下来，这只米白帆布买菜包身洗得发软，提手中段起了一排细毛球。"
+          },
+          {
+            "fact": "real-flaw",
+            "role": "补充使用上的不便",
+            "say": "而且它没有拉链和暗袋，钥匙滑到最底下，结账时总得掏半天。"
+          },
+          {
+            "fact": "keep-using",
+            "role": "收在继续日常使用",
+            "say": "拍完后主人把刚买的两把青菜和一盒豆腐装进旧包，挎上肩头推门下楼。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "new-to-worn",
-    "title": "从新包起头顺着说旧",
-    "line": "前段像常规商品介绍，先讲新包样子再过渡到磨损，真实使用痕迹的抓力弱了一截。",
-    "beats": [
-     {
-      "fact": "new-vs-old",
-      "role": "先借新包介绍旧变化",
-      "say": "先看这只没拆洗的新包，和它同框一比，用过一年的旧包矮了半指、包口更宽，装汤水袋容易歪。"
-     },
-     {
-      "fact": "strap-scene",
-      "role": "交代平时买菜负荷",
-      "say": "主人每周拿它拎几斤土豆和豆腐走过菜市场石板路，手指握柄处受力最多。"
-     },
-     {
-      "fact": "corner-stain",
-      "role": "交代夏天一次渗水",
-      "say": "夏天买湿海带时水顺着袋角渗进包底，在右下角内衬留下了洗不掉的浅褐水印。"
-     },
-     {
-      "fact": "worn-open",
-      "role": "总结一年后的外观",
-      "say": "一年下来，这只米白帆布买菜包身洗得发软，提手中段起了一排细毛球。"
-     },
-     {
-      "fact": "real-flaw",
-      "role": "补充使用上的不便",
-      "say": "而且它没有拉链和暗袋，钥匙滑到最底下，结账时总得掏半天。"
-     },
-     {
-      "fact": "keep-using",
-      "role": "收在继续日常使用",
-      "say": "拍完后主人把刚买的两把青菜和一盒豆腐装进旧包，挎上肩头推门下楼。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-3/N278",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Skip the brand-new unboxing and open directly on the authentic wear of a [USED_OBJECT]. Pair every scuff or mark with a [SPECIFIC_USE_SCENARIO], place the worn item beside a [MATCHING_NEW_ITEM] in the same frame, and openly name its [REAL_DOWNSIDE]. Avoid invented lifespan claims or empty praise, closing as the object returns to everyday use."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-3/N278"
 }

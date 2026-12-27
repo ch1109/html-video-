@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "N479",
+  "definition": "拨动顶部开关在双列速览与单列大图间即时切换，点击「无图极速模式」演示离线缓存未就绪时的禁用报错，按 Esc 切回默认。",
+  "interactive": {
+    "kind": "toggle-switch",
+    "title": "移动端图文流紧凑 / 沉浸视图切换",
+    "guide": "拨动顶部开关在双列速览与单列大图间即时切换，点击「无图极速模式」演示离线缓存未就绪时的禁用报错，按 Esc 切回默认。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "modes": [
+      {
+        "id": "grid-compact",
+        "label": "双列速览",
+        "theme": "light",
+        "summary": "一屏同时对比四张参考封面，适合快速筛选配色与构图方向。"
+      },
+      {
+        "id": "feed-cinema",
+        "label": "单列沉浸",
+        "theme": "dark",
+        "summary": "暗底满宽大图逐条细看，减少周边元素对画面细节的干扰。"
+      }
+    ],
+    "lockedOption": "无图极速模式"
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-toggle-switch-2"
+}

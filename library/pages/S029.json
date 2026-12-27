@@ -1,138 +1,139 @@
 {
- "v": 1,
- "id": "S029",
- "definition": "泛黄粗糙新闻纸底上斜铺着双线报头与多栏灰条排版，版面中部留出粗网点图片区，另一张反向倾斜、带撕边与柔和投影的剪报快速滑入压版，用深红衬线大字点出核心消息。",
- "fitLimit": "不适合数据密集的精密图表分析或强调现代精密感的数码新品发布；粗糙泛黄纸纹、旧衬线体与倾斜拼贴容易显得陈旧且不利于逐项核对小字。",
- "whyItWorks": "铺满背景的多栏密排正文只负责交代旧时代报刊语境，并不逼观众逐字细读；反向斜压的撕边剪报靠面积、投影和唯一深红大字形成强反差，一秒钟就把要说的头条挑了出来。",
- "generalPromptZh": "复古旧报纸号外拼贴版面，深褐桌面上略微逆时针斜铺着【纸底与重点油墨色】的粗糙泛黄新闻纸。顶部为醒目衬线报头【虚构报头名称】，下方压一粗一细两条横线，正文由四栏模糊灰条模拟排版，中间搭配【版面主体事件与网点配图】。右下方顺时针反向斜压一张带不规则手撕毛边与黑色柔和投影的独立剪报贴条，上面以深红粗衬线大字印出【斜压剪报上的强调短句】。不要洁白平滑现代纸面、不要用现代黑体排版正文、不要借用真实报社名编造内容。",
- "generalMotionZh": "按 3.5–4.5 秒俯拍镜头设计：0.0–1.1 秒底层斜放旧报纸缓慢平移并极轻微缩放，交代时代版面环境；1.1–1.6 秒带撕边与投影的剪报从右侧快速滑入并略冲过目标位再回弹落定，配一声轻拍纸声；1.6–3.4 秒剪报停稳供阅读深红大字，底层报纸仍保持极慢偏移；3.4–4.0 秒剪报向右收走恢复原版面。",
- "generalPromptEn": "Vintage newspaper extra collage layout photographed overhead: slightly tilted counterclockwise on a dark brown tabletop rests rough yellowed newsprint rendered in [NEWSPRINT_AND_INK_PALETTE]. At the top sits a bold serif masthead reading [FICTIONAL_MASTHEAD_NAME] underlined by a thick-and-thin double horizontal rule, above four columns of abstract gray body-text bars framing [FEATURED_STORY_AND_HALFTONE_IMAGE]. Layered diagonally clockwise across the lower right is a torn-edge newspaper clipping casting a soft dark shadow, printed with bold deep-red serif type reading [CLIPPING_EMPHASIS_PHRASE]. No crisp bright white paper, no modern sans-serif body typography, and no real-world newspaper brand names.",
- "fitTasks": [
-  "年度大事回顾与行业里程碑盘点",
-  "历史事件讲述与人物传记开篇背景",
-  "城市建设、赛事或企业发展史包装",
-  "悬疑案件与旧闻揭秘类视频转场"
- ],
- "howToMake": [
-  "底层铺深褐暗底，把泛黄新闻纸（如 #E6DCC3）逆时针旋转约 3 度几乎铺满画幅，并叠加粗糙纸纤维颗粒。",
-  "顶部放衬线大报头配一粗一细双横线，下面排 4 栏抽象灰条占位正文，中间放带明显粗网点的灰度图片区。",
-  "新建一块略浅的撕边剪报纸片（多边形不规则边缘），顺时针倾斜约 3.4 度与底报形成交叉角，下方加柔和黑投影。",
-  "只在剪报上写 4–6 字深红粗衬线核心短句，动画让底层慢移、剪报带轻微过冲滑入并停住约 1.8 秒。"
- ],
- "commonPitfalls": [
-  "报头和正文都用光滑现代黑体，瞬间穿帮成普通网页截图。改为统一使用衬线体并拉开报头、标题、正文三级大小。",
-  "纸底干干净净发亮纯白，缺乏旧报年代感。改为暖米灰泛黄纸色并加粗网点与细小纸颗粒。",
-  "剪报贴条没有投射阴影，和底报糊在一起分不出前后层。改为在剪报边缘补一层柔和向下投影。",
-  "照搬真实存在知名报社的报头去配虚构头条，存在误导与合规风险。改为使用明显的虚构专刊名称。"
- ],
- "coreTraits": [
-  {
-   "label": "双线泛黄报头",
-   "text": "粗糙暖米黄新闻纸顶部排布衬线报头，下方紧贴一粗一细双横线与多栏版面。"
-  },
-  {
-   "label": "网点旧图区",
-   "text": "正文中间嵌有带明显粗网点纹理的复古配图区，整体略微倾斜铺满画布。"
-  },
-  {
-   "label": "反向撕边剪报",
-   "text": "一块反向倾斜、边缘呈不规则手撕状并带柔和投影的浅纸剪报压在版面前景。"
-  },
-  {
-   "label": "深红大字提要",
-   "text": "全版仅在前景剪报处使用深红衬线大字点出核心短句，迅速锁定观看重点。"
-  }
- ],
- "layoutCompare": {
-  "content": {
-   "eyebrow": "每日见闻专刊 · 示例",
-   "title": "新线通车头条压版",
-   "longTitle": "在泛黄暖纸底顶部拉出双横线报头配标红头条标题后下面多栏图文自然读出报刊号外样貌",
-   "lead": "借用报头双线、标红大标题、竖向分栏线和网点图片位，把普通动态消息排成怀旧号外。",
-   "stat": "第 1 版",
-   "statLabel": "专刊头条版面",
-   "imageNote": "示意图位：暖纸双线报头、网点灰图框与标红头条标题贴条",
-   "items": [
+  "v": 1,
+  "id": "S029",
+  "enName": "Vintage Newspaper",
+  "definition": "泛黄粗糙新闻纸底上斜铺着双线报头与多栏灰条排版，版面中部留出粗网点图片区，另一张反向倾斜、带撕边与柔和投影的剪报快速滑入压版，用深红衬线大字点出核心消息。",
+  "fitLimit": "不适合数据密集的精密图表分析或强调现代精密感的数码新品发布；粗糙泛黄纸纹、旧衬线体与倾斜拼贴容易显得陈旧且不利于逐项核对小字。",
+  "whyItWorks": "铺满背景的多栏密排正文只负责交代旧时代报刊语境，并不逼观众逐字细读；反向斜压的撕边剪报靠面积、投影和唯一深红大字形成强反差，一秒钟就把要说的头条挑了出来。",
+  "generalPromptZh": "复古旧报纸号外拼贴版面，深褐桌面上略微逆时针斜铺着【纸底与重点油墨色】的粗糙泛黄新闻纸。顶部为醒目衬线报头【虚构报头名称】，下方压一粗一细两条横线，正文由四栏模糊灰条模拟排版，中间搭配【版面主体事件与网点配图】。右下方顺时针反向斜压一张带不规则手撕毛边与黑色柔和投影的独立剪报贴条，上面以深红粗衬线大字印出【斜压剪报上的强调短句】。不要洁白平滑现代纸面、不要用现代黑体排版正文、不要借用真实报社名编造内容。",
+  "generalMotionZh": "按 3.5–4.5 秒俯拍镜头设计：0.0–1.1 秒底层斜放旧报纸缓慢平移并极轻微缩放，交代时代版面环境；1.1–1.6 秒带撕边与投影的剪报从右侧快速滑入并略冲过目标位再回弹落定，配一声轻拍纸声；1.6–3.4 秒剪报停稳供阅读深红大字，底层报纸仍保持极慢偏移；3.4–4.0 秒剪报向右收走恢复原版面。",
+  "generalPromptEn": "Vintage newspaper extra collage layout photographed overhead: slightly tilted counterclockwise on a dark brown tabletop rests rough yellowed newsprint rendered in [NEWSPRINT_AND_INK_PALETTE]. At the top sits a bold serif masthead reading [FICTIONAL_MASTHEAD_NAME] underlined by a thick-and-thin double horizontal rule, above four columns of abstract gray body-text bars framing [FEATURED_STORY_AND_HALFTONE_IMAGE]. Layered diagonally clockwise across the lower right is a torn-edge newspaper clipping casting a soft dark shadow, printed with bold deep-red serif type reading [CLIPPING_EMPHASIS_PHRASE]. No crisp bright white paper, no modern sans-serif body typography, and no real-world newspaper brand names.",
+  "fitTasks": [
+    "年度大事回顾与行业里程碑盘点",
+    "历史事件讲述与人物传记开篇背景",
+    "城市建设、赛事或企业发展史包装",
+    "悬疑案件与旧闻揭秘类视频转场"
+  ],
+  "howToMake": [
+    "底层铺深褐暗底，把泛黄新闻纸（如 #E6DCC3）逆时针旋转约 3 度几乎铺满画幅，并叠加粗糙纸纤维颗粒。",
+    "顶部放衬线大报头配一粗一细双横线，下面排 4 栏抽象灰条占位正文，中间放带明显粗网点的灰度图片区。",
+    "新建一块略浅的撕边剪报纸片（多边形不规则边缘），顺时针倾斜约 3.4 度与底报形成交叉角，下方加柔和黑投影。",
+    "只在剪报上写 4–6 字深红粗衬线核心短句，动画让底层慢移、剪报带轻微过冲滑入并停住约 1.8 秒。"
+  ],
+  "commonPitfalls": [
+    "报头和正文都用光滑现代黑体，瞬间穿帮成普通网页截图。改为统一使用衬线体并拉开报头、标题、正文三级大小。",
+    "纸底干干净净发亮纯白，缺乏旧报年代感。改为暖米灰泛黄纸色并加粗网点与细小纸颗粒。",
+    "剪报贴条没有投射阴影，和底报糊在一起分不出前后层。改为在剪报边缘补一层柔和向下投影。",
+    "照搬真实存在知名报社的报头去配虚构头条，存在误导与合规风险。改为使用明显的虚构专刊名称。"
+  ],
+  "coreTraits": [
     {
-     "label": "纸面底色",
-     "value": "暖米灰旧报纸"
+      "label": "双线泛黄报头",
+      "text": "粗糙暖米黄新闻纸顶部排布衬线报头，下方紧贴一粗一细双横线与多栏版面。"
     },
     {
-     "label": "报头特征",
-     "value": "双粗细横线"
+      "label": "网点旧图区",
+      "text": "正文中间嵌有带明显粗网点纹理的复古配图区，整体略微倾斜铺满画布。"
     },
     {
-     "label": "栏间分隔",
-     "value": "竖向细分隔线"
+      "label": "反向撕边剪报",
+      "text": "一块反向倾斜、边缘呈不规则手撕状并带柔和投影的浅纸剪报压在版面前景。"
+    },
+    {
+      "label": "深红大字提要",
+      "text": "全版仅在前景剪报处使用深红衬线大字点出核心短句，迅速锁定观看重点。"
     }
-   ]
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "每日见闻专刊 · 示例",
+      "title": "新线通车头条压版",
+      "longTitle": "在泛黄暖纸底顶部拉出双横线报头配标红头条标题后下面多栏图文自然读出报刊号外样貌",
+      "lead": "借用报头双线、标红大标题、竖向分栏线和网点图片位，把普通动态消息排成怀旧号外。",
+      "stat": "第 1 版",
+      "statLabel": "专刊头条版面",
+      "imageNote": "示意图位：暖纸双线报头、网点灰图框与标红头条标题贴条",
+      "items": [
+        {
+          "label": "纸面底色",
+          "value": "暖米灰旧报纸"
+        },
+        {
+          "label": "报头特征",
+          "value": "双粗细横线"
+        },
+        {
+          "label": "栏间分隔",
+          "value": "竖向细分隔线"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "retro-newspaper",
+        "name": "复古报纸排法",
+        "hint": "顶部双横线报头加暖纸底色，标红主标题压版，竖线隔开多栏内容形成号外秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先扫顶部双线报头",
+            "x": 50.0,
+            "y": 12.0
+          },
+          {
+            "step": 2,
+            "label": "立刻被标红头条吸住",
+            "x": 50.0,
+            "y": 22.0
+          },
+          {
+            "step": 3,
+            "label": "看左侧版次与配图",
+            "x": 28.0,
+            "y": 68.0
+          },
+          {
+            "step": 4,
+            "label": "沿右侧栏线读完细目",
+            "x": 76.0,
+            "y": 66.0
+          }
+        ]
+      },
+      {
+        "id": "dense-stack",
+        "name": "紧密通栏堆叠排法",
+        "hint": "同样内容改为现代通栏上下紧凑堆叠，文字读取高效，但不再具有报刊号外氛围。",
+        "order": [
+          {
+            "step": 1,
+            "label": "从顶部标题栏起读",
+            "x": 36.0,
+            "y": 15.0
+          },
+          {
+            "step": 2,
+            "label": "顺读第二行导语",
+            "x": 36.0,
+            "y": 24.0
+          },
+          {
+            "step": 3,
+            "label": "查看紧接的指标带",
+            "x": 28.0,
+            "y": 48.0
+          },
+          {
+            "step": 4,
+            "label": "逐行读完底部条目",
+            "x": 36.0,
+            "y": 72.0
+          }
+        ]
+      }
+    ]
   },
-  "modes": [
-   {
-    "id": "retro-newspaper",
-    "name": "复古报纸排法",
-    "hint": "顶部双横线报头加暖纸底色，标红主标题压版，竖线隔开多栏内容形成号外秩序。",
-    "order": [
-     {
-      "step": 1,
-      "label": "先扫顶部双线报头",
-      "x": 50.0,
-      "y": 12.0
-     },
-     {
-      "step": 2,
-      "label": "立刻被标红头条吸住",
-      "x": 50.0,
-      "y": 22.0
-     },
-     {
-      "step": 3,
-      "label": "看左侧版次与配图",
-      "x": 28.0,
-      "y": 68.0
-     },
-     {
-      "step": 4,
-      "label": "沿右侧栏线读完细目",
-      "x": 76.0,
-      "y": 66.0
-     }
-    ]
-   },
-   {
-    "id": "dense-stack",
-    "name": "紧密通栏堆叠排法",
-    "hint": "同样内容改为现代通栏上下紧凑堆叠，文字读取高效，但不再具有报刊号外氛围。",
-    "order": [
-     {
-      "step": 1,
-      "label": "从顶部标题栏起读",
-      "x": 36.0,
-      "y": 15.0
-     },
-     {
-      "step": 2,
-      "label": "顺读第二行导语",
-      "x": 36.0,
-      "y": 24.0
-     },
-     {
-      "step": 3,
-      "label": "查看紧接的指标带",
-      "x": 28.0,
-      "y": 48.0
-     },
-     {
-      "step": 4,
-      "label": "逐行读完底部条目",
-      "x": 36.0,
-      "y": 72.0
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "P-2a/S029",
- "by": "ft-intake",
- "at": "2026-12-27T01:36:48"
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S029"
 }

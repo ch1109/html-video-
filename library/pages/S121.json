@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S121",
+  "enName": "Yarn Coil Embroidery",
+  "definition": "一缕温润粉红毛线从左下角的实体毛线团顺滑引出，先沿心形轮廓绕出饱满花边外圈，再一圈圈向内紧密盘织填满心口，同时左下线团随用线量逐渐变小。",
+  "fitLimit": "追求极速锋利感或冰冷工业精度的数码硬件与硬核财经视频，因为蓬松毛线缠绕带有强烈柔软手工温度。",
+  "whyItWorks": "一根不断裂的毛线把左下角慢慢变小的线团和渐渐织满的心形连在一起，把“倾注心意、一针一线织就”的情感具象化；真实捻线肌理和线团缩小的物理联动，让观众一眼爱上这份手作诚意。",
+  "generalPromptZh": "以【手作礼品或温情主题】创作毛线缠绕编织视觉画面。温暖素雅的浅米白棉麻底布上，左下角放着一只蓬松柔软的【毛线团主体】，一缕带有真实螺旋捻度与细腻绒毛质感的【温润毛线】从线团连续引出，正在画面中央沿【核心编织图形】先绕出柔和花边外圈、再一圈圈向内紧密盘织，线体投下轻柔贴布阴影。整体充满手工温度、色彩柔和治愈，避免生硬扁平矢量线、塑料反光与杂乱装饰。",
+  "generalMotionZh": "以 4.5 秒编织过程为例：0.0–1.5 秒粉红毛线自左下线团牵出并沿心形外圈绕完花边；1.5–3.8 秒毛线顺螺旋路径一圈圈向内织满心口，同时左下线团随放线同步轻转并按比例缩小至约六成；3.8–4.5 秒收尾轻落定格。",
+  "generalPromptEn": "Cozy handcrafted yarn-coil embroidery visual for [CRAFT_OR_WARM_GIFT_THEME]. Resting on a soft warm off-white linen surface, a plump textured [YARN_BALL_SOURCE] sits in the lower left feeding a single continuous strand of fuzzy twisted [SOFT_YARN_THREAD] that loops cleanly around the scalloped outer border of [CENTER_WOVEN_SHAPE] and spirals inward coil by coil, casting gentle soft shadows. Tactile handmade warmth and soft pastel palette; avoid flat untextured vector strokes, glossy plastic shine, or cluttered props.",
+  "fitTasks": [
+    "手工编织、服饰品牌与文创市集宣传短片",
+    "情人节、母亲节与暖心告白电子贺卡",
+    "毛绒家居、童装与母婴品牌温情片头",
+    "治愈系手作教程与温暖日常 Vlog 章节页"
+  ],
+  "howToMake": [
+    "铺设浅米白棉麻布感底面（带微弱织物纹理），左下角（x=18%, y=80%）放一只直径占画高 22% 的粉红毛线团。",
+    "用一根粗 8–12px、带螺旋捻线贴图与微绒毛边缘的粉红毛线，从线团边缘连续引至画幅中上方的心形起点。",
+    "0.0–1.5 秒毛线沿心形外圈绕出细腻花边轮廓；1.5–3.8 秒沿内缩螺旋路径一圈圈向心口紧密盘织直至完全填满。",
+    "同步将左下角毛线团缩放比例从 100% 平滑降至 62% 并伴随顺放线方向的轻微转动，3.8–4.5 秒收线轻顿定格。"
+  ],
+  "commonPitfalls": [
+    "毛线绕了一大堆心形都织满了，左下角线团却纹丝不动一点没变小：违背物理常识显得敷衍。改为同步缩小线团体积并加入放线微转。",
+    "用毫无纹理的纯色细线条画毛线：像普通画笔描边毫无温暖触感。改为叠加斜向捻绳纹理、细微绒毛边缘与柔和贴布阴影。"
+  ],
+  "coreTraits": [
+    {
+      "label": "线团与织形一线相连",
+      "text": "左下角毛线团与中央心形始终由同一根连续毛线牵连，展现真实手工缠绕来源。"
+    },
+    {
+      "label": "由外而内有序盘织",
+      "text": "毛线先勾出带柔和波浪花边的外轮廓，再按顺时针螺旋一圈圈向中心织密，节奏清晰。"
+    },
+    {
+      "label": "蓬松毛线纤维与圆头",
+      "text": "线体带有细腻捻度纹理、微弱绒毛毛边与柔软圆头阴影，杜绝冰冷扁平矢量单线。"
+    },
+    {
+      "label": "线团随消耗同步缩小",
+      "text": "随着心形越织越满，左下角的毛线团半径按比例实打实变小并轻转放线，细节极度真实。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S121"
+}

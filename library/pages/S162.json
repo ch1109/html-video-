@@ -1,57 +1,58 @@
 {
- "v": 1,
- "id": "S162",
- "definition": "采用低多边形切面建模与清晰三角阴影，以第三人称越肩跟拍视角穿行于明朗开阔的晴空山谷，自带游戏漫游探索感。",
- "fitLimit": "需要展现真实纺织手感、精密美食光泽或严肃历史档案质感的写实内容。",
- "whyItWorks": "极简低多边形省去了写实纹理噪音，把算力与视线全集中在地形走势、阳光长影和探索目的地，第三人称越肩带来即刻出发的代入感。",
- "generalPromptZh": "明朗低多边形开放世界三维场景，平直硬面着色（Flat Shading）呈现干净三角几何切面，第三人称越肩跟拍视角置于【主角背影】后方，前方是绵延【开阔地形】与错落低模树木，阳光侧照拉出清晰硬边长影，远处天际柔和距离雾淡化淡蓝山峦，晴空湛蓝通透，可选极简角落状态条与指南针。",
- "generalPromptEn": "Bright low-poly open-world 3D game scene rendered with crisp flat shading revealing clean geometric facets, third-person over-the-shoulder chase view behind [HERO_BACK_SILHOUETTE] moving through [OPEN_VALLEY_TERRAIN] lined with scattered faceted pine trees, directional sunlight casting sharp cool-green shadows, gentle atmospheric distance haze fading far ridges beneath a clear sky-blue gradient, clean minimal corner compass and bar UI optional.",
- "fitTasks": [
-  "独立游戏世界观演示与预告",
-  "户外路线与徒步攻略导航动画",
-  "科技软件引导用户入门漫游",
-  "轻量化实时 WebGL 场景展示"
- ],
- "howToMake": [
-  "所有地形、树木与角色使用平直着色（Flat Shading），不叠写实照片贴图，仅靠面片朝向产生明暗块。",
-  "主阳光设侧前方 35°–50° 高角度，在草坡投射出清晰深绿锐利长影。",
-  "配色锁定晴空蓝 #6BA8DE、明亮草绿 #8AB858、深松绿 #1A6E42 与主角高对比跳色（如暖红或宝蓝）。",
-  "加入距镜头 15–50m 的柔和淡黄绿距离雾，淡化远处山脊轮廓以凸显纵深。",
-  "可选在四角极小安全区放置简洁进度条或方向圆盘，全程保持跟拍匀速前推。"
- ],
- "commonPitfalls": [
-  "误开平滑着色导致低模失去干脆利落的棱角切面特征。",
-  "主角服装颜色与草地山林太接近（如同色绿），跑动时辨识不清。",
-  "树木排列过于齐整像人工行道树，缺乏自然山谷错落起伏。",
-  "HUD 图标过于庞大杂乱，遮挡中央远山视野。"
- ],
- "coreTraits": [
-  {
-   "label": "越肩第三人称",
-   "text": "主角背影置于下方居中偏前，观众视线随角色一同望向远方山谷。"
+  "v": 1,
+  "id": "S162",
+  "enName": "Low-Poly Open World",
+  "definition": "采用低多边形切面建模与清晰三角阴影，以第三人称越肩跟拍视角穿行于明朗开阔的晴空山谷，自带游戏漫游探索感。",
+  "fitLimit": "需要展现真实纺织手感、精密美食光泽或严肃历史档案质感的写实内容。",
+  "whyItWorks": "极简低多边形省去了写实纹理噪音，把算力与视线全集中在地形走势、阳光长影和探索目的地，第三人称越肩带来即刻出发的代入感。",
+  "generalPromptZh": "明朗低多边形开放世界三维场景，平直硬面着色（Flat Shading）呈现干净三角几何切面，第三人称越肩跟拍视角置于【主角背影】后方，前方是绵延【开阔地形】与错落低模树木，阳光侧照拉出清晰硬边长影，远处天际柔和距离雾淡化淡蓝山峦，晴空湛蓝通透，可选极简角落状态条与指南针。",
+  "generalPromptEn": "Bright low-poly open-world 3D game scene rendered with crisp flat shading revealing clean geometric facets, third-person over-the-shoulder chase view behind [HERO_BACK_SILHOUETTE] moving through [OPEN_VALLEY_TERRAIN] lined with scattered faceted pine trees, directional sunlight casting sharp cool-green shadows, gentle atmospheric distance haze fading far ridges beneath a clear sky-blue gradient, clean minimal corner compass and bar UI optional.",
+  "fitTasks": [
+    "独立游戏世界观演示与预告",
+    "户外路线与徒步攻略导航动画",
+    "科技软件引导用户入门漫游",
+    "轻量化实时 WebGL 场景展示"
+  ],
+  "howToMake": [
+    "所有地形、树木与角色使用平直着色（Flat Shading），不叠写实照片贴图，仅靠面片朝向产生明暗块。",
+    "主阳光设侧前方 35°–50° 高角度，在草坡投射出清晰深绿锐利长影。",
+    "配色锁定晴空蓝 #6BA8DE、明亮草绿 #8AB858、深松绿 #1A6E42 与主角高对比跳色（如暖红或宝蓝）。",
+    "加入距镜头 15–50m 的柔和淡黄绿距离雾，淡化远处山脊轮廓以凸显纵深。",
+    "可选在四角极小安全区放置简洁进度条或方向圆盘，全程保持跟拍匀速前推。"
+  ],
+  "commonPitfalls": [
+    "误开平滑着色导致低模失去干脆利落的棱角切面特征。",
+    "主角服装颜色与草地山林太接近（如同色绿），跑动时辨识不清。",
+    "树木排列过于齐整像人工行道树，缺乏自然山谷错落起伏。",
+    "HUD 图标过于庞大杂乱，遮挡中央远山视野。"
+  ],
+  "coreTraits": [
+    {
+      "label": "越肩第三人称",
+      "text": "主角背影置于下方居中偏前，观众视线随角色一同望向远方山谷。"
+    },
+    {
+      "label": "低模硬面几何",
+      "text": "松树圆锥、草坡折面与角色躯体均保留锐利多边形面片，明暗利落。"
+    },
+    {
+      "label": "空气透视渐变",
+      "text": "天际线淡化远山与小树对比度，晴空蓝渐变自然托出近景深绿松树。"
+    },
+    {
+      "label": "轻量探索角标",
+      "text": "左下细血条与右上简约圆盘指南针强化可交互漫游的视觉暗示。"
+    }
+  ],
+  "camera": {
+    "kind": "push",
+    "note": "0.0–4.0秒越肩第三人称持续跟随低多边形角色沿山谷草地前跑，两侧松树不断放大后掠，右上指南针随小幅转向偏移，全程持续前移无停稳。",
+    "moving": [
+      0.0,
+      4.0
+    ]
   },
-  {
-   "label": "低模硬面几何",
-   "text": "松树圆锥、草坡折面与角色躯体均保留锐利多边形面片，明暗利落。"
-  },
-  {
-   "label": "空气透视渐变",
-   "text": "天际线淡化远山与小树对比度，晴空蓝渐变自然托出近景深绿松树。"
-  },
-  {
-   "label": "轻量探索角标",
-   "text": "左下细血条与右上简约圆盘指南针强化可交互漫游的视觉暗示。"
-  }
- ],
- "camera": {
-  "kind": "push",
-  "note": "0.0–4.0秒越肩第三人称持续跟随低多边形角色沿山谷草地前跑，两侧松树不断放大后掠，右上指南针随小幅转向偏移，全程持续前移无停稳。",
-  "moving": [
-   0.0,
-   4.0
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T14:05:26",
- "sourceKey": "T06-2/S162"
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T06-2/S162"
 }

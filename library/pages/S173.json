@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S173",
+  "enName": "Top-Down Tower Defense",
+  "definition": "高角俯视一条清晰弯曲的浅棕土路，一队队紫色小怪沿路列队行进，路旁四座炮塔自动旋转炮口锁定目标开火，炮弹精准飞抵命中处炸出明黄星形火花，小怪头顶血条实时缩短。",
+  "fitLimit": "需要第一人称沉浸代入或抒情慢节奏的文艺短片，因为俯视塔防属于高度全局策略与紧凑攻防反馈语境。",
+  "whyItWorks": "俯视弯曲路径加四座自动转向开火的炮塔，把“防御—瞄准—拦截—清零”的策略爽感浓缩在一张清晰棋盘里；看着小怪沿路推进、血条被交叉火力一格格打空，极易触发观众的指挥欲和秩序快感。",
+  "generalPromptZh": "以【策略防御或安全拦截主题】创作俯视塔防游戏视觉画面。高角俯瞰柔和草绿地图上蜿蜒连贯的【弯曲浅棕土路】，一列头顶细小血条的【紫色行进小怪】正沿路向前推进；土路弯道两侧部署着四座已自动转向锁定目标的【防御炮塔】，正接连发射明亮光弹飞向怪群，命中瞬间在怪身上炸出清脆醒目的明黄星形火花。战局一目了然、色彩层次清爽，避免杂乱挡路树石、炮口朝向错乱与大段遮挡文字。",
+  "generalMotionZh": "以 5.0 秒攻防循环为例：紫色小怪成队沿弯曲土路匀速行进，路旁四座炮塔自动旋转炮口锁定最近目标并交替开火；炮弹真实飞抵命中处炸出明黄星形，小怪血条随推进逐段锐减直至被清空。",
+  "generalPromptEn": "Top-down strategy tower defense scene for [TOWER_DEFENSE_THEME]. Seen from an overhead view, a clear winding [LIGHT_DIRT_PATH] cuts across muted green terrain as squads of [PURPLE_CREEP_ENEMIES] with tiny overhead health bars march forward. Positioned at key bends, four [AUTO_AIMING_TURRETS] rotate directly toward incoming targets and fire crisp visible projectiles that burst into bright yellow star-shaped impact sparks on contact. Clean readable battlefield hierarchy; avoid cluttered trees, misaligned turret barrels, or bulky text overlays.",
+  "fitTasks": [
+    "策略塔防手游广告与玩法机制快速演示",
+    "网络安全防御、拦截风控与流量治理可视化隐喻",
+    "游戏化知识科普中的“层层把关”流程展示",
+    "独立游戏开发日志与关卡设计切片"
+  ],
+  "howToMake": [
+    "采用 75°–90° 俯视角铺设低饱和草绿地图（占画幅 100%），画一条宽占画高 14% 的弯曲 S 形浅棕土路贯穿左右。",
+    "在土路内弯战略要冲安放 4 座造型清晰的炮塔，让炮管实时追踪射程内最靠前的紫色小怪角度转动。",
+    "每 0.5 秒从左侧入口刷出一只头顶迷你血条的紫色小怪，沿土路中心线匀速列队前进。",
+    "炮塔每 0.6–0.9 秒发射一枚高亮炮弹飞向当前锁定目标，炮弹触体瞬间炸出明黄六角星形火花（持续 0.15 秒）并扣除该怪 35%–50% 血条，血空即原地消散。"
+  ],
+  "commonPitfalls": [
+    "炮塔炮口朝东、炮弹却朝西飞出去打怪：逻辑穿帮极其出戏。改为先让炮管角度对准目标方位，再沿炮口正前方发射炮弹。",
+    "地图装饰树石太密抢色，紫色小怪和浅黄炮弹全被背景吞掉：看不清战况。改为压低草地饱和度，让土路、紫怪与亮黄爆花形成清晰前景反差。"
+  ],
+  "coreTraits": [
+    {
+      "label": "弯曲路径清晰连续",
+      "text": "S 形或回字形浅色土路在深绿草地中边界分明，小怪行进路线与防守死角一眼看透。"
+    },
+    {
+      "label": "炮塔主动转向锁定",
+      "text": "四座防守炮塔并非固定死射，而是随进入射程的小怪实时旋转炮管精准瞄准。"
+    },
+    {
+      "label": "炮弹真实飞行命中",
+      "text": "发射出的光弹清晰可见地飞过空中并实打实撞在移动小怪身上，绝不凭空在怪身上闪特效。"
+    },
+    {
+      "label": "星形爆花与血条联动",
+      "text": "每次命中即刻炸出干脆明黄星形火花，小怪头顶细小血条按比例扣除直至消灭消失。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S173"
+}

@@ -1,100 +1,101 @@
 {
- "v": 1,
- "id": "N079",
- "generalPromptZh": "请用“误解翻案”的结构，围绕【常见误区】写一段短视频脚本。前段不要嘲讽观众，先公道复述大家深信的【旧常识】；中段拍出一个与旧常识矛盾的画面让原有认知动摇；再安排只改变【关键变量】的对比实验，在明确时刻用画面推翻旧说法；结尾给出一条立刻能照做的【正确做法】。",
- "story": {
-  "topic": "冷藏室青菜发黑冻硬一定是调太冷吗",
-  "facts": [
-   {
-    "id": "common-guess",
-    "text": "打开冰箱看到青菜叶片发黑发软，不少人第一反应是整台冰箱温度调得太低"
-   },
-   {
-    "id": "dial-check",
-    "text": "看温控旋钮和门边的豆腐，刻度停在中间档，靠门处的食材好好的没有结冰"
-   },
-   {
-    "id": "wall-ice",
-    "text": "冷藏室后壁里侧，贴着背板放的那袋青菜外皮挂着一层薄霜，叶尖已经冻硬"
-   },
-   {
-    "id": "side-by-side",
-    "text": "把两棵新鲜青菜同时放进冷藏室，一棵紧贴后壁，另一棵往外挪开一掌并装进保鲜袋"
-   },
-   {
-    "id": "move-out",
-    "text": "第二天打开看，贴墙那棵叶边发暗结霜，挪开一掌的那棵叶片脆绿，平时留出空隙就不易冻坏"
-   }
-  ],
-  "versions": [
-   {
-    "id": "myth-flip",
-    "title": "先顺常识再翻案",
-    "line": "先替观众说出常见想法让人点头，再用同框对比推翻它，结尾的做法立刻就能记牢",
-    "beats": [
-     {
-      "fact": "common-guess",
-      "role": "公道复述常见误解",
-      "say": "打开冰箱看到青菜叶片发黑发软，不少人第一反应是整台冰箱温度调得太低，这很符合直觉。"
-     },
-     {
-      "fact": "dial-check",
-      "role": "反常细节动摇判断",
-      "say": "可先看温控旋钮和门边的豆腐，刻度停在中间档，靠门处的食材好好的，一点没结冰。"
-     },
-     {
-      "fact": "wall-ice",
-      "role": "把视线引向后壁",
-      "say": "真正的线索在冷藏室后壁，贴着背板放的那袋青菜外皮挂着薄霜，叶尖已经冻硬。"
-     },
-     {
-      "fact": "side-by-side",
-      "role": "架起同框对比实验",
-      "say": "直接比一下：把两棵新鲜青菜同时放进冷藏室，一棵紧贴后壁，另一棵往外挪开一掌并装进保鲜袋。"
-     },
-     {
-      "fact": "move-out",
-      "role": "当场翻案并给做法",
-      "say": "第二天看结果，贴墙那棵叶边发暗结霜，挪开一掌的那棵叶片脆绿。平时留出空隙就不易冻坏。"
-     }
+  "v": 1,
+  "id": "N079",
+  "whyItWorks": "先公道复述大众深信的常识能迅速卸下观众戒备并赢得认同，随后用肉眼可见的反常实验当场推翻预期，巨大的认知失调会瞬间拉高记忆留存度，比直接讲结论更有说服力。",
+  "generalPromptZh": "请用“误解翻案”的结构，围绕【常见误区】写一段短视频脚本。前段不要嘲讽观众，先公道复述大家深信的【旧常识】；中段拍出一个与旧常识矛盾的画面让原有认知动摇；再安排只改变【关键变量】的对比实验，在明确时刻用画面推翻旧说法；结尾给出一条立刻能照做的【正确做法】。",
+  "generalPromptEn": "Write a short-video script around [COMMON_MISCONCEPTION] using the \"overturning a myth\" structure. Do not mock the viewer at the start; fairly restate the widely believed [OLD_ASSUMPTION]. In the middle, show a contradicting visual that shakes that belief, then stage a controlled comparison changing only [KEY_VARIABLE] to visibly overturn the old claim at a clear moment. Close with one immediately actionable [CORRECT_PRACTICE].",
+  "story": {
+    "topic": "冷藏室青菜发黑冻硬一定是调太冷吗",
+    "facts": [
+      {
+        "id": "common-guess",
+        "text": "打开冰箱看到青菜叶片发黑发软，不少人第一反应是整台冰箱温度调得太低"
+      },
+      {
+        "id": "dial-check",
+        "text": "看温控旋钮和门边的豆腐，刻度停在中间档，靠门处的食材好好的没有结冰"
+      },
+      {
+        "id": "wall-ice",
+        "text": "冷藏室后壁里侧，贴着背板放的那袋青菜外皮挂着一层薄霜，叶尖已经冻硬"
+      },
+      {
+        "id": "side-by-side",
+        "text": "把两棵新鲜青菜同时放进冷藏室，一棵紧贴后壁，另一棵往外挪开一掌并装进保鲜袋"
+      },
+      {
+        "id": "move-out",
+        "text": "第二天打开看，贴墙那棵叶边发暗结霜，挪开一掌的那棵叶片脆绿，平时留出空隙就不易冻坏"
+      }
+    ],
+    "versions": [
+      {
+        "id": "myth-flip",
+        "title": "先顺常识再翻案",
+        "line": "先替观众说出常见想法让人点头，再用同框对比推翻它，结尾的做法立刻就能记牢",
+        "beats": [
+          {
+            "fact": "common-guess",
+            "role": "公道复述常见误解",
+            "say": "打开冰箱看到青菜叶片发黑发软，不少人第一反应是整台冰箱温度调得太低，这很符合直觉。"
+          },
+          {
+            "fact": "dial-check",
+            "role": "反常细节动摇判断",
+            "say": "可先看温控旋钮和门边的豆腐，刻度停在中间档，靠门处的食材好好的，一点没结冰。"
+          },
+          {
+            "fact": "wall-ice",
+            "role": "把视线引向后壁",
+            "say": "真正的线索在冷藏室后壁，贴着背板放的那袋青菜外皮挂着薄霜，叶尖已经冻硬。"
+          },
+          {
+            "fact": "side-by-side",
+            "role": "架起同框对比实验",
+            "say": "直接比一下：把两棵新鲜青菜同时放进冷藏室，一棵紧贴后壁，另一棵往外挪开一掌并装进保鲜袋。"
+          },
+          {
+            "fact": "move-out",
+            "role": "当场翻案并给做法",
+            "say": "第二天看结果，贴墙那棵叶边发暗结霜，挪开一掌的那棵叶片脆绿。平时留出空隙就不易冻坏。"
+          }
+        ]
+      },
+      {
+        "id": "find-order",
+        "title": "按检查顺序顺讲",
+        "line": "从看到结霜到做完对比都很清楚，但没有先站到观众直觉那边，翻案的落差变平了",
+        "beats": [
+          {
+            "fact": "wall-ice",
+            "role": "先拍冷藏室后壁情况",
+            "say": "打开冷藏室，后壁里侧贴着背板的那袋青菜外皮挂着薄霜，叶尖已经冻硬。"
+          },
+          {
+            "fact": "dial-check",
+            "role": "接着检查旋钮和门边",
+            "say": "再看温控旋钮和门边的豆腐，刻度停在中间档，靠门处的食材好好的没有结冰。"
+          },
+          {
+            "fact": "common-guess",
+            "role": "提到大家的常见判断",
+            "say": "遇到青菜叶片发黑发软的情况，不少人平时第一反应会觉得是整台冰箱温度调得太低。"
+          },
+          {
+            "fact": "side-by-side",
+            "role": "摆放两组青菜做测试",
+            "say": "接着把两棵新鲜青菜同时放进冷藏室，一棵紧贴后壁，另一棵往外挪开一掌并装进保鲜袋。"
+          },
+          {
+            "fact": "move-out",
+            "role": "说明第二天的结果",
+            "say": "第二天打开看，贴墙那棵叶边发暗结霜，挪开一掌的那棵叶片脆绿，平时留出空隙就不易冻坏。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "find-order",
-    "title": "按检查顺序顺讲",
-    "line": "从看到结霜到做完对比都很清楚，但没有先站到观众直觉那边，翻案的落差变平了",
-    "beats": [
-     {
-      "fact": "wall-ice",
-      "role": "先拍冷藏室后壁情况",
-      "say": "打开冷藏室，后壁里侧贴着背板的那袋青菜外皮挂着薄霜，叶尖已经冻硬。"
-     },
-     {
-      "fact": "dial-check",
-      "role": "接着检查旋钮和门边",
-      "say": "再看温控旋钮和门边的豆腐，刻度停在中间档，靠门处的食材好好的没有结冰。"
-     },
-     {
-      "fact": "common-guess",
-      "role": "提到大家的常见判断",
-      "say": "遇到青菜叶片发黑发软的情况，不少人平时第一反应会觉得是整台冰箱温度调得太低。"
-     },
-     {
-      "fact": "side-by-side",
-      "role": "摆放两组青菜做测试",
-      "say": "接着把两棵新鲜青菜同时放进冷藏室，一棵紧贴后壁，另一棵往外挪开一掌并装进保鲜袋。"
-     },
-     {
-      "fact": "move-out",
-      "role": "说明第二天的结果",
-      "say": "第二天打开看，贴墙那棵叶边发暗结霜，挪开一掌的那棵叶片脆绿，平时留出空隙就不易冻坏。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-1/N079",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Write a short-video script around [COMMON_MISCONCEPTION] using the \"overturning a myth\" structure. Do not mock the viewer at the start; fairly restate the widely believed [OLD_ASSUMPTION]. In the middle, show a contradicting visual that shakes that belief, then stage a controlled comparison changing only [KEY_VARIABLE] to visibly overturn the old claim at a clear moment. Close with one immediately actionable [CORRECT_PRACTICE]."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-1/N079"
 }

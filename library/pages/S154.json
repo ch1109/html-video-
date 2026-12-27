@@ -1,72 +1,73 @@
 {
- "v": 1,
- "id": "S154",
- "definition": "在深沉暗调环境中打入一束受控窄角冷白光锥，借助空气中缭绕的薄雾烟气让光路立体显形，将孤立静物托出黑底。",
- "fitLimit": "需要明亮活泼、全貌清晰无死角的日常教学或快消货架平拍。",
- "whyItWorks": "窄角硬光配合适量烟雾实现了“只照亮该看的东西”：背景零干扰、光线本身成为构图几何元素，器物边缘因此显得深邃雕塑感十足。",
- "generalPromptZh": "暗调静物烟雾体积光棚拍摄影，深沉哑光炭灰吸光背景，一束窄角冷白聚光从右上方斜射而下，在稀薄缭绕的轻烟中显影出清晰斜向光锥，精准照亮摆放在【桌面或台面材质】上的【静物器皿或产品主体】，台面形成明亮椭圆光池与清晰接触影，左侧保留大面积纯净暗底留白，材质粗粝锐利。",
- "generalPromptEn": "Low-key moody still-life studio photograph with volumetric haze, seamless matte charcoal-black backdrop, a controlled narrow-beam cool-white spotlight angling down from top-right through delicate swirling wisps of smoke to sculpt a visible cone of light, illuminating [STILL_LIFE_SUBJECT] resting on [SURFACE_MATERIAL] with a crisp elliptical light pool and grounded contact shadow, generous clean dark negative space on the left, rich tactile textures.",
- "fitTasks": [
-  "茶器、陶瓷、香水等静物美学广告",
-  "匠人手艺与产品特写质感展示",
-  "戏剧舞台情绪与概念艺术静帧",
-  "暗调品牌故事开篇定场镜头"
- ],
- "howToMake": [
-  "背景选用无反光的哑光炭黑或深暖灰吸光布，保证未受光区亮度压在 8–18 暗阶。",
-  "主灯使用带束光筒或蜂巢格栅（15°–25°）的冷白聚光灯，从右上方 40°–55° 斜向下精准照向主体与桌面。",
-  "在光路下方适度释放细微薄烟或干冰水雾，确保烟雾稀薄不遮蔽主体轮廓。",
-  "桌面选取带自然肌理的深色旧木板，让光束落点形成醒目的椭圆光池与拉长接触影。",
-  "严格限制副光与环境漫反射，保留左侧大面积干净暗调留白供排版或呼吸。"
- ],
- "commonPitfalls": [
-  "烟雾太浓铺满整个背景，导致黑底发灰发白、光锥边界糊成一片。",
-  "束光角度过宽（大于 45°），光线打亮背景布，失去暗调雕塑聚焦。",
-  "光束色温与桌面主光不一致，显得烟雾像是后期强加的贴片。",
-  "器物高光面正对灯口过曝反白，丢掉哑光釉色与粗陶肌理。"
- ],
- "coreTraits": [
-  {
-   "label": "窄角聚光光锥",
-   "text": "右上角投下一道边界清晰的冷白斜射光柱，准确收束在桌面器物上。"
+  "v": 1,
+  "id": "S154",
+  "enName": "Volumetric Smoke Light",
+  "definition": "在深沉暗调环境中打入一束受控窄角冷白光锥，借助空气中缭绕的薄雾烟气让光路立体显形，将孤立静物托出黑底。",
+  "fitLimit": "需要明亮活泼、全貌清晰无死角的日常教学或快消货架平拍。",
+  "whyItWorks": "窄角硬光配合适量烟雾实现了“只照亮该看的东西”：背景零干扰、光线本身成为构图几何元素，器物边缘因此显得深邃雕塑感十足。",
+  "generalPromptZh": "暗调静物烟雾体积光棚拍摄影，深沉哑光炭灰吸光背景，一束窄角冷白聚光从右上方斜射而下，在稀薄缭绕的轻烟中显影出清晰斜向光锥，精准照亮摆放在【桌面或台面材质】上的【静物器皿或产品主体】，台面形成明亮椭圆光池与清晰接触影，左侧保留大面积纯净暗底留白，材质粗粝锐利。",
+  "generalPromptEn": "Low-key moody still-life studio photograph with volumetric haze, seamless matte charcoal-black backdrop, a controlled narrow-beam cool-white spotlight angling down from top-right through delicate swirling wisps of smoke to sculpt a visible cone of light, illuminating [STILL_LIFE_SUBJECT] resting on [SURFACE_MATERIAL] with a crisp elliptical light pool and grounded contact shadow, generous clean dark negative space on the left, rich tactile textures.",
+  "fitTasks": [
+    "茶器、陶瓷、香水等静物美学广告",
+    "匠人手艺与产品特写质感展示",
+    "戏剧舞台情绪与概念艺术静帧",
+    "暗调品牌故事开篇定场镜头"
+  ],
+  "howToMake": [
+    "背景选用无反光的哑光炭黑或深暖灰吸光布，保证未受光区亮度压在 8–18 暗阶。",
+    "主灯使用带束光筒或蜂巢格栅（15°–25°）的冷白聚光灯，从右上方 40°–55° 斜向下精准照向主体与桌面。",
+    "在光路下方适度释放细微薄烟或干冰水雾，确保烟雾稀薄不遮蔽主体轮廓。",
+    "桌面选取带自然肌理的深色旧木板，让光束落点形成醒目的椭圆光池与拉长接触影。",
+    "严格限制副光与环境漫反射，保留左侧大面积干净暗调留白供排版或呼吸。"
+  ],
+  "commonPitfalls": [
+    "烟雾太浓铺满整个背景，导致黑底发灰发白、光锥边界糊成一片。",
+    "束光角度过宽（大于 45°），光线打亮背景布，失去暗调雕塑聚焦。",
+    "光束色温与桌面主光不一致，显得烟雾像是后期强加的贴片。",
+    "器物高光面正对灯口过曝反白，丢掉哑光釉色与粗陶肌理。"
+  ],
+  "coreTraits": [
+    {
+      "label": "窄角聚光光锥",
+      "text": "右上角投下一道边界清晰的冷白斜射光柱，准确收束在桌面器物上。"
+    },
+    {
+      "label": "烟雾显影光路",
+      "text": "细密半透明烟雾仅在光柱经过的区域发亮显现，光外归于深沉暗底。"
+    },
+    {
+      "label": "粗糙暗面材质",
+      "text": "哑光陶釉、粗粝木桌与裂纹受斜光勾勒出扎实凹凸触感。"
+    },
+    {
+      "label": "极简左重留空",
+      "text": "画面左半保留大面积纯炭灰暗底，衬托右侧器物与升腾烟气。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "老木桌、青釉细颈瓶与粗陶碗的位置及桌面聚光完全不变，仅在右上至桌面叠加冷白薄雾烟气光锥以营造空气立体感。",
+    "checks": [
+      {
+        "zone": "shadow",
+        "label": "深灰背景与空气通透度",
+        "before": "背景呈均匀干净深灰，空气完全清透无雾，光束路径不可见。",
+        "after": "桌面圆形聚光与硬影位置不变，右上至桌面上方多出柔和冷白雾气层次。"
+      },
+      {
+        "zone": "highlight",
+        "label": "右上斜射烟气光锥",
+        "before": "画面右上方维持沉暗纯灰，看不到光源来向。",
+        "after": "右上角斜下射出一道清晰的冷白薄雾光锥，边缘自然向外渐散。"
+      },
+      {
+        "zone": "accent",
+        "label": "器物周边缭绕烟雾",
+        "before": "青釉瓶与粗陶碗轮廓硬朗干净，前景无遮挡。",
+        "after": "细密薄雾绕过青釉瓶身与陶碗上方飘向左侧暗部，增强画面纵深与氛围。"
+      }
+    ]
   },
-  {
-   "label": "烟雾显影光路",
-   "text": "细密半透明烟雾仅在光柱经过的区域发亮显现，光外归于深沉暗底。"
-  },
-  {
-   "label": "粗糙暗面材质",
-   "text": "哑光陶釉、粗粝木桌与裂纹受斜光勾勒出扎实凹凸触感。"
-  },
-  {
-   "label": "极简左重留空",
-   "text": "画面左半保留大面积纯炭灰暗底，衬托右侧器物与升腾烟气。"
-  }
- ],
- "gradeNotes": {
-  "summary": "老木桌、青釉细颈瓶与粗陶碗的位置及桌面聚光完全不变，仅在右上至桌面叠加冷白薄雾烟气光锥以营造空气立体感。",
-  "checks": [
-   {
-    "zone": "shadow",
-    "label": "深灰背景与空气通透度",
-    "before": "背景呈均匀干净深灰，空气完全清透无雾，光束路径不可见。",
-    "after": "桌面圆形聚光与硬影位置不变，右上至桌面上方多出柔和冷白雾气层次。"
-   },
-   {
-    "zone": "highlight",
-    "label": "右上斜射烟气光锥",
-    "before": "画面右上方维持沉暗纯灰，看不到光源来向。",
-    "after": "右上角斜下射出一道清晰的冷白薄雾光锥，边缘自然向外渐散。"
-   },
-   {
-    "zone": "accent",
-    "label": "器物周边缭绕烟雾",
-    "before": "青釉瓶与粗陶碗轮廓硬朗干净，前景无遮挡。",
-    "after": "细密薄雾绕过青釉瓶身与陶碗上方飘向左侧暗部，增强画面纵深与氛围。"
-   }
-  ]
- },
- "by": "content-builder",
- "at": "2026-12-27T14:05:26",
- "sourceKey": "P-2b-2/S154"
+  "by": "content-builder",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-2/S154"
 }

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S144",
+  "enName": "Claymation Stop-Motion Town",
+  "definition": "纯手工捏制的哑光软泥微缩小镇里，三栋色彩温润的小屋围着圆形空地，红蓝两个圆滚滚黏土小人以每秒约八格的顿挫定格步子绕圈走动，每帧留有手捏指纹与细微走样。",
+  "fitLimit": "追求极度精密锋利、冷峻商务权威或高帧率丝滑科技感的工业与金融产品广告，因为歪萌软泥与 8fps 顿挫会削弱严肃精准感。",
+  "whyItWorks": "在丝滑 60 帧 CG 泛滥的当下，每秒八格的轻微跳帧、屋顶歪歪扭扭的泥棱和角色身上的小指纹，瞬间唤醒人们童年玩橡皮泥的温暖记忆，这种“不完美的手工笨拙感”比光滑建模亲切十倍。",
+  "generalPromptZh": "以【亲子故事或手作童话主题】创作黏土定格小镇微缩摄影画面。柔和温暖的微距棚拍光线下，一座纯手工捏制的哑光软泥【微缩黏土小镇】里，三栋圆润笨拙的暖色小屋环抱着中央空地与软泥小树，所有表面均保留真实细腻的凹凸按压肌理与微弱指纹；红蓝两个圆滚滚的【黏土小人】正迈着可爱的定格小步在空地上绕圈漫步。全场统一低反光哑光软泥材质、浅景深微缩质感浓郁，避免光滑塑料反光、尖锐机械直线与杂乱文字。",
+  "generalMotionZh": "以 4.0 秒定格循环为例：全片严格保持每秒 8 格（8fps）的手工跳帧节奏，红蓝两个黏土小人一格一跳地沿空地圆形路线绕圈行走，每切一帧都伴随极细微的手捏表面微走样，小屋与软泥地面稳固不动。",
+  "generalPromptEn": "Charming handmade claymation stop-motion town miniature for [FAMILY_STORY_OR_CRAFT_THEME]. Lit by warm tabletop studio macro lighting with gentle shallow depth of field, a matte modeling-clay [MINIATURE_CLAY_TOWN] features three rounded cozy cottages and soft clay trees encircling a central courtyard, every surface rich with tactile uneven hand-molded bumps and subtle fingerprints; two plump red and blue [CLAY_CHARACTERS] walk in a circle across the plaza in playful stop-motion steps. Uniform matte soft-clay finish; avoid glossy plastic shine, razor-sharp edges, or cluttered overlays.",
+  "fitTasks": [
+    "亲子早教故事、儿童绘本动画与玩具品牌宣传",
+    "治愈系生活品牌、烘焙甜品与文创手作短片",
+    "节日温馨小剧场与可爱风科普趣味讲解",
+    "独立动画短片开场与角色日常循环卡片"
+  ],
+  "howToMake": [
+    "用柔和暖调哑光黏土（糙度 0.72–0.85、零镜面硬反光）构建微缩圆形广场，四周错落围立 3 栋矮胖圆角小屋与几棵圆球泥树，表面全部叠加细微指纹与按压凹凸法线贴图。",
+    "塑造红、蓝两个圆滚滚无尖锐棱角的黏土小人（高占画高 14%–18%），沿广场中央圆形路线相伴绕圈行走。",
+    "将全片动画采样强制锁在 8fps（每 0.125 秒切换一帧），每格步态做干脆的跳跃式位移，并给角色与软泥表面叠加极轻微的逐帧位移噪点（1–2px）模拟手工重新塑形的细微走样。",
+    "采用微距棚拍暖柔顶光配合轻度浅景深（前景边缘与远景微虚），强化桌上真实微缩模型的摄影触感。"
+  ],
+  "commonPitfalls": [
+    "用 60fps 丝滑补间动画配光滑塑料材质：虽然叫黏土风，看起来却像廉价 3D 渲染塑料玩具。改为强制抽帧至 8fps 并压低高光做足哑光凹凸泥感。",
+    "角色造型棱角尖锐、线条笔直完美：完全不像手捏软泥。改为加粗圆润所有边角，刻意保留手工捏合的轻微不对称。"
+  ],
+  "coreTraits": [
+    {
+      "label": "8fps 经典定格顿挫感",
+      "text": "刻意采用每秒约 8 格的低帧率跳跃移动，还原真实摄影机逐格摆拍的手工定格韵味。"
+    },
+    {
+      "label": "哑光软泥凹凸手感",
+      "text": "从地面、屋顶到树冠全部采用低反光哑光超轻泥与油泥质感，保留真实按压痕迹与微指纹。"
+    },
+    {
+      "label": "逐格微走样生命力",
+      "text": "红蓝小人每走一格，身体轮廓与泥面都有极细微的手捏形变抖动，证明“一帧一捏”的笨拙可爱。"
+    },
+    {
+      "label": "三屋围院童趣微缩舞台",
+      "text": "三栋圆角歪萌小屋环抱中央空地，柔和微距棚拍顶光投出软阴影，像桌上童话剧场。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S144"
+}

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S142",
+  "enName": "Luminous Particle Ocean",
+  "definition": "深邃幽蓝数字海面由成千上万近大远小的细密发光粒子织成，平时随缓慢波浪起伏，当一枚明亮光标滑过海面时，所经之处瞬间掀起灿烂的白金涟漪并平滑恢复。",
+  "fitLimit": "追求质朴手工感、生活烟火气或温情家庭记录的短片，因为深蓝粒子矩阵与白金交互波纹带有鲜明的未来数字科技基因。",
+  "whyItWorks": "密集粒子构成的数字海洋自带宏大精密的科技美学，而一枚亮光标滑过就实时掀起白金涟漪的交互反馈，把冰冷的数据点阵变成了“触之有回应”的灵动流体，一眼抓住好奇心。",
+  "generalPromptZh": "以【数字交互或前沿科技主题】创作光之海洋粒子视觉画面。极深幽蓝的暗调空间里，成千上万近大远小的细密蓝色光点织成一片浩瀚起伏的【粒子海洋】，远处细密汇聚成微亮地平线；一枚优雅发光的【交互亮光标】正滑过海面中景，所经之处瞬间掀起一圈耀眼璀璨的【白金能量涟漪】，将周围粒子抬升点亮，其余海面则保持深蓝平缓波浪。整体科技感精密纯粹、光影通透，避免杂乱荧光紫绿、平面无透视点阵与文字堆叠。",
+  "generalMotionZh": "以 5.5 秒交互循环为例：深蓝粒子海全程保持平缓连绵的涌浪呼吸；亮光标沿柔和曲线自左向右掠过海面，所过之处实时掀起耀眼白金涟漪并向外荡开，光标离开后 1.2 秒内涟漪平滑回落恢复深蓝波浪。",
+  "generalPromptEn": "Futuristic luminous particle ocean visual for [INTERACTIVE_OR_TECH_THEME]. Inside a deep midnight-blue void, thousands of perspective-scaled glowing cyan-blue dots form a vast undulating [PARTICLE_SEA_GRID] receding smoothly to a luminous horizon. As a sleek glowing [INTERACTIVE_LIGHT_CURSOR] glides across the mid-surface, it lifts the surrounding particles into a radiant expanding [WHITE_GOLD_RIPPLE] while the rest of the ocean maintains gentle rolling waves. Precision digital elegance with clean depth of field; avoid flat uniform dots, harsh neon clutter, or crowded text.",
+  "fitTasks": [
+    "科技发布会交互大屏、官网首屏与数据艺术展示",
+    "AI 模型、云计算与智慧网络抽象概念片头",
+    "数字艺术展互动装置宣传与沉浸式舞台视觉",
+    "高端金融科技与前沿峰会主视觉背景"
+  ],
+  "howToMake": [
+    "在极深海蓝（#030B1E）背景中生成 80×50 以上透视粒子网格铺满画面下 68%，近景粒子半径 4–5px、远景渐缩至 1px 并叠加轻微景深虚化。",
+    "给整片粒子海施加双层低频柏林噪点起伏（周期 4–5 秒，基础色为深海蓝 #1E40AF 至亮青蓝 #38BDF8）。",
+    "引入一枚柔和发光的亮光标沿优雅 S 形曲线滑过海面中景，实时计算粒子到光标的距离：半径画宽 12% 内的粒子高度抬升 20–35px，颜色瞬间点亮为炽白金（#FFF7D6 / #F5C451），并向外扩散一圈衰减波纹。",
+    "设定涟漪衰减时长 1.2 秒，使经过区域平滑回落至深蓝常规波浪态。"
+  ],
+  "commonPitfalls": [
+    "光标划过只变了个颜色却没有任何波浪抬升或涟漪扩散：显得死板廉价像普通刷色。改为同步驱动粒子 Y 轴抬升与向外扩散的环形余波。",
+    "粒子密度太稀或全屏点得一样大：毫无浩瀚海洋感，像低清星空点阵。改为强化透视近大远小与远端地平线雾化汇聚。"
+  ],
+  "coreTraits": [
+    {
+      "label": "粒子透身近大远小",
+      "text": "海面点阵严格遵循 3D 透视规律，近处光点饱满分明、远处细密汇聚成发光地平线。"
+    },
+    {
+      "label": "光标所经激起白金涟漪",
+      "text": "亮光标掠过处粒子瞬间抬升并点亮为耀眼白金色，向外荡开清晰圆形能量波纹。"
+    },
+    {
+      "label": "海面基础波浪常驻呼吸",
+      "text": "未被光标触及的大片深蓝粒子海依然保持平缓连绵的涌浪起伏，始终充满生命力。"
+    },
+    {
+      "label": "点亮后丝滑回落复原",
+      "text": "光标移开后，白金涟漪在 1.0–1.5 秒内由亮转蓝、由高回平，不留生硬残影。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S142"
+}

@@ -1,48 +1,49 @@
 {
- "v": 1,
- "id": "S004",
- "definition": "在彻底无边的纯黑幕布中央，每屏只亮出一个居中放大的粗体短句与句号，文字正后方垫着一团极微弱的冷调径向柔光晕，通过逐句由暗渐亮与微弱冷暖偏色实现干脆利落的节拍切换。",
- "fitLimit": "需要同时展示复杂图表、长段解释文字或并排对比多组图片的说明页面，因为纯黑居中大字一屏只能装下三四个字，硬塞长句会彻底失去停顿力量并显得压抑。",
- "whyItWorks": "把整块屏幕缩减成黑屋里的一束光与一句话，观众没有任何余地去分心看别处，极短的句式加句号带来笃定停顿感，特别适合用来喊出一个最重的核心卖点。",
- "generalPromptZh": "极简发布会纯黑主标题卡，彻底无边的纯黑背景正中央只放一个居中放大的粗体无衬线短句【核心短句】，字数控制在 2–5 字并以句号收尾；文字正后方铺垫一团边缘柔和淡去的微弱【光晕色调】径向光晕，字面呈近纯白并可带极淡冷暖渐变微光；每屏只留这一句逐句暗亮切换，无网格、无边框、无副标题、无刺眼霓虹外发光。",
- "generalMotionZh": "以 4.0 秒两句接替为例：0.0–0.6 秒纯黑幕布中央极微弱的冷灰光晕先浮现，第一句粗体短词处于极暗半隐状态；0.6–1.6 秒第一句快速平稳提亮至纯白满显并清晰稳停；1.6–2.3 秒第一句退隐，第二句以暗灰半透明状态在相同正中位置接替浮现；2.3–3.4 秒第二句提亮至满白并浮现极淡蓝粉偏色光泽，稳稳居中定格至 4.0 秒。",
- "generalPromptEn": "Minimalist keynote launch title card on a pure pitch-black borderless background. Place a single centered oversized bold sans-serif phrase [SHORT_PHRASE] of 2 to 5 characters ending cleanly with a period. Behind the letters, add a subtle soft radial [GLOW_TINT] atmospheric glow fading naturally into black. Render the letters crisp white, optionally brushed with an understated pale blue-to-pink sheen, transitioning one statement at a time from dim grey to full brightness. No grids, no borders, no subtitles, and no harsh neon outer glows.",
- "fitTasks": [
-  "科技硬件或软件新品发布会大屏",
-  "核心产品卖点逐条打点的短片高潮",
-  "宣传片开头或结尾的口号收束页",
-  "倒计时与对比升级参数的节奏卡点"
- ],
- "howToMake": [
-  "将背景设为绝对纯黑（#000000），在正中心铺一层径向柔光渐变：中心色为低亮冷蓝灰（如 #182235，不透明度 45%–65%），向外自然衰减到完全透明。",
-  "每屏文案死守 2–5 个字（可配干净句号增强断句感），字号放大到画幅宽度的 25%–45%，选用厚重无衬线黑体（字重 700–900）。",
-  "可在部分高光短句的字面上叠加极轻微的斜向淡蓝至淡粉渐变光泽（饱和度控制在 15%–25%），但主亮度仍保持近纯白。",
-  "单句时长约 1.5–2.2 秒：前 0.5–0.7 秒从暗灰淡入升亮，中间停稳 0.6–0.9 秒，后 0.3–0.5 秒快速暗退接下一句。"
- ],
- "commonPitfalls": [
-  "一屏写一整行十几个字甚至加了英文翻译与小角标：气场全散，变成了普通黑底幻灯片。改为拆分多屏，每屏严控 2–5 个字。",
-  "背后光晕过亮或范围过大把黑底染成灰蒙蒙一片：反差大幅下降、文字发虚。改为把光晕半径限制在文字宽度的 1.2–1.6 倍且中心亮度压低。",
-  "给文字加刺眼霓虹大外发光或剧烈闪烁特效：显得廉价俗气。改为仅保留字后极克制的雾感微光与干净的透明度淡入。"
- ],
- "coreTraits": [
-  {
-   "label": "纯黑无边底幕",
-   "text": "四周背景彻底压成纯黑，没有任何边框、网格、页码或装饰线条干扰中央区域。"
-  },
-  {
-   "label": "居中粗体短句",
-   "text": "每屏只放 2–4 个字配实心句号，使用粗无衬线体严格居于画面正中，不叠副标。"
-  },
-  {
-   "label": "字后微弱光晕",
-   "text": "大字正后方铺有一团极浅的径向雾状亮光，边缘柔和消失在四周纯黑里。"
-  },
-  {
-   "label": "逐句渐亮切屏",
-   "text": "上一短句淡出暗去，下一短句从低亮度灰字逐步亮至纯白并带极淡冷暖边色。"
-  }
- ],
- "sourceKey": "P-1/S004",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "v": 1,
+  "id": "S004",
+  "enName": "Keynote Minimal",
+  "definition": "在彻底无边的纯黑幕布中央，每屏只亮出一个居中放大的粗体短句与句号，文字正后方垫着一团极微弱的冷调径向柔光晕，通过逐句由暗渐亮与微弱冷暖偏色实现干脆利落的节拍切换。",
+  "fitLimit": "需要同时展示复杂图表、长段解释文字或并排对比多组图片的说明页面，因为纯黑居中大字一屏只能装下三四个字，硬塞长句会彻底失去停顿力量并显得压抑。",
+  "whyItWorks": "把整块屏幕缩减成黑屋里的一束光与一句话，观众没有任何余地去分心看别处，极短的句式加句号带来笃定停顿感，特别适合用来喊出一个最重的核心卖点。",
+  "generalPromptZh": "极简发布会纯黑主标题卡，彻底无边的纯黑背景正中央只放一个居中放大的粗体无衬线短句【核心短句】，字数控制在 2–5 字并以句号收尾；文字正后方铺垫一团边缘柔和淡去的微弱【光晕色调】径向光晕，字面呈近纯白并可带极淡冷暖渐变微光；每屏只留这一句逐句暗亮切换，无网格、无边框、无副标题、无刺眼霓虹外发光。",
+  "generalMotionZh": "以 4.0 秒两句接替为例：0.0–0.6 秒纯黑幕布中央极微弱的冷灰光晕先浮现，第一句粗体短词处于极暗半隐状态；0.6–1.6 秒第一句快速平稳提亮至纯白满显并清晰稳停；1.6–2.3 秒第一句退隐，第二句以暗灰半透明状态在相同正中位置接替浮现；2.3–3.4 秒第二句提亮至满白并浮现极淡蓝粉偏色光泽，稳稳居中定格至 4.0 秒。",
+  "generalPromptEn": "Minimalist keynote launch title card on a pure pitch-black borderless background. Place a single centered oversized bold sans-serif phrase [SHORT_PHRASE] of 2 to 5 characters ending cleanly with a period. Behind the letters, add a subtle soft radial [GLOW_TINT] atmospheric glow fading naturally into black. Render the letters crisp white, optionally brushed with an understated pale blue-to-pink sheen, transitioning one statement at a time from dim grey to full brightness. No grids, no borders, no subtitles, and no harsh neon outer glows.",
+  "fitTasks": [
+    "科技硬件或软件新品发布会大屏",
+    "核心产品卖点逐条打点的短片高潮",
+    "宣传片开头或结尾的口号收束页",
+    "倒计时与对比升级参数的节奏卡点"
+  ],
+  "howToMake": [
+    "将背景设为绝对纯黑（#000000），在正中心铺一层径向柔光渐变：中心色为低亮冷蓝灰（如 #182235，不透明度 45%–65%），向外自然衰减到完全透明。",
+    "每屏文案死守 2–5 个字（可配干净句号增强断句感），字号放大到画幅宽度的 25%–45%，选用厚重无衬线黑体（字重 700–900）。",
+    "可在部分高光短句的字面上叠加极轻微的斜向淡蓝至淡粉渐变光泽（饱和度控制在 15%–25%），但主亮度仍保持近纯白。",
+    "单句时长约 1.5–2.2 秒：前 0.5–0.7 秒从暗灰淡入升亮，中间停稳 0.6–0.9 秒，后 0.3–0.5 秒快速暗退接下一句。"
+  ],
+  "commonPitfalls": [
+    "一屏写一整行十几个字甚至加了英文翻译与小角标：气场全散，变成了普通黑底幻灯片。改为拆分多屏，每屏严控 2–5 个字。",
+    "背后光晕过亮或范围过大把黑底染成灰蒙蒙一片：反差大幅下降、文字发虚。改为把光晕半径限制在文字宽度的 1.2–1.6 倍且中心亮度压低。",
+    "给文字加刺眼霓虹大外发光或剧烈闪烁特效：显得廉价俗气。改为仅保留字后极克制的雾感微光与干净的透明度淡入。"
+  ],
+  "coreTraits": [
+    {
+      "label": "纯黑无边底幕",
+      "text": "四周背景彻底压成纯黑，没有任何边框、网格、页码或装饰线条干扰中央区域。"
+    },
+    {
+      "label": "居中粗体短句",
+      "text": "每屏只放 2–4 个字配实心句号，使用粗无衬线体严格居于画面正中，不叠副标。"
+    },
+    {
+      "label": "字后微弱光晕",
+      "text": "大字正后方铺有一团极浅的径向雾状亮光，边缘柔和消失在四周纯黑里。"
+    },
+    {
+      "label": "逐句渐亮切屏",
+      "text": "上一短句淡出暗去，下一短句从低亮度灰字逐步亮至纯白并带极淡冷暖边色。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S004"
 }

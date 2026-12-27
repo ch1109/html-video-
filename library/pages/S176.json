@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S176",
+  "enName": "Neon Rhythm Lane",
+  "definition": "深紫赛博透视音轨自远方向前极速延展，青、粉、黄、绿四色发光音符严格踩着音乐节拍飞向底部判定按键，触线瞬间对应单轨爆出耀眼光柱与扩散涟漪，中央连击数字节节攀升。",
+  "fitLimit": "需要静谧舒缓氛围的助眠音频、书评朗诵或传统中式茶饮宣传，因为深紫霓虹高速轨道天然高能亢奋。",
+  "whyItWorks": "音游透视轨道把时间轴直接变成了迎面飞来的高速公路——观众看着四色音符紧踩重拍撞向底部判定键、爆出光涟漪并推高 Combo 连击数，哪怕没动手也能瞬间体验到指尖踩点的律动快感。",
+  "generalPromptZh": "以【节奏音游或电音踩点主题】创作深紫透视音轨动态画面。深邃紫黑暗场中，四条近大远小强透视延展的【发光节奏音轨】直通底部水平判定线与四枚按键槽；青、粉、黄、绿四色【发光长条音符】正踩着节拍从远方飞速滑来，其中一枚恰巧撞击底部按键，瞬间仅在对应轨道冲出一圈清脆绚丽的同色光涟漪，轨道上方居中清晰显示不断上涨的【连击数字】。霓虹色彩锐利通透、透视纵深凌厉，避免全屏过曝白光、杂乱背景图案与拥挤按钮。",
+  "generalMotionZh": "以 4.5 秒高燃踩点为例：四色长短音符紧随节拍沿深紫透视轨道由远及近高速滑下，碰到底部判定按键的瞬间对应单轨亮起同色光涟漪与短光束，上方 Combo 连击数字随每次命中弹性跳升。",
+  "generalPromptEn": "High-energy neon rhythm-game lane visual for [RHYTHM_GAME_OR_MUSIC_BEAT_THEME]. Inside a deep dark-purple cyber void, four sharp perspective-converging [GLOWING_NOTE_LANES] rush down toward a bright horizontal judgment bar and four lane keys; cyan, magenta, yellow, and emerald [LUMINOUS_NOTE_BARS] stream down on the beat, triggering a crisp expanding single-lane ripple glow upon hitting the bar while a clean glowing [COMBO_COUNTER] pulses upward above the track. Razor-sharp neon contrast and perspective depth; avoid full-screen white flash clutter or messy HUD buttons.",
+  "fitTasks": [
+    "节奏音游宣传片、新曲谱面预告与手游广告",
+    "音乐剪辑高燃踩点片段与歌单节奏卡片",
+    "电竞外设、机械键盘与低延迟耳机性能演示",
+    "音乐节、电音派对快节奏倒计时开场"
+  ],
+  "howToMake": [
+    "建立深紫黑（#120824）暗场背景，底部铺设向前倾斜约 65° 的四条半透明透视音轨（宽占画宽 50%–62%），近端距底边 15% 处设一条清晰发光水平判定线与 4 枚按键槽。",
+    "为四条轨道分别分配高辨识霓虹色（青、玫粉、明黄、亮绿），按配乐节拍时间码在远端生成扁平发光短条与长按音符，沿透视加速放大滑向判定线。",
+    "音符触达判定线瞬间将其消除，并在该轨按键中心爆出一圈持续 0.25 秒的同色圆形光涟漪与短促向上微光束。",
+    "在轨道上方居中处放简洁发光数字显示连击数（如 42 COMBO），每次命中令数字微弹放大 115% 后快速回正并递增 +1。"
+  ],
+  "commonPitfalls": [
+    "音符掉下来的节奏跟音乐鼓点完全各走各的：观众越看越别扭。改为先定 BPM 拍点，严格倒推每个音符在判定线的精准到达帧。",
+    "命中特效满屏白光乱炸盖住后面飞来的音符：看不清谱面显得廉价杂乱。改为把涟漪和光柱克制在单轨宽度内，透明通透不遮挡后方音符。"
+  ],
+  "coreTraits": [
+    {
+      "label": "强纵深透视四轨公路",
+      "text": "四条并列音轨由远及近急剧拓宽，音符近大远小飞扑而来，速度感与临场感极强。"
+    },
+    {
+      "label": "音符严丝合缝踩判定线",
+      "text": "每一块单点或长条音符抵达底部水平判定线的帧，都与配乐鼓点或旋律重音完全咬合。"
+    },
+    {
+      "label": "命中仅点亮对应单轨",
+      "text": "哪一轨音符触线命中，就只在那一枚按键处冲出同色光环涟漪与柔和光束，四轨互不串色混乱。"
+    },
+    {
+      "label": "连击数字居中实时跃升",
+      "text": "随着连续精准命中，画幅中上部的大号 Combo 连击数字随每次敲击轻弹加一，强化爽感累积。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S176"
+}

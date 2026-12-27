@@ -1,29 +1,71 @@
 {
- "v": 1,
- "id": "S151",
- "gradeNotes": {
-  "summary": "浅米色木纹桌面上的雕花棱面玻璃水杯机位完全不变，由柔和漫射改为左上硬直射光，在拉长杯影内打出锐利焦散光网与微弱色散。",
-  "checks": [
-   {
-    "zone": "shadow",
-    "label": "桌面斜切暗带与杯影",
-    "before": "全桌受漫射软光均匀照亮，水杯右侧仅留一团模糊淡灰短影。",
-    "after": "左后墙沿压暗形成明暗斜切光带，水杯向右下投出清晰拉长的椭圆硬影。"
-   },
-   {
-    "zone": "highlight",
-    "label": "拉长影内焦散光网",
-    "before": "杯旁浅灰影子内部均匀发雾，看不到折射亮纹。",
-    "after": "拉长阴影内显现锐利的网状与射线状白色焦散光斑，杯底亮纹同步增强。"
-   },
-   {
-    "zone": "accent",
-    "label": "焦散亮边微弱色散",
-    "before": "画面色彩极素淡统一，无明显彩色边缘。",
-    "after": "焦散亮网与杯影前方折射纹边缘带出克制的红蓝微弱色散光晕。"
-   }
-  ]
- },
- "by": "content-builder",
- "at": "2026-12-27T08:12:37"
+  "v": 1,
+  "id": "S151",
+  "enName": "Crystal Caustics Refraction",
+  "definition": "透明切面水晶置于素雅台面缓慢旋转，后方彩色几何体透过棱面被折碎重组，台面前方投出随转动游走的明亮焦散光纹。",
+  "fitLimit": "需要承载大量文字信息或快节奏促销卖点的电商详情页，因为复杂的折射亮斑会干扰小字辨识并拖慢阅读节奏。",
+  "whyItWorks": "焦散光斑与折射色散是物理世界里极难伪造的高纯度光学信号，当台面亮纹随着透明体的缓慢旋转实时变形时，观众会本能感知到高透材质的精密与昂贵，从而把这种工艺信任迁移到产品本身。",
+  "generalPromptZh": "以【透明主体或产品】为核心创作玻璃水晶焦散光学视觉画面。画面中【核心透明体】立于低饱和蓝灰哑光台面，后方远处隐约排布【背景折射色块】；一束硬质定向侧逆光穿过透明切面，使背后色块在棱面内发生锐利弯折与轻微虹彩色散，并在前方台面投射出明亮通透的旋涡状焦散光纹。整体干净克制、光影物理真实，避免浑浊塑料感、杂乱反光与过曝死白。",
+  "generalMotionZh": "以 5.0 秒无缝循环为例：透明切面主体以约 10°/秒绕垂直轴匀速缓慢自转，台面前方的焦散光纹与棱面内折碎的色彩同步流动变形；镜头保持静止或极微弱推近（幅宽变化不超过 3%）。",
+  "generalPromptEn": "Optical crystal caustics studio scene featuring [TRANSPARENT_SUBJECT]. Place [CORE_CRYSTAL_OBJECT] on a matte cool blue-gray tabletop with simple colorful [BACKGROUND_REFRACTION_SHAPES] positioned behind it. A crisp directional key light passes through the faceted glass, shattering and bending the rear colors with subtle chromatic dispersion while casting luminous swirling caustic light patterns across the foreground surface. Clean physically accurate optics; avoid cloudy plastic look, cluttered reflections, or blown-out white highlights.",
+  "fitTasks": [
+    "香水、珠宝与腕表等奢侈品质感短片",
+    "护肤精华与透明瓶身美妆产品广告",
+    "光学仪器或高端玻璃工艺品品牌片头",
+    "艺术展览与极简设计工作室氛围视觉"
+  ],
+  "howToMake": [
+    "在蓝灰或浅灰微哑光台面上排列 1–3 块多切面透明水晶，折射率（IOR）设为 1.48–1.55，开启轻微色散（Abbe 数 45–60）。",
+    "在水晶后方约 1.5–2 倍物距处放置 2 个低细节高饱和几何色块（如暖橙球体与钴蓝方块），专供透过棱面产生折射色彩。",
+    "使用 1 盏硬质定向点光源从后侧上方 35°–50° 照射，打开焦散光子追踪或真实焦散投影，使台面前方出现清晰亮纹。",
+    "让水晶以 8°–15°/秒匀速慢转，全程保持柔和补光，确保暗部仍能看清切面棱线。"
+  ],
+  "commonPitfalls": [
+    "背景全白或全黑没有彩色参照物：透明水晶变成灰糊一团，完全看不出折射层次。改为在水晶后方安放 1–2 个对比明显的纯色几何体。",
+    "焦散亮斑过度曝光成死白一片：丢失丝状光纹细节。改为压低主灯亮度 20% 并提高焦散采样锐度，保留亮斑内部的明暗纹理。"
+  ],
+  "coreTraits": [
+    {
+      "label": "高折射背景碎裂",
+      "text": "透明多面体清晰映出并弯折背后的色块与球体，棱边伴随细微色散虹彩。"
+    },
+    {
+      "label": "台面游动焦散纹",
+      "text": "强点光穿过水晶后在台面前方聚出旋涡与网状亮斑，明暗边缘锐利通透。"
+    },
+    {
+      "label": "光纹随转动联动",
+      "text": "水晶每旋转数度，台面焦散形态与折射色块同步位移变形，证明真实光学因果。"
+    },
+    {
+      "label": "低饱和台面托底",
+      "text": "台面保持蓝灰或暖灰哑光底色，仅在水晶后方埋入 1–2 个高纯度色块专供折射取色。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "浅米色木纹桌面上的雕花棱面玻璃水杯机位完全不变，由柔和漫射改为左上硬直射光，在拉长杯影内打出锐利焦散光网与微弱色散。",
+    "checks": [
+      {
+        "zone": "shadow",
+        "label": "桌面斜切暗带与杯影",
+        "before": "全桌受漫射软光均匀照亮，水杯右侧仅留一团模糊淡灰短影。",
+        "after": "左后墙沿压暗形成明暗斜切光带，水杯向右下投出清晰拉长的椭圆硬影。"
+      },
+      {
+        "zone": "highlight",
+        "label": "拉长影内焦散光网",
+        "before": "杯旁浅灰影子内部均匀发雾，看不到折射亮纹。",
+        "after": "拉长阴影内显现锐利的网状与射线状白色焦散光斑，杯底亮纹同步增强。"
+      },
+      {
+        "zone": "accent",
+        "label": "焦散亮边微弱色散",
+        "before": "画面色彩极素淡统一，无明显彩色边缘。",
+        "after": "焦散亮网与杯影前方折射纹边缘带出克制的红蓝微弱色散光晕。"
+      }
+    ]
+  },
+  "by": "content-builder",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S151"
 }

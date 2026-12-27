@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S134",
+  "enName": "Mirror Alpine Lake",
+  "definition": "巍峨雪山、苍翠松林与舒展白云完整倒映在澄澈平静的湖面，主体山峰稳固不动，唯有湖面倒影随由远及近增强的细小横纹轻轻颤动，远处云朵极缓移过。",
+  "fitLimit": "需要制造紧迫焦虑感或快节奏热闹氛围的电商带货视频，因为镜面雪湖的极致清冷静谧会瞬间压低情绪兴奋度。",
+  "whyItWorks": "对称的雪山湖泊本身就带有强烈的秩序与神圣宁静感；让大山纹丝不动、只让水面泛起近大远小的细腻横纹与天际慢云，恰好踩在“有生命却零打扰”的黄金微动区间，极易让人静心凝视。",
+  "generalPromptZh": "以【静心疗愈或自然纯净主题】创作镜面湖泊风光视觉画面。清澈湛蓝的天空下，巍峨峻朗的【雪山与松林岸线】稳稳横亘在画幅中线，洁净蓬松的白云悠然悬于峰顶；下方宽阔澄澈的平静湖面完整倒映出雪山、松林与云影，倒影在远岸近乎平滑如镜，越靠近前景则伴随越细腻柔和的【横向微颤水纹】。构图对称端庄、空气凛冽清透，避免大风浊浪、杂乱游船人物与过度浓郁滤镜。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：主体雪山与松林岸线绝对静止稳固；天空白云及湖面云影以极慢速度匀速轻移；湖面整体倒影随由远及近渐强的细小横纹持续柔缓轻颤，全程零镜头晃动。",
+  "generalPromptEn": "Tranquil mirror alpine lake landscape for [MINDFULNESS_OR_NATURE_THEME]. Beneath a crisp sky with drifting soft white clouds, majestic [SNOW_PEAKS_AND_PINE_SHORELINE] stand completely still along the horizontal center line, reflected in full clarity across the glassy lake below. The reflection remains mirror-smooth near the distant shore while developing delicate progressive [HORIZONTAL_WATER_RIPPLES] toward the foreground. Serene symmetrical clarity with pure daylight; avoid choppy waves, boats, crowds, or heavy artificial filters.",
+  "fitTasks": [
+    "静心冥想、呼吸放空与高端疗愈品牌视觉",
+    "自然风光纪录片、高山文旅与高端酒店宣传空镜",
+    "纯净水、户外装备与环保理念品牌片头",
+    "极简标题衬底与舒缓纯音乐循环背景"
+  ],
+  "howToMake": [
+    "以画高 50%–52% 为水平湖岸线，上半幅构筑高耸清朗的雪山主峰、山脚深绿松林带与清爽蓝天白云，下半幅做精准垂直倒影（饱和度与明度略降 8%–10%）。",
+    "在湖面层施加纵向渐变强度的横向细波纹置换：紧贴岸线处位移为 0.5px，越往画面底边平滑增至 4–6px，还原真实近大远小水纹透视。",
+    "让天空云朵以极低速匀速横向漂移（每秒不超过画宽 0.8%–1.2%），湖面云影同步联动移动。",
+    "保持相机完全固定无推拉晃动，整体色温保持清冽纯净的自然日光调。"
+  ],
+  "commonPitfalls": [
+    "湖面水纹整片上下一样大且狂晃：像大风天波涛汹涌，彻底失去“镜面湖”的宁静。改为仅在近景加细腻微颤，远岸保持平滑如镜。",
+    "为了显眼硬加一堆游船、飞鸟或大字特效：破坏静心留白。改为坚守极致克制，只保留微颤水纹与慢移远云。"
+  ],
+  "coreTraits": [
+    {
+      "label": "上下景物精准对应",
+      "text": "岸上雪峰、松林线与天空云团在湖面形成近乎 1:1 的对称倒影，构图端庄开阔。"
+    },
+    {
+      "label": "水纹由远及近递进",
+      "text": "贴近对岸的山脚倒影最为平镜清晰，越靠近画面底部前景，细小横向涟漪越明显。"
+    },
+    {
+      "label": "主体雪山绝对稳固",
+      "text": "山体、松林与岸线全程纹丝不动，用岩石般的恒定静止稳住整幅画面的心神。"
+    },
+    {
+      "label": "微动克制保持静心",
+      "text": "全片仅保留细微水颤与远云极慢横移两种极小动态，绝无快切、飞鸟或大浪打扰。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S134"
+}

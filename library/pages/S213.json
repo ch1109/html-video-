@@ -1,68 +1,187 @@
 {
- "v": 1,
- "id": "S213",
- "templateMeta": {
-  "slots": [
-   {
-    "key": "title",
-    "label": "主标题",
-    "effect": "无光纯文字区大标题（最多 10 字）。",
-    "example": "转过来才看见"
-   },
-   {
-    "key": "sub",
-    "label": "副说明",
-    "effect": "标题下方浅色说明（最多 28 字）。",
-    "example": "正面近乎全黑，颜色只在边缘出现"
-   },
-   {
-    "key": "shape",
-    "label": "物体形状",
-    "effect": "可选 knot（绳结）、ribbon（环带）、ripple（起伏球）、discs（圆片）。",
-    "example": "knot"
-   },
-   {
-    "key": "range",
-    "label": "虹彩范围",
-    "effect": "掠射角虹彩带宽（0.15–0.7）。",
-    "example": "0.55"
-   },
-   {
-    "key": "power",
-    "label": "虹彩亮度",
-    "effect": "边缘薄膜干涉颜色叠加强度（0.3–1.3）。",
-    "example": "0.9"
-   },
-   {
-    "key": "hue",
-    "label": "色相偏移",
-    "effect": "四段干涉色循环相位偏移（0–1）。",
-    "example": "0"
-   },
-   {
-    "key": "turns",
-    "label": "自转圈数",
-    "effect": "8 秒单次循环内物体绕 Y 轴自转圈数（1–3 整数）。",
-    "example": "1"
-   },
-   {
-    "key": "bg",
-    "label": "背景色",
-    "effect": "径向暗角背景底色，文字色按底色亮度自动反选。",
-    "example": "#08080c"
-   }
+  "v": 1,
+  "id": "S213",
+  "enName": "Polarized Iridescent Film",
+  "definition": "近乎纯黑的雕塑物体在暗调空间匀速转动，虹彩光泽仅在掠射边缘与曲面转折角度悄然浮现，而一旁的排版文字区始终保持绝对安静无光干扰。",
+  "fitLimit": "追求亲民热闹氛围的快消零食或生活日常短视频，因为极黑哑光与偏振冷光会带来高冷疏离的距离感。",
+  "whyItWorks": "全彩渐变极易显得廉价浮夸，而偏振薄膜只在物理掠射边缘透出一线虹彩，把“黑中藏彩”的克制感拉满；人眼追随那道随转动游走的细彩边，会自然感知到精密镀膜工艺，同时安静的文字区让专业信息稳稳入眼。",
+  "generalPromptZh": "以【新材料或硬件产品】创作偏振薄膜光学质感画面。极深纯黑背景中，【核心雕塑物体】位于画面一侧缓缓展示，其正对镜头的表面近乎纯黑深邃，仅在曲面转折与掠射边缘处浮现出细腻冷冽的【偏振虹彩色带】；画面另一侧纯净暗场中安静排布着简洁克制的【产品标题与参数】，文字区全程无彩光干扰。光影精密高级、边缘锐利，避免廉价全屏彩虹、过灰暗部与杂乱光斑。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：核心黑色物体以恒定低速绕轴匀速旋转一周，菲涅尔掠射边缘的青紫暖金薄膜色带随曲面角度平滑游走；另一侧文字区全程绝对静止，首尾帧无缝闭合。",
+  "generalPromptEn": "Minimalist polarized thin-film material showcase for [MATERIAL_OR_HARDWARE_SUBJECT]. Against a deep matte black backdrop, [CORE_SCULPTURAL_OBJECT] sits off-center with its front-facing surfaces nearly pitch black, revealing delicate iridescent [POLARIZED_EDGE_SPECTRUM] strictly along grazing angles and curved rims. On the opposite side in calm uninterrupted darkness rests clean restrained [PRODUCT_TITLE_AND_SPECS] with zero light flare crossing the text. Precision industrial lighting; avoid full-surface rainbow chrome, washed-out grays, or lens flare clutter.",
+  "fitTasks": [
+    "光学镀膜、碳纤维与新材料科技品牌宣传",
+    "旗舰手机机身工艺与音频硬件质感短片",
+    "高端汽车漆面与精密机械工业设计展示",
+    "先锋科技大会主视觉与暗黑极简片头"
   ],
-  "locked": [
-   "固定 8 秒首尾相接循环自转轨迹",
-   "暗房三条柔光箱环境贴图与 ACESFilmic 色调映射固定",
-   "文字区域始终与三维主体分区排布，避免虹彩干扰阅读"
+  "howToMake": [
+    "将核心物体置于纯黑或极深灰（#0A0B0E）空间的一侧（如右侧 60% 区域），左侧留出干净暗场专放安静细体文字。",
+    "材质设置深黑底色（反射率低、粗糙度 0.12–0.22），在着色器中用 Fresnel/Layer Weight 节点驱动薄膜干涉色带（青—蓝紫—暖金），仅在法线夹角 65°–88° 的边缘触发显色。",
+    "用 1–2 盏窄条软边轮廓光从侧后方轻扫曲面，严禁正面强光把黑体打灰。",
+    "物体绕单轴以 15°–20°/秒匀速旋转 360°，确保首尾帧完全无缝衔接。"
   ],
-  "deps": [
-   "Three.js（WebGL）与 AVSDraw 工具库，零外链依赖",
-   "支持 16:9（左物右文）、9:16 与 1:1（上物下文）三种画幅"
+  "commonPitfalls": [
+    "把整个物体正表面都染满亮彩虹：失去偏振光学真实感，像廉价镭射贴纸。改为收紧 Fresnel 曲线，保证正面至少 70% 面积近乎纯黑。",
+    "让旋转物体的彩光边缘直接穿过文字背后：造成文字闪烁难读。改为严格划分物体区与文字区，中间留足至少 8% 画宽的暗场隔离带。"
   ],
-  "outputNote": "固定 8 秒，共 8 个槽位已全部列出。虹彩效果按视线法线夹角近似计算（非严格光学模拟）；不支持自定义上传 3D 模型。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T01:36:48"
+  "coreTraits": [
+    {
+      "label": "正面近黑极致克制",
+      "text": "物体正对镜头的大面积表面保持深炭黑或哑光暗色，绝不整块涂满浮夸彩虹渐变。"
+    },
+    {
+      "label": "菲涅尔边缘游走虹彩",
+      "text": "青、紫、金等偏振薄膜色彩只在掠射角与曲面折边处出现，并随物体转动如液态光膜滑移。"
+    },
+    {
+      "label": "文字区绝对安静避光",
+      "text": "侧边或底部的说明标题稳居纯净暗场中，全程无任何彩光扫过，保障极高可读性。"
+    },
+    {
+      "label": "匀速无缝循环转动",
+      "text": "物体保持恒定低速自转，首尾姿态精确衔接，呈现精密工业样品般的冷静气场。"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "光学材质研究 · 偏振边缘色",
+      "title": "正面近黑，只把彩光留给转角",
+      "longTitle": "让正对镜头的暗黑物体表面保持沉静无噪只在曲面边缘与掠射转角处随转动泛出虹彩而文字区全程保持绝对安静",
+      "lead": "克制彩光出现的物理边界，杜绝全屏彩虹炫光干扰阅读，让幽暗主体边缘流转的微弱偏振色成为唯一视觉钩子。",
+      "stat": "75°+",
+      "statLabel": "边缘虹彩显色掠射角",
+      "imageNote": "示意区：深黑物体正面近黑，转角边缘泛青紫暖橙偏振彩光，左侧文字区纯静",
+      "items": [
+        {
+          "label": "正面明度",
+          "value": "近乎全黑低反光"
+        },
+        {
+          "label": "彩光边界",
+          "value": "仅限掠射边缘转角"
+        },
+        {
+          "label": "文字安全",
+          "value": "零彩光扫过纯暗区"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "quiet-type-edge-iridescence",
+        "name": "左静字域+右转角偏振法（推荐）",
+        "hint": "左半屏划为绝对安静的深暗无彩光文字区承接长标题，右半屏展示缓慢旋转的暗黑物体，边缘偏振彩光自然隔空提亮。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先被右侧暗体转角流转的偏振彩光吸引",
+            "x": 72.0,
+            "y": 48.0
+          },
+          {
+            "step": 2,
+            "label": "视线转向左侧纯静暗底上的清晰白字",
+            "x": 28.0,
+            "y": 36.0
+          },
+          {
+            "step": 3,
+            "label": "顺势下读左侧掠射角与材质要点",
+            "x": 28.0,
+            "y": 74.0
+          }
+        ]
+      },
+      {
+        "id": "rainbow-behind-text",
+        "name": "普通彩光直扫文字背后法",
+        "hint": "把偏振虹彩拉满整屏并直接扫过居中标题背后，文字边缘反复变色发虚，静谧克制的光学质感变成廉价霓虹。",
+        "order": [
+          {
+            "step": 1,
+            "label": "眼睛先被满屏杂乱彩光干扰",
+            "x": 50.0,
+            "y": 32.0
+          },
+          {
+            "step": 2,
+            "label": "费力在晃动彩光上辨认居中长标题",
+            "x": 50.0,
+            "y": 52.0
+          },
+          {
+            "step": 3,
+            "label": "底部参数完全融进炫光背景里",
+            "x": 50.0,
+            "y": 82.0
+          }
+        ]
+      }
+    ]
+  },
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "title",
+        "label": "主标题",
+        "effect": "无光纯文字区大标题（最多 10 字）。",
+        "example": "转过来才看见"
+      },
+      {
+        "key": "sub",
+        "label": "副说明",
+        "effect": "标题下方浅色说明（最多 28 字）。",
+        "example": "正面近乎全黑，颜色只在边缘出现"
+      },
+      {
+        "key": "shape",
+        "label": "物体形状",
+        "effect": "可选 knot（绳结）、ribbon（环带）、ripple（起伏球）、discs（圆片）。",
+        "example": "knot"
+      },
+      {
+        "key": "range",
+        "label": "虹彩范围",
+        "effect": "掠射角虹彩带宽（0.15–0.7）。",
+        "example": "0.55"
+      },
+      {
+        "key": "power",
+        "label": "虹彩亮度",
+        "effect": "边缘薄膜干涉颜色叠加强度（0.3–1.3）。",
+        "example": "0.9"
+      },
+      {
+        "key": "hue",
+        "label": "色相偏移",
+        "effect": "四段干涉色循环相位偏移（0–1）。",
+        "example": "0"
+      },
+      {
+        "key": "turns",
+        "label": "自转圈数",
+        "effect": "8 秒单次循环内物体绕 Y 轴自转圈数（1–3 整数）。",
+        "example": "1"
+      },
+      {
+        "key": "bg",
+        "label": "背景色",
+        "effect": "径向暗角背景底色，文字色按底色亮度自动反选。",
+        "example": "#08080c"
+      }
+    ],
+    "locked": [
+      "固定 8 秒首尾相接循环自转轨迹",
+      "暗房三条柔光箱环境贴图与 ACESFilmic 色调映射固定",
+      "文字区域始终与三维主体分区排布，避免虹彩干扰阅读"
+    ],
+    "deps": [
+      "Three.js（WebGL）与 AVSDraw 工具库，零外链依赖",
+      "支持 16:9（左物右文）、9:16 与 1:1（上物下文）三种画幅"
+    ],
+    "outputNote": "固定 8 秒，共 8 个槽位已全部列出。虹彩效果按视线法线夹角近似计算（非严格光学模拟）；不支持自定义上传 3D 模型。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S213"
 }

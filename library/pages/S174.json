@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S174",
+  "enName": "Survivor Horde Cleave",
+  "definition": "深暗俯视竞技场中央，小巧灵活的主角被四面八方蜂拥而来的海量像素小怪团团包围，三把凌厉蓝白飞刃环绕周身高速旋转，定期扩散明黄冲击环，命中处血块与伤害数字密集跳飞。",
+  "fitLimit": "需要安静阅读长文案或高雅极简留白的奢侈品、文化展览宣传，因为高密度怪海与满屏跳字冲击波属于极致喧闹的多巴胺刺激画面。",
+  "whyItWorks": "“孤身被百怪重重包围→靠环绕飞刃和冲击波成片割草清屏”制造了极致的“危机感+瞬间化解”反差；高频跳出的伤害数字和散落像素碎块给大脑提供源源不断的即时爽感回报。",
+  "generalPromptZh": "以【割草游戏或高效批处理主题】创作类幸存者俯视清屏像素画面。极低饱和深暗地砖竞技场正中，轮廓亮眼、脚踏微光圈的【中央像素主角】被从四面八方蜂拥合围的密集【像素怪海】团团包围；三把拖曳凌厉蓝白弧光的飞刃正绕主角高速旋转护体，一圈耀眼的明黄环形冲击波正向外扩散成片清场，命中处密集跳起清晰亮色伤害数字与细小像素碎块。主体聚焦锐利、割草张力炸裂，避免主角隐没怪堆、刺眼花哨地砖与杂乱大字。",
+  "generalMotionZh": "以 5.0 秒高燃循环为例：四面八方海量像素怪持续向圆心涌来并无缝补刷；中央主角周身三把蓝白飞刃高速旋转割草，每 1.8 秒释放一圈明黄冲击波成片震退清场，命中处高频跳出伤害数字与像素碎块。",
+  "generalPromptEn": "Top-down pixel-art survivor horde-cleave action frame for [SURVIVOR_HORDE_THEME]. Anchored clearly in the dead center of a dark low-contrast tiled arena with a bright foot ring, a sharp [CENTRAL_PIXEL_HERO] is encircled from all four sides by a dense [SWARMING_MONSTER_HORDE]. Three glowing cyan-white orbiting blades carve continuous arcs around the hero as an expanding bright-yellow shockwave ring blasts enemies outward amid popping damage numbers and pixel bursts. High visual clarity on the hero; avoid noisy floor tiles, camouflaged protagonist, or bulky text.",
+  "fitTasks": [
+    "类幸存者割草手游买量视频与爽感演示",
+    "“以一敌百”“高效批处理”效率工具趣味比喻",
+    "游戏主播高燃切片与独立动作游戏片头",
+    "解压清屏与压力释放主题创意短视频"
+  ],
+  "howToMake": [
+    "铺设极低饱和深暗灰绿或深石板地砖背景（亮度压至 20% 以下），确保前景特效和怪群不花眼。",
+    "将高亮辨识度的像素主角锚定在画幅正中（足底配一枚淡白小定位圈），周身半径 14% 画高轨道上安排 3 把带蓝白弧光拖尾的飞刃以每秒 1.5–2 圈高速旋转。",
+    "从屏幕四边持续生成 50–80 只颜色偏暗红或紫灰的像素小怪向圆心缓步涌来，确保怪群外围永远饱和。",
+    "小怪碰到飞刃或每 1.8 秒自主角脚下扩散的明黄冲击环时，瞬间闪白击退、原地炸出像素碎块与亮白/明黄小伤害数字向上跳飞，随后无缝补刷外围新怪。"
+  ],
+  "commonPitfalls": [
+    "主角和周围几十只怪用一样暗的颜色：玩了半秒根本找不到主角在哪。改为给主角配高对比亮色外观与足底清晰圆环，压暗背景和小怪明度。",
+    "把怪全清光后画面空荡荡半天没怪：割草爽感瞬间中断。改为持续从画框四边无缝补充新怪保持包围压迫感。"
+  ],
+  "coreTraits": [
+    {
+      "label": "四面潮涌无限围拢",
+      "text": "海量像素敌人从屏幕上下左右四面持续向中心合围，前排被清空后外围立刻无缝补入。"
+    },
+    {
+      "label": "中央主角辨识度极高",
+      "text": "即便深陷密密麻麻怪海，主角仍凭亮色轮廓、足底光圈与中心锚位一眼可辨绝不淹没。"
+    },
+    {
+      "label": "环绕飞刃与冲击环收割",
+      "text": "三把带蓝白拖尾的旋转飞刃护体割草，配合周期性外扩的明黄冲击波成片清场，爽感拉满。"
+    },
+    {
+      "label": "高频跳字与击退反馈",
+      "text": "怪群触刃瞬间迸出密集小伤害数字与干脆像素碎块，用高密度正反馈持续刺激多巴胺。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S174"
+}

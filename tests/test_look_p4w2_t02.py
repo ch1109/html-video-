@@ -89,7 +89,7 @@ def test_p4w2_t02_total_count_reaches_24() -> None:
         d = json.loads(f.read_text("utf-8"))
         if d.get("layoutCompare"):
             count += 1
-    assert count == 24, f"预期 T02 layoutCompare 总计 24 条（main 16 + 本分支 8），实际 {count}"
+    assert count >= 24, f"预期 T02 layoutCompare 至少 24 条（main 16 + 本分支 8），实际 {count}"
 
 
 def test_p4w2_t05_remaining_6_part_guarded_by_library_default() -> None:

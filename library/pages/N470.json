@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "id": "N470",
+  "definition": "用鼠标拖动或 Tab 聚焦素材卡 → Space 抓起 → 方向键切换轨道 → Enter 吸附落位 / Esc 取消回原位；拖到错误轨道触发弹回提示。",
+  "interactive": {
+    "kind": "drag-snap",
+    "title": "把分镜素材卡拖入对应轨道",
+    "guide": "用鼠标拖动或 Tab 聚焦素材卡 → Space 抓起 → 方向键切换轨道 → Enter 吸附落位 / Esc 取消回原位；拖到错误轨道触发弹回提示。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "items": [
+      {
+        "id": "shot-a-roll",
+        "label": "A 机位访谈镜头",
+        "group": "video"
+      },
+      {
+        "id": "sfx-whoosh",
+        "label": "转场风声效",
+        "group": "audio"
+      },
+      {
+        "id": "sub-cn-main",
+        "label": "中文字幕条",
+        "group": "caption"
+      }
+    ],
+    "zones": [
+      {
+        "id": "track-video",
+        "label": "主画面轨 V1",
+        "accept": "video",
+        "x": 74.0,
+        "y": 24.0
+      },
+      {
+        "id": "track-audio",
+        "label": "音效轨 A2",
+        "accept": "audio",
+        "x": 74.0,
+        "y": 52.0
+      },
+      {
+        "id": "track-caption",
+        "label": "字幕轨 T1",
+        "accept": "caption",
+        "x": 74.0,
+        "y": 80.0
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-drag-snap-1"
+}

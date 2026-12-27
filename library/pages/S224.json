@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S224",
+  "enName": "Ball Sorter Factory",
+  "definition": "红、蓝、黄三色小球源源不断从顶部透明漏斗滑落，经由会提前转向的灵巧分拣拨片精准导流，分别顺着左侧斜轨、中央直道与右侧斜轨落入对应的甲、乙、丙三个分类槽并触发轻快落槽微弹。",
+  "fitLimit": "需要表现无序自由创意发散或抒情自然景观的短片，因为滚珠分拣厂本质上是一台高度精准、非黑即白的理性归类机器。",
+  "whyItWorks": "把抽象的“数据分类、智能分流、规则筛选”变成一台谁都能一秒看懂的桌面滚珠分拣机——看着红蓝黄小球经过提前拨动的挡板各回各家，还伴随清脆的落槽微弹，既讲清了逻辑又极度解压。",
+  "generalPromptZh": "以【智能分类或规则分流主题】创作滚珠分拣厂 2.5D 机械插画画面。洁净浅灰白背景中央立着一台线条利落的极简分拣装置：顶部透明漏斗中盛满红、蓝、黄三色混杂小球，下方灵巧的【转向分拣拨片】正精准倾斜角度，将刚刚落下的彩色小球分别导流至左侧斜轨、中间直道与右侧斜轨，稳稳落入底部带有清晰同色标签的【三个分类归档槽】中。色彩分工明快、机械逻辑一眼看透，避免杂乱生锈零件、颜色错槽与密集说明文字。",
+  "generalMotionZh": "以 5.0 秒连续分拣为例：红、蓝、黄小球每隔 0.65 秒自顶部透明漏斗依次落下，下方分拣拨片总在球抵前 0.15 秒提前转向到位，精准将各色球导进对应甲、乙、丙分类槽，落槽瞬间槽口轻弹微亮。",
+  "generalPromptEn": "Clean 2.5D mechanical ball-sorter factory infographic for [CLASSIFICATION_OR_ROUTING_THEME]. Centered against a crisp light-gray studio backdrop, mixed red, blue, and yellow spheres drop from a clear top funnel past nimble [PIVOTING_SORTER_FLAPS] that angle precisely to route each colored ball down left, center, or right tracks directly into matching color-coded [SORTING_CATEGORY_BINS] below. Crisp playful industrial logic and clean shadows; avoid rusty clutter, misrouted colors, or dense wall-of-text labels.",
+  "fitTasks": [
+    "分类规则讲解、用户分层与智能路由算法科普",
+    "AI 自动归类、工单分派与自动化筛选 SaaS 演示",
+    "物流分拣、垃圾分类与多品类管理趣味短视频",
+    "儿童颜色/形状分类启蒙与强迫症治愈循环"
+  ],
+  "howToMake": [
+    "在极简浅灰白工坊底面上居中搭建一套扁平微立体 2.5D 分拣机：顶部透明玻璃漏斗盛满红、蓝、黄三色混球，中段设 1–2 枚可绕轴旋转 ±35° 的金属感分拣拨片，下方分左斜轨、中直道、右斜轨通往底端红/蓝/黄三色标签槽（甲、乙、丙）。",
+    "设定每 0.65 秒从漏斗口释放 1 颗带颜色顺序的小球自由下落。",
+    "在小球抵达拨片前 0.15 秒，令拨片干脆旋转到位（ease-out 0.12s）：红球左导、蓝球直落、黄球右导。",
+    "小球沿对应轨道顺畅滚入底槽瞬间，触发槽体 0.15 秒轻弹下压与槽边高亮微闪，槽内积球随之真实叠高。"
+  ],
+  "commonPitfalls": [
+    "小球已经撞上拨片甚至穿过去了，拨片才慢半拍开始转：物理穿帮且显得系统迟钝。改为让拨片提前识别球色并早 0.15 秒到位等待。",
+    "红球掉进蓝槽或者三槽颜色分不清：直接毁掉“分拣”核心概念。改为严格统一球色、轨道引导提示与底部槽标颜色。"
+  ],
+  "coreTraits": [
+    {
+      "label": "单入口分流三出口清晰",
+      "text": "所有颜色混杂的小球统一由顶部透明漏斗进入，经过分岔机械结构有序归入底部三个独立槽位。"
+    },
+    {
+      "label": "分拣拨片先于球体转向",
+      "text": "每次不同颜色小球刚离开漏斗口，下方分拣拨片便提前 0.15 秒咔嗒转到对应倾角迎接，绝不手忙脚乱。"
+    },
+    {
+      "label": "球色与底部槽标严密对应",
+      "text": "红球只进红标甲槽、蓝球只进蓝标乙槽、黄球只进黄标丙槽，分拣逻辑零出错。"
+    },
+    {
+      "label": "落槽瞬间触发轻微反馈",
+      "text": "每颗球跌入目标槽底时，槽框微微下沉回弹 3px 并点亮微光或计数加一，成就感满满。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S224"
+}

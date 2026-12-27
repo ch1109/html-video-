@@ -1,138 +1,139 @@
 {
- "v": 1,
- "id": "S086",
- "definition": "以朱红、墨黑与旧米白三色斜向切块构成的构成主义宣传画，借强烈对角线势能与硬边几何块传达推进与行动感。",
- "fitLimit": "需要柔和安抚情绪的母婴、睡眠或冥想类内容，锐利红黑斜切会带来紧绷压迫感。",
- "whyItWorks": "人眼会对 25°–40° 的强斜线产生运动联想，红黑米三色极高明度差让构图在 0.3 秒内抓住注意力并指向右上角目标。",
- "generalPromptZh": "构成主义硬边几何海报风格，微暖旧米白纸纹底，严格使用朱红与炭黑双色，一条倾角约 30 度的大斜率红色宽带从左下冲向右上，搭配平行红黑斜切线条与右上黑色几何圆点平衡重心，沿斜坡排布【主体剪影或标题文字】朝右上推进，强调【行动主题】，纯平涂硬边无渐变无投影。",
- "generalPromptEn": "Constructivist geometric poster style, aged warm off-white paper background, strict two-ink palette of vermilion red and charcoal black, bold 30-degree diagonal red stripe surging from lower-left to upper-right with parallel red and black sharp bars, balanced by a solid black circle at top-right, portraying [SUBJECT_OR_HEADLINE] advancing uphill to express [ACTION_THEME], hard-edge flat shapes, zero gradients, no drop shadows.",
- "fitTasks": [
-  "品牌宣言与阶段动员海报",
-  "行动号召型短视频片头",
-  "历史工业与设计流派科普",
-  "硬核策略发布会转场页"
- ],
- "howToMake": [
-  "底色选微暖旧米白 #EFE6D5 至 #F4ECDD，叠加 3%–5% 轻微纸纤维颗粒。",
-  "主色调只留朱红 #C93026 与炭黑 #121214，红面积占 35%–48%，黑占 18%–28%。",
-  "核心斜带倾角设在 25°–38°，从左下边缘贯穿至右上边缘，旁侧配 2–4 条等角平行细条。",
-  "在右上或斜带终点放置一个纯黑正圆或大字标题作为视觉收口，避免视线冲出画外。",
-  "所有边缘保持 0px 羽化硬切；动效时让斜条沿 30° 方向错峰 0.1–0.15s 快速推入定格。"
- ],
- "commonPitfalls": [
-  "擅自加入第四种亮色（如青蓝、明黄）或发光渐变，破坏经典三色构成纪律。",
-  "斜带角度过平（小于 15°）或过陡（大于 55°），削弱稳健上行的动势。",
-  "边缘带柔和阴影或模糊，失去构成主义硬朗的印刷刀切质感。",
-  "主体轮廓细节过碎，缩小后与红黑条块糊成一团。"
- ],
- "coreTraits": [
-  {
-   "label": "大斜率红带",
-   "text": "主红色宽斜带从左下直冲右上，构成全图最强的方向推力。"
-  },
-  {
-   "label": "三色硬边块",
-   "text": "严格锁定朱红、炭黑、米黄纸底三色，零渐变零柔和阴影。"
-  },
-  {
-   "label": "黑色几何锚",
-   "text": "右上黑圆与平行黑条咬合斜带，平衡画面斜倾后的失重感。"
-  },
-  {
-   "label": "剪影列队递进",
-   "text": "重复主体剪影沿斜坡等距上行，借尺度与位置强化推进节奏。"
-  }
- ],
- "layoutCompare": {
-  "content": {
-   "eyebrow": "号召专刊 · 086",
-   "title": "立刻行动，把计划落地",
-   "longTitle": "用斜向红黑米白硬切背景托起粗黑边标题块与大红数值块后哪怕标题加长也依然充满推进张力",
-   "lead": "斜切色带打破横平竖直的静态平衡，红黑强对比把读者目光沿斜线一路推向核心行动项。",
-   "stat": "NO.01",
-   "statLabel": "本周最高优先级事项",
-   "imageNote": "示意图位：红黑斜线指引条与硬边几何箭头块",
-   "items": [
+  "v": 1,
+  "id": "S086",
+  "enName": "Constructivism",
+  "definition": "以朱红、墨黑与旧米白三色斜向切块构成的构成主义宣传画，借强烈对角线势能与硬边几何块传达推进与行动感。",
+  "fitLimit": "需要柔和安抚情绪的母婴、睡眠或冥想类内容，锐利红黑斜切会带来紧绷压迫感。",
+  "whyItWorks": "人眼会对 25°–40° 的强斜线产生运动联想，红黑米三色极高明度差让构图在 0.3 秒内抓住注意力并指向右上角目标。",
+  "generalPromptZh": "构成主义硬边几何海报风格，微暖旧米白纸纹底，严格使用朱红与炭黑双色，一条倾角约 30 度的大斜率红色宽带从左下冲向右上，搭配平行红黑斜切线条与右上黑色几何圆点平衡重心，沿斜坡排布【主体剪影或标题文字】朝右上推进，强调【行动主题】，纯平涂硬边无渐变无投影。",
+  "generalPromptEn": "Constructivist geometric poster style, aged warm off-white paper background, strict two-ink palette of vermilion red and charcoal black, bold 30-degree diagonal red stripe surging from lower-left to upper-right with parallel red and black sharp bars, balanced by a solid black circle at top-right, portraying [SUBJECT_OR_HEADLINE] advancing uphill to express [ACTION_THEME], hard-edge flat shapes, zero gradients, no drop shadows.",
+  "fitTasks": [
+    "品牌宣言与阶段动员海报",
+    "行动号召型短视频片头",
+    "历史工业与设计流派科普",
+    "硬核策略发布会转场页"
+  ],
+  "howToMake": [
+    "底色选微暖旧米白 #EFE6D5 至 #F4ECDD，叠加 3%–5% 轻微纸纤维颗粒。",
+    "主色调只留朱红 #C93026 与炭黑 #121214，红面积占 35%–48%，黑占 18%–28%。",
+    "核心斜带倾角设在 25°–38°，从左下边缘贯穿至右上边缘，旁侧配 2–4 条等角平行细条。",
+    "在右上或斜带终点放置一个纯黑正圆或大字标题作为视觉收口，避免视线冲出画外。",
+    "所有边缘保持 0px 羽化硬切；动效时让斜条沿 30° 方向错峰 0.1–0.15s 快速推入定格。"
+  ],
+  "commonPitfalls": [
+    "擅自加入第四种亮色（如青蓝、明黄）或发光渐变，破坏经典三色构成纪律。",
+    "斜带角度过平（小于 15°）或过陡（大于 55°），削弱稳健上行的动势。",
+    "边缘带柔和阴影或模糊，失去构成主义硬朗的印刷刀切质感。",
+    "主体轮廓细节过碎，缩小后与红黑条块糊成一团。"
+  ],
+  "coreTraits": [
     {
-     "label": "构图骨架",
-     "value": "红黑米白斜向切分"
+      "label": "大斜率红带",
+      "text": "主红色宽斜带从左下直冲右上，构成全图最强的方向推力。"
     },
     {
-     "label": "视觉方向",
-     "value": "左上向右下推进"
+      "label": "三色硬边块",
+      "text": "严格锁定朱红、炭黑、米黄纸底三色，零渐变零柔和阴影。"
     },
     {
-     "label": "装饰克制",
-     "value": "硬边块面无柔影"
+      "label": "黑色几何锚",
+      "text": "右上黑圆与平行黑条咬合斜带，平衡画面斜倾后的失重感。"
+    },
+    {
+      "label": "剪影列队递进",
+      "text": "重复主体剪影沿斜坡等距上行，借尺度与位置强化推进节奏。"
     }
-   ]
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "号召专刊 · 086",
+      "title": "立刻行动，把计划落地",
+      "longTitle": "用斜向红黑米白硬切背景托起粗黑边标题块与大红数值块后哪怕标题加长也依然充满推进张力",
+      "lead": "斜切色带打破横平竖直的静态平衡，红黑强对比把读者目光沿斜线一路推向核心行动项。",
+      "stat": "NO.01",
+      "statLabel": "本周最高优先级事项",
+      "imageNote": "示意图位：红黑斜线指引条与硬边几何箭头块",
+      "items": [
+        {
+          "label": "构图骨架",
+          "value": "红黑米白斜向切分"
+        },
+        {
+          "label": "视觉方向",
+          "value": "左上向右下推进"
+        },
+        {
+          "label": "装饰克制",
+          "value": "硬边块面无柔影"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "constructivist-diag",
+        "name": "构成主义红黑斜构",
+        "hint": "斜向红黑底色强化前进方向，红竖边标题块配醒目红底编号，适合号召与宣言类画面。",
+        "order": [
+          {
+            "step": 1,
+            "label": "沿斜线先落黑底标题",
+            "x": 28.0,
+            "y": 28.0
+          },
+          {
+            "step": 2,
+            "label": "冲向右侧大红编号块",
+            "x": 78.0,
+            "y": 24.0
+          },
+          {
+            "step": 3,
+            "label": "顺读下方指引图框",
+            "x": 78.0,
+            "y": 50.0
+          },
+          {
+            "step": 4,
+            "label": "收在底部黑线三栏",
+            "x": 45.0,
+            "y": 82.0
+          }
+        ]
+      },
+      {
+        "id": "swiss-asym",
+        "name": "非对称瑞士网格",
+        "hint": "同样内容拉平为正交瑞士网格，秩序理性耐看，但少了斜向切分带来的紧迫推动感。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先看右上编号指标",
+            "x": 78.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "回读左侧粗体标题",
+            "x": 26.0,
+            "y": 30.0
+          },
+          {
+            "step": 3,
+            "label": "扫过中部示意图位",
+            "x": 74.0,
+            "y": 54.0
+          },
+          {
+            "step": 4,
+            "label": "核对底部水平三项",
+            "x": 40.0,
+            "y": 82.0
+          }
+        ]
+      }
+    ]
   },
-  "modes": [
-   {
-    "id": "constructivist-diag",
-    "name": "构成主义红黑斜构",
-    "hint": "斜向红黑底色强化前进方向，红竖边标题块配醒目红底编号，适合号召与宣言类画面。",
-    "order": [
-     {
-      "step": 1,
-      "label": "沿斜线先落黑底标题",
-      "x": 28.0,
-      "y": 28.0
-     },
-     {
-      "step": 2,
-      "label": "冲向右侧大红编号块",
-      "x": 78.0,
-      "y": 24.0
-     },
-     {
-      "step": 3,
-      "label": "顺读下方指引图框",
-      "x": 78.0,
-      "y": 50.0
-     },
-     {
-      "step": 4,
-      "label": "收在底部黑线三栏",
-      "x": 45.0,
-      "y": 82.0
-     }
-    ]
-   },
-   {
-    "id": "swiss-asym",
-    "name": "非对称瑞士网格",
-    "hint": "同样内容拉平为正交瑞士网格，秩序理性耐看，但少了斜向切分带来的紧迫推动感。",
-    "order": [
-     {
-      "step": 1,
-      "label": "先看右上编号指标",
-      "x": 78.0,
-      "y": 24.0
-     },
-     {
-      "step": 2,
-      "label": "回读左侧粗体标题",
-      "x": 26.0,
-      "y": 30.0
-     },
-     {
-      "step": 3,
-      "label": "扫过中部示意图位",
-      "x": 74.0,
-      "y": 54.0
-     },
-     {
-      "step": 4,
-      "label": "核对底部水平三项",
-      "x": 40.0,
-      "y": 82.0
-     }
-    ]
-   }
-  ]
- },
- "by": "p4w2-t02",
- "at": "2026-12-27T14:05:26",
- "sourceKey": "P-2b-2/S086"
+  "by": "p4w2-t02",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-2/S086"
 }

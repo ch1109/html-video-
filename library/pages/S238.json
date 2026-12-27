@@ -1,6 +1,47 @@
 {
   "v": 1,
   "id": "S238",
+  "enName": "Beat-Locked Radial Stamps",
+  "definition": "跟随清晰音乐拍点，每次重拍在画布预设方位干脆盖下一枚红叶或蓝色点阵几何印记，多拍累积填满八向对称花形，最后整体收束进双环框内成为完整徽章。",
+  "fitLimit": "无明确鼓点节拍的舒缓散文旁白或纯静默信息卡片，因为离开精确声画踩点后，逐枚落印会显得莫名其妙且节奏拖沓。",
+  "whyItWorks": "大脑天生痴迷“秩序逐渐被填满”的完形快感；把每一下鼓点变成肉眼可见的印章落墨，观众不仅听见了节奏，还亲眼看着空位一格格补齐并在最后一拍被双环框住，完成度与仪式感极强。",
+  "generalPromptZh": "以【活动或品牌徽章主题】设计节拍印章拼合视觉画面。干净浅暖纸白底面上，围绕画面正中八向径向对称网格，交替盖落着朱红与钴蓝双色【几何印记元素】，印记边缘带有细腻版画或油墨印章肌理，严丝合缝拼成饱满对称的八向花形，外围由一粗一细两道利落的【收束双圆环】稳稳框住成为完整徽章。构图均衡干脆、色彩饱和纯净，避免杂乱底纹、3D 金属浮雕与多余小字堆叠。",
+  "generalMotionZh": "以 4.0 秒八拍节奏为例：0.0–2.8 秒紧踩 7 个连续鼓点，每拍干脆盖下一枚红蓝印记（125% 压落至 100%），所有印记留存逐步填满八向空位；2.8–3.2 秒第 8 拍重音落下，花形整体轻缩 18% 并瞬间收束进双圆环外框；3.2–4.0 秒完整徽章稳稳定格。",
+  "generalPromptEn": "Beat-locked radial stamp emblem design for [EVENT_OR_BRAND_BADGE]. Centered on a clean warm off-white paper canvas, alternating vermilion and cobalt-blue [GEOMETRIC_STAMP_MOTIFS] with subtle ink-stamp print texture sit cleanly along an eight-way symmetrical radial grid, interlocking into a crisp floral badge framed by a bold-and-thin [ENCLOSING_DOUBLE_RING]. Balanced geometric minimalism, crisp flat print colors; avoid messy backgrounds, metallic 3D bevels, or cluttered tiny text.",
+  "fitTasks": [
+    "音乐节、Livehouse 演出与派对节奏预告片",
+    "文化市集、运动赛事与联名活动徽章揭晓",
+    "品牌 Logo 图形由基础元素踩点拼合演绎",
+    "播客与短视频频道高辨识度 4 秒片头"
+  ],
+  "howToMake": [
+    "在米白或浅纸色画布正中规划 8 等分径向网格（每隔 45° 一个槽位），准备 2 种互补形态与配色印记（如朱红叶形与钴蓝点阵块）。",
+    "导入带清晰鼓点的配乐并标出连续 7–8 个强拍时间码；在每个拍点触发对应槽位印记瞬间落印（缩放从 125% 在 0.08 秒内压至 100%）。",
+    "确保所有已落印记全程保留在画面中，形成视觉累积与对称补齐过程。",
+    "在第 8 拍或收尾重拍时，将拼合好的八向花形在 0.25 秒内整体缩至 82%，同步向外画出一粗一细红色双圆环外框，定格 1.0 秒收尾。"
+  ],
+  "commonPitfalls": [
+    "印记出现时间偏离鼓点哪怕 3–4 帧：整段声画踩点爽感瞬间崩塌。改为对照音频波形瞬态峰值逐帧对齐落印起点。",
+    "最后没有外环或边框收束：八枚印记拼完仍显得散落像背景花纹。改为在末尾一拍加入双环或方印外框，将图形锁死成完整徽章。"
+  ],
+  "coreTraits": [
+    {
+      "label": "落印死锁音乐重拍",
+      "text": "每一枚印记出现的帧都精确踩在鼓点或节拍瞬态上，盖落瞬间伴随干脆的微压回弹。"
+    },
+    {
+      "label": "全部印记留存累积",
+      "text": "前拍落下的印记绝不消失，随着节拍推进画面由稀疏逐步填满，构图密度层层递进。"
+    },
+    {
+      "label": "空位补齐八向对称",
+      "text": "红蓝两色不同形态印记交替补进预设径向空位，在最后一拍恰好拼成严密的八向花形。"
+    },
+    {
+      "label": "外环收束定型徽章",
+      "text": "花形拼完后整体轻缩并套入红色双圆环外框，从散落节奏印记瞬间升格为正式品牌徽章。"
+    }
+  ],
   "cases": [
     {
       "id": "demo",
@@ -19,5 +60,6 @@
     }
   ],
   "by": "measure_cuts",
-  "at": "2026-12-26T16:21:20"
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S238"
 }

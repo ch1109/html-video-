@@ -1,116 +1,158 @@
 {
- "v": 1,
- "id": "S240",
- "templateMeta": {
-  "slots": [
-   {
-    "key": "hero",
-    "label": "主角贴纸",
-    "effect": "内置 29 款带白边贴纸中择一作为全片主角。",
-    "example": "咖啡"
-   },
-   {
-    "key": "photo",
-    "label": "自传主角图",
-    "effect": "可选上传自定义图片替换默认贴纸主角。",
-    "example": ""
-   },
-   {
-    "key": "kicker",
-    "label": "栏目名",
-    "effect": "开场与落版圆点旁的短栏目签（最多 12 字）。",
-    "example": "小店算账"
-   },
-   {
-    "key": "line1",
-    "label": "标题第一行",
-    "effect": "支持 {价} 自动替换的开场大标题首行（最多 14 字）。",
-    "example": "一杯 {价} 元的咖啡"
-   },
-   {
-    "key": "line2",
-    "label": "标题第二行",
-    "effect": "开场大标题次行（最多 14 字）。",
-    "example": "老板能剩下几块？"
-   },
-   {
-    "key": "price",
-    "label": "总价（元）",
-    "effect": "硬币总数（6–60 整数，一枚硬币代表一元）。",
-    "example": "28"
-   },
-   {
-    "key": "n1",
-    "label": "第 1 项名称",
-    "effect": "拆解清单第 1 项名称（最多 8 字）。",
-    "example": "房租"
-   },
-   {
-    "key": "v1",
-    "label": "第 1 项金额",
-    "effect": "第 1 项占用硬币数（0–40）。",
-    "example": "7"
-   },
-   {
-    "key": "n2",
-    "label": "第 2 项名称",
-    "effect": "拆解清单第 2 项名称（最多 8 字）。",
-    "example": "人工"
-   },
-   {
-    "key": "v2",
-    "label": "第 2 项金额",
-    "effect": "第 2 项占用硬币数（0–40）。",
-    "example": "7"
-   },
-   {
-    "key": "n3",
-    "label": "第 3 项名称",
-    "effect": "拆解清单第 3 项名称（最多 8 字）。",
-    "example": "原料"
-   },
-   {
-    "key": "v3",
-    "label": "第 3 项金额",
-    "effect": "第 3 项占用硬币数（0–40）。",
-    "example": "6"
-   },
-   {
-    "key": "cups",
-    "label": "每天卖出数量",
-    "effect": "用于第 4 章乘算日剩与月合计的销量（1–2000）。",
-    "example": "100"
-   },
-   {
-    "key": "end",
-    "label": "结尾结论",
-    "effect": "拉远落版大字，支持 {价}、{剩} 自动替换（最多 28 字）。",
-    "example": "一杯 {价} 元，老板只剩 {剩} 元"
-   },
-   {
-    "key": "paper",
-    "label": "小票纸色",
-    "effect": "锯齿长小票纸底色（十六进制）。",
-    "example": "#f4ede0"
-   },
-   {
-    "key": "accent",
-    "label": "强调色",
-    "effect": "剩余金额、划线重点与进度条主强调色。",
-    "example": "#e4572e"
-   }
+  "v": 1,
+  "id": "S240",
+  "enName": "Sticker Receipt Breakdown",
+  "definition": "以一枚带粗白边的实体贴纸代表一个固定计量单位，镜头沿同一张长小票或纸面连续下移，看着贴纸被分项逐一花掉或划走，最后仅用强调色点亮剩下的几枚。",
+  "fitLimit": "动辄成千上万且无法归整为 10–50 个离散单位的宏观统计，因为贴纸超过 50 枚后个体会缩成密麻麻噪点，失去逐枚点算的直观力。",
+  "whyItWorks": "人们面对“扣除 78% 成本后只剩 22%”这类百分比往往无感，但当 20 枚粗白边硬币贴纸在眼前顺着一张小票被房租、原料、物流一枚枚拿走，最后只孤零零剩下 4 枚亮色硬币时，残酷或惊喜的落差瞬间直击直觉。",
+  "generalPromptZh": "以【预算、成分或时间拆解主题】设计贴纸小票可视化视觉画面。一张纵向延展的浅米色长小票铺于干净浅灰桌面，顶部带有细腻锯齿撕边与工整虚线分栏；多个【离散计量单位贴纸】均带有清晰粗白边与轻柔纸张阴影，按【分项扣除清单】逐栏整齐拍落，已被消耗的贴纸呈低饱和中性灰调，唯独小票最底端留下的少数【最终剩余贴纸】点亮为醒目高饱和强调色。数量清晰可数、排版工整有趣，避免杂乱涂鸦、虚假模糊数字与过密堆叠。",
+  "generalMotionZh": "以 5.5 秒账单拆解为例：0.0–0.8 秒顶部亮出全部单位贴纸总数；0.8–4.0 秒镜头沿同一张小票平稳下移，每经一个分项虚线栏即有对应数量的灰调贴纸干脆拍落（每枚带轻微落纸弹动）；4.0–5.5 秒抵达底部剩余栏，最后几枚贴纸亮起高饱和强调色稳稳定格。",
+  "generalPromptEn": "Playful tactile sticker-receipt breakdown infographic for [BUDGET_INGREDIENT_OR_TIME_TOPIC]. A long vertical warm off-white paper receipt with serrated top edge and crisp dashed dividers rests on a clean matte surface. Discrete countable [UNIT_STICKER_ICONS] with thick white die-cut borders and soft paper shadows are grouped row by row across [EXPENSE_OR_DEDUCTION_ROWS] in muted neutral gray, while only the few [REMAINING_UNIT_STICKERS] left at the bottom row glow in a bold vivid accent color. Exact countable quantities, clean editorial typography; avoid cluttered doodles, tiny unreadable text, or overcrowded piles.",
+  "fitTasks": [
+    "个人工资、产品定价与成本构成拆解科普",
+    "食品热量、含糖量或成分比例可视化对比",
+    "一天 24 小时或人生时间分配直观演示",
+    "消费避坑与账单复盘类短视频"
   ],
-  "locked": [
-   "固定 30 秒六段镜头时间表与 van Wijk 平滑缩放一镜到底运镜",
-   "深棕木桌背景、锯齿边长小票载体、底部四章进度条与结尾条码结构固定",
-   "剩余金额、占比、日收入与 30 天月合计全部自动计算（剩余大于 12 时落版不摆尾币）"
+  "howToMake": [
+    "将待拆解的总量折算为 10–36 个等值离散单位（如 20 枚硬币或 24 格时间贴纸），为每枚图形加上 4px 纯白外描边与轻微纸影。",
+    "铺设一张纵向拉长的浅米色小票纸（顶部带锯齿边与虚线分隔），按支出或消耗顺序自上而下排布 3–5 个分项栏目。",
+    "镜头沿小票匀速下移（不切镜），每经一栏即从顶部剩余队列中拨出对应数量的灰调贴纸整齐拍落在该栏内，数量必须精确可数。",
+    "行至小票最底端“实际剩余”栏时，仅将剩下的少数贴纸点亮为高饱和强调色（如亮橙或正红）并停顿 1.5 秒呈现核心反差。"
   ],
-  "deps": [
-   "DOM、CSS transform、SVG 动态模糊滤镜与内置 29 张贴纸 assets/*.webp",
-   "内置 Archivo 与 Noto Sans SC 字体及离线音频 assets/music.ogg，零外链依赖；支持 16:9/9:16"
+  "commonPitfalls": [
+    "贴纸数量只是随便画几枚示意、加起来和总数对不上：细心观众一数就穿帮，信任感归零。改为严格按真实比例核算每栏贴纸枚数，做到加总 100% 吻合。",
+    "每个支出项都用五颜六色高亮：结尾的“剩余部分”完全跳不出来。改为把所有被消耗项统一压成灰白或低饱和色，把唯一的鲜明强调色留给最终剩余。"
   ],
-  "outputNote": "固定 30 秒。本模板共有 42 个参数，此处精选前 16 个核心槽位；其余 26 项（第 4–5 项明细、各贴纸、划线字、章名、货币与落款等）在调参面板仍可完整调整。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T01:36:48"
+  "coreTraits": [
+    {
+      "label": "一物一单位严格对账",
+      "text": "每一枚硬币、方糖或时间块贴纸精准代表 1 个单位，开场总数、各分项扣减与末尾剩余严丝合缝。"
+    },
+    {
+      "label": "粗白边贴纸拍落有重感",
+      "text": "贴纸自带 3–5px 粗白边与轻柔纸张阴影，按项拍落或剥离时带有手工拼贴的扎实触感。"
+    },
+    {
+      "label": "沿同一张纸连续不切",
+      "text": "镜头始终沿着同一张竖向小票或浅色账单纸向下滚动推演，绝不硬切打断消耗账目。"
+    },
+    {
+      "label": "唯独剩余部分上强调色",
+      "text": "前面被花掉、扣掉的单位统一保持低饱和中性色，只有最后留下的几枚亮起鲜明强调色，直观刺中核心结论。"
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "hero",
+        "label": "主角贴纸",
+        "effect": "内置 29 款带白边贴纸中择一作为全片主角。",
+        "example": "咖啡"
+      },
+      {
+        "key": "photo",
+        "label": "自传主角图",
+        "effect": "可选上传自定义图片替换默认贴纸主角。",
+        "example": ""
+      },
+      {
+        "key": "kicker",
+        "label": "栏目名",
+        "effect": "开场与落版圆点旁的短栏目签（最多 12 字）。",
+        "example": "小店算账"
+      },
+      {
+        "key": "line1",
+        "label": "标题第一行",
+        "effect": "支持 {价} 自动替换的开场大标题首行（最多 14 字）。",
+        "example": "一杯 {价} 元的咖啡"
+      },
+      {
+        "key": "line2",
+        "label": "标题第二行",
+        "effect": "开场大标题次行（最多 14 字）。",
+        "example": "老板能剩下几块？"
+      },
+      {
+        "key": "price",
+        "label": "总价（元）",
+        "effect": "硬币总数（6–60 整数，一枚硬币代表一元）。",
+        "example": "28"
+      },
+      {
+        "key": "n1",
+        "label": "第 1 项名称",
+        "effect": "拆解清单第 1 项名称（最多 8 字）。",
+        "example": "房租"
+      },
+      {
+        "key": "v1",
+        "label": "第 1 项金额",
+        "effect": "第 1 项占用硬币数（0–40）。",
+        "example": "7"
+      },
+      {
+        "key": "n2",
+        "label": "第 2 项名称",
+        "effect": "拆解清单第 2 项名称（最多 8 字）。",
+        "example": "人工"
+      },
+      {
+        "key": "v2",
+        "label": "第 2 项金额",
+        "effect": "第 2 项占用硬币数（0–40）。",
+        "example": "7"
+      },
+      {
+        "key": "n3",
+        "label": "第 3 项名称",
+        "effect": "拆解清单第 3 项名称（最多 8 字）。",
+        "example": "原料"
+      },
+      {
+        "key": "v3",
+        "label": "第 3 项金额",
+        "effect": "第 3 项占用硬币数（0–40）。",
+        "example": "6"
+      },
+      {
+        "key": "cups",
+        "label": "每天卖出数量",
+        "effect": "用于第 4 章乘算日剩与月合计的销量（1–2000）。",
+        "example": "100"
+      },
+      {
+        "key": "end",
+        "label": "结尾结论",
+        "effect": "拉远落版大字，支持 {价}、{剩} 自动替换（最多 28 字）。",
+        "example": "一杯 {价} 元，老板只剩 {剩} 元"
+      },
+      {
+        "key": "paper",
+        "label": "小票纸色",
+        "effect": "锯齿长小票纸底色（十六进制）。",
+        "example": "#f4ede0"
+      },
+      {
+        "key": "accent",
+        "label": "强调色",
+        "effect": "剩余金额、划线重点与进度条主强调色。",
+        "example": "#e4572e"
+      }
+    ],
+    "locked": [
+      "固定 30 秒六段镜头时间表与 van Wijk 平滑缩放一镜到底运镜",
+      "深棕木桌背景、锯齿边长小票载体、底部四章进度条与结尾条码结构固定",
+      "剩余金额、占比、日收入与 30 天月合计全部自动计算（剩余大于 12 时落版不摆尾币）"
+    ],
+    "deps": [
+      "DOM、CSS transform、SVG 动态模糊滤镜与内置 29 张贴纸 assets/*.webp",
+      "内置 Archivo 与 Noto Sans SC 字体及离线音频 assets/music.ogg，零外链依赖；支持 16:9/9:16"
+    ],
+    "outputNote": "固定 30 秒。本模板共有 42 个参数，此处精选前 16 个核心槽位；其余 26 项（第 4–5 项明细、各贴纸、划线字、章名、货币与落款等）在调参面板仍可完整调整。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S240"
 }

@@ -1,29 +1,71 @@
 {
- "v": 1,
- "id": "S190",
- "gradeNotes": {
-  "summary": "以细白竖线将同机位肖像切分为暗房试条与冷银成品两部分，直观看清色调冷暖与反差拉开的差别。",
-  "checks": [
-   {
-    "zone": "skin",
-    "label": "人物肤色与右肩过渡",
-    "before": "整张脸与肩颈呈自然中性暖肤色。",
-    "after": "白线左侧右肩与背景发灰偏暖褐试条，白线右侧整张脸转为高反差冷银黑白。"
-   },
-   {
-    "zone": "shadow",
-    "label": "灰棚背景暗部",
-    "before": "背景灰度平滑均匀。",
-    "after": "左半灰雾偏浅褐，右半压成深邃冷黑背景。"
-   },
-   {
-    "zone": "highlight",
-    "label": "额头与鼻梁高光",
-    "before": "高光过渡较温和。",
-    "after": "右半高光显著提亮，明暗切面利落。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T01:36:45"
+  "v": 1,
+  "id": "S190",
+  "enName": "Darkroom Color Bleed",
+  "definition": "整幅画面先以暗红单色暗房胶片质感呈现，随后真实色彩从唯一关键物件上率先渗出，再以不规则水墨晕染边缘逐步染回整座空间。",
+  "fitLimit": "追求高亮度清透科技感的产品功能演示，因为暗房单色底调与胶片颗粒会让界面和硬件显得陈旧昏暗。",
+  "whyItWorks": "暗房红光单色天然带有“尘封档案”“待显影记忆”的心理预设；当色彩从一只关键物件上像显影液浸润般缓缓渗开时，观众视线被死死锚定在起点物件上，并切身感受到过去被重新唤醒的情感温度。",
+  "generalPromptZh": "以【怀旧场景】与【核心叙事物件】创作分色暗房显影视觉画面。整体空间笼罩在深暗红单色暗房胶片色调中，细腻胶片颗粒与柔和暗角覆盖四周；唯有画面视觉中心处的【关键显色物件】率先透出真实细腻的原色，并正以不规则显影液晕染般的柔和边缘向外缓慢浸润【周围环境元素】。单色与彩色区域严格像素对齐，光影层次沉稳克制，避免霓虹过饱和色、生硬圆形切边与塑料磨皮感。",
+  "generalMotionZh": "以 4.5 秒显影过程为例：0.0–0.8 秒全屏保持暗红单色静谧停顿；0.8–1.8 秒真实原色率先在核心物件表面渗出饱和；1.8–3.8 秒色彩沿着不规则水渍般边缘向外漫延，逐一染回背景墙面与器物；3.8–4.5 秒全彩复古胶片质感伴随细微颗粒稳定停格。",
+  "generalPromptEn": "Darkroom color-bleed film frame depicting [NOSTALGIC_SCENE] centered on [KEY_NARRATIVE_OBJECT]. The environment is bathed in deep crimson monochrome darkroom toning with subtle 35mm film grain and gentle corner vignetting, while true natural color emerges first from [FOCAL_OBJECT] and spreads outward with organic uneven developer-bleed edges into [SURROUNDING_ELEMENTS]. Monochrome and color layers stay pixel-aligned with restrained vintage film tones; avoid harsh circular masks, neon oversaturation, or glossy plastic textures.",
+  "fitTasks": [
+    "老照片修复故事与家族记忆纪录片",
+    "复古品牌历史回溯与经典单品焕新短片",
+    "悬疑剧情片记忆苏醒与线索点亮转场",
+    "独立音乐 MV 情绪由压抑转向释怀段落"
+  ],
+  "howToMake": [
+    "准备同一镜头的全彩版本与暗红单色版本（压低饱和度至 0，暗部偏深酒红 #2A0808、高光偏暗红 #8C2323），确保上下两层逐帧精确对齐。",
+    "先用精细抠像遮罩仅露出关键物件的全彩层，0.8 秒内将物件本身的不透明度从 0% 推至 100%，建立第一焦点。",
+    "叠加一层噪点位移贴图（Fractal Noise 对比度 220–300）驱动的亮度遮罩，让全彩层以不规则药水晕染边缘从物件向外扩散，2.0–2.8 秒内染满墙面与环境。",
+    "在最顶层保留 12%–18% 强度的细微 35mm 胶片颗粒与 15% 柔和暗角，保证显色前后质感连续。"
+  ],
+  "commonPitfalls": [
+    "用标准圆形缩放遮罩做显色：边缘圆滑生硬像廉价 PPT 擦除。改为用高对比动态噪点或真实墨水晕染素材作为轨道遮罩。",
+    "一恢复全彩就把色彩调得过于鲜艳刺眼：与暗房基调彻底割裂。改为全彩层保持低饱和复古胶片色调（饱和度约 80%–90%），保留暗部厚度。"
+  ],
+  "coreTraits": [
+    {
+      "label": "单色与彩色像素对齐",
+      "text": "底层暗红单色照与上层全彩实拍严格同帧重合，显色过程绝不发生画面抖动或错位。"
+    },
+    {
+      "label": "关键物件率先觉醒",
+      "text": "真实原色总从最具叙事象征的单一物品（如提包、信封、衣领）表面最先渗出。"
+    },
+    {
+      "label": "有机不规则扩散边",
+      "text": "色彩向外蔓延时带着药水浸润般的粗糙羽化边缘，而非生硬的圆形或直线擦除。"
+    },
+    {
+      "label": "暗房颗粒与暗角常驻",
+      "text": "即便整幅画面恢复真实色彩，细腻胶片颗粒与柔和四角暗角依然保留以统一年代气质。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "以细白竖线将同机位肖像切分为暗房试条与冷银成品两部分，直观看清色调冷暖与反差拉开的差别。",
+    "checks": [
+      {
+        "zone": "skin",
+        "label": "人物肤色与右肩过渡",
+        "before": "整张脸与肩颈呈自然中性暖肤色。",
+        "after": "白线左侧右肩与背景发灰偏暖褐试条，白线右侧整张脸转为高反差冷银黑白。"
+      },
+      {
+        "zone": "shadow",
+        "label": "灰棚背景暗部",
+        "before": "背景灰度平滑均匀。",
+        "after": "左半灰雾偏浅褐，右半压成深邃冷黑背景。"
+      },
+      {
+        "zone": "highlight",
+        "label": "额头与鼻梁高光",
+        "before": "高光过渡较温和。",
+        "after": "右半高光显著提亮，明暗切面利落。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S190"
 }

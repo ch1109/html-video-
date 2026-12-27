@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S024",
- "definition": "以 160×90 级别低分辨率硬边放大呈现的横版格斗街机画面，橙黄晚霞配紫色地面，顶部压对称血条与 VS，双方蓝红分明，出拳极快收拳较慢并伴随黄色爆星。",
- "fitLimit": "不适合严肃新闻、真实暴力题材或需要细腻产品材质展示的评测，低分辨率像素块和游戏对战形式会消解事实严谨度并引发不当联想。",
- "whyItWorks": "蓄势、出拳、回收的时间分配高度不对称，瞬间伸出再慢收让一击显得干脆有力；顶部血条把胜负差距直接转成可见长度变化，蓝红对立配色让人不用看字就能分清双方阵营。",
- "generalPromptZh": "16 位横版街机格斗画面，按低分辨率像素绘成后硬边整数放大，锯齿边缘锐利无抗锯齿模糊。背景为【黄昏或对战背景场景】，橙黄晚霞渐变天空下铺出紫色石砖水平地面；地面线两侧左右对称站立【左右对峙的两个角色】，分别以亮蓝与正红服装区分阵营并带有少量明暗像素面。画面顶端贴边排布【顶部血条与对照标记】，命中瞬间弹出亮黄色锯齿爆星与带深色粗描边的【命中提示短字】。不要柔化滤镜、不要写实光影渐变、不要现代细字体。",
- "generalMotionZh": "以每 2.0 秒一回合为例：0.0–0.35 秒双方沿地面线原地待机轻晃，背景远景建筑极慢左移；0.35–0.45 秒左侧角色突然向前冲步并快速出拳（约 0.15 秒命中），身形前倾；0.40–0.58 秒命中点炸出黄色爆星和连击短字，同时右侧顶部血条即时扣减一段；0.53–1.00 秒出拳手臂慢速收回（约 0.25 秒）退回原位，进入下一回合。",
- "generalPromptEn": "16-bit side-view arcade fighting game scene rendered at low resolution with crisp nearest-neighbor upscaling and hard pixel edges without anti-aliasing blur. Set against [SIDE_VIEW_BATTLE_STAGE] featuring an orange-to-yellow sunset gradient sky and a purple brick horizontal floor. Place [OPPOSING_FIGHTER_PAIR] standing symmetrically left and right along the ground line, clearly separated by bright blue versus solid red outfits with minimal pixel shading planes. Display [HUD_HEALTH_BARS_AND_VS] along the top edge, and pop a bright yellow jagged hit burst with bold dark-outlined pixel typography reading [IMPACT_CALLOUT_TEXT] at impact. No soft blur filters, no photorealistic gradients, and no thin modern fonts.",
- "fitTasks": [
-  "两款产品或方案的趣味对比测评",
-  "观点辩论、挑战赛与回合制 PK 段落",
-  "游戏盘点与复古主题栏目包装",
-  "品牌轻量趣味对战宣传片"
- ],
- "howToMake": [
-  "按 160×90 或 320×180 小画布绘制角色与场景，导出时采用邻近硬边放大，关掉平滑插值。",
-  "天空用橙黄暖色竖向渐变，地面用暗紫色块压底，两位角色固定蓝对红配色，亮黄只留给命中爆星。",
-  "画面顶端居中放置 VS，两侧延展等长对称血条；底部留出干净地面线让双方脚底对齐。",
-  "动作节奏拉开反差：出拳压缩在 0.15 秒内，命中同帧再弹爆星并扣血，收拳放慢到 0.25 秒以上。"
- ],
- "commonPitfalls": [
-  "出拳与收拳速度一样均匀，动作发绵没力气。改为出拳 0.15 秒骤出、命中停半拍、收拳 0.25 秒慢回。",
-  "血条在拳头碰到对方之前就开始减少，显得假打。改为严格绑定命中帧同步扣血。",
-  "双方服装颜色过于接近或与背景撞色，混战时分不清谁是谁。改为蓝对红冷暖对比并压暗远景楼群。",
-  "爆星和提示文字常驻画面不消失，遮挡角色动作。改为命中瞬间闪现 0.2 秒后收掉。"
- ],
- "coreTraits": [
-  {
-   "label": "硬边像素块",
-   "text": "人物与建筑由清晰可见的中等像素方格构成，带有少量明暗块面，边缘锐利不发虚。"
-  },
-  {
-   "label": "对称血条擂台",
-   "text": "两名角色沿地面线左右相对站立，顶端居中压着对称双侧血条和 VS 标记。"
-  },
-  {
-   "label": "亮黄爆星提示",
-   "text": "仅在命中瞬间亮起黄色爆星与深色粗描边短字，平时画面保持橙紫蓝红清晰对照。"
-  },
-  {
-   "label": "快出慢收节奏",
-   "text": "待机轻晃，出拳极快到位，收拳与退步明显更慢，一击的力量感来自时间差。"
-  }
- ],
- "sourceKey": "P-2a/S024",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "v": 1,
+  "id": "S024",
+  "enName": "16-Bit Arcade Pixel",
+  "definition": "以 160×90 级别低分辨率硬边放大呈现的横版格斗街机画面，橙黄晚霞配紫色地面，顶部压对称血条与 VS，双方蓝红分明，出拳极快收拳较慢并伴随黄色爆星。",
+  "fitLimit": "不适合严肃新闻、真实暴力题材或需要细腻产品材质展示的评测，低分辨率像素块和游戏对战形式会消解事实严谨度并引发不当联想。",
+  "whyItWorks": "蓄势、出拳、回收的时间分配高度不对称，瞬间伸出再慢收让一击显得干脆有力；顶部血条把胜负差距直接转成可见长度变化，蓝红对立配色让人不用看字就能分清双方阵营。",
+  "generalPromptZh": "16 位横版街机格斗画面，按低分辨率像素绘成后硬边整数放大，锯齿边缘锐利无抗锯齿模糊。背景为【黄昏或对战背景场景】，橙黄晚霞渐变天空下铺出紫色石砖水平地面；地面线两侧左右对称站立【左右对峙的两个角色】，分别以亮蓝与正红服装区分阵营并带有少量明暗像素面。画面顶端贴边排布【顶部血条与对照标记】，命中瞬间弹出亮黄色锯齿爆星与带深色粗描边的【命中提示短字】。不要柔化滤镜、不要写实光影渐变、不要现代细字体。",
+  "generalMotionZh": "以每 2.0 秒一回合为例：0.0–0.35 秒双方沿地面线原地待机轻晃，背景远景建筑极慢左移；0.35–0.45 秒左侧角色突然向前冲步并快速出拳（约 0.15 秒命中），身形前倾；0.40–0.58 秒命中点炸出黄色爆星和连击短字，同时右侧顶部血条即时扣减一段；0.53–1.00 秒出拳手臂慢速收回（约 0.25 秒）退回原位，进入下一回合。",
+  "generalPromptEn": "16-bit side-view arcade fighting game scene rendered at low resolution with crisp nearest-neighbor upscaling and hard pixel edges without anti-aliasing blur. Set against [SIDE_VIEW_BATTLE_STAGE] featuring an orange-to-yellow sunset gradient sky and a purple brick horizontal floor. Place [OPPOSING_FIGHTER_PAIR] standing symmetrically left and right along the ground line, clearly separated by bright blue versus solid red outfits with minimal pixel shading planes. Display [HUD_HEALTH_BARS_AND_VS] along the top edge, and pop a bright yellow jagged hit burst with bold dark-outlined pixel typography reading [IMPACT_CALLOUT_TEXT] at impact. No soft blur filters, no photorealistic gradients, and no thin modern fonts.",
+  "fitTasks": [
+    "两款产品或方案的趣味对比测评",
+    "观点辩论、挑战赛与回合制 PK 段落",
+    "游戏盘点与复古主题栏目包装",
+    "品牌轻量趣味对战宣传片"
+  ],
+  "howToMake": [
+    "按 160×90 或 320×180 小画布绘制角色与场景，导出时采用邻近硬边放大，关掉平滑插值。",
+    "天空用橙黄暖色竖向渐变，地面用暗紫色块压底，两位角色固定蓝对红配色，亮黄只留给命中爆星。",
+    "画面顶端居中放置 VS，两侧延展等长对称血条；底部留出干净地面线让双方脚底对齐。",
+    "动作节奏拉开反差：出拳压缩在 0.15 秒内，命中同帧再弹爆星并扣血，收拳放慢到 0.25 秒以上。"
+  ],
+  "commonPitfalls": [
+    "出拳与收拳速度一样均匀，动作发绵没力气。改为出拳 0.15 秒骤出、命中停半拍、收拳 0.25 秒慢回。",
+    "血条在拳头碰到对方之前就开始减少，显得假打。改为严格绑定命中帧同步扣血。",
+    "双方服装颜色过于接近或与背景撞色，混战时分不清谁是谁。改为蓝对红冷暖对比并压暗远景楼群。",
+    "爆星和提示文字常驻画面不消失，遮挡角色动作。改为命中瞬间闪现 0.2 秒后收掉。"
+  ],
+  "coreTraits": [
+    {
+      "label": "硬边像素块",
+      "text": "人物与建筑由清晰可见的中等像素方格构成，带有少量明暗块面，边缘锐利不发虚。"
+    },
+    {
+      "label": "对称血条擂台",
+      "text": "两名角色沿地面线左右相对站立，顶端居中压着对称双侧血条和 VS 标记。"
+    },
+    {
+      "label": "亮黄爆星提示",
+      "text": "仅在命中瞬间亮起黄色爆星与深色粗描边短字，平时画面保持橙紫蓝红清晰对照。"
+    },
+    {
+      "label": "快出慢收节奏",
+      "text": "待机轻晃，出拳极快到位，收拳与退步明显更慢，一击的力量感来自时间差。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S024"
 }

@@ -1,56 +1,98 @@
 {
- "v": 1,
- "id": "S231",
- "templateMeta": {
-  "slots": [
-   {
-    "key": "from",
-    "label": "前一张画面",
-    "effect": "章标题卡出现前垫在底层的上一章画面，留空使用默认示例图。",
-    "example": "library/media/N169/example-b325e6ed.webp"
-   },
-   {
-    "key": "to",
-    "label": "后一张画面",
-    "effect": "色面门户开启后完整露出的下一章画面。",
-    "example": "library/media/N058/example-4ca65ea2.webp"
-   },
-   {
-    "key": "chapterNo",
-    "label": "章节序号",
-    "effect": "左侧标题卡与色面门户内显示的章节编号（最多 10 字）。",
-    "example": "第二章"
-   },
-   {
-    "key": "chapterTitle",
-    "label": "章节标题",
-    "effect": "章标题卡与全屏门户定格时显示的章名（最多 10 字）。",
-    "example": "海与光"
-   },
-   {
-    "key": "accentColor",
-    "label": "门户圆色",
-    "effect": "右侧呼吸小圆点与扩满全屏后门户底色（十六进制）。",
-    "example": "#C8503F"
-   },
-   {
-    "key": "seconds",
-    "label": "扩圆时长（秒）",
-    "effect": "圆点从静止呼吸扩张至盖满全屏的时长（0.5–2.0 秒，步长 0.05）。",
-    "example": "0.95"
-   }
+  "v": 1,
+  "id": "S231",
+  "enName": "Chapter Portal Dot",
+  "definition": "每章标题旁固定位置设有一枚预示下一章主色的小圆点，换章时圆点从原位急速膨胀如门户吞没全屏，随即自然浮现下一章的新底色、标题与新的预告圆点。",
+  "fitLimit": "需要密集叠放实拍画面与复杂景深镜头拼接的电影感短片，因为纯色圆点扩张属于强平面设计语法，会瞬间拉回平面图表感。",
+  "whyItWorks": "把章节转场机关提前藏在当前页标题旁的一枚彩色小圆点里，既在静止时充当精致的视觉点缀，又在膨胀覆盖全屏时赋予颜色切换清晰的物理来源，让系列课程的每一章衔接都像翻开精心装帧的彩色章节页。",
+  "generalPromptZh": "以【系列课程或章节主题】设计章节门户转场画面。纯净利落的【当前章底色】铺满画布，简洁醒目的【章节序号与大标题】稳居视觉重心；紧挨标题固定位置的一枚【下一章主色圆点】正作为门户迅速向外平滑扩张，露出即将接管全屏的饱满新色面与隐约浮现的【下一章标题预告】。极简现代平面排版、边缘刀切般锐利，避免多余渐变光晕、杂乱装饰图形与过小字体。",
+  "generalMotionZh": "以 3.5 秒单次切章为例：0.0–1.2 秒当前章标题与旁侧预告小圆点静置可读；1.2–1.85 秒小圆点从自身圆心加速膨胀覆盖全屏，无缝变为下一章底色；1.85–2.25 秒新章节标题与下一枚新色圆点轻巧浮现；2.25–3.5 秒稳稳定格。",
+  "generalPromptEn": "Minimalist flat graphic chapter-portal transition frame for [SERIES_OR_COURSE_THEME]. Against a crisp solid [CURRENT_CHAPTER_BG_COLOR] canvas displaying a clean bold [CHAPTER_NUMBER_AND_TITLE], the small accent dot anchored beside the title in [NEXT_CHAPTER_COLOR] expands rapidly outward from its exact origin like a portal sweeping across the screen to introduce [NEXT_CHAPTER_TITLE_PREVIEW]. Razor-sharp geometric edges, modern Swiss-inspired typography; avoid gradients, glow effects, or decorative clutter.",
+  "fitTasks": [
+    "多章节系列教程与在线课程片头分隔卡",
+    "播客视频化与长知识科普的大纲转场",
+    "品牌手册与产品多亮点分段发布会视频",
+    "极简扁平风信息图与年度报告章节页"
   ],
-  "locked": [
-   "固定 4.0 秒总时长与三段节奏（0.95s 开始扩圆、定格 0.52s 后门户开启露后场）",
-   "左侧文字、右侧圆点（水平 72%、垂直 50%）的章标题卡坐标与呼吸频率固定",
-   "纯平色面门户直接换章，不使用半透明叠化"
+  "howToMake": [
+    "为系列内容规划 3–5 组高对比且协调的章节纯色底板（如深海军蓝、暖陶红、鼠尾草绿、米白），保证每章底色与文字对比度≥7:1。",
+    "在每章主标题右侧或左上角同一固定位置放置一枚直径 24–36px 的实心圆点，将其颜色设为下一章的背景色。",
+    "换章时（时长 0.55–0.7 秒），以圆点自身中心为锚点，用指数加速曲线（ease-in-out）把缩放从 100% 推至 6000% 以上直至完全盖满四角。",
+    "底色覆盖超过 85% 的瞬间淡出旧标题，紧接着用 0.3 秒向上轻移淡入下一章标题与指向再下一章的新色圆点。"
   ],
-  "deps": [
-   "Canvas 2D 渲染，依赖库内 S231 时间轴 effect",
-   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  "commonPitfalls": [
+    "扩张圆点变成跟下一章底色无关的随机颜色，盖满后又闪一下换底色：出现明显跳帧断层。改为严格令圆点色 = 下一章背景色。",
+    "圆点从画面正中突然蹦出来而不是从标题旁原位放大：失去“门户开启”的巧思。改为锁定锚点在圆点原始坐标直接扩张。"
   ],
-  "outputNote": "固定 4.0 秒，共 6 个槽位已全部列出。chapterNo 与 chapterTitle 各最多 10 字，门户圆色建议选与白字反差清晰的深暖或深冷色；适合多章节串联与分幕标题。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T12:46:25"
+  "coreTraits": [
+    {
+      "label": "圆点锚定固定位置",
+      "text": "每一章都在标题旁同一相对坐标摆放一枚小圆点，养成观众识别“章节开关”的肌肉记忆。"
+    },
+    {
+      "label": "圆点预告下章底色",
+      "text": "当前页小圆点的填充色正是下一章的全屏底色，视觉线索无缝衔接绝不突兀。"
+    },
+    {
+      "label": "原位起爆覆盖全屏",
+      "text": "扩张动画严格以小圆点自身圆心为起点向外加速撑满整张画布，而非凭空从屏幕正中弹出。"
+    },
+    {
+      "label": "标题顺序清爽利落",
+      "text": "底色铺满瞬间，上一章文字退出，下一章序号、主标题与新圆点按节奏清晰显现。"
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "from",
+        "label": "前一张画面",
+        "effect": "章标题卡出现前垫在底层的上一章画面，留空使用默认示例图。",
+        "example": "library/media/N169/example-b325e6ed.webp"
+      },
+      {
+        "key": "to",
+        "label": "后一张画面",
+        "effect": "色面门户开启后完整露出的下一章画面。",
+        "example": "library/media/N058/example-4ca65ea2.webp"
+      },
+      {
+        "key": "chapterNo",
+        "label": "章节序号",
+        "effect": "左侧标题卡与色面门户内显示的章节编号（最多 10 字）。",
+        "example": "第二章"
+      },
+      {
+        "key": "chapterTitle",
+        "label": "章节标题",
+        "effect": "章标题卡与全屏门户定格时显示的章名（最多 10 字）。",
+        "example": "海与光"
+      },
+      {
+        "key": "accentColor",
+        "label": "门户圆色",
+        "effect": "右侧呼吸小圆点与扩满全屏后门户底色（十六进制）。",
+        "example": "#C8503F"
+      },
+      {
+        "key": "seconds",
+        "label": "扩圆时长（秒）",
+        "effect": "圆点从静止呼吸扩张至盖满全屏的时长（0.5–2.0 秒，步长 0.05）。",
+        "example": "0.95"
+      }
+    ],
+    "locked": [
+      "固定 4.0 秒总时长与三段节奏（0.95s 开始扩圆、定格 0.52s 后门户开启露后场）",
+      "左侧文字、右侧圆点（水平 72%、垂直 50%）的章标题卡坐标与呼吸频率固定",
+      "纯平色面门户直接换章，不使用半透明叠化"
+    ],
+    "deps": [
+      "Canvas 2D 渲染，依赖库内 S231 时间轴 effect",
+      "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+    ],
+    "outputNote": "固定 4.0 秒，共 6 个槽位已全部列出。chapterNo 与 chapterTitle 各最多 10 字，门户圆色建议选与白字反差清晰的深暖或深冷色；适合多章节串联与分幕标题。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S231"
 }

@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S047",
- "definition": "将祥云、波浪、山石等传统东方纹样几何化简化后，配以高饱和的正红、青绿、石青和金色硬边平涂，轮廓和粗字叠加两到三层不同色描边，构图饱满热闹、无渐变光影。",
- "fitLimit": "不适合医疗科普、哀悼纪念等严肃庄重题材，也不适合承载大段说明文字，因为高饱和正红青绿与满版几何纹样会把阅读注意力切碎并带出强烈喜庆气氛。",
- "whyItWorks": "大面积正红与青绿互为强冷暖对比，配合金白多层描边能瞬间将视觉焦点顶到最前；把传统繁复纹样拆成规整螺旋弧与几何折面后，既保留鲜明文化识别度，又在现代屏幕与小尺寸画面中利落清晰。",
- "generalPromptZh": "饱满平涂的国潮几何插画，以大面积【饱满主底色】（推荐正红）搭配青绿、石青与金色形成强烈冷暖对比。中央呈现【核心传统或品牌主体】，周围环绕高度几何化简化的传统祥云、同心弧线波浪纹与折面山石装饰；所有主体图形轮廓均叠加两到三层不同颜色的硬边描边（如金、白、深红）。全部采用纯粹色块平涂，构图对称饱满。不要柔和渐变光影、不要金属拟真反光、不要发灰暗沉咖啡色调、不要杂乱细碎的文字。",
- "generalMotionZh": "以 4.0 秒节拍循环为例：0.0–4.0 秒背景 24 条深浅交替的放射扇形条纹绕中心匀速旋转 30 度，首尾刚好无缝接回；中央圆牌与主主体随节拍每秒轻微胀缩约 5%；四角几何祥云沿水平方向缓慢轻飘；底边重复的方格花边保持匀速向右滚动，整体无停顿循环。",
- "generalPromptEn": "Bold flat-color modern Chinese guochao geometric illustration featuring a saturated [PRIMARY_BACKGROUND_COLOR] (traditionally vibrant red) contrasted sharply against teal, azurite blue, and warm gold. Center a stylized [CENTRAL_SUBJECT] framed by traditional clouds, concentric arc waves, and faceted angular rocks simplified into crisp geometric shapes. Wrap the focal subject contours in two to three layered solid outlines (such as gold, white, and deep crimson). Render everything with hard-edged solid fills and a full, balanced composition. No soft shading gradients, no realistic metallic reflections, no muddy brown or dull dark-red palettes, and no cluttered small text.",
- "fitTasks": [
-  "春节、国庆、中秋等节庆营销短片",
-  "餐饮、茶饮与潮牌门店活动海报动画",
-  "品牌联名与限量新品的醒目开场口号",
-  "传统文化年轻化传播的活动卡与转场"
- ],
- "howToMake": [
-  "先确立高饱和正红（#E8303A 与 #C5141F）作大面积底色，搭配青绿（#0FA7A0）、石青与明黄/金色（#FFD23F）拉开强冷暖对比。",
-  "把传统祥云、水波与山石全部拆解成同心圆弧、螺旋卷纹和硬边折面几何块，去掉写实细纹。",
-  "为主角或核心圆牌加上 2–3 层同心实色描边（例如金边、白边再包深红边），与热闹背景干净剥离。",
-  "全部色块坚持硬边纯色平涂，阴影只用偏折的实色错位影，禁用柔和渐变和发光特效。",
-  "若包含动效，让背景放射纹匀速慢转、主元素按鼓点微胀缩、边角花边连续平移，形成欢快循环。"
- ],
- "commonPitfalls": [
-  "把龙凤灯笼纹样一股脑全堆满屏幕，没有面积主次和落脚点；改法是留出占画面六到八成的核心主体或圆牌。",
-  "错用暗红、酒红或咖啡色做主底，喜庆明快感立刻消失；改法是拉高饱和度回到正红配青绿金。",
-  "叠加了拟真金属拉丝渐变和霓虹外发光，画面显得俗气凌乱；改法是删掉渐变和发光，回归硬边平涂与实色多层描边。",
-  "把核心文字做得太细太小，被背景放射条纹吞没；改法是改用特粗字体并套双层反差描边。"
- ],
- "coreTraits": [
-  {
-   "label": "正红青绿金强撞",
-   "text": "大面积饱满正红搭青绿、石青和亮金，冷暖对比强烈且明快醒目。"
-  },
-  {
-   "label": "纹样几何简化",
-   "text": "祥云、海浪、山石和卷毛均化作规整螺旋纹、同心弧线与硬边折面。"
-  },
-  {
-   "label": "多层实色描边",
-   "text": "核心主体或粗标题外围连续包裹两到三层不同颜色的清晰硬边轮廓。"
-  },
-  {
-   "label": "全幅平涂无渐变",
-   "text": "画面完全依靠硬边纯色块拼合，不含柔光过渡、写实纹理或金属高光。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S047"
+  "v": 1,
+  "id": "S047",
+  "enName": "Guochao Neo-Chinese",
+  "definition": "将祥云、波浪、山石等传统东方纹样几何化简化后，配以高饱和的正红、青绿、石青和金色硬边平涂，轮廓和粗字叠加两到三层不同色描边，构图饱满热闹、无渐变光影。",
+  "fitLimit": "不适合医疗科普、哀悼纪念等严肃庄重题材，也不适合承载大段说明文字，因为高饱和正红青绿与满版几何纹样会把阅读注意力切碎并带出强烈喜庆气氛。",
+  "whyItWorks": "大面积正红与青绿互为强冷暖对比，配合金白多层描边能瞬间将视觉焦点顶到最前；把传统繁复纹样拆成规整螺旋弧与几何折面后，既保留鲜明文化识别度，又在现代屏幕与小尺寸画面中利落清晰。",
+  "generalPromptZh": "饱满平涂的国潮几何插画，以大面积【饱满主底色】（推荐正红）搭配青绿、石青与金色形成强烈冷暖对比。中央呈现【核心传统或品牌主体】，周围环绕高度几何化简化的传统祥云、同心弧线波浪纹与折面山石装饰；所有主体图形轮廓均叠加两到三层不同颜色的硬边描边（如金、白、深红）。全部采用纯粹色块平涂，构图对称饱满。不要柔和渐变光影、不要金属拟真反光、不要发灰暗沉咖啡色调、不要杂乱细碎的文字。",
+  "generalMotionZh": "以 4.0 秒节拍循环为例：0.0–4.0 秒背景 24 条深浅交替的放射扇形条纹绕中心匀速旋转 30 度，首尾刚好无缝接回；中央圆牌与主主体随节拍每秒轻微胀缩约 5%；四角几何祥云沿水平方向缓慢轻飘；底边重复的方格花边保持匀速向右滚动，整体无停顿循环。",
+  "generalPromptEn": "Bold flat-color modern Chinese guochao geometric illustration featuring a saturated [PRIMARY_BACKGROUND_COLOR] (traditionally vibrant red) contrasted sharply against teal, azurite blue, and warm gold. Center a stylized [CENTRAL_SUBJECT] framed by traditional clouds, concentric arc waves, and faceted angular rocks simplified into crisp geometric shapes. Wrap the focal subject contours in two to three layered solid outlines (such as gold, white, and deep crimson). Render everything with hard-edged solid fills and a full, balanced composition. No soft shading gradients, no realistic metallic reflections, no muddy brown or dull dark-red palettes, and no cluttered small text.",
+  "fitTasks": [
+    "春节、国庆、中秋等节庆营销短片",
+    "餐饮、茶饮与潮牌门店活动海报动画",
+    "品牌联名与限量新品的醒目开场口号",
+    "传统文化年轻化传播的活动卡与转场"
+  ],
+  "howToMake": [
+    "先确立高饱和正红（#E8303A 与 #C5141F）作大面积底色，搭配青绿（#0FA7A0）、石青与明黄/金色（#FFD23F）拉开强冷暖对比。",
+    "把传统祥云、水波与山石全部拆解成同心圆弧、螺旋卷纹和硬边折面几何块，去掉写实细纹。",
+    "为主角或核心圆牌加上 2–3 层同心实色描边（例如金边、白边再包深红边），与热闹背景干净剥离。",
+    "全部色块坚持硬边纯色平涂，阴影只用偏折的实色错位影，禁用柔和渐变和发光特效。",
+    "若包含动效，让背景放射纹匀速慢转、主元素按鼓点微胀缩、边角花边连续平移，形成欢快循环。"
+  ],
+  "commonPitfalls": [
+    "把龙凤灯笼纹样一股脑全堆满屏幕，没有面积主次和落脚点；改法是留出占画面六到八成的核心主体或圆牌。",
+    "错用暗红、酒红或咖啡色做主底，喜庆明快感立刻消失；改法是拉高饱和度回到正红配青绿金。",
+    "叠加了拟真金属拉丝渐变和霓虹外发光，画面显得俗气凌乱；改法是删掉渐变和发光，回归硬边平涂与实色多层描边。",
+    "把核心文字做得太细太小，被背景放射条纹吞没；改法是改用特粗字体并套双层反差描边。"
+  ],
+  "coreTraits": [
+    {
+      "label": "正红青绿金强撞",
+      "text": "大面积饱满正红搭青绿、石青和亮金，冷暖对比强烈且明快醒目。"
+    },
+    {
+      "label": "纹样几何简化",
+      "text": "祥云、海浪、山石和卷毛均化作规整螺旋纹、同心弧线与硬边折面。"
+    },
+    {
+      "label": "多层实色描边",
+      "text": "核心主体或粗标题外围连续包裹两到三层不同颜色的清晰硬边轮廓。"
+    },
+    {
+      "label": "全幅平涂无渐变",
+      "text": "画面完全依靠硬边纯色块拼合，不含柔光过渡、写实纹理或金属高光。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S047"
 }

@@ -1,86 +1,87 @@
 {
- "v": 1,
- "id": "N085",
- "generalPromptZh": "请用“出发前后”的结构，记录【某项尝试或练习】带来的改变。开头和结尾必须严格复用同一地点、同一机位与同一摆放姿势；前后画面至少体现三处肉眼可见的具体变化（如物件形态、环境痕迹、手部细节）；中段只保留少数促成改变的【关键片段】，结尾不准用旁白说“我成长了”之类总结词。",
- "story": {
-  "topic": "学做手工木勺前后的双手与桌面",
-  "facts": [
-   {
-    "id": "before-desk",
-    "text": "固定俯拍工作台：桌板干净发亮，正中摆着一块未切割的浅色木方，一双没沾木屑的手按在两边"
-   },
-   {
-    "id": "carve-slip",
-    "text": "第一次削弧面时，手里的刻刀角度太陡，木方边沿啃出一道发白的毛刺缺口"
-   },
-   {
-    "id": "sand-dust",
-    "text": "后来换成细砂纸裹住木棒顺着木纹慢慢来回打磨，指节上粘了浅黄色的细木屑"
-   },
-   {
-    "id": "after-desk",
-    "text": "同一俯拍机位：桌面散着薄薄木屑和砂纸屑，正中摆着磨圆的手工木勺，同一双手带着浅痕稳稳托住勺柄"
-   }
-  ],
-  "versions": [
-   {
-    "id": "same-angle-diff",
-    "title": "同机位对照不喊口号",
-    "line": "开头结尾锁死同一个俯拍机位，靠桌面木屑、木方变木勺和手上的痕迹代替说教",
-    "beats": [
-     {
-      "fact": "before-desk",
-      "role": "定格出发前的同机位",
-      "say": "固定俯拍工作台：桌板干净发亮，正中摆着一块未切割的浅色木方，双手没沾木屑按在两边。"
-     },
-     {
-      "fact": "carve-slip",
-      "role": "只留一次关键受挫",
-      "say": "试着削出弧面时，刻刀角度太陡，木方边沿一下啃出一道发白的毛刺缺口。"
-     },
-     {
-      "fact": "sand-dust",
-      "role": "挑出促成改变的动作",
-      "say": "于是改用细砂纸裹住木棒，顺着木纹慢慢来回打磨，指节渐渐沾上浅黄色细木屑。"
-     },
-     {
-      "fact": "after-desk",
-      "role": "复刻同机位亮出变化",
-      "say": "切回开头同一俯拍机位：桌面散着木屑，正中是磨圆的木勺，同一双手带着浅痕稳稳托住勺柄。"
-     }
+  "v": 1,
+  "id": "N085",
+  "whyItWorks": "严格锁死同一地点、机位与动作，相当于控制了所有无关变量，逼迫人眼把注意力全部聚焦在三处以上的细微变化上；让观众自己“看出”成长，比旁白直说“我变了”真实得多。",
+  "generalPromptZh": "请用“出发前后”的结构，记录【某项尝试或练习】带来的改变。开头和结尾必须严格复用同一地点、同一机位与同一摆放姿势；前后画面至少体现三处肉眼可见的具体变化（如物件形态、环境痕迹、手部细节）；中段只保留少数促成改变的【关键片段】，结尾不准用旁白说“我成长了”之类总结词。",
+  "generalPromptEn": "Document the change brought by [ATTEMPT_OR_PRACTICE] using the \"before and after departure\" structure. Strictly reuse the exact same location, camera angle, and starting pose in the opening and closing shots. Show at least three visibly verifiable differences between before and after (such as object condition, environmental marks, or hand details). Keep only a few [KEY_MOMENTS] that drove the change in the middle, and forbid summary voiceover lines like \"I grew\" at the end.",
+  "story": {
+    "topic": "学做手工木勺前后的双手与桌面",
+    "facts": [
+      {
+        "id": "before-desk",
+        "text": "固定俯拍工作台：桌板干净发亮，正中摆着一块未切割的浅色木方，一双没沾木屑的手按在两边"
+      },
+      {
+        "id": "carve-slip",
+        "text": "第一次削弧面时，手里的刻刀角度太陡，木方边沿啃出一道发白的毛刺缺口"
+      },
+      {
+        "id": "sand-dust",
+        "text": "后来换成细砂纸裹住木棒顺着木纹慢慢来回打磨，指节上粘了浅黄色的细木屑"
+      },
+      {
+        "id": "after-desk",
+        "text": "同一俯拍机位：桌面散着薄薄木屑和砂纸屑，正中摆着磨圆的手工木勺，同一双手带着浅痕稳稳托住勺柄"
+      }
+    ],
+    "versions": [
+      {
+        "id": "same-angle-diff",
+        "title": "同机位对照不喊口号",
+        "line": "开头结尾锁死同一个俯拍机位，靠桌面木屑、木方变木勺和手上的痕迹代替说教",
+        "beats": [
+          {
+            "fact": "before-desk",
+            "role": "定格出发前的同机位",
+            "say": "固定俯拍工作台：桌板干净发亮，正中摆着一块未切割的浅色木方，双手没沾木屑按在两边。"
+          },
+          {
+            "fact": "carve-slip",
+            "role": "只留一次关键受挫",
+            "say": "试着削出弧面时，刻刀角度太陡，木方边沿一下啃出一道发白的毛刺缺口。"
+          },
+          {
+            "fact": "sand-dust",
+            "role": "挑出促成改变的动作",
+            "say": "于是改用细砂纸裹住木棒，顺着木纹慢慢来回打磨，指节渐渐沾上浅黄色细木屑。"
+          },
+          {
+            "fact": "after-desk",
+            "role": "复刻同机位亮出变化",
+            "say": "切回开头同一俯拍机位：桌面散着木屑，正中是磨圆的木勺，同一双手带着浅痕稳稳托住勺柄。"
+          }
+        ]
+      },
+      {
+        "id": "step-recap",
+        "title": "按做木勺过程平叙",
+        "line": "从拿木块到打磨成型很连贯，但中段切入没有突出同机位对照，变化的反差感弱了一些",
+        "beats": [
+          {
+            "fact": "before-desk",
+            "role": "说明开工前的材料",
+            "say": "开工前先准备好材料，干净发亮的工作台正中放着一块未切割的浅色木方，双手干干净净按在两侧。"
+          },
+          {
+            "fact": "carve-slip",
+            "role": "讲述削木遇到的问题",
+            "say": "开始削弧面时因为刻刀角度太陡，木方边沿啃出了一道发白的毛刺缺口。"
+          },
+          {
+            "fact": "sand-dust",
+            "role": "介绍后面的打磨步骤",
+            "say": "随后换细砂纸裹住木棒，顺着木纹慢慢来回打磨，指节上粘了不少浅黄色细木屑。"
+          },
+          {
+            "fact": "after-desk",
+            "role": "交代成品的最终样子",
+            "say": "磨圆后的手工木勺摆在散着木屑的桌面上，双手带着浅痕稳稳托住勺柄。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "step-recap",
-    "title": "按做木勺过程平叙",
-    "line": "从拿木块到打磨成型很连贯，但中段切入没有突出同机位对照，变化的反差感弱了一些",
-    "beats": [
-     {
-      "fact": "before-desk",
-      "role": "说明开工前的材料",
-      "say": "开工前先准备好材料，干净发亮的工作台正中放着一块未切割的浅色木方，双手干干净净按在两侧。"
-     },
-     {
-      "fact": "carve-slip",
-      "role": "讲述削木遇到的问题",
-      "say": "开始削弧面时因为刻刀角度太陡，木方边沿啃出了一道发白的毛刺缺口。"
-     },
-     {
-      "fact": "sand-dust",
-      "role": "介绍后面的打磨步骤",
-      "say": "随后换细砂纸裹住木棒，顺着木纹慢慢来回打磨，指节上粘了不少浅黄色细木屑。"
-     },
-     {
-      "fact": "after-desk",
-      "role": "交代成品的最终样子",
-      "say": "磨圆后的手工木勺摆在散着木屑的桌面上，双手带着浅痕稳稳托住勺柄。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-2/N085",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Document the change brought by [ATTEMPT_OR_PRACTICE] using the \"before and after departure\" structure. Strictly reuse the exact same location, camera angle, and starting pose in the opening and closing shots. Show at least three visibly verifiable differences between before and after (such as object condition, environmental marks, or hand details). Keep only a few [KEY_MOMENTS] that drove the change in the middle, and forbid summary voiceover lines like \"I grew\" at the end."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-2/N085"
 }

@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S023",
- "definition": "所有画面、人物、建筑与环境均由清晰可见、等大对齐的方形色块像素拼搭而成，关闭抗锯齿与平滑渐变，限定少量复古色板并依靠阶梯锯齿表达斜线和曲线。",
- "fitLimit": "写实肤质美妆、高精密工业外观展示或严肃政务说明，强制方块像素化会抹掉精细表面纹理，显得戏谑不够正式。",
- "whyItWorks": "严格的方形网格和少量色块强迫画面做减法，只保留最关键的轮廓与动作符号；锯齿与有限色阶立刻唤醒复古掌机与横版游戏记忆，节奏轻快、辨识度极高。",
- "generalPromptZh": "绘制一幅 8 位复古横版像素艺术场景，描绘【场景与环境】及正在【角色动作】的【主体角色】。全画面严格由统一大小的锐利正方形像素色块构成，无抗锯齿、无模糊羽化、无平滑渐变。配色限定在约 16–24 种协调的复古低杂色色板内，远景压暗简化，前景角色与道具使用 1 像素深色轮廓描边并分出简洁明暗色阶。画面保持横版水平构图。不要大小不一的混像素、不要高清写实光影纹理、不要文字字母或水印。",
- "generalMotionZh": "4 秒循环：0–4.0 秒前景砖地与障碍柱以恒定速度向左横卷，远景云朵慢速漂移；像素角色原地交替迈步并在遇到障碍间隙时按干脆抛物线起跳落下；上方像素道具在正面宽矩形与侧面细竖条之间逐帧交替翻转闪烁。整体保持每秒 8–12 帧硬朗跳格质感，无平滑动态模糊。",
- "generalPromptEn": "Create an 8-bit retro side-scrolling pixel art scene showing [SCENE_SETTING] with [CHARACTER] performing [ACTION]. Build every element strictly on a uniform square pixel grid with razor-sharp hard edges, zero anti-aliasing, zero blur, and zero smooth gradients. Limit the palette to roughly 16 to 24 cohesive retro colors, keeping distant backgrounds darker and simplified while framing foreground characters and props with crisp 1-pixel dark outlines and flat 2-to-3-step shading. Classic horizontal framing. No mixed pixel sizes, no photorealistic lighting or textures, no text, letters, or watermarks.",
- "fitTasks": [
-  "游戏开发历程与怀旧题材短片",
-  "轻快趣味科普与步骤关卡化拆解",
-  "产品更新日志或成就解锁动效",
-  "音乐 MV 与可爱 IP 日常小剧场"
- ],
- "howToMake": [
-  "先确定统一逻辑分辨率（如 16:9 用 160×90 或 320×180 格），再按整数倍放大至输出尺寸，关闭插值模糊。",
-  "全图色板限制在 12–24 色以内，天空背景压暗拉低饱和度，角色和可交互道具提高明度。",
-  "用 1 格宽深色外框包裹角色与道具，明暗面只用主色、高光一档、阴影一档分块平涂。",
-  "斜线和弧形严格按规律阶梯排列，避免出现尺寸不一的“混像素”（大小格子混用）。",
-  "动画控制在每秒 6–12 帧的经典跳格感，让角色起跳、落脚和金币翻转干脆利落。"
- ],
- "commonPitfalls": [
-  "把高分辨率圆角图形和粗像素方块混排在一张画面里（俗称混像素），看起来像拼凑素材；应统一全图最小格距。",
-  "放大时误开了双线性平滑抗锯齿，方块边缘全糊成马赛克；必须采用邻近像素放大保留硬边。",
-  "给像素画面套上大面积柔光渐变天空，破坏复古色板秩序；应改成平涂深蓝或分带阶梯色。"
- ],
- "coreTraits": [
-  {
-   "label": "硬边方格像素",
-   "text": "人物、树木、砖块、云朵和斜坡边缘全是锐利对齐的正方形色格，无任何模糊羽化。"
-  },
-  {
-   "label": "有限复古色板",
-   "text": "全图只用十几到二十余种明快色块，阴影与亮面靠相邻浅深两三档色阶切换，无平滑渐变。"
-  },
-  {
-   "label": "深色描边分明",
-   "text": "角色与主要道具外圈常包一圈 1 格宽深色像素描边，与低对比度背景层快速分离。"
-  },
-  {
-   "label": "逐帧跳格横移",
-   "text": "动起来时背景卷轴平移，角色按固定几帧跳跃或迈步，金币等道具扁圆交替旋转闪烁。"
-  }
- ],
- "sourceKey": "P-1/S023",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "v": 1,
+  "id": "S023",
+  "enName": "8-Bit Pixel Art",
+  "definition": "所有画面、人物、建筑与环境均由清晰可见、等大对齐的方形色块像素拼搭而成，关闭抗锯齿与平滑渐变，限定少量复古色板并依靠阶梯锯齿表达斜线和曲线。",
+  "fitLimit": "写实肤质美妆、高精密工业外观展示或严肃政务说明，强制方块像素化会抹掉精细表面纹理，显得戏谑不够正式。",
+  "whyItWorks": "严格的方形网格和少量色块强迫画面做减法，只保留最关键的轮廓与动作符号；锯齿与有限色阶立刻唤醒复古掌机与横版游戏记忆，节奏轻快、辨识度极高。",
+  "generalPromptZh": "绘制一幅 8 位复古横版像素艺术场景，描绘【场景与环境】及正在【角色动作】的【主体角色】。全画面严格由统一大小的锐利正方形像素色块构成，无抗锯齿、无模糊羽化、无平滑渐变。配色限定在约 16–24 种协调的复古低杂色色板内，远景压暗简化，前景角色与道具使用 1 像素深色轮廓描边并分出简洁明暗色阶。画面保持横版水平构图。不要大小不一的混像素、不要高清写实光影纹理、不要文字字母或水印。",
+  "generalMotionZh": "4 秒循环：0–4.0 秒前景砖地与障碍柱以恒定速度向左横卷，远景云朵慢速漂移；像素角色原地交替迈步并在遇到障碍间隙时按干脆抛物线起跳落下；上方像素道具在正面宽矩形与侧面细竖条之间逐帧交替翻转闪烁。整体保持每秒 8–12 帧硬朗跳格质感，无平滑动态模糊。",
+  "generalPromptEn": "Create an 8-bit retro side-scrolling pixel art scene showing [SCENE_SETTING] with [CHARACTER] performing [ACTION]. Build every element strictly on a uniform square pixel grid with razor-sharp hard edges, zero anti-aliasing, zero blur, and zero smooth gradients. Limit the palette to roughly 16 to 24 cohesive retro colors, keeping distant backgrounds darker and simplified while framing foreground characters and props with crisp 1-pixel dark outlines and flat 2-to-3-step shading. Classic horizontal framing. No mixed pixel sizes, no photorealistic lighting or textures, no text, letters, or watermarks.",
+  "fitTasks": [
+    "游戏开发历程与怀旧题材短片",
+    "轻快趣味科普与步骤关卡化拆解",
+    "产品更新日志或成就解锁动效",
+    "音乐 MV 与可爱 IP 日常小剧场"
+  ],
+  "howToMake": [
+    "先确定统一逻辑分辨率（如 16:9 用 160×90 或 320×180 格），再按整数倍放大至输出尺寸，关闭插值模糊。",
+    "全图色板限制在 12–24 色以内，天空背景压暗拉低饱和度，角色和可交互道具提高明度。",
+    "用 1 格宽深色外框包裹角色与道具，明暗面只用主色、高光一档、阴影一档分块平涂。",
+    "斜线和弧形严格按规律阶梯排列，避免出现尺寸不一的“混像素”（大小格子混用）。",
+    "动画控制在每秒 6–12 帧的经典跳格感，让角色起跳、落脚和金币翻转干脆利落。"
+  ],
+  "commonPitfalls": [
+    "把高分辨率圆角图形和粗像素方块混排在一张画面里（俗称混像素），看起来像拼凑素材；应统一全图最小格距。",
+    "放大时误开了双线性平滑抗锯齿，方块边缘全糊成马赛克；必须采用邻近像素放大保留硬边。",
+    "给像素画面套上大面积柔光渐变天空，破坏复古色板秩序；应改成平涂深蓝或分带阶梯色。"
+  ],
+  "coreTraits": [
+    {
+      "label": "硬边方格像素",
+      "text": "人物、树木、砖块、云朵和斜坡边缘全是锐利对齐的正方形色格，无任何模糊羽化。"
+    },
+    {
+      "label": "有限复古色板",
+      "text": "全图只用十几到二十余种明快色块，阴影与亮面靠相邻浅深两三档色阶切换，无平滑渐变。"
+    },
+    {
+      "label": "深色描边分明",
+      "text": "角色与主要道具外圈常包一圈 1 格宽深色像素描边，与低对比度背景层快速分离。"
+    },
+    {
+      "label": "逐帧跳格横移",
+      "text": "动起来时背景卷轴平移，角色按固定几帧跳跃或迈步，金币等道具扁圆交替旋转闪烁。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S023"
 }

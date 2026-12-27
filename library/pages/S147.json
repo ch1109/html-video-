@@ -1,29 +1,65 @@
 {
- "v": 1,
- "id": "S147",
- "gradeNotes": {
-  "summary": "锁定三维机位、灯光与原木砧板不动，对比刀悬未切完整夹心长条与切下五片后错开倾倒的解压排列状态。",
-  "checks": [
-   {
-    "zone": "shadow",
-    "label": "原木砧板与地面影",
-    "before": "圆角浅木砧板居中放置，左侧与背景棚面干净柔和。",
-    "after": "砧板位置、视角及未切左端块体与地面接触线完全不变。"
-   },
-   {
-    "zone": "highlight",
-    "label": "金属刀片与落位",
-    "before": "银灰刀片抬高在右上空中，只在蓝顶层投出淡斜影。",
-    "after": "深灰刀柄与刀刃大幅降落切入左侧块体缝隙，形成清晰切面阴影。"
-   },
-   {
-    "zone": "accent",
-    "label": "粉黄蓝三色夹心片",
-    "before": "9 片紧贴合并成一整条工整三层长方体。",
-    "after": "右侧 5 片切开后向右平移并统一向右斜倾，露出一层层整齐切面。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T11:55:16"
+  "v": 1,
+  "id": "S147",
+  "enName": "ASMR Satisfying Slice",
+  "definition": "以近景微距与稳定节拍重复切割多层彩色软质块体，让切下的均匀薄片依次向右顺滑倾倒并排成齐整序列的解压视听风格。",
+  "fitLimit": "严肃宏大叙事或需要传递紧迫冲突感的纪录与新闻题材，因为循环工整的解压动作会消解紧张感。",
+  "whyItWorks": "规律重复的切割节拍、刀锋过处零阻滞的顺滑分离，以及薄片逐一倒成整齐队列的秩序满足感，会同时触发大脑对『可预测规律』与『触觉联觉』的双重奖赏反馈，显著拉长停留时长。",
+  "generalPromptZh": "微距棚拍解压切割风格画面。在干净简洁的【桌面底色材质】上，一块由【多层配色方案】紧密叠合而成的【软质块体材质】正被一把极简哑光利刃以均匀厚度连续切下。刀口落处呈现细微柔韧下陷与利落切面，切下的数片均匀薄片向右依次整齐倾倒成列。明亮柔和顶侧光突出表面微粒与切面光泽，禁止杂乱背景、污渍、文字与水印。",
+  "generalMotionZh": "以 6.0 秒为例：每 0.65 秒完成一次完整切割循环（0.10 秒压入微陷、0.25 秒利落切透、0.30 秒薄片向右侧倾倒贴合前一片），连续切出 8–9 片排成齐整队列，机位纹丝不动保持强秩序感。",
+  "generalPromptEn": "Macro studio satisfying slicing visual on a clean minimalist [SURFACE_MATERIAL]. A layered block of [SOFT_BLOCK_MATERIAL] featuring distinct [LAYER_COLOR_PALETTE] stripes is smoothly sliced into even thin slabs by a clean matte blade. The blade creates a slight soft indentation before cutting cleanly, and each separated slice tips gently to the right into a neat evenly spaced row. Bright soft overhead studio lighting highlights crisp cross-sections and subtle grain, no clutter, stains, text, or watermarks.",
+  "fitTasks": [
+    "社媒前 3 秒强留存解压开场钩子",
+    "材质演示与配方分层可视化短片",
+    "配音口播的舒缓背景循环垫片"
+  ],
+  "howToMake": [
+    "将软块主体放在 45° 俯拍微距机位，占据画面宽度 45%–55%，右侧预留至少 30% 空位承接倾倒薄片。",
+    "每刀切割周期控制在 0.55–0.75 秒，下刀前 0.12 秒给表层加 5%–8% 的轻微压陷形变，切透后薄片在 0.25 秒内顺滑倾倒。",
+    "搭配干脆轻柔的贴近式切面摩擦拟音（避免尖锐金属刺耳声），保证声画落点误差小于 0.03 秒。"
+  ],
+  "commonPitfalls": [
+    "切片完全刚性毫无形变：看起来像切硬木板失去解压软糯感。改为在刀刃接触瞬间加入小幅局部挤压回弹。",
+    "薄片倒下后随意乱滚堆叠：破坏秩序满足感。改为严格控制每片厚度一致与倾倒阻尼，使其呈扇形等距排列。"
+  ],
+  "coreTraits": [
+    {
+      "label": "高反差多层剖面",
+      "text": "被切物体内部由两到三种明快高辨识色层叠构成，每一刀落下瞬间都露出干脆利落的全新横截面。"
+    },
+    {
+      "label": "柔韧微形变阻力感",
+      "text": "刃口压入时表层出现轻微下陷压缩，切透后瞬间回弹脱离，传递出紧实而不粘刀的物理质感。"
+    },
+    {
+      "label": "等距倾倒整齐成列",
+      "text": "切下的薄片厚度一致并沿固定方向逐片轻倒，在画面一侧自然累出节奏整齐的色片队列。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "锁定三维机位、灯光与原木砧板不动，对比刀悬未切完整夹心长条与切下五片后错开倾倒的解压排列状态。",
+    "checks": [
+      {
+        "zone": "shadow",
+        "label": "原木砧板与地面影",
+        "before": "圆角浅木砧板居中放置，左侧与背景棚面干净柔和。",
+        "after": "砧板位置、视角及未切左端块体与地面接触线完全不变。"
+      },
+      {
+        "zone": "highlight",
+        "label": "金属刀片与落位",
+        "before": "银灰刀片抬高在右上空中，只在蓝顶层投出淡斜影。",
+        "after": "深灰刀柄与刀刃大幅降落切入左侧块体缝隙，形成清晰切面阴影。"
+      },
+      {
+        "zone": "accent",
+        "label": "粉黄蓝三色夹心片",
+        "before": "9 片紧贴合并成一整条工整三层长方体。",
+        "after": "右侧 5 片切开后向右平移并统一向右斜倾，露出一层层整齐切面。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-P0/S147"
 }

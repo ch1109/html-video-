@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S197",
- "definition": "在暖浅底上排布一条横向细轨道和等距圆形阶段站点，已完成站点由灰边空心圆逐个填实打勾并连线着色，每个站点正下方的槽口随即垂出一张只写简短结果词的锯齿纸质小回执。",
- "fitLimit": "带有大量条件分支、循环重试和并行子任务的复杂系统架构图，因为横向单轨如果硬挂十几个分叉和回执小票，会导致纸单互相重叠拥挤、彻底丧失清晰度。",
- "whyItWorks": "自动化流程最怕观众觉得“黑盒里乱转、不知道到底产出了没”；把每站都做成“打勾＋吐一张实体小票”，用日常结账小票的直觉交代清楚每个环节的交付物，让人一眼放心。",
- "generalPromptZh": "暖米白纸底上的横向自动化流程回执带，中间一条细水平轨道串联 3 个等距圆形阶段节点，节点上方写【阶段名称】；已完成的节点与左侧连线变为单一主题色【主色】并带白色对勾，未完成保持浅灰空心；每个节点正下方一条短水平槽口依次垂出一张底边锯齿状的白色小票回执，票内仅保留简短【凭证名称】、两行浅灰线与小字状态标签；无阴影堆积、无复杂分支连线、无多余界面弹窗。",
- "generalMotionZh": "以 4.0 秒三站推进为例：0.0–0.8 秒仅第一站填实主题色打勾，其余两站与轨道维持浅灰，槽口下方尚未出票；0.8–1.8 秒主题色连线向右推进连至第二站并形成双环打勾，同时第一站下方槽口垂直下滑露出第一张锯齿小票；1.8–2.8 秒连线继续伸至第三站边缘，第二站填实并下滑露出第二张小票；2.8–4.0 秒三站全部填实打勾，第三张小票滑出落位，三张凭证整齐并排垂挂收尾。",
- "generalPromptEn": "Minimal horizontal workflow receipt diagram on a warm off-white background. Connect 3 evenly spaced circular milestone nodes labeled [STAGE_NAMES] along a thin straight horizontal track. Completed nodes and segments fill with a single [ACCENT_COLOR] featuring white checkmarks, while pending nodes remain hollow light grey. Place a short horizontal slot directly beneath each node from which a small white sawtooth-bottom paper receipt ticket drops downward one by one, each showing only a short [ARTIFACT_NAMES] title, two thin grey bars, and a tiny status tag. Clean flat aesthetic, no complex branching, no pop-up windows, no heavy shadows.",
- "fitTasks": [
-  "自动化工作流与 AI 批处理能力演示",
-  "订单履约与客服工单节点追踪图",
-  "软件 SaaS 首页的核心三步使用流程",
-  "项目协作里程碑与交付清单汇报"
- ],
- "howToMake": [
-  "在暖米白或浅灰底（如 #F6F4EC）中部横排 3–5 个直径相等的圆形站点，间距约为圆直径的 2.2–3.0 倍，各站上方放 2–4 字阶段标题。",
-  "未激活连线与圆框使用浅灰（亮度 78%–85%），激活后统一切换为单一高识别主题色（如翠绿 #0D8A5A），圆心置入纯白对勾。",
-  "在每个圆心正下方 0.8–1.0 倍直径处画一条略宽于纸单的短水平灰槽口。",
-  "设计底边带 5–7 个小三角锯齿的白色回执小票，票内仅留 1 行黑体标题、2 行极简灰横线和 1 个状态标签，宽度约与槽口相等。",
-  "按每站 0.8–1.2 秒节奏推进：轨道着色→目标圆点填实打勾→上一站或本站的回执小票从槽口垂直匀速下滑露出。"
- ],
- "commonPitfalls": [
-  "所有节点和回执一开场就全部铺满静止：看不出“任务正在推进并逐步留痕”的因果顺序。改为逐站亮线、逐站出票。",
-  "在每张小票里塞进十几行真实表格或长段落文字：缩小到视频尺寸后完全糊成灰团。改为每张票最多放 1 个核心名词加 2 条极简示意线。",
-  "使用多种互不相关的彩色区分节点和票据：削弱流程的统一感。改为只用“浅灰未完成＋单一主题色已完成＋白底回执”三层配色区分。"
- ],
- "coreTraits": [
-  {
-   "label": "横向单轨三站",
-   "text": "页面中部一条水平细线串联起等距排列的圆形节点，每站正上方配一个简洁阶段短词。"
-  },
-  {
-   "label": "节点逐站着色",
-   "text": "未完成节点保持灰边白底空心圆，完成节点变为实心彩色圆并亮出白勾，左侧连接线同步着色。"
-  },
-  {
-   "label": "站下吐纸槽口",
-   "text": "每个圆点正下方画有一条短水平灰槽，流程走到该站时才从槽口向下拉出一条锯齿底边小纸单。"
-  },
-  {
-   "label": "一站一张凭证",
-   "text": "每张纸质回执单只放一个短标题、两行浅灰短线和一句状态小字，所有回执并排垂挂方便核对。"
-  }
- ],
- "sourceKey": "P-1/S197",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "v": 1,
+  "id": "S197",
+  "enName": "Task Receipt Strip",
+  "definition": "在暖浅底上排布一条横向细轨道和等距圆形阶段站点，已完成站点由灰边空心圆逐个填实打勾并连线着色，每个站点正下方的槽口随即垂出一张只写简短结果词的锯齿纸质小回执。",
+  "fitLimit": "带有大量条件分支、循环重试和并行子任务的复杂系统架构图，因为横向单轨如果硬挂十几个分叉和回执小票，会导致纸单互相重叠拥挤、彻底丧失清晰度。",
+  "whyItWorks": "自动化流程最怕观众觉得“黑盒里乱转、不知道到底产出了没”；把每站都做成“打勾＋吐一张实体小票”，用日常结账小票的直觉交代清楚每个环节的交付物，让人一眼放心。",
+  "generalPromptZh": "暖米白纸底上的横向自动化流程回执带，中间一条细水平轨道串联 3 个等距圆形阶段节点，节点上方写【阶段名称】；已完成的节点与左侧连线变为单一主题色【主色】并带白色对勾，未完成保持浅灰空心；每个节点正下方一条短水平槽口依次垂出一张底边锯齿状的白色小票回执，票内仅保留简短【凭证名称】、两行浅灰线与小字状态标签；无阴影堆积、无复杂分支连线、无多余界面弹窗。",
+  "generalMotionZh": "以 4.0 秒三站推进为例：0.0–0.8 秒仅第一站填实主题色打勾，其余两站与轨道维持浅灰，槽口下方尚未出票；0.8–1.8 秒主题色连线向右推进连至第二站并形成双环打勾，同时第一站下方槽口垂直下滑露出第一张锯齿小票；1.8–2.8 秒连线继续伸至第三站边缘，第二站填实并下滑露出第二张小票；2.8–4.0 秒三站全部填实打勾，第三张小票滑出落位，三张凭证整齐并排垂挂收尾。",
+  "generalPromptEn": "Minimal horizontal workflow receipt diagram on a warm off-white background. Connect 3 evenly spaced circular milestone nodes labeled [STAGE_NAMES] along a thin straight horizontal track. Completed nodes and segments fill with a single [ACCENT_COLOR] featuring white checkmarks, while pending nodes remain hollow light grey. Place a short horizontal slot directly beneath each node from which a small white sawtooth-bottom paper receipt ticket drops downward one by one, each showing only a short [ARTIFACT_NAMES] title, two thin grey bars, and a tiny status tag. Clean flat aesthetic, no complex branching, no pop-up windows, no heavy shadows.",
+  "fitTasks": [
+    "自动化工作流与 AI 批处理能力演示",
+    "订单履约与客服工单节点追踪图",
+    "软件 SaaS 首页的核心三步使用流程",
+    "项目协作里程碑与交付清单汇报"
+  ],
+  "howToMake": [
+    "在暖米白或浅灰底（如 #F6F4EC）中部横排 3–5 个直径相等的圆形站点，间距约为圆直径的 2.2–3.0 倍，各站上方放 2–4 字阶段标题。",
+    "未激活连线与圆框使用浅灰（亮度 78%–85%），激活后统一切换为单一高识别主题色（如翠绿 #0D8A5A），圆心置入纯白对勾。",
+    "在每个圆心正下方 0.8–1.0 倍直径处画一条略宽于纸单的短水平灰槽口。",
+    "设计底边带 5–7 个小三角锯齿的白色回执小票，票内仅留 1 行黑体标题、2 行极简灰横线和 1 个状态标签，宽度约与槽口相等。",
+    "按每站 0.8–1.2 秒节奏推进：轨道着色→目标圆点填实打勾→上一站或本站的回执小票从槽口垂直匀速下滑露出。"
+  ],
+  "commonPitfalls": [
+    "所有节点和回执一开场就全部铺满静止：看不出“任务正在推进并逐步留痕”的因果顺序。改为逐站亮线、逐站出票。",
+    "在每张小票里塞进十几行真实表格或长段落文字：缩小到视频尺寸后完全糊成灰团。改为每张票最多放 1 个核心名词加 2 条极简示意线。",
+    "使用多种互不相关的彩色区分节点和票据：削弱流程的统一感。改为只用“浅灰未完成＋单一主题色已完成＋白底回执”三层配色区分。"
+  ],
+  "coreTraits": [
+    {
+      "label": "横向单轨三站",
+      "text": "页面中部一条水平细线串联起等距排列的圆形节点，每站正上方配一个简洁阶段短词。"
+    },
+    {
+      "label": "节点逐站着色",
+      "text": "未完成节点保持灰边白底空心圆，完成节点变为实心彩色圆并亮出白勾，左侧连接线同步着色。"
+    },
+    {
+      "label": "站下吐纸槽口",
+      "text": "每个圆点正下方画有一条短水平灰槽，流程走到该站时才从槽口向下拉出一条锯齿底边小纸单。"
+    },
+    {
+      "label": "一站一张凭证",
+      "text": "每张纸质回执单只放一个短标题、两行浅灰短线和一句状态小字，所有回执并排垂挂方便核对。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S197"
 }

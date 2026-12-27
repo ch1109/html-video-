@@ -1,50 +1,92 @@
 {
- "v": 1,
- "id": "S183",
- "templateMeta": {
-  "slots": [
-   {
-    "key": "from",
-    "label": "前一张画面",
-    "effect": "初入时垫在纸面字窗之前的开场图片，留空使用默认示例图。",
-    "example": "library/media/N169/example-b325e6ed.webp"
-   },
-   {
-    "key": "to",
-    "label": "后一张画面",
-    "effect": "透过镂空字腔实时显现并最终完整接管画面的后场图片。",
-    "example": "library/media/N058/example-4ca65ea2.webp"
-   },
-   {
-    "key": "glyph",
-    "label": "镂空单字",
-    "effect": "纸面底板正中镂空的特粗字符（最多 2 字，建议选笔画厚实字形）。",
-    "example": "回"
-   },
-   {
-    "key": "matteColor",
-    "label": "纸面底板色",
-    "effect": "围绕镂空字窗的前景遮罩纯色底板（十六进制）。",
-    "example": "#F3EFE6"
-   },
-   {
-    "key": "seconds",
-    "label": "穿字时长（秒）",
-    "effect": "从字窗静止到加速冲出画幅的放大用时（0.9–2.6 秒，步长 0.05）。",
-    "example": "1.65"
-   }
+  "v": 1,
+  "id": "S183",
+  "enName": "Negative-Space Typography Window",
+  "definition": "素色遮罩铺满画面，仅中央超大汉字或字母笔画挖空为透明窗口露出流动实景，读清字形后镜头穿过笔画放大并无缝进入全屏实拍。",
+  "fitLimit": "多行长标题或笔画纤细的宋体/手写体字幕，因为过细笔画无法透出足够实景细节，字窗效果会退化成普通花字。",
+  "whyItWorks": "负形字窗把“阅读文字”和“窥见实景”压缩到同一视觉区域，大面积素色遮罩制造出窥视感与信息饥渴；当观众刚读懂字义、急于看清字内发生了什么时，镜头穿过笔画瞬间全屏释放，情绪顺滑接管。",
+  "generalPromptZh": "以【主题关键词】与【实拍场景】设计负形字窗遮罩画面。纯净的【底色遮罩板】铺满全屏，中央居中排布极具分量感的超粗黑体大字【核心大字】；文字笔画内部完全透明挖空，像窗口一样清晰透出正在流动的【字内实景画面】与温暖光影。字外边缘干净锐利，无多余投影、无小字干扰、无边框装饰，突出强烈虚实对比与空间穿透感。",
+  "generalMotionZh": "以 3.5 秒转场为例：0.0–1.4 秒粗体大字稳稳停驻于素色底板正中，笔画窗口内的实景视频持续自然流动；1.4–2.5 秒文字沿最宽笔画中心平滑加速放大穿屏（底层视频保持原比例不拉伸）；2.5–3.5 秒遮罩彻底退出画框，完整实拍全景流畅接续。",
+  "generalPromptEn": "Negative-space typography window frame combining [THEME_KEYWORD] and [LIVE_FOOTAGE_SCENE]. A solid clean [MASK_BACKGROUND_COLOR] matte covers the full frame with an ultra-bold heavy sans-serif display word [HERO_DISPLAY_TEXT] centered inside; the letterforms are cut out transparently like a window revealing the moving [INNER_SCENE_FOOTAGE] in rich light and contrast. Crisp flat edges outside the letters, no drop shadows, no tiny clutter text, no decorative borders.",
+  "fitTasks": [
+    "城市形象片与人文纪录片章节大字开场",
+    "品牌年度主题短片从标题切入实拍正片",
+    "旅行大片地名转场与章节分隔页",
+    "文化展览或电影预告片视觉片名揭示"
   ],
-  "locked": [
-   "固定 4.2 秒总时长与前段时序（0.08–0.42s 叠出底板、1.1s 前静止读字）",
-   "后场画面始终独立缓退，绝不随镂空字层一起放大变形",
-   "冲出画幅末段底板透明度完全归零，确保尾帧无残边"
+  "howToMake": [
+    "选用 1–3 个笔画粗壮的厚重黑体字（字重 800–900），字高占画高 65%–75%，确保笔画宽度足够看清字内动态。",
+    "底层铺设对比度高、运动方向明确的实拍镜头（如逆光行人、晚霞车流），上层用纯色板（如米白 #F5F2EB 或深炭 #141414）做反向 Alpha 遮罩。",
+    "0.0–1.5 秒保持文字静止让观众读清字意，同时字内影像正常播放；1.5–2.6 秒将文字锚点对准最宽笔画处，用指数加速曲线（ease-in-out）把文字缩放从 100% 推至 1800%–2500% 直至完全移出画框。",
+    "缩放过程中保持底层视频独立不跟放，或在穿屏瞬间叠入 3%–5% 轻推镜头顺接空间感。"
   ],
-  "deps": [
-   "Canvas 2D 与离屏 destination-out 遮罩合成，依赖库内 S183 时间轴 effect",
-   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  "commonPitfalls": [
+    "选字笔画太细或字数过多：窗口面积太小，里面只剩杂色噪点根本看不清拍了什么。改为缩减至 1–2 个粗体大字，或增加字重与外扩轮廓。",
+    "把底层视频和文字打组一起放大：放大到后期画面严重糊成马赛克。改为仅放大遮罩文字图层，底层实拍视频保持 100% 原始分辨率独立播放。"
   ],
-  "outputNote": "固定 4.2 秒，共 5 个槽位已全部列出。glyph 最多 2 字且建议笔画粗壮封闭，细笔或长词会削弱字窗透视效果；适合章节开场与标题即入口的转场。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T12:46:25"
+  "coreTraits": [
+    {
+      "label": "笔画挖空成窗",
+      "text": "米白或纯色底板遮住全屏，仅粗黑体大字的笔画内部透出高反差实拍视频。"
+    },
+    {
+      "label": "字内影像独立运动",
+      "text": "文字停留期间，笔画窗口里的行人、夕阳或车流持续自然流动，赋予静字以生命力。"
+    },
+    {
+      "label": "影像不随字放大",
+      "text": "文字作为遮罩急剧放大穿屏时，底层的实拍画面保持自身比例，避免拉伸失真。"
+    },
+    {
+      "label": "先读清再穿屏",
+      "text": "先留足 1.2–1.6 秒完整辨认大字与字内景象，再平滑加速穿入全景，转场干脆利落。"
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "from",
+        "label": "前一张画面",
+        "effect": "初入时垫在纸面字窗之前的开场图片，留空使用默认示例图。",
+        "example": "library/media/N169/example-b325e6ed.webp"
+      },
+      {
+        "key": "to",
+        "label": "后一张画面",
+        "effect": "透过镂空字腔实时显现并最终完整接管画面的后场图片。",
+        "example": "library/media/N058/example-4ca65ea2.webp"
+      },
+      {
+        "key": "glyph",
+        "label": "镂空单字",
+        "effect": "纸面底板正中镂空的特粗字符（最多 2 字，建议选笔画厚实字形）。",
+        "example": "回"
+      },
+      {
+        "key": "matteColor",
+        "label": "纸面底板色",
+        "effect": "围绕镂空字窗的前景遮罩纯色底板（十六进制）。",
+        "example": "#F3EFE6"
+      },
+      {
+        "key": "seconds",
+        "label": "穿字时长（秒）",
+        "effect": "从字窗静止到加速冲出画幅的放大用时（0.9–2.6 秒，步长 0.05）。",
+        "example": "1.65"
+      }
+    ],
+    "locked": [
+      "固定 4.2 秒总时长与前段时序（0.08–0.42s 叠出底板、1.1s 前静止读字）",
+      "后场画面始终独立缓退，绝不随镂空字层一起放大变形",
+      "冲出画幅末段底板透明度完全归零，确保尾帧无残边"
+    ],
+    "deps": [
+      "Canvas 2D 与离屏 destination-out 遮罩合成，依赖库内 S183 时间轴 effect",
+      "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+    ],
+    "outputNote": "固定 4.2 秒，共 5 个槽位已全部列出。glyph 最多 2 字且建议笔画粗壮封闭，细笔或长词会削弱字窗透视效果；适合章节开场与标题即入口的转场。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S183"
 }

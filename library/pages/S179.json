@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S179",
- "definition": "在略带纤维感的暖米宣纸大片留白上用淡墨晕染出两层朦胧远山和边侧墨竹，戴斗笠披红带黑影侠客在蓄势后横向疾冲，空中扫出一抹苍劲飞白黑墨刀痕与飞溅墨点配右上红日朱印。",
- "fitLimit": "严丝合缝讲解现代精密金属构造或五彩缤纷儿童卡通搞笑情节的影片，因为极简黑白朱红纸墨调和残笔飞白与现代霓虹搞笑完全相悖。",
- "whyItWorks": "靠传统国画中“以白当黑、重留白和飞白枯笔”克制了所有冗余立体特效，仅靠静立蓄势与一闪横飞的苍劲浓墨弧线形成的强烈快慢张力，瞬间就立出了中国传统武林中干脆狠厉又含蓄高远的气韵。",
- "generalPromptZh": "以【江湖对决或快意突破主题】创作中国传统写意水墨武侠动画画面。泛有细颗粒纹理的暖米宣纸大面积留白底上，背景用极浅灰黑晕染出两层虚边远山、左侧错落数杆苍劲墨竹；地面横涂极淡灰黑影带，右侧天空点一枚朱红圆日、右下隅落一小方朱红篆印。前景黑剪影戴斗笠系一缕红带的【江湖剑客或行者】跨步出击，空中瞬间扫过一条横贯半屏的苍劲黑墨弧形飞白刀痕（七条枯湿不齐笔划夹白细刃）并往四散迸出大小不齐墨汁水点。画面传统笔墨浓淡干湿对比清晰、禁止科幻荧光发光刀光、禁止全黑山压主角、无现代商业大字。",
- "generalMotionZh": "以 4.0 秒双刀往返交锋循环为例：0.0–0.45 秒斗笠红带黑影侠客立定在竹林前方暗地面蓄势凝神不动；0.45–0.70 秒仅用 0.25 秒暴冲横向突进至右方并随刀锋劈开一道横跨空中的粗黑飞白弯弧墨痕与散落溅墨点；0.70–1.80 秒身形停稳而空中墨迹与溅点渐淡飘散；1.80–2.45 秒侠客蓄力停定准备回击；2.45–2.70 秒反向疾冲劈出第二道更高弯弧墨痕；2.70–4.0 秒残墨慢慢淡散复归安宁竹下起始架势。",
- "generalPromptEn": "Traditional Chinese ink-wash (sumi-e) martial arts scene evoking [MARTIAL_ACTION_OR_BREAKTHROUGH] on textured warm rice-paper off-white (#EFEADD) with generous open negative space. Wash distant misty mountains softly in diluted pale grey ink along the background and stand dark slender bamboo stalks on the left, accented only by a flat crimson sun disc at the upper right and a tiny red seal stamp in the lower corner. Place a solid ink-black silhouette [HERO_WARRIOR] wearing a conical bamboo hat with a trailing crimson ribbon, lunging horizontally after a tense pause to carve a sweeping dry-brush black calligraphic sword arc streaked with flying white bristles and uneven scattered ink splatters across the sky. Pure brush-and-ink aesthetics, no neon laser-like glowing blades, no overwhelming dark mountain clutter, and no modern overlay fonts.",
- "fitTasks": [
-  "国风武侠游戏实机展示、江湖题材剧集开场",
-  "中华传统文化、非遗功夫与书法精神专题短片",
-  "讲述“蓄力隐忍与一招决胜”理念的品牌故事",
-  "东方美学章节分隔页或英雄人物登场定场帧"
- ],
- "howToMake": [
-  "选用米黄泛灰粗纸底色（#EFEADD 向 #D9D4C6 过渡并含微纸纤维感），将远山放进 y=28%–75% 高度、用低对比中灰柔淡边缘处理，左侧立起三四杆细墨竹。",
-  "主角做成纯黑剪影斗笠与飘逸长衣、手握亮灰细剑，仅在头侧帽绳与右上角圆日（约 x=78%, y=23%）、右下小方形朱文印（约 x=92%）保留三处高雅朱红（#C8382A）。",
-  "绘制高潮刀痕时绝对不用发光外晕，而是在横跨画宽一半（弧峰高达 y=42%）的弯曲轨迹里排入 6–8 条粗细断续毛笔线夹一条锐白细剑刃与二三十颗大小不匀飞溅墨点。",
-  "脚下横拖一团淡扁墨水地影稳住地面透视，留足空中一大半空灵白宣纸给刀痕舒展。",
-  "做动画严守张弛对比：前 0.45 秒站稳不动蓄力，之后 0.25 秒先快后慢暴冲拉出大墨弧，让墨迹停滞微留并缓慢淡出约 1 秒后换向反劈回起手。"
- ],
- "commonPitfalls": [
-  "把挥剑刀光做成炫青或紫红发亮的科幻激光带：一秒钟把古典水墨片彻底变味成普通网游页游光效。改为只用浓墨焦笔飞白黑线夹一细根白锋与飞墨点表现。",
-  "人物从第一帧到最后一帧全程均速跑跳不肯停顿：丢失武侠最灵魂的“静如处子、动如脱兔”反差感。改为加足出刀前的凝滞蓄势与出刀后残痕停读。",
-  "把背后浓墨大山画得压满顶天立地黑乎乎一片：彻底埋没了同样是纯黑的主角剪影。改为远山必须极淡、中下高留白，与黑人拉出至少三档明度级差。"
- ],
- "coreTraits": [
-  {
-   "label": "宣纸留白配淡晕远山",
-   "text": "背景保留过半暖米白纸纹留白（#EFEADD），远景山水只用灰黑虚边淡晕，绝不画满压死前景。"
-  },
-  {
-   "label": "黑影白刃一抹红带",
-   "text": "侠客用纯墨黑剪影概括斗笠长衣，唯独头侧飘出细窄朱红带（#C8382A）同右上红日朱印遥相呼应。"
-  },
-  {
-   "label": "飞白粗墨刀光与溅点",
-   "text": "挥砍不画荧光发光激光，而是拉出由几条长短不齐黑丝夹带白飞白的弧形扫痕和散墨水点。"
-  },
-  {
-   "label": "静蓄快劈动静节奏",
-   "text": "出手前有极明显停步蓄力停顿，随后 0.25 秒瞬时冲斩到位并让墨迹在空中缓慢散淡。"
-  }
- ],
- "sourceKey": "P-2b-1/S179",
- "by": "ft-intake",
- "at": "2026-12-27T14:36:29"
+  "v": 1,
+  "id": "S179",
+  "enName": "Ink-Wash Wuxia Platformer",
+  "definition": "在略带纤维感的暖米宣纸大片留白上用淡墨晕染出两层朦胧远山和边侧墨竹，戴斗笠披红带黑影侠客在蓄势后横向疾冲，空中扫出一抹苍劲飞白黑墨刀痕与飞溅墨点配右上红日朱印。",
+  "fitLimit": "严丝合缝讲解现代精密金属构造或五彩缤纷儿童卡通搞笑情节的影片，因为极简黑白朱红纸墨调和残笔飞白与现代霓虹搞笑完全相悖。",
+  "whyItWorks": "靠传统国画中“以白当黑、重留白和飞白枯笔”克制了所有冗余立体特效，仅靠静立蓄势与一闪横飞的苍劲浓墨弧线形成的强烈快慢张力，瞬间就立出了中国传统武林中干脆狠厉又含蓄高远的气韵。",
+  "generalPromptZh": "以【江湖对决或快意突破主题】创作中国传统写意水墨武侠动画画面。泛有细颗粒纹理的暖米宣纸大面积留白底上，背景用极浅灰黑晕染出两层虚边远山、左侧错落数杆苍劲墨竹；地面横涂极淡灰黑影带，右侧天空点一枚朱红圆日、右下隅落一小方朱红篆印。前景黑剪影戴斗笠系一缕红带的【江湖剑客或行者】跨步出击，空中瞬间扫过一条横贯半屏的苍劲黑墨弧形飞白刀痕（七条枯湿不齐笔划夹白细刃）并往四散迸出大小不齐墨汁水点。画面传统笔墨浓淡干湿对比清晰、禁止科幻荧光发光刀光、禁止全黑山压主角、无现代商业大字。",
+  "generalMotionZh": "以 4.0 秒双刀往返交锋循环为例：0.0–0.45 秒斗笠红带黑影侠客立定在竹林前方暗地面蓄势凝神不动；0.45–0.70 秒仅用 0.25 秒暴冲横向突进至右方并随刀锋劈开一道横跨空中的粗黑飞白弯弧墨痕与散落溅墨点；0.70–1.80 秒身形停稳而空中墨迹与溅点渐淡飘散；1.80–2.45 秒侠客蓄力停定准备回击；2.45–2.70 秒反向疾冲劈出第二道更高弯弧墨痕；2.70–4.0 秒残墨慢慢淡散复归安宁竹下起始架势。",
+  "generalPromptEn": "Traditional Chinese ink-wash (sumi-e) martial arts scene evoking [MARTIAL_ACTION_OR_BREAKTHROUGH] on textured warm rice-paper off-white (#EFEADD) with generous open negative space. Wash distant misty mountains softly in diluted pale grey ink along the background and stand dark slender bamboo stalks on the left, accented only by a flat crimson sun disc at the upper right and a tiny red seal stamp in the lower corner. Place a solid ink-black silhouette [HERO_WARRIOR] wearing a conical bamboo hat with a trailing crimson ribbon, lunging horizontally after a tense pause to carve a sweeping dry-brush black calligraphic sword arc streaked with flying white bristles and uneven scattered ink splatters across the sky. Pure brush-and-ink aesthetics, no neon laser-like glowing blades, no overwhelming dark mountain clutter, and no modern overlay fonts.",
+  "fitTasks": [
+    "国风武侠游戏实机展示、江湖题材剧集开场",
+    "中华传统文化、非遗功夫与书法精神专题短片",
+    "讲述“蓄力隐忍与一招决胜”理念的品牌故事",
+    "东方美学章节分隔页或英雄人物登场定场帧"
+  ],
+  "howToMake": [
+    "选用米黄泛灰粗纸底色（#EFEADD 向 #D9D4C6 过渡并含微纸纤维感），将远山放进 y=28%–75% 高度、用低对比中灰柔淡边缘处理，左侧立起三四杆细墨竹。",
+    "主角做成纯黑剪影斗笠与飘逸长衣、手握亮灰细剑，仅在头侧帽绳与右上角圆日（约 x=78%, y=23%）、右下小方形朱文印（约 x=92%）保留三处高雅朱红（#C8382A）。",
+    "绘制高潮刀痕时绝对不用发光外晕，而是在横跨画宽一半（弧峰高达 y=42%）的弯曲轨迹里排入 6–8 条粗细断续毛笔线夹一条锐白细剑刃与二三十颗大小不匀飞溅墨点。",
+    "脚下横拖一团淡扁墨水地影稳住地面透视，留足空中一大半空灵白宣纸给刀痕舒展。",
+    "做动画严守张弛对比：前 0.45 秒站稳不动蓄力，之后 0.25 秒先快后慢暴冲拉出大墨弧，让墨迹停滞微留并缓慢淡出约 1 秒后换向反劈回起手。"
+  ],
+  "commonPitfalls": [
+    "把挥剑刀光做成炫青或紫红发亮的科幻激光带：一秒钟把古典水墨片彻底变味成普通网游页游光效。改为只用浓墨焦笔飞白黑线夹一细根白锋与飞墨点表现。",
+    "人物从第一帧到最后一帧全程均速跑跳不肯停顿：丢失武侠最灵魂的“静如处子、动如脱兔”反差感。改为加足出刀前的凝滞蓄势与出刀后残痕停读。",
+    "把背后浓墨大山画得压满顶天立地黑乎乎一片：彻底埋没了同样是纯黑的主角剪影。改为远山必须极淡、中下高留白，与黑人拉出至少三档明度级差。"
+  ],
+  "coreTraits": [
+    {
+      "label": "宣纸留白配淡晕远山",
+      "text": "背景保留过半暖米白纸纹留白（#EFEADD），远景山水只用灰黑虚边淡晕，绝不画满压死前景。"
+    },
+    {
+      "label": "黑影白刃一抹红带",
+      "text": "侠客用纯墨黑剪影概括斗笠长衣，唯独头侧飘出细窄朱红带（#C8382A）同右上红日朱印遥相呼应。"
+    },
+    {
+      "label": "飞白粗墨刀光与溅点",
+      "text": "挥砍不画荧光发光激光，而是拉出由几条长短不齐黑丝夹带白飞白的弧形扫痕和散墨水点。"
+    },
+    {
+      "label": "静蓄快劈动静节奏",
+      "text": "出手前有极明显停步蓄力停顿，随后 0.25 秒瞬时冲斩到位并让墨迹在空中缓慢散淡。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-1/S179"
 }

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S237",
+  "enName": "Radial Voiceprint Disc",
+  "definition": "深邃纯黑底面上，一只精密黑胶状圆盘由内向外被声音刻下三圈色彩迥异的细密放射短线，代表低、中、高频能量；一根利落纯白扫描针绕中央稳固的章节数字“3”匀速旋转，扫过之处声纹骤亮并随时间渐暗留痕。",
+  "fitLimit": "需要密集展示多张实拍产品图或明亮活泼促销信息的电商广告，因为纯黑底环形声纹盘属于高度沉浸、克制极简的音频专属美学。",
+  "whyItWorks": "常规横条波形看久了千篇一律，而把声音拆成低中高三色同心环、让一根白扫描针绕着中央章节数字匀速旋转刻录并留下由亮转暗的余晖尾迹，既像黑胶唱片又像精密声学雷达，让纯音频内容瞬间拥有极高辨识度。",
+  "generalPromptZh": "以【播客切片或声学可视化主题】创作环形声纹盘极简暗场视觉画面。纯粹深黑底面正中呈现一只精密黑胶般的【三层环形声纹圆盘】，由内向外清晰分隔出暖橙、青蓝与柔白三圈细密放射状短线刻痕，忠实记录低、中、高三频段声能起伏；一根锐利纤细的纯白扫描针正绕圆心匀速顺时针扫过，针锋刚掠过的声纹明亮鲜活，旧轨迹沿反方向平滑渐暗；圆盘正中暗区稳稳居中排布简洁纯白的【章节编号数字】。极简声学精密美学，避免杂乱发光炫彩、外围乱字与花哨装饰。",
+  "generalMotionZh": "以 6.0 秒完整扫盘循环为例：中央章节数字“3”全程稳固静止；纯白扫描针绕圆心匀速顺时针旋转一周，所经之处低、中、高三色同心声纹短线实时被点亮刻出，身后旧声纹按角度平滑渐暗形成清晰时间余韵。",
+  "generalPromptEn": "Sleek minimalist radial voiceprint disc visual for [PODCAST_OR_AUDIO_VISUAL_THEME]. Centered on a pure jet-black backdrop sits a vinyl-inspired [THREE_RING_VOICEPRINT_DISC] etched with fine radial tick marks across three clearly separated concentric bands in warm amber, cyan, and soft white representing low, mid, and high frequencies. A razor-sharp white radial scanner needle sweeps smoothly clockwise around the calm centered [CHAPTER_NUMBER], illuminating fresh audio ticks brightly while older trails fade smoothly behind. Precision acoustic minimalism; avoid messy rainbow glare or crowded outer text.",
+  "fitTasks": [
+    "播客视频化切片、有声书与深度音频访谈封面",
+    "声学实验室、音乐制作人与音频硬件频段展示",
+    "电台章节目录与深夜独白极简黑胶风视觉背景",
+    "语音 AI 识别与声纹分析科技概念可视化"
+  ],
+  "howToMake": [
+    "在纯黑（#050608）画布正中规划直径占画高 74% 的环形声纹盘，正圆心留出直径占画高 18% 的安静暗区居中放置纤细纯白章节数字“3”。",
+    "由内向外划定 3 个同心环形槽道，分别对应低频（暖琥珀橙）、中频（清透青蓝）、高频（柔紫白），每圈沿 360° 均匀排布 90–120 根放射状细短线，线长由对应频段实时音量决定。",
+    "架设一根自内环缘延伸至外环缘的 2px 纯白半径扫描针，以每 6.0 秒旋转一周的恒定角速度顺时针匀速扫描。",
+    "给三圈声纹施加跟随扫描针角度的扇形亮度衰减遮罩：白针当前位置亮度 100%，逆时针往回 270° 内平滑衰减至 22%，清晰呈现时间新旧余韵。"
+  ],
+  "commonPitfalls": [
+    "三圈声纹全都用同样长度和同样颜色糊在一起：看不出低中高频分区，像普通齿轮圆环。改为严格留出环间细黑缝隙并用三种协调色区隔三圈。",
+    "整圈 360° 亮度完全一样看不出扫描针在刻录：指针像多余的表针在空转。改为务必加入紧跟白针的亮暗渐变尾迹。"
+  ],
+  "coreTraits": [
+    {
+      "label": "低中高三圈声纹色分明",
+      "text": "内圈低频、中圈人声中频、外圈高频分别采用独立柔和色系与独立长短刻痕，频段层次一目了然。"
+    },
+    {
+      "label": "白色扫描针匀速绕盘刻录",
+      "text": "一根纤细锐利的纯白半径扫描针绕圆心恒速顺时针旋转，如同雷达或唱针实时刻下当前发声瞬间。"
+    },
+    {
+      "label": "亮度尾迹直观标示新旧",
+      "text": "白针刚刚扫过的声纹短线最亮最鲜活，随着指针远去旧刻痕按角度平滑渐暗，一眼辨清时间流向。"
+    },
+    {
+      "label": "中央章节数字稳固锚定",
+      "text": "圆盘正中暗孔内稳稳居中放着简洁大号章节数字（如“3”），全程静止不动充当播客视觉锚点。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S237"
+}

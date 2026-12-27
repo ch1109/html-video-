@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S149",
+  "enName": "Domino Chain Reveal",
+  "definition": "一百多块由朱红渐变至亮青的多米诺骨牌沿优雅螺旋从外圈向中心接连撞倒，倒伏轨迹一路牵引视线直奔圆心，最后一块击中中央白球瞬间点亮并膨胀揭晓。",
+  "fitLimit": "需要瞬间直出干货结论的 3 秒快消信息卡，因为百余块骨牌连锁倒伏需要至少 3–4 秒的蓄势过程才能释放高潮。",
+  "whyItWorks": "多米诺连锁倒伏制造了强烈的“不可逆期待”——一旦第一块倒下，大脑就会全神贯注盯紧波头一路追到螺旋终点，当最后一块终于撞亮中央白球时，前面几秒积攒的心理张力一次性畅快释放。",
+  "generalPromptZh": "以【新品揭晓或连锁增长主题】创作螺旋多米诺连锁 3D 视觉画面。高俯角镜头俯瞰洁净哑光平面，一百多块色彩由外圈炽红平滑渐变至内圈亮青的【螺旋多米诺骨牌】正从外向内接连整齐倒伏，拉出一道绚丽连贯的彩虹倾倒波；所有骨牌的路径共同指向正圆心的一枚【核心纯白揭晓球】，最后一块即将击中白球并将其点亮放大。几何秩序极强、棚拍光影利落，避免骨牌凌乱散落、色彩浑浊与杂乱文字。",
+  "generalMotionZh": "以 4.5 秒连锁揭晓为例：0.0–3.2 秒百余块红至青渐变骨牌沿螺旋自外圈向中心依次撞倒推进；3.2–3.5 秒最后一块精准击中圆心白球；3.5–4.5 秒白球瞬间亮起柔和强光并弹性膨胀放大完成揭晓定格。",
+  "generalPromptEn": "High-angle 3D spiral domino chain-reaction reveal for [LAUNCH_OR_GROWTH_REVEAL_THEME]. On a clean matte studio floor, over a hundred sleek [GRADIENT_DOMINO_TILES] shifting smoothly from outer crimson through gold and green to inner cyan cascade inward along an Archimedes spiral, guiding the eye straight to a centered [WHITE_REVEAL_SPHERE] that lights up and expands dramatically upon final impact. Crisp directional lighting and neat overlapping shadows; avoid messy scattered tiles, muddy tones, or text clutter.",
+  "fitTasks": [
+    "新品发布、奖项公布与品牌 Logo 揭晓片头",
+    "连锁反应、增长飞轮与杠杆效应商业概念演示",
+    "活动倒计时高潮转场与周年庆亮点引爆",
+    "解压奇观短片与悬念开场视频"
+  ],
+  "howToMake": [
+    "在极简浅灰或深炭哑光地面上，沿 2.5 圈阿基米德螺旋等距竖立 110–140 块细长哑光骨牌（间距约为牌高的 45%–55%），从外到内依次赋予朱红到亮青的平滑色带。",
+    "在螺旋正圆心稳置一枚纯白哑光球体（直径约为骨牌高度的 1.8 倍），与最后一块骨牌保持恰可击中的距离。",
+    "采用高俯角 45°–60° 视角：0.0–3.2 秒骨牌从最外端开始以略微加速的节奏沿螺旋接连倒向圆心，倒下后呈整齐鱼鳞状叠覆。",
+    "3.2–4.0 秒最后一块骨牌碰触白球，白球瞬间由哑白点亮为暖白发光球并弹性放大至 165%（可顺势浮现核心标语或徽标）。"
+  ],
+  "commonPitfalls": [
+    "骨牌还没碰到下一块、下一块就自己提前倒了：物理穿帮让人出戏。改为精确校准刚体碰撞或按实际倾倒接触帧触发后一块。",
+    "最后一块倒下后白球毫无反应或变化太微弱：前面三秒的悬念全白费。改为在触碰瞬间给足发光、缩放弹跳与光环扩散的干脆反馈。"
+  ],
+  "coreTraits": [
+    {
+      "label": "真实逐块碰撞连锁",
+      "text": "每一块骨牌都因前一块拍打背部而依次倾倒，倒下角度与传递波速流畅连贯。"
+    },
+    {
+      "label": "螺旋路径直指揭晓点",
+      "text": "由外向内收束的阿基米德螺旋天然构成强视觉漏斗，把观众目光死死引向正中心。"
+    },
+    {
+      "label": "红到青连续光谱渐变",
+      "text": "百余块骨牌按顺序由外圈炽红过渡到橙、黄、绿、青，倒下时像在地面拉开一道流动彩虹。"
+    },
+    {
+      "label": "终点触发高光变身",
+      "text": "最后一块骨牌精准敲击圆心纯白球体，白球应声亮起耀眼光芒并弹性放大完成最终揭晓。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S149"
+}

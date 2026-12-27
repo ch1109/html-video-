@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "S111",
+  "enName": "Flow Field Silk Lines",
+  "definition": "由数百条纤细短线段沿隐形噪声矢量场连续游走汇聚，凭借局部疏密变化与冷暖渐变色带模拟风拂丝绸般流动质感的参数化线条风格。",
+  "fitLimit": "需要交代具体人物表情、实物商品细节或高密度表格数据的写实商业片，因为抽象流线无法承载具象叙事。",
+  "whyItWorks": "格式塔心理学中的『共同命运法则』会让大脑把数百条沿同一平滑曲线运动的短线自动合并为一片连续丝绸，既保留高频微粒细节又毫无杂乱噪点，能顺势把视线牵引向汇聚终点。",
+  "generalPromptZh": "参数化流场丝线动态风格画面。在深邃纯净的【深色背景基调】上，四百余条纤细发光短线沿着看不见的平滑曲流矢量场同步前进，呈丝绸波浪般柔和弯曲并向【汇聚方向区域】聚集。线条采用【核心流光配色】渐变，首端清晰微亮、尾端柔和渐隐，整体疏密有致、留白充裕，禁止尖锐折角、杂乱噪点、实体边框、文字与水印。",
+  "generalMotionZh": "以 6.0 秒为例：所有短线全程以稳定舒缓的速度沿平滑曲线流向汇聚区域，单条线生命周期约 1.8–2.4 秒，淡入延展再平滑消隐，通过错峰重生实现全程丝滑无顿挫的无缝循环流动。",
+  "generalPromptEn": "Generative flow field silk lines visual on a deep clean [DARK_BACKGROUND_TONE]. Over four hundred delicate glowing short dashes glide smoothly along an invisible curved vector field, rippling like wind over silk and converging toward [CONVERGENCE_DIRECTION]. Colored in a refined [LINE_COLOR_GRADIENT] with crisp luminous heads fading softly into translucent tails, balanced density and generous negative space, no sharp kinks, chaotic noise, borders, text, or watermarks.",
+  "fitTasks": [
+    "科技、能源与数据流动概念片头",
+    "音乐可视化与品牌动态主视觉底纹",
+    "抽象气候、风场或信息汇聚类科普图解"
+  ],
+  "howToMake": [
+    "在画布生成 350–600 条初始粒子，每条保留 8–16 帧渐隐尾迹，线宽控制在画高 0.15%–0.35%。",
+    "采用低频 Perlin 或 Simplex 噪声生成平滑角度场，并叠加一个指向目标角落（如右上角）的 20%–30% 恒定偏置向量形成汇聚趋势。",
+    "按粒子速度或所处区域映射到 2–3 色渐变（如暖金到珊瑚红），头部透明度 90% 向尾部线性衰减至 0%。"
+  ],
+  "commonPitfalls": [
+    "噪声频率设得过高导致线条打结打转：画面像乱麻失去丝绸顺滑感。改为调大噪声空间波长，使曲率半径至少占画宽 25% 以上。",
+    "线条不带尾部渐隐且全屏等亮：层次扁平刺眼。改为让每条短线首亮尾淡，并保留 30% 以上暗底呼吸留白。"
+  ],
+  "coreTraits": [
+    {
+      "label": "海量细线群聚成势",
+      "text": "单条线段极细且短小，依靠数百条线段同向曲流叠加形成绸缎般的宏观波纹与视觉势能。"
+    },
+    {
+      "label": "隐形矢量场平滑转向",
+      "text": "所有线条遵循连续平滑的曲率场前进，绝不出现生硬折角或杂乱交叉，自带自然空气动力感。"
+    },
+    {
+      "label": "高对比深底流光配色",
+      "text": "以深邃暗底衬托两到三种邻近暖金或冷青发光色带，沿流速与汇聚方向自然过渡明暗。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-P0/S111"
+}

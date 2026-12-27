@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S133",
+  "enName": "Starlight River Rowing",
+  "definition": "深邃梦幻的紫色银河斜贯夜空并完整倒映在幽静湖面，画面中线附近一人独撑一叶挂着唯一暖黄小灯的扁舟轻轻漂荡，细微水纹柔柔打破完美镜像。",
+  "fitLimit": "写实商业访谈、效率工具演示或硬核数码开箱，因为星河湖舟属于强绘本童话与浪漫超现实语境。",
+  "whyItWorks": "天地同辉的紫色星河满足人类对浪漫梦境的终极想象，而全屏冷紫星海里只点亮船头那一小盏暖灯，立刻给孤独的小舟赋予了温度与故事感，让人一眼坠入童话情绪。",
+  "generalPromptZh": "以【浪漫梦境或绘本故事主题】创作星河泛舟诗意视觉画面。深邃梦幻的靛蓝与紫罗兰色【璀璨银河夜空】斜贯天际，并在平静幽深的湖面上投下连续对应的星光倒影；画面水天中线附近，一叶深色剪影【挂灯小舟与行舟人】仿佛悬浮在天地星河之间轻轻漂荡，船头唯一一盏暖橙黄小提灯在冷紫夜色里点亮温柔光晕与细碎水影，轻柔横向水纹微微荡漾打破完美镜像。绘本浪漫质感、留白辽阔，避免杂乱岸边建筑、多处乱亮暖灯与生硬硬边。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：满天紫蓝银河微光轻烁，湖面星光倒影随细微横向水纹持续轻颤；中线附近的小舟伴随水波极其轻柔地上下微伏并缓缓漂荡，船头暖灯与水下光影同步轻摇。",
+  "generalPromptEn": "Dreamy storybook starlight-river rowing scene for [ROMANTIC_OR_DREAM_THEME]. A luminous indigo-and-violet [MILKY_WAY_NIGHT_SKY] arcs across the upper half and reflects continuously across a tranquil dark lake below, gently broken by delicate horizontal water ripples. Near the horizon midline floats a silhouetted [LANTERN_ROWBOAT_AND_BOATMAN] seemingly suspended between sky and stars, with a single tiny warm amber bow lantern casting the sole warm glow and shimmering reflection on the water. Poetic painterly serenity; avoid shoreline clutter, multiple competing warm lights, or rigid mirror copy.",
+  "fitTasks": [
+    "浪漫绘本故事、睡前童话与梦幻诗意短片",
+    "音乐专辑视觉、纯音乐 MV 与治愈系晚安卡片",
+    "文旅星空营地、游船夜游与奇幻主题活动预告",
+    "游戏过场动画与情感向品牌梦境转场"
+  ],
+  "howToMake": [
+    "以画高 52%–55% 为水天交界线，上半部绘制深靛与梦幻紫交织的璀璨银河与稀疏星点，下半部做垂直镜像翻转作为湖面倒影（亮度微压 12%）。",
+    "在湖面倒影层叠加低幅横向正弦波置换（振幅 3–6px），让星光倒影泛起柔和横向水颤，避免死板上下复制。",
+    "在水天中线略偏左或偏右（x=45%–55%）绘制一叶深色剪影小舟与撑篙人（总宽占画宽 12%–16%），船头挑一盏暖橙黄小提灯并在水面投出一条细碎暖光倒影。",
+    "让小舟以 5–6 秒周期随水波上下微伏（±4px）并极缓慢向前漂行，船尾荡开一两道极淡的 V 形涟漪。"
+  ],
+  "commonPitfalls": [
+    "水面倒影和天空一模一样没有任何水波纹：看起来像软件直接上下翻转偷懒。改为在倒影区施加细微横向水波扰动与船尾涟漪。",
+    "在岸边或天空到处加满暖色灯光：抢走了船头唯一孤灯的聚焦力与诗意。改为严格保证船头提灯是全画面唯一的暖光源。"
+  ],
+  "coreTraits": [
+    {
+      "label": "天地银河镜像相连",
+      "text": "上半幅璀璨紫蓝银河与下半幅湖面星光倒影精准对应，营造天地无界的梦境奇观。"
+    },
+    {
+      "label": "小舟悬于天地中线",
+      "text": "扁舟与剪影人物稳居画面水平中轴附近，仿佛不是划在水上而是漂浮在宇宙星河之间。"
+    },
+    {
+      "label": "船头唯一暖灯点睛",
+      "text": "全片冷紫深蓝星海中，只有船头悬挂的一盏小灯发出温暖橙黄光晕，瞬间锁死视觉焦点。"
+    },
+    {
+      "label": "细微水纹打破死板对称",
+      "text": "湖面并非冰冷镜子，船身周围荡开的细小横向水纹让倒影轻柔晃动，赋予画面真实呼吸。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S133"
+}

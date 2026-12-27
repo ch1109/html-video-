@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S118",
+  "enName": "Guided Breathing Ring",
+  "definition": "居中的多层同心圆在固定节拍里由沉静冷蓝小圆平滑扩张成温暖橙色大圆，再从容缩回原位，圆心提示词随节奏清晰切换“吸气”与“呼气”。",
+  "fitLimit": "需要承载多段说明文字或复杂商业数据的信息页，因为居中律动大圆会强力锁定视线中心，让人无法分心读长文。",
+  "whyItWorks": "人的自主神经极易被视野中心平稳扩缩的几何圆环同步（视觉夹带效应）；把“吸气扩成暖橙、呼气缩回冷蓝”与清晰秒数进度合二为一，观众看上两轮就会不由自主跟着圆环调整肺部节奏。",
+  "generalPromptZh": "以【呼吸练习或正念减压主题】设计居中呼吸圆环引导画面。极简纯净的深邃静谧底色正中，多层通透柔和的【同心呼吸圆环】正处于由沉静冷蓝向温暖杏橙平滑扩张的饱满姿态，外圈环绕一条纤细精准的【节奏进度弧线】，圆心处安静清晰地排布着无衬线【呼吸引导短词】。整体构图绝对居中对称、光晕温润克制，避免尖锐棱角、杂乱装饰图表与刺眼荧光色。",
+  "generalMotionZh": "以 4.0 秒单轮呼吸循环为例：0.0–1.9 秒同心圆平滑正弦扩张并由冷蓝渐变为暖橙，圆心显“吸气”；1.9–2.1 秒饱满峰值轻停；2.1–3.9 秒同心圆从容缩回冷蓝小圆，圆心淡换“呼气”；3.9–4.0 秒底点轻停无缝衔接下一轮。",
+  "generalPromptEn": "Minimalist guided breathing ring interface for [MINDFULNESS_OR_BREATHING_THEME]. Anchored dead-center on a calm clean dark backdrop, softly glowing layered concentric [BREATHING_RINGS] expand smoothly while transitioning from cool tranquil blue into warm amber-orange, framed by a delicate outer [TIMING_PROGRESS_ARC] and crisp centered sans-serif [BREATH_PROMPT_WORD]. Pure geometric balance with gentle radial softness; avoid sharp jagged shapes, noisy charts, or harsh neon glare.",
+  "fitTasks": [
+    "正念冥想 App 与减压呼吸练习引导视频",
+    "专注工作番茄钟休息间隙的 1 分钟放松卡",
+    "心理健康科普与助眠播客互动视觉封面",
+    "智能手表或健康硬件呼吸功能演示切片"
+  ],
+  "howToMake": [
+    "在极简深蓝灰（#0F172A）或暖米白净底正中建立 3–4 层同心圆环，初始直径占画高 24%–28%，外圈配一条 2px 细进度轨。",
+    "设定标准 4 秒呼吸循环（或 4-4 舒缓版）：0.0–2.0 秒用平滑正弦缓动（ease-in-out）将圆环扩张至画高 62%–68%，色相由清透冷蓝（#38BDF8）平滑过渡为暖杏橙（#FB923C）。",
+    "圆心居中放无衬线清晰短词（占画高 6%–7%）：扩张期显“吸气”，在峰值短暂停顿 0.2 秒后淡换为“呼气”，2.0–4.0 秒同步缩回冷蓝初始尺寸。",
+    "最外层细圆弧随每阶段实时走满 0°–360° 进度，帮助观众准确拿捏换气时机。"
+  ],
+  "commonPitfalls": [
+    "采用线性匀速缩放并在顶点生硬折返：像机械活塞让人憋气难受。改为使用平滑正弦缓动并在吸满与呼尽处各留 0.2 秒轻缓停顿。",
+    "圆环颜色在冷蓝和暖橙之间突然跳变：视觉受惊打断放松。改为随缩放百分比连续插值平滑过渡色温。"
+  ],
+  "coreTraits": [
+    {
+      "label": "胀缩与指令严丝合缝",
+      "text": "圆环扩大时显示“吸气”并渐暖，收缩时切换“呼气”并转冷，视觉与文字零延迟同步。"
+    },
+    {
+      "label": "圆心锚点绝对稳固",
+      "text": "多层同心圆无论如何胀缩都死锁画布正中，给练习者一个安定不飘移的凝视焦点。"
+    },
+    {
+      "label": "外环进度清晰可读",
+      "text": "外圈细进度弧或柔和刻度直观呈现当前吸呼剩余时长，让呼吸节奏提前有心理预期。"
+    },
+    {
+      "label": "冷暖色温情绪映射",
+      "text": "冷蓝代表沉静蓄气起点，暖橙代表充盈绽放峰值，色彩过渡如心跳般自然无断层。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S118"
+}

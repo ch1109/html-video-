@@ -1,88 +1,130 @@
 {
- "v": 1,
- "id": "S192",
- "interactive": {
-  "kind": "hover-focus",
-  "title": "焦点工作台：仅高亮当前操作区",
-  "guide": "移动光标或按方向键切换区域；点击确认进入聚焦态，点击锁定区域触发错误提示，按 Esc 退回默认。",
-  "states": [
-   "idle",
-   "dragging",
-   "hover",
-   "dropped",
-   "cancelled",
-   "error"
+  "v": 1,
+  "id": "S192",
+  "enName": "Focus Workbench Spotlight",
+  "definition": "复杂软件界面整体褪成低对比灰调，光标移至目标操作区后，仅该卡片恢复全彩并沿引导线放大弹出至清晰展示区，背景布局仍保持可辨。",
+  "fitLimit": "需要沉浸展示视觉美感或全屏游戏画面的宣传片，因为去色降灰与连线放大带有强烈的教学解说属性。",
+  "whyItWorks": "真实软件界面往往挤满数十个图标和面板，新手看录屏极易找不到光标在哪。把全局压灰同时只恢复单一操作区的色彩并牵线放大，既保留了“这个按钮在界面右上角”的空间地图，又彻底清除了其余按钮的视觉噪音。",
+  "generalPromptZh": "以【软件类型与操作场景】设计焦点工作台界面演示画面。完整高分辨率的【软件主界面】平铺底层并整体褪为低对比中性浅灰，仍可隐约辨认导航栏与布局结构；画面中箭头光标精准停留在【目标功能按钮】上，唯独该区域恢复鲜明原色，并由一条干净细指示线牵引至画面右上方放大呈现清晰的【放大功能卡片与参数】。整体清爽克制、文字锐利易读，避免全黑遮罩、厚重霓虹光晕与杂乱装饰贴纸。",
+  "generalMotionZh": "以 4.0 秒操作演示为例：0.0–0.7 秒全彩界面平滑褪为浅灰，光标自中下方沿微弧移向目标按钮；0.7–1.1 秒光标轻点，目标区瞬间恢复彩色并拉出细引导线将卡片放大 160% 落定至右上方（ease-out 0.3s）；1.1–3.3 秒放大卡片静止供阅读；3.3–4.0 秒卡片收回原位完成一次聚焦。",
+  "generalPromptEn": "Clean UI focus workbench demonstration screen for [SOFTWARE_WORKFLOW_THEME]. A full high-resolution [SOFTWARE_INTERFACE] fills the background desaturated into soft low-contrast gray while keeping menu layout recognizable. A crisp cursor hovers over [TARGET_ACTION_BUTTON], restoring full vibrant color only to that region while a thin neat connector line links it to an enlarged sharp callout of [ZOOMED_FEATURE_CARD] floating cleanly in the upper right. Sharp readable typography, minimal drop shadow; avoid pitch-black dimmers, neon glow, or cluttered stickers.",
+  "fitTasks": [
+    "SaaS 工具与专业桌面软件功能操作教程",
+    "产品新版本核心按钮与工作流更新宣讲",
+    "企业内部系统培训与 SOP 演示视频",
+    "App 或网页端高效技巧短视频切片"
   ],
-  "variant": "focus",
-  "items": [
-   {
-    "id": "canvas",
-    "label": "中央主画布",
-    "tag": "编辑区",
-    "detail": "保持原色与锐利边缘，其余面板柔和降对比度退至背景。",
-    "disabled": false
-   },
-   {
-    "id": "layers",
-    "label": "左侧图层栏",
-    "tag": "结构",
-    "detail": "选中时单独恢复清晰度，方便核对层级顺序与显隐状态。",
-    "disabled": false
-   },
-   {
-    "id": "props",
-    "label": "右侧参数栏",
-    "tag": "调节",
-    "detail": "聚焦数值滑块与颜色项，减少旁边预览框的视觉干扰。",
-    "disabled": false
-   },
-   {
-    "id": "export",
-    "label": "导出锁定区",
-    "tag": "只读",
-    "detail": "演示未授权区域的禁用拦截，点击后切入错误提示并可回退。",
-    "disabled": true
-   }
-  ]
- },
- "templateMeta": {
-  "slots": [
-   {
-    "key": "targetTitle",
-    "label": "焦点卡片名",
-    "effect": "卡片网格中第 5 张被光标唤醒并弹出放大详卡的标题（最多 10 字）。",
-    "example": "导出"
-   },
-   {
-    "key": "paper",
-    "label": "底色",
-    "effect": "整幅画布背景底色（十六进制）。",
-    "example": "#EFECE6"
-   },
-   {
-    "key": "accent",
-    "label": "聚焦绿色",
-    "effect": "唤醒后的目标卡片强调色与聚焦标识色（十六进制）。",
-    "example": "#1F9D6D"
-   },
-   {
-    "key": "btnColor",
-    "label": "按钮蓝色",
-    "effect": "放大详卡内主操作按钮颜色（十六进制）。",
-    "example": "#2563EB"
-   }
+  "howToMake": [
+    "截取高清软件界面（至少 2x 分辨率），给底层界面整体叠加去色（饱和度 -95%）与亮度 -15% 效果，保留菜单框架清晰可辨。",
+    "单独抠出目标卡片或按钮区域作为全彩图层，在光标到达目标中心并停顿 0.15 秒后，用 0.25 秒将其恢复全彩并轻浮出阴影。",
+    "复制该全彩卡片放大至 140%–175% 移至画幅空旷处（如右上方），并用 1.5px 主题色细线连接原位置锚点与放大卡片边缘。",
+    "放大卡片保持静止展示 1.8–2.5 秒供观众读清按钮文字与参数，再快速收回准备下一步操作。"
   ],
-  "locked": [
-   "固定 5.2 秒六态状态机（0.35s 悬停、1.05s 弹出、1.75s 讲解、2.95s 收回、3.65s 报错、4.55s 待命）",
-   "6 张工作台卡片清单（剪辑/调色/音频/字幕/目标卡/云同步锁定）与网格行列数固定",
-   "虚线连回原位的关系引导线与其余卡片褪成暖灰的处理逻辑不可改"
+  "commonPitfalls": [
+    "背景压得全黑或糊成一团：观众虽然看清了大卡片，但回到自己电脑上依然找不到入口在哪。改为保留 65%–75% 灰阶轮廓，不加过重模糊。",
+    "卡片还没等光标移过去就自己先弹出来：失去操作代入感。改为严格让光标先抵达、微顿点击反馈后再启动高亮与放大。"
   ],
-  "deps": [
-   "DOM 与 Canvas 2D 渲染，依赖库内 S192 六态状态机 effect",
-   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  "coreTraits": [
+    {
+      "label": "全局去色单区点亮",
+      "text": "整张软件面板压低饱和度至 0%–10% 且略降亮度，唯有被选中的功能卡片保持真实彩色。"
+    },
+    {
+      "label": "光标先到再触发",
+      "text": "鼠标指针先沿着自然弧线移动到目标按钮上悬停一瞬，再触发高亮与放大，建立清晰操作因果。"
+    },
+    {
+      "label": "连线锚定放大卡片",
+      "text": "弹出放大后的局部卡片与原始按钮位置之间保留细实线或虚线连接，观众绝不迷失它在界面哪儿。"
+    },
+    {
+      "label": "背景结构隐约可读",
+      "text": "未选中区域不完全涂黑或糊烂，保留 65%–75% 的结构轮廓，让学习者记住菜单的相对位置。"
+    }
   ],
-  "outputNote": "固定 5.2 秒，共 4 个槽位已全部列出。焦点卡片名最多 10 字，其余 5 张卡片文案与云同步锁定项需改代码；适合单功能聚焦演示，不适合长列表多卡并列说明。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T12:46:25"
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "焦点工作台：仅高亮当前操作区",
+    "guide": "移动光标或按方向键切换区域；点击确认进入聚焦态，点击锁定区域触发错误提示，按 Esc 退回默认。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "focus",
+    "items": [
+      {
+        "id": "canvas",
+        "label": "中央主画布",
+        "tag": "编辑区",
+        "detail": "保持原色与锐利边缘，其余面板柔和降对比度退至背景。",
+        "disabled": false
+      },
+      {
+        "id": "layers",
+        "label": "左侧图层栏",
+        "tag": "结构",
+        "detail": "选中时单独恢复清晰度，方便核对层级顺序与显隐状态。",
+        "disabled": false
+      },
+      {
+        "id": "props",
+        "label": "右侧参数栏",
+        "tag": "调节",
+        "detail": "聚焦数值滑块与颜色项，减少旁边预览框的视觉干扰。",
+        "disabled": false
+      },
+      {
+        "id": "export",
+        "label": "导出锁定区",
+        "tag": "只读",
+        "detail": "演示未授权区域的禁用拦截，点击后切入错误提示并可回退。",
+        "disabled": true
+      }
+    ]
+  },
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "targetTitle",
+        "label": "焦点卡片名",
+        "effect": "卡片网格中第 5 张被光标唤醒并弹出放大详卡的标题（最多 10 字）。",
+        "example": "导出"
+      },
+      {
+        "key": "paper",
+        "label": "底色",
+        "effect": "整幅画布背景底色（十六进制）。",
+        "example": "#EFECE6"
+      },
+      {
+        "key": "accent",
+        "label": "聚焦绿色",
+        "effect": "唤醒后的目标卡片强调色与聚焦标识色（十六进制）。",
+        "example": "#1F9D6D"
+      },
+      {
+        "key": "btnColor",
+        "label": "按钮蓝色",
+        "effect": "放大详卡内主操作按钮颜色（十六进制）。",
+        "example": "#2563EB"
+      }
+    ],
+    "locked": [
+      "固定 5.2 秒六态状态机（0.35s 悬停、1.05s 弹出、1.75s 讲解、2.95s 收回、3.65s 报错、4.55s 待命）",
+      "6 张工作台卡片清单（剪辑/调色/音频/字幕/目标卡/云同步锁定）与网格行列数固定",
+      "虚线连回原位的关系引导线与其余卡片褪成暖灰的处理逻辑不可改"
+    ],
+    "deps": [
+      "DOM 与 Canvas 2D 渲染，依赖库内 S192 六态状态机 effect",
+      "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+    ],
+    "outputNote": "固定 5.2 秒，共 4 个槽位已全部列出。焦点卡片名最多 10 字，其余 5 张卡片文案与云同步锁定项需改代码；适合单功能聚焦演示，不适合长列表多卡并列说明。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S192"
 }

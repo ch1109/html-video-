@@ -1,100 +1,101 @@
 {
- "v": 1,
- "id": "N113",
- "generalPromptZh": "请用“让反方先说”的结构，围绕【有争议的生活决定】写一段脚本。开头不要先把反对派写蠢，而是替反方把最强理由完整讲透，并明确承认其中至少一条确实成立；中段拿出一个能拍得到的【漏看现实事实】转回问题核心；结尾落到双方都能接受的【折中做法】。",
- "story": {
-  "topic": "阳台要不要装固定挡雨塑料棚",
-  "facts": [
-   {
-    "id": "con-light",
-    "text": "反对装固定塑料棚的理由很实在：棚板常年遮住阳光，阳台和客厅里会明显变暗"
-   },
-   {
-    "id": "con-rule",
-    "text": "另外小区要求外立面保持整齐，固定棚遇上大风还会发出持续的啪啪响声"
-   },
-   {
-    "id": "admit-two",
-    "text": "把晴天的阳台灯关掉看，遮光和外立面整齐这两条确实成立，不该硬装"
-   },
-   {
-    "id": "rain-miss",
-    "text": "但雨天斜着刮风时，雨水还是飘进没遮挡的窗台内侧，刚收进来的晾衣夹和衣袖潮了半边"
-   },
-   {
-    "id": "rollup-fix",
-    "text": "因此折中改用可收放的透明防雨卷帘：晴天卷高不挡光也不改外立面，下雨时再拉下挡住斜雨"
-   }
-  ],
-  "versions": [
-   {
-    "id": "steelman-con",
-    "title": "先帮反方把理说足",
-    "line": "不把反对意见说蠢，先真诚认下挡光和外立面两条理，再拿斜雨湿衣的实拍转出折中卷帘",
-    "beats": [
-     {
-      "fact": "con-light",
-      "role": "先给反方最强论据",
-      "say": "想给阳台装固定挡雨塑料棚，反对的人说得很有道理：棚板常年遮光，阳台和客厅都会明显变暗。"
-     },
-     {
-      "fact": "con-rule",
-      "role": "补足反方第二条硬理",
-      "say": "而且小区要求外立面保持整齐，固定棚遇上大风还会一直啪啪响。"
-     },
-     {
-      "fact": "admit-two",
-      "role": "真诚承认对方成立处",
-      "say": "关掉客厅灯在晴天看一看，遮光和外立面整齐这两条确实站得住，硬装固定棚确实不合适。"
-     },
-     {
-      "fact": "rain-miss",
-      "role": "实拍漏看的现实难题",
-      "say": "不过还有个拍得到的麻烦：遇上斜风细雨，雨水照样飘进窗台内侧，晾衣夹和衣袖潮了半边。"
-     },
-     {
-      "fact": "rollup-fix",
-      "role": "落到双方可接受折中",
-      "say": "折中办法是改用可收放的透明防雨卷帘：晴天卷起不挡光不改外立面，下雨再拉下挡住斜雨。"
-     }
+  "v": 1,
+  "id": "N113",
+  "whyItWorks": "先替反方把最强论据讲透并坦承合理之处，会立刻打破观众对“单向洗脑”的防御心理；随后用一个拍得到的漏看现实自然转向折中方案，显得客观公允，劝服力成倍放大。",
+  "generalPromptZh": "请用“让反方先说”的结构，围绕【有争议的生活决定】写一段脚本。开头不要先把反对派写蠢，而是替反方把最强理由完整讲透，并明确承认其中至少一条确实成立；中段拿出一个能拍得到的【漏看现实事实】转回问题核心；结尾落到双方都能接受的【折中做法】。",
+  "generalPromptEn": "Write a script around a [CONTROVERSIAL_LIFE_DECISION] using the \"let the counterargument speak first\" structure. Do not strawman the opposing side at the start; state its strongest case thoroughly and explicitly acknowledge at least one point that genuinely holds up. In the middle, bring in one filmable [OVERLOOKED_REALITY_FACT] to refocus the issue. Close on a [COMPROMISE_APPROACH] both sides can accept.",
+  "story": {
+    "topic": "阳台要不要装固定挡雨塑料棚",
+    "facts": [
+      {
+        "id": "con-light",
+        "text": "反对装固定塑料棚的理由很实在：棚板常年遮住阳光，阳台和客厅里会明显变暗"
+      },
+      {
+        "id": "con-rule",
+        "text": "另外小区要求外立面保持整齐，固定棚遇上大风还会发出持续的啪啪响声"
+      },
+      {
+        "id": "admit-two",
+        "text": "把晴天的阳台灯关掉看，遮光和外立面整齐这两条确实成立，不该硬装"
+      },
+      {
+        "id": "rain-miss",
+        "text": "但雨天斜着刮风时，雨水还是飘进没遮挡的窗台内侧，刚收进来的晾衣夹和衣袖潮了半边"
+      },
+      {
+        "id": "rollup-fix",
+        "text": "因此折中改用可收放的透明防雨卷帘：晴天卷高不挡光也不改外立面，下雨时再拉下挡住斜雨"
+      }
+    ],
+    "versions": [
+      {
+        "id": "steelman-con",
+        "title": "先帮反方把理说足",
+        "line": "不把反对意见说蠢，先真诚认下挡光和外立面两条理，再拿斜雨湿衣的实拍转出折中卷帘",
+        "beats": [
+          {
+            "fact": "con-light",
+            "role": "先给反方最强论据",
+            "say": "想给阳台装固定挡雨塑料棚，反对的人说得很有道理：棚板常年遮光，阳台和客厅都会明显变暗。"
+          },
+          {
+            "fact": "con-rule",
+            "role": "补足反方第二条硬理",
+            "say": "而且小区要求外立面保持整齐，固定棚遇上大风还会一直啪啪响。"
+          },
+          {
+            "fact": "admit-two",
+            "role": "真诚承认对方成立处",
+            "say": "关掉客厅灯在晴天看一看，遮光和外立面整齐这两条确实站得住，硬装固定棚确实不合适。"
+          },
+          {
+            "fact": "rain-miss",
+            "role": "实拍漏看的现实难题",
+            "say": "不过还有个拍得到的麻烦：遇上斜风细雨，雨水照样飘进窗台内侧，晾衣夹和衣袖潮了半边。"
+          },
+          {
+            "fact": "rollup-fix",
+            "role": "落到双方可接受折中",
+            "say": "折中办法是改用可收放的透明防雨卷帘：晴天卷起不挡光不改外立面，下雨再拉下挡住斜雨。"
+          }
+        ]
+      },
+      {
+        "id": "proposal-first",
+        "title": "先报方案再逐条解释",
+        "line": "开头直接给出透明卷帘方案，省事直观，但没先替反对者说透顾虑，说服感弱了半拍",
+        "beats": [
+          {
+            "fact": "rollup-fix",
+            "role": "直接抛出折中方案",
+            "say": "想解决阳台飘雨又不装固定棚，可以改用可收放的透明防雨卷帘，晴天卷起、下雨拉下。"
+          },
+          {
+            "fact": "rain-miss",
+            "role": "说明为什么需要防雨",
+            "say": "因为刮斜风下雨时，雨水会飘进没遮挡的窗台内侧，把晾衣夹和衣袖打潮半边。"
+          },
+          {
+            "fact": "con-light",
+            "role": "交代不装棚的顾虑一",
+            "say": "之所以不装固定塑料棚，一是棚板常年遮住阳光，阳台和客厅会明显变暗。"
+          },
+          {
+            "fact": "con-rule",
+            "role": "交代不装棚的顾虑二",
+            "say": "二是小区要求外立面保持整齐，固定棚遇到大风还容易发出持续的啪啪响声。"
+          },
+          {
+            "fact": "admit-two",
+            "role": "承认这两个理由成立",
+            "say": "在晴天关灯实看后也能确认，遮光和外立面整齐这两条确实成立，不该硬装。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "proposal-first",
-    "title": "先报方案再逐条解释",
-    "line": "开头直接给出透明卷帘方案，省事直观，但没先替反对者说透顾虑，说服感弱了半拍",
-    "beats": [
-     {
-      "fact": "rollup-fix",
-      "role": "直接抛出折中方案",
-      "say": "想解决阳台飘雨又不装固定棚，可以改用可收放的透明防雨卷帘，晴天卷起、下雨拉下。"
-     },
-     {
-      "fact": "rain-miss",
-      "role": "说明为什么需要防雨",
-      "say": "因为刮斜风下雨时，雨水会飘进没遮挡的窗台内侧，把晾衣夹和衣袖打潮半边。"
-     },
-     {
-      "fact": "con-light",
-      "role": "交代不装棚的顾虑一",
-      "say": "之所以不装固定塑料棚，一是棚板常年遮住阳光，阳台和客厅会明显变暗。"
-     },
-     {
-      "fact": "con-rule",
-      "role": "交代不装棚的顾虑二",
-      "say": "二是小区要求外立面保持整齐，固定棚遇到大风还容易发出持续的啪啪响声。"
-     },
-     {
-      "fact": "admit-two",
-      "role": "承认这两个理由成立",
-      "say": "在晴天关灯实看后也能确认，遮光和外立面整齐这两条确实成立，不该硬装。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-2/N113",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Write a script around a [CONTROVERSIAL_LIFE_DECISION] using the \"let the counterargument speak first\" structure. Do not strawman the opposing side at the start; state its strongest case thoroughly and explicitly acknowledge at least one point that genuinely holds up. In the middle, bring in one filmable [OVERLOOKED_REALITY_FACT] to refocus the issue. Close on a [COMPROMISE_APPROACH] both sides can accept."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-2/N113"
 }

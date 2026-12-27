@@ -1,100 +1,101 @@
 {
- "v": 1,
- "id": "N116",
- "generalPromptZh": "请用“守着一个地方”的结构，锁死一个【公共小角落】的固定机位，从天亮拍到天黑。必须用影子长短、光线冷暖或路灯变化标出时间推移；靠一件被留下的【串联物件】连接至少两组路人，并让其中至少一人复现且状态有所变化；中段必须保留一段八秒以上的无人纯光声空镜。",
- "story": {
-  "topic": "巷口石凳从清晨到入夜的一把折叠伞",
-  "facts": [
-   {
-    "id": "morning-left",
-    "text": "清晨斜光照在巷口石凳上，买菜阿姨歇脚起身拎走菜袋，却把一把浅绿色折叠伞靠在了凳边"
-   },
-   {
-    "id": "noon-empty",
-    "text": "正午影子缩到石凳底下，长镜头里没有行人，只听见风吹树叶声和远处零星人声，浅绿伞仍倚在原处"
-   },
-   {
-    "id": "youth-shift",
-    "text": "午后光线斜拉，一名背书包的年轻人坐上石凳系鞋带，起身前顺手把快滑倒的浅绿伞往凳面里挪了一掌"
-   },
-   {
-    "id": "dusk-return",
-    "text": "傍晚夕照染暖巷墙，买菜阿姨空手快步折返到石凳前，看见凳面里的浅绿伞，伸手轻轻拍了拍伞套"
-   },
-   {
-    "id": "night-calm",
-    "text": "入夜路灯亮起，石凳再次空下来，地面只剩暖黄灯影和一阵轻轻的晚风声"
-   }
-  ],
-  "versions": [
-   {
-    "id": "fixed-bench",
-    "title": "锁死石凳看光影和伞",
-    "line": "机位一天不动，靠影子移动、正午无人空镜和一把伞的去留，把两拨路人安静地串在了一起",
-    "beats": [
-     {
-      "fact": "morning-left",
-      "role": "清晨固定机位埋物件",
-      "say": "固定机位守住巷口石凳：清晨斜光里，买菜阿姨起身拎走菜袋，把一把浅绿色折叠伞靠在了凳边。"
-     },
-     {
-      "fact": "noon-empty",
-      "role": "留出纯光声无人空镜",
-      "say": "日头升到正午，影子缩到石凳底下。镜头安静留足八秒，没有人，只有风声、树叶响和独自倚着的浅绿伞。"
-     },
-     {
-      "fact": "youth-shift",
-      "role": "路人借物件产生交集",
-      "say": "午后斜光里，背书包的年轻人坐下系好鞋带，起身前顺手把快滑倒的浅绿伞往凳面里挪了一掌。"
-     },
-     {
-      "fact": "dusk-return",
-      "role": "人物复现并出现变化",
-      "say": "傍晚巷墙转暖，买菜阿姨空手快步折返，看见稳稳躺在凳面里的浅绿伞，伸手拍了拍伞套。"
-     },
-     {
-      "fact": "night-calm",
-      "role": "入夜光影完成收束",
-      "say": "入夜路灯亮起，石凳重新空着，地面只剩一圈暖黄灯影和轻轻的晚风声。"
-     }
+  "v": 1,
+  "id": "N116",
+  "whyItWorks": "固定机位从早拍到晚把空间变量归零，天光推移与留存物件成为天然时间标尺；复现人物的细微变化与中段纯光声空镜一起，把零散路人织成带时间厚度的生活切片。",
+  "generalPromptZh": "请用“守着一个地方”的结构，锁死一个【公共小角落】的固定机位，从天亮拍到天黑。必须用影子长短、光线冷暖或路灯变化标出时间推移；靠一件被留下的【串联物件】连接至少两组路人，并让其中至少一人复现且状态有所变化；中段必须保留一段八秒以上的无人纯光声空镜。",
+  "generalPromptEn": "Lock a static camera onto one [SMALL_PUBLIC_CORNER] from dawn to dusk using the \"watching one place\" structure. Signal the passage of time through shadow length, color temperature shifts, or streetlamps turning on. Use one left-behind [LINKING_OBJECT] to connect at least two groups of passersby, bringing at least one person back in a changed state. Include an empty, unpeopled light-and-sound shot lasting at least eight seconds near the middle.",
+  "story": {
+    "topic": "巷口石凳从清晨到入夜的一把折叠伞",
+    "facts": [
+      {
+        "id": "morning-left",
+        "text": "清晨斜光照在巷口石凳上，买菜阿姨歇脚起身拎走菜袋，却把一把浅绿色折叠伞靠在了凳边"
+      },
+      {
+        "id": "noon-empty",
+        "text": "正午影子缩到石凳底下，长镜头里没有行人，只听见风吹树叶声和远处零星人声，浅绿伞仍倚在原处"
+      },
+      {
+        "id": "youth-shift",
+        "text": "午后光线斜拉，一名背书包的年轻人坐上石凳系鞋带，起身前顺手把快滑倒的浅绿伞往凳面里挪了一掌"
+      },
+      {
+        "id": "dusk-return",
+        "text": "傍晚夕照染暖巷墙，买菜阿姨空手快步折返到石凳前，看见凳面里的浅绿伞，伸手轻轻拍了拍伞套"
+      },
+      {
+        "id": "night-calm",
+        "text": "入夜路灯亮起，石凳再次空下来，地面只剩暖黄灯影和一阵轻轻的晚风声"
+      }
+    ],
+    "versions": [
+      {
+        "id": "fixed-bench",
+        "title": "锁死石凳看光影和伞",
+        "line": "机位一天不动，靠影子移动、正午无人空镜和一把伞的去留，把两拨路人安静地串在了一起",
+        "beats": [
+          {
+            "fact": "morning-left",
+            "role": "清晨固定机位埋物件",
+            "say": "固定机位守住巷口石凳：清晨斜光里，买菜阿姨起身拎走菜袋，把一把浅绿色折叠伞靠在了凳边。"
+          },
+          {
+            "fact": "noon-empty",
+            "role": "留出纯光声无人空镜",
+            "say": "日头升到正午，影子缩到石凳底下。镜头安静留足八秒，没有人，只有风声、树叶响和独自倚着的浅绿伞。"
+          },
+          {
+            "fact": "youth-shift",
+            "role": "路人借物件产生交集",
+            "say": "午后斜光里，背书包的年轻人坐下系好鞋带，起身前顺手把快滑倒的浅绿伞往凳面里挪了一掌。"
+          },
+          {
+            "fact": "dusk-return",
+            "role": "人物复现并出现变化",
+            "say": "傍晚巷墙转暖，买菜阿姨空手快步折返，看见稳稳躺在凳面里的浅绿伞，伸手拍了拍伞套。"
+          },
+          {
+            "fact": "night-calm",
+            "role": "入夜光影完成收束",
+            "say": "入夜路灯亮起，石凳重新空着，地面只剩一圈暖黄灯影和轻轻的晚风声。"
+          }
+        ]
+      },
+      {
+        "id": "umbrella-recap",
+        "title": "跟着伞顺述一天经过",
+        "line": "伞怎么落下、谁挪了一把、怎么被找回都交代清楚了，但少了守在一个地方看天色变暗的呼吸感",
+        "beats": [
+          {
+            "fact": "morning-left",
+            "role": "交代伞怎么被留下",
+            "say": "清晨买菜阿姨在巷口石凳歇脚，起身拎走菜袋时把浅绿色折叠伞靠在了凳边。"
+          },
+          {
+            "fact": "youth-shift",
+            "role": "直接接上年轻人的动作",
+            "say": "午后一名背书包的年轻人坐上石凳系鞋带，离开前顺手把快滑倒的伞往凳面里挪了一掌。"
+          },
+          {
+            "fact": "dusk-return",
+            "role": "接上阿姨回来找伞",
+            "say": "傍晚阿姨空手快步折返到石凳前，看见伞还在凳面里，伸手轻轻拍了拍伞套。"
+          },
+          {
+            "fact": "noon-empty",
+            "role": "补说中午一直没人动",
+            "say": "其实从清晨到午后，正午影子缩到凳下时一直没人经过，只听见风吹树叶和远处人声。"
+          },
+          {
+            "fact": "night-calm",
+            "role": "补说入夜石凳空景",
+            "say": "到了晚上路灯亮起，石凳又恢复空荡，地面只有暖黄灯影和晚风声。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "umbrella-recap",
-    "title": "跟着伞顺述一天经过",
-    "line": "伞怎么落下、谁挪了一把、怎么被找回都交代清楚了，但少了守在一个地方看天色变暗的呼吸感",
-    "beats": [
-     {
-      "fact": "morning-left",
-      "role": "交代伞怎么被留下",
-      "say": "清晨买菜阿姨在巷口石凳歇脚，起身拎走菜袋时把浅绿色折叠伞靠在了凳边。"
-     },
-     {
-      "fact": "youth-shift",
-      "role": "直接接上年轻人的动作",
-      "say": "午后一名背书包的年轻人坐上石凳系鞋带，离开前顺手把快滑倒的伞往凳面里挪了一掌。"
-     },
-     {
-      "fact": "dusk-return",
-      "role": "接上阿姨回来找伞",
-      "say": "傍晚阿姨空手快步折返到石凳前，看见伞还在凳面里，伸手轻轻拍了拍伞套。"
-     },
-     {
-      "fact": "noon-empty",
-      "role": "补说中午一直没人动",
-      "say": "其实从清晨到午后，正午影子缩到凳下时一直没人经过，只听见风吹树叶和远处人声。"
-     },
-     {
-      "fact": "night-calm",
-      "role": "补说入夜石凳空景",
-      "say": "到了晚上路灯亮起，石凳又恢复空荡，地面只有暖黄灯影和晚风声。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-2/N116",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Lock a static camera onto one [SMALL_PUBLIC_CORNER] from dawn to dusk using the \"watching one place\" structure. Signal the passage of time through shadow length, color temperature shifts, or streetlamps turning on. Use one left-behind [LINKING_OBJECT] to connect at least two groups of passersby, bringing at least one person back in a changed state. Include an empty, unpeopled light-and-sound shot lasting at least eight seconds near the middle."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-2/N116"
 }

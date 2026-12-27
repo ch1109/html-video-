@@ -1,105 +1,106 @@
 {
- "v": 1,
- "id": "N082",
- "generalPromptZh": "请用“倒着讲”的结构，围绕一件留下【结局痕迹】的日常小事写一段脚本。开场直接亮出【结局痕迹】；接着按因果一步步往回推三到四步，每回退一次都必须重复使用同一个【回溯记号】（如固定方向擦除、钟表倒拨声或同构图闪白）；退到最早起因后，最后用几秒切回开头那个【结局痕迹】画面，让观众带着新知道的原委再看一遍。",
- "story": {
-  "topic": "玄关木柜上的半圈暗水印",
-  "facts": [
-   {
-    "id": "ring-mark",
-    "text": "晚上回家打开玄关灯，深色木柜顶面留着半圈发白的暗水印，旁边搁着一块折叠毛巾"
-   },
-   {
-    "id": "vase-moved",
-    "text": "水印正对的柜角原本摆着一只湿底玻璃杯，后来杯子被挪到木托盘上"
-   },
-   {
-    "id": "rain-return",
-    "text": "下午出门刚回来时，雨水顺着雨伞滴进玄关，那只玻璃杯刚接完温水还没擦干底"
-   },
-   {
-    "id": "rush-call",
-    "text": "当时客厅电话响起，刚放杯的人随手把湿底玻璃杯搁在木柜上就急着跑去接电话"
-   },
-   {
-    "id": "cup-wipe",
-    "text": "后来接完电话回来发现印子，把杯子挪到托盘上又拿毛巾擦过，半圈水印还是留在了木面上"
-   }
-  ],
-  "versions": [
-   {
-    "id": "trace-back",
-    "title": "由水印一步步回推",
-    "line": "每次倒退都用同样的擦拭动作转场，层层揭开水印怎么来，最后切回木柜让人觉得原委分明",
-    "beats": [
-     {
-      "fact": "ring-mark",
-      "role": "开场亮出结局痕迹",
-      "say": "晚上打开玄关灯，深色木柜顶面留着半圈发白的暗水印，旁边搁着一块折叠毛巾。"
-     },
-     {
-      "fact": "cup-wipe",
-      "role": "用统一记号退一步",
-      "say": "画面向右轻擦转场，回到印子刚被发现时：杯子被挪到托盘上，人拿毛巾擦过，半圈水印还是留在木面上。"
-     },
-     {
-      "fact": "vase-moved",
-      "role": "再退一步看清来源",
-      "say": "同样向右轻擦转场，在这之前，水印正对的柜角原本放着那只湿底玻璃杯，还没移进木托盘。"
-     },
-     {
-      "fact": "rush-call",
-      "role": "继续追到搁杯瞬间",
-      "say": "再向右轻擦转场，原来是客厅电话突然响起，放杯的人把湿底玻璃杯随手搁上木柜就跑去接了。"
-     },
-     {
-      "fact": "rain-return",
-      "role": "退回最初起因节点",
-      "say": "再次向右轻擦转场，最早是下午冒雨回家，雨水滴进玄关，杯子刚接完温水，杯底本来就没擦干。"
-     },
-     {
-      "fact": "ring-mark",
-      "role": "切回开头赋新含义",
-      "say": "画面闪回晚上玄关灯下的那半圈水印和折叠毛巾：它不只是一块污迹，而是一通来不及擦干的电话留下的。"
-     }
+  "v": 1,
+  "id": "N082",
+  "whyItWorks": "开场直接抛出带结果痕迹的结局画面，立刻抛出“怎么会这样”的强因果悬念；每次用同一种视觉记号提示时间回溯，让观众稳定跟住倒叙链条，最终回到结局时产生语义反转的余韵。",
+  "generalPromptZh": "请用“倒着讲”的结构，围绕一件留下【结局痕迹】的日常小事写一段脚本。开场直接亮出【结局痕迹】；接着按因果一步步往回推三到四步，每回退一次都必须重复使用同一个【回溯记号】（如固定方向擦除、钟表倒拨声或同构图闪白）；退到最早起因后，最后用几秒切回开头那个【结局痕迹】画面，让观众带着新知道的原委再看一遍。",
+  "generalPromptEn": "Write a script around an everyday event that leaves an [END_TRACE] using the \"told backward\" structure. Open directly on [END_TRACE], then trace three to four causal steps backward, repeating the exact same [REWIND_CUE] (such as a fixed-direction wipe, clock-rewind sound, or same-frame flash) at every step back. Once reaching the earliest cause, finish by cutting back for a few seconds to the opening [END_TRACE] so viewers re-read it with full context.",
+  "story": {
+    "topic": "玄关木柜上的半圈暗水印",
+    "facts": [
+      {
+        "id": "ring-mark",
+        "text": "晚上回家打开玄关灯，深色木柜顶面留着半圈发白的暗水印，旁边搁着一块折叠毛巾"
+      },
+      {
+        "id": "vase-moved",
+        "text": "水印正对的柜角原本摆着一只湿底玻璃杯，后来杯子被挪到木托盘上"
+      },
+      {
+        "id": "rain-return",
+        "text": "下午出门刚回来时，雨水顺着雨伞滴进玄关，那只玻璃杯刚接完温水还没擦干底"
+      },
+      {
+        "id": "rush-call",
+        "text": "当时客厅电话响起，刚放杯的人随手把湿底玻璃杯搁在木柜上就急着跑去接电话"
+      },
+      {
+        "id": "cup-wipe",
+        "text": "后来接完电话回来发现印子，把杯子挪到托盘上又拿毛巾擦过，半圈水印还是留在了木面上"
+      }
+    ],
+    "versions": [
+      {
+        "id": "trace-back",
+        "title": "由水印一步步回推",
+        "line": "每次倒退都用同样的擦拭动作转场，层层揭开水印怎么来，最后切回木柜让人觉得原委分明",
+        "beats": [
+          {
+            "fact": "ring-mark",
+            "role": "开场亮出结局痕迹",
+            "say": "晚上打开玄关灯，深色木柜顶面留着半圈发白的暗水印，旁边搁着一块折叠毛巾。"
+          },
+          {
+            "fact": "cup-wipe",
+            "role": "用统一记号退一步",
+            "say": "画面向右轻擦转场，回到印子刚被发现时：杯子被挪到托盘上，人拿毛巾擦过，半圈水印还是留在木面上。"
+          },
+          {
+            "fact": "vase-moved",
+            "role": "再退一步看清来源",
+            "say": "同样向右轻擦转场，在这之前，水印正对的柜角原本放着那只湿底玻璃杯，还没移进木托盘。"
+          },
+          {
+            "fact": "rush-call",
+            "role": "继续追到搁杯瞬间",
+            "say": "再向右轻擦转场，原来是客厅电话突然响起，放杯的人把湿底玻璃杯随手搁上木柜就跑去接了。"
+          },
+          {
+            "fact": "rain-return",
+            "role": "退回最初起因节点",
+            "say": "再次向右轻擦转场，最早是下午冒雨回家，雨水滴进玄关，杯子刚接完温水，杯底本来就没擦干。"
+          },
+          {
+            "fact": "ring-mark",
+            "role": "切回开头赋新含义",
+            "say": "画面闪回晚上玄关灯下的那半圈水印和折叠毛巾：它不只是一块污迹，而是一通来不及擦干的电话留下的。"
+          }
+        ]
+      },
+      {
+        "id": "afternoon-order",
+        "title": "从下午按顺序讲",
+        "line": "时间线最省力清楚，从进门到晚上顺畅衔接，但开场缺少半圈水印带来的悬念",
+        "beats": [
+          {
+            "fact": "rain-return",
+            "role": "交代下午进门情景",
+            "say": "下午冒雨回家，雨水顺着雨伞滴进玄关，当时那只玻璃杯刚接完温水还没擦干底。"
+          },
+          {
+            "fact": "rush-call",
+            "role": "接上电话响的插曲",
+            "say": "这时客厅电话响起，放杯的人随手把湿底玻璃杯搁在木柜上就急着跑去接电话。"
+          },
+          {
+            "fact": "vase-moved",
+            "role": "说明杯子原本位置",
+            "say": "因此柜角那个位置上摆过这只湿底玻璃杯，后来才被挪到木托盘上。"
+          },
+          {
+            "fact": "cup-wipe",
+            "role": "讲述发现后的处理",
+            "say": "接完电话回来发现印子，把杯子挪到托盘上又拿毛巾擦过，半圈水印还是留在了木面上。"
+          },
+          {
+            "fact": "ring-mark",
+            "role": "落在晚上的最终画面",
+            "say": "到了晚上回家打开玄关灯，深色木柜顶面留着这半圈发白的暗水印，旁边搁着那块折叠毛巾。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "afternoon-order",
-    "title": "从下午按顺序讲",
-    "line": "时间线最省力清楚，从进门到晚上顺畅衔接，但开场缺少半圈水印带来的悬念",
-    "beats": [
-     {
-      "fact": "rain-return",
-      "role": "交代下午进门情景",
-      "say": "下午冒雨回家，雨水顺着雨伞滴进玄关，当时那只玻璃杯刚接完温水还没擦干底。"
-     },
-     {
-      "fact": "rush-call",
-      "role": "接上电话响的插曲",
-      "say": "这时客厅电话响起，放杯的人随手把湿底玻璃杯搁在木柜上就急着跑去接电话。"
-     },
-     {
-      "fact": "vase-moved",
-      "role": "说明杯子原本位置",
-      "say": "因此柜角那个位置上摆过这只湿底玻璃杯，后来才被挪到木托盘上。"
-     },
-     {
-      "fact": "cup-wipe",
-      "role": "讲述发现后的处理",
-      "say": "接完电话回来发现印子，把杯子挪到托盘上又拿毛巾擦过，半圈水印还是留在了木面上。"
-     },
-     {
-      "fact": "ring-mark",
-      "role": "落在晚上的最终画面",
-      "say": "到了晚上回家打开玄关灯，深色木柜顶面留着这半圈发白的暗水印，旁边搁着那块折叠毛巾。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-2/N082",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Write a script around an everyday event that leaves an [END_TRACE] using the \"told backward\" structure. Open directly on [END_TRACE], then trace three to four causal steps backward, repeating the exact same [REWIND_CUE] (such as a fixed-direction wipe, clock-rewind sound, or same-frame flash) at every step back. Once reaching the earliest cause, finish by cutting back for a few seconds to the opening [END_TRACE] so viewers re-read it with full context."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-2/N082"
 }

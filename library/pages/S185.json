@@ -1,0 +1,125 @@
+{
+  "v": 1,
+  "id": "S185",
+  "enName": "Variable Font Tide",
+  "definition": "深沉海蓝纯净底色上，一行水平排齐的文字被一道无形浪潮自左向右平滑推过，波峰扫到哪个字，那个字便同步平滑膨胀变粗、变宽并亮起温暖金色，浪过后又优雅退回纤细浅色。",
+  "fitLimit": "需要密集呈现多行段落正文的长字幕场景，因为多行文字同时做字宽潮汐伸缩会导致频繁换行与排版错乱。",
+  "whyItWorks": "不用一滴真水，单靠可变字体的字重、字宽与金白色彩沿一行字同步起伏，就让观众真切“看见了一道潮水涌过文字”；基线稳丝不动而内部肌肉澎湃流动的反差，展现出极具克制感的动态字体美学。",
+  "generalPromptZh": "以【音乐片头或艺术主题】创作可变字体潮汐极简排版画面。纯粹深邃的海蓝色底面上，单行大字【核心短句标题】稳稳贴齐同一条笔直水平基线居中排布；一道无形潮浪正自左向右平滑推过字行，处于波峰正中的两个字明显膨胀为极具张力的极粗宽暖金色，紧邻左右字呈渐次过渡的半粗微金态，而浪外两端字则保持纤细清冷的雾白。极简现代平面张力十足、边缘刀切锐利，避免上下歪斜跳动、杂乱水花贴图与多余背景纹理。",
+  "generalMotionZh": "以 4.0 秒无缝潮汐循环为例：深蓝底面上整行文字紧贴水平基线稳固居中，一道平滑波峰自左向右匀速扫过每个字；浪到之处字符无级变粗、变宽并同步点亮为暖金，浪过后优雅退回纤细雾白。",
+  "generalPromptEn": "Modern variable-font kinetic typography poster for [MUSIC_TITLE_OR_ART_THEME]. Centered strictly along one rigid horizontal baseline on a deep ocean-navy backdrop, a single bold line of [CORE_DISPLAY_PHRASE] shows a smooth typographic wave passing from left to right: the characters at the wave crest swell seamlessly into ultra-bold wide glowing gold, adjacent letters taper gracefully in medium weight, and distant letters stay ultra-thin cool mist-white. Razor-sharp Swiss typographic precision; avoid bouncing baselines, literal water splashes, or background clutter.",
+  "fitTasks": [
+    "音乐专辑片头、电子乐与播客主标题动效",
+    "现代科技品牌、字体设计展与艺术节动态海报",
+    "情绪起伏或声波可视化结合的极简歌词卡片",
+    "高端商业短片极简大字章节转场"
+  ],
+  "howToMake": [
+    "在深海蓝（#0A1931）极简纯色底面正中，沿一条固定水平基线排布 4–8 个单行大字（字高占画高 14%–18%），选用支持 Weight（100–900）与 Width（75%–125%）双轴的可变字体。",
+    "设定一道自左向右匀速推进的钟形波函数（周期 3.0–4.0 秒，波宽覆盖约 2.5 个字符宽度）。",
+    "将每个字符的 Weight 轴、Width 轴与颜色插值共同绑定至该字符处的波峰高度：波谷处保持纤细（Weight 200、冷雾白 #CBD5E1），波峰到达时推至极粗宽（Weight 900、Width 120%、暖金 #F5B841）。",
+    "开启字符间距动态补偿，防止中间字变宽时把两边字挤出安全区，确保整行始终居中平稳。"
+  ],
+  "commonPitfalls": [
+    "波峰经过时每个字乱七八糟上下跳动：破坏极简字体潮汐的高级秩序感。改为锁死水平基线不动，纯粹靠字重、字宽与颜色的连续形变表达浪涌。",
+    "没有可变字体平滑过渡，生硬在细体和粗体两档之间一闪切换：看起来像排版渲染故障。改为使用真可变字体无级插值或连续描边加粗缩放模拟。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字重字宽无级连续变",
+      "text": "依托可变字体轴（Weight & Width），每个字从极细窄到极粗宽连续平滑呼吸，绝非生硬替换字形。"
+    },
+    {
+      "label": "单波峰连带邻字起伏",
+      "text": "波峰中心字最粗最宽，紧邻左右两字呈递减过渡态，整行字像海面一道真正的涌浪滑过。"
+    },
+    {
+      "label": "色彩随字重同步点亮",
+      "text": "文字粗细每增一分，填充色同步由清冷雾白/浅蓝过渡为耀眼暖金，视觉波峰一眼锁定。"
+    },
+    {
+      "label": "基线平直绝不上下跳",
+      "text": "无论字重字宽如何澎湃起伏，整行文字始终牢牢贴齐同一条水平基线，保持现代排版定力。"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "动态字体实验 · 潮汐波峰",
+      "title": "字重随波峰逐字点亮变金",
+      "longTitle": "在深蓝底面上让潮水波峰从左向右扫过整行字使当前波峰处字形变粗变宽变金同时带动相邻两字柔和过渡",
+      "lead": "不靠整行闪烁抢戏，而是用连续可变字重把静态口号变成一条有呼吸起伏的金色文字波浪。",
+      "stat": "100→900",
+      "statLabel": "可变字重连续跨度",
+      "imageNote": "示意区：深蓝底上横排大字随左至右波峰逐字加粗展宽并泛金",
+      "items": [
+        {
+          "label": "驱动轴线",
+          "value": "字重与字宽双轴"
+        },
+        {
+          "label": "邻字联动",
+          "value": "高斯波峰平滑衰减"
+        },
+        {
+          "label": "色彩同步",
+          "value": "深蓝渐映暖金"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "horizontal-wave-stage",
+        "name": "全宽横向潮汐舞台法（推荐）",
+        "hint": "把中段 50% 高度完整让给单行横排大字展开波峰，长说明收在左下窄栏、双轴参数收在右下，不挡波浪横向奔涌。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先被中段左侧起浪的金色粗字吸引",
+            "x": 34.0,
+            "y": 46.0
+          },
+          {
+            "step": 2,
+            "label": "顺波峰从左向右追踪字重起伏",
+            "x": 72.0,
+            "y": 46.0
+          },
+          {
+            "step": 3,
+            "label": "再落左下导语与右下参数核对",
+            "x": 36.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "multiline-boxed-text",
+        "name": "普通多行窄框折行排法",
+        "hint": "把动态大字硬塞进左侧窄栏折成三四行，横向波峰刚起就被换行截断，文字起伏显得零碎混乱。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先看左上被折成多行的碎字块",
+            "x": 28.0,
+            "y": 28.0
+          },
+          {
+            "step": 2,
+            "label": "视线在折行间跳动难以感知波峰",
+            "x": 28.0,
+            "y": 56.0
+          },
+          {
+            "step": 3,
+            "label": "右侧大片深蓝空着却塞了杂项",
+            "x": 72.0,
+            "y": 54.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S185"
+}

@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S059",
- "definition": "在等距固定视角下，将地形、建筑、植物与生物全部用相同尺寸的纯色硬边小立方体堆叠构成；每个方块靠顶面亮、侧面暗的三面明度差交代体积，常按波浪次序逐排升起搭成。",
- "fitLimit": "不适合呈现真实细腻的人物情感表演或高精度曲面工业产品，因为统一的等大像素立方网格会抹去微表情和光滑工业倒角。",
- "whyItWorks": "整个世界遵循“同一种小方块搭成”的极简规则，观众一眼看懂构图秩序；等距视角与清晰的三面明度差天然清爽利落，成排波浪式升起则把静态展示变成充满趣味的“现场搭建”过程。",
- "generalPromptZh": "清爽明快的等距视角体素积木 3D 场景，置于柔和【天空渐变背景】中。整座【场景主体与微缩地貌】（如浮岛、村落、街角或营地）中的所有地形、建筑、树木、水体与角色全部由完全相同尺寸的纯色硬边小立方体堆叠而成。方块表面光滑硬边无贴图纹理，严格呈现顶面受光偏亮、左/右侧面依次偏暗的清晰三面明度关系，主体采用【自然清爽配色】。不要混用大小不一的方块、不要贴写实草石泥土照片贴图、不要消除棱边光影差异。",
- "generalMotionZh": "以 4.0 秒对角线建成为例：0.0–1.9 秒干净天空中，构成微缩场景的方块按从后排到前排的对角线波次逐格从下方升到位，先快后慢利落落座，水体与树冠紧随浮现；1.9–3.4 秒整座体素场景完整定格展示，水面方块呈现轻微明暗起伏波动；3.4–4.0 秒由最前排开始加速落下收回。",
- "generalPromptEn": "Clean isometric voxel-block 3D scene set against a soft [SKY_GRADIENT_BACKGROUND]. Construct every part of [MINIATURE_SCENE_SUBJECT] — terrain, structures, foliage, water, and figures — strictly from uniform-sized solid-color hard-edged cubes stacked on a single grid. Keep all blocks completely untextured with sharp edges and crisp three-value shading: bright top faces and two darker side faces to clearly read volume, colored in a [CLEAN_VOXEL_PALETTE]. No mismatched block sizes, no realistic photo textures on cubes, and no flat unshaded faces lacking top-to-side contrast.",
- "fitTasks": [
-  "游戏化叙事、规则说明与流程演示",
-  "城市建设、地理沙盘与环保科普片",
-  "儿童编程、团队协作与教育类开场",
-  "轻量产品架构或功能模块的微缩展示"
- ],
- "howToMake": [
-  "先确立统一的网格单位（如 11×11 底座）与等距固定机位，强制全场景所有元素使用完全一致的小方块尺寸。",
-  "每个材质只选一种纯净基础色（如草绿 #6CBF4B、泥棕 #94683F、水蓝 #3F8FF0、雪白 #F3F7FB），禁用写实照片贴图。",
-  "统一设置顶部偏亮、左侧中明、右侧偏暗的三面明度差，让每个方块转角都利落跳出。",
-  "把高点（山峰、高楼）排在后角，低点（水池、入口）放在前角，避免前景遮挡后景。",
-  "做动画时按后排到前排的对角线波次让方块从下方先快后慢升起，建成后停住 1.5 秒并保留水面微动。"
- ],
- "commonPitfalls": [
-  "为了做细节把某些小道具换成一半大的小方块，破坏体素网格统一感；改法是全场景锁死同一方块尺寸。",
-  "往立方体表面贴写实草皮、木纹或玻璃照片，看起来像老旧粗糙游戏；改法是回归纯色硬边三面明度。",
-  "整座小岛一次瞬间弹出，丢掉了“积木搭建”的惊喜过程；改法是按波次逐排升起。",
-  "顶面和两个侧面颜色明度太接近，立体堆叠糊成一片彩格；改法是明显拉开三面亮度阶梯。"
- ],
- "coreTraits": [
-  {
-   "label": "等大方块堆叠",
-   "text": "山林、建筑、水面与人物全由同一尺寸的硬边小立方体按网格拼成。"
-  },
-  {
-   "label": "等距固定视角",
-   "text": "采用经典斜俯等距镜头，所有平行棱边规整有序、无夸张透视畸变。"
-  },
-  {
-   "label": "三面明度清晰",
-   "text": "无照片贴图，仅靠顶面亮、两个侧面依次偏暗区分每个方块的立体朝向。"
-  },
-  {
-   "label": "波次逐排升起",
-   "text": "动效让方块从后向前依次升降就位，直观呈现世界被搭建出来的过程。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S059"
+  "v": 1,
+  "id": "S059",
+  "enName": "Voxel Block World",
+  "definition": "在等距固定视角下，将地形、建筑、植物与生物全部用相同尺寸的纯色硬边小立方体堆叠构成；每个方块靠顶面亮、侧面暗的三面明度差交代体积，常按波浪次序逐排升起搭成。",
+  "fitLimit": "不适合呈现真实细腻的人物情感表演或高精度曲面工业产品，因为统一的等大像素立方网格会抹去微表情和光滑工业倒角。",
+  "whyItWorks": "整个世界遵循“同一种小方块搭成”的极简规则，观众一眼看懂构图秩序；等距视角与清晰的三面明度差天然清爽利落，成排波浪式升起则把静态展示变成充满趣味的“现场搭建”过程。",
+  "generalPromptZh": "清爽明快的等距视角体素积木 3D 场景，置于柔和【天空渐变背景】中。整座【场景主体与微缩地貌】（如浮岛、村落、街角或营地）中的所有地形、建筑、树木、水体与角色全部由完全相同尺寸的纯色硬边小立方体堆叠而成。方块表面光滑硬边无贴图纹理，严格呈现顶面受光偏亮、左/右侧面依次偏暗的清晰三面明度关系，主体采用【自然清爽配色】。不要混用大小不一的方块、不要贴写实草石泥土照片贴图、不要消除棱边光影差异。",
+  "generalMotionZh": "以 4.0 秒对角线建成为例：0.0–1.9 秒干净天空中，构成微缩场景的方块按从后排到前排的对角线波次逐格从下方升到位，先快后慢利落落座，水体与树冠紧随浮现；1.9–3.4 秒整座体素场景完整定格展示，水面方块呈现轻微明暗起伏波动；3.4–4.0 秒由最前排开始加速落下收回。",
+  "generalPromptEn": "Clean isometric voxel-block 3D scene set against a soft [SKY_GRADIENT_BACKGROUND]. Construct every part of [MINIATURE_SCENE_SUBJECT] — terrain, structures, foliage, water, and figures — strictly from uniform-sized solid-color hard-edged cubes stacked on a single grid. Keep all blocks completely untextured with sharp edges and crisp three-value shading: bright top faces and two darker side faces to clearly read volume, colored in a [CLEAN_VOXEL_PALETTE]. No mismatched block sizes, no realistic photo textures on cubes, and no flat unshaded faces lacking top-to-side contrast.",
+  "fitTasks": [
+    "游戏化叙事、规则说明与流程演示",
+    "城市建设、地理沙盘与环保科普片",
+    "儿童编程、团队协作与教育类开场",
+    "轻量产品架构或功能模块的微缩展示"
+  ],
+  "howToMake": [
+    "先确立统一的网格单位（如 11×11 底座）与等距固定机位，强制全场景所有元素使用完全一致的小方块尺寸。",
+    "每个材质只选一种纯净基础色（如草绿 #6CBF4B、泥棕 #94683F、水蓝 #3F8FF0、雪白 #F3F7FB），禁用写实照片贴图。",
+    "统一设置顶部偏亮、左侧中明、右侧偏暗的三面明度差，让每个方块转角都利落跳出。",
+    "把高点（山峰、高楼）排在后角，低点（水池、入口）放在前角，避免前景遮挡后景。",
+    "做动画时按后排到前排的对角线波次让方块从下方先快后慢升起，建成后停住 1.5 秒并保留水面微动。"
+  ],
+  "commonPitfalls": [
+    "为了做细节把某些小道具换成一半大的小方块，破坏体素网格统一感；改法是全场景锁死同一方块尺寸。",
+    "往立方体表面贴写实草皮、木纹或玻璃照片，看起来像老旧粗糙游戏；改法是回归纯色硬边三面明度。",
+    "整座小岛一次瞬间弹出，丢掉了“积木搭建”的惊喜过程；改法是按波次逐排升起。",
+    "顶面和两个侧面颜色明度太接近，立体堆叠糊成一片彩格；改法是明显拉开三面亮度阶梯。"
+  ],
+  "coreTraits": [
+    {
+      "label": "等大方块堆叠",
+      "text": "山林、建筑、水面与人物全由同一尺寸的硬边小立方体按网格拼成。"
+    },
+    {
+      "label": "等距固定视角",
+      "text": "采用经典斜俯等距镜头，所有平行棱边规整有序、无夸张透视畸变。"
+    },
+    {
+      "label": "三面明度清晰",
+      "text": "无照片贴图，仅靠顶面亮、两个侧面依次偏暗区分每个方块的立体朝向。"
+    },
+    {
+      "label": "波次逐排升起",
+      "text": "动效让方块从后向前依次升降就位，直观呈现世界被搭建出来的过程。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S059"
 }

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S143",
+  "enName": "Audio Particle Mountains",
+  "definition": "近黑深邃暗场中，粉、紫、金三色细密发光粒子堆叠成前后多道起伏山脊，中央主高峰紧随四拍重音节拍律动膨胀，画面顶部一列细小音频条同步轻快起伏。",
+  "fitLimit": "无明显节奏鼓点的安静朗诵、古典极简书评或日间政务汇报，因为粉紫金暗场脉冲山脉强依赖电子音乐的强拍驱动。",
+  "whyItWorks": "把无形的低频鼓点变成眼前一座会随节拍呼吸隆起的发光粒子山脉，再用顶部一排精巧音频条做声音参照，观众瞬间建立“我听到的每一记低音都在推高山峰”的通感爽感。",
+  "generalPromptZh": "以【电子音乐或声学视觉主题】创作音乐粒子山脉视觉画面。近乎纯黑的深邃背景中，无数细密发光粒子按等高线立体堆叠成前后多道起伏的【粒子山脊群】，色彩由山脚深紫向山腰玫粉、峰顶炽金层层过渡，中央主峰正随强拍能量饱满隆起闪耀；画面顶部居中安静排布着一排极细精致的【同步音频短条】呼应声波。整体视觉张力十足、层次立体，避免杂乱无形噪点雾、粗笨频谱条与刺眼白光过曝。",
+  "generalMotionZh": "以 4.0 秒四拍音乐循环为例：多层粉紫金粒子山脊持续微幅流动，每逢重拍低音落点，中央主高峰迅速向上膨胀 30% 并点亮峰顶金光，随后弹性回落；顶部细小音频条全程随音乐频段实时同步起伏。",
+  "generalPromptEn": "Audio-reactive glowing particle mountain visual for [ELECTRONIC_MUSIC_OR_AUDIO_THEME]. Inside a near-black void, dense luminous particles sculpt layered foreground-to-background [PARTICLE_MOUNTAIN_RIDGES] colored from deep violet bases through vibrant magenta slopes to glowing warm-gold peaks, with the central summit surging upward on the beat. Centered near the top edge sits a delicate row of ultra-thin [SYNCED_AUDIO_BARS] mirroring the sound. Crisp dimensional energy and clean dark space; avoid shapeless noise fog, chunky bars, or blown-out white glare.",
+  "fitTasks": [
+    "电子音乐、合成器浪潮与演出舞台主视觉",
+    "音乐播客、音频平台歌单动态封面与宣传片",
+    "音频设备、耳机低音炮性能可视化短片",
+    "科技峰会开场倒计时与夜场活动预告"
+  ],
+  "howToMake": [
+    "在近黑（#06050D）画布中构建 3–4 层由密排粒子组成的 3D 山脊网面，中央主峰置于画幅正中偏下，左右山坡平滑收低。",
+    "按海拔高度映射粒子色彩：山脚深靛紫（#4C1D95）、山腰亮玫粉（#EC4899）、峰顶炽暖金（#FBBF24），峰值处叠加适度柔和辉光。",
+    "提取音频低频包络（40–120Hz）驱动中央主峰高度上下波动 25%–40% 并微扩粒子间距，形成四拍节奏下的有力膨胀感。",
+    "在画面顶部安全区（y=10%–14%）居中排布 28–40 根细小短频谱条（宽 2–3px、最高不超过画高 5%），随全频段实时轻跳呼应。"
+  ],
+  "commonPitfalls": [
+    "粒子太散看不出“山脉”轮廓：变成一团毫无章法的彩色噪点雾。改为沿清晰等高线或网格排布粒子，强化山脊脊线密度。",
+    "顶部频谱条做得又粗又大抢了粒子山脉的主角光环：画面上下打架。改为保持顶部音频条纤细克制，仅作辅助声音标尺。"
+  ],
+  "coreTraits": [
+    {
+      "label": "粒子叠出前后山脊层次",
+      "text": "由前至后排布 3–4 道颜色渐变的发光粒子山脉，山脊线清晰立体而非散乱星云。"
+    },
+    {
+      "label": "主峰紧踩四拍低音膨胀",
+      "text": "中央最高峰的高度与粒子亮度直接由音频低频鼓点驱动，每逢重拍干脆拔高扩散再回落。"
+    },
+    {
+      "label": "顶部细音频条实时呼应",
+      "text": "画面上方居中或通栏排布一排极细极简的频谱小条，与山脉起伏形成严谨的声画互证。"
+    },
+    {
+      "label": "粉紫金暗场高级撞色",
+      "text": "暗紫打底、玫粉勾勒中坡、暖金点亮受拍峰顶，在近黑背景中层次鲜明而不俗艳。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S143"
+}

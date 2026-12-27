@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S117",
+  "enName": "Bioluminescent Jellyfish Drift",
+  "definition": "深邃幽蓝水体中，三只半透明粉蓝紫水母规律胀缩伞盖缓缓游升，细长触须滞后柔和甩动，细小晶莹气泡从暗蓝深处缓慢上浮。",
+  "fitLimit": "快节奏运动饮料、硬核数码参数测评或商务财报视频，因为慢悠悠的水母飘游会把观众带入昏沉放松状态。",
+  "whyItWorks": "水母“先收伞推水、触须慢半拍跟上”的流体滞后力学本身就极具催眠美感；大面积深蓝暗水配合柔润半透明粉紫微光，能迅速放慢观众的视觉扫描频率，自然诱导平静的放松情绪。",
+  "generalPromptZh": "以【舒缓音乐或深海主题】创作水母漂游氛围视觉画面。深邃幽蓝的大面积海洋暗场中，三只大小错落、通体半透明的粉蓝紫【水母主体】优雅悬浮，伞盖呈柔润薄纱质感并透出细腻柔和的边缘荧光，身后拖着纤长弯折的半透明触须；四周静静漂浮着零星细小的【上浮微气泡】。画面留白充裕、光影梦幻静谧，避免刺眼荧光过曝、密集塞满水母与浑浊灰暗水色。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：三只水母按各自错开的 2.8 秒周期规律收缩伞盖向上轻推、随后舒张缓滑，纤长触须滞后半拍拉出柔美波浪弯曲；细小气泡在深蓝水体中持续缓慢上浮。",
+  "generalPromptEn": "Tranquil deep-sea jellyfish drift visual for [RELAXATION_OR_OCEAN_THEME]. Suspended within vast deep-navy ocean negative space, three translucent pink, cyan, and violet [JELLYFISH_SUBJECTS] of varied scale float gracefully with delicate softly glowing dome rims and trailing curved tentacles, accompanied by sparse tiny [RISING_MICRO_BUBBLES]. Ethereal soft bioluminescent lighting with calm depth; avoid harsh neon blowouts, overcrowded creatures, or muddy water tones.",
+  "fitTasks": [
+    "放松冥想音乐、助眠白噪音与氛围电子乐视觉",
+    "海洋馆导览、深海生态科普与环保公益短片",
+    "护肤补水、舒缓精华类美妆氛围广告",
+    "艺术展投影与夜间沉浸式空间循环背景"
+  ],
+  "howToMake": [
+    "建立深海蓝（#041028 至 #0B254D）纵向暗场渐变，顶部叠入极淡的 10% 水面微光束，底部保持近黑留空。",
+    "在画幅中错落摆放 3 只大小有别的半透明水母（主角占画高 26%–32%，另两只占 14%–20% 拉开景深），采用粉紫、冰蓝与淡靛边缘发光材质。",
+    "为每只水母设 2.4–3.2 秒错相胀缩周期：收缩阶段（0.8 秒）伞盖变窄变高并向上推进，舒张阶段（1.8 秒）伞盖撑宽缓滑。",
+    "给每根长触须绑定延迟 0.25–0.4 秒的正弦跟随波浪，同时在背景散布 20–30 颗极细半透明气泡以极低速匀速上浮。"
+  ],
+  "commonPitfalls": [
+    "伞盖和触须像一整块塑料一起上下平移：彻底失去深海生物的柔软生命力。改为严格分离伞盖形变与触须的滞后波浪运动。",
+    "发光开得太猛变成刺眼荧光灯管：破坏深海温柔氛围。改为压低发光阈值，仅保留半透明边缘与内部细纹的柔和微光。"
+  ],
+  "coreTraits": [
+    {
+      "label": "伞盖律动弹性胀缩",
+      "text": "水母伞盖按 2–3 秒周期先舒张蓄力、再收紧推水前行，节奏像深海里的缓慢心跳。"
+    },
+    {
+      "label": "触须滞后波浪拖尾",
+      "text": "纤长触须与口腕比伞盖动作晚半拍响应，顺水流拉出柔美 S 形弯折，杜绝僵硬同动。"
+    },
+    {
+      "label": "深蓝水体大面积留空",
+      "text": "画面 65% 以上保持深邃海蓝暗场与柔和顶光衰减，赋予水母充足的漂浮呼吸感。"
+    },
+    {
+      "label": "半透明柔和荧光边缘",
+      "text": "粉、蓝、紫三色如薄纱般半透明叠染，仅在伞盖边缘与内部脉络泛出柔光而不刺眼。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S117"
+}

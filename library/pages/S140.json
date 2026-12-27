@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S140",
+  "enName": "Sky Lanterns Ascending",
+  "definition": "深蓝静谧暮空中，无数暖橙发光天灯大小错落、层层摇曳由低向高缓缓升起，温暖火光照亮大片夜空，地平线上四个静止仰望的人影稳住辽阔尺度。",
+  "fitLimit": "冷静理性的商业数据分析或工业科技产品拆解，因为满天暖橙许愿天灯自带浓厚的仪式祈福与浪漫情感滤镜。",
+  "whyItWorks": "冷深蓝暮空与暖橙灯火是最能直击人心的情感冷暖配对；在地平线放上四个仰望天灯的微小剪影，立刻把观众拉入现场视角，随着漫天灯火由低向高摇曳升腾，自然生发出满怀希冀的温暖感动。",
+  "generalPromptZh": "以【节日许愿或温暖纪念主题】创作天灯升空浪漫视觉画面。深邃静谧的深蓝暮空中，数十盏大小不一、远近层层错落的【暖橙发光天灯】正由低向高摇曳升起，灯罩透出温暖金橙烛光并柔柔照亮暗蓝夜空，远处化作漫天温暖光点；画面底端平缓地平线上，四个微小安静的【仰望人物剪影】静立眺望，衬托出辽阔天地尺度。冷暖色调浓郁动人、光影柔和，避免尺寸雷同排阵、刺眼过曝白团与杂乱文字。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：底端地平线与四个仰望剪影静立不动；前中远三层暖橙天灯各自伴随轻柔左右微晃与细微烛火呼吸，由低向高持续错落升入深蓝暮空。",
+  "generalPromptEn": "Heartwarming sky-lanterns ascending night scene for [FESTIVAL_OR_WISH_THEME]. Across a vast deep-indigo twilight sky, dozens of varied-scale [WARM_GLOWING_LANTERNS] drift upward in rich foreground-to-distance layers, radiating cozy amber-orange candlelight that softens the dark blue sky; along the low dark horizon stand four small quiet [SILHOUETTED_WATCHERS] gazing upward to anchor the grand scale. Rich warm-against-cool emotional contrast; avoid uniform grid spacing, blown-out white blobs, or visual clutter.",
+  "fitTasks": [
+    "中秋、元宵、跨年与春节等传统节日许愿视频",
+    "公益祈福、毕业致敬与暖心纪念日短片",
+    "文旅夜游节庆活动与浪漫婚礼开场画面",
+    "励志收尾与温情品牌年度祝福卡片"
+  ],
+  "howToMake": [
+    "铺设由顶部深靛蓝（#07142B）至地平线暮青蓝（#183153）的渐变夜空，底端画高 12%–15% 处设平缓深色山坡地平线。",
+    "在地平线偏中或黄金分割处立起 4 个静立仰望的人物剪影（高度仅占画高 7%–9%），作为空间尺度锚点。",
+    "分前、中、远三层布置 40–70 盏暖橙天灯：内部偏亮金黄、纸罩呈暖橙红，外圈叠柔和暖光晕；前景灯体大且升速稍快（每秒画高 7%–9%），远景细小缓升。",
+    "给每盏天灯叠加独立水平轻晃（±4° 倾角、微幅正弦漂移）与内部烛火 5%–10% 细微闪烁，避免机械僵硬。"
+  ],
+  "commonPitfalls": [
+    "所有天灯画得一样大、整齐排成方阵往上飞：像屏幕保护程序毫无浪漫纵深。改为严格拉开前中远三层尺寸、清晰度与升速差异。",
+    "删掉地面人物剪影只留满屏漂浮灯笼：画面失去天地高低参照，显得飘忽无根。改为务必保留底端微小仰望剪影稳住尺度。"
+  ],
+  "coreTraits": [
+    {
+      "label": "大小远近层层错落",
+      "text": "前景大天灯轮廓清晰透出内芯烛火，中远景天灯逐级缩小化作漫天暖色星海，纵深极强。"
+    },
+    {
+      "label": "缓升伴随微风轻晃",
+      "text": "每盏天灯并非笔直硬冲，而是一边匀速上升一边左右轻柔摆动，带有热空气浮力感。"
+    },
+    {
+      "label": "暖橙灯海照亮深蓝暮空",
+      "text": "高饱和暖橙与琥珀灯火在冷深蓝夜空中形成经典冷暖撞色，温柔温暖而不喧闹。"
+    },
+    {
+      "label": "地平线剪影定锚尺度",
+      "text": "画面最下方地平线上立着四个安静仰望的人物剪影，瞬间衬托出夜空之高与灯海之阔。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S140"
+}

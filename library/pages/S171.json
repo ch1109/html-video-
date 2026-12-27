@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S171",
+  "enName": "Dark Fantasy Boss Slash",
+  "definition": "深暗荒原与巨大血红圆月之下，持剑骑士经过干脆蓄力连续三次向庞大角兽挥出凌厉蓝白剑气弧光，每次命中瞬间跳出醒目伤害数字，顶部 BOSS 血条同步逐段锐减。",
+  "fitLimit": "亲子早教、温柔护肤或日常居家治愈内容，因为血红圆月、巨型角兽与凌厉斩击属于强暗黑战斗氛围。",
+  "whyItWorks": "大面积压暗环境把观众的视觉注意力全部逼向血月轮廓和刺目蓝白剑弧；清晰的三连“蓄力—斩击—爆数字—掉血条”节奏完美复刻了动作游戏最令人肾上腺素飙升的打击爽感。",
+  "generalPromptZh": "以【暗黑动作游戏或挑战强敌主题】创作暗黑奇幻动作战斗画面。大面积压暗的深紫黑废墟战场上方高悬一轮巨大的深邃【血红圆月】，左侧身披重甲的【持剑骑士】正经过有力蓄力向右侧庞大威严的【暗黑角兽】猛然斩出一道锐利耀眼的蓝白剑气弧光；命中瞬间迸出清脆火花与跳起的亮色伤害数字，画面顶部居中配有简洁暗黑风格的【BOSS 血条状态栏】。冷蓝剑光与血月暗场反差极强、动势凌厉，避免明亮卡通色、杂乱多余按钮与模糊糊边。",
+  "generalMotionZh": "以 4.5 秒三连斩击为例：血月暗场稳固压低，骑士在第 0.8s、2.0s、3.2s 依次完成蓄力并挥出凌厉蓝白弧光重击角兽；每次命中瞬间触发微顿震屏、受击闪光、伤害数字跃起与顶部血条三段连续骤降。",
+  "generalPromptEn": "Dark fantasy action-combat frame for [DARK_FANTASY_THEME]. Beneath a huge ominous [BLOOD_RED_MOON] over a heavily darkened ruined arena, an armored [SWORD_KNIGHT] on the left unleashes a razor-sharp luminous cyan-white crescent sword slash into a towering dark [HORNED_BEAST_BOSS] on the right, erupting in crisp hit sparks and popping damage numbers while a sleek [TOP_BOSS_HEALTH_BAR] drops in real time. Dramatic high-contrast dark lighting with piercing blue-white energy; avoid bright cartoon colors, cluttered HUD icons, or soft blurry motion.",
+  "fitTasks": [
+    "暗黑奇幻、魂系动作游戏宣传片与技能演示",
+    "游戏化 Vlog 攻克难关或痛击痛点隐喻片段",
+    "硬核电竞高光集锦与 Boss 战教学切片",
+    "奇幻小说、动漫角色战斗名场面动态海报"
+  ],
+  "howToMake": [
+    "以深黑紫（#0B0812）与暗废墟剪影铺底，上方偏中悬挂一轮占画高 32%–38% 的深暗血红圆月（#991B1B）打亮战场轮廓光。",
+    "左侧安置持大剑骑士，右侧立起体量达骑士 2.5 倍的深暗角兽，屏幕顶部居中排一条细长深红 BOSS 血条（带淡黄延迟扣血槽）。",
+    "编排三连斩击（分别在第 0.8s、2.0s、3.2s 命中）：每击先拉剑蓄力 0.2 秒，随后用 0.08 秒划出高亮度蓝白弧光，命中瞬间施加 2 帧微顿（Hitstop）与轻微镜头震动（±4px）。",
+    "每次命中同步在角兽身旁弹出高对比亮白/金黄伤害数字并向上淡散，顶部 BOSS 血条分三段干脆削减。"
+  ],
+  "commonPitfalls": [
+    "挥剑像匀速摇棍子没有蓄力也没有命中顿帧：打击感绵软像切空气。改为压缩挥砍本身至 2–3 帧，并补足前摇蓄力与 2 帧受击微顿。",
+    "剑光、血条和掉血数字不同步（砍完半秒血条才动）：反馈割裂出戏。改为将受击闪白、数字跳起与血条扣减锁死在同一命中帧触发。"
+  ],
+  "coreTraits": [
+    {
+      "label": "蓄力预备与重击分明",
+      "text": "每次挥剑前都有 0.15–0.2 秒清晰拉剑蓄力动作，随后极速劈出，拉满魂系动作打击节奏。"
+    },
+    {
+      "label": "蓝白弧光直贯攻守双方",
+      "text": "锐利冷冽的蓝白新月剑气从骑士剑尖一路扫过角兽躯干，在暗场中视觉轨迹一眼穿透。"
+    },
+    {
+      "label": "命中反馈多维同帧爆发",
+      "text": "剑光触及角兽的同一帧，受击闪白、火花迸溅、跳起伤害数字与顶部血条扣减齐齐触发。"
+    },
+    {
+      "label": "大面积暗场托出血月与剑光",
+      "text": "天空与废墟环境大幅压暗至近黑与深灰紫，唯留高悬血月与刺目蓝白弧光主宰画面反差。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S171"
+}

@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "N211",
- "generalPromptZh": "用先猜后揭晓的方式演示【一个单变量对照实验】：确保其余条件完全一致，只改变【唯一变量】，给出两个都说得通的选项；揭晓前留足三秒静音空白且不做颜色、大小或朝向暗示；揭晓前先替猜错一侧讲出合理理由，结尾再抛出一道【同类延伸问题】不给答案。",
- "story": {
-  "topic": "折痕不同的两张废纸哪个先落地",
-  "facts": [
-   {
-    "id": "same-setup",
-    "text": "两张同尺寸同重量的废纸，站在同一位置从肩高同时松手，唯一区别是折法不同。"
-   },
-   {
-    "id": "two-options",
-    "text": "A纸沿中线压一道浅折痕后张开，B纸沿短边反复来回折成窄条，选一张猜谁先落地。"
-   },
-   {
-    "id": "pause-three",
-    "text": "双手平举静止停住三秒，不说话也不向左右任何一张偏向。"
-   },
-   {
-    "id": "reason-wrong",
-    "text": "猜A纸的人有道理：中线折痕像一道浅槽，下落时看着更不容易左右乱晃。"
-   },
-   {
-    "id": "drop-reveal",
-    "text": "同时松手后，B纸直直落到地板发出轻响，A纸还在空中左右摆着往下降。"
-   },
-   {
-    "id": "next-quiz",
-    "text": "结尾再出一题不给答案：同样的两张纸，一张竖着立放、一张横着平放，谁先落地。"
-   }
-  ],
-  "versions": [
-   {
-    "id": "guess-then-reveal",
-    "title": "留三秒猜再替误判解释",
-    "line": "先留白让观众自己押宝，再替猜错的一边讲道理，揭晓时参与感更强。",
-    "beats": [
-     {
-      "fact": "same-setup",
-      "role": "锁定单一变量条件",
-      "say": "两张同尺寸同重量的废纸，同一位置肩高同时松手，唯一改变的只有折法。"
-     },
-     {
-      "fact": "two-options",
-      "role": "亮出两个可选答案",
-      "say": "A纸沿中线压一道浅折痕后张开，B纸沿短边反复折成窄条，你猜哪张先落地。"
-     },
-     {
-      "fact": "pause-three",
-      "role": "留足三秒静音猜题",
-      "say": "双手平举静止停住三秒，画面不出声，也不向左右任何一张偏向。"
-     },
-     {
-      "fact": "reason-wrong",
-      "role": "先替猜错一侧讲道理",
-      "say": "猜A纸先落地的想法很自然，中线那道浅折痕看着确实像能稳住不乱晃。"
-     },
-     {
-      "fact": "drop-reveal",
-      "role": "用画面揭晓真实结果",
-      "say": "同时松手，B纸直直落到地板发出轻响，A纸还在空中左右摆着往下降。"
-     },
-     {
-      "fact": "next-quiz",
-      "role": "再出一题不给答案",
-      "say": "再出一题不给答案：同样的两张纸，一张竖着立放，一张横着平放，谁先落地。"
-     }
+  "v": 1,
+  "id": "N211",
+  "whyItWorks": "给出两个都说得通的选项并留足三秒静默，把被动观看变成主动下注，观众一旦选边就会强烈想知道结果；揭晓前先替猜错方讲理，照顾了自尊心，让反转显得有趣而非炫耀。",
+  "generalPromptZh": "用先猜后揭晓的方式演示【一个单变量对照实验】：确保其余条件完全一致，只改变【唯一变量】，给出两个都说得通的选项；揭晓前留足三秒静音空白且不做颜色、大小或朝向暗示；揭晓前先替猜错一侧讲出合理理由，结尾再抛出一道【同类延伸问题】不给答案。",
+  "generalPromptEn": "Demonstrate a [SINGLE_VARIABLE_EXPERIMENT] using a guess-then-reveal format: keep every other condition identical, change only [SOLE_VARIABLE], and present two equally plausible options. Before revealing, hold three seconds of silence with no color, size, or directional hints. Fairly explain why the wrong guess sounds reasonable before the reveal, and close by posing a [SIMILAR_EXTENSION_QUESTION] without answering it.",
+  "story": {
+    "topic": "折痕不同的两张废纸哪个先落地",
+    "facts": [
+      {
+        "id": "same-setup",
+        "text": "两张同尺寸同重量的废纸，站在同一位置从肩高同时松手，唯一区别是折法不同。"
+      },
+      {
+        "id": "two-options",
+        "text": "A纸沿中线压一道浅折痕后张开，B纸沿短边反复来回折成窄条，选一张猜谁先落地。"
+      },
+      {
+        "id": "pause-three",
+        "text": "双手平举静止停住三秒，不说话也不向左右任何一张偏向。"
+      },
+      {
+        "id": "reason-wrong",
+        "text": "猜A纸的人有道理：中线折痕像一道浅槽，下落时看着更不容易左右乱晃。"
+      },
+      {
+        "id": "drop-reveal",
+        "text": "同时松手后，B纸直直落到地板发出轻响，A纸还在空中左右摆着往下降。"
+      },
+      {
+        "id": "next-quiz",
+        "text": "结尾再出一题不给答案：同样的两张纸，一张竖着立放、一张横着平放，谁先落地。"
+      }
+    ],
+    "versions": [
+      {
+        "id": "guess-then-reveal",
+        "title": "留三秒猜再替误判解释",
+        "line": "先留白让观众自己押宝，再替猜错的一边讲道理，揭晓时参与感更强。",
+        "beats": [
+          {
+            "fact": "same-setup",
+            "role": "锁定单一变量条件",
+            "say": "两张同尺寸同重量的废纸，同一位置肩高同时松手，唯一改变的只有折法。"
+          },
+          {
+            "fact": "two-options",
+            "role": "亮出两个可选答案",
+            "say": "A纸沿中线压一道浅折痕后张开，B纸沿短边反复折成窄条，你猜哪张先落地。"
+          },
+          {
+            "fact": "pause-three",
+            "role": "留足三秒静音猜题",
+            "say": "双手平举静止停住三秒，画面不出声，也不向左右任何一张偏向。"
+          },
+          {
+            "fact": "reason-wrong",
+            "role": "先替猜错一侧讲道理",
+            "say": "猜A纸先落地的想法很自然，中线那道浅折痕看着确实像能稳住不乱晃。"
+          },
+          {
+            "fact": "drop-reveal",
+            "role": "用画面揭晓真实结果",
+            "say": "同时松手，B纸直直落到地板发出轻响，A纸还在空中左右摆着往下降。"
+          },
+          {
+            "fact": "next-quiz",
+            "role": "再出一题不给答案",
+            "say": "再出一题不给答案：同样的两张纸，一张竖着立放，一张横着平放，谁先落地。"
+          }
+        ]
+      },
+      {
+        "id": "direct-demo",
+        "title": "先演示结果再补说明",
+        "line": "结论给得利落，但没在松手前留时间让观众选答案，少了亲自动脑的那三秒。",
+        "beats": [
+          {
+            "fact": "same-setup",
+            "role": "交代实验相同条件",
+            "say": "拿两张同尺寸同重量的废纸，从同一位置肩高同时松手，只把折法弄不一样。"
+          },
+          {
+            "fact": "two-options",
+            "role": "展示两种折法",
+            "say": "A纸沿中线压一道浅折痕后张开，B纸沿短边反复来回折成窄条。"
+          },
+          {
+            "fact": "drop-reveal",
+            "role": "直接演示落地结果",
+            "say": "同时松手后，B纸直直落到地板发出轻响，A纸还在空中左右摆着往下降。"
+          },
+          {
+            "fact": "reason-wrong",
+            "role": "解释常见误判原因",
+            "say": "很多人会猜A纸先落地，因为觉得中线浅折痕能稳住纸面不容易乱晃。"
+          },
+          {
+            "fact": "pause-three",
+            "role": "说明松手前保持静止",
+            "say": "刚才双手平举静止停住三秒没有偏左偏右，就是确保两张纸同时松手。"
+          },
+          {
+            "fact": "next-quiz",
+            "role": "抛出同类延伸问题",
+            "say": "如果换成同样两张纸一张竖着立放、一张横着平放，谁会先落地，这里先不给答案。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "direct-demo",
-    "title": "先演示结果再补说明",
-    "line": "结论给得利落，但没在松手前留时间让观众选答案，少了亲自动脑的那三秒。",
-    "beats": [
-     {
-      "fact": "same-setup",
-      "role": "交代实验相同条件",
-      "say": "拿两张同尺寸同重量的废纸，从同一位置肩高同时松手，只把折法弄不一样。"
-     },
-     {
-      "fact": "two-options",
-      "role": "展示两种折法",
-      "say": "A纸沿中线压一道浅折痕后张开，B纸沿短边反复来回折成窄条。"
-     },
-     {
-      "fact": "drop-reveal",
-      "role": "直接演示落地结果",
-      "say": "同时松手后，B纸直直落到地板发出轻响，A纸还在空中左右摆着往下降。"
-     },
-     {
-      "fact": "reason-wrong",
-      "role": "解释常见误判原因",
-      "say": "很多人会猜A纸先落地，因为觉得中线浅折痕能稳住纸面不容易乱晃。"
-     },
-     {
-      "fact": "pause-three",
-      "role": "说明松手前保持静止",
-      "say": "刚才双手平举静止停住三秒没有偏左偏右，就是确保两张纸同时松手。"
-     },
-     {
-      "fact": "next-quiz",
-      "role": "抛出同类延伸问题",
-      "say": "如果换成同样两张纸一张竖着立放、一张横着平放，谁会先落地，这里先不给答案。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-3/N211",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Demonstrate a [SINGLE_VARIABLE_EXPERIMENT] using a guess-then-reveal format: keep every other condition identical, change only [SOLE_VARIABLE], and present two equally plausible options. Before revealing, hold three seconds of silence with no color, size, or directional hints. Fairly explain why the wrong guess sounds reasonable before the reveal, and close by posing a [SIMILAR_EXTENSION_QUESTION] without answering it."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-3/N211"
 }

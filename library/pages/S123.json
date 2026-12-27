@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S123",
+  "enName": "Iridescent Bubbles Rising",
+  "definition": "明快粉蓝渐变天空中，大小不一的透明彩膜肥皂泡持续轻盈上浮，球体边缘流转着粉黄青蓝虹彩反光，部分升至高处时干脆碎成一圈细小白点。",
+  "fitLimit": "严肃商业财经分析、暗黑硬核科技或沉重历史纪录片，因为粉蓝底色与肥皂泡自带轻盈梦幻的少女与童趣调性。",
+  "whyItWorks": "透明彩膜气泡既轻快又几乎不遮挡画面内容，球壁流转的粉黄青蓝薄膜光满足人眼对精致细节的偏爱，而高处偶发的一瞬清脆碎裂，为平稳上浮的背景增添了恰到好处的灵动小惊喜。",
+  "generalPromptZh": "以【清新日化或夏日轻快主题】创作彩膜气泡上浮视觉画面。明快柔润的浅粉蓝渐变天空背景中，十余只大小错落的【透明彩膜气泡】正轻盈摇摆上浮；气泡中心清澈透明，圆润边缘流转着细腻的粉、黄、青、蓝虹彩薄膜反光与洁净弧形高光，画面高处偶有一只刚巧碎成一圈细小清爽的【破裂小白水点】。整体通透轻盈、色彩洁净，避免不透明实心彩球、杂乱厚重特效与刺眼强光。",
+  "generalMotionZh": "以 5.0 秒循环为例：大小各异的彩膜气泡自底边持续轻盈上浮，各自沿独立柔和曲线左右微晃，边缘虹彩随移动轻柔流转；每约 1.8 秒有一只气泡在高处短促碎成细小白点迅速消散。",
+  "generalPromptEn": "Airy pastel iridescent bubbles rising visual for [FRESH_CARE_OR_SUMMER_THEME]. Against a luminous soft sky-blue to blush-pink gradient backdrop, a dozen varied-scale [TRANSLUCENT_SOAP_BUBBLES] float gently upward along independent swaying paths; their centers stay crystal clear while thin rim reflections shimmer in pink, pale yellow, cyan, and soft blue with crisp curved specular highlights, and one high bubble pops cleanly into a brief ring of [TINY_WHITE_DROPLETS]. Light dreamy clarity; avoid opaque glossy marbles, frantic popping clutter, or harsh glare.",
+  "fitTasks": [
+    "护肤洁面、洗护日化与沐浴产品清新宣传",
+    "轻快主题 Vlog、播客与生活美学视频文字衬底",
+    "儿童乐园、夏日饮品与梦幻派对氛围背景",
+    "清新品牌转场与社交媒体柔和动态背景"
+  ],
+  "howToMake": [
+    "铺设柔和清透的浅粉蓝（#C7E8FF）至淡樱粉（#FDE2F3）斜向渐变天空底色，保持高明度低对比以利叠字。",
+    "绘制 12–18 只直径占画高 4%–20% 的透明气泡：中心透明度 92%，边缘 15% 宽度铺粉、黄、青、蓝薄虹彩渐变，右上角加一枚弧形亮白高光。",
+    "令气泡自底部持续生成并以每秒画高 12%–22% 的速度上浮，各自叠加振幅 15–35px、周期 2.5–4.0 秒的独立水平正弦摇摆。",
+    "每 1.5–2.0 秒随机挑选 1 只升至画面上三分之一的气泡执行 0.18 秒破裂动画：球体瞬间消失，原圆周爆出 8–12 颗细小白水点微扩后淡隐。"
+  ],
+  "commonPitfalls": [
+    "气泡画得不透明像彩色玻璃弹珠：遮死背景显得沉重。改为把气泡中心压到近乎全透，只保留薄膜边缘彩光与柔和窗影高光。",
+    "满屏气泡接二连三疯狂爆炸：视觉噪点过多让人心烦。改为保持 85% 以上气泡安静飘出顶边，仅偶发少数克制破裂。"
+  ],
+  "coreTraits": [
+    {
+      "label": "通透中心与彩膜边缘",
+      "text": "气泡正中几乎完全透明透出底色，粉黄青蓝的薄膜干涉光只环绕在球壁边缘与高光窗。"
+    },
+    {
+      "label": "大小错落缓步升空",
+      "text": "画面同时包含前景大泡、中景中泡与远景微泡，上升速度按体量微调形成轻快纵深。"
+    },
+    {
+      "label": "左右摇摆路径各异",
+      "text": "每只气泡沿独立柔和的正弦轨迹左右轻晃上浮，绝不像气泡水那样笔直排成竖列。"
+    },
+    {
+      "label": "高处破灭短促克制",
+      "text": "偶有一两只气泡在画面上部轻巧爆破成短暂细小白水珠环，迅速消散不抢主视觉。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S123"
+}

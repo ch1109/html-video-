@@ -1,50 +1,127 @@
 {
- "v": 1,
- "id": "S075",
- "enName": "Quiet Black & Gold Luxury",
- "definition": "在深邃哑光黑底上留出大面积暗部呼吸空间，仅以极细香槟金线条勾勒圆环与几何徽记并让微弱暖金光扫过衬线标题，或在暗底衬托哑光黑物边缘那一缕克制金边。",
- "fitLimit": "主打热闹低价甩卖的大促直播间，以及活泼童趣的少儿动画题材。",
- "whyItWorks": "黑底越沉静、金色占比越少，那一抹细微反光就越显得稀缺贵重；缓慢连续的运线与扫光动作放慢了观感呼吸，自然流露郑重高级的礼遇氛围。",
- "generalPromptZh": "轻奢黑金极简静奢构图，极深哑光暖黑暗角背景（#0B0A09）中悬浮几粒极微小金色微尘；画面中央以纤细香槟金线条（#C9A45C，约 1.5px 细线）勾勒一座对称极简几何徽记 【徽章主图案】，外围环绕极细正圆与左右水平延伸线；圆内底部排布字距舒展的古典衬线体名称 【品牌标题】，字面呈深金到浅金（#FFF0C8）的柔和横向金属扫光。全画面大面积留黑、克制内敛、绝无浮夸金粉。",
- "generalMotionZh": "按 4.5 秒克制慢节奏展开：0.0–0.25 秒深黑背景上仅有稀疏微尘极其缓慢上浮；0.25–2.2 秒外圆环自顶点顺时针细细描出，左右横线从两侧水平逼近，中央几何徽记线条同步连成并伴随衬线文字柔和显现；2.2–3.8 秒整座徽记稳稳停驻，一道柔和暖金高光沿文字从左向右缓慢扫过；3.8–4.4 秒线条沿原路优雅退回并淡出。",
- "generalPromptEn": "Quiet luxury black-and-gold minimalist emblem composition on a deep matte charcoal-black vignetted background (#0B0A09) accented by a few sparse floating micro-specks of gold dust. Centered in razor-thin champagne-gold linework (#C9A45C) sits a crisp symmetrical geometric emblem representing [EMBLEM_MOTIF], enclosed within a delicate circular ring flanked by fine horizontal hairline rules. Below the emblem sits widely tracked classic serif typography reading [BRAND_TITLE], swept by a soft horizontal metallic sheen transitioning from antique gold to pale warm gold (#FFF0C8). Vast dark negative space, restrained refined tone, zero tacky glitter, no harsh neon yellow.",
- "fitTasks": [
-  "珠宝腕表与高定品牌片头标志",
-  "茶器酒类与黑金礼盒质感展示",
-  "高端活动晚宴电子邀请函",
-  "奢品微距暗调静物收尾镜头"
- ],
- "howToMake": [
-  "背景压在带暖感的哑光深黑 #0B0A09，金色总面积严控在画面 5%–10% 以内，多留暗部才能显贵。",
-  "务必选用低饱和香槟金 #C9A45C 至浅金 #FFF0C8，绝不能用偏艳的亮柠檬黄代替。",
-  "徽记线条控制在极细 1–1.5px；若是暗调静物摄影，也只打极窄暖金轮廓光勾亮物件折边。",
-  "描绘与扫光动画放慢到 1.6–2.0 秒柔和缓入缓出，配合极少粒慢飘微尘即可。"
- ],
- "commonPitfalls": [
-  "金框画得太粗太花哨，像俗气荣誉奖状或模板边框。",
-  "满屏狂撒大颗闪粉粒子和强烈耀斑，反而拉低质感。",
-  "动作速度太快太弹，破坏品牌该有的沉稳从容气场。",
-  "把金色调成高饱和亮黄或土橙色，失去真实金属冷暖层次。"
- ],
- "coreTraits": [
-  {
-   "label": "留黑显贵",
-   "text": "大面积深哑光黑托底，金色占比极小却成为绝对视觉锚点。"
+  "v": 1,
+  "id": "S075",
+  "enName": "Quiet Black & Gold Luxury",
+  "definition": "在深邃哑光黑底上留出大面积暗部呼吸空间，仅以极细香槟金线条勾勒圆环与几何徽记并让微弱暖金光扫过衬线标题，或在暗底衬托哑光黑物边缘那一缕克制金边。",
+  "fitLimit": "主打热闹低价甩卖的大促直播间，以及活泼童趣的少儿动画题材。",
+  "whyItWorks": "黑底越沉静、金色占比越少，那一抹细微反光就越显得稀缺贵重；缓慢连续的运线与扫光动作放慢了观感呼吸，自然流露郑重高级的礼遇氛围。",
+  "generalPromptZh": "轻奢黑金极简静奢构图，极深哑光暖黑暗角背景（#0B0A09）中悬浮几粒极微小金色微尘；画面中央以纤细香槟金线条（#C9A45C，约 1.5px 细线）勾勒一座对称极简几何徽记 【徽章主图案】，外围环绕极细正圆与左右水平延伸线；圆内底部排布字距舒展的古典衬线体名称 【品牌标题】，字面呈深金到浅金（#FFF0C8）的柔和横向金属扫光。全画面大面积留黑、克制内敛、绝无浮夸金粉。",
+  "generalMotionZh": "按 4.5 秒克制慢节奏展开：0.0–0.25 秒深黑背景上仅有稀疏微尘极其缓慢上浮；0.25–2.2 秒外圆环自顶点顺时针细细描出，左右横线从两侧水平逼近，中央几何徽记线条同步连成并伴随衬线文字柔和显现；2.2–3.8 秒整座徽记稳稳停驻，一道柔和暖金高光沿文字从左向右缓慢扫过；3.8–4.4 秒线条沿原路优雅退回并淡出。",
+  "generalPromptEn": "Quiet luxury black-and-gold minimalist emblem composition on a deep matte charcoal-black vignetted background (#0B0A09) accented by a few sparse floating micro-specks of gold dust. Centered in razor-thin champagne-gold linework (#C9A45C) sits a crisp symmetrical geometric emblem representing [EMBLEM_MOTIF], enclosed within a delicate circular ring flanked by fine horizontal hairline rules. Below the emblem sits widely tracked classic serif typography reading [BRAND_TITLE], swept by a soft horizontal metallic sheen transitioning from antique gold to pale warm gold (#FFF0C8). Vast dark negative space, restrained refined tone, zero tacky glitter, no harsh neon yellow.",
+  "fitTasks": [
+    "珠宝腕表与高定品牌片头标志",
+    "茶器酒类与黑金礼盒质感展示",
+    "高端活动晚宴电子邀请函",
+    "奢品微距暗调静物收尾镜头"
+  ],
+  "howToMake": [
+    "背景压在带暖感的哑光深黑 #0B0A09，金色总面积严控在画面 5%–10% 以内，多留暗部才能显贵。",
+    "务必选用低饱和香槟金 #C9A45C 至浅金 #FFF0C8，绝不能用偏艳的亮柠檬黄代替。",
+    "徽记线条控制在极细 1–1.5px；若是暗调静物摄影，也只打极窄暖金轮廓光勾亮物件折边。",
+    "描绘与扫光动画放慢到 1.6–2.0 秒柔和缓入缓出，配合极少粒慢飘微尘即可。"
+  ],
+  "commonPitfalls": [
+    "金框画得太粗太花哨，像俗气荣誉奖状或模板边框。",
+    "满屏狂撒大颗闪粉粒子和强烈耀斑，反而拉低质感。",
+    "动作速度太快太弹，破坏品牌该有的沉稳从容气场。",
+    "把金色调成高饱和亮黄或土橙色，失去真实金属冷暖层次。"
+  ],
+  "coreTraits": [
+    {
+      "label": "留黑显贵",
+      "text": "大面积深哑光黑托底，金色占比极小却成为绝对视觉锚点。"
+    },
+    {
+      "label": "纤细香槟金",
+      "text": "1px 级细金线勾画几何徽记或物边缘，杜绝厚重亮黄。"
+    },
+    {
+      "label": "缓速扫光",
+      "text": "慢线条描绘配柔和横向金属高光，呈现真实细腻光泽。"
+    },
+    {
+      "label": "微尘呼吸",
+      "text": "仅留极少量缓慢上升的细金尘，克制烘托静谧空间感。"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "黑金腕表特辑 · 暗调陈列",
+      "title": "一缕细金框住整片哑光黑",
+      "longTitle": "在占满八成画幅的深邃哑光黑底上只用一像素香槟金细线勾勒圆环与衬线标题反而比满屏烫金更克制耐看",
+      "lead": "克制缩减金属面积，让暗部呼吸空间托起极细香槟金几何徽记与柔和扫光，把视线精准锁在核心物边缘。",
+      "stat": "1px",
+      "statLabel": "香槟金细线描边基准",
+      "imageNote": "示意区：深哑光黑底中央悬浮细金圆环与暗调静物金边轮廓",
+      "items": [
+        {
+          "label": "暗底占比",
+          "value": "80% 以上哑光黑"
+        },
+        {
+          "label": "金色纯度",
+          "value": "低饱和香槟金"
+        },
+        {
+          "label": "光效节奏",
+          "value": "柔和横向慢扫光"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "obsidian-hairline-axis",
+        "name": "暗域细金轴线排法（推荐）",
+        "hint": "大面积深黑留空，左侧用极细香槟金线框定衬线标题与小号参数，右侧只留单件暗调静物金边，长标题折两行仍显从容。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先看右侧暗底上的细金轮廓",
+            "x": 68.0,
+            "y": 46.0
+          },
+          {
+            "step": 2,
+            "label": "再落左侧细金线引出的衬线主标",
+            "x": 28.0,
+            "y": 34.0
+          },
+          {
+            "step": 3,
+            "label": "最后轻扫左下角克制规格项",
+            "x": 28.0,
+            "y": 76.0
+          }
+        ]
+      },
+      {
+        "id": "gold-box-heavy-grid",
+        "name": "普通粗金框填满排法",
+        "hint": "给每个信息块都套粗亮金框并把黑底塞满，金色泛滥失去稀缺焦距，长中文挤在厚重边框里显得土气局促。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先被顶部粗金通栏抓走视线",
+            "x": 50.0,
+            "y": 16.0
+          },
+          {
+            "step": 2,
+            "label": "中间图文挤在同一框内互相抢戏",
+            "x": 50.0,
+            "y": 48.0
+          },
+          {
+            "step": 3,
+            "label": "底部三格金框分散收尾焦点",
+            "x": 50.0,
+            "y": 82.0
+          }
+        ]
+      }
+    ]
   },
-  {
-   "label": "纤细香槟金",
-   "text": "1px 级细金线勾画几何徽记或物边缘，杜绝厚重亮黄。"
-  },
-  {
-   "label": "缓速扫光",
-   "text": "慢线条描绘配柔和横向金属高光，呈现真实细腻光泽。"
-  },
-  {
-   "label": "微尘呼吸",
-   "text": "仅留极少量缓慢上升的细金尘，克制烘托静谧空间感。"
-  }
- ],
- "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
- "sourceKey": "P-2b-1/S075"
+  "by": "p2b-writer-1",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-1/S075"
 }

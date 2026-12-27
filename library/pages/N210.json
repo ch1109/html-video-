@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "N210",
- "generalPromptZh": "全片只围绕【一个具体小目标】和【目标物件】展开：开场十几秒亮明目标，每一段交代物件位置及离完成更近还是更远；安排【几种不同原因的受阻】和一件【计划外的小帮助】，结尾给出一个听得见的【完成声】并在完成后停留片刻。",
- "story": {
-  "topic": "把晃动的木板凳修稳",
-  "facts": [
-   {
-    "id": "wobble",
-    "text": "饭桌旁的旧木板凳左边前腿一坐就晃，他今天决定只把这条腿修稳。"
-   },
-   {
-    "id": "short-wedge",
-    "text": "第一次拿废木条垫在凳底硬塞，起身一按反而跷得更高，木条太厚滑了出来。"
-   },
-   {
-    "id": "no-saw",
-    "text": "他拎着板凳下楼找五金摊借锯子，巷口铁皮门贴着休假纸条，只好又拎回家。"
-   },
-   {
-    "id": "neighbor-gift",
-    "text": "敲对门想借美工刀削木片，邻居正收拾工具箱，顺手塞给他两片合尺寸的硬木垫片。"
-   },
-   {
-    "id": "sand-fit",
-    "text": "回屋后垫片边缘略宽卡不进榫缝，他拿粗砂纸一点点磨薄，直到能推进缝隙。"
-   },
-   {
-    "id": "tap-solid",
-    "text": "锤柄轻敲最后一下发出闷实的咚响，板凳放平他坐上去试了试稳住不动，停手呼出一口气。"
-   }
-  ],
-  "versions": [
-   {
-    "id": "single-goal-track",
-    "title": "开场立目标一路跟进",
-    "line": "观众一早就盯住晃动的板凳腿，每次换原因受阻和结尾一声咚响都更解气。",
-    "beats": [
-     {
-      "fact": "wobble",
-      "role": "开头亮明目标与物件",
-      "say": "饭桌旁那条旧木板凳的左边前腿一坐就晃，他决定今天只把这一条腿修稳。"
-     },
-     {
-      "fact": "short-wedge",
-      "role": "首次受阻因木条太厚",
-      "say": "他先拿废木条垫在凳底硬塞，结果木条太厚跷得更高，一下滑了出来。"
-     },
-     {
-      "fact": "no-saw",
-      "role": "二次受阻因铺子休假",
-      "say": "他拎着板凳下楼去五金摊借锯子，巷口铁皮门贴着休假纸条，只好原样拎回家。"
-     },
-     {
-      "fact": "neighbor-gift",
-      "role": "加入计划外的小帮助",
-      "say": "敲开对门借美工刀时，邻居正收拾工具箱，顺手塞给他两片合尺寸的硬木垫片。"
-     },
-     {
-      "fact": "sand-fit",
-      "role": "三次受阻并磨到贴合",
-      "say": "回屋一试垫片边缘略宽卡不进榫缝，他拿粗砂纸一点点磨薄，终于推进缝隙。"
-     },
-     {
-      "fact": "tap-solid",
-      "role": "完成声与停顿收束",
-      "say": "锤柄轻敲发出闷实的咚响，板凳放平坐上去稳住不动，他停手呼出一口气。"
-     }
+  "v": 1,
+  "id": "N210",
+  "whyItWorks": "全天锁定一个极小目标让观众一眼看懂胜负标准，一次次“差一点”制造微小挫败积累张力，中段穿插计划外的小确幸调剂情绪，最终做成瞬间的释怀感因此格外真切动人。",
+  "generalPromptZh": "全片只围绕【一个具体小目标】和【目标物件】展开：开场十几秒亮明目标，每一段交代物件位置及离完成更近还是更远；安排【几种不同原因的受阻】和一件【计划外的小帮助】，结尾给出一个听得见的【完成声】并在完成后停留片刻。",
+  "generalPromptEn": "Focus the entire film on one [SMALL_CONCRETE_GOAL] and its [TARGET_OBJECT]. State the goal in the opening teens of seconds, and in every segment show where the object sits and whether it is closer to or farther from completion. Include [DIFFERENT_SETBACK_CAUSES] alongside one [UNPLANNED_SMALL_HELP], closing with an audible [COMPLETION_SOUND] followed by a brief hold.",
+  "story": {
+    "topic": "把晃动的木板凳修稳",
+    "facts": [
+      {
+        "id": "wobble",
+        "text": "饭桌旁的旧木板凳左边前腿一坐就晃，他今天决定只把这条腿修稳。"
+      },
+      {
+        "id": "short-wedge",
+        "text": "第一次拿废木条垫在凳底硬塞，起身一按反而跷得更高，木条太厚滑了出来。"
+      },
+      {
+        "id": "no-saw",
+        "text": "他拎着板凳下楼找五金摊借锯子，巷口铁皮门贴着休假纸条，只好又拎回家。"
+      },
+      {
+        "id": "neighbor-gift",
+        "text": "敲对门想借美工刀削木片，邻居正收拾工具箱，顺手塞给他两片合尺寸的硬木垫片。"
+      },
+      {
+        "id": "sand-fit",
+        "text": "回屋后垫片边缘略宽卡不进榫缝，他拿粗砂纸一点点磨薄，直到能推进缝隙。"
+      },
+      {
+        "id": "tap-solid",
+        "text": "锤柄轻敲最后一下发出闷实的咚响，板凳放平他坐上去试了试稳住不动，停手呼出一口气。"
+      }
+    ],
+    "versions": [
+      {
+        "id": "single-goal-track",
+        "title": "开场立目标一路跟进",
+        "line": "观众一早就盯住晃动的板凳腿，每次换原因受阻和结尾一声咚响都更解气。",
+        "beats": [
+          {
+            "fact": "wobble",
+            "role": "开头亮明目标与物件",
+            "say": "饭桌旁那条旧木板凳的左边前腿一坐就晃，他决定今天只把这一条腿修稳。"
+          },
+          {
+            "fact": "short-wedge",
+            "role": "首次受阻因木条太厚",
+            "say": "他先拿废木条垫在凳底硬塞，结果木条太厚跷得更高，一下滑了出来。"
+          },
+          {
+            "fact": "no-saw",
+            "role": "二次受阻因铺子休假",
+            "say": "他拎着板凳下楼去五金摊借锯子，巷口铁皮门贴着休假纸条，只好原样拎回家。"
+          },
+          {
+            "fact": "neighbor-gift",
+            "role": "加入计划外的小帮助",
+            "say": "敲开对门借美工刀时，邻居正收拾工具箱，顺手塞给他两片合尺寸的硬木垫片。"
+          },
+          {
+            "fact": "sand-fit",
+            "role": "三次受阻并磨到贴合",
+            "say": "回屋一试垫片边缘略宽卡不进榫缝，他拿粗砂纸一点点磨薄，终于推进缝隙。"
+          },
+          {
+            "fact": "tap-solid",
+            "role": "完成声与停顿收束",
+            "say": "锤柄轻敲发出闷实的咚响，板凳放平坐上去稳住不动，他停手呼出一口气。"
+          }
+        ]
+      },
+      {
+        "id": "process-then-goal",
+        "title": "按忙活经过最后点题",
+        "line": "过程一步步都很清楚，但没在一开始立住单一目标，前段像普通修理经过。",
+        "beats": [
+          {
+            "fact": "short-wedge",
+            "role": "直接从第一次动手讲",
+            "say": "他拿废木条垫在旧木板凳底下硬塞，一按反而跷得更高，木条滑了出来。"
+          },
+          {
+            "fact": "no-saw",
+            "role": "交代下楼借锯无果",
+            "say": "他又拎着板凳下楼找五金摊借锯子，看到巷口铁皮门贴着休假纸条，只好拎回家。"
+          },
+          {
+            "fact": "neighbor-gift",
+            "role": "交代邻居递来垫片",
+            "say": "他敲对门借美工刀削木片，邻居正收拾工具箱，顺手给了两片合尺寸的硬木垫片。"
+          },
+          {
+            "fact": "sand-fit",
+            "role": "交代打磨塞进缝隙",
+            "say": "回屋发现垫片边缘略宽卡不进榫缝，他用粗砂纸磨薄，推进了缝隙。"
+          },
+          {
+            "fact": "tap-solid",
+            "role": "交代修稳后的状态",
+            "say": "锤柄轻敲最后一下发出闷实的咚响，他坐上去试了试板凳稳住不动，停手呼出一口气。"
+          },
+          {
+            "fact": "wobble",
+            "role": "末尾交代原本的目标",
+            "say": "这条饭桌旁旧木板凳一坐就晃的左边前腿，就是他今天决定唯一要修稳的事。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "process-then-goal",
-    "title": "按忙活经过最后点题",
-    "line": "过程一步步都很清楚，但没在一开始立住单一目标，前段像普通修理经过。",
-    "beats": [
-     {
-      "fact": "short-wedge",
-      "role": "直接从第一次动手讲",
-      "say": "他拿废木条垫在旧木板凳底下硬塞，一按反而跷得更高，木条滑了出来。"
-     },
-     {
-      "fact": "no-saw",
-      "role": "交代下楼借锯无果",
-      "say": "他又拎着板凳下楼找五金摊借锯子，看到巷口铁皮门贴着休假纸条，只好拎回家。"
-     },
-     {
-      "fact": "neighbor-gift",
-      "role": "交代邻居递来垫片",
-      "say": "他敲对门借美工刀削木片，邻居正收拾工具箱，顺手给了两片合尺寸的硬木垫片。"
-     },
-     {
-      "fact": "sand-fit",
-      "role": "交代打磨塞进缝隙",
-      "say": "回屋发现垫片边缘略宽卡不进榫缝，他用粗砂纸磨薄，推进了缝隙。"
-     },
-     {
-      "fact": "tap-solid",
-      "role": "交代修稳后的状态",
-      "say": "锤柄轻敲最后一下发出闷实的咚响，他坐上去试了试板凳稳住不动，停手呼出一口气。"
-     },
-     {
-      "fact": "wobble",
-      "role": "末尾交代原本的目标",
-      "say": "这条饭桌旁旧木板凳一坐就晃的左边前腿，就是他今天决定唯一要修稳的事。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-3/N210",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Focus the entire film on one [SMALL_CONCRETE_GOAL] and its [TARGET_OBJECT]. State the goal in the opening teens of seconds, and in every segment show where the object sits and whether it is closer to or farther from completion. Include [DIFFERENT_SETBACK_CAUSES] alongside one [UNPLANNED_SMALL_HELP], closing with an audible [COMPLETION_SOUND] followed by a brief hold."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-3/N210"
 }

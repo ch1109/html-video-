@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "id": "N475",
+  "definition": "切换正常加载与弱网失败模式，验证竖屏卡片流从灰块过渡到真实图文时不发生列表抖动，按 Esc 重置。",
+  "interactive": {
+    "kind": "skeleton-load",
+    "title": "移动端信息流首屏骨架占位",
+    "guide": "切换正常加载与弱网失败模式，验证竖屏卡片流从灰块过渡到真实图文时不发生列表抖动，按 Esc 重置。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "blocks": [
+      {
+        "id": "feed-banner",
+        "kind": "hero",
+        "title": "今日专题封面位",
+        "meta": "锁定顶部 16:9 封面高度，图片就绪直接淡入替换。",
+        "fail": false
+      },
+      {
+        "id": "topic-metrics",
+        "kind": "stat",
+        "title": "更新条数与收藏数",
+        "meta": "单行胶囊灰块占位，避免数字载入后把标题顶偏。",
+        "fail": false
+      },
+      {
+        "id": "story-card-1",
+        "kind": "card",
+        "title": "精选拉片案例卡",
+        "meta": "封面与两行摘要预设固定行高，滚动浏览不卡顿。",
+        "fail": false
+      },
+      {
+        "id": "comment-stream",
+        "kind": "list",
+        "title": "底部评论流",
+        "meta": "弱网加载失败时仅在评论区原位提示重试，不阻塞正文阅读。",
+        "fail": true
+      }
+    ],
+    "modes": [
+      {
+        "id": "fast",
+        "label": "正常加载"
+      },
+      {
+        "id": "timeout",
+        "label": "模拟超时重试"
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-skeleton-load-2"
+}

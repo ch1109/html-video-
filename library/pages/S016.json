@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S016",
- "definition": "以深绿哑光带细微编织纹理的基板为底，分布金色等宽折线走线（严格遵循直线与 45° 转角），节点与圆形金属焊盘处点亮小型青白色微光点。",
- "fitLimit": "不适合温馨生活、自然田园或人情故事类内容；金属走线与深绿基板过于冷硬工业化，若用于抒情话题会产生明显的题材割裂感。",
- "whyItWorks": "横平竖直与 45° 折线自带严谨的工程秩序，读者一看就会把它与精密硬件、信号传导和底层逻辑联系在一起；在沉闷深绿底上点亮几颗青白节点，既指明了通路去向，又让画面显得利落清晰。",
- "generalPromptZh": "将【主体形状或核心元件】以电路板视觉呈现，置于深绿哑光带细微编织纹理的阻焊基板上。周围由金色等宽金属走线严格按横平竖直与 45° 斜角折转排布并呈轻微凸起浮雕感，走线末端带空心圆形金属焊盘，部分节点与焊盘点亮小型青白色微光点。构图可选【正俯拍对称图形或微距斜拍浅景深】。不要随意弯曲的藤蔓线条、不要满屏刺眼粗霓虹、不要高饱和亮草绿底。",
- "generalPromptEn": "Present [SUBJECT OR CORE COMPONENT] in a printed circuit board style mounted on a dark matte green substrate with subtle woven texture. Arrange uniform-width metallic gold traces strictly using horizontal, vertical, and 45-degree angled turns with slight raised relief. Cap line ends with hollow circular metal pads and illuminate selected pads and nodes with small cyan-white pinpoint lights. Compose as either [TOP-DOWN SYMMETRIC VIEW OR MACRO SHALLOW-DEPTH VIEW]. No loose curvy organic lines, no blinding thick neon bands, no bright saturated grass-green background.",
- "fitTasks": [
-  "芯片、处理器、传感器等硬件产品讲解",
-  "电子工程科普与底层信号流向示意",
-  "软硬件结合主题的片头与章节转场",
-  "结构化分支逻辑或算力网络概念图"
- ],
- "howToMake": [
-  "打一层深绿哑光基板底（#0E3A2C–#164E3B），可叠轻微细网格织纹以还原玻纤板质感，避免做成光滑塑料绿。",
-  "用黄铜金/哑金（#C8A559–#DFBF70）绘制宽窄一致的细金属走线，所有转角严格锁在 0°、45° 与 90°。",
-  "在走线分支端、末端或关键转折处放置空心圆环焊盘，给走线增加 1–2 px 微小浮雕高光以显厚度。",
-  "挑 1/3 至 1/2 的焊盘或走线节点，点亮小直径青白光点（#7FFFD4–#DFFFFF），外晕范围控制在光点直径 1.5–2.5 倍内。",
-  "如做斜角微距镜头，把焦点锁定在画面中央主体并让前后景自然虚化，营造立体空间。",
-  "如做正俯拍图形版，可把金色走线排布成对称分支或放射状图案，保留边缘深绿呼吸空间。"
- ],
- "commonPitfalls": [
-  "走线拐弯用了随意的圆润曲线或锐利乱折，失去电路板秩序；改法是强制所有拐点按水平、垂直与 45° 角折转。",
-  "整张板子铺满亮瞎眼的粗光带，压住了金色金属质感；改法是让金属走线自身保持哑金反射，只在小圆点节点上局部点亮青白微光。",
-  "底色做成高饱和亮草绿，看起来像廉价网页背景；改法是把绿色压深降低饱和度，靠近墨绿阻焊层。",
-  "忽略了圆形焊盘孔位和细微纹理，走线像画在纸上的金条；改法是在每条线端补空心金属小圆环，底板叠加细微编织纹理。"
- ],
- "coreTraits": [
-  {
-   "label": "深绿哑光阻焊基板",
-   "text": "看背景底板，是否呈深绿色调且表面可见轻微哑光反光或编织纹理。"
-  },
-  {
-   "label": "45° 折角金色走线",
-   "text": "看所有细金属线的拐弯方式，是否几乎都按横平竖直与 45° 斜角折转而不乱弯曲。"
-  },
-  {
-   "label": "圆形焊盘与节点光点",
-   "text": "看走线端点或分支交叉处，是否有带圆环孔的金属焊盘及青白色小光点。"
-  },
-  {
-   "label": "微距景深或浮雕凹凸",
-   "text": "看金属走线与底板关系，是否体现出微微凸起的金属厚感（或微距虚化背景）。"
-  }
- ],
- "sourceKey": "P-1/S016",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "v": 1,
+  "id": "S016",
+  "enName": "Circuit Board",
+  "definition": "以深绿哑光带细微编织纹理的基板为底，分布金色等宽折线走线（严格遵循直线与 45° 转角），节点与圆形金属焊盘处点亮小型青白色微光点。",
+  "fitLimit": "不适合温馨生活、自然田园或人情故事类内容；金属走线与深绿基板过于冷硬工业化，若用于抒情话题会产生明显的题材割裂感。",
+  "whyItWorks": "横平竖直与 45° 折线自带严谨的工程秩序，读者一看就会把它与精密硬件、信号传导和底层逻辑联系在一起；在沉闷深绿底上点亮几颗青白节点，既指明了通路去向，又让画面显得利落清晰。",
+  "generalPromptZh": "将【主体形状或核心元件】以电路板视觉呈现，置于深绿哑光带细微编织纹理的阻焊基板上。周围由金色等宽金属走线严格按横平竖直与 45° 斜角折转排布并呈轻微凸起浮雕感，走线末端带空心圆形金属焊盘，部分节点与焊盘点亮小型青白色微光点。构图可选【正俯拍对称图形或微距斜拍浅景深】。不要随意弯曲的藤蔓线条、不要满屏刺眼粗霓虹、不要高饱和亮草绿底。",
+  "generalPromptEn": "Present [SUBJECT OR CORE COMPONENT] in a printed circuit board style mounted on a dark matte green substrate with subtle woven texture. Arrange uniform-width metallic gold traces strictly using horizontal, vertical, and 45-degree angled turns with slight raised relief. Cap line ends with hollow circular metal pads and illuminate selected pads and nodes with small cyan-white pinpoint lights. Compose as either [TOP-DOWN SYMMETRIC VIEW OR MACRO SHALLOW-DEPTH VIEW]. No loose curvy organic lines, no blinding thick neon bands, no bright saturated grass-green background.",
+  "fitTasks": [
+    "芯片、处理器、传感器等硬件产品讲解",
+    "电子工程科普与底层信号流向示意",
+    "软硬件结合主题的片头与章节转场",
+    "结构化分支逻辑或算力网络概念图"
+  ],
+  "howToMake": [
+    "打一层深绿哑光基板底（#0E3A2C–#164E3B），可叠轻微细网格织纹以还原玻纤板质感，避免做成光滑塑料绿。",
+    "用黄铜金/哑金（#C8A559–#DFBF70）绘制宽窄一致的细金属走线，所有转角严格锁在 0°、45° 与 90°。",
+    "在走线分支端、末端或关键转折处放置空心圆环焊盘，给走线增加 1–2 px 微小浮雕高光以显厚度。",
+    "挑 1/3 至 1/2 的焊盘或走线节点，点亮小直径青白光点（#7FFFD4–#DFFFFF），外晕范围控制在光点直径 1.5–2.5 倍内。",
+    "如做斜角微距镜头，把焦点锁定在画面中央主体并让前后景自然虚化，营造立体空间。",
+    "如做正俯拍图形版，可把金色走线排布成对称分支或放射状图案，保留边缘深绿呼吸空间。"
+  ],
+  "commonPitfalls": [
+    "走线拐弯用了随意的圆润曲线或锐利乱折，失去电路板秩序；改法是强制所有拐点按水平、垂直与 45° 角折转。",
+    "整张板子铺满亮瞎眼的粗光带，压住了金色金属质感；改法是让金属走线自身保持哑金反射，只在小圆点节点上局部点亮青白微光。",
+    "底色做成高饱和亮草绿，看起来像廉价网页背景；改法是把绿色压深降低饱和度，靠近墨绿阻焊层。",
+    "忽略了圆形焊盘孔位和细微纹理，走线像画在纸上的金条；改法是在每条线端补空心金属小圆环，底板叠加细微编织纹理。"
+  ],
+  "coreTraits": [
+    {
+      "label": "深绿哑光阻焊基板",
+      "text": "看背景底板，是否呈深绿色调且表面可见轻微哑光反光或编织纹理。"
+    },
+    {
+      "label": "45° 折角金色走线",
+      "text": "看所有细金属线的拐弯方式，是否几乎都按横平竖直与 45° 斜角折转而不乱弯曲。"
+    },
+    {
+      "label": "圆形焊盘与节点光点",
+      "text": "看走线端点或分支交叉处，是否有带圆环孔的金属焊盘及青白色小光点。"
+    },
+    {
+      "label": "微距景深或浮雕凹凸",
+      "text": "看金属走线与底板关系，是否体现出微微凸起的金属厚感（或微距虚化背景）。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S016"
 }

@@ -1,0 +1,17 @@
+{
+  "id": "N478",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-toggle-switch-1",
+  "patch": {
+    "name": "剪辑监看暗室 / 审片亮室切换",
+    "summary": "点击或按 Space 切换工作台配色以匹配环境光；点击「HDR 示波器独占」查看硬件未接入时的禁用提示，按 Esc 复位。",
+    "lib": "M06",
+    "sub": "点击",
+    "sourceKey": "Outsource-W4B/T11-toggle-switch-1"
+  }
+}

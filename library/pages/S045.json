@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S045",
- "definition": "在带纤维肌理的米色宣纸上大片留白，以深浅浓淡变化的墨色划分远近层次，远景山脚自然虚化融进空白，全画仅用极少一处朱红作为视觉落点，动势舒缓克制。",
- "fitLimit": "不适合信息密度很高的参数图表或节奏喧闹的促销广告，因为宣纸留白和淡墨虚化会大幅压缩可排文字的面积，也会把画面节奏拉慢。",
- "whyItWorks": "无需写实透视或复杂光影，墨色“远淡近浓”本身就能拉开空间纵深；虚化的山脚把空白自然变成水面与雾气，留给观众自行补全，而唯一的朱红小点在素淡墨色中立刻成为视线锚点。",
- "generalPromptZh": "米色纤维纹理宣纸上的写意水墨插画，画面保留超过六成空白，以墨色浓淡拉开空间纵深：远处【背景山川或建筑轮廓】用淡墨轻扫并让底部边缘自然虚化融进空白，中景与近景的【核心主体场景】用偏浓焦墨写出疏朗轮廓，四周点缀微微晕开的淡墨云气；全幅严格克制用色，仅在【朱红点缀位置】放置唯一一处小面积朱红色。不要硬边灰三角、不要满屏铺墨、不要除朱红外的其他彩色、不要现代黑体文字。",
- "generalMotionZh": "以 4.0 秒入画静观为例：0.0–1.8 秒宣纸底面由空渐显，三层远近山势按由淡到浓的顺序每层约 1.2 秒、间隔 0.3 秒柔和浮现，墨团先快后慢向外晕开成雾云；1.0–1.8 秒前景核心小主体、水面细纹与朱红点缀缓慢淡入；1.8–3.4 秒整幅画安静定格，前景主体以每秒约画面宽 2% 的极慢速度平稳横移；3.4–4.0 秒整体柔和淡去。",
- "generalPromptEn": "Expressive ink-wash illustration on textured warm rice paper with over sixty percent open negative space. Build depth strictly through ink density: render distant [BACKGROUND_LANDSCAPE] in pale diluted ink with lower edges fading seamlessly into mist and bare paper, while portraying the foreground [MAIN_SUBJECT] in darker, crisp brushwork accented by softly bleeding ink clouds. Restrict color rigorously to ink and paper except for one small vermilion-red accent on [VERMILION_ACCENT_ELEMENT]. No hard-edged flat gray triangles, no ink filling the entire canvas, no extra colors besides vermilion, and no modern sans-serif typography.",
- "fitTasks": [
-  "古诗、茶道、节气与传统文化短片",
-  "山水旅行与文旅宣传的意境开场",
-  "诗意叙事视频的段落停顿与转场",
-  "东方美学品牌的形象片与片尾"
- ],
- "howToMake": [
-  "铺设暖米色宣纸底（如 #F3EEE0）并叠加轻微纤维纹理，规划至少 60%–70% 的空白用于呼吸与想象。",
-  "按远淡近浓排布 2–3 层景深，山体或远景上部用深灰墨（#1C2426）往下渐变到完全透明，消隐处自然形成云雾和水面。",
-  "用多枚边缘模糊的半透明椭圆叠合出轻微晕染的墨团云气，避免生硬切边。",
-  "严格把彩色名额压缩为 1 处小面积朱红（如 #C23A2B），可落在印章、灯笼、红日或人物衣饰上。",
-  "如需配字，选用靠边竖排的楷体小字，不要放在画幅中央；动效保持极缓节奏，入画后留足静观时间。"
- ],
- "commonPitfalls": [
-  "把远山画成边界生硬的灰色三角形，瞬间失去水墨透气感；改法是让山脚渐变透明并微微模糊边缘。",
-  "整张纸铺满浓墨和景物没有留白，画面发闷发脏；改法是删减冗余元素，让空纸面积超过六成。",
-  "忍不住给天空、树叶、衣服涂上多种鲜艳颜色，破坏水墨克制感；改法是只保留墨色深浅与唯一一处朱红。",
-  "前景主体做得太大或移动太快，打破山水意境；改法是缩小主体比例并以极慢匀速漂移。"
- ],
- "coreTraits": [
-  {
-   "label": "远淡近浓墨阶",
-   "text": "仅依靠墨色深浅拉开远近层次，远景轻浅柔和，近景浓重清晰。"
-  },
-  {
-   "label": "山脚虚化留白",
-   "text": "景物下沿自然消融进大面积宣纸空白，由观众心领神会出烟雾与水面。"
-  },
-  {
-   "label": "唯一朱红点睛",
-   "text": "全画克制无杂色，只有一处小面积朱红成为视觉中心。"
-  },
-  {
-   "label": "纤维宣纸底面",
-   "text": "底色并非死白，而是泛暖米色且隐约可见细腻纸纤维质感。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S045"
+  "v": 1,
+  "id": "S045",
+  "enName": "Chinese Ink Wash",
+  "definition": "在带纤维肌理的米色宣纸上大片留白，以深浅浓淡变化的墨色划分远近层次，远景山脚自然虚化融进空白，全画仅用极少一处朱红作为视觉落点，动势舒缓克制。",
+  "fitLimit": "不适合信息密度很高的参数图表或节奏喧闹的促销广告，因为宣纸留白和淡墨虚化会大幅压缩可排文字的面积，也会把画面节奏拉慢。",
+  "whyItWorks": "无需写实透视或复杂光影，墨色“远淡近浓”本身就能拉开空间纵深；虚化的山脚把空白自然变成水面与雾气，留给观众自行补全，而唯一的朱红小点在素淡墨色中立刻成为视线锚点。",
+  "generalPromptZh": "米色纤维纹理宣纸上的写意水墨插画，画面保留超过六成空白，以墨色浓淡拉开空间纵深：远处【背景山川或建筑轮廓】用淡墨轻扫并让底部边缘自然虚化融进空白，中景与近景的【核心主体场景】用偏浓焦墨写出疏朗轮廓，四周点缀微微晕开的淡墨云气；全幅严格克制用色，仅在【朱红点缀位置】放置唯一一处小面积朱红色。不要硬边灰三角、不要满屏铺墨、不要除朱红外的其他彩色、不要现代黑体文字。",
+  "generalMotionZh": "以 4.0 秒入画静观为例：0.0–1.8 秒宣纸底面由空渐显，三层远近山势按由淡到浓的顺序每层约 1.2 秒、间隔 0.3 秒柔和浮现，墨团先快后慢向外晕开成雾云；1.0–1.8 秒前景核心小主体、水面细纹与朱红点缀缓慢淡入；1.8–3.4 秒整幅画安静定格，前景主体以每秒约画面宽 2% 的极慢速度平稳横移；3.4–4.0 秒整体柔和淡去。",
+  "generalPromptEn": "Expressive ink-wash illustration on textured warm rice paper with over sixty percent open negative space. Build depth strictly through ink density: render distant [BACKGROUND_LANDSCAPE] in pale diluted ink with lower edges fading seamlessly into mist and bare paper, while portraying the foreground [MAIN_SUBJECT] in darker, crisp brushwork accented by softly bleeding ink clouds. Restrict color rigorously to ink and paper except for one small vermilion-red accent on [VERMILION_ACCENT_ELEMENT]. No hard-edged flat gray triangles, no ink filling the entire canvas, no extra colors besides vermilion, and no modern sans-serif typography.",
+  "fitTasks": [
+    "古诗、茶道、节气与传统文化短片",
+    "山水旅行与文旅宣传的意境开场",
+    "诗意叙事视频的段落停顿与转场",
+    "东方美学品牌的形象片与片尾"
+  ],
+  "howToMake": [
+    "铺设暖米色宣纸底（如 #F3EEE0）并叠加轻微纤维纹理，规划至少 60%–70% 的空白用于呼吸与想象。",
+    "按远淡近浓排布 2–3 层景深，山体或远景上部用深灰墨（#1C2426）往下渐变到完全透明，消隐处自然形成云雾和水面。",
+    "用多枚边缘模糊的半透明椭圆叠合出轻微晕染的墨团云气，避免生硬切边。",
+    "严格把彩色名额压缩为 1 处小面积朱红（如 #C23A2B），可落在印章、灯笼、红日或人物衣饰上。",
+    "如需配字，选用靠边竖排的楷体小字，不要放在画幅中央；动效保持极缓节奏，入画后留足静观时间。"
+  ],
+  "commonPitfalls": [
+    "把远山画成边界生硬的灰色三角形，瞬间失去水墨透气感；改法是让山脚渐变透明并微微模糊边缘。",
+    "整张纸铺满浓墨和景物没有留白，画面发闷发脏；改法是删减冗余元素，让空纸面积超过六成。",
+    "忍不住给天空、树叶、衣服涂上多种鲜艳颜色，破坏水墨克制感；改法是只保留墨色深浅与唯一一处朱红。",
+    "前景主体做得太大或移动太快，打破山水意境；改法是缩小主体比例并以极慢匀速漂移。"
+  ],
+  "coreTraits": [
+    {
+      "label": "远淡近浓墨阶",
+      "text": "仅依靠墨色深浅拉开远近层次，远景轻浅柔和，近景浓重清晰。"
+    },
+    {
+      "label": "山脚虚化留白",
+      "text": "景物下沿自然消融进大面积宣纸空白，由观众心领神会出烟雾与水面。"
+    },
+    {
+      "label": "唯一朱红点睛",
+      "text": "全画克制无杂色，只有一处小面积朱红成为视觉中心。"
+    },
+    {
+      "label": "纤维宣纸底面",
+      "text": "底色并非死白，而是泛暖米色且隐约可见细腻纸纤维质感。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S045"
 }

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S126",
+  "enName": "Cloud Sea Sunrise",
+  "definition": "六层远近云海沿左右相反方向交错流动，一轮暖日从重重云脊后缓缓升起，把整片天空与云顶由清冷紫灰连续染成瑰丽橙粉，随后柔和沉回完成昼夜循环。",
+  "fitLimit": "需要保持恒定底色可读性的密集文字教程或暗黑系科技产品拆解，因为全场大跨度冷暖变色会影响前景固定文字的对比度。",
+  "whyItWorks": "日出是全人类共通的“希望与新开始”视觉符号；当六层云海左右交错流动、整片天地随太阳露面一寸寸从清冷紫灰烧成暖橙粉金时，全场光影的剧烈而温柔的统一变化能瞬间拉升情绪海拔。",
+  "generalPromptZh": "以【早安问候或希望开场主题】创作云海日出视觉画面。六层远近交错、层次丰厚的【云海剪影】铺展在画幅下方，一轮散发柔和金晕的【朝阳主体】正从重重云脊后缓缓升起并半露真容；天光与云海边缘正同步由清冷紫灰连续晕染为温暖瑰丽的橙粉与淡金，云顶泛着细腻受光亮边。色彩过渡丝滑辽阔、光影恢弘而温柔，避免生硬色阶断层、静止死板单层云与杂乱文字。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：六层云海全程按左右交错方向以近快远慢速度流动；0.0–3.0 秒暖日从云后稳步升起，整片天空与云顶高光同步由紫灰平滑染成橙粉金；3.0–6.0 秒太阳柔和落回云后，天色无缝回归清冷紫灰。",
+  "generalPromptEn": "Expansive cloud-sea sunrise scene for [MORNING_OR_HOPE_OPENING_THEME]. Six overlapping depth layers of [DRIFTING_CLOUD_SEA] roll across the lower frame as a glowing [RISING_SUN] emerges smoothly from behind the mid-cloud ridges; the entire sky and cloud crests transition seamlessly from cool violet-gray into luminous apricot-orange and soft pink gold. Silky atmospheric lighting with crisp warm cloud-rim highlights; avoid abrupt color banding, flat single-layer clouds, or cluttered elements.",
+  "fitTasks": [
+    "早安问候、每日播报与晨间电台开场片头",
+    "品牌焕新、希望启程与年度大会序幕大屏",
+    "新能源、户外登山与文旅目的地形象宣传",
+    "延时摄影风格情绪转场与励志短片片头"
+  ],
+  "howToMake": [
+    "在画幅下半部 55% 叠置 6 层不同高度与轮廓的云海剪影，奇数层向右、偶数层向左缓慢移动（近层速度为远层的 2–3 倍）。",
+    "将太阳置于第 3 层与第 4 层云海之间的中轴处，半径占画高 14%–18%，周围叠加柔和宽幅日晕。",
+    "设定 6.0 秒升降循环：0.0–3.0 秒太阳从云后稳步升至画高 38% 处露出全貌，同步将天空与云顶颜色从暮紫灰（#2D2A4A）连续插值过渡至瑰丽橙粉（#FF8C69 / #FFD194）；3.0–6.0 秒缓缓沉回云后恢复紫灰。",
+    "给每层云海顶部边缘加一层随太阳高度同步增强的暖金轮廓光，确保云层不显死板平面。"
+  ],
+  "commonPitfalls": [
+    "只有太阳自己在往上移，天和云的颜色从头到尾一成不变：毫无日出照亮大地的震撼感。改为把天空渐变和每一层云顶亮边都绑定到太阳高度参数上。",
+    "所有云层朝同一个方向以同样速度平移：像一块贴图在横拉，丧失纵深。改为至少分 4–6 层做交错方向与近快远慢的视差流动。"
+  ],
+  "coreTraits": [
+    {
+      "label": "太阳由遮挡到完整露出",
+      "text": "太阳并非一开始就高悬天空，而是先藏在深层云海之后透出金边，再一步步升出云脊。"
+    },
+    {
+      "label": "全场景色温联动渐变",
+      "text": "太阳高度每升一分，天空底色、远山暗影与六层云顶高光全部同步由紫灰转为橙粉金。"
+    },
+    {
+      "label": "多层云海交错视差流动",
+      "text": "至少六层前后错落的云海分别向左右双向缓移，近层略快远层极慢，空间层次丰厚。"
+    },
+    {
+      "label": "色彩连续过渡零跳色",
+      "text": "破晓、金光、橙粉到回落全程采用平滑色温插值，绝无生硬色带断层或突然闪烁。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S126"
+}

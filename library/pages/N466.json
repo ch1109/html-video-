@@ -2,6 +2,7 @@
   "v": 1,
   "id": "N466",
   "definition": "先写明主体关系和留白占比，再加媒介与光色，同提示多张比较构图是否稳稳空出标题区",
+  "whyItWorks": "生图模型对提示词前段权重最高，按“主体关系→留白占比→媒介光色”排序能先锁死骨架再铺氛围；同提示多张横比验证留白区亮度是否平稳，避免后期加标题时字被杂乱背景吞没。",
   "generalPromptZh": "采用【构图与留白位置】表现【核心主体与动作】，以【媒介材质与光色】控制整体质感和明暗对比，保持留白区匀净无杂物，不要出现任何文字、标志或水印。",
   "generalPromptEn": "Use [COMPOSITION_AND_NEGATIVE_SPACE] to show [CORE_SUBJECT_AND_ACTION], controlling overall texture and tonal contrast with [MEDIUM_AND_LIGHTING]. Keep the negative space clean and uncluttered, with no text, logos, or watermarks.",
   "recipeProof": {
@@ -41,10 +42,9 @@
     "failureExample": {
       "media": "file:N466/example-6ab38ef7.webp",
       "note": "失败反例：红白灯塔居中膨胀，漫天海鸥、翻涌巨浪与乌云挤满整幅画幅，没有留下可用的标题安全区。"
-    },
-    "relatedAssets": []
+    }
   },
   "by": "agent",
-  "at": "2026-12-27T16:34:00",
+  "at": "2026-12-27T18:53:19",
   "sourceKey": "Wave4-X04-MVP/F-X04-01"
 }

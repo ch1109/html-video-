@@ -1,68 +1,110 @@
 {
- "v": 1,
- "id": "S215",
- "templateMeta": {
-  "slots": [
-   {
-    "key": "from",
-    "label": "前一张画面",
-    "effect": "被蒙上确定性柔焦磨砂雾的前场图片，留空使用默认示例图。",
-    "example": "library/media/N169/example-b325e6ed.webp"
-   },
-   {
-    "key": "to",
-    "label": "后一张画面",
-    "effect": "透过两枚线索圆窗与扩张主圆窗揭示的清晰后场图片。",
-    "example": "library/media/N058/example-4ca65ea2.webp"
-   },
-   {
-    "key": "seconds",
-    "label": "转场时长（秒）",
-    "effect": "窥窗依次开启至主圆窗扩满全屏的持续时长（1.2–3.4 秒）。",
-    "example": "2.6"
-   },
-   {
-    "key": "ease",
-    "label": "快慢",
-    "effect": "主窥窗推进缓动曲线（可选 匀速/柔和/先慢后快/先快后慢）。",
-    "example": "匀速"
-   },
-   {
-    "key": "fogColor",
-    "label": "磨砂雾色",
-    "effect": "叠加在柔焦底图上的雾面泛白底色（十六进制）。",
-    "example": "#FFF6EE"
-   },
-   {
-    "key": "fogAmount",
-    "label": "泛白浓度",
-    "effect": "磨砂雾色与柔焦画面的混合占比（0.1–0.65，步长 0.02）。",
-    "example": "0.32"
-   },
-   {
-    "key": "blurRadius",
-    "label": "磨砂柔焦半径",
-    "effect": "12 点采样柔焦的扩散半径（0.005–0.04，步长 0.002）。",
-    "example": "0.018"
-   },
-   {
-    "key": "ringWidth",
-    "label": "圆窗白边粗细",
-    "effect": "线索圆窗与主圆窗外缘描边宽度（0.002–0.016，步长 0.001）。",
-    "example": "0.006"
-   }
+  "v": 1,
+  "id": "S215",
+  "enName": "Frosted Peek Aperture",
+  "definition": "整幅场景蒙上厚实磨砂雾层，圆形清晰窥窗依次点亮关键局部线索，最后跟随主角移动的圆窗平滑扩至全屏，一次性揭晓完整世界。",
+  "fitLimit": "需要开场第 1 秒就直接把核心文字和全貌砸给观众的强促销广告，因为磨砂遮挡和逐一窥探会延后主信息露出。",
+  "whyItWorks": "磨砂雾层保留了色彩氛围却隐藏了清晰细节，天然触发人类想“擦掉雾气看清后面是什么”的本能；先用两三个小圆窗给碎片线索，再锁定主角并一次全开，把好奇心稳步推高后畅快释放。",
+  "generalPromptZh": "以【悬疑或城市故事场景】设计磨砂窥窗转场视觉画面。整幅【实拍全景画面】笼罩在一层细腻通透的磨砂玻璃雾层之下，色彩与光影隐约可辨；画面中浮现出两三枚边缘柔和的圆形清晰窥窗，分别精准对齐并锐利露出底层的【环境线索细节】与正在行进的【核心主角主体】，其中主角所在的清晰圆窗正蓄势扩大。虚实像素严格重合、光影氛围浓郁，避免生硬黑边框、杂乱文字与错位重影。",
+  "generalMotionZh": "以 4.5 秒悬念开场为例：0.0–0.5 秒全屏磨砂雾景微动；0.5–1.8 秒两枚清晰小圆窗依次亮出环境线索并轻柔隐去；1.8–3.2 秒第三枚圆窗锁定并持续跟随移动中的主角；3.2–4.0 秒该圆窗一次平滑扩大至全屏；4.0–4.5 秒完整清晰全景接续播放。",
+  "generalPromptEn": "Atmospheric frosted-glass peek aperture frame for [STORY_OR_URBAN_SCENE]. The entire [LIVE_ACTION_PANORAMA] is veiled behind a rich finely textured frosted blur showing only mood and color, while crisp softly feathered circular windows align pixel-perfectly to reveal sharp glimpses of [CLUE_DETAILS] and the moving [HERO_SUBJECT] inside. Seamless registration between sharp and frosted layers, moody lighting; avoid hard black rings, text clutter, or misaligned double edges.",
+  "fitTasks": [
+    "悬疑短片、微电影与纪录片氛围开场",
+    "城市故事片从局部细节切入全景的转场",
+    "品牌新品外观局部剧透到全貌揭晓短片",
+    "旅行纪实与人文摄影集沉浸式序幕"
   ],
-  "locked": [
-   "固定 4.0 秒总时长与确定性 12 点柔焦采样算法（非随机抖动模糊）",
-   "两枚线索圆窗与下方主圆窗的先后开合时序固定",
-   "圆窗随画幅比例自动校正为正圆，首尾端点收敛至完整原图"
+  "howToMake": [
+    "复制同一实拍视频上下两层：下层施加高斯模糊（半径 35–55px）叠加 10%–15% 细微磨砂噪点，上层保持 100% 原始锐利画面。",
+    "为上层清晰层创建圆形羽化遮罩（羽化 12–20px）：0.4–1.6 秒依次在两个环境线索点弹出直径占画高 20%–26% 的小圆窗。",
+    "1.6–3.0 秒在主角位置亮起第三个圆窗，使用运动跟踪让圆心紧跟主角移动。",
+    "3.0–3.8 秒将主角圆窗半径用缓动曲线（ease-in-out）从 25% 扩大至 150% 覆盖全屏，彻底露出清晰实景。"
   ],
-  "deps": [
-   "WebGL / GLSL 片元着色器与 AVSGL 底座，零外链依赖",
-   "支持 16:9、9:16、1:1 三画幅；运行环境需支持 WebGL"
+  "commonPitfalls": [
+    "清晰层和磨砂层播放不同步或缩放不一致：圆窗边缘出现明显断层错位。改为直接关联同一源素材时间轴，确保两层零像素偏差。",
+    "圆窗数量太多（超过 5 个）同时乱闪：观众注意力被撕碎，像打地鼠。改为严格控制在 2–3 个有叙事顺序的线索窗，最后只由主角窗收口全开。"
   ],
-  "outputNote": "固定 4.0 秒，共 8 个槽位已全部列出。fogAmount 与 blurRadius 调得过高会抹平前场轮廓；适合悬念引入与分线索揭示环境，不适合首帧必须看清密集文字的内容。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T12:46:25"
+  "coreTraits": [
+    {
+      "label": "清晰与磨砂严格对齐",
+      "text": "圆窗内外的画面源自同一实拍镜头完全重合，只差清晰度与磨砂模糊，绝不错位漂移。"
+    },
+    {
+      "label": "多圆窗先抛碎片线索",
+      "text": "开场先在画面不同位置依次亮出 2–3 个小圆窗（如亮灯窗户、落日），用局部细节吊足胃口。"
+    },
+    {
+      "label": "主角圆窗动态跟随",
+      "text": "核心圆窗锁定移动中的主角（如骑车人或行人）同步追踪，把悬念聚焦到叙事主体身上。"
+    },
+    {
+      "label": "末尾一次干脆全开",
+      "text": "线索铺足后，跟随主角的圆窗迅速扩张覆盖全屏，瞬间洗净整幅磨砂雾进入开阔正片。"
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "from",
+        "label": "前一张画面",
+        "effect": "被蒙上确定性柔焦磨砂雾的前场图片，留空使用默认示例图。",
+        "example": "library/media/N169/example-b325e6ed.webp"
+      },
+      {
+        "key": "to",
+        "label": "后一张画面",
+        "effect": "透过两枚线索圆窗与扩张主圆窗揭示的清晰后场图片。",
+        "example": "library/media/N058/example-4ca65ea2.webp"
+      },
+      {
+        "key": "seconds",
+        "label": "转场时长（秒）",
+        "effect": "窥窗依次开启至主圆窗扩满全屏的持续时长（1.2–3.4 秒）。",
+        "example": "2.6"
+      },
+      {
+        "key": "ease",
+        "label": "快慢",
+        "effect": "主窥窗推进缓动曲线（可选 匀速/柔和/先慢后快/先快后慢）。",
+        "example": "匀速"
+      },
+      {
+        "key": "fogColor",
+        "label": "磨砂雾色",
+        "effect": "叠加在柔焦底图上的雾面泛白底色（十六进制）。",
+        "example": "#FFF6EE"
+      },
+      {
+        "key": "fogAmount",
+        "label": "泛白浓度",
+        "effect": "磨砂雾色与柔焦画面的混合占比（0.1–0.65，步长 0.02）。",
+        "example": "0.32"
+      },
+      {
+        "key": "blurRadius",
+        "label": "磨砂柔焦半径",
+        "effect": "12 点采样柔焦的扩散半径（0.005–0.04，步长 0.002）。",
+        "example": "0.018"
+      },
+      {
+        "key": "ringWidth",
+        "label": "圆窗白边粗细",
+        "effect": "线索圆窗与主圆窗外缘描边宽度（0.002–0.016，步长 0.001）。",
+        "example": "0.006"
+      }
+    ],
+    "locked": [
+      "固定 4.0 秒总时长与确定性 12 点柔焦采样算法（非随机抖动模糊）",
+      "两枚线索圆窗与下方主圆窗的先后开合时序固定",
+      "圆窗随画幅比例自动校正为正圆，首尾端点收敛至完整原图"
+    ],
+    "deps": [
+      "WebGL / GLSL 片元着色器与 AVSGL 底座，零外链依赖",
+      "支持 16:9、9:16、1:1 三画幅；运行环境需支持 WebGL"
+    ],
+    "outputNote": "固定 4.0 秒，共 8 个槽位已全部列出。fogAmount 与 blurRadius 调得过高会抹平前场轮廓；适合悬念引入与分线索揭示环境，不适合首帧必须看清密集文字的内容。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S215"
 }

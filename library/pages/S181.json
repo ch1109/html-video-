@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S181",
+  "enName": "Letterpress Type Case",
+  "definition": "深沉铅灰反字块密密麻麻铺满整座活字字盘，中央一行高亮金属正字先横向齐移让出精准方格空位，随即一枚醒目朱红活字从正上方干脆砸落嵌合，拼出完整主标题。",
+  "fitLimit": "追求软萌卡通、荧光赛博或轻快度假风的短视频，因为铅灰金属活字字盘自带厚重历史沉淀与匠心出版气质。",
+  "whyItWorks": "把整张屏幕做成一座真实活字印刷字盘，四周全是压暗的镜面反字，唯有中间一行被擦亮——先推开一格空位、再让一枚朱红大字重重砸进槽里拼成完整词句，既致敬了文字的物理分量，又把关键词狠狠刻进观众眼里。",
+  "generalPromptZh": "以【文化出版或汉字标题主题】创作活字印房正顶俯拍视觉画面。正俯视角下，数十枚暗铅灰铸铁质感的镜面反字块严丝合缝铺满等大方格字盘；画面正中一横排字块呈擦亮的银灰金属正字，其中间刚横向推开留出一枚精准方格空位，一枚醒目朱红漆面的【核心重点活字】正自上方干脆嵌入空槽，与左右亮面金属块严密拼出完整的【主标题词句】。金属拉丝与油墨肌理细腻厚重，避免花哨彩光、大小不一乱格与模糊变形字。",
+  "generalMotionZh": "以 4.0 秒拼字片头为例：0.0–1.0 秒铅灰反字盘静置、中行亮面活字微亮；1.0–1.6 秒中行字块沿格轨干脆横移让出一枚空槽；1.6–2.0 秒朱红重点活字自正上方疾速砸落嵌实；2.0–4.0 秒完整标题在字盘正中稳稳定格。",
+  "generalPromptEn": "Top-down tactile letterpress type-case title frame for [CULTURE_OR_PUBLISHING_THEME]. Filling a strict uniform square grid, dozens of dark lead-gray mirrored metal type blocks form a textured matte backdrop while the single center row gleams in brushed silver forward-facing characters; having slid sideways to open one exact slot, a bold vermilion-red [HERO_ACCENT_TYPE_BLOCK] drops cleanly into place to complete the sharp [MAIN_TITLE_PHRASE]. Authentic cast-metal grain and crisp overhead studio lighting; avoid neon glow, uneven grid sizes, or distorted glyphs.",
+  "fitTasks": [
+    "文化纪录片、出版机构、播客与书评频道片头",
+    "东方美学品牌、汉字字体展与非遗工艺宣传片",
+    "深度人物访谈与文字工作者专栏标题揭示",
+    "品牌核心关键词嵌入与 Slogan 焕新卡片"
+  ],
+  "howToMake": [
+    "采用 90° 正顶俯视构图铺满 7×5 或 9×5 严密等大正方形金属活字网格，外围所有字块均为暗铅灰（#2B2D31）镜面反字并带细微金属划痕。",
+    "将中央横排 5 枚字块设为高反差亮银金属正字，0.0–1.0 秒呈现未补全状态并微停让观众发现缺位。",
+    "1.0–1.6 秒中央行相关字块沿严格网格滑轨干脆横向移动一格，精准腾出目标方格空槽。",
+    "1.6–2.0 秒一枚饱含朱红油墨或红漆金属质感的重点单字自正上方由大缩至 100% 重重垂直落入空槽（零回弹，伴随 1 帧极轻震动），2.0–4.0 秒完整标题稳稳定格。"
+  ],
+  "commonPitfalls": [
+    "四周背景字全用跟中间一样亮的正字：满屏都是字根本读不出哪一行才是片名。改为压暗四周为低对比铅灰镜面反字，仅提亮中间一行。",
+    "红字落下时慢悠悠飘进空位还弹三下：像软海绵失去铅块厚重感。改为用急加速落位曲线（0.25 秒内砸实）配 1 帧干脆微震。"
+  ],
+  "coreTraits": [
+    {
+      "label": "全场等大方格严密咬合",
+      "text": "无论背景铅灰反字还是中行亮面正字，全部落在同一套正方形金属字块网格上，机械秩序感极强。"
+    },
+    {
+      "label": "先横移让位再垂直落字",
+      "text": "中间一行活字先干脆向左或向两侧平推腾出一格空槽，随后红色核心字才自上方精准嵌入，动作毫不含糊。"
+    },
+    {
+      "label": "暗灰反字衬托亮面主角",
+      "text": "四周铺底的字块刻意采用镜面反字与低明度铅灰，让正中亮面正字与朱红落字瞬间跳出。"
+    },
+    {
+      "label": "落位短促带金属顿感",
+      "text": "红色字块砸进空槽的刹那速度极快、零多余软弹，呈现铸铅撞击木盘的清脆分量。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S181"
+}

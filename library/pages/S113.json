@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S113",
+  "enName": "Firefly Summer Night",
+  "definition": "深蓝静谧夏夜草地上，数十只黄绿萤火虫按各自独立周期温柔明灭并缓慢漂移，远山与小月亮静悬天际，营造安神治愈的夜间呼吸氛围。",
+  "fitLimit": "需要高亮度高反差展示细节的商品带货或快节奏科技评测，因为大面积深蓝暗场与缓慢节奏会显得沉闷。",
+  "whyItWorks": "人类对夏夜草地与微弱暖光的记忆天然关联安全与放松；数十只不同步明灭的黄绿光点像轻柔的呼吸节拍，既给安静夜空提供了持续微动而不死板，又不会像强闪特效那样刺激神经。",
+  "generalPromptZh": "以【夏夜场景或晚安主题】创作萤火虫夏夜治愈视觉画面。深靛蓝静谧夜空下，远处安静伏着柔和的【远山与小月亮轮廓】，前景深色草地轻柔延展；四十多只温暖黄绿色的【萤火虫光点】错落悬浮在草地上方，近大远小且各自带着柔和暖光晕轻缓漂移明灭。整体色调沉静温润、夜色通透，避免刺眼霓虹光斑、密集杂乱文字与白昼高对比光照。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：远山、月亮与草丛几乎静止仅微风轻拂；四十余只黄绿萤火虫按各自 2.5–4.5 秒的异步周期温柔亮起又暗淡，同时沿柔和曲线极缓慢漂移，整体呼吸舒缓无缝衔接。",
+  "generalPromptEn": "Serene firefly summer night scene for [NIGHT_OR_GOODNIGHT_THEME]. Beneath a deep indigo sky with quiet silhouettes of [DISTANT_HILLS_AND_MOON] and soft dark meadow grass below, dozens of warm yellow-green [FIREFLY_GLOW_DOTS] drift gently at varied depths, glowing softly at independent asynchronous rhythms. Calm soothing nocturnal atmosphere with clean dark negative space; avoid harsh neon flares, overcrowded bright lights, or daytime contrast.",
+  "fitTasks": [
+    "晚安问候、助眠白噪音与冥想音乐循环画面",
+    "夏夜诗歌朗读与治愈系散文短片背景",
+    "露营文旅与民宿夜间氛围宣传空镜",
+    "儿童睡前故事电子绘本封面与片尾"
+  ],
+  "howToMake": [
+    "铺设深靛蓝（#0A152E）至夜空蓝（#172B4D）纵向渐变背景，下方 25% 叠入剪影草丛与远山轮廓，右上角挂一枚直径占画高 6%–8% 的柔光小月亮。",
+    "生成 35–50 个大小不一（半径 3–10px）的黄绿光点（#D9FF66 配外圈暖黄柔光），按近中远三层分布以拉出景深。",
+    "为每个光点赋予独立正弦透明度周期（2.2–4.8 秒随机相位），确保任意时刻约一半亮起、一半隐暗。",
+    "给光点叠加极慢的噪点漂移轨迹（每秒位移不超过画宽 2%–3%），背景草叶仅作 1°–2° 微风轻摆。"
+  ],
+  "commonPitfalls": [
+    "所有萤火虫按同一频率齐亮齐灭：看起来像圣诞树彩灯毫无自然灵气。改为给每只萤火虫分配独立的明暗周期与起始相位。",
+    "光点太大太亮铺满全屏：破坏夏夜静谧感且遮挡叠加文字。改为控制光点占画面总面积 5% 以下，外圈柔光羽化柔和。"
+  ],
+  "coreTraits": [
+    {
+      "label": "异步节律明灭",
+      "text": "四十多只光点各自拥有不同的亮暗周期与相位，绝不同步齐闪，呈现真实自然生态感。"
+    },
+    {
+      "label": "暖黄绿撞深靛夜色",
+      "text": "低饱和深蓝夜空与近黑草丛衬托柔和黄绿光晕，明暗反差温润而不刺眼。"
+    },
+    {
+      "label": "远景地貌极致安静",
+      "text": "远山剪影、微弯草叶与挂在上方的小月亮几乎静止，稳住夜间安全感。"
+    },
+    {
+      "label": "无规则轻缓漂移",
+      "text": "萤火虫沿柔和曲线低速游走，近处略大微虚、远处细小清晰，拉出夜间纵深。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S113"
+}

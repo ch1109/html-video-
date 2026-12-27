@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S049",
- "definition": "在四周压暗、中央透出暖橙黄光的布幕后，平贴着侧面造型的半透明兽皮镂空剪影人偶与景物；肢体由刚性分件在关节点处旋转连接，伴随微弱灯火闪动与细操纵杆。",
- "fitLimit": "不适合需要表现细腻面部微表情的剧情片或高清工业产品展示，因为严格侧面平贴与镂空剪影天然剥离了立体细节与正面眼神交流。",
- "whyItWorks": "暗黑戏台把观众目光全部锁在中央发亮的暖黄幕布上；侧影剪影强迫角色靠夸张利落的姿势讲故事，而刚性关节一转一顿的机械感与隐约可见的细竹杆，唤起真实看皮影戏的剧场临场感。",
- "generalPromptZh": "传统皮影戏舞台画面：四周是近黑深褐戏台边框压暗，中央矩形织布幕布从内部透出温暖橙黄背光，亮度中心最亮并向四周自然暗下。幕布上紧贴着严格侧面视角的半透明兽皮镂空剪影，呈现【侧面角色或场景主体】，以【皮影主配色】（经典为深红与墨绿）为主，铠甲、衣袍与远景山云间布满细密透光的金黄镂空亮点，人物肢体呈分件关节连接，手部下方隐约垂落细竹操纵杆。不要正面立体朝向、不要橡胶般软弯手臂、不要全屏过亮失去戏台感。",
- "generalMotionZh": "以 4.0 秒双人对戏为例：0.0–1.0 秒幕布灯光维持 5%–15% 的轻微呼吸闪动，两位侧面刚性人偶相向靠近、肩肘关节分段转动举起道具交错；1.0–2.0 秒分开并前后换步，操纵杆随手部细微晃动；2.0–3.0 秒再次交错发力，两侧动作错开半拍；3.0–4.0 秒退回起始位形成连贯表演循环。",
- "generalPromptEn": "Traditional shadow puppetry stage scene framed by a near-black theater border. A centered rectangular fabric screen glows softly from behind in warm amber-orange, brightest in the middle and vignetting darker toward the edges. Pressed flat against the screen in strict side profile are translucent leather shadow puppets and scenery showing [SIDE_PROFILE_SUBJECT] in [PUPPET_COLOR_PALETTE] (classically deep crimson and dark forest green), pierced with delicate golden backlit cut-out dots and patterns. Show rigid segmented limbs linked at pivot joints with faint thin bamboo control rods extending downward from the hands. No front-facing 3D characters, no rubbery bending limbs, and no evenly bright background that erases the theater stage.",
- "fitTasks": [
-  "民间故事、寓言、神话与成语动画",
-  "非遗文化科普与地方传统艺术介绍",
-  "历史典故与节气习俗的剧场化演绎",
-  "复古手作感叙事短片与章节片头"
- ],
- "howToMake": [
-  "搭好逆光戏台框架：四周用近黑边框（#1A0A04）收住，中间幕布用径向渐变从暖米黄（#FFE7A8）过渡到橙棕（#A3541C）。",
-  "把所有人物和主景严格设计为纯侧面剪影，平贴幕布，禁用正面透视或立体阴影建模。",
-  "将头部、躯干、大臂、小臂、大腿与小腿拆成独立刚性分件，只围绕关节点做旋转，绝不做弹性弯曲。",
-  "在服饰、建筑与山云内部挖出密集小圆点或卷纹镂空，让暖黄背光透出亮点；颜色控制在深红（#8A1F12）与墨绿（#1F3D2C）等少量半透明色。",
-  "从手部向下连接半透明深褐细操纵杆到台板，并给幕布背光加上 5%–15% 的极轻闪烁。"
- ],
- "commonPitfalls": [
-  "角色正面向观众且带立体打光，直接变成普通卡通动画；改法是强制压平为严格侧面剪影。",
-  "挥手或走路时手臂像橡皮泥一样弯曲变形，丢掉关节木偶味；改法是拆成刚性分件绕轴心旋转。",
-  "整幅画面铺满明亮黄光，没有四周暗场戏台框；改法是加重暗角和底部台板，突出“看戏”语境。",
-  "同屏塞进五六个角色导致剪影叠成一团黑影；改法是每次出场不超过 2–3 个主要角色。"
- ],
- "coreTraits": [
-  {
-   "label": "纯侧面平贴剪影",
-   "text": "人物与景物均为严格侧面轮廓，平贴在背光幕布上，无立体体积光影。"
-  },
-  {
-   "label": "中亮边暗暖幕布",
-   "text": "四周深黑收框，中央橙黄布幕呈明显径向明暗过渡并伴轻微灯火闪烁。"
-  },
-  {
-   "label": "刚性关节与细杆",
-   "text": "四肢由直硬分件绕关节点转动，手部下方隐约可见垂向台板的细操纵杆。"
-  },
-  {
-   "label": "兽皮半透镂空点",
-   "text": "深红、墨绿等半透明剪影内部雕满细小透光孔洞，凸显手工雕刻质感。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S049"
+  "v": 1,
+  "id": "S049",
+  "enName": "Shadow Puppetry",
+  "definition": "在四周压暗、中央透出暖橙黄光的布幕后，平贴着侧面造型的半透明兽皮镂空剪影人偶与景物；肢体由刚性分件在关节点处旋转连接，伴随微弱灯火闪动与细操纵杆。",
+  "fitLimit": "不适合需要表现细腻面部微表情的剧情片或高清工业产品展示，因为严格侧面平贴与镂空剪影天然剥离了立体细节与正面眼神交流。",
+  "whyItWorks": "暗黑戏台把观众目光全部锁在中央发亮的暖黄幕布上；侧影剪影强迫角色靠夸张利落的姿势讲故事，而刚性关节一转一顿的机械感与隐约可见的细竹杆，唤起真实看皮影戏的剧场临场感。",
+  "generalPromptZh": "传统皮影戏舞台画面：四周是近黑深褐戏台边框压暗，中央矩形织布幕布从内部透出温暖橙黄背光，亮度中心最亮并向四周自然暗下。幕布上紧贴着严格侧面视角的半透明兽皮镂空剪影，呈现【侧面角色或场景主体】，以【皮影主配色】（经典为深红与墨绿）为主，铠甲、衣袍与远景山云间布满细密透光的金黄镂空亮点，人物肢体呈分件关节连接，手部下方隐约垂落细竹操纵杆。不要正面立体朝向、不要橡胶般软弯手臂、不要全屏过亮失去戏台感。",
+  "generalMotionZh": "以 4.0 秒双人对戏为例：0.0–1.0 秒幕布灯光维持 5%–15% 的轻微呼吸闪动，两位侧面刚性人偶相向靠近、肩肘关节分段转动举起道具交错；1.0–2.0 秒分开并前后换步，操纵杆随手部细微晃动；2.0–3.0 秒再次交错发力，两侧动作错开半拍；3.0–4.0 秒退回起始位形成连贯表演循环。",
+  "generalPromptEn": "Traditional shadow puppetry stage scene framed by a near-black theater border. A centered rectangular fabric screen glows softly from behind in warm amber-orange, brightest in the middle and vignetting darker toward the edges. Pressed flat against the screen in strict side profile are translucent leather shadow puppets and scenery showing [SIDE_PROFILE_SUBJECT] in [PUPPET_COLOR_PALETTE] (classically deep crimson and dark forest green), pierced with delicate golden backlit cut-out dots and patterns. Show rigid segmented limbs linked at pivot joints with faint thin bamboo control rods extending downward from the hands. No front-facing 3D characters, no rubbery bending limbs, and no evenly bright background that erases the theater stage.",
+  "fitTasks": [
+    "民间故事、寓言、神话与成语动画",
+    "非遗文化科普与地方传统艺术介绍",
+    "历史典故与节气习俗的剧场化演绎",
+    "复古手作感叙事短片与章节片头"
+  ],
+  "howToMake": [
+    "搭好逆光戏台框架：四周用近黑边框（#1A0A04）收住，中间幕布用径向渐变从暖米黄（#FFE7A8）过渡到橙棕（#A3541C）。",
+    "把所有人物和主景严格设计为纯侧面剪影，平贴幕布，禁用正面透视或立体阴影建模。",
+    "将头部、躯干、大臂、小臂、大腿与小腿拆成独立刚性分件，只围绕关节点做旋转，绝不做弹性弯曲。",
+    "在服饰、建筑与山云内部挖出密集小圆点或卷纹镂空，让暖黄背光透出亮点；颜色控制在深红（#8A1F12）与墨绿（#1F3D2C）等少量半透明色。",
+    "从手部向下连接半透明深褐细操纵杆到台板，并给幕布背光加上 5%–15% 的极轻闪烁。"
+  ],
+  "commonPitfalls": [
+    "角色正面向观众且带立体打光，直接变成普通卡通动画；改法是强制压平为严格侧面剪影。",
+    "挥手或走路时手臂像橡皮泥一样弯曲变形，丢掉关节木偶味；改法是拆成刚性分件绕轴心旋转。",
+    "整幅画面铺满明亮黄光，没有四周暗场戏台框；改法是加重暗角和底部台板，突出“看戏”语境。",
+    "同屏塞进五六个角色导致剪影叠成一团黑影；改法是每次出场不超过 2–3 个主要角色。"
+  ],
+  "coreTraits": [
+    {
+      "label": "纯侧面平贴剪影",
+      "text": "人物与景物均为严格侧面轮廓，平贴在背光幕布上，无立体体积光影。"
+    },
+    {
+      "label": "中亮边暗暖幕布",
+      "text": "四周深黑收框，中央橙黄布幕呈明显径向明暗过渡并伴轻微灯火闪烁。"
+    },
+    {
+      "label": "刚性关节与细杆",
+      "text": "四肢由直硬分件绕关节点转动，手部下方隐约可见垂向台板的细操纵杆。"
+    },
+    {
+      "label": "兽皮半透镂空点",
+      "text": "深红、墨绿等半透明剪影内部雕满细小透光孔洞，凸显手工雕刻质感。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S049"
 }

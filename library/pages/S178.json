@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S178",
+  "enName": "Visual Novel Choice Scene",
+  "definition": "温暖夕阳教室背景下，立绘紫发少女清晰立于中右并透过底部半透明对话框说出一句台词，待文字完整显露后，左侧优雅弹出两条粉白分支选项，其中第一条被精准选中高亮。",
+  "fitLimit": "需要极简纯几何图形或严肃写实新闻播报的场景，因为日系夕阳教室立绘与对话框选项带有极强的二次元剧情代入特征。",
+  "whyItWorks": "视觉小说的核心魔力在于“把决定权交到观众手里”：先让夕阳教室里的角色直视镜头说完一句有悬念的台词，再在左侧优雅弹出两条选项并点亮其一，瞬间激活观众的剧情参与感。",
+  "generalPromptZh": "以【校园剧情或互动选择主题】创作日系视觉小说界面视觉画面。暖橙柔光洒满的微微虚化【夕阳教室背景】前，画面中右清晰立着神情温柔的原创日系【紫发少女立绘】（无任何已有 IP 角色特征）；画面底部稳铺精致半透明粉白磨砂对话框并完整显示一句简短【角色台词】，画面左侧空旷处垂直弹出两条优雅粉白【分支对话选项】，其中第一条正被清晰选中高亮发光。二次元插画清透唯美、界面层级分明，避免杂乱背景线条、遮挡角色面部与乱码文字。",
+  "generalMotionZh": "以 4.5 秒剧情互动为例：0.0–1.6 秒夕阳微尘轻浮、少女立绘微眨眼，底部对话框逐字敲完一句完整台词；1.7–2.2 秒左侧依次滑出两条粉白选项；2.6–3.3 秒第一条选项点亮柔粉高亮边框并微扩选中；3.3–4.5 秒稳定定格。",
+  "generalPromptEn": "Anime visual-novel interactive dialogue frame for [VISUAL_NOVEL_THEME]. Against a softly blurred warm sunset [CLASSROOM_BACKGROUND], an original anime-style [PURPLE_HAIRED_CHARACTER_SPRITE] stands cleanly on the right-center with gentle expression. Across the bottom rests a sleek frosted pink-and-white dialogue box displaying a finished [CHARACTER_LINE], while two neat horizontal [BRANCHING_CHOICE_BUTTONS] appear on the open left side with the top option clearly selected and highlighted. Crisp cel-shaded UI hierarchy; avoid copyrighted IP characters, messy background clutter, or garbled text.",
+  "fitTasks": [
+    "二次元剧情游戏、互动小说与乙女/校园游戏宣传",
+    "互动选择式科普、职场情景模拟与选择题短视频",
+    "动漫风格角色介绍与播客人物对谈包装",
+    "年轻向品牌分支剧情营销互动短片"
+  ],
+  "howToMake": [
+    "铺设暖橙黄昏光透入的日系教室背景（施加 10%–15% 柔焦与轻微暗角），在画面中右（x=64%）放置半身清透立绘角色，眼神自然微朝前。",
+    "底部画高 22%–26% 处叠放磨砂半透明白底粉边对话框，左上角挂简洁角色姓名牌；0.0–1.5 秒台词以每字 0.06 秒的轻快节奏逐字打完。",
+    "1.7–2.2 秒在画面左侧空旷区域（x=10%–44%）错开 0.1 秒水平滑入两条粉白渐变分支选项条，字迹清秀好读。",
+    "2.6–3.4 秒光标移至第一条选项，该选项框点亮柔粉高光边框并轻微右移放大 104%，第二条降为 70% 透明度，保持 1.0 秒定格确认选择。"
+  ],
+  "commonPitfalls": [
+    "台词还没打到一半、选项就急吼吼一起蹦出来挡住屏幕：节奏错乱观众来不及读。改为务必等底部台词完整显示并停顿 0.2 秒后再弹出选项。",
+    "背景教室细节太锐利、线条比人物还重：角色立绘被杂乱课桌椅吞掉。改为柔化压淡背景对比度，用干净夕阳轮廓光把角色托出来。"
+  ],
+  "coreTraits": [
+    {
+      "label": "立绘与对话框同框清晰",
+      "text": "日系赛璐璐角色立绘居于中右视野、半透明姓名牌与对话框稳铺底部，构图经典毫不遮脸。"
+    },
+    {
+      "label": "台词说完再弹分支选项",
+      "text": "严守视觉小说叙事节奏：底部台词逐字敲完并轻顿一瞬，左侧才干脆滑出两条对话选项。"
+    },
+    {
+      "label": "选中高亮状态一目了然",
+      "text": "第一条粉白选项被选中时边框点亮、微幅右移放大并配小光标标记，另一条自然压淡退让。"
+    },
+    {
+      "label": "夕阳背景柔美不抢戏",
+      "text": "放学后的暖橙教室窗景略微压低对比度与锐度，把全部清晰度留给角色神态、台词与选项。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S178"
+}

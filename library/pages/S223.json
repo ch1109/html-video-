@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S223",
+  "enName": "Hanging Card Dominoes",
+  "definition": "一根绷紧的细横绳上并排挂着五张鲜红背面纸牌，一颗明黄小球从左侧飞来清脆撞击第一张牌，五张牌如钟摆连锁般依次绕挂点摆动并翻转 180°，按从左到右阅读顺序稳稳翻出五个大字，随后摆幅渐弱静止。",
+  "fitLimit": "超过 10 个字的长句子或密集多行说明文字，因为一排挂牌数量过多会导致每张牌缩成细条，远看字迹糊成一团。",
+  "whyItWorks": "未翻开的红背纸牌天生制造“后面写着什么字”的悬念；一颗明黄小球横空撞响第一张牌引发五张牌连锁翻面，再配上逐渐平息的绳上余摆，把原本呆板的文字淡入变成了俏皮又有物理重量的翻牌剧场。",
+  "generalPromptZh": "以【问答揭晓或五字金句主题】创作悬挂牌戏物理翻牌画面。清爽温润的浅暖纸感背景上方横拉一条细绳，等距垂挂着五张厚卡纸质感的【悬挂纸牌】，左侧一颗刚完成撞击的明黄圆球正轻弹离去；前几张纸牌已顺着连锁撞击力依次绕挂点轻摆并翻出暖白正面，清晰露出从左到右排列的【揭晓大字】，最右侧红背牌正处于即将翻面的动态瞬间。纸质纤维与柔和投阴影真实灵动，避免塑料发光、满牌小字与僵硬平贴。",
+  "generalMotionZh": "以 4.0 秒揭晓过程为例：0.0–0.6 秒黄球自左侧飞入撞响第一张红背挂牌；0.6–2.4 秒五张挂牌按左至右依次绕绳轻摆并翻转 180° 露出正面单字，摆幅逐次阻尼减小；2.4–4.0 秒五字完整齐整停稳供阅读。",
+  "generalPromptEn": "Playful hanging-card domino reveal scene for [QUIZ_REVEAL_OR_PHRASE_THEME]. Suspended evenly from a taut horizontal string against a clean warm-paper backdrop, five tactile cardstock [HANGING_CARDS] cascade in sequence after a bright yellow ball taps the leftmost red-backed card; the first cards have swung and flipped cleanly to cream faces displaying crisp bold [REVEAL_CHARACTERS] in left-to-right reading order while the final red card turns mid-swing. Tactile paper grain with soft shadows; avoid glossy neon, tiny crowded copy, or rigid flat plates.",
+  "fitTasks": [
+    "趣味问答谜底揭晓、金句开场与俗语科普短片",
+    "活动主题口号五字逐字亮牌片头",
+    "轻知识短视频章节转场与记忆口诀展示",
+    "节日祝福四字/五字悬念翻牌贺卡"
+  ],
+  "howToMake": [
+    "在清爽浅米灰或暖纸白底面上部（y=28%）横向拉一条细深灰挂绳，等距垂挂 5 张宽占比 12%–14% 的厚卡纸矩形牌，初始全部展示统一红底暗纹背面。",
+    "0.0–0.6 秒一颗明黄圆球从画面左侧飞入，于 0.6 秒精准撞击第 1 张红牌侧边后轻弹离场。",
+    "0.6–2.4 秒五张牌按左→右间隔 0.22 秒依次绕竖中轴翻面 180° 露出暖白正面与居中深炭大字，同时绕顶部挂点产生前后 12°→5°→0° 的阻尼余摆。",
+    "2.4–4.0 秒五张牌全部正面朝前渐归平齐静止，完整呈现五字短句供观众从容读清。"
+  ],
+  "commonPitfalls": [
+    "五张牌同时一起翻面，而且像冰冷铁板一样翻完瞬间纹丝不动：完全失去撞击传导的连锁乐趣和细绳垂挂轻盈感。改为严格错拍接力并保留 2–3 次递减余摆。",
+    "牌子正面字号太小或底色跟字色对比太弱：摆动时根本看不清写的什么。改为一牌只放 1 个超大高对比单字（占牌高 55%–65%）。"
+  ],
+  "coreTraits": [
+    {
+      "label": "绕顶绳挂点真实摆动",
+      "text": "每张纸牌上端都由小金属环或夹子挂在水平细绳上，受撞后绕顶部锚点前后晃荡并旋转翻面。"
+    },
+    {
+      "label": "黄球触发连锁接力翻牌",
+      "text": "明黄小球撞响第 1 张牌作为明确物理起点，随后第 1 到第 5 张错开 0.18 秒依次接力翻转。"
+    },
+    {
+      "label": "阻尼摆幅由大渐小收稳",
+      "text": "翻出正面字后纸牌并不生硬锁死，而是带着 2–3 次逐渐变小的温柔余摆慢慢停稳，手感极佳。"
+    },
+    {
+      "label": "字序严密贴合阅读流",
+      "text": "从左至右翻出的五个单字依次拼成一句完整短语或谜底，观众跟着翻牌节奏一口气读完。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S223"
+}

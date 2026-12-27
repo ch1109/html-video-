@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "id": "N471",
+  "definition": "按住灵感卡片拖进右侧专题夹即可磁吸归档；拖入不匹配分组会提示类型不符并回弹，按 Esc 取消本次归类。",
+  "interactive": {
+    "kind": "drag-snap",
+    "title": "把收藏灵感拖入移动专题分组",
+    "guide": "按住灵感卡片拖进右侧专题夹即可磁吸归档；拖入不匹配分组会提示类型不符并回弹，按 Esc 取消本次归类。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "items": [
+      {
+        "id": "clip-opening",
+        "label": "3秒强钩子开场",
+        "group": "hook"
+      },
+      {
+        "id": "card-palette",
+        "label": "暖橙青互补配色",
+        "group": "color"
+      },
+      {
+        "id": "note-cta",
+        "label": "结尾收藏引导语",
+        "group": "ending"
+      }
+    ],
+    "zones": [
+      {
+        "id": "folder-hook",
+        "label": "开场脚本夹",
+        "accept": "hook",
+        "x": 72.0,
+        "y": 26.0
+      },
+      {
+        "id": "folder-color",
+        "label": "调色参考夹",
+        "accept": "color",
+        "x": 72.0,
+        "y": 54.0
+      },
+      {
+        "id": "folder-ending",
+        "label": "片尾转化夹",
+        "accept": "ending",
+        "x": 72.0,
+        "y": 82.0
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-drag-snap-2"
+}

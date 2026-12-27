@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S177",
+  "enName": "Tactical Card Clash",
+  "definition": "深邃棋盘牌桌上，一张暗背卡牌凌空飞入己方槽位，利落翻转露出鲜明红色菱形卡面，随即蓄力直撞对手蓝色卡牌，两牌相触刹那爆出凌厉黄色星裂与醒目“-3”扣血数字。",
+  "fitLimit": "需要舒缓自然风景或温情生活叙事的治愈短片，因为卡牌冲撞、星形爆裂与扣血数字带有鲜明的回合制对抗竞技性。",
+  "whyItWorks": "策略卡牌最迷人的瞬间就是“亮出底牌—精准撞击—看到对手血量骤降”；先停顿半拍翻面展示红牌再猛撞蓝牌的节奏设计，把回合制博弈的思考感与撞击瞬间的爽脆打击感合二为一。",
+  "generalPromptZh": "以【策略卡牌对战或方案对决主题】创作牌桌冲撞视觉画面。深沉低对比的微斜【棋盘牌桌】上，己方一张已完全翻面亮相的鲜红菱形【进攻卡牌】正凌空前冲，锐利撞击正前方对手的【蓝色防守卡牌】；两牌边缘相触的交点处瞬间爆开凌厉明黄星形冲击光效，并干脆弹出醒目粗体的【扣血或数值变化标记】，周边牌局轮廓清晰分明。攻防态势凌厉直观、光影质感扎实，避免卡牌糊叠穿模、杂乱多余小字与刺眼花哨桌布。",
+  "generalMotionZh": "以 4.0 秒单回合交锋为例：0.0–1.3 秒卡牌飞入桌槽并干脆翻面露出红菱形正面；1.3–1.6 秒短停亮牌；1.6–2.0 秒红牌微蓄力直撞蓝牌，触碰瞬间爆出黄色星裂与“-3”跳字；2.0–4.0 秒蓝牌微震掉血、红牌回位定格牌局。",
+  "generalPromptEn": "Dynamic tactical card-battle tabletop frame for [CARD_GAME_OR_MATCHUP_THEME]. Over a muted dark tilted [BATTLE_TABLETOP], a newly flipped crimson-diamond [ATTACKING_CARD] lunges decisively forward to collide edge-to-edge with an opposing [BLUE_DEFENDING_CARD]; right at the point of impact erupts a sharp yellow starburst flash and bold popping [DAMAGE_VALUE_BADGE] while both cards remain crisp and legible. Crisp turn-based impact clarity; avoid overlapping clipping cards, noisy table patterns, or tiny unreadable rules text.",
+  "fitTasks": [
+    "策略卡牌游戏（CCG/TCG）玩法广告与新卡展示",
+    "商业竞品对决、方案 PK 与观点交锋游戏化包装",
+    "游戏主播卡组教学与名场面复盘切片",
+    "桌游众筹宣传与互动规则快速演示"
+  ],
+  "howToMake": [
+    "铺设低饱和深绿绒布或深石板微斜牌桌背景，上下对称摆放对手蓝色卡牌与己方卡牌槽位（单卡高占画高 32%–36%）。",
+    "0.0–0.8 秒一张背面朝上的卡牌从右下角弧线飞入己方槽位，0.8–1.3 秒绕 Y 轴干脆翻转 180° 露出红底菱形卡面并停顿 0.3 秒供看清。",
+    "1.6–2.0 秒红牌先向后微蓄力拉回 12px，随即极速直撞上方蓝牌边缘；2.0 秒撞击帧施加 2 帧顿帧、画面微震 ±5px，交点处爆开锐利明黄星形冲击波与醒目“-3”红色/白色粗体数字向上跃起。",
+    "2.1–3.2 秒蓝牌受击后退轻晃、卡角血量数字更新减 3，红牌平滑弹回己方槽位稳稳定格供检视局势。"
+  ],
+  "commonPitfalls": [
+    "卡牌还没翻完面就急着冲过去撞：观众根本没看清打出的是一张什么牌。改为务必在翻面完全正对镜头后再留 0.25–0.35 秒停顿，然后起跳冲撞。",
+    "两张牌互相穿过去重叠在一起才出火花：毫无撞击硬度。改为让红牌顶边精确碰触蓝牌底边即刻触发爆裂与回弹。"
+  ],
+  "coreTraits": [
+    {
+      "label": "先翻面亮牌再发起冲撞",
+      "text": "严守回合制读牌礼仪：新牌飞落牌桌后先完整翻转 180° 展示卡面属性，停顿半拍再直扑目标。"
+    },
+    {
+      "label": "红攻蓝守指向清晰",
+      "text": "红牌从下向上（或左向右）拉出明确攻击前冲轨迹直指对手蓝牌，敌我阵营与攻防方向零歧义。"
+    },
+    {
+      "label": "撞击瞬态反馈高度集中",
+      "text": "两牌边缘相撞同一帧，黄色锯齿爆裂、轻微震屏与大号“-3”跳字全部锁死在碰撞交点爆发。"
+    },
+    {
+      "label": "战后牌局状态清晰可读",
+      "text": "红牌弹回原槽、蓝牌受击微晃并更新剩余生命值，双方牌面与局势一目了然。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S177"
+}

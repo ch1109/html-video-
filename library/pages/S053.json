@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S053",
- "definition": "采用深蓝或深墨色均匀勾线与平涂色块，以米黄天空、三档分层蓝与一点朱红构成克制配色，将海浪、云层或水流简化为重复弧线与白色圆点浪花，远景静止而前景波形错相推进。",
- "fitLimit": "不适合与海洋、旅行或东方木版画意境无关的冷硬科技题材，也不适合追求真实照片质感的高清风光广告，因为平涂色块和装饰弧线会刻意抹掉写实光影。",
- "whyItWorks": "稳固不动的山体和红日衬出前景重复弧线波浪的力量；将复杂水流和浪花简化为有秩序的几何弧与白色圆点后，装饰性极强且一目了然，三档分层蓝错相推进又能轻松造出纵深动态。",
- "generalPromptZh": "满版无边框的传统东方木版画平涂插画，全图采用均匀的深蓝色粗细勾线与纯粹平涂色块。天空为温润米黄色，配色严格限定于米黄、浅/中/深三档【蓝色色阶】以及唯一一处【朱红点缀物】（如红日、油纸伞或小灯笼）。画面将【自然动态要素】（如河海波浪、雨丝或流云）简化为整齐重复的平行弧线或细直线，波峰沿线点缀白色圆点浪花，中景稳立【核心静止景物与人物】。不要写实渐变水波光影、不要浅弱看不清的勾线、不要四周白边或相框。",
- "generalMotionZh": "以 4.0 秒错相波浪为例：0.0–4.0 秒远处米黄天空、红日、雪山与题签完全静止作为稳定参照；近中景两到三层蓝色波浪以错开相位匀速向一侧推进一个完整波长，首尾顺畅衔接；位于浪间的扁平小舟或前景主物随波形轻缓左右漂移，并做最大约 7 度的俯仰摇摆。",
- "generalPromptEn": "Full-bleed traditional East Asian woodblock print illustration featuring uniform dark-indigo outlines and crisp flat solid color fills. Use a strictly limited palette of warm cream sky, three stepped shades of [BLUE_TIER_PALETTE] (light, medium, and deep blue), and a single focal accent in vermilion red on [VERMILION_FOCAL_ELEMENT]. Stylize [DYNAMIC_NATURE_ELEMENT] (such as sea waves, rain lines, or clouds) into repeating parallel decorative arcs or fine straight strokes dotted with cream-white foam curls, balancing a calm [STILL_MIDGROUND_SCENE]. No realistic shaded water reflections, no faint washed-out outlines, no soft gradients, and no white borders or frames.",
- "fitTasks": [
-  "日本旅行、航海与滨海目的地开场",
-  "日料餐饮、海鲜与清酒品牌视觉",
-  "传统木版画风格的文化科普与海报片",
-  "节气风光与复古旅行日记转场画面"
- ],
- "howToMake": [
-  "锁死极简三类色板：米黄天空（#F0DFB8）、三档蓝（#8FB4C4 / #4F86A8 / #24507E）外加一点朱红（#D8492F），不加复杂过渡色。",
-  "全画面统一使用深蓝黑（#1B2F4A）均匀勾线，避免浅灰或过细导致平涂色块边界含混。",
-  "把海浪、云层或雨丝全部概括为规则重复的弧线或平行细直线，并在波峰处点缀米白色圆点浪花。",
-  "采用“远景静止、前景多层错相动”的分层结构：山和红日不动，近中层浪花各自按不同速度推进。",
-  "坚持满版构图并自行原创设计造型，不直接描摹流传名作；如需题签，用竖排衬线小字收在左上或右上角。"
- ],
- "commonPitfalls": [
-  "把海水画成写实反光波浪，风格直接和天空勾线分裂；改法是统一简化成平涂色块与重复弧线。",
-  "勾线颜色调得太浅，整体画面发灰发软；改法是换成深靛蓝实线收紧所有边缘。",
-  "三层海浪用同一速度同步平移，像一块铁皮在晃；改法是给远中近三层拉开相位与速度差。",
-  "往天空里塞满复杂蓬松的渐变云，抢走前景装饰性；改法是保留干净素雅的米黄天空和简洁几何云带。"
- ],
- "coreTraits": [
-  {
-   "label": "深色均匀勾线",
-   "text": "山体、人物、器物与波浪边沿均由深靛蓝等宽实线清楚勾出。"
-  },
-  {
-   "label": "米蓝红三系色",
-   "text": "克制使用米黄天际、浅中深三档平涂蓝以及少量朱红点睛。"
-  },
-  {
-   "label": "重复弧线浪纹",
-   "text": "水流、雨丝或云气被高度概括为整齐平行弧线与白色圆点装饰浪花。"
-  },
-  {
-   "label": "远静近动纵深",
-   "text": "远山与红日稳稳静止，近中层波浪错相滚动形成有力的木版动态。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S053"
+  "v": 1,
+  "id": "S053",
+  "enName": "Ukiyo-e Woodblock",
+  "definition": "采用深蓝或深墨色均匀勾线与平涂色块，以米黄天空、三档分层蓝与一点朱红构成克制配色，将海浪、云层或水流简化为重复弧线与白色圆点浪花，远景静止而前景波形错相推进。",
+  "fitLimit": "不适合与海洋、旅行或东方木版画意境无关的冷硬科技题材，也不适合追求真实照片质感的高清风光广告，因为平涂色块和装饰弧线会刻意抹掉写实光影。",
+  "whyItWorks": "稳固不动的山体和红日衬出前景重复弧线波浪的力量；将复杂水流和浪花简化为有秩序的几何弧与白色圆点后，装饰性极强且一目了然，三档分层蓝错相推进又能轻松造出纵深动态。",
+  "generalPromptZh": "满版无边框的传统东方木版画平涂插画，全图采用均匀的深蓝色粗细勾线与纯粹平涂色块。天空为温润米黄色，配色严格限定于米黄、浅/中/深三档【蓝色色阶】以及唯一一处【朱红点缀物】（如红日、油纸伞或小灯笼）。画面将【自然动态要素】（如河海波浪、雨丝或流云）简化为整齐重复的平行弧线或细直线，波峰沿线点缀白色圆点浪花，中景稳立【核心静止景物与人物】。不要写实渐变水波光影、不要浅弱看不清的勾线、不要四周白边或相框。",
+  "generalMotionZh": "以 4.0 秒错相波浪为例：0.0–4.0 秒远处米黄天空、红日、雪山与题签完全静止作为稳定参照；近中景两到三层蓝色波浪以错开相位匀速向一侧推进一个完整波长，首尾顺畅衔接；位于浪间的扁平小舟或前景主物随波形轻缓左右漂移，并做最大约 7 度的俯仰摇摆。",
+  "generalPromptEn": "Full-bleed traditional East Asian woodblock print illustration featuring uniform dark-indigo outlines and crisp flat solid color fills. Use a strictly limited palette of warm cream sky, three stepped shades of [BLUE_TIER_PALETTE] (light, medium, and deep blue), and a single focal accent in vermilion red on [VERMILION_FOCAL_ELEMENT]. Stylize [DYNAMIC_NATURE_ELEMENT] (such as sea waves, rain lines, or clouds) into repeating parallel decorative arcs or fine straight strokes dotted with cream-white foam curls, balancing a calm [STILL_MIDGROUND_SCENE]. No realistic shaded water reflections, no faint washed-out outlines, no soft gradients, and no white borders or frames.",
+  "fitTasks": [
+    "日本旅行、航海与滨海目的地开场",
+    "日料餐饮、海鲜与清酒品牌视觉",
+    "传统木版画风格的文化科普与海报片",
+    "节气风光与复古旅行日记转场画面"
+  ],
+  "howToMake": [
+    "锁死极简三类色板：米黄天空（#F0DFB8）、三档蓝（#8FB4C4 / #4F86A8 / #24507E）外加一点朱红（#D8492F），不加复杂过渡色。",
+    "全画面统一使用深蓝黑（#1B2F4A）均匀勾线，避免浅灰或过细导致平涂色块边界含混。",
+    "把海浪、云层或雨丝全部概括为规则重复的弧线或平行细直线，并在波峰处点缀米白色圆点浪花。",
+    "采用“远景静止、前景多层错相动”的分层结构：山和红日不动，近中层浪花各自按不同速度推进。",
+    "坚持满版构图并自行原创设计造型，不直接描摹流传名作；如需题签，用竖排衬线小字收在左上或右上角。"
+  ],
+  "commonPitfalls": [
+    "把海水画成写实反光波浪，风格直接和天空勾线分裂；改法是统一简化成平涂色块与重复弧线。",
+    "勾线颜色调得太浅，整体画面发灰发软；改法是换成深靛蓝实线收紧所有边缘。",
+    "三层海浪用同一速度同步平移，像一块铁皮在晃；改法是给远中近三层拉开相位与速度差。",
+    "往天空里塞满复杂蓬松的渐变云，抢走前景装饰性；改法是保留干净素雅的米黄天空和简洁几何云带。"
+  ],
+  "coreTraits": [
+    {
+      "label": "深色均匀勾线",
+      "text": "山体、人物、器物与波浪边沿均由深靛蓝等宽实线清楚勾出。"
+    },
+    {
+      "label": "米蓝红三系色",
+      "text": "克制使用米黄天际、浅中深三档平涂蓝以及少量朱红点睛。"
+    },
+    {
+      "label": "重复弧线浪纹",
+      "text": "水流、雨丝或云气被高度概括为整齐平行弧线与白色圆点装饰浪花。"
+    },
+    {
+      "label": "远静近动纵深",
+      "text": "远山与红日稳稳静止，近中层波浪错相滚动形成有力的木版动态。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S053"
 }

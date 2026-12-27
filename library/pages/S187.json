@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "S187",
- "definition": "用一根细竖线把画面分成宽窄主次分明的左右两处实景，两侧关键物体的动作点严格对齐在同一条水平地平线上，画面底部铺满一条通栏暗色时间刻度带并标出亮色指针与两地同时刻。",
- "fitLimit": "本身就在同一空间里发生、没有时差或空间对照需求的单人讲述视频，因为硬切竖线分屏和底部刻度条会白白浪费近三分之一画面并增加理解负担。",
- "whyItWorks": "观众不用在脑子里做时区加减法，也不必来回切镜头记前后顺序，只要扫一眼齐平的地平线与底部的同一根亮指针，就能同时感受到两地处在不同昼夜状态却发生在同一瞬间。",
- "generalPromptZh": "横向分屏对比画面，用一根细竖线把屏幕按约 7:3 切为明亮主区与压暗次区，分别呈现【地点一场景】与【地点二场景】的昼夜光色反差；两侧主体【共享对齐物体】的边缘与动作严格贴合同一条水平地平线跨缝相连；画面底部铺一条通栏纯黑刻度带，顶部排白色细刻度与一枚亮黄竖指针，底带两端分别写高亮的【地点一与时刻】和暗灰的【地点二与时刻】；无多余装饰边框、无漂浮字幕。",
- "generalPromptEn": "Asymmetric split-screen composition divided vertically roughly 70/30 by a thin hairline, pairing a bright dominant view of [LOCATION_A_SCENE] with a narrower dimmed view of [LOCATION_B_SCENE] showing contrasting daylight and night lighting. Align the key horizontal edge and action point of [SHARED_OBJECT] seamlessly across the exact same horizon height on both sides. Place a full-width pitch-black timeline ruler across the bottom edge with crisp white tick marks and one highlighted amber indicator tick, labeling [LOCATION_A_TIME] in bold white on one end and [LOCATION_B_TIME] in muted grey on the opposite end. No extra decorative borders or floating captions.",
- "fitTasks": [
-  "跨国出差与异地远程协作故事",
-  "全球多时区同步活动或直播连线开场",
-  "异地亲友同一时刻的生活平行对照",
-  "东西半球昼夜差题材短片"
- ],
- "howToMake": [
-  "按 65%–75% 对 25%–35% 的宽窄比例放置一条 1–2 像素竖直分界线，把当前要强调的一侧做成明亮主区，另一侧整体压暗 35%–55% 并略降饱和。",
-  "拍摄或搭景时提前定好一条水平基准线（如画面竖向高度 55%–62%），让两处场景中的关键边线或手部动作高度严格对齐这条线。",
-  "在画面底部切出占总高 15%–20% 的纯黑或深炭灰底带，顶部密排均匀白色刻度线，用 1 根亮暖色（如琥珀黄）粗指针标出当前时刻位置。",
-  "底带两端分别排布【地点一＋时刻】与【地点二＋时刻】，主侧用纯白粗体，次侧用 45%–55% 透明度灰字，随主次对调同步换亮暗。"
- ],
- "commonPitfalls": [
-  "两边景物的水平线一高一低对不上：分屏处会像生硬拼贴了两张无关照片，失去“同一刻接续”感。改为后期或前期拉参考线，强制把关键边缘高度误差控制在画面高 2% 以内。",
-  "左右两块面积一样大且亮度一样高：观众眼睛不知道该先看哪边。改为把非当前侧压暗 35%–55% 并缩窄为副窗。",
-  "底部刻度带字号太小或刻度太粗抢戏：既看不清时差又遮挡画面。改为让刻度线细到 1–2 像素，主时刻加大加粗并与地名留出清晰间距。"
- ],
- "coreTraits": [
-  {
-   "label": "竖线主次分屏",
-   "text": "画面被细竖线切成宽窄不等的左右两区，主区占比更大、亮度更高，次区更窄且整体压暗。"
-  },
-  {
-   "label": "共享水平地平线",
-   "text": "左右两侧场景中的核心物体边缘或动作高度严格对齐在同一水平线上，跨缝形成接续。"
-  },
-  {
-   "label": "通栏时间刻度带",
-   "text": "画面底缘横贯一条暗底刻度条，密排均匀白细短线，其中一枚亮黄竖指针标出当前进度。"
-  },
-  {
-   "label": "双地同步时标",
-   "text": "刻度带左右两端分别标注一处地名与对应时刻，主侧文字纯白高亮，次侧降为暗灰。"
-  }
- ],
- "cases": [
-  {
-   "id": "demo",
-   "media": "sample:S187",
-   "title": "双城同刻",
-   "shortTitle": "双城同刻",
-   "cut": {
-    "kind": "single",
-    "at": 2.4,
-    "sound": null,
-    "hasAudio": false,
-    "note": "左边关门动作冲到 2.4 秒瞬间切主次，由右边开门动作沿同一地平线接住"
-   },
-   "segments": [],
-   "traits": []
-  }
- ],
- "templateMeta": {
-  "slots": [
-   {
-    "key": "placeA",
-    "label": "左城名称",
-    "effect": "底部时间刻度左侧城市名（最多 10 字）。",
-    "example": "上海"
-   },
-   {
-    "key": "timeA",
-    "label": "左城时间",
-    "effect": "左侧等宽大号时间数字（最多 5 字符）。",
-    "example": "18:42"
-   },
-   {
-    "key": "placeB",
-    "label": "右城名称",
-    "effect": "底部时间刻度右侧城市名（最多 10 字）。",
-    "example": "里斯本"
-   },
-   {
-    "key": "timeB",
-    "label": "右城时间",
-    "effect": "右侧等宽大号时间数字（最多 5 字符）。",
-    "example": "10:42"
-   },
-   {
-    "key": "line",
-    "label": "合拢结论句",
-    "effect": "4.5–5.3 秒两城均分时展开的收束文字（最多 20 字）。",
-    "example": "关上一扇，推开一扇"
-   },
-   {
-    "key": "note",
-    "label": "角标说明",
-    "effect": "右上角提示文字（最多 16 字），建议注明画面属性。",
-    "example": "三维示意，非实拍"
-   }
+  "v": 1,
+  "id": "S187",
+  "enName": "Twin Cities Simultaneous",
+  "definition": "用一根细竖线把画面分成宽窄主次分明的左右两处实景，两侧关键物体的动作点严格对齐在同一条水平地平线上，画面底部铺满一条通栏暗色时间刻度带并标出亮色指针与两地同时刻。",
+  "fitLimit": "本身就在同一空间里发生、没有时差或空间对照需求的单人讲述视频，因为硬切竖线分屏和底部刻度条会白白浪费近三分之一画面并增加理解负担。",
+  "whyItWorks": "观众不用在脑子里做时区加减法，也不必来回切镜头记前后顺序，只要扫一眼齐平的地平线与底部的同一根亮指针，就能同时感受到两地处在不同昼夜状态却发生在同一瞬间。",
+  "generalPromptZh": "横向分屏对比画面，用一根细竖线把屏幕按约 7:3 切为明亮主区与压暗次区，分别呈现【地点一场景】与【地点二场景】的昼夜光色反差；两侧主体【共享对齐物体】的边缘与动作严格贴合同一条水平地平线跨缝相连；画面底部铺一条通栏纯黑刻度带，顶部排白色细刻度与一枚亮黄竖指针，底带两端分别写高亮的【地点一与时刻】和暗灰的【地点二与时刻】；无多余装饰边框、无漂浮字幕。",
+  "generalPromptEn": "Asymmetric split-screen composition divided vertically roughly 70/30 by a thin hairline, pairing a bright dominant view of [LOCATION_A_SCENE] with a narrower dimmed view of [LOCATION_B_SCENE] showing contrasting daylight and night lighting. Align the key horizontal edge and action point of [SHARED_OBJECT] seamlessly across the exact same horizon height on both sides. Place a full-width pitch-black timeline ruler across the bottom edge with crisp white tick marks and one highlighted amber indicator tick, labeling [LOCATION_A_TIME] in bold white on one end and [LOCATION_B_TIME] in muted grey on the opposite end. No extra decorative borders or floating captions.",
+  "fitTasks": [
+    "跨国出差与异地远程协作故事",
+    "全球多时区同步活动或直播连线开场",
+    "异地亲友同一时刻的生活平行对照",
+    "东西半球昼夜差题材短片"
   ],
-  "locked": [
-   "两段 36 帧 Blender 预渲染序列画面固定不可替换",
-   "固定 7 秒时长，第 2.4 秒硬切并按 7:3 切换主次，4.1–4.9 秒归为对半分屏",
-   "深色底（#0D0E12）、底部 96 格时间刻度与金黄指针（#F0B51E）结构固定"
+  "howToMake": [
+    "按 65%–75% 对 25%–35% 的宽窄比例放置一条 1–2 像素竖直分界线，把当前要强调的一侧做成明亮主区，另一侧整体压暗 35%–55% 并略降饱和。",
+    "拍摄或搭景时提前定好一条水平基准线（如画面竖向高度 55%–62%），让两处场景中的关键边线或手部动作高度严格对齐这条线。",
+    "在画面底部切出占总高 15%–20% 的纯黑或深炭灰底带，顶部密排均匀白色刻度线，用 1 根亮暖色（如琥珀黄）粗指针标出当前时刻位置。",
+    "底带两端分别排布【地点一＋时刻】与【地点二＋时刻】，主侧用纯白粗体，次侧用 45%–55% 透明度灰字，随主次对调同步换亮暗。"
   ],
-  "deps": [
-   "Blender 预渲染帧序列（assets/a000–035、b000–035.webp）、Canvas 2D 与 E008 接剪模块",
-   "含离线音频文件 assets/ambience.ogg，零外链依赖；支持 16:9 与 9:16 双画幅"
+  "commonPitfalls": [
+    "两边景物的水平线一高一低对不上：分屏处会像生硬拼贴了两张无关照片，失去“同一刻接续”感。改为后期或前期拉参考线，强制把关键边缘高度误差控制在画面高 2% 以内。",
+    "左右两块面积一样大且亮度一样高：观众眼睛不知道该先看哪边。改为把非当前侧压暗 35%–55% 并缩窄为副窗。",
+    "底部刻度带字号太小或刻度太粗抢戏：既看不清时差又遮挡画面。改为让刻度线细到 1–2 像素，主时刻加大加粗并与地名留出清晰间距。"
   ],
-  "outputNote": "固定 7 秒，共 6 个槽位已全部列出。本样片为预渲染三维示意，当前仅支持改文字不支持上传自定义视频；正式项目需自行准备两段同方向动作素材。"
- },
- "by": "measure_cuts",
- "at": "2026-12-27T01:36:47",
- "sourceKey": "P-1/S187"
+  "coreTraits": [
+    {
+      "label": "竖线主次分屏",
+      "text": "画面被细竖线切成宽窄不等的左右两区，主区占比更大、亮度更高，次区更窄且整体压暗。"
+    },
+    {
+      "label": "共享水平地平线",
+      "text": "左右两侧场景中的核心物体边缘或动作高度严格对齐在同一水平线上，跨缝形成接续。"
+    },
+    {
+      "label": "通栏时间刻度带",
+      "text": "画面底缘横贯一条暗底刻度条，密排均匀白细短线，其中一枚亮黄竖指针标出当前进度。"
+    },
+    {
+      "label": "双地同步时标",
+      "text": "刻度带左右两端分别标注一处地名与对应时刻，主侧文字纯白高亮，次侧降为暗灰。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "demo",
+      "media": "sample:S187",
+      "title": "双城同刻",
+      "shortTitle": "双城同刻",
+      "cut": {
+        "kind": "single",
+        "at": 2.4,
+        "sound": null,
+        "hasAudio": false,
+        "note": "左边关门动作冲到 2.4 秒瞬间切主次，由右边开门动作沿同一地平线接住"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "placeA",
+        "label": "左城名称",
+        "effect": "底部时间刻度左侧城市名（最多 10 字）。",
+        "example": "上海"
+      },
+      {
+        "key": "timeA",
+        "label": "左城时间",
+        "effect": "左侧等宽大号时间数字（最多 5 字符）。",
+        "example": "18:42"
+      },
+      {
+        "key": "placeB",
+        "label": "右城名称",
+        "effect": "底部时间刻度右侧城市名（最多 10 字）。",
+        "example": "里斯本"
+      },
+      {
+        "key": "timeB",
+        "label": "右城时间",
+        "effect": "右侧等宽大号时间数字（最多 5 字符）。",
+        "example": "10:42"
+      },
+      {
+        "key": "line",
+        "label": "合拢结论句",
+        "effect": "4.5–5.3 秒两城均分时展开的收束文字（最多 20 字）。",
+        "example": "关上一扇，推开一扇"
+      },
+      {
+        "key": "note",
+        "label": "角标说明",
+        "effect": "右上角提示文字（最多 16 字），建议注明画面属性。",
+        "example": "三维示意，非实拍"
+      }
+    ],
+    "locked": [
+      "两段 36 帧 Blender 预渲染序列画面固定不可替换",
+      "固定 7 秒时长，第 2.4 秒硬切并按 7:3 切换主次，4.1–4.9 秒归为对半分屏",
+      "深色底（#0D0E12）、底部 96 格时间刻度与金黄指针（#F0B51E）结构固定"
+    ],
+    "deps": [
+      "Blender 预渲染帧序列（assets/a000–035、b000–035.webp）、Canvas 2D 与 E008 接剪模块",
+      "含离线音频文件 assets/ambience.ogg，零外链依赖；支持 16:9 与 9:16 双画幅"
+    ],
+    "outputNote": "固定 7 秒，共 6 个槽位已全部列出。本样片为预渲染三维示意，当前仅支持改文字不支持上传自定义视频；正式项目需自行准备两段同方向动作素材。"
+  },
+  "by": "measure_cuts",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S187"
 }

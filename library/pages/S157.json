@@ -1,15 +1,56 @@
 {
- "v": 1,
- "id": "S157",
- "camera": {
-  "kind": "truck",
-  "note": "主看4.0秒示意视频：0.0–4.0秒持续水平左右往返平移，前景草莓偏幅±7像素，背景虚化光斑仅±3像素（近快远慢视差）。两张应用静图（无花果、欧包）为极浅景深超近距静态微距参考。",
-  "moving": [
-   0.0,
-   4.0
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-26T23:56:35",
- "sourceKey": "T06-2/S157"
+  "v": 1,
+  "id": "S157",
+  "enName": "Macro Food Close-Up",
+  "definition": "近距离微距特写新鲜食材与表面晶莹水珠，主体占据画面大半且锐利清晰，前后景极致奶油虚化，镜头微幅横移配合水珠缓滑触发食欲。",
+  "fitLimit": "需要一次展示整桌菜品阵容或餐厅环境氛围的团购推广，因为极近微距会完全切掉空间关系与份量信息。",
+  "whyItWorks": "人类进化中对新鲜多汁食物的识别高度依赖表皮光泽、水滴反光与饱满肌理；微距把这些平时忽略的微观细节放大到视觉中心，再叠加一颗缓缓滑落的水珠动态，能绕过理性思考直接唤起口腔与触觉联想。",
+  "generalPromptZh": "以【核心食材或甜品】拍摄商业美食微距特写画面。饱满新鲜的【主角食材】占画面大半，稳稳立在质感细腻的【基底或配料】之上；表皮纹理清晰可见，表面挂着大小错落的晶莹水珠或湿润酱汁。采用柔和侧逆光勾勒清脆高光，前后景均融化为极致柔滑的浅景深虚化，整体色泽鲜活诱人，避免正面平光惨白、干瘪发暗与杂乱餐具抢镜。",
+  "generalMotionZh": "以 4.0 秒微距慢镜为例：镜头沿水平滑轨极其平缓地左右轻移（位移约 5%–8%），带出前景快、背景慢的细腻视差；0.6–3.4 秒间一颗晶莹水珠沿食材表面弧度匀速滑下并在底部微微积聚反光。",
+  "generalPromptEn": "Commercial macro food photography close-up of [HERO_INGREDIENT]. A fresh plump [MAIN_FOOD_SUBJECT] fills over half the frame, resting atop textured [BASE_OR_GARNISH] with crisp surface detail and glistening droplets of dew or glossy glaze. Lit by soft side-backlighting that carves crisp specular highlights along edges, with both foreground and background melting into creamy shallow depth-of-field bokeh. Vibrant appetizing color; avoid flat front flash, dull dry surfaces, or distracting tableware.",
+  "fitTasks": [
+    "餐饮品牌主推菜品与甜品新品宣传片",
+    "生鲜水果、乳制品与零食电商详情首图视频",
+    "美食纪录片食材特写与感官过渡空镜",
+    "咖啡饮品与烘焙门店大屏循环展示"
+  ],
+  "howToMake": [
+    "使用 85mm–100mm 微距镜头，光圈设为 f/2.8–f/4（避免全开导致连主体也糊），让核心食材占画幅 50%–65%。",
+    "主灯用柔光箱置于侧后方 45° 打出表皮湿润高光，正面用白反光板补亮暗部 30%，确保色彩鲜活不发乌。",
+    "用细喷雾在食材表面制造直径 1–4mm 错落水珠，选定一颗位于视觉重心的水珠控制其沿表皮缓慢下滑。",
+    "滑轨匀速横向微移（总行程 5–10cm），保持前景配料移动幅度明显大于远景，增强立体通透感。"
+  ],
+  "commonPitfalls": [
+    "光圈开太大把整颗食材都虚掉：找不到清晰落脚点，显得没对上焦。改为把焦点锁死在食材前表面 1/3 处与主水珠边缘，至少留出 1–2cm 清晰区。",
+    "正面硬光平打导致高光惨白死硬：食材显油腻发塑料感。改为改用侧逆柔光配合轮廓光，让水珠呈剔透的边缘亮环。"
+  ],
+  "coreTraits": [
+    {
+      "label": "极浅微距景深",
+      "text": "焦平面薄至数毫米，仅食材表皮纹理与水珠锐利可见，前后景迅速融化成柔和色斑。"
+    },
+    {
+      "label": "满画幅主体占比",
+      "text": "核心食材占画面面积 50%–65%，籽粒、气孔、奶油纹路等微观质感直接扑面而来。"
+    },
+    {
+      "label": "水珠与湿润高光",
+      "text": "表面附着大小错落的透明水珠或酱汁反光，侧逆光在边缘勾出清脆亮边。"
+    },
+    {
+      "label": "微移视差与缓滑",
+      "text": "镜头小幅左右横移制造前景快于背景的视差，同时一两颗水珠沿曲面慢慢滑落。"
+    }
+  ],
+  "camera": {
+    "kind": "truck",
+    "note": "主看4.0秒示意视频：0.0–4.0秒持续水平左右往返平移，前景草莓偏幅±7像素，背景虚化光斑仅±3像素（近快远慢视差）。两张应用静图（无花果、欧包）为极浅景深超近距静态微距参考。",
+    "moving": [
+      0.0,
+      4.0
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T06-2/S157"
 }

@@ -1,0 +1,17 @@
+{
+  "id": "N473",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-card-expand-2",
+  "patch": {
+    "name": "信息流灵感卡无缝展开全文",
+    "summary": "点击任意未锁定卡片从缩略图平滑展开为完整拉片笔记，点击待审稿卡片体验禁用反馈，按 Esc 返回瀑布流。",
+    "lib": "M06",
+    "sub": "点击",
+    "sourceKey": "Outsource-W4B/T11-card-expand-2"
+  }
+}

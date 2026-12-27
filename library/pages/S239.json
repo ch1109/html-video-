@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S239",
+  "enName": "Code-to-Canvas Theater",
+  "definition": "清爽分屏剧场里，左侧极简代码编辑器逐行高亮执行简洁指令，一道醒目暖橙引导线从当前运行行实时牵向右侧画布结果：随着循环步进，右侧六片灰白花瓣依次染亮为红黄渐变，最终执行到“显示花”时外环光圈应声点亮完成输出。",
+  "fitLimit": "需要大段几百行真实工程复杂源码审计的硬核架构课，因为图解代码剧场要求代码精简到 5–8 行短指令才能在视频中一眼读透。",
+  "whyItWorks": "新手学编程最大的门槛在于“左边的抽象代码和右边的视觉结果之间缺乏直观桥梁”；用一根暖橙连线把当前高亮的那一行代码直接牵到右侧正在变色的花瓣上，让“循环”和“输出”两个抽象概念瞬间变得像开关点灯一样直白。",
+  "generalPromptZh": "以【创意编程教学或开发工具演示主题】创作图解代码剧场分屏视觉画面。清爽极简的分屏舞台左侧为干净的【精简代码卡片区】，仅列数行大字号清晰代码，当前正在执行的一行被醒目底条高亮，并由一道利落暖橙引导线跨越中缝直接牵引至右侧纯净【视觉结果画布】中正在变化的几何图形——一朵六瓣【动态生成花朵】正依次由灰白染亮为鲜艳红黄渐变，外围收束圆环随末行输出指令亮起。逻辑直白优雅、现代教育美学十足，避免密麻麻蚂蚁代码、杂乱编辑器侧栏与模糊连线。",
+  "generalMotionZh": "以 4.8 秒代码运行为例：0.4–3.2 秒左侧循环代码行高亮，暖橙引导线实时指向右侧花瓣，六片花瓣依次由灰变红黄；3.2–4.0 秒高亮落至末行“显示花”，橙线牵动外环亮起并微弹定型；4.0–4.8 秒稳稳定格。",
+  "generalPromptEn": "Clean split-screen code-to-canvas theater visual for [CODING_THEATER_THEME]. On the left sits a minimalist [CONCISE_CODE_CARD] displaying just five oversized readable lines with the active line clearly highlighted; a crisp warm-orange connector line bridges directly across to the right [LIVE_RESULT_CANVAS], linking code execution to a geometric six-petal [GENERATED_FLOWER_GRAPHIC] whose petals light up sequentially from neutral gray to vivid red-yellow until the final display call illuminates its outer ring. Crystal-clear educational minimalism; avoid tiny dense code walls, cluttered IDE sidebars, or messy wires.",
+  "fitTasks": [
+    "编程启蒙、Python/JS 创意编码教学与算法可视化",
+    "AI 代码生成、前端工具与开发框架产品演示视频",
+    "少儿编程、STEM 逻辑思维循环与函数概念科普",
+    "技术发布会“所写即所得”实时渲染能力切片"
+  ],
+  "howToMake": [
+    "将画布分为左 46% 极简深炭或浅灰代码卡片区与右 54% 纯净结果画布区，左侧仅排 5–6 行超大号高可读短代码（如定义花瓣、循环上色、最后一行显示花）。",
+    "右侧画布中央预先放置一朵由 6 片低饱和灰白几何花瓣围成的极简花朵骨架及外围暗环。",
+    "0.4–3.2 秒左侧高亮条停留在循环上色行并随步进轻闪 6 次，一根 2px 暖橙引导线跨屏连向右侧正被执行的第 1 到第 6 片花瓣，依次将其由灰白染亮为饱满红黄渐变（每瓣间隔 0.4 秒）。",
+    "3.2–4.0 秒高亮条干脆下移至末行“显示花()”，暖橙线改牵向花朵外圈，外环圆圈瞬间点亮暖金光晕并带动整朵花弹性放大 106%，4.0–4.8 秒完整成果定格。"
+  ],
+  "commonPitfalls": [
+    "左侧贴了三十行蚂蚁大小密密麻麻的真实代码：观众根本看不清正在跑哪一行。改为高度提炼为 5–6 行大字号伪代码或核心函数语句。",
+    "代码行高亮和右侧花瓣变色没有连线且节奏对不上：看不出是哪行代码引起的画面变化。改为严格用暖橙引导线实时牵引当前行与目标图形。"
+  ],
+  "coreTraits": [
+    {
+      "label": "当前执行代码行清晰高亮",
+      "text": "左侧编辑器仅用浅色底条与左侧橙色小箭头锁定正在运行的唯一代码行，其余代码柔和退暗。"
+    },
+    {
+      "label": "暖橙连线实时牵引因果",
+      "text": "一条干脆利落的暖橙折线直接从当前高亮代码行右侧跨屏牵到右侧画布正发生变化的元素上，因果一目了然。"
+    },
+    {
+      "label": "六片花瓣随循环依次生成",
+      "text": "右侧几何花朵的六片花瓣并非瞬间齐变，而是随着代码循环一拍一拍依次由冷灰点亮为明艳红黄。"
+    },
+    {
+      "label": "终行指令点亮外环收尾",
+      "text": "当高亮条落到最后一行“显示花()”时，花朵外围圆环瞬间亮起并整体微弹，直观诠释函数输出。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S239"
+}

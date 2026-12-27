@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "id": "N481",
+  "definition": "拖动分割线或点选对比要点查看人像去杂物、标题留白与背景压暗效果；点击锁定原图提示受保护，按 Esc 回到 50%。",
+  "interactive": {
+    "kind": "compare-wipe",
+    "title": "竖屏封面精修前后滑动对比",
+    "guide": "拖动分割线或点选对比要点查看人像去杂物、标题留白与背景压暗效果；点击锁定原图提示受保护，按 Esc 回到 50%。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "beforeLabel": "直出抓帧图",
+    "afterLabel": "封面精修版",
+    "stops": [
+      {
+        "id": "top-space",
+        "label": "顶部标题留白区",
+        "at": 20.0,
+        "before": "天花板杂乱灯线抢眼，压字后难以辨认。",
+        "after": "清理杂线并做轻微暗角压暗，白字标题一目了然。",
+        "locked": false
+      },
+      {
+        "id": "subject-pop",
+        "label": "人物主体分离度",
+        "at": 54.0,
+        "before": "人物肩线与杂乱背景色温接近，缺乏焦点。",
+        "after": "微提人物轮廓光并略虚化背景，主体立刻跳出。",
+        "locked": false
+      },
+      {
+        "id": "bottom-safe",
+        "label": "底部避让安全区",
+        "at": 80.0,
+        "before": "关键道具落在底部字幕与点赞按钮遮挡区。",
+        "after": "构图整体上移 12%，避开移动端底部 UI 遮挡。",
+        "locked": false
+      },
+      {
+        "id": "source-lock",
+        "label": "原始抓帧备份",
+        "at": 96.0,
+        "before": "原帧已归档锁定，不可直接覆写。",
+        "after": "如需重新裁切请另存副本操作。",
+        "locked": true
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-compare-wipe-2"
+}

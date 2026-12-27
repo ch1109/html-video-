@@ -1,0 +1,17 @@
+{
+  "id": "N481",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-compare-wipe-2",
+  "patch": {
+    "name": "竖屏封面精修前后滑动对比",
+    "summary": "拖动分割线或点选对比要点查看人像去杂物、标题留白与背景压暗效果；点击锁定原图提示受保护，按 Esc 回到 50%。",
+    "lib": "M06",
+    "sub": "操作",
+    "sourceKey": "Outsource-W4B/T11-compare-wipe-2"
+  }
+}

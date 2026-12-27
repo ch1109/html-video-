@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S124",
+  "enName": "Cloud Sea Drift",
+  "definition": "无描边的蓬松柔云海像缓慢呼吸般轻柔舒展，蓝粉渐变天际间一只温暖橙红热气球在画幅中央轻轻起伏并朝左右小幅漂移，留出开阔安静的呼吸空间。",
+  "fitLimit": "需要密集展示硬核表格数据或强迫紧迫感的大促广告，因为开阔柔云与慢漂热气球会瞬间卸下观众的紧迫心理。",
+  "whyItWorks": "大片无边界柔软云海与暖色调小热气球构成了经典的“广阔安全感+唯一温暖焦点”构图；极慢的呼吸式起伏既让背景保持活气，又绝不与前景叠加的标题或金句抢戏，是绝佳的文字衬底。",
+  "generalPromptZh": "以【梦想启程或治愈文字衬底主题】创作云层漫步氛围视觉画面。柔和浅天蓝与淡樱粉缓慢过渡的开阔天空下，层层无描边、极致柔软蓬松的【云海背景】如呼吸般轻柔铺展；画面正中辽阔空间里，一只小巧温暖的橙红色【热气球主体】轻轻漂浮起伏，与浩瀚云海形成优雅的尺度对比。整体光线柔润梦幻、大面积留白适合叠字，避免卡通粗黑描边、杂乱飞鸟群与刺眼高对比。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：多层无边柔云如缓慢呼吸般轻柔舒展横移，天光蓝粉色调极其温和微变；中央小巧的橙红热气球沿平缓正弦轨迹上下轻轻起伏并向左右小幅漂移，全程柔和无急停。",
+  "generalPromptEn": "Dreamy cloud-sea drift backdrop for [ASPIRATION_OR_TYPOGRAPHY_THEME]. Under a serene sky blending softly from pale cerulean to blush pink, layered lineless fluffy [SOFT_CLOUD_SEA] breathes and expands gently across the lower horizon; centered in the vast airy space floats a small warm orange-red [HOT_AIR_BALLOON] bobbing effortlessly in scale contrast against the immense sky. Clean tranquil negative space ideal for overlaid copy; avoid bold cartoon outlines, crowded birds, or harsh contrast.",
+  "fitTasks": [
+    "治愈系金句、播客封面与抒情文字衬底",
+    "文旅出行、航空酒店与慢生活品牌宣传空镜",
+    "冥想放松、轻音乐电台与睡眠陪伴循环画面",
+    "绘本风故事片开场与梦想启程转场"
+  ],
+  "howToMake": [
+    "铺设柔和浅天蓝（#A8D8FF）至暖樱粉（#FAD4E4）的天空渐变，画面下半部 45% 叠放 3–4 层大羽化蓬松云海（透明度 75%–95%，零描边）。",
+    "在画面正中偏上（x=50%, y=44%）放置一只暖橙红配米白条纹的热气球，总高控制在画高 14%–18% 以凸显空间开阔。",
+    "让热气球沿周期 5–6 秒的正弦曲线上下轻浮（振幅 ±3% 画高）并伴随 ±4% 画宽的极缓左右漂移，吊篮微摆不超过 ±2°。",
+    "各层云海分别以极低速反向缓慢横向流动，同时轻微改变局部云团透明度（±6%）模拟缓慢呼吸。"
+  ],
+  "commonPitfalls": [
+    "把热气球画得太大占满半个屏幕：辽阔云海的尺度美感瞬间荡然无存。改为把热气球压小至画高 18% 以内，留足四周大空间。",
+    "给云朵加上厚重卡通黑描边：破坏轻盈呼吸质感且在叠字时显得杂乱。改为纯靠柔和明暗与高羽化轮廓塑造蓬松云层。"
+  ],
+  "coreTraits": [
+    {
+      "label": "云边极致柔软无描线",
+      "text": "整片云海由层层柔和羽化的棉花团构成，绝不使用生硬黑线或锋利矢量切边。"
+    },
+    {
+      "label": "蓝粉天光缓慢呼吸",
+      "text": "天空在浅天蓝与柔粉霞之间平滑渐变，云层明暗随微弱呼吸节奏极其舒缓地起伏变化。"
+    },
+    {
+      "label": "小气球衬托大空间",
+      "text": "暖橙红热气球体积仅占画高 14%–18%，与辽阔云海形成强烈尺度反差，尽显自由辽阔。"
+    },
+    {
+      "label": "全程缓动绝无急停",
+      "text": "热气球起伏与左右漂移均采用极平缓正弦曲线，无任何突然加速或生硬折返。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S124"
+}

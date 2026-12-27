@@ -1,29 +1,71 @@
 {
- "v": 1,
- "id": "S212",
- "gradeNotes": {
-  "summary": "基于像素亮度执行紫蓝低温至亮橙黄高温伪彩映射，在完全改写色相的同时严密保留钓竿、人物与栈道轮廓。",
-  "checks": [
-   {
-    "zone": "highlight",
-    "label": "天空与湖面反光",
-    "before": "浅蓝晴空与银白波光。",
-    "after": "映射为明亮橙黄色与金黄高热区域。"
-   },
-   {
-    "zone": "shadow",
-    "label": "远山与栈道暗部",
-    "before": "深绿树林与灰褐木影。",
-    "after": "转为紫蓝与品红色低温暗调。"
-   },
-   {
-    "zone": "accent",
-    "label": "人物外套与轮廓",
-    "before": "墨绿外套融入自然背景。",
-    "after": "衣物呈紫蓝块面而受光轮廓镶橙黄亮边。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T01:36:46"
+  "v": 1,
+  "id": "S212",
+  "enName": "Thermal Resonance Poetry",
+  "definition": "深邃纯黑背景中，一团抽象人形热量由内而外呈明黄、炽橙至紫红分层晕散，外圈轮廓随节拍呼吸涨缩，底部细小音频声柱同步轻跳。",
+  "fitLimit": "日间亲子生活、清新医疗科普或传统政务汇报，因为暗黑红外热成像光谱自带浓烈迷幻与夜场电子气质。",
+  "whyItWorks": "纯黑底色把视觉对比度拉到极限，黄—橙—紫红的热成像色阶会本能激活人类对“体温、心跳、生命能量”的感知；当抽象人形轮廓与底部细声柱随鼓点同步涨缩时，听觉节拍与视觉热量瞬间合二为一。",
+  "generalPromptZh": "以【音乐风格或能量主题】创作热成像诗意视觉画面。深邃纯黑外圈占据画幅大半，中央浮现一团抽象的【主体剪影形态】热能光晕，色彩由核心最亮的暖白明黄向外层层晕散为炽橙、紫红与深靛，柔和融入暗场，仅保留优雅轮廓而隐去琐碎细节；画面底部居中排列一排极细微亮的【底部声柱元素】呼应节拍。整体迷幻克制、过渡丝滑，避免惊悚写实五官、廉价粗频谱条与杂乱文字。",
+  "generalMotionZh": "以 4.0 秒音频驱动循环为例：热能主体轮廓随每拍低频鼓点向外柔和涨开 8%–12% 并迅速回弹，内部明黄高温核亮度同步起伏；底部细小声柱随节拍实时轻跳，外圈纯黑场稳固不动。",
+  "generalPromptEn": "Poetic thermal-imaging audio-reactive visual for [MUSIC_OR_ENERGY_THEME]. Surrounded by generous deep pitch-black negative space, an abstract luminous [SILHOUETTE_FORM] radiates heat layers transitioning smoothly from warm white-yellow at its core through glowing orange and magenta into deep violet at its soft feathered edges, omitting harsh facial details. Centered near the bottom edge sits a delicate row of ultra-thin [AUDIO_SPECTRUM_BARS]. Atmospheric and restrained; avoid creepy realistic faces, chunky neon equalizer bars, or cluttered text.",
+  "fitTasks": [
+    "电子音乐、氛围音乐 MV 与演出舞台背景视觉",
+    "播客、音频节目与声景艺术动态封面",
+    "运动穿戴设备心率与体能能量概念短片",
+    "先锋艺术节与夜间派对预热海报"
+  ],
+  "howToMake": [
+    "在纯黑（#050508）画布中央绘制或抠出柔和羽化的人形头肩灰度遮罩，主体占画高 55%–65%，四周留足纯黑外圈。",
+    "对灰度遮罩应用热成像渐变映射（Gradient Map）：0% 纯黑、25% 深靛蓝、50% 紫红、75% 炽橙、95% 明黄、100% 暖白。",
+    "提取音频 40–140Hz 低频包络，将其绑定至灰度图的高斯模糊半径（波动 ±12%）与亮度增益（波动 ±15%），实现随鼓点呼吸扩缩。",
+    "在画面底部居中（y=88%–92%）排布 24–36 根宽度 2–3px 的细小半透明声柱，随中高频实时轻跳作为节奏锚点。"
+  ],
+  "commonPitfalls": [
+    "保留过多真实人脸五官与衣服褶皱：热成像映射后显得诡异甚至惊悚。改为预先施加大幅平滑模糊，只留柔和的头肩剪影与能量中心。",
+    "声柱画得太粗太花哨抢了主热团的风头：画面变成廉价 KTV 频谱模板。改为极细单色低透明度细柱，高度控制在画高 5% 以内。"
+  ],
+  "coreTraits": [
+    {
+      "label": "由内向外热阶分层",
+      "text": "核心高温区为亮白微黄，依次过渡到明橙、洋红与深紫，色彩严格按热成像光谱映射。"
+    },
+    {
+      "label": "仅留头肩抽象轮廓",
+      "text": "去掉五官与衣物琐碎细节，只保留极具雕塑感的头肩或人体剪影，强化诗意氛围。"
+    },
+    {
+      "label": "轮廓随响度涨缩",
+      "text": "热量边缘与内部亮核随低频鼓点实时扩张回弹，把无形声波变成可见脉动。"
+    },
+    {
+      "label": "大片纯黑外圈留白",
+      "text": "画面外围 55%–65% 维持深沉纯黑，底部仅排一列极细声柱，让热光团如悬于暗夜。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "基于像素亮度执行紫蓝低温至亮橙黄高温伪彩映射，在完全改写色相的同时严密保留钓竿、人物与栈道轮廓。",
+    "checks": [
+      {
+        "zone": "highlight",
+        "label": "天空与湖面反光",
+        "before": "浅蓝晴空与银白波光。",
+        "after": "映射为明亮橙黄色与金黄高热区域。"
+      },
+      {
+        "zone": "shadow",
+        "label": "远山与栈道暗部",
+        "before": "深绿树林与灰褐木影。",
+        "after": "转为紫蓝与品红色低温暗调。"
+      },
+      {
+        "zone": "accent",
+        "label": "人物外套与轮廓",
+        "before": "墨绿外套融入自然背景。",
+        "after": "衣物呈紫蓝块面而受光轮廓镶橙黄亮边。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S212"
 }

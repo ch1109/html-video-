@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S115",
+  "enName": "Blooming Growth Tree",
+  "definition": "粗壮树干自地面稳步向上生长，分叉为双枝后再逐层由粗到细迭代衍生出繁茂枝桠，待枝干骨架成形后，末梢次第绽开柔粉花朵汇成圆润树冠。",
+  "fitLimit": "强调极速瞬时爆发或冷峻赛博机甲风格的电竞短片，因为逐层分枝与柔粉开花天然偏向温润从容的时间累积感。",
+  "whyItWorks": "分形生长把抽象的“积累、繁衍、终成硕果”压缩成几秒钟肉眼可见的生命奇迹；先耐住性子把枝干一层层长透，再在所有末梢齐齐绽出粉花，前后“蓄势—盛放”的节奏差能带来极强的情绪满足。",
+  "generalPromptZh": "以【成长或品牌历程主题】创作生长之树动态插画视觉画面。洁净温润的浅暖底面上，一株深褐暖调的【成长主干与枝桠】从地面稳步向上舒展，由粗到细逐层自然分叉出优雅灵动的繁茂枝条；无数柔嫩粉白与樱粉色的【末梢绽放花朵】齐齐点缀在细枝顶端，汇成饱满圆润、生机勃勃的完整树冠。构图居中平衡、留白舒展，避免机械死板对称、树干乱贴花瓣与杂乱背景。",
+  "generalMotionZh": "以 4.5 秒生长过程为例：0.0–0.8 秒主干自地面拔节向上；0.8–2.4 秒逐级向左右细分伸展四层由粗到细的有机枝条；2.4–3.6 秒枝头末梢接力弹性绽开粉白花朵聚成圆润树冠；3.6–4.5 秒繁花轻摇伴随数片落瓣定格。",
+  "generalPromptEn": "Botanical blooming growth-tree illustration for [GROWTH_OR_MILESTONE_THEME]. Rising cleanly from the bottom center of a warm minimalist off-white backdrop, a sturdy warm-brown [GROWING_TRUNK_AND_BRANCHES] splits recursively into progressively finer organic boughs; clusters of soft blush-pink and ivory [TIP_BLOSSOMS] bloom strictly at the branch tips to form a full rounded canopy. Balanced centered composition with generous negative space; avoid rigid mechanical symmetry, flowers pasted on the thick trunk, or cluttered backgrounds.",
+  "fitTasks": [
+    "品牌发展历程、教育成长与个人蜕变叙事片头",
+    "母婴、公益植树与可持续发展主题宣传片",
+    "思维导图式知识体系从根基延展的视觉隐喻",
+    "春季活动、婚礼请柬与周年庆温情开场"
+  ],
+  "howToMake": [
+    "在柔和浅米白或暖灰底面底部正中设定起点，0.0–0.8 秒先向上绘出稳重主干（底部宽占画宽 3%–4%），在画高 35% 处首次一分为二。",
+    "0.8–2.4 秒进行 4–5 级递归分叉，每级枝条长度与粗细衰减至上一级的 68%–75%，分叉夹角控制在 22°–38° 并带轻微有机弯曲。",
+    "2.4–3.6 秒在最末两级细枝顶端错开 0.03–0.06 秒弹性弹出粉白与柔粉花朵（缩放从 0% 弹至 110% 再落回 100%）。",
+    "3.6–4.5 秒整棵圆润树冠随微风整体轻晃 1°–2%，零星飘落 4–6 片小花瓣作呼吸收尾。"
+  ],
+  "commonPitfalls": [
+    "树干还没长完花朵就漫天提前冒出来：生长逻辑错乱显得廉价。改为严格等到 80% 枝干到位后再从末梢点亮花苞。",
+    "分叉角度和长度完全机械对称：像冷冰冰的数学二叉树不像活树。改为在对称骨架基础上为每根枝条加入 ±6° 角度与 ±10% 长度随机微调。"
+  ],
+  "coreTraits": [
+    {
+      "label": "同根而生逐级分叉",
+      "text": "所有枝干均源自同一处底部根基，严格按主干—主枝—细枝的递归分形规律顺滑伸展。"
+    },
+    {
+      "label": "由粗到细自然收尖",
+      "text": "每次分叉后子枝宽度按 65%–75% 比例自然递减，末梢纤细灵动，具备真实植物张力。"
+    },
+    {
+      "label": "先长骨架后绽繁花",
+      "text": "严守生长时序：先完成枝干舒展成形，再由末梢节点接力爆开柔粉花苞，层次分明。"
+    },
+    {
+      "label": "花落末梢聚成圆冠",
+      "text": "花朵只绽放在细枝顶端而非乱贴在粗树干上，最终自然围合成饱满圆润的整体树冠。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S115"
+}

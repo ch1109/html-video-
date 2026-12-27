@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S139",
+  "enName": "Four-Seasons Express Train",
+  "definition": "一列醒目红色列车稳稳居中匀速前行，窗外与轨道两侧树景按固定节拍由粉白春花平滑演变为葱郁夏绿、炽烈秋红与皑皑冬雪，左上角简洁季节字标同步切换。",
+  "fitLimit": "聚焦单一瞬间或需要严肃静态分析的学术报告，因为快速轮转的四季列车天然服务于“跨越一整年”的叙事隐喻。",
+  "whyItWorks": "用一辆不变的红色列车作为锚点，让车外风景按春夏秋冬依次退行换装，把抽象的“一整年过去了”瞬间变成一场充满浪漫怀旧感的铁道旅行；花瓣、阳光、红叶与雪花的同步接力让季节变化无需解释一眼即懂。",
+  "generalPromptZh": "以【年度回顾或四季旅程主题】创作四季列车侧拍插画视觉画面。画面中下部一列精致醒目的【红色复古列车】正沿笔直铁轨匀速前行，车身稳固清晰；背景连绵起伏的树林与天际正无缝呈现由粉白春花、葱郁夏绿、炽烈秋红向皑皑冬雪过渡的【四季渐变风景】，空中随季节漂浮花瓣、红叶或雪花，画面左上角简洁清晰地排布着【同步季节字标】。色彩明快温润、叙事连贯动人，避免硬切分格线、暗淡浑浊色调与杂乱前景遮挡。",
+  "generalMotionZh": "以 6.0 秒走完一整年为例：红色列车全程匀速稳行、车轮滚动；每 1.5 秒窗外后退的树林色系与漂浮粒子依次从春花无缝过渡到夏绿、秋红与冬雪，左上角季节字标同步清爽切换，6.0 秒衔接回春。",
+  "generalPromptEn": "Whimsical side-tracking four-seasons express train scene for [ANNUAL_RECAP_OR_JOURNEY_THEME]. Centered along the lower tracks, a crisp iconic [RED_VINTAGE_TRAIN] glides steadily forward while the passing forest and sky transition seamlessly through [FOUR_SEASON_LANDSCAPES], from pink spring blossoms and lush summer greens to fiery autumn maples and snowy winter pines with matching floating petals, leaves, and snowflakes, paired with a clean minimal [SEASON_CORNER_TAG] at top-left. Warm cohesive storybook palette; avoid harsh split-screen seams, muddy colors, or foreground obstructions.",
+  "fitTasks": [
+    "个人与企业年度回顾、四季总结短片",
+    "铁路文旅、度假目的地四季风景宣传片",
+    "长周期项目里程碑与时间流逝转场片段",
+    "温暖治愈系日历、手账或音乐专辑宣传"
+  ],
+  "howToMake": [
+    "采用平视侧跟拍构图，将精致的红色列车稳固置于画面中下部（占画高 26%–32%），车轮匀速转动、车身带极轻微铁轨颠簸。",
+    "构建连续无缝横向滚动的背景山丘、铁轨与多层次树林，按每 1.5 秒一个季节规划色彩过渡：春（樱粉+浅绿，飘花瓣）、夏（浓翠绿+亮蓝天，明媚光斑）、秋（枫红+暖金，飘红叶）、冬（银白雪树+冷蓝灰，飘细雪）。",
+    "季节交替处用 0.4 秒平滑擦除或色相渐变衔接，确保树木轮廓连续不硬切跳帧。",
+    "在画面左上角安全区（x=8%, y=12%）放置简洁高对比季节短标（如“春 / SPRING”），与每段树景切换同步干脆翻滚更新。"
+  ],
+  "commonPitfalls": [
+    "只在左上角换了春夏秋冬四个字，窗外风景却一直灰蒙蒙没怎么变：季节流逝感彻底落空。改为大幅拉开四季主色差，并配齐各自专属飘落粒子。",
+    "换季时整个画面生硬硬切跳一下：打断列车匀速前行的连续魔法。改为让列车全程一刀不切，仅令后退树景沿空间自然过渡换色。"
+  ],
+  "coreTraits": [
+    {
+      "label": "红色列车稳固锚定",
+      "text": "鲜明复古红列车全程保持同一视角与匀速前行姿态，充当穿越时光的不变视觉主角。"
+    },
+    {
+      "label": "外景树色四段演进",
+      "text": "轨道旁绵延的树林与天空按春粉、夏绿、秋红、冬白四段无缝接力变换，色彩对比鲜明。"
+    },
+    {
+      "label": "季节线索不止靠文字",
+      "text": "除左上角同步字标外，同步叠入落樱、阳光叶影、飘枫与飞雪四套专属环境粒子佐证季节。"
+    },
+    {
+      "label": "统一单向匀速前行",
+      "text": "所有景物与季节粒子保持一致的向后退行方向与平稳速度，旅程丝滑绝不卡顿折返。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S139"
+}

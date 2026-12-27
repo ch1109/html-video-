@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S127",
+  "enName": "Bioluminescent Abyss",
+  "definition": "近乎纯黑的幽暗深海里，青绿与蔚蓝荧光小鱼群沿双向安静穿行，海底发光珊瑚触丝随洋流轻柔弯曲摆动，细密微光浮游粒子缓缓向上飘散。",
+  "fitLimit": "阳光明媚的快消餐饮、热闹促销或需要明快白底的商务汇报，因为近黑深海与冷青生物光天然偏冷峻神秘。",
+  "whyItWorks": "把太阳光彻底关掉、只靠鱼群和珊瑚的青蓝生物荧光点亮暗海，天然满足人类对未知深海的敬畏与好奇；双向平缓游动的鱼群与轻摇珊瑚丝维持着极低压力的视觉律动，既好看又令人沉静。",
+  "generalPromptZh": "以【深海科普或静谧放松主题】创作发光深海生态视觉画面。近乎纯黑的幽暗深海水中无任何外部强光，唯靠海洋生物自身散发冷调柔光：中景处青绿与蔚蓝两股纤细的【发光小鱼群】正安静双向交错穿行，底部海床上的【发光珊瑚触丝】随暗流轻柔弯曲摇曳，无数细小微光浮游粒子在深水里缓慢上浮。暗场辽阔静谧、冷青微光精致克制，避免明亮浅海蓝底、卡通拟人鱼眼与过曝刺眼光斑。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：青绿与蔚蓝两群小鱼以不同纵深平滑双向穿行；底部发光珊瑚丝随柔和洋流连续缓慢弯曲摆动；数十颗细微荧光粒子在近黑深水中持续缓缓上浮。",
+  "generalPromptEn": "Bioluminescent deep-sea abyss visual for [MARINE_SCIENCE_OR_CALM_THEME]. Inside a vast near-black abyssal ocean with zero sunlight, natural cold-toned bio-light illuminates the dark: two streamlined schools of cyan and electric-blue [GLOWING_TINY_FISH] glide peacefully in opposite directions across mid-depth, while delicate [LUMINOUS_CORAL_TENDRILS] sway gently along the dark seabed and tiny glowing plankton specks drift slowly upward. Quiet mysterious dark negative space; avoid bright shallow-reef blues, cartoonish fish faces, or blown-out flares.",
+  "fitTasks": [
+    "海洋生态科普、深海生物纪录片与自然博物馆导览",
+    "助眠白噪音、深度专注学习陪伴与冥想画面",
+    "科幻探索、生物科技与海洋环保品牌概念片头",
+    "沉浸式暗场投影与夜间氛围展示屏"
+  ],
+  "howToMake": [
+    "铺设近黑深海蓝（#020611 至 #061326）暗场底色，底部 18% 处放柔和深暗海床剪影。",
+    "在海床沿线排布 12–18 簇细长发光珊瑚丝（青绿 #22D3EE 与浅蓝 #60A5FA 渐变发光），施加周期 3.5–5.0 秒的柔和顶部摆动波浪。",
+    "构建两群各 8–12 尾简洁流线型荧光小鱼（一青绿、一蔚蓝，体长占画宽 3%–5%），分别以不同纵深缩放与透明度双向匀速缓游穿过中景。",
+    "全场散布 40–60 颗极细半透明微光浮游粒子（半径 1–3px），以极低速微微摇晃缓慢上浮。"
+  ],
+  "commonPitfalls": [
+    "把深海背景打得太亮像浅水珊瑚礁水族箱：瞬间失去深渊生物荧光的神秘反差。改为保持 75% 以上画面为近黑暗蓝。",
+    "小鱼画得过于卡通或游速飞快：破坏深海失重静谧感。改为用简洁柔光剪影鱼形并把穿屏耗时控制在 6–9 秒。"
+  ],
+  "coreTraits": [
+    {
+      "label": "大片幽暗深海留白",
+      "text": "画面绝大部分保持近黑深靛水体，毫无来自水面的日光，强化深海静谧与包裹感。"
+    },
+    {
+      "label": "生物自发光为唯一光源",
+      "text": "青绿鱼群、冰蓝微粒与底部发光珊瑚自身充当冷调微光源，在暗水中透出神秘呼吸感。"
+    },
+    {
+      "label": "鱼群双向交错穿行",
+      "text": "青绿与亮蓝两股小鱼群分别自左向右、自右向左平缓游过，拉出前后景深层次。"
+    },
+    {
+      "label": "海底珊瑚丝柔缓摇曳",
+      "text": "画面底部生长的发光珊瑚触丝随暗流呈柔和波浪轻摆，稳住底部视觉重心。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S127"
+}

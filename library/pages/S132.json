@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S132",
- "definition": "极寒蓝灰黄昏雪景中，原木屋与人物在暖黄门口灯与火光映照下开展日常劳作，借炊烟、冰棱与冷暖碰撞写出写实生活质感。",
- "fitLimit": "极简抽象概念解读或轻量卡通儿童内容，厚重写实的冷暖明暗会让信息显得沉重。",
- "whyItWorks": "相比纯粹空屋夜景，加入正在发生的日常劳作与升腾炊烟能瞬间建立真实故事感，冷暖光边同时塑造出极强的人物体积。",
- "generalPromptZh": "写实黄昏雪地生活场景，厚雪覆盖的粗原木屋顶与砖砌烟囱飘起柔和灰白炊烟，檐口挂细长冰棱，蓝色冷调暮雪环绕建筑，敞开的入口与格窗透出 2500K 暖橙炉火与门灯，【人物主体】在门前光域边缘自然【日常动作】，一侧沐浴暖黄轮廓光一侧呈冷灰蓝环境光，木材与雪地肌理细腻真实。",
- "generalPromptEn": "Realistic twilight winter cabin life scene, rough weathered log walls beneath a thick snow-covered roof with delicate icicles and soft gray-white chimney smoke rising into cool blue dusk, open doorway and paned window spilling warm 2500K amber firelight and porch lamp glow, [CHARACTER_SUBJECT] performing [EVERYDAY_ACTION] at the edge of the warm light pool with warm rim highlights and cool ambient shadow side, crisp wood grain and snow textures.",
- "fitTasks": [
-  "纪实生活与手艺题材短片",
-  "冬季户外装备与保暖服饰广告",
-  "乡村慢生活叙事片头",
-  "文学纪录片情景再现"
- ],
- "howToMake": [
-  "天空与雪原环境光控在 7000K–8500K 蓝灰黄昏，暗部木墙保留清晰木纹与霜雪。",
-  "在敞开的入口与窗户处布设 2300K–2700K 暖橙点光源，让暖光自然衰减打亮门扇与人物正面。",
-  "屋顶铺 15–25cm 厚蓬松积雪，檐边添加细长透明冰棱，烟囱拉出自然扩散的灰白炊烟。",
-  "安排一个位于光域边缘的【劳作主体】，使其一面吃暖光轮廓、一面融进冷蓝环境。",
-  "视频态让烟雾缓慢上漂、火光微幅闪动、细雪斜落，机位保持稳重微推或固定。"
- ],
- "commonPitfalls": [
-  "冷暖光交界处生硬断层，像人工刷上去的橘色色块。",
-  "炊烟过于浓黑笔直像工厂排烟，破坏安静柴火生活感。",
-  "屋墙木纹过于平整新亮，缺少风霜旧木的自然凹凸与色差。",
-  "人物全身置入亮光区或完全沉入死黑，失去边缘勾光层次。"
- ],
- "coreTraits": [
-  {
-   "label": "门洞暖火核心",
-   "text": "敞开木门与小窗倾泻浓烈琥珀火光，照亮门板与劳作者衣袖边缘。"
-  },
-  {
-   "label": "炊烟垂直上升",
-   "text": "厚雪屋顶砖囱缓缓飘起灰白炊烟，与冷蓝黄昏天色形成静动对比。"
-  },
-  {
-   "label": "厚重实木肌理",
-   "text": "粗圆木屋墙、劈好的木柴堆与屋檐冰棱清晰写实，材质触感扎实。"
-  },
-  {
-   "label": "人物劳作叙事",
-   "text": "人物处于门前光域边缘低头动作，冷蓝背影与暖黄前侧轮廓分明。"
-  }
- ],
- "sourceKey": "P-2b-2/S132",
- "by": "ft-intake",
- "at": "2026-12-27T14:05:26"
+  "v": 1,
+  "id": "S132",
+  "enName": "Snowbound Cabin",
+  "definition": "极寒蓝灰黄昏雪景中，原木屋与人物在暖黄门口灯与火光映照下开展日常劳作，借炊烟、冰棱与冷暖碰撞写出写实生活质感。",
+  "fitLimit": "极简抽象概念解读或轻量卡通儿童内容，厚重写实的冷暖明暗会让信息显得沉重。",
+  "whyItWorks": "相比纯粹空屋夜景，加入正在发生的日常劳作与升腾炊烟能瞬间建立真实故事感，冷暖光边同时塑造出极强的人物体积。",
+  "generalPromptZh": "写实黄昏雪地生活场景，厚雪覆盖的粗原木屋顶与砖砌烟囱飘起柔和灰白炊烟，檐口挂细长冰棱，蓝色冷调暮雪环绕建筑，敞开的入口与格窗透出 2500K 暖橙炉火与门灯，【人物主体】在门前光域边缘自然【日常动作】，一侧沐浴暖黄轮廓光一侧呈冷灰蓝环境光，木材与雪地肌理细腻真实。",
+  "generalPromptEn": "Realistic twilight winter cabin life scene, rough weathered log walls beneath a thick snow-covered roof with delicate icicles and soft gray-white chimney smoke rising into cool blue dusk, open doorway and paned window spilling warm 2500K amber firelight and porch lamp glow, [CHARACTER_SUBJECT] performing [EVERYDAY_ACTION] at the edge of the warm light pool with warm rim highlights and cool ambient shadow side, crisp wood grain and snow textures.",
+  "fitTasks": [
+    "纪实生活与手艺题材短片",
+    "冬季户外装备与保暖服饰广告",
+    "乡村慢生活叙事片头",
+    "文学纪录片情景再现"
+  ],
+  "howToMake": [
+    "天空与雪原环境光控在 7000K–8500K 蓝灰黄昏，暗部木墙保留清晰木纹与霜雪。",
+    "在敞开的入口与窗户处布设 2300K–2700K 暖橙点光源，让暖光自然衰减打亮门扇与人物正面。",
+    "屋顶铺 15–25cm 厚蓬松积雪，檐边添加细长透明冰棱，烟囱拉出自然扩散的灰白炊烟。",
+    "安排一个位于光域边缘的【劳作主体】，使其一面吃暖光轮廓、一面融进冷蓝环境。",
+    "视频态让烟雾缓慢上漂、火光微幅闪动、细雪斜落，机位保持稳重微推或固定。"
+  ],
+  "commonPitfalls": [
+    "冷暖光交界处生硬断层，像人工刷上去的橘色色块。",
+    "炊烟过于浓黑笔直像工厂排烟，破坏安静柴火生活感。",
+    "屋墙木纹过于平整新亮，缺少风霜旧木的自然凹凸与色差。",
+    "人物全身置入亮光区或完全沉入死黑，失去边缘勾光层次。"
+  ],
+  "coreTraits": [
+    {
+      "label": "门洞暖火核心",
+      "text": "敞开木门与小窗倾泻浓烈琥珀火光，照亮门板与劳作者衣袖边缘。"
+    },
+    {
+      "label": "炊烟垂直上升",
+      "text": "厚雪屋顶砖囱缓缓飘起灰白炊烟，与冷蓝黄昏天色形成静动对比。"
+    },
+    {
+      "label": "厚重实木肌理",
+      "text": "粗圆木屋墙、劈好的木柴堆与屋檐冰棱清晰写实，材质触感扎实。"
+    },
+    {
+      "label": "人物劳作叙事",
+      "text": "人物处于门前光域边缘低头动作，冷蓝背影与暖黄前侧轮廓分明。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-2/S132"
 }

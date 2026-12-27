@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "id": "N472",
+  "definition": "悬停或 Tab 聚焦查看浮起预览，点击或 Enter 展开参数清单；点击锁定模板触发权限提示，按 Esc 收回卡片列表。",
+  "interactive": {
+    "kind": "card-expand",
+    "title": "工程模板卡原位展开详情",
+    "guide": "悬停或 Tab 聚焦查看浮起预览，点击或 Enter 展开参数清单；点击锁定模板触发权限提示，按 Esc 收回卡片列表。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "cards": [
+      {
+        "id": "tpl-docu",
+        "title": "纪录片冷调工程",
+        "summary": "内置 24fps 时间线、三轨混音母线与胶片颗粒节点。",
+        "tag": "横屏 16:9 · 可用",
+        "locked": false
+      },
+      {
+        "id": "tpl-vlog",
+        "title": "轻快口播工程",
+        "summary": "预置人声降噪链、自动字幕安全区与节拍标记轨。",
+        "tag": "竖屏 9:16 · 可用",
+        "locked": false
+      },
+      {
+        "id": "tpl-data",
+        "title": "数据图表简报",
+        "summary": "含双轴数字滚轮、网格辅助线与高对比色板变量。",
+        "tag": "横屏 16:9 · 可用",
+        "locked": false
+      },
+      {
+        "id": "tpl-hdr",
+        "title": "院线 HDR10 母版",
+        "summary": "需连接硬件校色监看设备后方可解锁导出。",
+        "tag": "需校色权限",
+        "locked": true
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-card-expand-1"
+}

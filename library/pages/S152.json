@@ -1,29 +1,71 @@
 {
- "v": 1,
- "id": "S152",
- "gradeNotes": {
-  "summary": "锁定空玻璃容器与左侧高光不变，开启粉红与宝蓝双股倾倒液流并做全幅透明度阈值锐化，完整呈现液体粘连融球与混色过渡。",
-  "checks": [
-   {
-    "zone": "shadow",
-    "label": "玻璃杯轮廓与背景",
-    "before": "暖米灰底上灰蓝圆底杯框线条完整，杯内完全空透。",
-    "after": "杯框坐标、线宽与暖米灰背景亮度均保持原位未变。"
-   },
-   {
-    "zone": "highlight",
-    "label": "杯壁白高光与液面边",
-    "before": "杯内左侧竖向白高光清晰无遮挡。",
-    "after": "白高光仍压在液面最前层，同时整个杯内波浪液面与两股液流外缘形成连贯亮边。"
-   },
-   {
-    "zone": "accent",
-    "label": "粉红与宝蓝融合液团",
-    "before": "杯内无任何彩色液体。",
-    "after": "粉红与宝蓝双流倾入后粘连起起伏伏的波面，底部与中段交融出暖橙与紫蓝过渡团块。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T11:55:17"
+  "v": 1,
+  "id": "S152",
+  "enName": "Dual-Stream Liquid Pour Fusion",
+  "definition": "两股高对比色液体自左右上方同时倾入透明容器，落点激起通透飞溅，液面持续抬升，并在交汇处翻涌混合出过渡色团。",
+  "fitLimit": "强调精密干爽工业装配或极简黑白文字排版的内容，因为飞溅液体与翻涌色团的有机无序感会破坏干练理性氛围。",
+  "whyItWorks": "两股不同颜色液体在透明缸中碰撞、抬升并卷出新色团，把抽象的“融合”“双效叠加”直接翻译成肉眼可验证的物理过程，飞溅高光和流体涡旋同时触发味觉与触觉通感，天然抓住注意力。",
+  "generalPromptZh": "以【饮品或双成分主题】创作双股液体倾倒融合视觉画面。透明洁净的玻璃容器居中放置，【左侧液体与颜色】与【右侧液体与颜色】两股晶莹液柱从左右上方同时倾入，落点激起轻盈通透的细小水花与气泡；随着液面稳步升高，两种液体在容器中段翻涌交织出云团状的【中间混合过渡色】，同时左右两端仍清晰可辨各自原本色彩。采用明亮洁净的背光摄影照明，液体通透有光泽，避免浑浊发灰、杂乱背景与溢满失控。",
+  "generalMotionZh": "以 4.0 秒慢动作（0.5x 视觉节奏）为例：0.0–0.8 秒双股液柱同步落入缸底激起透明水花；0.8–2.8 秒液面从 20% 升至 70%，中部翻卷出层次分明的混合色团并伴随细气泡上浮；2.8–4.0 秒倒入略缓，色团在透明缸内轻柔舒展定格。",
+  "generalPromptEn": "High-speed studio liquid pour fusion shot for [BEVERAGE_OR_FORMULA_THEME]. A crystal-clear glass tank sits centered against a clean luminous backdrop as [LEFT_LIQUID_COLOR] and [RIGHT_LIQUID_COLOR] pour simultaneously from top-left and top-right, creating crisp translucent splashes and tiny bubbles at impact. As the liquid level rises, the two streams swirl together in the center into billowy clouds of [BLENDED_TRANSITION_COLOR] while each side retains its original source hue. Bright backlit optics, glossy transparent fluids; avoid muddy opaque mixing, dark shadows, or cluttered surroundings.",
+  "fitTasks": [
+    "气泡水、果汁与双拼茶饮等饮品商业广告",
+    "双效精华或水油同补类护肤品成分演示",
+    "品牌联名与跨界融合主题概念片头",
+    "色彩美学或配方比例可视化短片"
+  ],
+  "howToMake": [
+    "选用无花纹厚壁透明方缸或圆缸置于浅净背景前，用双侧硬背光勾出液柱与玻璃边缘的高光轮廓。",
+    "设定两种高对比色液体（如粉红与钴蓝、暖橙与青绿），从画面左右上方 30% 与 70% 处以 15°–25° 倾角同步倒入。",
+    "控制流体黏度在 1.2–2.5 倍清水之间，使液面抬升到容器 65%–75% 高度时，中部交汇区形成清晰的卷曲色团与少量上升气泡。",
+    "以 60–120fps 高帧率拍摄或渲染，放慢至 0.4x–0.5x 播放，让水花飞溅与色团翻卷细节清晰可读。"
+  ],
+  "commonPitfalls": [
+    "两色混合过快变成灰褐泥色：画面瞬间变脏失去食欲或美感。改为选互补偏邻近的明亮色组（如粉红+亮蓝出紫橙光感），并把混匀度控制在 30%–45% 即定格或切换。",
+    "背光不足导致液体发暗不透亮：看起来像浑浊油漆。改为在容器后方加柔光箱打亮背景，让液体呈半透明果冻般的透光质感。"
+  ],
+  "coreTraits": [
+    {
+      "label": "双股对冲入液",
+      "text": "两道饱和度分明的液柱从对称或错位高处倾泻而下，落入瞬间形成清晰水花与气泡。"
+    },
+    {
+      "label": "液面实时抬升",
+      "text": "容器内液位随倒入量线性上升，玻璃壁折射出液面弯月线与内部涡流。"
+    },
+    {
+      "label": "过渡色团交融",
+      "text": "两色交界处翻卷出第三种混合色与云团状纹路，而非瞬间均匀混成一滩泥色。"
+    },
+    {
+      "label": "源头色彩可辨",
+      "text": "即便中段剧烈翻涌，容器左右两侧与上方液柱仍清晰保留各自原始纯色。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "锁定空玻璃容器与左侧高光不变，开启粉红与宝蓝双股倾倒液流并做全幅透明度阈值锐化，完整呈现液体粘连融球与混色过渡。",
+    "checks": [
+      {
+        "zone": "shadow",
+        "label": "玻璃杯轮廓与背景",
+        "before": "暖米灰底上灰蓝圆底杯框线条完整，杯内完全空透。",
+        "after": "杯框坐标、线宽与暖米灰背景亮度均保持原位未变。"
+      },
+      {
+        "zone": "highlight",
+        "label": "杯壁白高光与液面边",
+        "before": "杯内左侧竖向白高光清晰无遮挡。",
+        "after": "白高光仍压在液面最前层，同时整个杯内波浪液面与两股液流外缘形成连贯亮边。"
+      },
+      {
+        "zone": "accent",
+        "label": "粉红与宝蓝融合液团",
+        "before": "杯内无任何彩色液体。",
+        "after": "粉红与宝蓝双流倾入后粘连起起伏伏的波面，底部与中段交融出暖橙与紫蓝过渡团块。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S152"
 }

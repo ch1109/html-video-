@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S219",
+  "enName": "Rounded Toy Workshop",
+  "definition": "明快红蓝圆头积木杆件搭起一座可爱迷你展示架，上方三只挂牌按序干脆翻面露出鲜明叉形与方形几何图案，架子前方两只圆轮由一根红连杆串起同步匀速转动，充满趣味机械童真。",
+  "fitLimit": "严肃高端金融峰会、暗黑科技发布会或深沉文艺情感短片，因为红蓝黄圆头积木支架与小火车连杆带有鲜明幼教玩具气质。",
+  "whyItWorks": "圆润无尖角的红蓝杆件自带安全亲和的积木触感；把“上方三张挂牌依次翻面亮图形”和“下方红连杆带动双轮持续转”组合在同一座小架子上，既能有序传递三个知识点，又用可爱的机械运转持续牢牢吸住小朋友和观众的目光。",
+  "generalPromptZh": "以【儿童启蒙或趣味机械教学主题】创作圆头玩具厂 MG 动态视觉画面。温暖干净的浅米白背景中央，一座由饱和明快的蓝红圆头木质积木杆件搭成的【迷你趣味玩具架】俏皮矗立；横杆上悬挂的三只圆角挂牌正依次翻转，亮出鲜明高对比的【正面几何符号图案】；架子前方两只圆轮由一根鲜红水平圆头连杆牢牢串接同步转动。全画面线条圆润无尖角、色彩明快童真，避免冰冷金属锈迹、复杂零件堆砌与细密文字。",
+  "generalMotionZh": "以 4.0 秒趣味运转为例：架前两只圆轮在红连杆驱动下全程匀速同步转动；0.6–2.4 秒上方三只挂牌按左中右顺序依次轻快翻面，由素背露出鲜明叉形与方形等正面图案；2.4–4.0 秒三牌正面展示、双轮持续欢快循环。",
+  "generalPromptEn": "Playful rounded-peg wooden toy workshop visual for [KIDS_EDU_OR_TOY_MECHANISM_THEME]. Centered on a clean warm cream backdrop stands a charming [RED_AND_BLUE_TOY_FRAME] built from chunky rounded-cap rods; three hanging tiles along the top bar flip sequentially to reveal bold high-contrast [FRONT_GEOMETRIC_ICONS], while two foreground wheels linked by a bright red horizontal connecting rod spin in crisp synchronized motion. Friendly rounded Montessori toy aesthetics with cheerful primary colors; avoid sharp metal corners, cluttered gears, or dense text.",
+  "fitTasks": [
+    "儿童启蒙教育、图形认知与低龄科普动画片头",
+    "益智积木、STEAM 教具与亲子品牌趣味宣传片",
+    "模块化产品三步特点翻牌展示趣味短片",
+    "明快包豪斯玩具风 MG 动态插画切片"
+  ],
+  "howToMake": [
+    "在温暖浅米白底面上，用粗圆头蓝红矢量杆件（统一圆角端点与适度哑光质感）搭建占画幅 65% 的极简展示架，顶部横杆悬挂 3 块等距圆角挂牌。",
+    "架子底部前景并排装两只带偏心圆钉的圆轮，用一根鲜红水平圆头连杆连接两轮偏心点，设定周期 2.0 秒匀速顺时针同步转动。",
+    "0.6–2.4 秒顶部三只挂牌按左→中→右每间隔 0.45 秒依次绕横杆或中轴翻转 180°（带轻微弹性回摆），由素色背面翻出粗壮鲜明的叉形、方形、圆形等高对比几何图案。",
+    "2.4–4.0 秒三块牌正面完整定格供认读，同时下方红连杆与双圆轮保持不停歇的欢快同步循环运转。"
+  ],
+  "commonPitfalls": [
+    "连杆和两个轮子的旋转相位对不上，连杆在半空自己乱飘脱节：违背基础机械直观。改为严格用同一旋转角度驱动双轮偏心点，令红连杆始终保持水平平移圆周运动。",
+    "三块挂牌正反面图案颜色太相近：翻完跟没翻差不多。改为把背面设为素色低对比，正面放粗大高反差几何图形。"
+  ],
+  "coreTraits": [
+    {
+      "label": "全圆头杆件安全积木感",
+      "text": "所有蓝红支架、立柱与连杆端点均采用饱满半圆头与厚实描边轮廓，像专为幼儿设计的木质益智玩具。"
+    },
+    {
+      "label": "三只挂牌按序翻面揭晓",
+      "text": "悬挂在横杆上的三块小牌依次错开 0.3 秒绕轴翻转 180°，节奏轻快像翻动趣味识字卡。"
+    },
+    {
+      "label": "正反几何图案反差鲜明",
+      "text": "挂牌背面素净统一，翻出正面后露出高对比粗叉形、实心方形等一目了然的基础图形。"
+    },
+    {
+      "label": "红连杆驱动双轮联动",
+      "text": "前景两只圆轮被一根水平红连杆偏心咬合，如小火车车轮般持续同步圆周运转，证明真实机械传导。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S219"
+}

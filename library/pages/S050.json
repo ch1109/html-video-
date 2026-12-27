@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S050",
- "definition": "以土红、石青、石绿和米白等沉稳矿物颜料，在斑驳开裂且带颗粒剥落的土黄泥壁上绘制流畅舒展的古代壁画人物与景物，长飘带呈连续波浪状舒展流动。",
- "fitLimit": "不适合用于严肃宗教题材的戏谑恶搞，也不适合需要干净明快现代质感的产品广告，因为斑驳剥落的泥壁与古典土红色调会显得陈旧厚重。",
- "whyItWorks": "土红壁面与石青矿物色天然互补，旧墙剥落颗粒带来跨越千年的时间厚度；在动作设计上让核心人物基本稳定舒展、仅靠根部稳固尾端大幅起伏的长飘带传达风势与飞翔方向，视觉优雅且富有张力。",
- "generalPromptZh": "斑驳开裂的古代土黄泥壁壁画插画，墙面覆盖细密粗颗粒、浅色划痕与局部剥落斑块。画面采用沉稳复古的【矿物颜料配色】（如土红、石青、石绿、米白）与流畅的深褐色细勾线，描绘【姿态舒展的古典主体】，主体周围延伸出几条宽窄渐收、长而连续的【飘带或流云色带】向一侧优雅起伏。整体色调温厚古旧，构图舒展开阔而克制。不要鲜亮刺眼的新颜料色、不要现代赛博发光粒子、不要僵硬直条的绳索状飘带。",
- "generalMotionZh": "以 4.0 秒飘带行波为例：0.0–4.0 秒固定机位如驻足壁画前观赏，斑驳墙面保持稳固；核心人物整体仅做约画面高 1.7% 的轻缓上下浮动；长飘带按从根部到尾端传递的行波连续起伏，根部振幅小而稳定，尾端振幅放大约四倍，首尾连贯循环；周围零星散落的花瓣或微尘缓慢漂移。",
- "generalPromptEn": "Ancient mural painting style on a weathered, cracked ochre-terracotta plaster wall covered with heavy mineral grain, fine pale scratches, and subtle flaking patches. Paint [CLASSICAL_SUBJECT] using muted earthy mineral pigments in a [MINERAL_PALETTE] (terracotta red, azurite teal-blue, malachite green, warm cream) with flowing dark-brown ink linework. Extend long, continuous, gently tapering [RIBBON_OR_CLOUD_MOTIFS] sweeping gracefully across one side of the wall in smooth undulating curves. Keep the palette aged and matte. No neon-bright fresh colors, no modern glowing particles, and no stiff rope-like straight ribbons.",
- "fitTasks": [
-  "丝路文化、文博展览与壁画修复纪录",
-  "古典舞蹈、国乐舞台背景与投影视觉",
-  "历史叙事与东方美学主题的意境开场",
-  "传统文化 IP 科普与艺术再创作短片"
- ],
- "howToMake": [
-  "先做出有年代感的土红泥壁底（#B9855A 到 #A06A44 竖向微渐变），叠加 50–60 块半透明旧斑块、短划痕与约 50% 强度的粗颗粒。",
-  "选用土红、石青（#2F7F7A）、朱红（#B5472E）、米白（#E8D2A0）等低明度复古矿物色，配深褐（#5A2A1C）流畅细勾线。",
-  "把飘带或云带设计为“根部较宽且稳、尾端收窄且弯幅加大”的连续曲线，让视觉方向顺着飘带延伸。",
-  "若人物居左，留出右侧约六成墙面给长飘带舒展排布，避免挤成一团。",
-  "做动画时严格控制人物本身仅微幅升降，把主要动态交给飘带由根至尾递进的行波。"
- ],
- "commonPitfalls": [
-  "色彩调得像刚涂的广告油漆一样鲜艳刺眼，墙面光滑无瑕疵；改法是压低饱和度并叠上剥落斑块与粗颗粒。",
-  "飘带整条上下同步平移或振幅一样大，像一根僵硬的塑料绳；改法是改为根部小幅、尾端大幅传递的行波。",
-  "随意加入强发光光晕和满屏科技粒子特效，破坏古壁画沉静气质；改法是删掉发光，靠色差和细线交代层次。",
-  "未注明再创作而直接照搬具体洞窟或宗教造像并不当改编；改法是明确标注为艺术再创作并保持尊重。"
- ],
- "coreTraits": [
-  {
-   "label": "土红石青矿物色",
-   "text": "主调由温厚土红、石青、石绿与米白构成，饱和度克制古朴。"
-  },
-  {
-   "label": "斑驳剥落旧泥壁",
-   "text": "画面带有明显粗颗粒、浅划痕与局部颜料剥落斑块，充满年代肌理。"
-  },
-  {
-   "label": "长飘带连续行波",
-   "text": "细长带体从根部向尾端顺畅延伸，越靠末端起伏越舒展自由。"
-  },
-  {
-   "label": "姿态舒展微动",
-   "text": "主体人物或形象动作轻缓平稳，留白处仅以少量花瓣或微尘烘托静气。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S050"
+  "v": 1,
+  "id": "S050",
+  "enName": "Dunhuang Mural",
+  "definition": "以土红、石青、石绿和米白等沉稳矿物颜料，在斑驳开裂且带颗粒剥落的土黄泥壁上绘制流畅舒展的古代壁画人物与景物，长飘带呈连续波浪状舒展流动。",
+  "fitLimit": "不适合用于严肃宗教题材的戏谑恶搞，也不适合需要干净明快现代质感的产品广告，因为斑驳剥落的泥壁与古典土红色调会显得陈旧厚重。",
+  "whyItWorks": "土红壁面与石青矿物色天然互补，旧墙剥落颗粒带来跨越千年的时间厚度；在动作设计上让核心人物基本稳定舒展、仅靠根部稳固尾端大幅起伏的长飘带传达风势与飞翔方向，视觉优雅且富有张力。",
+  "generalPromptZh": "斑驳开裂的古代土黄泥壁壁画插画，墙面覆盖细密粗颗粒、浅色划痕与局部剥落斑块。画面采用沉稳复古的【矿物颜料配色】（如土红、石青、石绿、米白）与流畅的深褐色细勾线，描绘【姿态舒展的古典主体】，主体周围延伸出几条宽窄渐收、长而连续的【飘带或流云色带】向一侧优雅起伏。整体色调温厚古旧，构图舒展开阔而克制。不要鲜亮刺眼的新颜料色、不要现代赛博发光粒子、不要僵硬直条的绳索状飘带。",
+  "generalMotionZh": "以 4.0 秒飘带行波为例：0.0–4.0 秒固定机位如驻足壁画前观赏，斑驳墙面保持稳固；核心人物整体仅做约画面高 1.7% 的轻缓上下浮动；长飘带按从根部到尾端传递的行波连续起伏，根部振幅小而稳定，尾端振幅放大约四倍，首尾连贯循环；周围零星散落的花瓣或微尘缓慢漂移。",
+  "generalPromptEn": "Ancient mural painting style on a weathered, cracked ochre-terracotta plaster wall covered with heavy mineral grain, fine pale scratches, and subtle flaking patches. Paint [CLASSICAL_SUBJECT] using muted earthy mineral pigments in a [MINERAL_PALETTE] (terracotta red, azurite teal-blue, malachite green, warm cream) with flowing dark-brown ink linework. Extend long, continuous, gently tapering [RIBBON_OR_CLOUD_MOTIFS] sweeping gracefully across one side of the wall in smooth undulating curves. Keep the palette aged and matte. No neon-bright fresh colors, no modern glowing particles, and no stiff rope-like straight ribbons.",
+  "fitTasks": [
+    "丝路文化、文博展览与壁画修复纪录",
+    "古典舞蹈、国乐舞台背景与投影视觉",
+    "历史叙事与东方美学主题的意境开场",
+    "传统文化 IP 科普与艺术再创作短片"
+  ],
+  "howToMake": [
+    "先做出有年代感的土红泥壁底（#B9855A 到 #A06A44 竖向微渐变），叠加 50–60 块半透明旧斑块、短划痕与约 50% 强度的粗颗粒。",
+    "选用土红、石青（#2F7F7A）、朱红（#B5472E）、米白（#E8D2A0）等低明度复古矿物色，配深褐（#5A2A1C）流畅细勾线。",
+    "把飘带或云带设计为“根部较宽且稳、尾端收窄且弯幅加大”的连续曲线，让视觉方向顺着飘带延伸。",
+    "若人物居左，留出右侧约六成墙面给长飘带舒展排布，避免挤成一团。",
+    "做动画时严格控制人物本身仅微幅升降，把主要动态交给飘带由根至尾递进的行波。"
+  ],
+  "commonPitfalls": [
+    "色彩调得像刚涂的广告油漆一样鲜艳刺眼，墙面光滑无瑕疵；改法是压低饱和度并叠上剥落斑块与粗颗粒。",
+    "飘带整条上下同步平移或振幅一样大，像一根僵硬的塑料绳；改法是改为根部小幅、尾端大幅传递的行波。",
+    "随意加入强发光光晕和满屏科技粒子特效，破坏古壁画沉静气质；改法是删掉发光，靠色差和细线交代层次。",
+    "未注明再创作而直接照搬具体洞窟或宗教造像并不当改编；改法是明确标注为艺术再创作并保持尊重。"
+  ],
+  "coreTraits": [
+    {
+      "label": "土红石青矿物色",
+      "text": "主调由温厚土红、石青、石绿与米白构成，饱和度克制古朴。"
+    },
+    {
+      "label": "斑驳剥落旧泥壁",
+      "text": "画面带有明显粗颗粒、浅划痕与局部颜料剥落斑块，充满年代肌理。"
+    },
+    {
+      "label": "长飘带连续行波",
+      "text": "细长带体从根部向尾端顺畅延伸，越靠末端起伏越舒展自由。"
+    },
+    {
+      "label": "姿态舒展微动",
+      "text": "主体人物或形象动作轻缓平稳，留白处仅以少量花瓣或微尘烘托静气。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S050"
 }

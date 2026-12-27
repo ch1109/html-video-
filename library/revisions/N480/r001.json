@@ -1,0 +1,17 @@
+{
+  "id": "N480",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-compare-wipe-1",
+  "patch": {
+    "name": "灰片 Log 原素材与调色定稿卷帘对比",
+    "summary": "左右拖动竖线滑块或点击下方检查点核对曝光、肤色与高光滚落差异；点击锁定母带节点演示只读提示，按 Esc 回中位。",
+    "lib": "M06",
+    "sub": "操作",
+    "sourceKey": "Outsource-W4B/T11-compare-wipe-1"
+  }
+}

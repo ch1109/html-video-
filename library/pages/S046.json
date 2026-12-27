@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S046",
- "definition": "在泛黄带细颗粒的旧绢底面上，用细而均匀的深色墨线严谨勾勒轮廓，内部施以由深到浅的矿物色层层罩染（朱红、石青、石绿），并以少量金线勾出叶脉与装饰边。",
- "fitLimit": "不适合快节奏促销或冷硬工业产品说明，因为细密匀称的线描与温和古典的绢底需要静看时间，无法承载高频闪切或强调金属公差的现代科技语境。",
- "whyItWorks": "均匀细勾线把繁复的花瓣、山石与衣纹收拾得秩序井然，由深到浅的罩染赋予薄而通透的立体层次；旧绢底色把所有矿物色统一在温润色调里，动效上让大部分元素缓慢呼吸、仅令局部小生物轻快活动，画面立刻生动起来。",
- "generalPromptZh": "泛黄细密旧绢底面上的工笔重彩插画，带轻微绢纹颗粒与古雅温润色调。所有【主体景物或花鸟元素】均以细而均匀的深褐色墨线严谨勾勒外轮廓，内部采用由深到浅的透明罩染渐变，配色以【矿物主色组合】（如朱红、石青、石绿、淡粉）为主，并在叶脉、云纹或器物边沿勾出少量细腻金线。构图疏密有致、留白典雅。不要无勾线的水彩晕开、不要扁平纯色死涂、不要雪白数码底色或夸张动态模糊。",
- "generalMotionZh": "以 4.0 秒静观微动为例：0.0–4.0 秒镜头固定如近赏古画，金褐绢底与细勾线保持稳固；主景叶片与背景枝干做极缓慢的微幅摇摆；主体花瓣或局部软装饰按约 4 秒一轮的正弦曲线在 80%–100% 尺度间柔和开合；画面角落的小飞鸟、蝶类或流云以较快频率轻盈扇翅或缓移，形成大静小动的生命力。",
- "generalPromptEn": "Traditional gongbi heavy-color mineral painting on aged, finely textured warm golden-tan silk with subtle woven grain. Outline every detail of [MAIN_SUBJECT] using thin, even dark-brown ink lines. Fill forms with layered translucent gradient washes moving from deep roots to lighter tips in a [MINERAL_PIGMENT_PALETTE] (such as vermilion, azurite blue, malachite green, and soft blush pink), accented with delicate fine gold lines along veins, rims, or cloud contours. Maintain balanced classical composition with refined breathing room. No unlined watercolor bleeding, no flat solid fills, no stark pure-white digital backgrounds, and no heavy motion blur.",
- "fitTasks": [
-  "文博科普、馆藏解读与非遗宣传片",
-  "茶文化、汉服、诗词与传统礼盒视觉",
-  "花卉、节气与东方美学开场静观段落",
-  "古风剧情与历史背景的精致转场画面"
- ],
- "howToMake": [
-  "先铺设泛黄温润的旧绢底（如 #D9C08C 到 #C8A766 竖向微渐变），全幅叠加柔和绢纹细颗粒。",
-  "使用极细且粗细均匀的深褐或墨色勾线描绘所有外轮廓，闭合清晰，不留毛糙飞白。",
-  "填色严禁单色平涂：为每片花瓣、山体或衣褶设置“根部深、尖端浅”的透明渐变罩染，体现多层叠压秩序。",
-  "在叶脉、翅缘或远山轮廓处点缀细金线（#C9A045），克制使用以提亮层次而不显浮夸。",
-  "做动画时拉开速度差：主体极慢微摇或按 4 秒周期呼吸，只有蝴蝶、鸟羽等小元素保持每秒 2–3 次的轻快动势。"
- ],
- "commonPitfalls": [
-  "省掉细勾线只剩色块晕开，画面跑偏成西式水彩；改法是补齐细而均匀的深色闭合外轮廓。",
-  "色块内部直接单色平涂，丢失了层层罩染的通透感；改法是给每个瓣片和折面加上由深到浅的渐变。",
-  "底色直接用纯白 #FFFFFF，矿物色显得生硬发飘；改法是改为泛黄暖褐绢底并加轻颗粒。",
-  "让整朵花或山体幅度剧烈地摇摆缩放，失去古典端庄感；改法是将主景动幅压在极轻微的呼吸范围。"
- ],
- "coreTraits": [
-  {
-   "label": "细匀墨线勾勒",
-   "text": "每处花瓣、枝干、衣纹或建筑边沿都由粗细均匀的深色细线清晰收边。"
-  },
-  {
-   "label": "由深到浅罩染",
-   "text": "色彩在轮廓内呈渐变过渡，通常靠近根部与交界处更深，尖端与边缘偏浅。"
-  },
-  {
-   "label": "泛黄绢底肌理",
-   "text": "背景为金褐暖黄的旧绢色调并带细密织物颗粒，把全部颜料统一在同一色温下。"
-  },
-  {
-   "label": "矿物色配金线",
-   "text": "以朱红、石青、石绿等沉稳矿物色为主，局部勾勒细小金线提神。"
-  }
- ],
- "by": "p2a-writer-2",
- "at": "2026-12-27T11:46:00",
- "sourceKey": "P-2a/S046"
+  "v": 1,
+  "id": "S046",
+  "enName": "Gongbi Heavy Color",
+  "definition": "在泛黄带细颗粒的旧绢底面上，用细而均匀的深色墨线严谨勾勒轮廓，内部施以由深到浅的矿物色层层罩染（朱红、石青、石绿），并以少量金线勾出叶脉与装饰边。",
+  "fitLimit": "不适合快节奏促销或冷硬工业产品说明，因为细密匀称的线描与温和古典的绢底需要静看时间，无法承载高频闪切或强调金属公差的现代科技语境。",
+  "whyItWorks": "均匀细勾线把繁复的花瓣、山石与衣纹收拾得秩序井然，由深到浅的罩染赋予薄而通透的立体层次；旧绢底色把所有矿物色统一在温润色调里，动效上让大部分元素缓慢呼吸、仅令局部小生物轻快活动，画面立刻生动起来。",
+  "generalPromptZh": "泛黄细密旧绢底面上的工笔重彩插画，带轻微绢纹颗粒与古雅温润色调。所有【主体景物或花鸟元素】均以细而均匀的深褐色墨线严谨勾勒外轮廓，内部采用由深到浅的透明罩染渐变，配色以【矿物主色组合】（如朱红、石青、石绿、淡粉）为主，并在叶脉、云纹或器物边沿勾出少量细腻金线。构图疏密有致、留白典雅。不要无勾线的水彩晕开、不要扁平纯色死涂、不要雪白数码底色或夸张动态模糊。",
+  "generalMotionZh": "以 4.0 秒静观微动为例：0.0–4.0 秒镜头固定如近赏古画，金褐绢底与细勾线保持稳固；主景叶片与背景枝干做极缓慢的微幅摇摆；主体花瓣或局部软装饰按约 4 秒一轮的正弦曲线在 80%–100% 尺度间柔和开合；画面角落的小飞鸟、蝶类或流云以较快频率轻盈扇翅或缓移，形成大静小动的生命力。",
+  "generalPromptEn": "Traditional gongbi heavy-color mineral painting on aged, finely textured warm golden-tan silk with subtle woven grain. Outline every detail of [MAIN_SUBJECT] using thin, even dark-brown ink lines. Fill forms with layered translucent gradient washes moving from deep roots to lighter tips in a [MINERAL_PIGMENT_PALETTE] (such as vermilion, azurite blue, malachite green, and soft blush pink), accented with delicate fine gold lines along veins, rims, or cloud contours. Maintain balanced classical composition with refined breathing room. No unlined watercolor bleeding, no flat solid fills, no stark pure-white digital backgrounds, and no heavy motion blur.",
+  "fitTasks": [
+    "文博科普、馆藏解读与非遗宣传片",
+    "茶文化、汉服、诗词与传统礼盒视觉",
+    "花卉、节气与东方美学开场静观段落",
+    "古风剧情与历史背景的精致转场画面"
+  ],
+  "howToMake": [
+    "先铺设泛黄温润的旧绢底（如 #D9C08C 到 #C8A766 竖向微渐变），全幅叠加柔和绢纹细颗粒。",
+    "使用极细且粗细均匀的深褐或墨色勾线描绘所有外轮廓，闭合清晰，不留毛糙飞白。",
+    "填色严禁单色平涂：为每片花瓣、山体或衣褶设置“根部深、尖端浅”的透明渐变罩染，体现多层叠压秩序。",
+    "在叶脉、翅缘或远山轮廓处点缀细金线（#C9A045），克制使用以提亮层次而不显浮夸。",
+    "做动画时拉开速度差：主体极慢微摇或按 4 秒周期呼吸，只有蝴蝶、鸟羽等小元素保持每秒 2–3 次的轻快动势。"
+  ],
+  "commonPitfalls": [
+    "省掉细勾线只剩色块晕开，画面跑偏成西式水彩；改法是补齐细而均匀的深色闭合外轮廓。",
+    "色块内部直接单色平涂，丢失了层层罩染的通透感；改法是给每个瓣片和折面加上由深到浅的渐变。",
+    "底色直接用纯白 #FFFFFF，矿物色显得生硬发飘；改法是改为泛黄暖褐绢底并加轻颗粒。",
+    "让整朵花或山体幅度剧烈地摇摆缩放，失去古典端庄感；改法是将主景动幅压在极轻微的呼吸范围。"
+  ],
+  "coreTraits": [
+    {
+      "label": "细匀墨线勾勒",
+      "text": "每处花瓣、枝干、衣纹或建筑边沿都由粗细均匀的深色细线清晰收边。"
+    },
+    {
+      "label": "由深到浅罩染",
+      "text": "色彩在轮廓内呈渐变过渡，通常靠近根部与交界处更深，尖端与边缘偏浅。"
+    },
+    {
+      "label": "泛黄绢底肌理",
+      "text": "背景为金褐暖黄的旧绢色调并带细密织物颗粒，把全部颜料统一在同一色温下。"
+    },
+    {
+      "label": "矿物色配金线",
+      "text": "以朱红、石青、石绿等沉稳矿物色为主，局部勾勒细小金线提神。"
+    }
+  ],
+  "by": "p2a-writer-2",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S046"
 }

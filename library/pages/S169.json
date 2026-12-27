@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S169",
+  "enName": "Side-Scrolling Platformer Run",
+  "definition": "经典像素横版卷轴关卡中，像素小人全速向右奔跑，眼疾手快连续跃过翻涌岩浆、旋转锯齿轮与悬崖断口，空中旋转金币闪闪发亮，远山与云朵以较慢视差向后缓移。",
+  "fitLimit": "需要舒缓静止冥想氛围或严肃高端奢侈品展示，因为持续横向高速滚动与躲避机关的街机画面天然偏紧凑刺激。",
+  "whyItWorks": "横版跑跳是几代人刻进 DNA 的街机记忆；主角靠左留出充裕前方视野，让观众本能跟着眼睛预判下一个锯齿和断崖，每当小人划出精准抛物线吃掉旋转金币稳稳落地，爽快闯关感油然而生。",
+  "generalPromptZh": "以【闯关冒险或复古动作游戏主题】创作横版平台跳跃像素画面。统一清晰的 16-bit 像素关卡中，敏捷的【像素冒险主角】位于画面左侧偏中，正划出轻盈抛物线向右腾空跃过下方翻涌的【岩浆、锯齿轮与断崖障碍】，跳跃弧线旁悬浮着闪亮旋转的金色像素金币；背景中多层次像素远山与蓬松像素白云呈舒缓视差向后延展。构图前瞻视野充裕、街机色彩明快扎实，避免分辨率混杂、主角贴右边缘与杂乱遮挡 UI。",
+  "generalMotionZh": "以 5.0 秒连续闯关为例：关卡地面高速向左卷轴滚动，远山与白云按 45% 与 18% 视差缓移；像素主角在左侧稳健奔跑，依次精准起跳越过岩浆、锯齿与断崖，顺手吃掉旋转金币并带轻尘稳健落地。",
+  "generalPromptEn": "Retro 16-bit side-scrolling platformer game frame for [ADVENTURE_OR_ARCADE_THEME]. Positioned cleanly in the left third to leave generous forward visibility, an agile [PIXEL_HERO_RUNNER] leaps in a crisp parabolic arc over glowing [LAVA_SAWBLADE_AND_CHASM_HAZARDS] toward floating spinning gold coins, while layered pixel mountains and soft pixel clouds scroll in slower parallax depth behind. Crisp nearest-neighbor pixel edges and vibrant arcade clarity; avoid mixed-resolution graphics, cramped right-edge framing, or cluttered HUD text.",
+  "fitTasks": [
+    "横版动作、跑酷独立游戏宣传片与实机风片头",
+    "“打怪升级”“闯关避坑”主题知识科普包装",
+    "程序员、极客与复古怀旧游戏社群视觉切片",
+    "品牌通关历程与年度闯关趣味短视频"
+  ],
+  "howToMake": [
+    "采用统一清晰像素网格，把奔跑小人锚定在画面左侧 x=28% 处，右侧 72% 空间持续向左滚动拼接砖块平台、发光岩浆池、旋转锯齿轮与断崖。",
+    "设置三层视差滚动速度：近景关卡地面 100% 速、中景起伏像素远山 45% 速、远景像素白云 18% 速。",
+    "在跳跃弧线最高点上方布置 3–5 枚原地水平自转的像素亮金币，主角擦过时金币化作一闪星光消失。",
+    "严格把起跳时机设在踏空前 2–3 帧，落地瞬间在脚下爆出 2 颗极小像素白尘并轻微压低身体 1 帧，增强扎实踩地手感。"
+  ],
+  "commonPitfalls": [
+    "把主角放在画面最右边：障碍贴脸突然冒出来根本来不及看清就跳过去了。改为把主角固定在左侧三分之一处，留足右侧前瞻空间。",
+    "远山、白云和脚下砖块用完全一样的速度往后滚：画面平板僵硬像一张整图横拉。改为严格拉开前中远三层视差滚速。"
+  ],
+  "coreTraits": [
+    {
+      "label": "主角居左留足前瞻视野",
+      "text": "像素小人稳居画面左侧约 25%–32% 处，把右侧近七成画宽留给即将迎面而来的障碍与平台。"
+    },
+    {
+      "label": "障碍先露面再起跳越过",
+      "text": "岩浆坑、锯齿轮和断崖都会提前至少 0.6 秒滚入右侧视野，让观众预判并见证精准起跳。"
+    },
+    {
+      "label": "起跳弧线与落点严密对应",
+      "text": "每次跳跃划出清晰抛物线，起跳点紧贴崖边、双脚精准踩实对岸砖块并带轻微落尘，绝不浮空乱飘。"
+    },
+    {
+      "label": "多层视差卷轴连贯滚动",
+      "text": "前景地面砖块高速后退，中景山丘中速移动，远景白云与高塔慢速滑行，拉出扎实街机纵深。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S169"
+}

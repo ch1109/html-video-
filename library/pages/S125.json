@@ -1,29 +1,65 @@
 {
- "v": 1,
- "id": "S125",
- "gradeNotes": {
-  "summary": "固定同一幅低分辨率噪声灰石面，将苔藓蔓延进度由 0 调至 0.56，保留大片未覆盖灰石对比，呈现像素风蔓延边缘与深浅色阶。",
-  "checks": [
-   {
-    "zone": "shadow",
-    "label": "灰水泥石材底面",
-    "before": "全屏铺满深浅交错的灰度噪声石面。",
-    "after": "左上、中央裂隙与右下角裸露灰石斑块与前图完全重合。"
-   },
-   {
-    "zone": "highlight",
-    "label": "苔藓扩散前沿",
-    "before": "没有任何绿色植物覆盖。",
-    "after": "沿噪声曲线呈像素锯齿边缘生长出黄绿亮边，标出最新蔓延位置。"
-   },
-   {
-    "zone": "accent",
-    "label": "深绿内里与橙色小花",
-    "before": "画面全程呈冷灰色无暖色。",
-    "after": "苔藓较老的内部沉为深翠绿，左下与下部绿丛长出带细茎的橙黄小圆花点缀。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T11:55:16"
+  "v": 1,
+  "id": "S125",
+  "enName": "Organic Moss Overgrowth",
+  "definition": "以微距延时感呈现植物孢子与苔藓在坚硬基底表面成片萌发、边缘呈有机菌落式不规则漫延并最终抽芽覆盖全貌的生长特效风格。",
+  "fitLimit": "需要极速切镜或强工业机械秩序感的硬核数据解说，因为有机缓慢漫延的节奏会拖慢信息交付速度。",
+  "whyItWorks": "人眼对『无机硬物被有机生命逐步接管』的反差变化天然敏感，多点并发再汇合的非线性扩散能持续制造微小预期，比生硬的透明度淡入更有时间流逝的真实说服力。",
+  "generalPromptZh": "微距延时摄影质感的有机植物蔓延特效画面。在粗粝哑光的【基底物体表面】上，【植物材质与主色调】先从数个凹槽与缝隙中萌发，随后以不规则绒状边缘向四周自然扩散并逐渐连片覆盖表面，最终在表层抽出纤细的【点缀细节元素】。采用侧逆自然柔光勾勒绒毛轮廓，微距浅景深突出材质颗粒反差，禁止生硬几何边界、塑料反光、文字与水印。",
+  "generalMotionZh": "以 5.0 秒为例：0.0–0.8 秒粗粝基底静止定帧；0.8–3.2 秒多处萌发点沿表面纹理不规则外扩并相互融合（先慢后快再缓停）；3.2–4.4 秒已覆盖区域表面陆续抽出纤细孢子茎并轻微摇曳；4.4–5.0 秒微距焦点轻推后稳住定格。",
+  "generalPromptEn": "Macro time-lapse organic overgrowth visual effect on a rough matte [BASE_SURFACE]. Dense [MOSS_MATERIAL_AND_COLOR] first sprouts from several tiny crevices and spreads outward with irregular velvety edges until covering the surface, finishing with delicate [ACCENT_SPROUT_DETAIL] emerging on top. Lit by soft side-back natural light to reveal fine fuzz texture and crisp material contrast, shallow macro depth of field, no hard geometric masks, plastic sheen, text, or watermarks.",
+  "fitTasks": [
+    "环保与生态修复主题短片转场",
+    "时间流逝与自然重塑概念片头",
+    "产品材质耐候性或生命力隐喻动画"
+  ],
+  "howToMake": [
+    "先铺粗颗粒哑光基底，保留表面 15%–25% 的细微裂纹或起伏，作为生长前沿的优先路径。",
+    "用分形噪声遮罩驱动扩散，设置 3–5 个初始萌发点，在总时长前 65% 内以非均匀速度向外侵蚀汇合。",
+    "在蔓延完成后的最后 25%–35% 时长内，于苔藓高光区叠加高度占画高 3%–6% 的亮色细茎，配微距浅景深收尾。"
+  ],
+  "commonPitfalls": [
+    "用规则圆形径向渐变直接擦出苔藓：边缘过于整齐像贴图覆盖。改为叠加高频噪点置换边缘，让前沿呈现细碎绒毛锯齿。",
+    "整片苔藓颜色均一平涂：失去绒毯厚度与立体感。改为底色偏暗墨绿、前沿偏嫩黄绿、顶面受光处点入微弱暖黄高光。"
+  ],
+  "coreTraits": [
+    {
+      "label": "多点萌发汇流",
+      "text": "生长并非单向平推，而是先在表面随机点位冒出数块绒状斑点，再沿凹凸缝隙不规则扩张并最终连成整片。"
+    },
+    {
+      "label": "冷硬与绒绿材质反差",
+      "text": "粗粝哑光的冷灰基底与高饱和鲜绿绒毛形成强烈触感对比，边缘能看清细密短绒颗粒。"
+    },
+    {
+      "label": "二次抽茎点缀收尾",
+      "text": "铺满基底后在绒毯表层长出纤细亮色孢子茎，给深浅不一的绿面补上高光层次与收束节点。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "固定同一幅低分辨率噪声灰石面，将苔藓蔓延进度由 0 调至 0.56，保留大片未覆盖灰石对比，呈现像素风蔓延边缘与深浅色阶。",
+    "checks": [
+      {
+        "zone": "shadow",
+        "label": "灰水泥石材底面",
+        "before": "全屏铺满深浅交错的灰度噪声石面。",
+        "after": "左上、中央裂隙与右下角裸露灰石斑块与前图完全重合。"
+      },
+      {
+        "zone": "highlight",
+        "label": "苔藓扩散前沿",
+        "before": "没有任何绿色植物覆盖。",
+        "after": "沿噪声曲线呈像素锯齿边缘生长出黄绿亮边，标出最新蔓延位置。"
+      },
+      {
+        "zone": "accent",
+        "label": "深绿内里与橙色小花",
+        "before": "画面全程呈冷灰色无暖色。",
+        "after": "苔藓较老的内部沉为深翠绿，左下与下部绿丛长出带细茎的橙黄小圆花点缀。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-P0/S125"
 }

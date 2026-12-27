@@ -2,6 +2,7 @@
   "v": 1,
   "id": "N468",
   "definition": "锁定脸型、轮廓、服装和标志物，在多角度跨镜头之间逐项复核角色有没有换脸或变装",
+  "whyItWorks": "AI 跨镜头极易在大幅光色变化下发生换脸或变装漂移；先定高辨识度参考图并固定主光位，再按脸型发型、服装配色、标志配饰三步逐项核对，把主观“看着像”变成可执行的硬性防漂移防线。",
   "generalPromptZh": "依据【角色参考图】锁定【脸型发型与标志服饰】，在【新镜头角度与动作】下生成连续分镜，确保跨镜身份与配饰前后一致，不要出现文字、标志或水印。",
   "generalPromptEn": "Follow [CHARACTER_REFERENCE] to lock [FACE_HAIR_AND_SIGNATURE_OUTFIT] while generating [NEW_SHOT_ANGLE_AND_ACTION]. Keep character identity and accessories consistent across shots, with no text, logos, or watermarks.",
   "recipeProof": {
@@ -53,6 +54,6 @@
     ]
   },
   "by": "agent",
-  "at": "2026-12-27T16:34:00",
+  "at": "2026-12-27T18:53:19",
   "sourceKey": "Wave4-X04-MVP/F-X04-03"
 }

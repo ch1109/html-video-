@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S175",
+  "enName": "Physics Puzzle Chain",
+  "definition": "清爽简约的物理机关关卡里，一颗红色小球顺倾斜木板滚落砸翻下方翘板，瞬间把另一端的蓝色方块高高弹起并精准压上红色按钮，右侧木门应声升起，露出闪耀的金色通关星星。",
+  "fitLimit": "需要大段抒情独白或自由漫步氛围的慢生活文旅片，因为鲁布·戈德堡式物理机关讲究紧凑的因果推进与过关爽感。",
+  "whyItWorks": "物理机关链把“巧妙借力打力”的智力快感视觉化——观众从红球开始滚下的第 0.5 秒就在脑子里预演杠杆怎么翘、方块落哪儿，当蓝方块严丝合缝拍中按钮、木门升起露出金星时，收获极强的心领神会爽感。",
+  "generalPromptZh": "以【益智解谜或自动化触发主题】创作简约物理解谜机关画面。清爽浅暖蓝图底面上，一套结构一目了然的原木物理机关自左向右紧凑排布：一颗鲜亮【红色滚球】刚顺着倾斜木板滚落砸翻下方支点翘板，将另一端的【蓝色方块】沿清晰抛物线弹起精准压向红色触发按钮；最右侧竖向原木闸门随之向上升起，露出后方闪耀光芒的【金色通关星星】。道具配色清晰、力学关系一目了然，避免杂乱多余装饰、穿模错位与大段文字说明。",
+  "generalMotionZh": "以 4.5 秒机关解谜为例：0.0–1.1 秒红球顺斜木板加速滚落砸中翘板左端；1.1–2.2 秒翘板翻起将蓝方块沿抛物线精准弹落压扁按钮；2.2–3.4 秒右侧木门平滑升起露出金色星星；3.4–4.5 秒金星弹性亮闪定格。",
+  "generalPromptEn": "Clean minimalist 2D-3D physics puzzle chain-reaction scene for [PHYSICS_PUZZLE_THEME]. Across a crisp warm-neutral backdrop, wooden contraptions align cleanly from left to right: a glossy [RED_ROLLING_BALL] drops off a sloped plank onto a pivoted seesaw, launching a [BLUE_SQUARE_BLOCK] along a neat arc directly onto a red spring button that raises a right-side wooden gate to reveal a gleaming [GOLDEN_GOAL_STAR]. Clear mechanical cause-and-effect with crisp flat-shaded lighting; avoid clipping parts, noisy props, or dense text.",
+  "fitTasks": [
+    "物理益智解谜游戏广告与关卡机制展示",
+    "工作流自动化（Trigger → Action）产品功能比喻",
+    "科普力学原理（杠杆、重力、势能）趣味教学",
+    "创意机关片头与品牌问题解决演示短片"
+  ],
+  "howToMake": [
+    "在干净浅米白或柔和网格蓝图底面上，从左至右排布整套机关：左上 25° 倾斜原木滑板、中下带支点三角的木翘板、右上红色弹簧按钮，以及最右侧带门框的竖向木门（后藏金色五角星）。",
+    "0.0–1.1 秒鲜红小球沿斜木板加速滚落并自由落体，精准砸中翘板左端。",
+    "1.1–2.2 秒翘板迅速向左侧倾斜 25°，将原本停在右端的蓝色方木块沿清晰抛物线高高弹起，准确落下压扁按钮（按钮下陷 50% 并发出绿灯微闪）。",
+    "2.2–3.5 秒按钮触发右侧木门平滑向上升起，门后金色五角星弹性放大 115% 并闪出两三颗细小星芒，3.5–4.5 秒定格通关喜悦。"
+  ],
+  "commonPitfalls": [
+    "红球滚到翘板上停了一秒、翘板才慢吞吞动起来：丢失力学惯性真实感。改为球体触板同一帧即驱动翘板快速翻转并弹射蓝块。",
+    "蓝方块落歪在按钮旁边却莫名其妙开了门：解谜严谨度彻底崩塌。改为精细校准抛物线落点，确保蓝块重心稳稳压死按钮中心。"
+  ],
+  "coreTraits": [
+    {
+      "label": "环环相扣严格因果",
+      "text": "滚球、砸翘板、弹方块、压按钮、升木门五个步骤严丝合缝，每一步都由前一步真实物理触发。"
+    },
+    {
+      "label": "接触撞击绝不虚浮",
+      "text": "红球实打实砸在翘板左端、蓝块稳稳压扁按钮弹簧，所有碰撞点清晰对齐零穿模。"
+    },
+    {
+      "label": "红蓝金高辨识配色",
+      "text": "红球、蓝块、原木机关与终点金星色彩分工明确，扫一眼就能预判整套机关的运转路径。"
+    },
+    {
+      "label": "开门亮星干脆收尾",
+      "text": "木门向上滑开后露出熠熠生辉的金色星星，用经典过关奖励把解谜成就感一次性兑现。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S175"
+}

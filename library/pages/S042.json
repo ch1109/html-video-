@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S042",
- "definition": "米白纸边内铺开大面积实黑木刻版面，全画幅仅用纯黑、米白与唯一一处朱红印记，完全依靠宽窄不一的刀刻线条走向表现强光、波浪与质感，毫无灰度渐变。",
- "fitLimit": "不适合美妆、甜品等柔和甜美题材，也不适合需要展示丰富色相的商业产品图；大面积实黑和刚硬刀痕会显得沉重冷峻并抹除细腻颜色。",
- "whyItWorks": "剥离所有灰度和多色之后，物体边界与光影全靠刻刀方向撑起来，放射白线让光源显得炽热有力；宽窄不匀的粗糙刀痕保留了手工木版印制时的力道与历史沉厚感。",
- "generalPromptZh": "传统木刻版画插画，米白纸边四周包住大面积实黑油墨版面，保留粗糙刀痕与均匀油墨颗粒。全画幅严格只使用纯黑与米白两色，主体描绘【黑白版画主体与场景】，光影与水面质感完全依靠宽窄不一的刀刻线条方向来区分，使用【刻线表现的光源与放射方向】拉出明暗层次。整幅画面仅在【唯一朱红点缀部位】点出一处醒目的朱红色作为全画唯一色彩焦点。不要任何灰度过渡渐变、不要等宽矢量光滑线条、不要多余彩色和细碎难辨的杂纹。",
- "generalMotionZh": "按 4.0 秒沉稳起伏循环设计：版面主体（如船只、浪花或人物剪影）做幅度极小（约 1% 上下浮动、倾角小于 2 度）的缓慢正弦晃动；放射状白刻线微微交替伸缩，水面平行短刻痕轻缓横移，整体保持古朴厚重的木刻停顿感，不要做成丝滑矢量动画。",
- "generalPromptEn": "Traditional woodblock print (woodcut) illustration framed by a thin warm cream paper border surrounding a bold solid-black ink block rich with coarse carving marks and matte ink grain. Strictly restrict the image to pure black and off-white illustrating [WOODCUT_MAIN_SCENE], carving light, sky, and water textures exclusively through the direction and varying widths of chiseled white lines via [CARVED_LIGHT_DIRECTION]. Place a single striking spot of vermilion red exclusively on [SINGLE_VERMILION_ACCENT] as the sole color accent. No soft gray gradients, no uniform smooth vector line weights, no extra colors, and no overly tiny cluttered hatching.",
- "fitTasks": [
-  "历史人文纪录片与文学名著章节页",
-  "书籍出版宣传与深度文化对谈包装",
-  "航海、劳动与年代重现主题视觉",
-  "需要沉重刚硬气质的悬疑与艺术短片"
- ],
- "howToMake": [
-  "最外圈留 3%–5% 米白纸边（#EFE8D8），内部铺满大面积实黑版面（#17140F）并叠少量粗糙油墨颗粒斑点。",
-  "彻底禁用灰度渐变和软笔刷：需要亮处就刻出白色块面，需要光晕和水纹就排布长短粗细不等的放射或水平短白线。",
-  "整幅画面只允许在 1 个最关键的焦点（如灯笼、灯室或小印章）填上朱红，绝不多涂第二处。",
-  "动态保持沉稳低幅：用 4 秒正弦波让前景主体轻微起伏，让放射刻线微微伸缩即可，不要加弹性缩放。"
- ],
- "commonPitfalls": [
-  "忍不住用了黑白灰过渡渐变和柔光笔刷，一下子变成了普通黑白素描或滤镜照片。改为只留纯黑与米白二值反差。",
-  "刻出来的线条粗细长短完全机械一致，丢掉了木刻刀下留痕的力道。改为混合 1.5 px 至 5 px 不等宽锋利短线。",
-  "为了追求逼真把画面刻得密密麻麻碎成一团白麻点，远处根本认不出轮廓。改为保住大面积实黑块衬托简洁白主体。",
-  "动作做得像现代矢量动效一样丝滑大跳，与古朴版画气质打架。改为克制缓慢的小幅起伏与微弱刻痕变化。"
- ],
- "coreTraits": [
-  {
-   "label": "黑白配一朱红",
-   "text": "米白纸边内以大面积纯黑与米白构成高反差版面，全图仅点缀一处醒目朱红。"
-  },
-  {
-   "label": "宽窄不匀刀痕",
-   "text": "所有轮廓与纹理均保留刚硬锋利的手工刀刻感，线条粗细长短自然错落。"
-  },
-  {
-   "label": "线向塑造光水",
-   "text": "毫无灰度渐变，完全靠放射状或平行短白刻线的疏密走向表现光芒与波浪。"
-  },
-  {
-   "label": "沉稳低幅微动",
-   "text": "主体与刻线仅在 4 秒周期内做极小幅度的缓慢起伏伸缩，保持厚重木刻气韵。"
-  }
- ],
- "sourceKey": "P-2a/S042",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "v": 1,
+  "id": "S042",
+  "enName": "Woodcut Printmaking",
+  "definition": "米白纸边内铺开大面积实黑木刻版面，全画幅仅用纯黑、米白与唯一一处朱红印记，完全依靠宽窄不一的刀刻线条走向表现强光、波浪与质感，毫无灰度渐变。",
+  "fitLimit": "不适合美妆、甜品等柔和甜美题材，也不适合需要展示丰富色相的商业产品图；大面积实黑和刚硬刀痕会显得沉重冷峻并抹除细腻颜色。",
+  "whyItWorks": "剥离所有灰度和多色之后，物体边界与光影全靠刻刀方向撑起来，放射白线让光源显得炽热有力；宽窄不匀的粗糙刀痕保留了手工木版印制时的力道与历史沉厚感。",
+  "generalPromptZh": "传统木刻版画插画，米白纸边四周包住大面积实黑油墨版面，保留粗糙刀痕与均匀油墨颗粒。全画幅严格只使用纯黑与米白两色，主体描绘【黑白版画主体与场景】，光影与水面质感完全依靠宽窄不一的刀刻线条方向来区分，使用【刻线表现的光源与放射方向】拉出明暗层次。整幅画面仅在【唯一朱红点缀部位】点出一处醒目的朱红色作为全画唯一色彩焦点。不要任何灰度过渡渐变、不要等宽矢量光滑线条、不要多余彩色和细碎难辨的杂纹。",
+  "generalMotionZh": "按 4.0 秒沉稳起伏循环设计：版面主体（如船只、浪花或人物剪影）做幅度极小（约 1% 上下浮动、倾角小于 2 度）的缓慢正弦晃动；放射状白刻线微微交替伸缩，水面平行短刻痕轻缓横移，整体保持古朴厚重的木刻停顿感，不要做成丝滑矢量动画。",
+  "generalPromptEn": "Traditional woodblock print (woodcut) illustration framed by a thin warm cream paper border surrounding a bold solid-black ink block rich with coarse carving marks and matte ink grain. Strictly restrict the image to pure black and off-white illustrating [WOODCUT_MAIN_SCENE], carving light, sky, and water textures exclusively through the direction and varying widths of chiseled white lines via [CARVED_LIGHT_DIRECTION]. Place a single striking spot of vermilion red exclusively on [SINGLE_VERMILION_ACCENT] as the sole color accent. No soft gray gradients, no uniform smooth vector line weights, no extra colors, and no overly tiny cluttered hatching.",
+  "fitTasks": [
+    "历史人文纪录片与文学名著章节页",
+    "书籍出版宣传与深度文化对谈包装",
+    "航海、劳动与年代重现主题视觉",
+    "需要沉重刚硬气质的悬疑与艺术短片"
+  ],
+  "howToMake": [
+    "最外圈留 3%–5% 米白纸边（#EFE8D8），内部铺满大面积实黑版面（#17140F）并叠少量粗糙油墨颗粒斑点。",
+    "彻底禁用灰度渐变和软笔刷：需要亮处就刻出白色块面，需要光晕和水纹就排布长短粗细不等的放射或水平短白线。",
+    "整幅画面只允许在 1 个最关键的焦点（如灯笼、灯室或小印章）填上朱红，绝不多涂第二处。",
+    "动态保持沉稳低幅：用 4 秒正弦波让前景主体轻微起伏，让放射刻线微微伸缩即可，不要加弹性缩放。"
+  ],
+  "commonPitfalls": [
+    "忍不住用了黑白灰过渡渐变和柔光笔刷，一下子变成了普通黑白素描或滤镜照片。改为只留纯黑与米白二值反差。",
+    "刻出来的线条粗细长短完全机械一致，丢掉了木刻刀下留痕的力道。改为混合 1.5 px 至 5 px 不等宽锋利短线。",
+    "为了追求逼真把画面刻得密密麻麻碎成一团白麻点，远处根本认不出轮廓。改为保住大面积实黑块衬托简洁白主体。",
+    "动作做得像现代矢量动效一样丝滑大跳，与古朴版画气质打架。改为克制缓慢的小幅起伏与微弱刻痕变化。"
+  ],
+  "coreTraits": [
+    {
+      "label": "黑白配一朱红",
+      "text": "米白纸边内以大面积纯黑与米白构成高反差版面，全图仅点缀一处醒目朱红。"
+    },
+    {
+      "label": "宽窄不匀刀痕",
+      "text": "所有轮廓与纹理均保留刚硬锋利的手工刀刻感，线条粗细长短自然错落。"
+    },
+    {
+      "label": "线向塑造光水",
+      "text": "毫无灰度渐变，完全靠放射状或平行短白刻线的疏密走向表现光芒与波浪。"
+    },
+    {
+      "label": "沉稳低幅微动",
+      "text": "主体与刻线仅在 4 秒周期内做极小幅度的缓慢起伏伸缩，保持厚重木刻气韵。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S042"
 }

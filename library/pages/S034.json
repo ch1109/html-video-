@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S034",
- "definition": "在带浅灰圆角边框的干净米白白板上，用均匀的马克笔线条随着讲解顺序逐一画出简洁图标、方向箭头与短手写标签，笔尖始终跟随正在显现的线条提示观看焦点。",
- "fitLimit": "不适合展示依赖真实影像质感的商品或情绪张力强烈的剧情短片，简洁单薄的白板简笔画会把复杂氛围压缩成课堂提纲。",
- "whyItWorks": "画到哪里才讲到哪里，观众不会提前瞥见最终结论而走神；跟着线条移动的马克笔尖天然充当视线指针，左右对照图形加一根红箭头直接把抽象因果讲明白。",
- "generalPromptZh": "清爽白板手绘讲解画面，米白光洁白板底四周框着浅灰圆角细边框，大面积保持干净留白。画面左侧用深蓝灰均匀马克笔线条画出简洁图标【起点概念或问题简图】，中间用【马克笔强调色】绘制醒目的连接箭头指向右侧，右侧用蓝色或深色线条绘出【结果概念或方案简图】。各组简图正下方排布简短清晰的深色手写中文标签【图形下方的短手写标签】，画面中可出现一支跟随当前笔迹的马克笔尖或极简线条手部提示。不要繁杂细腻写实细节、不要填满整板、不要所有元素同时堆满屏幕。",
- "generalMotionZh": "按 4.0–6.0 秒“边讲边画”顺序推进：0.1–1.2 秒马克笔先画出左侧起点简图；1.2–1.6 秒切换强调色笔迹向右画出连接箭头；1.6–2.6 秒依次绘出右侧结果简图与内部要点短线；2.6–3.4 秒在两组图标下方分别写出短手写标签，笔尖始终紧贴绘制前沿；3.4–4.0 秒停住供消化后淡出或翻页。",
- "generalPromptEn": "Clean whiteboard hand-drawn explainer scene on a bright off-white board framed by a rounded light-gray border with ample empty margin. On the left side, draw [STARTING_CONCEPT_SKETCH] in crisp uniform dark slate-blue marker lines; in the middle draw a bold connecting arrow in [MARKER_ACCENT_COLOR] pointing right toward [OUTCOME_CONCEPT_SKETCH] rendered in clean blue and dark marker strokes. Underneath each sketch write short neat dark handwritten labels reading [HANDWRITTEN_LABELS], optionally accompanied by a marker tip positioned right at the active stroke end. No intricate photorealistic shading, no cluttered overcrowded board, and no full diagram appearing all at once.",
- "fitTasks": [
-  "在线课程、知识干货与方法论拆解",
-  "业务流程说明与产品逻辑梳理",
-  "健康常识、管理模型与学习步骤讲解",
-  "口播视频中需要理清因果关系的段落"
- ],
- "howToMake": [
-  "底色选微暖米白白板（#FBFBF8），外圈加 2.5% 宽度浅灰圆角边框；全图颜色压在深蓝灰主线、蓝内容线与红箭头三色以内。",
-  "图标尽量拆成圆、方、弧和几根短线，保证每个图 0.4–0.8 秒就能画完，不拖慢口播语速。",
-  "排版遵循先左后右或先上后下，中间用醒目红箭头建立“问题→方案”或“输入→结果”的清晰流向。",
-  "动画务必把笔尖坐标严格绑定在路径描绘端点上，每画完一步留出约 0.4 秒停顿，让观众跟上口播。"
- ],
- "commonPitfalls": [
-  "笔尖位置和正在生长的线条错开了好一段，像是手在空气里乱晃。改为直接用线条路径进度同步驱动笔尖坐标。",
-  "为了偷懒让整幅图瞬间一起弹出，丢掉了白板逐条推导的陪伴感。改为按讲述顺序逐个画线显现。",
-  "图标画得像建筑图纸一样细碎，口播早讲到下一句了画面还没画完。改为高度简化成 5–8 笔内可成型的简图。",
-  "用花哨圆珠笔色把白板填得满满当当没有留白，显得凌乱难抓重点。改为保留四成以上干净白底。"
- ],
- "coreTraits": [
-  {
-   "label": "均匀马克笔线",
-   "text": "深蓝灰主线、蓝色内容线与红色方向箭头均为粗细一致、干净利落的马克笔迹。"
-  },
-  {
-   "label": "笔随线动指引",
-   "text": "每一笔按讲解顺序逐步绘出，马克笔尖或手部始终贴合当前正在画出的线条末端。"
-  },
-  {
-   "label": "简图箭头对照",
-   "text": "左右或上下成组排布高度简化的图标，以醒目红箭头串联前后因果关系。"
-  },
-  {
-   "label": "短词充足留白",
-   "text": "图标下方仅标简短手写关键词，白板大面积留空，一眼就能扫清核心脉络。"
-  }
- ],
- "sourceKey": "P-2a/S034",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "v": 1,
+  "id": "S034",
+  "enName": "Whiteboard Sketch",
+  "definition": "在带浅灰圆角边框的干净米白白板上，用均匀的马克笔线条随着讲解顺序逐一画出简洁图标、方向箭头与短手写标签，笔尖始终跟随正在显现的线条提示观看焦点。",
+  "fitLimit": "不适合展示依赖真实影像质感的商品或情绪张力强烈的剧情短片，简洁单薄的白板简笔画会把复杂氛围压缩成课堂提纲。",
+  "whyItWorks": "画到哪里才讲到哪里，观众不会提前瞥见最终结论而走神；跟着线条移动的马克笔尖天然充当视线指针，左右对照图形加一根红箭头直接把抽象因果讲明白。",
+  "generalPromptZh": "清爽白板手绘讲解画面，米白光洁白板底四周框着浅灰圆角细边框，大面积保持干净留白。画面左侧用深蓝灰均匀马克笔线条画出简洁图标【起点概念或问题简图】，中间用【马克笔强调色】绘制醒目的连接箭头指向右侧，右侧用蓝色或深色线条绘出【结果概念或方案简图】。各组简图正下方排布简短清晰的深色手写中文标签【图形下方的短手写标签】，画面中可出现一支跟随当前笔迹的马克笔尖或极简线条手部提示。不要繁杂细腻写实细节、不要填满整板、不要所有元素同时堆满屏幕。",
+  "generalMotionZh": "按 4.0–6.0 秒“边讲边画”顺序推进：0.1–1.2 秒马克笔先画出左侧起点简图；1.2–1.6 秒切换强调色笔迹向右画出连接箭头；1.6–2.6 秒依次绘出右侧结果简图与内部要点短线；2.6–3.4 秒在两组图标下方分别写出短手写标签，笔尖始终紧贴绘制前沿；3.4–4.0 秒停住供消化后淡出或翻页。",
+  "generalPromptEn": "Clean whiteboard hand-drawn explainer scene on a bright off-white board framed by a rounded light-gray border with ample empty margin. On the left side, draw [STARTING_CONCEPT_SKETCH] in crisp uniform dark slate-blue marker lines; in the middle draw a bold connecting arrow in [MARKER_ACCENT_COLOR] pointing right toward [OUTCOME_CONCEPT_SKETCH] rendered in clean blue and dark marker strokes. Underneath each sketch write short neat dark handwritten labels reading [HANDWRITTEN_LABELS], optionally accompanied by a marker tip positioned right at the active stroke end. No intricate photorealistic shading, no cluttered overcrowded board, and no full diagram appearing all at once.",
+  "fitTasks": [
+    "在线课程、知识干货与方法论拆解",
+    "业务流程说明与产品逻辑梳理",
+    "健康常识、管理模型与学习步骤讲解",
+    "口播视频中需要理清因果关系的段落"
+  ],
+  "howToMake": [
+    "底色选微暖米白白板（#FBFBF8），外圈加 2.5% 宽度浅灰圆角边框；全图颜色压在深蓝灰主线、蓝内容线与红箭头三色以内。",
+    "图标尽量拆成圆、方、弧和几根短线，保证每个图 0.4–0.8 秒就能画完，不拖慢口播语速。",
+    "排版遵循先左后右或先上后下，中间用醒目红箭头建立“问题→方案”或“输入→结果”的清晰流向。",
+    "动画务必把笔尖坐标严格绑定在路径描绘端点上，每画完一步留出约 0.4 秒停顿，让观众跟上口播。"
+  ],
+  "commonPitfalls": [
+    "笔尖位置和正在生长的线条错开了好一段，像是手在空气里乱晃。改为直接用线条路径进度同步驱动笔尖坐标。",
+    "为了偷懒让整幅图瞬间一起弹出，丢掉了白板逐条推导的陪伴感。改为按讲述顺序逐个画线显现。",
+    "图标画得像建筑图纸一样细碎，口播早讲到下一句了画面还没画完。改为高度简化成 5–8 笔内可成型的简图。",
+    "用花哨圆珠笔色把白板填得满满当当没有留白，显得凌乱难抓重点。改为保留四成以上干净白底。"
+  ],
+  "coreTraits": [
+    {
+      "label": "均匀马克笔线",
+      "text": "深蓝灰主线、蓝色内容线与红色方向箭头均为粗细一致、干净利落的马克笔迹。"
+    },
+    {
+      "label": "笔随线动指引",
+      "text": "每一笔按讲解顺序逐步绘出，马克笔尖或手部始终贴合当前正在画出的线条末端。"
+    },
+    {
+      "label": "简图箭头对照",
+      "text": "左右或上下成组排布高度简化的图标，以醒目红箭头串联前后因果关系。"
+    },
+    {
+      "label": "短词充足留白",
+      "text": "图标下方仅标简短手写关键词，白板大面积留空，一眼就能扫清核心脉络。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S034"
 }

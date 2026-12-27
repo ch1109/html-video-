@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "N280",
- "generalPromptZh": "用第一人称先替过去的自己讲透【旧观点】的合理之处，再引入一件看得见、听得见的【日常转折小事】并留出几秒安静画面，引出【新做法】；同时坦白承认旧观点里至今仍然成立的部分，结尾提出一个【开放式问题】而非劝说观众照做。",
- "story": {
-  "topic": "以前觉得记纸质账本很麻烦",
-  "facts": [
-   {
-    "id": "old-reason",
-    "text": "以前我觉得记纸质账本很麻烦，手机支付自带账单，多带支笔翻页对格子确实占时间。"
-   },
-   {
-    "id": "still-true",
-    "text": "大额开销和自动扣费至今仍是看手机明细更省事，不用手抄第二遍。"
-   },
-   {
-    "id": "trigger-event",
-    "text": "上个月一个雨夜手机突然死机充不进电，我想对一下买菜现金花了多少，一点记录都查不到。"
-   },
-   {
-    "id": "quiet-moment",
-    "text": "屋里只剩雨声，我翻出一本旧方格本和圆珠笔停了几秒，在第一行写下“青菜和鸡蛋”。"
-   },
-   {
-    "id": "new-habit",
-    "text": "后来我只在睡前花两分钟把零碎现金支出记在本子上，看着划掉的几行心里踏实了些。"
-   },
-   {
-    "id": "open-question",
-    "text": "它还是不如手机自动统计快，只是没电时多了着落；你会为这点踏实多拿一支笔吗。"
-   }
-  ],
-  "versions": [
-   {
-    "id": "old-view-then-shift",
-    "title": "先讲透旧理由再遇小事",
-    "line": "先替过去的自己站稳道理，再让雨夜死机这件事轻轻推开转折，不喊口号不劝人。",
-    "beats": [
-     {
-      "fact": "old-reason",
-      "role": "先讲服人的旧理由",
-      "say": "以前我也觉得记纸质账本很麻烦，手机支付自带账单，多带支笔翻页对格子确实占时间。"
-     },
-     {
-      "fact": "trigger-event",
-      "role": "具象小事引出转折",
-      "say": "直到上个月一个雨夜，手机突然死机充不进电，我想对一下买菜现金花了多少，一条记录都查不到。"
-     },
-     {
-      "fact": "quiet-moment",
-      "role": "给情绪留安静几秒",
-      "say": "屋里只剩雨声，我翻出旧方格本和圆珠笔停了几秒，才在第一行写下“青菜和鸡蛋”。"
-     },
-     {
-      "fact": "new-habit",
-      "role": "交代调整后的新做法",
-      "say": "后来我只在睡前花两分钟把零碎现金支出记在本子上，看着划掉的几行字心里踏实了些。"
-     },
-     {
-      "fact": "still-true",
-      "role": "承认旧观点仍成立部分",
-      "say": "不过大额开销和自动扣费，至今还是看手机明细更省事，不用手抄第二遍。"
-     },
-     {
-      "fact": "open-question",
-      "role": "留开放问题不劝人",
-      "say": "它还是不如手机自动统计快，只是没电时多了个着落；你会为这点踏实多拿一支笔吗。"
-     }
+  "v": 1,
+  "id": "N280",
+  "whyItWorks": "先替过去的自己把旧想法讲得令人信服并承认其至今合理之处，让持旧观点的观众感到被尊重而非被说教；随后用一件具象小事自然引出转变，克制坦诚的自我推翻最易引发共鸣。",
+  "generalPromptZh": "用第一人称先替过去的自己讲透【旧观点】的合理之处，再引入一件看得见、听得见的【日常转折小事】并留出几秒安静画面，引出【新做法】；同时坦白承认旧观点里至今仍然成立的部分，结尾提出一个【开放式问题】而非劝说观众照做。",
+  "generalPromptEn": "Speak in first person to fairly explain what made your past [OLD_VIEWPOINT] reasonable, then introduce one visible and audible [EVERYDAY_TURNING_EVENT] followed by a few quiet seconds leading into the [NEW_PRACTICE]. Honestly acknowledge which parts of the old viewpoint still hold true today, and finish with an [OPEN_QUESTION] instead of urging viewers to copy you.",
+  "story": {
+    "topic": "以前觉得记纸质账本很麻烦",
+    "facts": [
+      {
+        "id": "old-reason",
+        "text": "以前我觉得记纸质账本很麻烦，手机支付自带账单，多带支笔翻页对格子确实占时间。"
+      },
+      {
+        "id": "still-true",
+        "text": "大额开销和自动扣费至今仍是看手机明细更省事，不用手抄第二遍。"
+      },
+      {
+        "id": "trigger-event",
+        "text": "上个月一个雨夜手机突然死机充不进电，我想对一下买菜现金花了多少，一点记录都查不到。"
+      },
+      {
+        "id": "quiet-moment",
+        "text": "屋里只剩雨声，我翻出一本旧方格本和圆珠笔停了几秒，在第一行写下“青菜和鸡蛋”。"
+      },
+      {
+        "id": "new-habit",
+        "text": "后来我只在睡前花两分钟把零碎现金支出记在本子上，看着划掉的几行心里踏实了些。"
+      },
+      {
+        "id": "open-question",
+        "text": "它还是不如手机自动统计快，只是没电时多了着落；你会为这点踏实多拿一支笔吗。"
+      }
+    ],
+    "versions": [
+      {
+        "id": "old-view-then-shift",
+        "title": "先讲透旧理由再遇小事",
+        "line": "先替过去的自己站稳道理，再让雨夜死机这件事轻轻推开转折，不喊口号不劝人。",
+        "beats": [
+          {
+            "fact": "old-reason",
+            "role": "先讲服人的旧理由",
+            "say": "以前我也觉得记纸质账本很麻烦，手机支付自带账单，多带支笔翻页对格子确实占时间。"
+          },
+          {
+            "fact": "trigger-event",
+            "role": "具象小事引出转折",
+            "say": "直到上个月一个雨夜，手机突然死机充不进电，我想对一下买菜现金花了多少，一条记录都查不到。"
+          },
+          {
+            "fact": "quiet-moment",
+            "role": "给情绪留安静几秒",
+            "say": "屋里只剩雨声，我翻出旧方格本和圆珠笔停了几秒，才在第一行写下“青菜和鸡蛋”。"
+          },
+          {
+            "fact": "new-habit",
+            "role": "交代调整后的新做法",
+            "say": "后来我只在睡前花两分钟把零碎现金支出记在本子上，看着划掉的几行字心里踏实了些。"
+          },
+          {
+            "fact": "still-true",
+            "role": "承认旧观点仍成立部分",
+            "say": "不过大额开销和自动扣费，至今还是看手机明细更省事，不用手抄第二遍。"
+          },
+          {
+            "fact": "open-question",
+            "role": "留开放问题不劝人",
+            "say": "它还是不如手机自动统计快，只是没电时多了个着落；你会为这点踏实多拿一支笔吗。"
+          }
+        ]
+      },
+      {
+        "id": "new-habit-first",
+        "title": "先说现在做法再补起因",
+        "line": "开头直接亮出新习惯很明确，但少了先替旧想法辩护再被生活小事打动的层次。",
+        "beats": [
+          {
+            "fact": "new-habit",
+            "role": "开头直接交代新做法",
+            "say": "现在我每天睡前会花两分钟，把零碎的现金支出记在纸质本子上，看着划掉的几行心里踏实。"
+          },
+          {
+            "fact": "still-true",
+            "role": "补充手机仍省事部分",
+            "say": "当然，大额开销和自动扣费还是看手机明细更省事，不用手抄第二遍。"
+          },
+          {
+            "fact": "old-reason",
+            "role": "回头补说过去的想法",
+            "say": "以前我也觉得记纸质账本很麻烦，毕竟手机支付自带账单，多带支笔翻页对格子占时间。"
+          },
+          {
+            "fact": "trigger-event",
+            "role": "交代改主意的那天",
+            "say": "上个月一个雨夜手机死机充不进电，我想查买菜现金花了多少却一条记录都查不到。"
+          },
+          {
+            "fact": "quiet-moment",
+            "role": "补写下第一行的画面",
+            "say": "当时屋里只剩雨声，我翻出旧方格本和圆珠笔停了几秒，在第一行写下“青菜和鸡蛋”。"
+          },
+          {
+            "fact": "open-question",
+            "role": "末尾留同一开放问题",
+            "say": "它还是不如手机自动统计快，只是没电时多了个着落；你会为这点踏实多拿一支笔吗。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "new-habit-first",
-    "title": "先说现在做法再补起因",
-    "line": "开头直接亮出新习惯很明确，但少了先替旧想法辩护再被生活小事打动的层次。",
-    "beats": [
-     {
-      "fact": "new-habit",
-      "role": "开头直接交代新做法",
-      "say": "现在我每天睡前会花两分钟，把零碎的现金支出记在纸质本子上，看着划掉的几行心里踏实。"
-     },
-     {
-      "fact": "still-true",
-      "role": "补充手机仍省事部分",
-      "say": "当然，大额开销和自动扣费还是看手机明细更省事，不用手抄第二遍。"
-     },
-     {
-      "fact": "old-reason",
-      "role": "回头补说过去的想法",
-      "say": "以前我也觉得记纸质账本很麻烦，毕竟手机支付自带账单，多带支笔翻页对格子占时间。"
-     },
-     {
-      "fact": "trigger-event",
-      "role": "交代改主意的那天",
-      "say": "上个月一个雨夜手机死机充不进电，我想查买菜现金花了多少却一条记录都查不到。"
-     },
-     {
-      "fact": "quiet-moment",
-      "role": "补写下第一行的画面",
-      "say": "当时屋里只剩雨声，我翻出旧方格本和圆珠笔停了几秒，在第一行写下“青菜和鸡蛋”。"
-     },
-     {
-      "fact": "open-question",
-      "role": "末尾留同一开放问题",
-      "say": "它还是不如手机自动统计快，只是没电时多了个着落；你会为这点踏实多拿一支笔吗。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-3/N280",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Speak in first person to fairly explain what made your past [OLD_VIEWPOINT] reasonable, then introduce one visible and audible [EVERYDAY_TURNING_EVENT] followed by a few quiet seconds leading into the [NEW_PRACTICE]. Honestly acknowledge which parts of the old viewpoint still hold true today, and finish with an [OPEN_QUESTION] instead of urging viewers to copy you."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-3/N280"
 }

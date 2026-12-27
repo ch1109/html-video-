@@ -1,138 +1,139 @@
 {
- "v": 1,
- "id": "S030",
- "definition": "在低饱和青绿纯色旧桌面底上，排列着方块小图标、灰框深蓝标题栏的无圆角立体窗口与底部任务栏，窗口无淡入瞬间出现、文字匀速打出，相同提示框沿右下斜线错开堆叠弹出。",
- "fitLimit": "不适合正式的现代软件操作教学，也绝不能用来冒充真实系统警告诱导用户点击；拟真老界面和重复弹窗容易带来恶搞感或误导风险。",
- "whyItWorks": "几乎所有人都认得那套青绿桌面和深蓝标题栏，熟悉的办公系统突然逐字说出反差短句会立刻制造幽默或悬疑；同样的提示框错位叠弹，数量本身就在把情绪推向高潮。",
- "generalPromptZh": "复古 90 年代旧操作系统桌面录屏风格，背景为纯粹平整的【桌面背景色】（如低饱和青绿 #008080）。左侧竖排数枚像素风方块图标配白色小字【桌面图标短标签】，底部铺银灰任务栏与左侧开始按钮。画面中央偏左打开一扇银灰立体边框（单像素左上亮边、右下暗边、直角无圆角无投影）的记事本窗口，顶部带深蓝渐变标题条，白底内容区显示黑色小号系统黑体【主文档窗口内的短文案】。右下方沿固定斜线错开叠出三到四个一模一样的弹窗提示框，带有黄色圆感叹号图标与【堆叠提示框上的短语】及确定按钮。不要现代圆角毛玻璃卡片、不要柔和投影和淡入弹性动画。",
- "generalMotionZh": "按 4.0–6.0 秒固定录屏视角推进：开场 0.2 秒仅展示纯净旧桌面；0.2–2.0 秒记事本窗口无过渡瞬间跳出，内部文案以匀速打字节奏逐字敲出；2.0–3.2 秒打字结束，三四个相同提示框每隔 0.3 秒按右下固定偏移无过渡瞬间弹出叠满画面，每次伴一声清脆提示音；3.2–4.8 秒全部窗口停住，末尾同步瞬间收起回到空桌面。",
- "generalPromptEn": "Retro 1990s operating system desktop screen-recording style over a flat solid [RETRO_DESKTOP_COLOR] backdrop such as muted teal (#008080). On the left edge runs a vertical column of blocky pixel icons labeled in crisp white text with [DESKTOP_ICON_LABELS], anchored by a flat silver-gray bottom taskbar with a start button. Center-left sits a sharp-cornered gray bevel-bordered notepad window (single-pixel light top-left highlight, dark bottom-right shadow, zero rounded corners, zero drop shadows) featuring a dark blue gradient title bar and crisp black system sans-serif copy reading [PRIMARY_WINDOW_TEXT]. Cascading diagonally down-right overlap three to four identical alert dialogs with yellow exclamation badges, buttons, and [STACKED_DIALOG_MESSAGE]. No modern rounded frosted-glass cards, no soft shadows, and no smooth fade-in or bouncy easing.",
- "fitTasks": [
-  "怀旧互联网梗与初代网友记忆短片",
-  "办公室软件吐槽与轻松搞笑叙事",
-  "悬疑短片开场设局或故障心理描写",
-  "复古电子音乐与游戏频道的栏目片头"
- ],
- "howToMake": [
-  "桌面铺纯粹青绿色（#008080），底部画银灰任务栏，左侧排 3 个简化方块图标配白色短标签。",
-  "窗口统一用银灰（#C0C0C0）底配 1–2 px 左上白右下深灰硬边做出凸起立体框，严格关闭圆角和阴影；标题栏做深蓝渐变（#000080 到 #1084D0）。",
-  "主窗口里用清晰够大的黑色系统黑体写 1–2 句短文案，确保手机竖屏也能一眼看清。",
-  "动画彻底关掉淡入和弹性缓动：文字逐字敲出，随后 3–4 个提示框每隔 0.3 秒按右移约 4%、下移约 7% 的固定等距阶梯瞬间弹出。"
- ],
- "commonPitfalls": [
-  "给窗口加了现代圆角、柔和阴影或毛玻璃透明层，立刻丧失 90 年代硬朗像素感。改为直角硬边 1px 亮暗描边。",
-  "弹窗用了滑入、缩放或弹性淡入动画，显得柔软拖沓。改为无过渡直接显示并配合清脆提示音。",
-  "照搬真实小字号，在手机屏幕里糊成蚂蚁根本看不清。改为适当放大窗口与字体字高到画面的 5% 以上。",
-  "多个提示框随手乱摆在屏幕各处，失去了强迫症般的递进压迫感。改为严格按等距斜向阶梯顺序叠放。"
- ],
- "coreTraits": [
-  {
-   "label": "硬边蓝条旧窗",
-   "text": "青绿桌面底上摆放直角无投影银灰边框窗口，顶配深蓝渐变标题条与亮暗像素边。"
-  },
-  {
-   "label": "瞬间弹出现身",
-   "text": "窗口出现与消失均不加淡入淡出或弹性缩放，模拟早期电脑直接刷新的干脆感。"
-  },
-  {
-   "label": "逐字敲击铺垫",
-   "text": "主记事本窗口中的短文案按匀速打字节奏逐字显露，先用安静铺垫建立预期。"
-  },
-  {
-   "label": "等距阶梯弹窗",
-   "text": "多枚相同的感叹号提示框沿右下固定斜向间隔连续叠弹，靠重复数量制造情绪升级。"
-  }
- ],
- "layoutCompare": {
-  "content": {
-   "eyebrow": "系统弹窗提示 · 示例",
-   "title": "桌面叠出三扇旧窗",
-   "longTitle": "在青绿复古桌面底上用立体灰白边框和深蓝标题条分别装盛正文指标与细目形成层叠窗口",
-   "lead": "每个窗口自带深色标题条和硬边高光暗影框，观众无需阅读说明就能瞬间认出老式电脑界面。",
-   "stat": "3 窗",
-   "statLabel": "层叠界面模块",
-   "imageNote": "示意图位：青绿底桌面、深蓝标题栏与立体边框灰白窗口",
-   "items": [
+  "v": 1,
+  "id": "S030",
+  "enName": "Retro OS Desktop",
+  "definition": "在低饱和青绿纯色旧桌面底上，排列着方块小图标、灰框深蓝标题栏的无圆角立体窗口与底部任务栏，窗口无淡入瞬间出现、文字匀速打出，相同提示框沿右下斜线错开堆叠弹出。",
+  "fitLimit": "不适合正式的现代软件操作教学，也绝不能用来冒充真实系统警告诱导用户点击；拟真老界面和重复弹窗容易带来恶搞感或误导风险。",
+  "whyItWorks": "几乎所有人都认得那套青绿桌面和深蓝标题栏，熟悉的办公系统突然逐字说出反差短句会立刻制造幽默或悬疑；同样的提示框错位叠弹，数量本身就在把情绪推向高潮。",
+  "generalPromptZh": "复古 90 年代旧操作系统桌面录屏风格，背景为纯粹平整的【桌面背景色】（如低饱和青绿 #008080）。左侧竖排数枚像素风方块图标配白色小字【桌面图标短标签】，底部铺银灰任务栏与左侧开始按钮。画面中央偏左打开一扇银灰立体边框（单像素左上亮边、右下暗边、直角无圆角无投影）的记事本窗口，顶部带深蓝渐变标题条，白底内容区显示黑色小号系统黑体【主文档窗口内的短文案】。右下方沿固定斜线错开叠出三到四个一模一样的弹窗提示框，带有黄色圆感叹号图标与【堆叠提示框上的短语】及确定按钮。不要现代圆角毛玻璃卡片、不要柔和投影和淡入弹性动画。",
+  "generalMotionZh": "按 4.0–6.0 秒固定录屏视角推进：开场 0.2 秒仅展示纯净旧桌面；0.2–2.0 秒记事本窗口无过渡瞬间跳出，内部文案以匀速打字节奏逐字敲出；2.0–3.2 秒打字结束，三四个相同提示框每隔 0.3 秒按右下固定偏移无过渡瞬间弹出叠满画面，每次伴一声清脆提示音；3.2–4.8 秒全部窗口停住，末尾同步瞬间收起回到空桌面。",
+  "generalPromptEn": "Retro 1990s operating system desktop screen-recording style over a flat solid [RETRO_DESKTOP_COLOR] backdrop such as muted teal (#008080). On the left edge runs a vertical column of blocky pixel icons labeled in crisp white text with [DESKTOP_ICON_LABELS], anchored by a flat silver-gray bottom taskbar with a start button. Center-left sits a sharp-cornered gray bevel-bordered notepad window (single-pixel light top-left highlight, dark bottom-right shadow, zero rounded corners, zero drop shadows) featuring a dark blue gradient title bar and crisp black system sans-serif copy reading [PRIMARY_WINDOW_TEXT]. Cascading diagonally down-right overlap three to four identical alert dialogs with yellow exclamation badges, buttons, and [STACKED_DIALOG_MESSAGE]. No modern rounded frosted-glass cards, no soft shadows, and no smooth fade-in or bouncy easing.",
+  "fitTasks": [
+    "怀旧互联网梗与初代网友记忆短片",
+    "办公室软件吐槽与轻松搞笑叙事",
+    "悬疑短片开场设局或故障心理描写",
+    "复古电子音乐与游戏频道的栏目片头"
+  ],
+  "howToMake": [
+    "桌面铺纯粹青绿色（#008080），底部画银灰任务栏，左侧排 3 个简化方块图标配白色短标签。",
+    "窗口统一用银灰（#C0C0C0）底配 1–2 px 左上白右下深灰硬边做出凸起立体框，严格关闭圆角和阴影；标题栏做深蓝渐变（#000080 到 #1084D0）。",
+    "主窗口里用清晰够大的黑色系统黑体写 1–2 句短文案，确保手机竖屏也能一眼看清。",
+    "动画彻底关掉淡入和弹性缓动：文字逐字敲出，随后 3–4 个提示框每隔 0.3 秒按右移约 4%、下移约 7% 的固定等距阶梯瞬间弹出。"
+  ],
+  "commonPitfalls": [
+    "给窗口加了现代圆角、柔和阴影或毛玻璃透明层，立刻丧失 90 年代硬朗像素感。改为直角硬边 1px 亮暗描边。",
+    "弹窗用了滑入、缩放或弹性淡入动画，显得柔软拖沓。改为无过渡直接显示并配合清脆提示音。",
+    "照搬真实小字号，在手机屏幕里糊成蚂蚁根本看不清。改为适当放大窗口与字体字高到画面的 5% 以上。",
+    "多个提示框随手乱摆在屏幕各处，失去了强迫症般的递进压迫感。改为严格按等距斜向阶梯顺序叠放。"
+  ],
+  "coreTraits": [
     {
-     "label": "桌面底色",
-     "value": "低饱和青绿色"
+      "label": "硬边蓝条旧窗",
+      "text": "青绿桌面底上摆放直角无投影银灰边框窗口，顶配深蓝渐变标题条与亮暗像素边。"
     },
     {
-     "label": "标题条色",
-     "value": "深蓝反白短题"
+      "label": "瞬间弹出现身",
+      "text": "窗口出现与消失均不加淡入淡出或弹性缩放，模拟早期电脑直接刷新的干脆感。"
     },
     {
-     "label": "边框做法",
-     "value": "2px 立体高光影"
+      "label": "逐字敲击铺垫",
+      "text": "主记事本窗口中的短文案按匀速打字节奏逐字显露，先用安静铺垫建立预期。"
+    },
+    {
+      "label": "等距阶梯弹窗",
+      "text": "多枚相同的感叹号提示框沿右下固定斜向间隔连续叠弹，靠重复数量制造情绪升级。"
     }
-   ]
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "系统弹窗提示 · 示例",
+      "title": "桌面叠出三扇旧窗",
+      "longTitle": "在青绿复古桌面底上用立体灰白边框和深蓝标题条分别装盛正文指标与细目形成层叠窗口",
+      "lead": "每个窗口自带深色标题条和硬边高光暗影框，观众无需阅读说明就能瞬间认出老式电脑界面。",
+      "stat": "3 窗",
+      "statLabel": "层叠界面模块",
+      "imageNote": "示意图位：青绿底桌面、深蓝标题栏与立体边框灰白窗口",
+      "items": [
+        {
+          "label": "桌面底色",
+          "value": "低饱和青绿色"
+        },
+        {
+          "label": "标题条色",
+          "value": "深蓝反白短题"
+        },
+        {
+          "label": "边框做法",
+          "value": "2px 立体高光影"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "classic-desktop",
+        "name": "旧系统桌面排法",
+        "hint": "青绿桌面底承托立体边框窗口卡片，每张卡片顶部带深色标题条，层次直白复古。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先看左上深蓝窗标题",
+            "x": 22.0,
+            "y": 8.0
+          },
+          {
+            "step": 2,
+            "label": "再读主窗口内导语",
+            "x": 26.0,
+            "y": 36.0
+          },
+          {
+            "step": 3,
+            "label": "切到右侧状态弹窗",
+            "x": 78.0,
+            "y": 34.0
+          },
+          {
+            "step": 4,
+            "label": "核对底部参数窗口",
+            "x": 46.0,
+            "y": 82.0
+          }
+        ]
+      },
+      {
+        "id": "even-grid",
+        "name": "等宽均分网格",
+        "hint": "同样内容改为扁平等宽现代网格，简洁中性，但完全没有早期桌面窗口的拟真感。",
+        "order": [
+          {
+            "step": 1,
+            "label": "从左上第一格起读",
+            "x": 24.0,
+            "y": 28.0
+          },
+          {
+            "step": 2,
+            "label": "横扫上排其余均格",
+            "x": 74.0,
+            "y": 28.0
+          },
+          {
+            "step": 3,
+            "label": "回到左下格续读",
+            "x": 24.0,
+            "y": 72.0
+          },
+          {
+            "step": 4,
+            "label": "最后扫到右下格",
+            "x": 74.0,
+            "y": 72.0
+          }
+        ]
+      }
+    ]
   },
-  "modes": [
-   {
-    "id": "classic-desktop",
-    "name": "旧系统桌面排法",
-    "hint": "青绿桌面底承托立体边框窗口卡片，每张卡片顶部带深色标题条，层次直白复古。",
-    "order": [
-     {
-      "step": 1,
-      "label": "先看左上深蓝窗标题",
-      "x": 22.0,
-      "y": 8.0
-     },
-     {
-      "step": 2,
-      "label": "再读主窗口内导语",
-      "x": 26.0,
-      "y": 36.0
-     },
-     {
-      "step": 3,
-      "label": "切到右侧状态弹窗",
-      "x": 78.0,
-      "y": 34.0
-     },
-     {
-      "step": 4,
-      "label": "核对底部参数窗口",
-      "x": 46.0,
-      "y": 82.0
-     }
-    ]
-   },
-   {
-    "id": "even-grid",
-    "name": "等宽均分网格",
-    "hint": "同样内容改为扁平等宽现代网格，简洁中性，但完全没有早期桌面窗口的拟真感。",
-    "order": [
-     {
-      "step": 1,
-      "label": "从左上第一格起读",
-      "x": 24.0,
-      "y": 28.0
-     },
-     {
-      "step": 2,
-      "label": "横扫上排其余均格",
-      "x": 74.0,
-      "y": 28.0
-     },
-     {
-      "step": 3,
-      "label": "回到左下格续读",
-      "x": 24.0,
-      "y": 72.0
-     },
-     {
-      "step": 4,
-      "label": "最后扫到右下格",
-      "x": 74.0,
-      "y": 72.0
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "P-2a/S030",
- "by": "ft-intake",
- "at": "2026-12-27T01:36:48"
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S030"
 }

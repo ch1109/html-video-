@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S188",
+  "enName": "Tracked Long-Take Callouts",
+  "definition": "跟拍人物沿老街店铺连贯行走，纤细标注线如实地钉在路灯、招牌与盆栽上随镜头平移；当前景立柱滑过遮挡物件时，对应注释自动干脆收起，柱子移开后再平滑展开。",
+  "fitLimit": "静态室内纯口播或频繁每秒硬切的特写混剪，因为长镜空间追踪批注依赖镜头持续平移与前景遮挡纵深。",
+  "whyItWorks": "普通悬浮字幕贴在屏幕前总显得像后期硬糊的贴纸，而把细线注释钉在真实路灯和盆栽上、遇到柱子遮挡还懂事地收起再展开，瞬间赋予字幕“长在真实三维街区里”的电影级空间可信度。",
+  "generalPromptZh": "以【探店走访或街区漫步主题】创作长镜批注实拍包装画面。柔和自然光下的老街长镜头里，一位【漫步行走的人物】正经过一排富有生活气息的【老街店铺与街景道具】；画面中精致的 1px 极细白线标注精准钉在路灯与门口盆栽上，展示简短清爽的【实景细节批注】，而当一根前景立柱滑过时，被遮挡处的注释优雅收起，毫无穿帮叠加感。纪实胶片质感自然、批注极简克制，避免厚重卡通文本框、满屏乱飞箭头与遮挡人物面部。",
+  "generalMotionZh": "以 5.5 秒一镜到底为例：人物沿店铺持续自然前行，镜头平稳侧跟；钉在路灯与盆栽上的极细注释线随实体精准平移，前景立柱扫过瞬间文字干脆收折隐藏，立柱离去后再平滑展开。",
+  "generalPromptEn": "Cinematic tracked long-take callout overlay for [STREET_WALK_OR_EXPLORE_THEME]. In a continuous natural-light tracking shot, a [WALKING_PERSON] strolls past charming [OLD_SHOPFRONTS_AND_PROPS] while ultra-thin 1px white callout lines stay physically pinned to a streetlamp and potted plant with crisp minimal [SCENE_DETAIL_NOTES]. As a foreground pillar passes across an anchored object, its label cleanly retracts behind occlusion without floating on top. Natural documentary realism; avoid heavy boxed bubbles, thick arrows, or face obstruction.",
+  "fitTasks": [
+    "城市探店、街区走访与建筑漫步 Vlog 包装",
+    "工厂产线、展馆一镜到底实地导览解说",
+    "旅行纪实片中的风物细节实时科普标注",
+    "房产看房与空间动线跟拍信息标注"
+  ],
+  "howToMake": [
+    "选用稳定器跟拍的 5–8 秒连续横移或跟行长镜头，确保画面有清晰中景店铺与 1–2 处前景立柱或树干遮挡。",
+    "使用平面或 3D 摄像机跟踪将锚点钉在路灯、盆栽等具体物件上，拉出 1.5px 细折线连接简洁 4–8 字批注（字高占画高 2.8%–3.5%）。",
+    "在前景立柱边缘即将触碰标注锚点前 2 帧，用 0.15 秒沿折线把文字与引线缩回锚点收起；待立柱完全移过后再用 0.2 秒重新顺滑展开。",
+    "同一画面内同时展开的批注控制在 1–2 处，避免满街都是白线乱飘。"
+  ],
+  "commonPitfalls": [
+    "前景柱子已经挡住路灯了，文字却还大喇喇浮在柱子正前方：瞬间暴露假贴片穿帮。改为精细绘制柱子遮罩或做触发式收折动效。",
+    "批注框做得又大又花带粗边框阴影：把整条老街盖得支离破碎。改为无底框极细引导线配干净小字，仅加极轻文字投影保可读。"
+  ],
+  "coreTraits": [
+    {
+      "label": "注释死锁实景物体",
+      "text": "每个细线锚点精准跟踪在路灯杆或盆栽边缘，随手持镜头移动同步位移，绝不浮在屏幕表层。"
+    },
+    {
+      "label": "遇柱遮挡自动收折",
+      "text": "当前景电线杆或柱子扫过被标注物件时，文字与引线及时折叠隐去，绝不穿帮浮在柱子前面。"
+    },
+    {
+      "label": "极细线条克制小字",
+      "text": "指示线保持 1–1.5px 极细白线与纤巧清晰小字，既补充信息又绝不破坏街景烟火气。"
+    },
+    {
+      "label": "人物一镜到底连贯行进",
+      "text": "全程不切镜打断步行节奏，让观众顺着人物脚步自然读完一条街的细节批注。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S188"
+}

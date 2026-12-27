@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S131",
+  "enName": "Rainy Night Window View",
+  "definition": "深沉雨夜窗前，窗外繁华城市霓虹在浅景深下化作柔软彩色散景光斑，清晰雨滴贴着玻璃零星缓缓滑下，室内左侧台灯与一杯热茶亮着稳定安宁的暖黄光。",
+  "fitLimit": "活力健身教学、户外阳光旅游推广或快节奏促销广告，因为雨夜暖灯窗景带有极强的独处、安静与催眠属性。",
+  "whyItWorks": "窗外冷色调模糊雨夜与窗台一盏稳稳亮着的暖黄台灯，构成了人类心理上最具安全感的“避风港”冷暖对比；焦点落在清晰滑动的水珠上，给人恰到好处的微弱陪伴感，非常适合长时间停留观看。",
+  "generalPromptZh": "以【深夜陪伴或治愈居家主题】创作雨夜窗景氛围视觉画面。深沉冷蓝的雨夜里，焦点精准锁定在清晰的【窗玻璃与滑动水珠】上，窗外城市街灯与车流虚化成柔和缤纷的彩色散景圆斑；画面左侧前景温暖的室内窗台亮着一盏稳定柔和的【暖黄台灯与热茶】，淡淡暖光映在窗框与玻璃边缘，热气极其轻柔地升腾。冷暖庇护对比强烈、构图安静治愈，避免窗外建筑锐利抢镜、暴雨狂刷杂乱与生硬文字。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：室内暖黄台灯稳稳常亮，热茶上方极淡白气缓缓升起；玻璃上三五颗饱满水珠错开节奏沿着细微曲折轨迹缓慢下滑并留痕；窗外彩色城市光斑仅作极轻柔明暗呼吸。",
+  "generalPromptEn": "Cozy rainy night window scene for [STUDY_OR_LATE_NIGHT_THEME]. Focus locks crisply onto a rain-beaded [WINDOW_PANE_AND_DROPLETS] while distant city lights outside melt into soft colorful bokeh circles against deep indigo night; in the warm left foreground rests a steady glowing [WARM_DESK_LAMP_AND_TEA] casting gentle amber light across the sill with wispy rising steam. Comforting warm-vs-cool shelter contrast, calm minimal motion; avoid sharp distracting buildings outside, frantic heavy downpour clutter, or harsh glare.",
+  "fitTasks": [
+    "学习陪伴（Study with me）、专注白噪音与 Lo-fi 音乐视频",
+    "晚安电台、深夜播客与情感独白背景画面",
+    "茶饮、咖啡、香薰与居家照明产品氛围短片",
+    "都市治愈系纪录片或书评短视频情绪空镜"
+  ],
+  "howToMake": [
+    "构建三层景深画面：远景是大幅高斯虚化（半径 28–40px）的深蓝夜城与红黄蓝散景圆斑；中景是清晰挂满细密静态水雾与水珠的玻璃窗；前景左侧（占画宽 28%–35%）摆一盏暖黄小台灯（2700K）与一杯热茶。",
+    "设定 5–8 颗较大水珠错开时间沿玻璃不规则微曲轨迹缓慢下滑（每秒滑行画高 6%–10%），滑过路径留下清晰透明水痕并吞并沿途小水滴。",
+    "在左侧暖光区叠加柔和暖黄溢光照亮窗框边缘与茶杯微弱上升的半透明热气。",
+    "全程镜头稳固静止，仅让窗外少数光斑做极轻微明暗呼吸，避免任何画面晃动。"
+  ],
+  "commonPitfalls": [
+    "把窗外高楼大厦拍得跟玻璃水珠一样清楚：视觉层次糊成一团，像玻璃脏了没擦。改为大幅虚化窗外城市只留彩色光斑，死锁焦点在玻璃水滴上。",
+    "雨滴像瀑布一样全屏狂冲：画面嘈杂让人心慌失去陪伴感。改为保留大量静止细水珠，仅让少数几颗缓慢滑落。"
+  ],
+  "coreTraits": [
+    {
+      "label": "玻璃水滴实、外景霓虹虚",
+      "text": "焦点牢牢锁在窗玻璃表面的水珠与水痕上，窗外城市车灯与楼宇融成柔美彩色圆斑。"
+    },
+    {
+      "label": "室内一隅稳定暖光",
+      "text": "左侧窗台亮着一盏低色温暖黄台灯并伴随冒着极淡热气的茶杯，形成“屋内温暖、屋外微凉”的庇护感。"
+    },
+    {
+      "label": "少数水滴克制下滑",
+      "text": "并非暴雨狂刷全屏，而是每次只有三五颗饱满水珠停顿、汇合并沿玻璃缓慢滑出细痕。"
+    },
+    {
+      "label": "整体节奏舒缓静谧",
+      "text": "窗外光斑微弱呼吸、热茶青烟极缓上升，整幅画面维持高度专注与放松的低唤醒度。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S131"
+}

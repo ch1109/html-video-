@@ -1,0 +1,17 @@
+{
+  "id": "N479",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-toggle-switch-2",
+  "patch": {
+    "name": "移动端图文流紧凑 / 沉浸视图切换",
+    "summary": "拨动顶部开关在双列速览与单列大图间即时切换，点击「无图极速模式」演示离线缓存未就绪时的禁用报错，按 Esc 切回默认。",
+    "lib": "M06",
+    "sub": "点击",
+    "sourceKey": "Outsource-W4B/T11-toggle-switch-2"
+  }
+}

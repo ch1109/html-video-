@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S145",
- "definition": "以极蓬松毛绒纤维、柔软棉花云絮与低饱和粉米马卡龙色系搭出的微缩玩偶布景，靠强触觉毛发细节唤起柔软治愈联想。",
- "fitLimit": "强调锋利机械精度、金融严谨数据或紧张悬疑冲突的内容，蓬松萌态会削弱可信度。",
- "whyItWorks": "清晰可见的纤维绒毛会触发大脑的触觉记忆，配合柔和低反差粉米布景与对称构图，能迅速卸下观众戒备并建立温柔基调。",
- "generalPromptZh": "柔和微缩毛绒手工布景摄影，淡粉米奶油色调哑光布帘背景，四周堆叠蓬松乳白与淡粉棉絮云朵，画面中央放置一只表面毛发根根分明的【毛绒主体】，搭配手工缝制不织布与天然细木制作的【小道具】，大面积柔和漫射光带轻微轮廓光勾亮绒毛边缘，浅景深背景自然虚化。",
- "generalPromptEn": "Soft miniature plush craft set photography, pastel dusty-pink and cream matte fabric backdrop surrounded by fluffy off-white and blush cotton clouds, centerpiece [PLUSH_SUBJECT] with richly detailed individual fuzzy fibers and gentle rim lighting glowing along the soft fur edges, accompanied by handmade felt and natural twig [SMALL_PROPS], broad diffused daylight casting minimal soft shadows, shallow depth of field.",
- "fitTasks": [
-  "母婴用品与童装软广",
-  "睡眠音频与哄睡故事封面",
-  "手作毛毡与玩偶品牌宣传",
-  "轻松温暖的节日贺卡短片"
- ],
- "howToMake": [
-  "全局布光采用大面积柔光箱模拟窗边漫射光，高光柔和、阴影浅灰带暖无死黑。",
-  "色彩锁定粉米奶油色系：背景柔粉 #EBCAD0、道具乳白 #F5EFE6、主体暖驼 #C8A27A。",
-  "为毛绒主体建立多层短长毛发纤维，并在边缘处布置柔和微逆光勾亮绒毛轮廓。",
-  "配角道具统一采用不织布、粗棉线、天然树枝等哑光软质手工材料，拒绝塑料反光。",
-  "镜头用平视或略俯微距视角，浅景深自然虚化后方背景褶皱与前缘云絮。"
- ],
- "commonPitfalls": [
-  "毛发贴图平滑像陶瓷或塑料玩具，丢失毛绒纤维的蓬松呼吸感。",
-  "背景色彩饱和度过高或压得太暗，变成廉价影楼风或阴郁画面。",
-  "硬光直射造成浓黑投影，破坏棉花与绒毛的轻盈柔和感。",
-  "道具材质不统一（混入高光金属或光滑亚克力），打破手工微缩世界。"
- ],
- "coreTraits": [
-  {
-   "label": "逆光蓬松绒毛",
-   "text": "毛绒主体边缘根根外翘纤维在柔光下显出微亮毛边，触感极强。"
-  },
-  {
-   "label": "低饱和粉米调",
-   "text": "背景柔粉、棉花乳白与浅驼毛色统一在柔和亮调，无刺眼黑影。"
-  },
-  {
-   "label": "手工织物道具",
-   "text": "悬挂不织布星星、树枝与棉絮云海全部保留缝线和纤维毛糙感。"
-  },
-  {
-   "label": "居中对称童趣",
-   "text": "主体安坐画心，柔和元素四周呼应，构成安稳亲近的童话视角。"
-  }
- ],
- "sourceKey": "P-2b-2/S145",
- "by": "ft-intake",
- "at": "2026-12-27T14:05:26"
+  "v": 1,
+  "id": "S145",
+  "enName": "Plush Toy World",
+  "definition": "以极蓬松毛绒纤维、柔软棉花云絮与低饱和粉米马卡龙色系搭出的微缩玩偶布景，靠强触觉毛发细节唤起柔软治愈联想。",
+  "fitLimit": "强调锋利机械精度、金融严谨数据或紧张悬疑冲突的内容，蓬松萌态会削弱可信度。",
+  "whyItWorks": "清晰可见的纤维绒毛会触发大脑的触觉记忆，配合柔和低反差粉米布景与对称构图，能迅速卸下观众戒备并建立温柔基调。",
+  "generalPromptZh": "柔和微缩毛绒手工布景摄影，淡粉米奶油色调哑光布帘背景，四周堆叠蓬松乳白与淡粉棉絮云朵，画面中央放置一只表面毛发根根分明的【毛绒主体】，搭配手工缝制不织布与天然细木制作的【小道具】，大面积柔和漫射光带轻微轮廓光勾亮绒毛边缘，浅景深背景自然虚化。",
+  "generalPromptEn": "Soft miniature plush craft set photography, pastel dusty-pink and cream matte fabric backdrop surrounded by fluffy off-white and blush cotton clouds, centerpiece [PLUSH_SUBJECT] with richly detailed individual fuzzy fibers and gentle rim lighting glowing along the soft fur edges, accompanied by handmade felt and natural twig [SMALL_PROPS], broad diffused daylight casting minimal soft shadows, shallow depth of field.",
+  "fitTasks": [
+    "母婴用品与童装软广",
+    "睡眠音频与哄睡故事封面",
+    "手作毛毡与玩偶品牌宣传",
+    "轻松温暖的节日贺卡短片"
+  ],
+  "howToMake": [
+    "全局布光采用大面积柔光箱模拟窗边漫射光，高光柔和、阴影浅灰带暖无死黑。",
+    "色彩锁定粉米奶油色系：背景柔粉 #EBCAD0、道具乳白 #F5EFE6、主体暖驼 #C8A27A。",
+    "为毛绒主体建立多层短长毛发纤维，并在边缘处布置柔和微逆光勾亮绒毛轮廓。",
+    "配角道具统一采用不织布、粗棉线、天然树枝等哑光软质手工材料，拒绝塑料反光。",
+    "镜头用平视或略俯微距视角，浅景深自然虚化后方背景褶皱与前缘云絮。"
+  ],
+  "commonPitfalls": [
+    "毛发贴图平滑像陶瓷或塑料玩具，丢失毛绒纤维的蓬松呼吸感。",
+    "背景色彩饱和度过高或压得太暗，变成廉价影楼风或阴郁画面。",
+    "硬光直射造成浓黑投影，破坏棉花与绒毛的轻盈柔和感。",
+    "道具材质不统一（混入高光金属或光滑亚克力），打破手工微缩世界。"
+  ],
+  "coreTraits": [
+    {
+      "label": "逆光蓬松绒毛",
+      "text": "毛绒主体边缘根根外翘纤维在柔光下显出微亮毛边，触感极强。"
+    },
+    {
+      "label": "低饱和粉米调",
+      "text": "背景柔粉、棉花乳白与浅驼毛色统一在柔和亮调，无刺眼黑影。"
+    },
+    {
+      "label": "手工织物道具",
+      "text": "悬挂不织布星星、树枝与棉絮云海全部保留缝线和纤维毛糙感。"
+    },
+    {
+      "label": "居中对称童趣",
+      "text": "主体安坐画心，柔和元素四周呼应，构成安稳亲近的童话视角。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-2/S145"
 }

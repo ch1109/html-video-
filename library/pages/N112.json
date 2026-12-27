@@ -1,114 +1,115 @@
 {
- "v": 1,
- "id": "N112",
- "generalPromptZh": "请用“一次选择”的结构，围绕一个【两难决定】写一段短片脚本。全片只服务这一刻的选择：决定前把【选项A】和【选项B】各自的实在好处摆到分量相当，不提前流露偏向；决定瞬间撤掉旁白，安排至少四秒安静停顿，只用一个具体【落槌动作】给出答案；结尾切到决定后的新日常画面收束。",
- "story": {
-  "topic": "旧自行车是卖掉还是修好继续骑",
-  "facts": [
-   {
-    "id": "bike-hall",
-    "text": "玄关角落停着一辆链条生锈的旧自行车，前胎没气，车筐里积着一层薄灰"
-   },
-   {
-    "id": "option-sell",
-    "text": "一边是茶几上写着估价的废品回收单，卖掉就能立刻腾出玄关位置，也不用再花时间修车"
-   },
-   {
-    "id": "option-fix",
-    "text": "另一边是桌角摆着的打气筒、新刹皮和抹布，修好后每天下楼买菜不用再拎重袋子走远路"
-   },
-   {
-    "id": "quiet-moment",
-    "text": "人物站在玄关中间看了看回收单和工具，画面停住没有旁白，手停在回收单边缘静停四秒以上"
-   },
-   {
-    "id": "pick-wrench",
-    "text": "随后人物把回收单折起压在杯底，俯身拿起抹布和打气筒，蹲到旧自行车旁开始擦车筐"
-   },
-   {
-    "id": "new-ride",
-    "text": "第二天清晨，擦干净且前胎鼓足气的旧自行车推出楼道，稳稳停在菜摊门口"
-   }
-  ],
-  "versions": [
-   {
-    "id": "silent-choice",
-    "title": "双边摆平再静停落槌",
-    "line": "卖掉和修好两头各有实在理由，决定那一刻不加旁白静停几秒，折单拿工具的动作更有分量",
-    "beats": [
-     {
-      "fact": "bike-hall",
-      "role": "亮出待处理的旧物件",
-      "say": "玄关角落停着这辆链条生锈、前胎没气的旧自行车，车筐里落着一层薄灰。"
-     },
-     {
-      "fact": "option-sell",
-      "role": "充分交代卖掉的好处",
-      "say": "茶几上是写着估价的回收单：只要打个电话卖掉，玄关立刻空出来，也不用再花时间折腾修车。"
-     },
-     {
-      "fact": "option-fix",
-      "role": "摆平修好的同样分量",
-      "say": "另一边桌角放着打气筒、新刹皮和抹布：修好了，每天下楼买菜就不用拎着重袋子走远路。"
-     },
-     {
-      "fact": "quiet-moment",
-      "role": "无旁白静停拉满拉扯",
-      "say": "人物站在玄关中间，画面安静停住四秒以上，不配旁白，只拍手停在回收单边缘不动。"
-     },
-     {
-      "fact": "pick-wrench",
-      "role": "纯动作做出最终决定",
-      "say": "人物把回收单折起压在杯底，转身拎起抹布和打气筒，蹲到旧自行车旁开始擦车筐。"
-     },
-     {
-      "fact": "new-ride",
-      "role": "用新日常画面收束",
-      "say": "第二天清晨，擦干净、前胎鼓足气的旧自行车被推出楼道，稳稳停在了菜摊门口。"
-     }
+  "v": 1,
+  "id": "N112",
+  "whyItWorks": "只有当两条路在决定前分量旗鼓相当，观众才会真正替人物揪心；在抉择瞬间撤掉旁白并静停四秒以上，把解读空间交给人物细微动作，让无声落槌比慷慨陈词更具戏剧重量。",
+  "generalPromptZh": "请用“一次选择”的结构，围绕一个【两难决定】写一段短片脚本。全片只服务这一刻的选择：决定前把【选项A】和【选项B】各自的实在好处摆到分量相当，不提前流露偏向；决定瞬间撤掉旁白，安排至少四秒安静停顿，只用一个具体【落槌动作】给出答案；结尾切到决定后的新日常画面收束。",
+  "generalPromptEn": "Write a short-film script around a [DILEMMA_DECISION] using the \"one choice\" structure. Let every shot serve that single moment: before the decision, weigh the real upsides of [OPTION_A] and [OPTION_B] evenly without hinting at a preference. At the moment of choice, drop narration and hold at least four seconds of silence, delivering the answer solely through one decisive [COMMITTING_ACTION]. Close by cutting to a new everyday image after the decision.",
+  "story": {
+    "topic": "旧自行车是卖掉还是修好继续骑",
+    "facts": [
+      {
+        "id": "bike-hall",
+        "text": "玄关角落停着一辆链条生锈的旧自行车，前胎没气，车筐里积着一层薄灰"
+      },
+      {
+        "id": "option-sell",
+        "text": "一边是茶几上写着估价的废品回收单，卖掉就能立刻腾出玄关位置，也不用再花时间修车"
+      },
+      {
+        "id": "option-fix",
+        "text": "另一边是桌角摆着的打气筒、新刹皮和抹布，修好后每天下楼买菜不用再拎重袋子走远路"
+      },
+      {
+        "id": "quiet-moment",
+        "text": "人物站在玄关中间看了看回收单和工具，画面停住没有旁白，手停在回收单边缘静停四秒以上"
+      },
+      {
+        "id": "pick-wrench",
+        "text": "随后人物把回收单折起压在杯底，俯身拿起抹布和打气筒，蹲到旧自行车旁开始擦车筐"
+      },
+      {
+        "id": "new-ride",
+        "text": "第二天清晨，擦干净且前胎鼓足气的旧自行车推出楼道，稳稳停在菜摊门口"
+      }
+    ],
+    "versions": [
+      {
+        "id": "silent-choice",
+        "title": "双边摆平再静停落槌",
+        "line": "卖掉和修好两头各有实在理由，决定那一刻不加旁白静停几秒，折单拿工具的动作更有分量",
+        "beats": [
+          {
+            "fact": "bike-hall",
+            "role": "亮出待处理的旧物件",
+            "say": "玄关角落停着这辆链条生锈、前胎没气的旧自行车，车筐里落着一层薄灰。"
+          },
+          {
+            "fact": "option-sell",
+            "role": "充分交代卖掉的好处",
+            "say": "茶几上是写着估价的回收单：只要打个电话卖掉，玄关立刻空出来，也不用再花时间折腾修车。"
+          },
+          {
+            "fact": "option-fix",
+            "role": "摆平修好的同样分量",
+            "say": "另一边桌角放着打气筒、新刹皮和抹布：修好了，每天下楼买菜就不用拎着重袋子走远路。"
+          },
+          {
+            "fact": "quiet-moment",
+            "role": "无旁白静停拉满拉扯",
+            "say": "人物站在玄关中间，画面安静停住四秒以上，不配旁白，只拍手停在回收单边缘不动。"
+          },
+          {
+            "fact": "pick-wrench",
+            "role": "纯动作做出最终决定",
+            "say": "人物把回收单折起压在杯底，转身拎起抹布和打气筒，蹲到旧自行车旁开始擦车筐。"
+          },
+          {
+            "fact": "new-ride",
+            "role": "用新日常画面收束",
+            "say": "第二天清晨，擦干净、前胎鼓足气的旧自行车被推出楼道，稳稳停在了菜摊门口。"
+          }
+        ]
+      },
+      {
+        "id": "decide-first",
+        "title": "先说决定再交代过程",
+        "line": "一开头就知道车主没卖旧车、选择修好继续骑，前后原因清楚，但失去了两难权衡的屏息感",
+        "beats": [
+          {
+            "fact": "new-ride",
+            "role": "直接亮出最终结局",
+            "say": "第二天清晨，这辆旧自行车被推到了菜摊门口，车筐擦得干净，前胎也重新鼓足了气。"
+          },
+          {
+            "fact": "bike-hall",
+            "role": "补说车子原来的状况",
+            "say": "几天前它还停在玄关角落，链条生锈、前胎没气，车筐里积着一层薄灰。"
+          },
+          {
+            "fact": "option-sell",
+            "role": "交代曾经考虑过卖掉",
+            "say": "车主原本也看过茶几上的回收单，卖掉就能腾出玄关，还省得花时间修车。"
+          },
+          {
+            "fact": "option-fix",
+            "role": "交代留下修车的理由",
+            "say": "但桌角放着打气筒、新刹皮和抹布，修好后每天下楼买菜可以少拎重袋子走远路。"
+          },
+          {
+            "fact": "quiet-moment",
+            "role": "提到站在玄关犹豫过",
+            "say": "决定前人物在玄关停住看了几秒，手停在回收单边缘没动。"
+          },
+          {
+            "fact": "pick-wrench",
+            "role": "说明最后动手修了车",
+            "say": "接着他把回收单折起压在杯底，拿起抹布和打气筒蹲到车旁擦起了车筐。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "decide-first",
-    "title": "先说决定再交代过程",
-    "line": "一开头就知道车主没卖旧车、选择修好继续骑，前后原因清楚，但失去了两难权衡的屏息感",
-    "beats": [
-     {
-      "fact": "new-ride",
-      "role": "直接亮出最终结局",
-      "say": "第二天清晨，这辆旧自行车被推到了菜摊门口，车筐擦得干净，前胎也重新鼓足了气。"
-     },
-     {
-      "fact": "bike-hall",
-      "role": "补说车子原来的状况",
-      "say": "几天前它还停在玄关角落，链条生锈、前胎没气，车筐里积着一层薄灰。"
-     },
-     {
-      "fact": "option-sell",
-      "role": "交代曾经考虑过卖掉",
-      "say": "车主原本也看过茶几上的回收单，卖掉就能腾出玄关，还省得花时间修车。"
-     },
-     {
-      "fact": "option-fix",
-      "role": "交代留下修车的理由",
-      "say": "但桌角放着打气筒、新刹皮和抹布，修好后每天下楼买菜可以少拎重袋子走远路。"
-     },
-     {
-      "fact": "quiet-moment",
-      "role": "提到站在玄关犹豫过",
-      "say": "决定前人物在玄关停住看了几秒，手停在回收单边缘没动。"
-     },
-     {
-      "fact": "pick-wrench",
-      "role": "说明最后动手修了车",
-      "say": "接着他把回收单折起压在杯底，拿起抹布和打气筒蹲到车旁擦起了车筐。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-2/N112",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Write a short-film script around a [DILEMMA_DECISION] using the \"one choice\" structure. Let every shot serve that single moment: before the decision, weigh the real upsides of [OPTION_A] and [OPTION_B] evenly without hinting at a preference. At the moment of choice, drop narration and hold at least four seconds of silence, delivering the answer solely through one decisive [COMMITTING_ACTION]. Close by cutting to a new everyday image after the decision."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-2/N112"
 }

@@ -2,6 +2,7 @@
   "v": 1,
   "id": "N467",
   "definition": "固定参考图的笔触和配色质感，主动替换全新主体和地点，检查旧物件有没有串味漏进来",
+  "whyItWorks": "风格迁移最怕连参考图里的旧物件一起粘过来，显式拆清“画风保留项”与“内容替换项”并跨全新环境（如室内迁海港）实测，能直观验真模型到底是学会了笔触配色，还是在机械照抄旧素材。",
   "generalPromptZh": "以【参考风格特征】作为画风锚点，彻底更换为【新主体与新地点】，保留原本的线条粗细、纸纹颗粒与色温比例，不带入参考图里的旧物件，不要出现文字、标志或水印。",
   "generalPromptEn": "Anchor the visual look on [REFERENCE_STYLE_TRAITS] while completely replacing the content with [NEW_SUBJECT_AND_LOCATION]. Preserve original line weight, grain, and color temperature ratios without leaking old objects from the reference, with no text, logos, or watermarks.",
   "recipeProof": {
@@ -46,10 +47,9 @@
     "failureExample": {
       "media": "file:N467/example-62c8c97e.webp",
       "note": "失败反例：参考图原有书店道具严重串味泄露，渔船甲板、石砌码头拱洞与堤岸上塞满了木书架与书本。"
-    },
-    "relatedAssets": []
+    }
   },
   "by": "agent",
-  "at": "2026-12-27T16:34:00",
+  "at": "2026-12-27T18:53:19",
   "sourceKey": "Wave4-X04-MVP/F-X04-02"
 }

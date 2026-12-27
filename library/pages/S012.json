@@ -1,50 +1,51 @@
 {
- "v": 1,
- "id": "S012",
- "definition": "以极暗冷灰紫夜色作环境基底，用高饱和青色与洋红双色霓虹灯管形成强冷暖对冲布光，并借潮湿地面倒影、雾气或外露工业管线衬出湿冷夜景。",
- "fitLimit": "不适合母婴、田园治愈、生鲜食品或需要真实还原商品本色的电商详情片；青红强偏色会彻底染歪肤色与实物色相，让食品显得变质发暗、日用品看不清真实材质。",
- "whyItWorks": "极暗环境压住了无关杂物，观众视线会被强对比的青、洋红两色光管立刻牵引到主体轮廓上；湿润地面的倒影放大了光源面积，让冷清狭窄的角落也显得层次丰富、充满夜间张力。",
- "generalPromptZh": "将【主体与环境场景】呈现为雨夜赛博朋克风格画面。环境主调压暗至极暗灰紫墨蓝阴影，在主体两侧与建筑立面分别布置【冷青色】与【洋红色】发光灯管形成强对冲照明，并以细轮廓光勾出主体边缘。地面设为潮湿反光材质并拉出清晰青红彩色倒影，空气中带轻度雨丝与水雾散射光晕，四周保留外露电线与旧工业表面细节。不要明亮白天日光、不要干爽无反光平面、不要杂乱可读的错字招牌。",
- "generalPromptEn": "Render [SUBJECT AND ENVIRONMENT] in a rainy night cyberpunk style. Keep the ambient environment deeply shadowed in dark slate-violet tones, illuminated by opposing glowing [CYAN] and [MAGENTA] neon tube lights placed on different sides to carve rim light around the subject. Make the ground wet and reflective with stretched cyan and magenta color reflections. Add subtle rain streaks, mist diffusing the tube glow, and weathered industrial cables or pipes. No bright daylight, no dry matte ground, no garbled readable signage text.",
- "fitTasks": [
-  "电子游戏预告与潮流数码产品开箱",
-  "电子音乐、夜店派对或街头品牌短片",
-  "夜间街景vlog、科幻题材剧情片断",
-  "需要冷暗高对比气氛的片头封面"
- ],
- "howToMake": [
-  "先把整体曝光压低，将环境阴影拉向冷暗灰紫或深墨蓝（暗部占画幅 60%–75%），留足发光余地。",
-  "在主体左右两侧分别布一盏高饱和青色光与洋红/粉紫光，作为轮廓光或局部发光灯管，避免正面平打白光。",
-  "在墙面或立柱点缀简洁几何或符号灯管，主体周边可加一处小范围中性微暖或白光做视觉焦点。",
-  "将地面或路面设为潮湿粗糙高反光材质（湿地水洼或雨后石面），让上方青、洋红光源拖出竖向倒影。",
-  "加入轻度雨丝、水雾或蒸汽散射发光灯管的柔和光晕，避免灯管像干硬贴纸。",
-  "保留适量旧金属、外露电线或墙面斑驳痕迹，压低远景反差以拉开前中后纵深。"
- ],
- "commonPitfalls": [
-  "全画面都刷成高饱和紫红，没有暗部衬托，光显得发腻又刺眼；改法是把六成以上面积压回深灰暗黑，只在灯管与反光带保留高饱和色。",
-  "地面干爽哑光没有倒影，青红光像凭空悬在空气里；改法是增加潮湿水洼与轻微反射高光，让色光落回地面。",
-  "忘记给主体打边缘轮廓光，暗场里人物或物品直接融进黑影；改法是在主体背侧补一条细青或粉紫勾边光。",
-  "把青红双色混成一片灰紫白光，丢掉对冲感；改法是拉开两盏灯管的左右空间距离，各自照亮一侧边缘。"
- ],
- "coreTraits": [
-  {
-   "label": "青与洋红双色对冲",
-   "text": "看画面里最亮的光源颜色，是否同时存在冷青蓝与洋红/粉紫灯管相对照。"
-  },
-  {
-   "label": "暗紫灰极暗基底",
-   "text": "看大面积天空、墙体与阴影，是否压得很暗并略偏灰紫或墨蓝而非亮灰。"
-  },
-  {
-   "label": "湿面彩色拉长倒影",
-   "text": "看地面、台面或金属边缘，是否把青色和洋红色光斑倒映成湿亮色带。"
-  },
-  {
-   "label": "水雾雨丝与杂乱管线",
-   "text": "看光源周围与建筑立面，是否存在散射光晕的蒸汽/雨丝及外露电线管道。"
-  }
- ],
- "sourceKey": "P-1/S012",
- "by": "ft-intake",
- "at": "2026-12-26T23:56:34"
+  "v": 1,
+  "id": "S012",
+  "enName": "Cyberpunk Neon",
+  "definition": "以极暗冷灰紫夜色作环境基底，用高饱和青色与洋红双色霓虹灯管形成强冷暖对冲布光，并借潮湿地面倒影、雾气或外露工业管线衬出湿冷夜景。",
+  "fitLimit": "不适合母婴、田园治愈、生鲜食品或需要真实还原商品本色的电商详情片；青红强偏色会彻底染歪肤色与实物色相，让食品显得变质发暗、日用品看不清真实材质。",
+  "whyItWorks": "极暗环境压住了无关杂物，观众视线会被强对比的青、洋红两色光管立刻牵引到主体轮廓上；湿润地面的倒影放大了光源面积，让冷清狭窄的角落也显得层次丰富、充满夜间张力。",
+  "generalPromptZh": "将【主体与环境场景】呈现为雨夜赛博朋克风格画面。环境主调压暗至极暗灰紫墨蓝阴影，在主体两侧与建筑立面分别布置【冷青色】与【洋红色】发光灯管形成强对冲照明，并以细轮廓光勾出主体边缘。地面设为潮湿反光材质并拉出清晰青红彩色倒影，空气中带轻度雨丝与水雾散射光晕，四周保留外露电线与旧工业表面细节。不要明亮白天日光、不要干爽无反光平面、不要杂乱可读的错字招牌。",
+  "generalPromptEn": "Render [SUBJECT AND ENVIRONMENT] in a rainy night cyberpunk style. Keep the ambient environment deeply shadowed in dark slate-violet tones, illuminated by opposing glowing [CYAN] and [MAGENTA] neon tube lights placed on different sides to carve rim light around the subject. Make the ground wet and reflective with stretched cyan and magenta color reflections. Add subtle rain streaks, mist diffusing the tube glow, and weathered industrial cables or pipes. No bright daylight, no dry matte ground, no garbled readable signage text.",
+  "fitTasks": [
+    "电子游戏预告与潮流数码产品开箱",
+    "电子音乐、夜店派对或街头品牌短片",
+    "夜间街景vlog、科幻题材剧情片断",
+    "需要冷暗高对比气氛的片头封面"
+  ],
+  "howToMake": [
+    "先把整体曝光压低，将环境阴影拉向冷暗灰紫或深墨蓝（暗部占画幅 60%–75%），留足发光余地。",
+    "在主体左右两侧分别布一盏高饱和青色光与洋红/粉紫光，作为轮廓光或局部发光灯管，避免正面平打白光。",
+    "在墙面或立柱点缀简洁几何或符号灯管，主体周边可加一处小范围中性微暖或白光做视觉焦点。",
+    "将地面或路面设为潮湿粗糙高反光材质（湿地水洼或雨后石面），让上方青、洋红光源拖出竖向倒影。",
+    "加入轻度雨丝、水雾或蒸汽散射发光灯管的柔和光晕，避免灯管像干硬贴纸。",
+    "保留适量旧金属、外露电线或墙面斑驳痕迹，压低远景反差以拉开前中后纵深。"
+  ],
+  "commonPitfalls": [
+    "全画面都刷成高饱和紫红，没有暗部衬托，光显得发腻又刺眼；改法是把六成以上面积压回深灰暗黑，只在灯管与反光带保留高饱和色。",
+    "地面干爽哑光没有倒影，青红光像凭空悬在空气里；改法是增加潮湿水洼与轻微反射高光，让色光落回地面。",
+    "忘记给主体打边缘轮廓光，暗场里人物或物品直接融进黑影；改法是在主体背侧补一条细青或粉紫勾边光。",
+    "把青红双色混成一片灰紫白光，丢掉对冲感；改法是拉开两盏灯管的左右空间距离，各自照亮一侧边缘。"
+  ],
+  "coreTraits": [
+    {
+      "label": "青与洋红双色对冲",
+      "text": "看画面里最亮的光源颜色，是否同时存在冷青蓝与洋红/粉紫灯管相对照。"
+    },
+    {
+      "label": "暗紫灰极暗基底",
+      "text": "看大面积天空、墙体与阴影，是否压得很暗并略偏灰紫或墨蓝而非亮灰。"
+    },
+    {
+      "label": "湿面彩色拉长倒影",
+      "text": "看地面、台面或金属边缘，是否把青色和洋红色光斑倒映成湿亮色带。"
+    },
+    {
+      "label": "水雾雨丝与杂乱管线",
+      "text": "看光源周围与建筑立面，是否存在散射光晕的蒸汽/雨丝及外露电线管道。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-1/S012"
 }

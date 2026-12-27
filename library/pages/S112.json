@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "S112",
+  "enName": "Raindrop Water Ripples",
+  "definition": "以略带俯视透视的素雅静水面为舞台，通过雨滴错落坠落激起细小水珠与交叠椭圆同心波纹，呈现克制静谧节拍的自然动态风格。",
+  "fitLimit": "高能促销、快节奏混剪或需要强烈视觉冲击的科技硬广，因为安静克制的涟漪节奏撑不起高昂情绪。",
+  "whyItWorks": "水滴入水瞬间的小水珠弹跳提供精确的节奏锚点，而随后匀速外扩并渐隐的椭圆波环会引导视线自然放松发散，这种『轻触发—慢衰减』的物理节律与人耳舒缓呼吸频率高度契合。",
+  "generalPromptZh": "极简静谧水面涟漪风格画面。斜俯视视角下，一片低饱和【水面基底色调】的平静水面上，数滴【落点水滴元素】错落坠落，落点中心弹起细小晶莹水珠并向外荡开三至四圈轻柔交叠的椭圆同心波纹。波峰带细腻柔光亮边，外圈波纹随扩散自然淡入水面，构图清透留白充足，禁止浑浊杂物、强烈炫光、文字与水印。",
+  "generalMotionZh": "以 6.0 秒为例：5–6 颗雨滴以不均匀的自然间隔（0.7–1.2 秒）先后坠入水面；每处落点在 0.2 秒内弹出微珠回落，随后在 2.2 秒内推出 4 圈匀速外扩并平滑渐隐的椭圆波纹，波环彼此交错形成安静循环。",
+  "generalPromptEn": "Minimalist serene water ripples visual from a gentle oblique high angle. Across a calm low-saturation [WATER_BASE_TONE] surface, scattered [DROPLET_ELEMENT] land asynchronously, bouncing up a tiny crisp water bead at impact and radiating three to four overlapping elliptical concentric ripple rings. Soft bright specular edges trace each wave crest while outer rings fade smoothly into the calm water, generous breathing space, no debris, harsh glare, text, or watermarks.",
+  "fitTasks": [
+    "冥想、白噪音与情绪疗愈类视频视觉",
+    "章节过渡静音留白与片尾沉静收束",
+    "诗歌朗诵、散文随笔与节气短片配景"
+  ],
+  "howToMake": [
+    "将水面椭圆纵横比设为 0.42–0.55 以建立舒适的斜俯视空间感，底色饱和度压在 15%–30%。",
+    "错峰安排 4–7 个落点，每个落点先渲染 0.18 秒的中心小水珠弹起，再每隔 0.22 秒生成一圈外扩波环（共 3–4 圈）。",
+    "波环半径从 0 扩至画宽 18%–28% 的过程中，描边透明度按缓出曲线从 75% 平滑降至 0%，避免生硬消失。"
+  ],
+  "commonPitfalls": [
+    "所有雨滴同时落下且波纹大小完全一样：显得呆板机械。改为错开入水时间与落点位置，并按近大远小微调椭圆比例。",
+    "波纹线条过粗过白：像在深色底板上画几何圈缺乏水性透明感。改为外缘亮线配内缘微弱暗影，线宽随外扩逐步变细。"
+  ],
+  "coreTraits": [
+    {
+      "label": "椭圆透视交叠波环",
+      "text": "波纹并非正圆平面图，而是符合俯视倾角的扁椭圆同心环，相邻落点的波环彼此穿透交叠。"
+    },
+    {
+      "label": "落点弹珠瞬间反馈",
+      "text": "每颗雨滴入水刹那先在圆心弹起一颗微小晶莹水珠，紧接着才由内向外推开三到四圈衰减波纹。"
+    },
+    {
+      "label": "低饱和清冷素雅色调",
+      "text": "大面积采用蓝灰、青灰等低饱和静水底色，仅靠波峰细微亮边与波谷暗影表现水面起伏。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-P0/S112"
+}

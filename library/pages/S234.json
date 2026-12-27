@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S234",
+  "enName": "Prosody Kinetic Captions",
+  "definition": "深沉海蓝底面上，三段按说话语义切分的短句呈阶梯式利落落下，其中决定语气重心的关键两字先被一道明快橙色块干脆压过，随即色块收拢化作精致下划线；前两句与结尾反转句之间刻意留出一段空白停顿呼吸。",
+  "fitLimit": "需要严格同步长篇新闻联播字幕或全屏满画面电影风光对白，因为阶梯式大字语气字幕会占据核心视野充当视觉主角。",
+  "whyItWorks": "普通底部一行白字永远只能传达字面意思，却丢失了说话时的轻重缓急与停顿反转；把三段语义短句排成阶梯、用橙色块压过重音再收成下划线、并在反转前真停顿半拍，哪怕静音看视频也能听见说话人的语气力量。",
+  "generalPromptZh": "以【深度口播或金句观点主题】设计语气字幕谱极简排版视觉画面。沉稳深邃的海蓝色纯底面上，三段按口语语义切分的纯净白色粗体【阶梯式短句字幕】自上而下错落排布；中间最关键的重音两字刚刚被暖橙色块干脆扫过并已收拢化作一道精致醒目的【暖橙下划线】，前两段铺垫与下方略微放大的第三段【结尾反转短句】之间留有恰到好处的呼吸空白。排版现代犀利、节奏感跃然纸上，避免满屏花字贴纸、多余边框与廉价霓虹发光。",
+  "generalMotionZh": "以 4.2 秒口播金句为例：0.0–1.5 秒前两段短句随语义阶梯落下，核心重音两字被暖橙块压过随即收成下划线；1.8–2.3 秒留出真实空白停顿蓄势；2.3–3.0 秒尾句反转短句干脆落定；3.0–4.2 秒稳稳定格。",
+  "generalPromptEn": "Editorial kinetic prosody caption frame for [SPOKEN_INSIGHT_OR_QUOTE_THEME]. On a deep rich navy-blue backdrop, three crisp white bold [STAGGERED_CAPTION_LINES] cascade in semantic stair-step rhythm; two pivotal stressed words are underscored by a sharp [WARM_ORANGE_UNDERLINE] collapsed cleanly from a highlight block, followed by deliberate open breathing space before the slightly larger [PUNCHLINE_FINAL_LINE] lands below. Clean rhythmic editorial typography; avoid cluttered stickers, cheesy glow, or uniform bottom subtitle bars.",
+  "fitTasks": [
+    "高质量知识口播、深度观点短视频重点字幕包装",
+    "播客金句切片与演讲高光片段动态文字演绎",
+    "品牌宣言与短视频前 3 秒强钩子开场字幕",
+    "辩论、影评与犀利洞察频道语气可视化卡片"
+  ],
+  "howToMake": [
+    "铺设沉稳深海蓝（#0B1F3A）纯色底面，按阶梯错位（左→中→略右或递增缩进）规划三行语义短句位置，字高占画高 8%–11%（无衬线粗体纯白）。",
+    "0.0–1.5 秒第一、二句紧跟口播节奏干脆向下落位（位移 16px，ease-out 0.18s）；当落到关键重音两字时，一枚暖橙（#F97316）矩形块在 0.15 秒内压过文字底背（字反白或高对比），0.35 秒后色块向下急速收扁为 4px 橙色下划线。",
+    "1.8–2.3 秒刻意留出 0.5 秒无新字落下的真实静默停顿（版面留出明确空白间距），蓄足反转张力。",
+    "2.3–3.0 秒第三句反转金句以稍大字号（+15%）干脆落下定锚，3.0–4.2 秒稳稳定格供回味。"
+  ],
+  "commonPitfalls": [
+    "每个词都加色块、放大、弹跳：全句都是重音等于完全没有重音，看得人眼晕。改为全屏只把橙块压线留给最核心的 2–3 个重音词。",
+    "三句话一口气匀速播完不留停顿：反转包袱完全抖不响。改为务必在铺垫句与尾句之间留足 0.4–0.6 秒真实空拍。"
+  ],
+  "coreTraits": [
+    {
+      "label": "按口语语义自然分行",
+      "text": "绝不按字数死板机械折行，而是紧跟口播气口把一句完整的话拆成三段节奏鲜明的阶梯短句。"
+    },
+    {
+      "label": "橙块压过收成下划线",
+      "text": "读到核心重音两字时，高饱和暖橙色块先整块扫过强调，半拍后迅速向下压扁收拢成利落下划线。"
+    },
+    {
+      "label": "真实空白停顿制造呼吸",
+      "text": "在铺垫与最后一句金句反转之间留出实打实的 0.4–0.6 秒静默空拍与版面留白，拉满期待感。"
+    },
+    {
+      "label": "尾句阶梯落定承担反转",
+      "text": "第三段短句位置略错开并微调字号重量，作为情绪与观点的最终落点稳稳收住全屏。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S234"
+}

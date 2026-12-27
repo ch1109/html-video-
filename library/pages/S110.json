@@ -1,49 +1,127 @@
 {
- "v": 1,
- "id": "S110",
- "definition": "以米黄宣纸底、工笔细墨线花鸟与大面积右侧留白构成的国风节气画面，角落钤一枚朱红方印稳住构图重心。",
- "fitLimit": "需要高对比荧光霓虹冲击的电竞赛事或快节奏促销广告，浅淡设色在嘈杂信息流里易被淹没。",
- "whyItWorks": "高占比暖米白留白降低了视觉噪音，工笔细线与微朱红方印自带清晰的东方节气识别度，换词换季只需替换植物与竖排文字。",
- "generalPromptZh": "国风节气工笔淡彩插画，温暖米黄旧宣纸纹理底，左侧至中央斜出一枝【时令植物或景物】，细褐色墨线勾勒并施低饱和通透水彩淡色，点缀【应季小动物或细节】，右侧保留近一半干净宣纸留白，右下角仅盖一枚小巧朱红方印，画面宁静清雅无现代水印。",
- "generalPromptEn": "Traditional Chinese solar-term gongbi ink-and-wash illustration on warm aged rice paper background, delicate brown-ink outlines filled with low-saturation translucent watercolor washes, a branch of [SEASONAL_PLANT] extending diagonally from the lower-left with [SEASONAL_DETAIL], leaving generous clean blank paper space on the right side, a single small vermilion square seal stamp anchored in the bottom-right corner, serene poetic composition, no modern watermark.",
- "fitTasks": [
-  "二十四节气科普系列",
-  "茶饮与传统文化品牌海报",
-  "中式美学日历与片头卡",
-  "诗词朗读静态背景画"
- ],
- "howToMake": [
-  "底纸用暖米宣纸色 #EFE6CF 至 #F6EED9，叠 4%–8% 细腻麻纸纹理与极淡四角旧化。",
-  "主体从左下或右下斜出，仅占画幅 40%–55%，另一侧保留连续干净空白区。",
-  "用 1–1.5px 暗褐墨线勾勒轮廓，设色控制中低饱和度，局部边缘做轻微水晕过渡。",
-  "留白区右下角钤一枚占画高 5%–7% 的朱红方印 #C93A2B；如需标题则用竖排宋体置于印章上方。",
-  "按季换色：春粉夏青秋赭冬灰，保持印章与文字锚点坐标全季不变。"
- ],
- "commonPitfalls": [
-  "背景画得太满不留白，失去国风呼吸感与字位空间。",
-  "花鸟色彩过于艳丽高饱和，像电子贴纸而不像宣纸淡彩。",
-  "朱红印章面积过大或位置居中，抢夺花枝视觉焦点。",
-  "墨线生硬死黑无粗细起伏，缺少毛笔勾线的松弛弹性。"
- ],
- "coreTraits": [
-  {
-   "label": "宣纸留白格局",
-   "text": "画面右侧保留约 40%–55% 温暖宣纸空域，留给节气竖排字与印章。"
+  "v": 1,
+  "id": "S110",
+  "enName": "Solar Terms Neo-Chinese",
+  "definition": "以米黄宣纸底、工笔细墨线花鸟与大面积右侧留白构成的国风节气画面，角落钤一枚朱红方印稳住构图重心。",
+  "fitLimit": "需要高对比荧光霓虹冲击的电竞赛事或快节奏促销广告，浅淡设色在嘈杂信息流里易被淹没。",
+  "whyItWorks": "高占比暖米白留白降低了视觉噪音，工笔细线与微朱红方印自带清晰的东方节气识别度，换词换季只需替换植物与竖排文字。",
+  "generalPromptZh": "国风节气工笔淡彩插画，温暖米黄旧宣纸纹理底，左侧至中央斜出一枝【时令植物或景物】，细褐色墨线勾勒并施低饱和通透水彩淡色，点缀【应季小动物或细节】，右侧保留近一半干净宣纸留白，右下角仅盖一枚小巧朱红方印，画面宁静清雅无现代水印。",
+  "generalPromptEn": "Traditional Chinese solar-term gongbi ink-and-wash illustration on warm aged rice paper background, delicate brown-ink outlines filled with low-saturation translucent watercolor washes, a branch of [SEASONAL_PLANT] extending diagonally from the lower-left with [SEASONAL_DETAIL], leaving generous clean blank paper space on the right side, a single small vermilion square seal stamp anchored in the bottom-right corner, serene poetic composition, no modern watermark.",
+  "fitTasks": [
+    "二十四节气科普系列",
+    "茶饮与传统文化品牌海报",
+    "中式美学日历与片头卡",
+    "诗词朗读静态背景画"
+  ],
+  "howToMake": [
+    "底纸用暖米宣纸色 #EFE6CF 至 #F6EED9，叠 4%–8% 细腻麻纸纹理与极淡四角旧化。",
+    "主体从左下或右下斜出，仅占画幅 40%–55%，另一侧保留连续干净空白区。",
+    "用 1–1.5px 暗褐墨线勾勒轮廓，设色控制中低饱和度，局部边缘做轻微水晕过渡。",
+    "留白区右下角钤一枚占画高 5%–7% 的朱红方印 #C93A2B；如需标题则用竖排宋体置于印章上方。",
+    "按季换色：春粉夏青秋赭冬灰，保持印章与文字锚点坐标全季不变。"
+  ],
+  "commonPitfalls": [
+    "背景画得太满不留白，失去国风呼吸感与字位空间。",
+    "花鸟色彩过于艳丽高饱和，像电子贴纸而不像宣纸淡彩。",
+    "朱红印章面积过大或位置居中，抢夺花枝视觉焦点。",
+    "墨线生硬死黑无粗细起伏，缺少毛笔勾线的松弛弹性。"
+  ],
+  "coreTraits": [
+    {
+      "label": "宣纸留白格局",
+      "text": "画面右侧保留约 40%–55% 温暖宣纸空域，留给节气竖排字与印章。"
+    },
+    {
+      "label": "工笔细线淡彩",
+      "text": "炭灰细墨线勾出枝干花瓣轮廓，填低饱和粉绿暖黄通透淡彩。"
+    },
+    {
+      "label": "角落朱红方印",
+      "text": "右下角单枚小朱红印章点醒整片浅暖米白底，形成冷暖主次。"
+    },
+    {
+      "label": "斜出花枝走势",
+      "text": "主枝从左下角斜伸向右上方收梢，顺应阅读动线不堵满画面。"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "二十四节气 · 谷雨画谱",
+      "title": "右留宣纸半幅，一印压重心",
+      "longTitle": "左侧工笔细墨线勾勒雨后牡丹与飞燕而右侧留出近半米黄宣纸承接竖排节气题跋与右下角一枚朱红方印",
+      "lead": "用炭灰细墨线配低饱和通透淡彩守住左侧画意，右侧宽阔空域让文字舒展呼吸，单枚朱印点醒整张浅暖纸面。",
+      "stat": "48%",
+      "statLabel": "右侧宣纸题跋空域",
+      "imageNote": "示意区：米黄宣纸左绘工笔细线花鸟，右侧大片留白配右下朱红方印",
+      "items": [
+        {
+          "label": "墨线质感",
+          "value": "炭灰细笔勾勒"
+        },
+        {
+          "label": "设色克制",
+          "value": "粉绿暖黄淡彩"
+        },
+        {
+          "label": "压角锚点",
+          "value": "右下小朱红方印"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "xuanpaper-right-colophon",
+        "name": "左画右题朱印压角法（推荐）",
+        "hint": "左侧完整展示工笔花鸟，右侧 48% 宣纸空域竖排节气长标题与导语，右下角朱红方印稳稳收住整屏重心。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先赏左侧工笔花鸟淡彩主景",
+            "x": 28.0,
+            "y": 48.0
+          },
+          {
+            "step": 2,
+            "label": "视线横移至右侧留白区主标题",
+            "x": 72.0,
+            "y": 30.0
+          },
+          {
+            "step": 3,
+            "label": "沿题跋下读至右下朱红方印收尾",
+            "x": 82.0,
+            "y": 78.0
+          }
+        ]
+      },
+      {
+        "id": "top-bottom-banner-split",
+        "name": "普通上下横幅割裂法",
+        "hint": "把花鸟裁成上半屏横图、下半屏硬塞居中黑体字块，破坏宣纸贯通气韵，朱印也无处安放变成多余贴纸。",
+        "order": [
+          {
+            "step": 1,
+            "label": "先看被上下裁扁的花鸟横条",
+            "x": 50.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "跳到下半屏居中堆叠的横排标题",
+            "x": 50.0,
+            "y": 58.0
+          },
+          {
+            "step": 3,
+            "label": "末尾扫读挤在底边的三项参数",
+            "x": 50.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
   },
-  {
-   "label": "工笔细线淡彩",
-   "text": "炭灰细墨线勾出枝干花瓣轮廓，填低饱和粉绿暖黄通透淡彩。"
-  },
-  {
-   "label": "角落朱红方印",
-   "text": "右下角单枚小朱红印章点醒整片浅暖米白底，形成冷暖主次。"
-  },
-  {
-   "label": "斜出花枝走势",
-   "text": "主枝从左下角斜伸向右上方收梢，顺应阅读动线不堵满画面。"
-  }
- ],
- "sourceKey": "P-2b-2/S110",
- "by": "ft-intake",
- "at": "2026-12-27T14:05:26"
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-2/S110"
 }

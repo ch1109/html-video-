@@ -1,76 +1,118 @@
 {
- "v": 1,
- "id": "S195",
- "interactive": {
-  "kind": "hover-focus",
-  "title": "桌面编舞：多窗口前后交接",
-  "guide": "悬停或键盘切换任务窗口，观察前后景交替；点击切至前景，点击受限窗触发错误态，按 Esc 恢复总览。",
-  "states": [
-   "idle",
-   "dragging",
-   "hover",
-   "dropped",
-   "cancelled",
-   "error"
+  "v": 1,
+  "id": "S195",
+  "enName": "Desktop Window Choreography",
+  "definition": "多个桌面应用窗口按工作流顺序轮流登台，退场窗口顺滑收折成底部胶囊标签，新窗口从对应标签升展铺开，核心任务文件始终锚定在视野中心。",
+  "fitLimit": "单页面极简移动端小工具演示，因为多窗口升降编舞依赖宽屏桌面隐喻与多任务并行语境。",
+  "whyItWorks": "多工具协同讲解最怕“硬切录屏”导致观众瞬间迷失在哪个软件里；让窗口从底部标签升起、用完再缩回原标签，同时把核心文件钉在中心作为不动参照物，大幅降低了跨窗口切换的空间记忆负担。",
+  "generalPromptZh": "以【多工具协同工作流】设计桌面编舞界面视觉画面。清爽柔和的桌面背景上，三个职责分明的【应用窗口组合】呈前后景深层次排布，底部整齐陈列对应的胶囊形态最小化标签；一个窗口正向上舒展成为前台焦点，另一窗口正顺滑缩向底部标签，而代表核心任务的【核心文件卡片】始终清晰稳居画面中央。窗口阴影轻盈通透、圆角统一、结构简洁明了，避免真实系统杂乱图标、密集小字与重叠穿帮。",
+  "generalMotionZh": "以 5.0 秒三窗轮换为例：0.0–1.2 秒窗口 A 在前台处理中央核心文件；1.2–1.75 秒窗口 A 缩成底部标签，同时 0.15 秒后窗口 B 从底部升展接管前台；1.75–3.2 秒窗口 B 完成核心动作；3.2–3.75 秒窗口 B 缩回标签、窗口 C 展开登台；全程中央核心文件卡片稳稳锚定不丢位。",
+  "generalPromptEn": "Clean desktop window choreography UI frame illustrating [MULTI_APP_WORKFLOW]. Set against a calm light desktop surface, three distinct [WORKSPACE_WINDOWS] arrange in layered depth above neatly aligned bottom pill tabs; one window expands smoothly into focus while another collapses gracefully back into its bottom tab, and the central [CORE_TASK_DOCUMENT] stays anchored in the middle of the frame. Soft realistic elevation shadows, consistent rounded corners, clear visual hierarchy; avoid cluttered OS icons, unreadable dense text, or visual clipping.",
+  "fitTasks": [
+    "跨应用协同办公与桌面操作系统工作流演示",
+    "AI 助手串联多工具完成复杂任务的流程宣传",
+    "产品发布会多窗口生产力场景切片",
+    "知识管理与文件流转效率教程开场"
   ],
-  "variant": "choreo",
-  "items": [
-   {
-    "id": "brief",
-    "label": "任务单窗口",
-    "tag": "起点",
-    "detail": "作为任务锚点始终露出标题条，其余窗口绕它前后错位。",
-    "disabled": false
-   },
-   {
-    "id": "draft",
-    "label": "文稿编辑窗",
-    "tag": "进行中",
-    "detail": "前移成为主舞台，参考素材窗同步退至半遮挡后排。",
-    "disabled": false
-   },
-   {
-    "id": "preview",
-    "label": "成片预览窗",
-    "tag": "核对",
-    "detail": "平滑滑入中央并略微放大，仍留出左上任务标题以防迷路。",
-    "disabled": false
-   },
-   {
-    "id": "archive",
-    "label": "归档保险箱",
-    "tag": "锁定",
-    "detail": "模拟只读归档窗口拦截编辑请求，按 Esc 可直接撤回。",
-    "disabled": true
-   }
-  ]
- },
- "templateMeta": {
-  "slots": [
-   {
-    "key": "fileName",
-    "label": "文件胶囊名",
-    "effect": "始终稳停在画面中央轴心的核心文件标签文字（最多 12 字）。",
-    "example": "提案.pdf"
-   },
-   {
-    "key": "paper",
-    "label": "桌面底色",
-    "effect": "整幅桌面背景底色（十六进制）。",
-    "example": "#EAEFF8"
-   }
+  "howToMake": [
+    "在浅色干净桌面上设置 3 个职能分明的应用窗口（各占画宽 55%–68%）与底部居中对齐的 3 枚对应胶囊标签。",
+    "将核心任务文件卡片（如“提案.pdf”）固定在画面中心偏上位置（约 x=50%, y=46%），层级保持在背景窗口之上或与当前窗口自然衔接。",
+    "设计单次切换时长 0.55 秒：0.0–0.35 秒旧窗口沿缩放+位移曲线收折回底部对应标签，0.15–0.55 秒新窗口从另一枚标签位置弹性展开至前台。",
+    "每个窗口在前台停留 1.0–1.4 秒展示关键动作（如拖拽、批注、发送），整套 3 窗轮换控制在 4.5–5.5 秒内完成。"
   ],
-  "locked": [
-   "固定 5.4 秒六态状态机（0.45s 切批注、2.0s 切交付、3.55s 字体缺失暂缓报错、4.35s 回退审阅）",
-   "三个应用窗口（审阅/批注/交付）的名称、配色、说明文案与底部标签位置固定",
-   "退场与进场重叠交接权重曲线以及中央文件胶囊锚定坐标不可改"
+  "commonPitfalls": [
+    "窗口切换时直接淡入淡出或凭空闪现：观众搞不清前一个窗口去哪了，工作流显得支离破碎。改为严格从底部对应标签位置做缩收与展开变形。",
+    "三个窗口长得几乎一模一样全都是密密麻麻文字：切换后看不出换了什么工具。改为用鲜明的结构版式和顶栏强调色区分各自职能。"
   ],
-  "deps": [
-   "DOM 与 Canvas 2D 渲染，依赖库内 S195 六态状态机 effect",
-   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  "coreTraits": [
+    {
+      "label": "核心文件全程锚定",
+      "text": "代表当前任务的核心文档或对象始终稳居画面中轴附近，不随窗口切换被挤出视野。"
+    },
+    {
+      "label": "标签与窗口双向变形",
+      "text": "前台窗口收起时精准缩回底部对应的胶囊标签，后台窗口则从自身标签位置展开升起，去向一目了然。"
+    },
+    {
+      "label": "进退场节奏重叠",
+      "text": "旧窗口缩回过半时新窗口即已启动展开，两者存在 0.15–0.2 秒交错，避免冷场白屏。"
+    },
+    {
+      "label": "窗口职责一眼区分",
+      "text": "每个窗口以不同布局结构与轻色调顶栏标识职能（如资料库、编辑器、沟通栏），无需细读即知用途。"
+    }
   ],
-  "outputNote": "固定 5.4 秒，共 2 个槽位已全部列出。文件胶囊名最多 12 字，三个窗口主题文案需改源码；适合展示同一文件跨应用交接，不适合超过三步的多窗口流程。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T12:46:25"
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "桌面编舞：多窗口前后交接",
+    "guide": "悬停或键盘切换任务窗口，观察前后景交替；点击切至前景，点击受限窗触发错误态，按 Esc 恢复总览。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "choreo",
+    "items": [
+      {
+        "id": "brief",
+        "label": "任务单窗口",
+        "tag": "起点",
+        "detail": "作为任务锚点始终露出标题条，其余窗口绕它前后错位。",
+        "disabled": false
+      },
+      {
+        "id": "draft",
+        "label": "文稿编辑窗",
+        "tag": "进行中",
+        "detail": "前移成为主舞台，参考素材窗同步退至半遮挡后排。",
+        "disabled": false
+      },
+      {
+        "id": "preview",
+        "label": "成片预览窗",
+        "tag": "核对",
+        "detail": "平滑滑入中央并略微放大，仍留出左上任务标题以防迷路。",
+        "disabled": false
+      },
+      {
+        "id": "archive",
+        "label": "归档保险箱",
+        "tag": "锁定",
+        "detail": "模拟只读归档窗口拦截编辑请求，按 Esc 可直接撤回。",
+        "disabled": true
+      }
+    ]
+  },
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "fileName",
+        "label": "文件胶囊名",
+        "effect": "始终稳停在画面中央轴心的核心文件标签文字（最多 12 字）。",
+        "example": "提案.pdf"
+      },
+      {
+        "key": "paper",
+        "label": "桌面底色",
+        "effect": "整幅桌面背景底色（十六进制）。",
+        "example": "#EAEFF8"
+      }
+    ],
+    "locked": [
+      "固定 5.4 秒六态状态机（0.45s 切批注、2.0s 切交付、3.55s 字体缺失暂缓报错、4.35s 回退审阅）",
+      "三个应用窗口（审阅/批注/交付）的名称、配色、说明文案与底部标签位置固定",
+      "退场与进场重叠交接权重曲线以及中央文件胶囊锚定坐标不可改"
+    ],
+    "deps": [
+      "DOM 与 Canvas 2D 渲染，依赖库内 S195 六态状态机 effect",
+      "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+    ],
+    "outputNote": "固定 5.4 秒，共 2 个槽位已全部列出。文件胶囊名最多 12 字，三个窗口主题文案需改源码；适合展示同一文件跨应用交接，不适合超过三步的多窗口流程。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S195"
 }

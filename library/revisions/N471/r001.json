@@ -1,0 +1,17 @@
+{
+  "id": "N471",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-drag-snap-2",
+  "patch": {
+    "name": "把收藏灵感拖入移动专题分组",
+    "summary": "按住灵感卡片拖进右侧专题夹即可磁吸归档；拖入不匹配分组会提示类型不符并回弹，按 Esc 取消本次归类。",
+    "lib": "M06",
+    "sub": "拖动",
+    "sourceKey": "Outsource-W4B/T11-drag-snap-2"
+  }
+}

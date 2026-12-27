@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S040",
- "definition": "在散布短纤维的牛皮纸底上，带不规则白芯毛边、投影与半透明胶带的厚纸片按各异倾角直接贴上拼成封面，并保持约每秒 6 格的低帧率定格错动。",
- "fitLimit": "不适合庄重严谨的商务发布或需要平稳阅读的大段文字；歪斜角度、毛边噪点和每秒六格的跳动会明显干扰长句阅读效率。",
- "whyItWorks": "每秒六格的定格小跳和略微歪斜的粘贴角度把幕后“一双剪贴的手”暴露给观众；物件每隔不到一秒啪地多出一块，自然勾住观众期待看最后拼成什么样。",
- "generalPromptZh": "俯拍定格手工撕纸拼贴封面风格，底面采用带短横纤维与粗糙颗粒的【底纸与彩纸配色】牛皮纸。所有图形元素均为厚卡纸或杂志碎纸手撕而成，边缘呈不规则毛边并露出白色纸芯，下方落有清晰的错位小投影。画面左侧或前景贴放【主视觉人像或物件】，右侧错落贴上两到三块歪斜彩纸条印出粗黑体【斜贴的粗体短标题词】，边角以【辅助胶带与剪纸装饰】斜贴固定。不要齐整直线剪边、不要横平竖直排布、不要平滑渐变滑入动画感。",
- "generalMotionZh": "按 3.0–4.5 秒定格拼贴节奏推进：0.0–0.8 秒背景主色纸块与主体剪纸已经贴好并按每秒 6 格低帧率微微错动；0.8–1.5 秒第一块短标题彩纸无过渡直接啪地贴上；1.5–2.0 秒第二块标题纸条直接出现，配一声撕纸或拍纸音；2.0–3.6 秒胶带与星形小贴片陆续补角，全部元素持续保持 6 fps 手工定格微抖；末尾一键撤走露出底纸。",
- "generalPromptEn": "Overhead stop-motion torn-paper collage cover styled in [KRAFT_AND_PAPER_PALETTE] over a textured kraft-paper backdrop flecked with short horizontal fibers and fine grain. Every visual element is hand-torn from thick colored paper with jagged ragged edges exposing white fibrous paper cores and casting crisp offset drop shadows onto the layer beneath. Place [CUTOUT_MAIN_SUBJECT] off-center, balanced by tilted bold sans-serif cutout strips reading [TILTED_TITLE_WORDS] and anchored at the corners with [TAPE_AND_DECOR_ACCENTS]. No straight razor-cut edges, no rigid horizontal grid alignment, and no silky smooth digital slide-in motion.",
- "fitTasks": [
-  "Vlog 开场封面与栏目片头包装",
-  "人物介绍卡与趣味访谈章节转场",
-  "旅行、美食、校园与手工探店视频",
-  "复古潮流杂志风的短标题视觉卡"
- ],
- "howToMake": [
-  "底面铺牛皮纸色（#D8C7A6）并叠短横纤维纹理与颗粒；彩纸片控制在红、黄、黑、深蓝等高辨识度拼色内。",
-  "每个纸片边缘都用多边形扰动做不规则手撕锯齿，并留一条 2–4 px 的白色撕纸芯边，再配右下硬边投影。",
-  "各块纸片和文字分别逆时针或顺时针旋转 3–6 度，贴上 2–3 段半透明美纹胶带补齐角落。",
-  "动画彻底关掉缓动滑入：每隔 0.5–0.8 秒直接切换显示下一块元素，同时整体按每秒 6 格小幅随机错位跳动。"
- ],
- "commonPitfalls": [
-  "让纸片带着平滑缓动从屏幕外飞进来，丢掉了手工定格胶片的脆劲。改为无过渡直接出现在目标位置。",
-  "纸块四条边笔直整齐得像普通矩形色块。改为沿边缘做锯齿手撕毛边并露出浅白纸芯。",
-  "所有纸块和标题都横平竖直对齐网格，像呆板的网页卡片。改为分别微倾 3–6 度制造错落随意感。",
-  "低帧率错动幅度忽大忽小乱跳出画面。改为把每帧随机偏移限制在极小角度和几像素内，保持克制抖动。"
- ],
- "coreTraits": [
-  {
-   "label": "手撕白芯毛边",
-   "text": "所有彩纸和剪影边缘均为不规则锯齿手撕边，露出浅白纸芯并带清晰小投影。"
-  },
-  {
-   "label": "歪斜错落贴拼",
-   "text": "主视觉、粗体短词纸条与半透明胶带各自朝不同方向微倾，填补边角空间。"
-  },
-  {
-   "label": "直接贴上现身",
-   "text": "新元素按节奏无过渡直接啪地出现，不用平滑滑入或淡入淡出过渡。"
-  },
-  {
-   "label": "六格定格微抖",
-   "text": "整组纸片贴好后按约每秒 6 格的低帧率做小幅位置与角度错动，自带手作感。"
-  }
- ],
- "sourceKey": "P-2a/S040",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "v": 1,
+  "id": "S040",
+  "enName": "Stop-Motion Collage",
+  "definition": "在散布短纤维的牛皮纸底上，带不规则白芯毛边、投影与半透明胶带的厚纸片按各异倾角直接贴上拼成封面，并保持约每秒 6 格的低帧率定格错动。",
+  "fitLimit": "不适合庄重严谨的商务发布或需要平稳阅读的大段文字；歪斜角度、毛边噪点和每秒六格的跳动会明显干扰长句阅读效率。",
+  "whyItWorks": "每秒六格的定格小跳和略微歪斜的粘贴角度把幕后“一双剪贴的手”暴露给观众；物件每隔不到一秒啪地多出一块，自然勾住观众期待看最后拼成什么样。",
+  "generalPromptZh": "俯拍定格手工撕纸拼贴封面风格，底面采用带短横纤维与粗糙颗粒的【底纸与彩纸配色】牛皮纸。所有图形元素均为厚卡纸或杂志碎纸手撕而成，边缘呈不规则毛边并露出白色纸芯，下方落有清晰的错位小投影。画面左侧或前景贴放【主视觉人像或物件】，右侧错落贴上两到三块歪斜彩纸条印出粗黑体【斜贴的粗体短标题词】，边角以【辅助胶带与剪纸装饰】斜贴固定。不要齐整直线剪边、不要横平竖直排布、不要平滑渐变滑入动画感。",
+  "generalMotionZh": "按 3.0–4.5 秒定格拼贴节奏推进：0.0–0.8 秒背景主色纸块与主体剪纸已经贴好并按每秒 6 格低帧率微微错动；0.8–1.5 秒第一块短标题彩纸无过渡直接啪地贴上；1.5–2.0 秒第二块标题纸条直接出现，配一声撕纸或拍纸音；2.0–3.6 秒胶带与星形小贴片陆续补角，全部元素持续保持 6 fps 手工定格微抖；末尾一键撤走露出底纸。",
+  "generalPromptEn": "Overhead stop-motion torn-paper collage cover styled in [KRAFT_AND_PAPER_PALETTE] over a textured kraft-paper backdrop flecked with short horizontal fibers and fine grain. Every visual element is hand-torn from thick colored paper with jagged ragged edges exposing white fibrous paper cores and casting crisp offset drop shadows onto the layer beneath. Place [CUTOUT_MAIN_SUBJECT] off-center, balanced by tilted bold sans-serif cutout strips reading [TILTED_TITLE_WORDS] and anchored at the corners with [TAPE_AND_DECOR_ACCENTS]. No straight razor-cut edges, no rigid horizontal grid alignment, and no silky smooth digital slide-in motion.",
+  "fitTasks": [
+    "Vlog 开场封面与栏目片头包装",
+    "人物介绍卡与趣味访谈章节转场",
+    "旅行、美食、校园与手工探店视频",
+    "复古潮流杂志风的短标题视觉卡"
+  ],
+  "howToMake": [
+    "底面铺牛皮纸色（#D8C7A6）并叠短横纤维纹理与颗粒；彩纸片控制在红、黄、黑、深蓝等高辨识度拼色内。",
+    "每个纸片边缘都用多边形扰动做不规则手撕锯齿，并留一条 2–4 px 的白色撕纸芯边，再配右下硬边投影。",
+    "各块纸片和文字分别逆时针或顺时针旋转 3–6 度，贴上 2–3 段半透明美纹胶带补齐角落。",
+    "动画彻底关掉缓动滑入：每隔 0.5–0.8 秒直接切换显示下一块元素，同时整体按每秒 6 格小幅随机错位跳动。"
+  ],
+  "commonPitfalls": [
+    "让纸片带着平滑缓动从屏幕外飞进来，丢掉了手工定格胶片的脆劲。改为无过渡直接出现在目标位置。",
+    "纸块四条边笔直整齐得像普通矩形色块。改为沿边缘做锯齿手撕毛边并露出浅白纸芯。",
+    "所有纸块和标题都横平竖直对齐网格，像呆板的网页卡片。改为分别微倾 3–6 度制造错落随意感。",
+    "低帧率错动幅度忽大忽小乱跳出画面。改为把每帧随机偏移限制在极小角度和几像素内，保持克制抖动。"
+  ],
+  "coreTraits": [
+    {
+      "label": "手撕白芯毛边",
+      "text": "所有彩纸和剪影边缘均为不规则锯齿手撕边，露出浅白纸芯并带清晰小投影。"
+    },
+    {
+      "label": "歪斜错落贴拼",
+      "text": "主视觉、粗体短词纸条与半透明胶带各自朝不同方向微倾，填补边角空间。"
+    },
+    {
+      "label": "直接贴上现身",
+      "text": "新元素按节奏无过渡直接啪地出现，不用平滑滑入或淡入淡出过渡。"
+    },
+    {
+      "label": "六格定格微抖",
+      "text": "整组纸片贴好后按约每秒 6 格的低帧率做小幅位置与角度错动，自带手作感。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S040"
 }

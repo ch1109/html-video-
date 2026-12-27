@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "id": "N480",
+  "definition": "左右拖动竖线滑块或点击下方检查点核对曝光、肤色与高光滚落差异；点击锁定母带节点演示只读提示，按 Esc 回中位。",
+  "interactive": {
+    "kind": "compare-wipe",
+    "title": "灰片 Log 原素材与调色定稿卷帘对比",
+    "guide": "左右拖动竖线滑块或点击下方检查点核对曝光、肤色与高光滚落差异；点击锁定母带节点演示只读提示，按 Esc 回中位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "beforeLabel": "Log 灰片原素材",
+    "afterLabel": "Rec.709 调色定稿",
+    "stops": [
+      {
+        "id": "skin-tone",
+        "label": "人物肤色还原",
+        "at": 24.0,
+        "before": "整体发灰偏青，面部明暗层次平淡。",
+        "after": "拉回自然暖肤色，脸颊高光过渡柔和。",
+        "locked": false
+      },
+      {
+        "id": "window-hl",
+        "label": "窗外高光滚落",
+        "at": 58.0,
+        "before": "窗框外高光细节尚在但反差偏软。",
+        "after": "压实窗框边缘并保住云层层次不死白。",
+        "locked": false
+      },
+      {
+        "id": "shadow-floor",
+        "label": "暗部黑位扎实度",
+        "at": 82.0,
+        "before": "暗部发雾泛灰，暗角缺少层次。",
+        "after": "压实黑位同时保留深色衣物纹理细节。",
+        "locked": false
+      },
+      {
+        "id": "raw-master",
+        "label": "12bit RAW 归档层",
+        "at": 96.0,
+        "before": "只读母带受写保护，禁止在对比页直接改动。",
+        "after": "请返回主工程解锁后再导出无损母版。",
+        "locked": true
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T18:53:20",
+  "sourceKey": "Outsource-W4B/T11-compare-wipe-1"
+}

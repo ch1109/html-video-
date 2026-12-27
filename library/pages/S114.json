@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S114",
+  "enName": "Dandelion Seeds Drift",
+  "definition": "温暖落日余晖前，一株饱满蒲公英随微风轻弯，迎风右侧绒毛率先松动飞离，随后整团带伞絮的种子分道扬镳飘向右上远空，只留微空花托。",
+  "fitLimit": "强调坚固稳定、不可动摇或严密工业结构的建筑与硬核科技广告，因为蒲公英飘散自带离别、轻盈与易逝的心理暗示。",
+  "whyItWorks": "蒲公英由完整圆球一点点吹散成漫天独立伞絮，再留下微弯的空花托，把“相聚—出发—各自奔赴远方”的叙事完整演完，落日暖金逆光又把淡淡伤感托成温柔希望，极易触发情感共鸣。",
+  "generalPromptZh": "以【告别或启程主题】创作落日蒲公英飘散抒情视觉画面。温暖柔和的【落日暮色天空】背景前，画面左下偏中立着一株随风微弯的【蒲公英主体】，右侧绒毛已率先脱离花头，数十颗形态轻盈、带有细腻羽状伞絮的【蒲公英种子】在逆光金边勾勒下正分出柔和弧线飞向右上方远空，原本饱满的花托逐渐空出。整体光影温润诗意、空气通透，避免密集乱飞噪点、生硬直线轨迹与刺眼高饱和色。",
+  "generalMotionZh": "以 4.5 秒飘散为例：0.0–0.8 秒花茎迎风轻弯 10°，最右侧数颗绒毛率先离枝；0.8–3.5 秒整团伞絮分批卷起，各自沿着带轻微起伏的柔和弧线飞向右上方远空；3.5–4.5 秒渐空的花托微弹稳住，远空仅余零星伞絮渐行渐远。",
+  "generalPromptEn": "Poetic sunset dandelion seed drift visual for [FAREWELL_OR_JOURNEY_THEME]. Set against a warm glowing [SUNSET_SKY_BACKDROP], a gently leaning [DANDELION_STEM] stands in the lower left as its right-side fluff detaches first; dozens of delicate backlit [DANDELION_SEEDS] with fine feathery parachutes float along varied graceful arcs toward the upper-right sky, leaving the flower receptacle progressively bare. Soft golden rim light, airy peaceful mood; avoid rigid straight-line bursts, shapeless white dots, or harsh saturation.",
+  "fitTasks": [
+    "毕业季告别、成长纪念与致敬青春短片",
+    "旅行启程、搬家与人生新阶段抒情转场",
+    "保险、公益与生态环保品牌温情宣传片",
+    "独立民谣音乐视觉与文艺散文片尾"
+  ],
+  "howToMake": [
+    "铺设暖橙金至淡暮紫的落日天空渐变背景，将蒲公英花茎置于画面左下偏中（x=28%–35%），花球直径占画高 22%–28%。",
+    "0.0–0.8 秒花茎在柔和微风下向右弯折 8°–12%，花球最右侧 4–6 颗绒毛率先脱离。",
+    "0.8–3.2 秒以 0.1–0.2 秒的错落延迟释放其余 35–50 颗带伞絮种子，沿 25°–40° 仰角向右上方飘飞，同时叠加微弱正弦上下起伏与 15°–35° 轻柔自转。",
+    "种子飞出后在原位露出半秃至全空的花托轮廓，花茎轻弹回直约 5°，保留 0.8 秒余韵。"
+  ],
+  "commonPitfalls": [
+    "所有种子像炮弹一样同一帧朝一条直线齐飞出去：毫无微风轻盈感。改为分批从迎风侧剥离，并给每颗种子加入差异化的飘速与高度起伏。",
+    "把种子画成光秃秃的小白点看不出伞絮：像雪花或头皮屑。改为清晰刻画种子小核、细短茎与放射状半透明白伞絮。"
+  ],
+  "coreTraits": [
+    {
+      "label": "迎风侧率先剥离",
+      "text": "种子并非整球瞬间炸开，而是先从受风一侧松动几颗，再成批随风卷离，符合真实力学。"
+    },
+    {
+      "label": "完整伞絮轻盈形态",
+      "text": "每颗飞离的种子都清晰保留细茎与羽状白伞絮，在逆光落日下边缘泛出温暖金边。"
+    },
+    {
+      "label": "同向而行各自弧线",
+      "text": "整团伞絮大方向一致飞往右上远空，但每颗受乱流影响走出略有高低的独立飘弧。"
+    },
+    {
+      "label": "花托渐空留白收尾",
+      "text": "种子散尽后，原本饱满的球形花头露出干净花托，以“空”完成告别与放手的情绪闭环。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S114"
+}

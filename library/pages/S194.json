@@ -1,76 +1,118 @@
 {
- "v": 1,
- "id": "S194",
- "interactive": {
-  "kind": "hover-focus",
-  "title": "弹性工具坞：弧线让位与吸附",
-  "guide": "划过侧栏工具感受弧线推开让位；点击选中吸附内容区，点击冻结工具触发错误态，按 Esc 复位。",
-  "states": [
-   "idle",
-   "dragging",
-   "hover",
-   "dropped",
-   "cancelled",
-   "error"
+  "v": 1,
+  "id": "S194",
+  "enName": "Elastic Curved Tool Dock",
+  "definition": "侧边一列彩色工具图标连成柔和弧线，光标扫过时靠近焦点的图标平滑放大并向内容区探出，相邻图标随之递减鼓起，右侧主页面同步切换主题回应。",
+  "fitLimit": "超过 15 个密集表单项或严肃财务后台导航，因为弹性放大与位移会打乱高频盲打定位并占据过多横向空间。",
+  "whyItWorks": "钟形放大曲线结合向内容区探出的空间位移，把物理世界里“手指拨动琴键”的触觉弹性带进数字界面；右侧主画布的即时变色反馈形成了完整的“拨动—响应”闭环，让观众直观感受到工具切换的跟手与愉悦。",
+  "generalPromptZh": "以【创意应用或效率工具】设计弹性工具坞交互界面画面。画面左侧纵向排列 7 枚色彩明快、辨识度清晰的【工具图标列】，呈柔和弧线过渡；当前被选中的【焦点工具图标】明显放大并向右侧内容区轻巧探出，紧邻的上下图标按幅度递减微微鼓起形成弹性波浪。画面右侧宽敞的【主内容工作区】同步切换为与该工具呼应的清爽强调色调与模块状态。界面干净现代、留白充足，避免图标拥挤重叠、刺眼发光与杂乱水印。",
+  "generalMotionZh": "以 4.0 秒演示为例：0.0–0.6 秒焦点停在第 2 枚图标，右侧画布呈对应主题色；0.6–2.0 秒焦点平滑沿纵轴向下滑过第 3、4、5 枚图标，图标列呈连续波浪状起伏放大并向右侧探出，右侧工作区随之流畅换色更新；2.0–3.2 秒停定展示最终选中工具页面；3.2–4.0 秒回弹微收。",
+  "generalPromptEn": "Modern interactive UI showcase of an elastic curved tool dock for [CREATIVE_APP_THEME]. Along the left edge, seven distinct colorful [TOOL_ICON_SET] align vertically in a subtle arc; the active [FOCUSED_TOOL_ICON] scales up prominently and juts slightly toward the content area while neighboring icons bulge smoothly in decreasing wave steps. On the right, the spacious [MAIN_WORKSPACE_CANVAS] shifts its accent palette and active panel state in real time to match the chosen tool. Crisp clean layout with generous whitespace; avoid overlapping icons, harsh neon glow, or cluttered badges.",
+  "fitTasks": [
+    "创意设计工具、修图与剪辑软件多工具栏展示",
+    "产品交互设计规范与微动效组件库宣传",
+    "多模式切换类 App 或桌面效率应用介绍",
+    "科技产品官网交互亮点切片视频"
   ],
-  "variant": "dock",
-  "items": [
-   {
-    "id": "select",
-    "label": "选择箭头",
-    "tag": "常用",
-    "detail": "主工具放大贴近画布边缘，上下邻项沿柔顺弧线轻微让开。",
-    "disabled": false
-   },
-   {
-    "id": "brush",
-    "label": "手绘笔刷",
-    "tag": "绘制",
-    "detail": "选中时弹出笔径小标签并稳稳吸附到左侧工作边缘。",
-    "disabled": false
-   },
-   {
-    "id": "crop",
-    "label": "裁切框选",
-    "tag": "构图",
-    "detail": "激活时邻近按钮对称回弹拉开间距，避免误触旁边图标。",
-    "disabled": false
-   },
-   {
-    "id": "plugin",
-    "label": "插件插槽",
-    "tag": "未安装",
-    "detail": "点击未加载插件触发缺失提示，保持原工具坞秩序不乱。",
-    "disabled": true
-   }
-  ]
- },
- "templateMeta": {
-  "slots": [
-   {
-    "key": "brand",
-    "label": "工作区标题",
-    "effect": "工作区顶部显示的标题文字（最多 10 字）。",
-    "example": "弹性工具坞"
-   },
-   {
-    "key": "paper",
-    "label": "底色",
-    "effect": "整幅画布背景底色（十六进制）。",
-    "example": "#F2F4F7"
-   }
+  "howToMake": [
+    "在画面左侧 8%–14% 区域纵向排布 6–8 个色彩区分清晰的圆形或圆角方形工具图标，默认直径占画高 6%–7%。",
+    "编写或设定钟形缩放函数：焦点图标放大至 145% 并右移 18px，紧邻上下 1 格放大至 120% 右移 8px，第 2 格放大至 108% 右移 3px，其余保持 100%。",
+    "为图标位置与缩放施加轻度弹簧阻尼（如刚度 260、阻尼 22），让焦点上下滑动时整排图标形成顺滑波浪。",
+    "将右侧占画宽 78% 的主工作区底色或顶部主题条与当前图标颜色绑定，切换过渡控制在 0.25–0.35 秒内完成。"
   ],
-  "locked": [
-   "固定 5.4 秒六态状态机（0.35s 感应、1.0s 连续滑过、2.55s 停靠导出、3.15s 插件锁定报错、4.0s 复位）",
-   "左侧 7 枚彩色工具项（画笔/裁切/调色/字幕/音轨/导出/插件）名称、顺序与各自配色固定",
-   "靠近光标的高斯弧线连续放大与向右凸出几何参数固定"
+  "commonPitfalls": [
+    "只放大当前图标而周围图标纹丝不动：失去弹性波浪感，且大图标会直接遮挡上下相邻图标。改为按距离衰减联动邻近项并同步微调上下间距。",
+    "左侧工具坞动得很花哨但右侧页面毫无变化：像脱离业务的空壳动效。改为每次停靠都触发右侧画布色调或核心控件的同步切换。"
   ],
-  "deps": [
-   "DOM 与 Canvas 2D 渲染，依赖库内 S194 六态状态机 effect",
-   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  "coreTraits": [
+    {
+      "label": "连续波浪缩放曲线",
+      "text": "工具图标大小随距离焦点远近呈钟形曲线平滑变化，选中项最大，相邻两项次之，绝不生硬跳变。"
+    },
+    {
+      "label": "选中项探向内容区",
+      "text": "当前激活图标不仅放大 135%–155%，还会向右侧内容区水平探出 12–20px，形成清晰指向。"
+    },
+    {
+      "label": "邻近项弹性联动",
+      "text": "上下相邻图标受弹簧阻尼带动同步微扩与位移，整条工具坞像富有弹性的有机缎带。"
+    },
+    {
+      "label": "主内容区实时回应",
+      "text": "每切换一个工具，右侧画布的强调色、网格或面板状态立即同步更新，证明导航真实有效。"
+    }
   ],
-  "outputNote": "固定 5.4 秒，共 2 个槽位已全部列出。标题最多 10 字，当前不支持在调参面板增减工具或改写七枚工具名称；适合交互工具栏切换演示，不适合复杂嵌套菜单。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T12:46:25"
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "弹性工具坞：弧线让位与吸附",
+    "guide": "划过侧栏工具感受弧线推开让位；点击选中吸附内容区，点击冻结工具触发错误态，按 Esc 复位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "dock",
+    "items": [
+      {
+        "id": "select",
+        "label": "选择箭头",
+        "tag": "常用",
+        "detail": "主工具放大贴近画布边缘，上下邻项沿柔顺弧线轻微让开。",
+        "disabled": false
+      },
+      {
+        "id": "brush",
+        "label": "手绘笔刷",
+        "tag": "绘制",
+        "detail": "选中时弹出笔径小标签并稳稳吸附到左侧工作边缘。",
+        "disabled": false
+      },
+      {
+        "id": "crop",
+        "label": "裁切框选",
+        "tag": "构图",
+        "detail": "激活时邻近按钮对称回弹拉开间距，避免误触旁边图标。",
+        "disabled": false
+      },
+      {
+        "id": "plugin",
+        "label": "插件插槽",
+        "tag": "未安装",
+        "detail": "点击未加载插件触发缺失提示，保持原工具坞秩序不乱。",
+        "disabled": true
+      }
+    ]
+  },
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "brand",
+        "label": "工作区标题",
+        "effect": "工作区顶部显示的标题文字（最多 10 字）。",
+        "example": "弹性工具坞"
+      },
+      {
+        "key": "paper",
+        "label": "底色",
+        "effect": "整幅画布背景底色（十六进制）。",
+        "example": "#F2F4F7"
+      }
+    ],
+    "locked": [
+      "固定 5.4 秒六态状态机（0.35s 感应、1.0s 连续滑过、2.55s 停靠导出、3.15s 插件锁定报错、4.0s 复位）",
+      "左侧 7 枚彩色工具项（画笔/裁切/调色/字幕/音轨/导出/插件）名称、顺序与各自配色固定",
+      "靠近光标的高斯弧线连续放大与向右凸出几何参数固定"
+    ],
+    "deps": [
+      "DOM 与 Canvas 2D 渲染，依赖库内 S194 六态状态机 effect",
+      "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+    ],
+    "outputNote": "固定 5.4 秒，共 2 个槽位已全部列出。标题最多 10 字，当前不支持在调参面板增减工具或改写七枚工具名称；适合交互工具栏切换演示，不适合复杂嵌套菜单。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S194"
 }

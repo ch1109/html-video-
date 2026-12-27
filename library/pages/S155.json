@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S155",
+  "enName": "Pastel Kinetic Contraption",
+  "definition": "明度统一的浅粉蓝空间里，薰衣草紫台座上同时运转着粉色转轮、三根接力弹起小球的升降柱与上下套圈的亮黄圆环，多套马卡龙几何机构相互触发、同步闭合循环。",
+  "fitLimit": "严肃医疗科普、暗黑电竞或沉重历史题材，因为马卡龙粉彩与游乐场般的玩具几何机械自带甜美梦幻的轻设计基调。",
+  "whyItWorks": "把多套精密几何机构放进柔和马卡龙粉彩棚拍空间，既满足了人类对机械因果咬合的理性好奇，又用低压力高明度糖果色消解了工业机械的冰冷感，成为极易让人反复多看几遍的治愈循环。",
+  "generalPromptZh": "以【创意品牌或轻生活美学主题】创作马卡龙几何装置 3D 视觉画面。清新柔和的浅粉蓝无缝空间里，一座圆角磨砂薰衣草紫台座呈微斜等距视角居中呈现，台座上精巧排列着【马卡龙多组几何机构】——粉色转轮、三根正接力弹起小球的升降柱与沿立柱上下套圈的亮黄圆环协同运转，各机构接触精准。全场采用统一高明度马卡龙粉彩磨砂陶瓷质感，棚拍柔光干净柔和，避免深黑硬影、刺眼荧光色与杂乱文字。",
+  "generalMotionZh": "以 4.0 秒精密同步循环为例：粉色转轮匀速转动、三根升降柱错拍顶起小球流畅传接、亮黄圆环沿立柱优雅上下套圈，三组机构节奏严丝合缝并在 4.0 秒同时回到初始位置无缝闭合。",
+  "generalPromptEn": "Isometric 3D pastel kinetic contraption for [PASTEL_CONTRAPTION_THEME]. On a rounded matte lavender-purple plinth inside a soft pastel powder-blue studio, multiple matte ceramic [PASTEL_GEOMETRIC_MECHANISMS] operate in playful harmony: a pink turning wheel, three staggered lifting pistons bouncing small spheres cleanly across, and a sunny yellow ring sliding up and down a post. Unified high-key macaron pastel palette with soft studio ambient occlusion; avoid harsh black shadows, neon glare, or cluttered backgrounds.",
+  "fitTasks": [
+    "创意品牌官网动态背景与设计工作室作品集",
+    "甜品、美妆、潮玩与轻生活方式品牌概念片头",
+    "多模块协同运转或系统生态趣味可视化短片",
+    "治愈系 3D 强迫症循环与展览互动大屏"
+  ],
+  "howToMake": [
+    "搭建浅粉蓝（#D9ECFF）柔光棚拍空间，中央斜 35° 等距视角放置一块圆角哑光薰衣草紫（#C8B6FF）几何台座，统一所有几何体粗糙度在 0.35–0.5 呈柔和磨砂陶瓷质感。",
+    "在台座上紧凑布局 3 组联动机构：左侧粉色转轮（每 2.0 秒转一周）、中段三根错相升降柱把白球依次顶起弹跳传接、右侧亮黄圆环沿立柱上下套圈（周期 2.0 秒）。",
+    "严格把所有子机构循环周期设为 4.0 秒的整数约数（1.0s / 2.0s / 4.0s），精准校准升降柱与小球的接触帧确保零穿模。",
+    "使用大面积柔和棚拍三点光与轻微环境遮蔽（AO），投出干净浅紫灰软影。"
+  ],
+  "commonPitfalls": [
+    "各组件各自乱转完全没有接触关系：像把几个毫不相干的几何体硬塞在一张桌子上。改为设计明确的顶球、拨轮或套柱交互接触点。",
+    "配色明度高低失衡（例如混入纯黑或刺眼荧光绿）：破坏马卡龙甜美秩序。改为全场景锁定同一高明度粉彩色域，阴影也保持柔彩不发黑。"
+  ],
+  "coreTraits": [
+    {
+      "label": "高明度粉彩统一色阶",
+      "text": "浅粉蓝、柔紫、樱粉与奶油黄保持同一柔和马卡龙明度，画面清甜轻盈绝不刺眼。"
+    },
+    {
+      "label": "多套几何机构并排运转",
+      "text": "同一台座上同时容纳旋转轮、往复升降柱与上下套环三组以上独立几何机械，细节丰富耐看。"
+    },
+    {
+      "label": "机构间真实因果接触",
+      "text": "升降柱顶起小球、转轮拨动节拍、黄环精准穿过立柱，每个动作都有清晰物理触碰而非各演各的。"
+    },
+    {
+      "label": "所有机构同步完美闭合",
+      "text": "三套机构的周期互成整数倍关系，在同一终点帧齐刷刷回到初态实现丝滑永动循环。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S155"
+}

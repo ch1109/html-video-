@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S146",
+  "enName": "Jelly Soft-Body Bounce",
+  "definition": "暖黄明快空间中，红、绿、橙三枚半透明果冻软体错开节奏此起彼伏地弹跳，每次落地迅速压扁变宽，随后带着逐次衰减的弹性余颤回弹复原。",
+  "fitLimit": "需要传递厚重工业金属感或冷峻金融权威的宣传片，因为摇晃果冻软体天生带有顽皮柔软的玩具属性。",
+  "whyItWorks": "体积守恒的压扁鼓宽和回正后的几下细碎余颤，直接模拟了人类手指戳中真实果冻时的触觉记忆；加上晶莹半透明高光和错拍弹跳，能迅速带来愉悦的视觉解压爽感。",
+  "generalPromptZh": "以【甜品、护肤或解压主题】创作果冻软体弹跳 3D 视觉画面。温暖明快的浅黄无缝棚拍空间中，红、绿、橙三枚造型圆润的半透明【果冻软体几何块】正错开节奏此起彼伏地弹性跳跃，其中一枚恰在落地瞬间明显压扁鼓宽，另一枚凌空拉伸；表面晶莹湿润，透出柔和次表面透光与清脆白亮高光，地面映出淡淡彩色透影。触感 Q 弹诱人、色彩明快干净，避免不透明硬塑料、暗沉灰调与杂乱背景。",
+  "generalMotionZh": "以 4.0 秒无缝循环为例：三枚半透明软体按 0.5 秒相位差错落弹跳，落地瞬间迅速压扁变宽、随后弹性回正并伴随 3–4 次衰减 Q 弹余颤，起跳时轻微拉长，循环衔接丝滑。",
+  "generalPromptEn": "Playful 3D translucent jelly soft-body bounce scene for [JELLY_BOUNCE_THEME]. In a bright warm-yellow seamless studio, red, green, and orange rounded translucent [JELLY_SOFT_SHAPES] bounce out of phase: one squashes wide upon impact while another stretches mid-air, showing juicy subsurface translucency, crisp glossy highlights, and tinted soft shadows on the floor. Vibrant tactile squishiness; avoid opaque hard plastic, muddy shadows, or background clutter.",
+  "fitTasks": [
+    "解压循环短视频与 ASMR 视觉放松背景",
+    "果冻、软糖、饮品与甜品品牌趣味广告",
+    "护肤品 Q 弹补水质感概念演示片段",
+    "轻快设计作品集与童趣产品加载过渡页"
+  ],
+  "howToMake": [
+    "在柔和暖黄（#FFE79E）无缝摄影棚地板上错落摆放 3 枚造型不同的软体（红方体、绿圆球、橙圆角柱），材质开启次表面散射（透光率 0.45–0.6）与低粗糙度（0.08–0.15）。",
+    "为每个软体设定 1.8–2.2 秒的弹跳周期，相邻物体相位错开 0.5 秒；落地帧压扁比例设为 Y=0.68、XZ=1.22，起跳拉伸设为 Y=1.22、XZ=0.9。",
+    "在回弹归位后叠加阻尼正弦余颤（频率 6–8Hz，衰减时长 0.45 秒），让顶面像布丁一样轻抖三四下才停稳。",
+    "用顶部柔和面光打出清脆弧形高光，地面保留淡淡彩色透射柔影强化半透明真实感。"
+  ],
+  "commonPitfalls": [
+    "压扁时只压矮高度却不加宽左右：看起来像物体被剪掉了一截，失去软体肉感。改为严格按体积守恒在压低 Y 轴时同步拉宽 X/Z 轴。",
+    "落地回正瞬间彻底静止毫无余颤：像硬橡皮块毫无果冻 Q 弹感。改为务必加上 3–4 次递减阻尼晃动。"
+  ],
+  "coreTraits": [
+    {
+      "label": "落地压扁体积守恒",
+      "text": "软块触地瞬间纵向压低 25%–35% 并同步向两侧鼓宽，严格遵循软体体积守恒力学。"
+    },
+    {
+      "label": "逐次衰减弹性余颤",
+      "text": "弹起回正后不立刻死停，而是伴随 3–4 次幅度越来越小的 Q 弹高频晃动才彻底稳住。"
+    },
+    {
+      "label": "半透明果冻通透高光",
+      "text": "表面呈湿润透光胶质，内部透出柔和次表面暖光，顶部边缘带清脆白亮高光。"
+    },
+    {
+      "label": "多体错拍起伏交错",
+      "text": "红块、绿球、橙块按错开 0.4–0.6 秒的相位依次起跳落地，避免全员齐跳显呆板。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S146"
+}

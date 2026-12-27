@@ -1,0 +1,17 @@
+{
+  "id": "N474",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-27T18:53:20",
+  "by": "agent",
+  "basis": "ai",
+  "note": "W4B T11 交互沙盒补厚：T11-skeleton-load-1",
+  "patch": {
+    "name": "工作台工程面板骨架占位",
+    "summary": "切换「正常加载」与「弱网失败重试」观察各功能区灰块如何在不跳版的前提下原位填充，按 Esc 回到初始骨架态。",
+    "lib": "M06",
+    "sub": "异步",
+    "sourceKey": "Outsource-W4B/T11-skeleton-load-1"
+  }
+}

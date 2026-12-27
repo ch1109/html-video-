@@ -1,82 +1,124 @@
 {
- "v": 1,
- "id": "S227",
- "interactive": {
-  "kind": "hover-focus",
-  "title": "会呼吸的图标：轮廓表达状态",
-  "guide": "悬停预览不同反馈姿态，点击锁定当前状态；点击失败项模拟重试提示，按 Esc 回到待机呼吸。",
-  "states": [
-   "idle",
-   "dragging",
-   "hover",
-   "dropped",
-   "cancelled",
-   "error"
+  "v": 1,
+  "id": "S227",
+  "enName": "Breathing Status Icons",
+  "definition": "一组共享圆形骨架的极简状态图标先以呼吸感同步旋转等待，随后按结果分化形态：成功项平滑变形为对勾，异常项轻抖数下化作带箭头的重试图标。",
+  "fitLimit": "需要宏大叙事或情绪渲染的电影预告与文旅宣传片，因为极简矢量状态图标本质属于功能性界面组件。",
+  "whyItWorks": "异步操作里用户最怕“卡死没反应”和“报错冷冰冰”。让三种状态共享同一圆形骨架，用呼吸感圆弧安抚等待、用轻抖与回旋箭头直观提示可重试，把冰冷的系统状态码翻译成了有生命力的肢体语言。",
+  "generalPromptZh": "以【产品反馈或设计系统】展示会呼吸的状态图标界面画面。极简浅灰白背景中，横向等距排布三枚尺寸与圆头描边粗细完全一致的【主色调】圆形状态图标，共享同一圆形骨架：左侧为带呼吸弧长变化的加载等待圆环，中央已流畅变形为闭合圆环与清晰对勾，右侧微带提示感化作带回旋箭头的重试图标；每枚图标正下方配简洁工整的【状态说明短词】。画面极度干净克制、几何精准，避免渐变阴影、多余边框卡片与杂乱背景。",
+  "generalMotionZh": "以 4.0 秒状态演进为例：0.0–1.4 秒三枚圆形图标同步以弧长伸缩的呼吸节奏旋转等待；1.4–2.1 秒中央图标圆环闭合绘出对勾轻弹确认，右侧图标水平轻抖三次后变形为重试箭头，下方状态词同步淡换；2.1–4.0 秒左侧继续呼吸等待，中右两态稳稳定格对照。",
+  "generalPromptEn": "Minimalist UI micro-interaction showcase of breathing status icons for [PRODUCT_OR_DESIGN_SYSTEM]. Centered horizontally on a clean off-white canvas sit three identically sized circular rounded-stroke icons in [PRIMARY_ICON_COLOR] sharing the same geometric skeleton: left shows an actively breathing loading arc, center has morphed cleanly into a completed checkmark ring, and right displays a subtle retry circular arrow after a gentle alert shake, each paired underneath with a concise [STATUS_LABEL]. Crisp flat vector precision; avoid heavy drop shadows, boxed cards, or visual clutter.",
+  "fitTasks": [
+    "App 与 Web 产品微交互状态反馈展示",
+    "设计系统（Design System）图标规范宣传片",
+    "支付、上传与同步类工具的可靠性演示",
+    "UI 动效作品集组件状态机切片"
   ],
-  "variant": "breathe",
-  "items": [
-   {
-    "id": "idle-pulse",
-    "label": "等待处理",
-    "tag": "呼吸",
-    "detail": "单色线框按慢节奏微微扩缩，提示后台仍在安静运行。",
-    "disabled": false
-   },
-   {
-    "id": "sync-ring",
-    "label": "正在同步",
-    "tag": "进度",
-    "detail": "轮廓转为轻快闭合环动，节奏匀称但不抢走正文注意力。",
-    "disabled": false
-   },
-   {
-    "id": "done-check",
-    "label": "完成确认",
-    "tag": "成功",
-    "detail": "线条收紧折成干净对勾并定住，明确告知已保存完成。",
-    "disabled": false
-   },
-   {
-    "id": "retry-warn",
-    "label": "网络中断",
-    "tag": "需重试",
-    "detail": "点击触发错误警示态与抖动提示，引导点击重新尝试。",
-    "disabled": true
-   }
-  ]
- },
- "templateMeta": {
-  "slots": [
-   {
-    "key": "title",
-    "label": "标题",
-    "effect": "画面左上角主标题文字（最多 12 字）。",
-    "example": "会呼吸的图标"
-   },
-   {
-    "key": "paper",
-    "label": "浅底色",
-    "effect": "整幅画布背景浅底色（十六进制）。",
-    "example": "#F4F5F0"
-   },
-   {
-    "key": "ink",
-    "label": "墨绿主色",
-    "effect": "三只圆环、三点呼吸指示、对勾及重试感叹号的统一主色（十六进制）。",
-    "example": "#1F5E4B"
-   }
+  "howToMake": [
+    "在浅净底板上水平等距排布 3 枚外径相同（占画高 14%–18%）、描边粗细统一（4–5px、圆头端点）的深墨绿圆形图标，下方配居中短状态字。",
+    "0.0–1.4 秒三枚图标同步执行加载动画：圆弧旋转同时修剪路径长度在 20%–75% 间周期伸缩，形成呼吸感。",
+    "1.4–2.1 秒中间图标圆环闭合，内部用 0.35 秒流畅描出对勾并微弹放大 106% 后落定；右侧图标先在 0.25 秒内水平左右轻抖 ±6px（3 次），随后圆环缺口长出重试箭头并微转示意。",
+    "左侧图标保持持续呼吸等待态，使三种状态在后半段同屏对照一目了然。"
   ],
-  "locked": [
-   "固定 5.0 秒六态状态机（0.4s 呼吸同步、1.15s 状态过渡、1.75s 三态并列、2.8s 抖动报错、3.65s 复位）",
-   "三只圆环固定共用圆形骨架并仅靠形态与动势区分状态，不依赖红绿配色",
-   "圆头线条比例、三点正弦脉冲频率与右侧短抖幅度固定"
+  "commonPitfalls": [
+    "成功和失败直接硬切替换两张静态图标：毫无连贯质感。改为利用描边修剪路径（Trim Paths）让圆环线条连续变形为对勾或重试箭头。",
+    "出错抖动幅度太大或变大红闪烁：制造不必要的恐慌感。改为克制微幅水平轻抖（4–6px）并保持同一套品牌沉稳色调或柔和暖橙点缀。"
   ],
-  "deps": [
-   "DOM 与 Canvas 2D 渲染，依赖库内 S227 六态状态机 effect",
-   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  "coreTraits": [
+    {
+      "label": "统一圆形几何骨架",
+      "text": "等待、成功、重试三种状态均在同一外径圆环与一致描边粗细内演进，视觉语言高度统一。"
+    },
+    {
+      "label": "等待态持续呼吸动静",
+      "text": "加载期间圆弧并非呆板匀速转圈，而是伴随首尾弧长伸缩的呼吸节奏，安抚等待焦虑。"
+    },
+    {
+      "label": "结果反馈动作迥异",
+      "text": "成功态由圆环流畅收笔绘出干脆对勾，失败重试态则先左右轻抖提示异常再变出回旋箭头。"
+    },
+    {
+      "label": "状态文字精准配对",
+      "text": "每枚图标下方紧跟 2–4 字简短状态词，随图标变形同步切换，零歧义传递系统反馈。"
+    }
   ],
-  "outputNote": "固定 5.0 秒，共 3 个槽位已全部列出。标题最多 12 字；浅底与主色建议保持高对比度以维持圆环清晰度，适合状态图标动效对比，不适合图文混排长页。"
- },
- "by": "ft-intake",
- "at": "2026-12-27T12:46:25"
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "会呼吸的图标：轮廓表达状态",
+    "guide": "悬停预览不同反馈姿态，点击锁定当前状态；点击失败项模拟重试提示，按 Esc 回到待机呼吸。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "breathe",
+    "items": [
+      {
+        "id": "idle-pulse",
+        "label": "等待处理",
+        "tag": "呼吸",
+        "detail": "单色线框按慢节奏微微扩缩，提示后台仍在安静运行。",
+        "disabled": false
+      },
+      {
+        "id": "sync-ring",
+        "label": "正在同步",
+        "tag": "进度",
+        "detail": "轮廓转为轻快闭合环动，节奏匀称但不抢走正文注意力。",
+        "disabled": false
+      },
+      {
+        "id": "done-check",
+        "label": "完成确认",
+        "tag": "成功",
+        "detail": "线条收紧折成干净对勾并定住，明确告知已保存完成。",
+        "disabled": false
+      },
+      {
+        "id": "retry-warn",
+        "label": "网络中断",
+        "tag": "需重试",
+        "detail": "点击触发错误警示态与抖动提示，引导点击重新尝试。",
+        "disabled": true
+      }
+    ]
+  },
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "title",
+        "label": "标题",
+        "effect": "画面左上角主标题文字（最多 12 字）。",
+        "example": "会呼吸的图标"
+      },
+      {
+        "key": "paper",
+        "label": "浅底色",
+        "effect": "整幅画布背景浅底色（十六进制）。",
+        "example": "#F4F5F0"
+      },
+      {
+        "key": "ink",
+        "label": "墨绿主色",
+        "effect": "三只圆环、三点呼吸指示、对勾及重试感叹号的统一主色（十六进制）。",
+        "example": "#1F5E4B"
+      }
+    ],
+    "locked": [
+      "固定 5.0 秒六态状态机（0.4s 呼吸同步、1.15s 状态过渡、1.75s 三态并列、2.8s 抖动报错、3.65s 复位）",
+      "三只圆环固定共用圆形骨架并仅靠形态与动势区分状态，不依赖红绿配色",
+      "圆头线条比例、三点正弦脉冲频率与右侧短抖幅度固定"
+    ],
+    "deps": [
+      "DOM 与 Canvas 2D 渲染，依赖库内 S227 六态状态机 effect",
+      "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+    ],
+    "outputNote": "固定 5.0 秒，共 3 个槽位已全部列出。标题最多 12 字；浅底与主色建议保持高对比度以维持圆环清晰度，适合状态图标动效对比，不适合图文混排长页。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B1/S227"
 }

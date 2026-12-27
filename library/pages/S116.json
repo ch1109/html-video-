@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S116",
+  "enName": "Koi Pond Overhead",
+  "definition": "正上方俯视幽静青绿池水，六尾红白黑锦鲤摆动尾鳍沿交错椭圆路径从容穿梭，碧绿荷叶轻旋，零星浅粉落瓣随水波缓缓漂过。",
+  "fitLimit": "需要极简现代工业感或快节奏街拍潮流的广告，因为俯视锦鲤荷叶天然带有浓厚的东方禅意与慢节奏气质。",
+  "whyItWorks": "青墨深水与朱红雪白锦鲤构成了天然的东方高级配色，正顶俯视视角消除了繁杂地平线，让观众像站在石桥上低头看鱼一样瞬间静下心来，而错落游动与飘过的粉瓣让整池水活灵活现。",
+  "generalPromptZh": "以【国风祝福或禅意主题】创作正顶俯视锦鲤池视觉画面。深邃幽静的青墨绿池水中，六尾花纹各异的红白墨黑【锦鲤群体】体态舒展，沿交错椭圆轨迹从容游动并轻摆尾鳍，身后带出淡淡透明水纹；池面边缘错落浮着几片青翠【荷叶与浅粉落瓣】，水面隐约流转细腻柔光。暗池水色衬托出鲜明鱼纹，东方意境典雅清净，避免荧光浅绿死水、僵直硬纸片鱼身与杂乱文字水印。",
+  "generalMotionZh": "以 6.0 秒无缝循环为例：六尾锦鲤各自沿独立闭合椭圆路径匀速从容穿梭，鱼身顺曲线自然弯折、尾鳍持续柔和摆动；池面荷叶以极慢幅度轻转，数片浅粉花瓣随缓流斜穿水面，首尾无缝循环。",
+  "generalPromptEn": "Top-down overhead koi pond scene for [EASTERN_BLESSING_OR_ZEN_THEME]. In deep tranquil teal-jade water, six vibrantly patterned red, white, and black [KOI_FISH_SCHOOL] glide gracefully along overlapping elliptical paths with gently undulating bodies and tail fins leaving subtle ripples. Scattered dark-green [LILY_PADS_AND_PETALS] float near the margins with delicate pale-pink fallen petals drifting across the surface. Rich dark water contrasts luminous fish scales; avoid bright neon-green water, stiff straight fish shapes, or cluttered overlays.",
+  "fitTasks": [
+    "传统节日、新年与中秋国风祝福贺卡视频",
+    "茶饮、中式美学品牌与园林文旅宣传空镜",
+    "好运锦鲤互动签文与轻冥想舒缓背景",
+    "国潮包装展示与书法标题衬底画面"
+  ],
+  "howToMake": [
+    "铺设深青绿（#0E3A36 至 #184E47）柔和暗池水底，叠加 6%–10% 低对比水底光影与微弱焦散波纹。",
+    "绘制 5–6 尾体长占画宽 14%–18%、花纹各异（红白、大正三色、墨白）的锦鲤，分别绑定至 6 条大小与倾角不同的闭合椭圆路径，游速保持每秒画宽 8%–12%。",
+    "为鱼身添加 3–4 节骨骼正弦摆动（头部稳、尾部摆幅 ±18°），确保鱼体自动对齐路径切线并顺弯。",
+    "在画面四角错落放置 3–5 片深绿荷叶（绕叶柄作 2°–4° 极慢旋转），表面飘过 4–6 片浅粉荷花瓣，叠一层 8% 透明度的池面柔光。"
+  ],
+  "commonPitfalls": [
+    "锦鲤身体僵直像木头船一样生硬拐弯：瞬间丧失活鱼灵气。改为让鱼身脊柱沿运动路径弯曲，且尾鳍摆频略快于前进位移。",
+    "池水颜色调得过于浅亮发荧光绿：红白锦鲤跳不出来且显得俗气。改为压低池水明度，用深幽青墨托出锦鲤的鲜润色泽。"
+  ],
+  "coreTraits": [
+    {
+      "label": "正顶俯视镜面构图",
+      "text": "采用 90° 垂直俯拍视角，把池水变成一块深邃青绿画布，锦鲤与荷叶构成雅致东方平面布局。"
+    },
+    {
+      "label": "游向与鱼身自然贴合",
+      "text": "每尾锦鲤沿独立椭圆弧线游动，头部始终顺切线前行，身体中后段随路径平滑弯折。"
+    },
+    {
+      "label": "尾鳍轻摆带出微澜",
+      "text": "鱼尾保持规律柔和的左右摆动，并在游经处拉出极淡的透明水纹与轻微折射。"
+    },
+    {
+      "label": "暗池衬亮鱼强反差",
+      "text": "压暗青墨绿池水底色，使朱红、雪白与墨黑花纹的锦鲤在水中格外鲜明通透。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B2/S116"
+}

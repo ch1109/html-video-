@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S153",
+  "enName": "Flowing Silk Drape",
+  "definition": "一整幅饱满深红真丝绸缎横向悬于深暗紫背景前，左侧受锚定较为稳重，右侧随柔和气浪舒展起伏，流动的高光顺着丝滑褶皱脊线不断游走滑行。",
+  "fitLimit": "需要传递硬核工业防摔性能或活泼儿童卡通趣味的产品宣传，因为暗紫红绸自带浓烈优雅成熟与戏剧氛围。",
+  "whyItWorks": "真丝绸缎在风中起伏时，光影沿柔顺褶皱不断滑行的视觉韵律天然关联“奢华、柔顺与高定工艺”；把背景压成极简暗紫，让红绸从左向右越荡越舒展，既充满电影级高级张力，又留足了优雅叠加标题的空间。",
+  "generalPromptZh": "以【时尚美妆或艺术盛典主题】创作真丝布料飘动视觉画面。深邃简洁的暗紫色背景前，一整幅饱满华贵的正红色【真丝绸缎布面】横向悬垂舒展，左侧靠近固定端沉稳微动，右侧自由端随柔和气浪拉出丰满优美的波浪褶皱；侧光在丝滑曲面脊线上映出连续游走的温润光泽，暗部沉淀为醇厚酒红。整体光影优雅富有戏剧张力，避免硬塑料反光、狂风乱甩褶皱与杂乱前景元素。",
+  "generalMotionZh": "以 5.0 秒慢镜循环为例：红绸左侧稳重微伏，柔和气浪自左向右持续穿过整幅布面，右端自由边舒展起伏，丝绸高光沿柔润褶皱脊线如液态般平滑滑动，节奏优雅连贯。",
+  "generalPromptEn": "Luxurious slow-motion flowing silk drape visual for [FASHION_OR_ART_EVENT_THEME]. Suspended horizontally against a minimal deep dark-purple backdrop, a single continuous sheet of rich crimson [SILK_SATIN_FABRIC] stays calm near its left anchor while rippling outward into lush graceful waves on the right, catching smooth anisotropic specular highlights sliding along every fold into deep burgundy shadows. Refined theatrical elegance; avoid stiff plastic glare, frantic stormy whipping, or cluttered props.",
+  "fitTasks": [
+    "时尚高定、美妆口红与珠宝奢侈品品牌短片",
+    "艺术展、歌剧演出与文化盛典华丽主视觉",
+    "节日庆典与高端礼盒质感动态背景",
+    "极简白色衬线大标题的高雅动态衬底"
+  ],
+  "howToMake": [
+    "建立深邃暗紫（#180B24 至 #2A1238）柔和暗场背景，横向悬挂一整幅占画幅 75%–85% 宽的高细分绸缎网格。",
+    "固定布面左侧边或左上角锚点，施加自左向右吹拂的柔和多层风场（主波长占画宽 45%，叠加细微次级褶皱），使右端自由边摆幅达左侧的 4–5 倍。",
+    "赋予深红真丝材质（底色 #9E0B1C，粗糙度 0.22–0.32，开启各向异性高光与微弱暖红光泽层），用侧上方两盏柔光长条灯打出沿褶皱游走的丝滑亮带。",
+    "将风速放慢至 0.4x–0.6x 优雅慢镜节奏，确保布面运动圆润连贯、零穿模闪烁。"
+  ],
+  "commonPitfalls": [
+    "风力开太大布料狂甩抽打像暴风雨里的红旗：彻底丧失优雅艺术感。改为低速柔和气浪，呈现水下般的慢镜舒展。",
+    "布面高光调成塑料反光或全哑光死红：失去真丝灵魂。改为微调各向异性光泽与暗部深酒红阴影，拉出丝绸独有的温润明暗过渡。"
+  ],
+  "coreTraits": [
+    {
+      "label": "左稳右荡波动递进",
+      "text": "布面左侧靠近固定端仅轻微呼吸，越向右端自由边起伏波幅越大，符合真实挂布风动力学。"
+    },
+    {
+      "label": "高光沿褶皱脊线滑行",
+      "text": "丝绸各向异性光泽在波峰处拉出柔和银红亮带，随布浪推进如水银般连续流动。"
+    },
+    {
+      "label": "整幅连续无碎裂接缝",
+      "text": "布料是一整张柔韧连贯的织物曲面，褶皱过渡圆润丰满，绝不出现生硬尖折或穿模。"
+    },
+    {
+      "label": "暗紫极简背景衬托",
+      "text": "深邃暗紫低对比底色稳稳托住饱和正红丝绸，极易烘托华贵戏剧与时尚氛围。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S153"
+}

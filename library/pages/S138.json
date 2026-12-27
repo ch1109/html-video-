@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S138",
- "definition": "在深蓝暮红星空中居中悬放一颗低多边形（Low Poly）球形微缩星球，房屋、树木与小片蓝湖全都垂直朝向球心贴立于球面，绕行一圈白云并让整颗球绕轴持续平稳自转。",
- "fitLimit": "必须严肃展现真实地理经纬精确国界比例或微距真实城市街巷门牌的特写写实纪录，因为强烈向心弯曲畸变与低多边形块面会完全扭曲真实比例。",
- "whyItWorks": "把日常扁平世界折弯揉进一颗可以一手捧住的立体微缩小球，既解决平铺地面看不完周边的限制，又借持续自转像音乐盒展台一样按序巡展各种区域风貌，极契合品牌全生态或跨区域概念的生动呈现。",
- "generalPromptZh": "以【生态世界或全域连接主题】绘制一颗悬浮于暮色星空中的低多边形（Low Poly）旋转微缩星球立体视觉。背景为深靛蓝向暖蜜桃橘霞光渐变的星空（带零星浅白微星点），中央悬着一颗由三角硬切面拼成的绿色立体小星球，表面镶嵌水蓝湖面与微缩起伏，全周球体 360 度沿半径向心垂直密植彩色尖顶小屋与圆锥绿树【专属微缩地标】，外围隔开安全空白绕行七朵低面小白云。物体小巧精炼如精致手办模型，柔和暖侧光照出明暗面，严禁物件不随球面倾斜、严禁云穿插树梢、无文字。",
- "generalMotionZh": "以 4.0 秒无缝天体自转循环为例：0.0–2.0 秒绿色微缩星球整体围绕居中偏斜微倾轴稳速平稳自转半圈，正面初始那片蓝湖和彩色红顶房屋群渐转至右侧侧面消失，原来在背面绕出的另一侧麦田或湖泊小屋顺滑转过核心受光正中；同时外环绕行的小白云略以不同速率沿轨道轻飘；2.0–4.0 秒星球继续平稳转完另半圈且白云轨道回位，平顺回到首帧角度与地形排布。",
- "generalPromptEn": "Charming 3D Low Poly miniature planet representing [ECOSYSTEM_OR_WORLD_THEME] floating at the center of a twilight indigo-to-peach starry sky gradient (#2B3A7A to #F0A8A0). Facet the green spherical globe with visible crisp triangular polygons inlaid with sky-blue water patches, densely populated across all 360 degrees with tiny colorful pitched-roof cottages, conical trees, and [PLANET_LANDMARKS] all oriented perpendicularly outward along the sphere normals. Orbit seven puffy low-poly white clouds safely outside the tallest treetops in warm diagonal sunlight. Clean toy-scale proportions, no upright billboards pasted over the front, no clipping clouds, and no text.",
- "fitTasks": [
-  "品牌全场景生态版图或地球村理念片头",
-  "生态环保、全球旅行路线及多国社区巡游",
-  "沙盒建造、星球经营独立游戏官网首屏视觉",
-  "儿童科学启蒙中把世界浓缩展示的趣味视觉"
- ],
- "howToMake": [
-  "夜空用深钴蓝（#2B3A7A）渐落为温暖粉霞橘（#F0A8A0），上空散放 50–70 颗极小低亮白星，不加乱飞火流星。",
-  "居中 (50%, 53%) 放置占画高约 58%–62% 的低多边形（Low Poly）绿色主球体，球面不同侧面嵌几块水蓝（#4AA4E0）平贴湖面或分区麦田，保留清晰切面受光色差。",
-  "在球体全部 360° 表面密排贴立 40–60 组微缩彩屋与锥形绿粉树（单物高仅星球直径的 6%–16%），务必逐一对齐球心法线矢量方向站立，严禁全都朝向屏幕竖直贴图。",
-  "在球表面外缘保持一段洁净空层带再分布 6–8 朵矮胖白面云，用温和漫反射暖右斜光给球体打出一半暖亮、一半凉紫的柔和立面对比。",
-  "令整颗星球及云团绕斜轴平稳连续自转（约 4 秒或 6 秒整整一圈），保证背面和正面完全一致丰满且首尾角度无缝咬合。"
- ],
- "commonPitfalls": [
-  "只让房屋全在正面那一面朝屏幕直挺挺贴着，转到两侧变成一片空白甚至纸片贴图跟着球皮划走：一眼露馅。必须真实三维布满整个 360° 球壳法线面。",
-  "云朵飘得离地面太近直接穿刺进尖顶小屋和树梢中间：空间瞬间崩坏出 BUG。改为把云半径始终留在最高建筑顶峰以外两成间隙处。",
-  "上面房屋做得占了星球直径三分之一还大：小球看起来像顶着两块砖头失去宏大微缩感。改为保持物件极精巧小巧（占球直径十分之一左右）。"
- ],
- "coreTraits": [
-  {
-   "label": "三角低面微缩球体",
-   "text": "星球绿地与山坡不追求圆滑曲面，而是用清晰的小三角形硬面块拼起立体手办感。"
-  },
-  {
-   "label": "向心垂直地表排布",
-   "text": "每座房子与小树都紧贴球面并沿着半径方向朝外直立，转到侧面和底面时呈放射状长出。"
-  },
-  {
-   "label": "悬空绕行低面云朵",
-   "text": "七朵左右白色小球团或棱块云浮在星球外圈空气层里，不贴死地面也不会互相穿模。"
-  },
-  {
-   "label": "均匀自转全局轮播",
-   "text": "星球如小天体般绕轴稳速自转 360°，让不同地貌麦田、红屋和蓝湖依次经过镜头正中。"
-  }
- ],
- "sourceKey": "P-2b-1/S138",
- "by": "ft-intake",
- "at": "2026-12-27T14:36:29"
+  "v": 1,
+  "id": "S138",
+  "enName": "Rotating Mini Planet",
+  "definition": "在深蓝暮红星空中居中悬放一颗低多边形（Low Poly）球形微缩星球，房屋、树木与小片蓝湖全都垂直朝向球心贴立于球面，绕行一圈白云并让整颗球绕轴持续平稳自转。",
+  "fitLimit": "必须严肃展现真实地理经纬精确国界比例或微距真实城市街巷门牌的特写写实纪录，因为强烈向心弯曲畸变与低多边形块面会完全扭曲真实比例。",
+  "whyItWorks": "把日常扁平世界折弯揉进一颗可以一手捧住的立体微缩小球，既解决平铺地面看不完周边的限制，又借持续自转像音乐盒展台一样按序巡展各种区域风貌，极契合品牌全生态或跨区域概念的生动呈现。",
+  "generalPromptZh": "以【生态世界或全域连接主题】绘制一颗悬浮于暮色星空中的低多边形（Low Poly）旋转微缩星球立体视觉。背景为深靛蓝向暖蜜桃橘霞光渐变的星空（带零星浅白微星点），中央悬着一颗由三角硬切面拼成的绿色立体小星球，表面镶嵌水蓝湖面与微缩起伏，全周球体 360 度沿半径向心垂直密植彩色尖顶小屋与圆锥绿树【专属微缩地标】，外围隔开安全空白绕行七朵低面小白云。物体小巧精炼如精致手办模型，柔和暖侧光照出明暗面，严禁物件不随球面倾斜、严禁云穿插树梢、无文字。",
+  "generalMotionZh": "以 4.0 秒无缝天体自转循环为例：0.0–2.0 秒绿色微缩星球整体围绕居中偏斜微倾轴稳速平稳自转半圈，正面初始那片蓝湖和彩色红顶房屋群渐转至右侧侧面消失，原来在背面绕出的另一侧麦田或湖泊小屋顺滑转过核心受光正中；同时外环绕行的小白云略以不同速率沿轨道轻飘；2.0–4.0 秒星球继续平稳转完另半圈且白云轨道回位，平顺回到首帧角度与地形排布。",
+  "generalPromptEn": "Charming 3D Low Poly miniature planet representing [ECOSYSTEM_OR_WORLD_THEME] floating at the center of a twilight indigo-to-peach starry sky gradient (#2B3A7A to #F0A8A0). Facet the green spherical globe with visible crisp triangular polygons inlaid with sky-blue water patches, densely populated across all 360 degrees with tiny colorful pitched-roof cottages, conical trees, and [PLANET_LANDMARKS] all oriented perpendicularly outward along the sphere normals. Orbit seven puffy low-poly white clouds safely outside the tallest treetops in warm diagonal sunlight. Clean toy-scale proportions, no upright billboards pasted over the front, no clipping clouds, and no text.",
+  "fitTasks": [
+    "品牌全场景生态版图或地球村理念片头",
+    "生态环保、全球旅行路线及多国社区巡游",
+    "沙盒建造、星球经营独立游戏官网首屏视觉",
+    "儿童科学启蒙中把世界浓缩展示的趣味视觉"
+  ],
+  "howToMake": [
+    "夜空用深钴蓝（#2B3A7A）渐落为温暖粉霞橘（#F0A8A0），上空散放 50–70 颗极小低亮白星，不加乱飞火流星。",
+    "居中 (50%, 53%) 放置占画高约 58%–62% 的低多边形（Low Poly）绿色主球体，球面不同侧面嵌几块水蓝（#4AA4E0）平贴湖面或分区麦田，保留清晰切面受光色差。",
+    "在球体全部 360° 表面密排贴立 40–60 组微缩彩屋与锥形绿粉树（单物高仅星球直径的 6%–16%），务必逐一对齐球心法线矢量方向站立，严禁全都朝向屏幕竖直贴图。",
+    "在球表面外缘保持一段洁净空层带再分布 6–8 朵矮胖白面云，用温和漫反射暖右斜光给球体打出一半暖亮、一半凉紫的柔和立面对比。",
+    "令整颗星球及云团绕斜轴平稳连续自转（约 4 秒或 6 秒整整一圈），保证背面和正面完全一致丰满且首尾角度无缝咬合。"
+  ],
+  "commonPitfalls": [
+    "只让房屋全在正面那一面朝屏幕直挺挺贴着，转到两侧变成一片空白甚至纸片贴图跟着球皮划走：一眼露馅。必须真实三维布满整个 360° 球壳法线面。",
+    "云朵飘得离地面太近直接穿刺进尖顶小屋和树梢中间：空间瞬间崩坏出 BUG。改为把云半径始终留在最高建筑顶峰以外两成间隙处。",
+    "上面房屋做得占了星球直径三分之一还大：小球看起来像顶着两块砖头失去宏大微缩感。改为保持物件极精巧小巧（占球直径十分之一左右）。"
+  ],
+  "coreTraits": [
+    {
+      "label": "三角低面微缩球体",
+      "text": "星球绿地与山坡不追求圆滑曲面，而是用清晰的小三角形硬面块拼起立体手办感。"
+    },
+    {
+      "label": "向心垂直地表排布",
+      "text": "每座房子与小树都紧贴球面并沿着半径方向朝外直立，转到侧面和底面时呈放射状长出。"
+    },
+    {
+      "label": "悬空绕行低面云朵",
+      "text": "七朵左右白色小球团或棱块云浮在星球外圈空气层里，不贴死地面也不会互相穿模。"
+    },
+    {
+      "label": "均匀自转全局轮播",
+      "text": "星球如小天体般绕轴稳速自转 360°，让不同地貌麦田、红屋和蓝湖依次经过镜头正中。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2b-1/S138"
 }

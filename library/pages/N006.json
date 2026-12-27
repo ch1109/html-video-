@@ -1,86 +1,87 @@
 {
- "v": 1,
- "id": "N006",
- "generalPromptZh": "请用“一个人的一天”的结构，写一段围绕【人物身份】的短片脚本。全片严格按清晨到夜晚的时间顺序安排【节点数量】个时间站，站与站之间必须写明光线或时段变化。每一站只交代一个具体动作或性格侧面，不塞进多余事件；最后一站必须呼应第一站出现过的【贯穿道具】或动作，自然收束，不要强行讲大道理。",
- "story": {
-  "topic": "修表师傅的慢日子",
-  "facts": [
-   {
-    "id": "morning-cloth",
-    "text": "早上七点，师傅拉开卷帘门，把蓝格子旧布铺在窗边工作台，摆出放大镜"
-   },
-   {
-    "id": "noon-alarm",
-    "text": "中午十二点，街坊送来停走的旧闹钟，师傅先听声，再拿小螺丝刀紧了半圈发条盖"
-   },
-   {
-    "id": "dusk-tea",
-    "text": "傍晚六点，夕阳斜照进店里，师傅把修好的闹钟对准墙上挂钟调好时间，倒了一杯温茶"
-   },
-   {
-    "id": "night-fold",
-    "text": "晚上九点，师傅关掉台灯，把蓝格子旧布四角抖平叠好，放到擦亮的闹钟旁边"
-   }
-  ],
-  "versions": [
-   {
-    "id": "day-stations",
-    "title": "早中晚四站",
-    "line": "光线随早中晚一步步变暗，每站只留一个小动作，结尾叠布放表让一整天刚好合上",
-    "beats": [
-     {
-      "fact": "morning-cloth",
-      "role": "清晨开篇定下道具",
-      "say": "早上七点，卷帘门拉开，师傅在窗边工作台铺平蓝格子旧布，再把放大镜摆到一角。"
-     },
-     {
-      "fact": "noon-alarm",
-      "role": "正午只拍修表动作",
-      "say": "中午十二点，街坊送来停走的旧闹钟。师傅凑近听了几下，拿小螺丝刀紧了半圈发条盖。"
-     },
-     {
-      "fact": "dusk-tea",
-      "role": "傍晚光影转暖收慢",
-      "say": "傍晚六点，夕阳斜照进店门。师傅对准墙上挂钟调好闹钟时间，顺手倒了一杯温茶。"
-     },
-     {
-      "fact": "night-fold",
-      "role": "夜间回扣开头道具",
-      "say": "晚上九点，台灯一关，师傅把那块蓝格子旧布四角抖平叠好，轻轻放在擦亮的闹钟旁边。"
-     }
+  "v": 1,
+  "id": "N006",
+  "whyItWorks": "早中晚的天然时间线降低了观众跟随故事的记忆负担，每站聚焦单一事件避免信息过载，而末站把前几站埋下的细节串成回环，会在结尾触发『原来如此』的恍然大悟感。",
+  "generalPromptZh": "请用“一个人的一天”的结构，写一段围绕【人物身份】的短片脚本。全片严格按清晨到夜晚的时间顺序安排【节点数量】个时间站，站与站之间必须写明光线或时段变化。每一站只交代一个具体动作或性格侧面，不塞进多余事件；最后一站必须呼应第一站出现过的【贯穿道具】或动作，自然收束，不要强行讲大道理。",
+  "generalPromptEn": "Write a short-film script built on the \"a day in the life\" structure centered on [CHARACTER_ROLE]. Follow strict chronological order from dawn to night with [STOP_COUNT] time stops, explicitly noting changes in lighting or time of day between each stop. Reveal only one concrete action or personality facet per stop without packing in extra events. In the final stop, echo the [RECURRING_PROP] or gesture introduced at the first stop to close naturally without forcing a moral lecture.",
+  "story": {
+    "topic": "修表师傅的慢日子",
+    "facts": [
+      {
+        "id": "morning-cloth",
+        "text": "早上七点，师傅拉开卷帘门，把蓝格子旧布铺在窗边工作台，摆出放大镜"
+      },
+      {
+        "id": "noon-alarm",
+        "text": "中午十二点，街坊送来停走的旧闹钟，师傅先听声，再拿小螺丝刀紧了半圈发条盖"
+      },
+      {
+        "id": "dusk-tea",
+        "text": "傍晚六点，夕阳斜照进店里，师傅把修好的闹钟对准墙上挂钟调好时间，倒了一杯温茶"
+      },
+      {
+        "id": "night-fold",
+        "text": "晚上九点，师傅关掉台灯，把蓝格子旧布四角抖平叠好，放到擦亮的闹钟旁边"
+      }
+    ],
+    "versions": [
+      {
+        "id": "day-stations",
+        "title": "早中晚四站",
+        "line": "光线随早中晚一步步变暗，每站只留一个小动作，结尾叠布放表让一整天刚好合上",
+        "beats": [
+          {
+            "fact": "morning-cloth",
+            "role": "清晨开篇定下道具",
+            "say": "早上七点，卷帘门拉开，师傅在窗边工作台铺平蓝格子旧布，再把放大镜摆到一角。"
+          },
+          {
+            "fact": "noon-alarm",
+            "role": "正午只拍修表动作",
+            "say": "中午十二点，街坊送来停走的旧闹钟。师傅凑近听了几下，拿小螺丝刀紧了半圈发条盖。"
+          },
+          {
+            "fact": "dusk-tea",
+            "role": "傍晚光影转暖收慢",
+            "say": "傍晚六点，夕阳斜照进店门。师傅对准墙上挂钟调好闹钟时间，顺手倒了一杯温茶。"
+          },
+          {
+            "fact": "night-fold",
+            "role": "夜间回扣开头道具",
+            "say": "晚上九点，台灯一关，师傅把那块蓝格子旧布四角抖平叠好，轻轻放在擦亮的闹钟旁边。"
+          }
+        ]
+      },
+      {
+        "id": "matter-first",
+        "title": "先说完事再补早晚",
+        "line": "修闹钟的来龙去脉交代得很清楚，但少了天色变暗的过程和首尾呼应的余味",
+        "beats": [
+          {
+            "fact": "noon-alarm",
+            "role": "直接切入修表主线",
+            "say": "中午十二点，街坊给店里送来一只停走的旧闹钟，师傅先听声，再拿小螺丝刀紧了半圈发条盖。"
+          },
+          {
+            "fact": "dusk-tea",
+            "role": "接上修完后的收尾",
+            "say": "到了傍晚六点，夕阳斜照进店里，师傅对准墙上挂钟调好闹钟时间，给自己倒了一杯温茶。"
+          },
+          {
+            "fact": "morning-cloth",
+            "role": "补说开门时的习惯",
+            "say": "在这之前，师傅早上七点就拉开卷帘门，把蓝格子旧布铺在窗边工作台并摆出放大镜。"
+          },
+          {
+            "fact": "night-fold",
+            "role": "补说关灯后的动作",
+            "say": "等晚上九点关掉台灯，师傅还会把蓝格子旧布四角抖平叠好，放到擦亮的闹钟旁边。"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "matter-first",
-    "title": "先说完事再补早晚",
-    "line": "修闹钟的来龙去脉交代得很清楚，但少了天色变暗的过程和首尾呼应的余味",
-    "beats": [
-     {
-      "fact": "noon-alarm",
-      "role": "直接切入修表主线",
-      "say": "中午十二点，街坊给店里送来一只停走的旧闹钟，师傅先听声，再拿小螺丝刀紧了半圈发条盖。"
-     },
-     {
-      "fact": "dusk-tea",
-      "role": "接上修完后的收尾",
-      "say": "到了傍晚六点，夕阳斜照进店里，师傅对准墙上挂钟调好闹钟时间，给自己倒了一杯温茶。"
-     },
-     {
-      "fact": "morning-cloth",
-      "role": "补说开门时的习惯",
-      "say": "在这之前，师傅早上七点就拉开卷帘门，把蓝格子旧布铺在窗边工作台并摆出放大镜。"
-     },
-     {
-      "fact": "night-fold",
-      "role": "补说关灯后的动作",
-      "say": "等晚上九点关掉台灯，师傅还会把蓝格子旧布四角抖平叠好，放到擦亮的闹钟旁边。"
-     }
-    ]
-   }
-  ]
- },
- "sourceKey": "T10-1/N006",
- "by": "ft-intake",
- "at": "2026-12-26T22:16:01",
- "generalPromptEn": "Write a short-film script built on the \"a day in the life\" structure centered on [CHARACTER_ROLE]. Follow strict chronological order from dawn to night with [STOP_COUNT] time stops, explicitly noting changes in lighting or time of day between each stop. Reveal only one concrete action or personality facet per stop without packing in extra events. In the final stop, echo the [RECURRING_PROP] or gesture introduced at the first stop to close naturally without forcing a moral lecture."
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T10-1/N006"
 }

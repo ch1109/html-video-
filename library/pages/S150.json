@@ -1,11 +1,52 @@
 {
- "v": 1,
- "id": "S150",
- "camera": {
-  "kind": "static",
-  "note": "主看4.0秒示意视频：高处斜俯机位全程固定（帧间位移0像素），仅彩色小车穿行；画面上下强虚化、中带清晰。两张应用静图（火车站、收割麦田）同为高处斜俯移轴浅景深固定构图。"
- },
- "by": "ft-intake",
- "at": "2026-12-26T23:56:35",
- "sourceKey": "T06-2/S150"
+  "v": 1,
+  "id": "S150",
+  "enName": "Tilt-Shift Miniature City",
+  "definition": "以高角度俯拍密集的彩色建筑与车流，仅在画面中部保留一条窄幅清晰焦带，上下区域大幅虚化，让真实街区呈现桌面微缩沙盘质感。",
+  "fitLimit": "需要平视代入人物情绪的纪实访谈或近景剧情片，因为强烈俯拍与微缩虚化会制造抽离的旁观玩具感。",
+  "whyItWorks": "人眼只在近距离观察手掌大小物体时才会出现极浅景深，移轴把这种光学线索强行嫁接到宏大城市场景上，大脑会自动把整座城市重判为可触摸的桌面模型，迅速激发好奇与鸟瞰掌控感。",
+  "generalPromptZh": "以【微缩场景主题】创作高角度移轴微缩风格画面。机位呈 45 度俯拍密集排布的【核心建筑与微缩主体】，画面仅在中部留出一条窄幅锐利清晰焦带，上下两端平滑过渡为强烈奶油虚化；【移动小元素】沿清晰带内的道路或轨道匀速穿行。整体采用明快干净的日光照明，色彩饱和度偏高，建筑与物件表面呈现精致沙盘模型的涂装质感，避免杂乱暗角、灰暗阴天色调与遮挡前景的杂物。",
+  "generalMotionZh": "以 4.0 秒为例：全程机位保持极缓慢横向平移（位移约画宽 3%–5%）或稳固定格；清晰带内的车辆与小元素以 2.5 倍速轻快抽帧般移动，上下虚化带保持稳定不呼吸、不跳焦。",
+  "generalPromptEn": "High-angle tilt-shift miniature scene of [MINIATURE_SUBJECT]. Shot from a 45-degree elevated bird's-eye angle showing densely arranged [CORE_STRUCTURES], with only a narrow horizontal band across the center in tack-sharp focus while the top and bottom fall smoothly into heavy creamy blur. Tiny [MOVING_ELEMENTS] glide briskly along paths inside the focal band. Bright clean daylight, elevated color saturation, crisp painted tabletop model finish; avoid heavy vignette, muddy overcast tones, or foreground clutter.",
+  "fitTasks": [
+    "城市文旅宣传片与片区规划导览开场",
+    "园区、港口或交通枢纽的全景运行介绍",
+    "商业地产区位配套与生活动线展示",
+    "旅行 Vlog 抵达新城市的转场空镜"
+  ],
+  "howToMake": [
+    "选定高处机位以 35°–55° 俯拍开阔街区或广场，保证画面内有密集的几何体块和清晰车流。",
+    "后期或移轴镜头设定水平清晰焦带，焦带高度控制在画高 18%–25%，上下羽化过渡各占 15%–20%，边缘模糊半径设为 18–28px。",
+    "整体饱和度提高 15%–25%，适度拉高阴影亮度并增强局部微反差，让楼宇表面呈现干净的模型漆面感。",
+    "将车流与行人素材做 2x–4x 变速或轻度抽帧（如 12–15fps 视觉节奏），强化发条玩具般的跳跃动感。"
+  ],
+  "commonPitfalls": [
+    "把高楼顶部和地面同时留在同一水平虚化带上：楼顶被误虚而底座清晰，瞬间露馅破坏空间感。改为按实际纵深绘制渐变遮罩，让立面建筑遵循真实距离虚化。",
+    "画面完全静止没有移动元素：失去微缩活体趣味，像普通加了上下模糊的风景照。改为保留至少两条持续流动的车辆或人流路径。"
+  ],
+  "coreTraits": [
+    {
+      "label": "窄带横切景深",
+      "text": "焦平面被压缩为占画高约 18%–25% 的水平清晰带，上下前景与远景迅速过渡到柔滑散景。"
+    },
+    {
+      "label": "高俯视轴测视角",
+      "text": "机位抬升至 35°–55° 俯角，削弱近大远小的常规透视，使建筑与车辆像排列在桌面上的积木。"
+    },
+    {
+      "label": "高饱和模型色彩",
+      "text": "提升建筑外立面与车顶的色彩饱和度与微反差，强化塑料、涂装木模般的玩具材质联想。"
+    },
+    {
+      "label": "持续微动小元素",
+      "text": "清晰带内保持车辆、行人或船只匀速穿行，用抽帧般的轻快节奏激活微缩世界的生机。"
+    }
+  ],
+  "camera": {
+    "kind": "static",
+    "note": "主看4.0秒示意视频：高处斜俯机位全程固定（帧间位移0像素），仅彩色小车穿行；画面上下强虚化、中带清晰。两张应用静图（火车站、收割麦田）同为高处斜俯移轴浅景深固定构图。"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "T06-2/S150"
 }

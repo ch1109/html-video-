@@ -1,49 +1,50 @@
 {
- "v": 1,
- "id": "S037",
- "definition": "吸水纹理白纸底上，透明水彩沿不规则边缘先快后慢地向外晕开，最外沿留出一圈深色干水痕，多色重叠处按正片叠底自然混出更深色泽，周围点缀少量细小飞溅点并留出大块白纸。",
- "fitLimit": "不适合要求清晰边界与锐利读数的数据图表，也不适合快节奏硬核促销，缓慢晕染的不确定边界会把干脆的结论和紧迫情绪柔化掉。",
- "whyItWorks": "先快后慢的扩散曲线贴合颜料水珠在湿纸上的真实渗透习惯，边缘那圈深色水痕一下子就能唤起手作水彩记忆；四周大片白纸让观看者放松下来等待颜色彼此融合。",
- "generalPromptZh": "湿纸透明水彩插画，背景为带细腻凹凸纹理的暖白吸水纸底，保留大面积【保留白纸的留白区域】。画面运用【透明水彩多色组合】绘出【主题意象或中心短字】，每块色团均由多层极低不透明度的不规则有机形状正片叠底而成。所有色块边缘呈现不规则起伏并积聚一圈略深的水痕细边，不同颜色交界重叠处自然晕开混出更深色泽，四周散落少量细小颜料飞溅点。不要规则正圆色块、不要不透明厚涂死遮、不要铺满整张纸失去呼吸白边。",
- "generalMotionZh": "按 4.0–6.0 秒湿纸渗开节奏展开：0.0–1.8 秒主色团率先以先快后慢的曲线由中心向外不规则晕开；0.3–3.0 秒其余透明色团每隔约 0.3 秒先后扩散并与前色自然叠色混深；2.0–2.6 秒中心短字或意象柔和淡入；2.6–3.4 秒静稳停留观赏水痕边界；末尾整体轻轻褪去。",
- "generalPromptEn": "Wet-on-wet translucent watercolor illustration on textured warm-white absorbent paper leaving wide [OPEN_PAPER_MARGIN] untouched. Paint [CENTER_MOTIF_OR_CHARACTER] using [TRANSLUCENT_WATERCOLOR_PALETTE], building each wash from multiple low-opacity organic irregular shapes blended via multiply so overlapping colors naturally darken and fuse. Every watercolor bloom shows uneven ruffled edges ringed with a slightly darker dried pigment backrun border, accented by a few tiny scattered paint splatters nearby. No crisp geometric circles, no opaque heavy flat fills, and no full-bleed pigment covering all white paper.",
- "fitTasks": [
-  "文艺散文、诗歌朗诵与手账氛围短片",
-  "季节更替、天气变化与花草旅行题材",
-  "情绪柔和舒缓的品牌故事片头",
-  "单字意境开场与章节情绪转换页"
- ],
- "howToMake": [
-  "铺暖白水彩纸底（#FDFBF6）并叠全屏细微凹凸纸纹；整图保留至少三到四成纯净白纸，切忌涂满。",
-  "每个色团拆成 6–7 层极低透明度（约 15%–18%）的随机不规则多边形重叠，开启正片叠底让色块彼此融色。",
-  "给最外层边缘描一圈同色系压深一档的细边，模拟水分蒸发后颜料聚拢在边界的深色水痕，并随机洒 8–10 个极小飞溅点。",
-  "扩散动画用先快后慢（ease-out）曲线在约 1.8 秒内晕开，多团颜色错开 0.3 秒先后启动，中心字选常规粗细楷体淡淡浮出。"
- ],
- "commonPitfalls": [
-  "色团直接画成边界圆溜溜的标准圆，看起来像半透明泡泡而不是水彩。改为用多边形随机扰动生成不规则起伏边缘。",
-  "两种颜色叠加时上层直接把下层盖住，没有透明混色通透感。改为全部开启正片叠底或降低单层透明度。",
-  "扩散速度匀速慢慢放大，看着像普通 PPT 缩放图片。改为前快后慢并在停滞期收出深色水痕边。",
-  "颜料一路铺满整张画布边缘没有留白，显得闷重发脏。改为在主体周围与角落空出呼吸白纸。"
- ],
- "coreTraits": [
-  {
-   "label": "不规则深水痕",
-   "text": "每一团透明颜色边缘都呈自然凹凸起伏，且最外沿沉淀一圈更深的细水痕。"
-  },
-  {
-   "label": "透明叠色融合",
-   "text": "多块色彩层层正片叠底，交叠区域自然混出更深的新色而不生硬遮盖。"
-  },
-  {
-   "label": "先快后慢晕开",
-   "text": "颜色由内向外先迅速铺开再缓慢停住，贴合真实水珠在湿纸上的渗透规律。"
-  },
-  {
-   "label": "白纸留白飞溅",
-   "text": "四周大片暖白纹理纸保持干净，仅散落少量细小颜料飞溅点增强真实手感。"
-  }
- ],
- "sourceKey": "P-2a/S037",
- "by": "ft-intake",
- "at": "2026-12-27T11:50:00"
+  "v": 1,
+  "id": "S037",
+  "enName": "Watercolor Wash",
+  "definition": "吸水纹理白纸底上，透明水彩沿不规则边缘先快后慢地向外晕开，最外沿留出一圈深色干水痕，多色重叠处按正片叠底自然混出更深色泽，周围点缀少量细小飞溅点并留出大块白纸。",
+  "fitLimit": "不适合要求清晰边界与锐利读数的数据图表，也不适合快节奏硬核促销，缓慢晕染的不确定边界会把干脆的结论和紧迫情绪柔化掉。",
+  "whyItWorks": "先快后慢的扩散曲线贴合颜料水珠在湿纸上的真实渗透习惯，边缘那圈深色水痕一下子就能唤起手作水彩记忆；四周大片白纸让观看者放松下来等待颜色彼此融合。",
+  "generalPromptZh": "湿纸透明水彩插画，背景为带细腻凹凸纹理的暖白吸水纸底，保留大面积【保留白纸的留白区域】。画面运用【透明水彩多色组合】绘出【主题意象或中心短字】，每块色团均由多层极低不透明度的不规则有机形状正片叠底而成。所有色块边缘呈现不规则起伏并积聚一圈略深的水痕细边，不同颜色交界重叠处自然晕开混出更深色泽，四周散落少量细小颜料飞溅点。不要规则正圆色块、不要不透明厚涂死遮、不要铺满整张纸失去呼吸白边。",
+  "generalMotionZh": "按 4.0–6.0 秒湿纸渗开节奏展开：0.0–1.8 秒主色团率先以先快后慢的曲线由中心向外不规则晕开；0.3–3.0 秒其余透明色团每隔约 0.3 秒先后扩散并与前色自然叠色混深；2.0–2.6 秒中心短字或意象柔和淡入；2.6–3.4 秒静稳停留观赏水痕边界；末尾整体轻轻褪去。",
+  "generalPromptEn": "Wet-on-wet translucent watercolor illustration on textured warm-white absorbent paper leaving wide [OPEN_PAPER_MARGIN] untouched. Paint [CENTER_MOTIF_OR_CHARACTER] using [TRANSLUCENT_WATERCOLOR_PALETTE], building each wash from multiple low-opacity organic irregular shapes blended via multiply so overlapping colors naturally darken and fuse. Every watercolor bloom shows uneven ruffled edges ringed with a slightly darker dried pigment backrun border, accented by a few tiny scattered paint splatters nearby. No crisp geometric circles, no opaque heavy flat fills, and no full-bleed pigment covering all white paper.",
+  "fitTasks": [
+    "文艺散文、诗歌朗诵与手账氛围短片",
+    "季节更替、天气变化与花草旅行题材",
+    "情绪柔和舒缓的品牌故事片头",
+    "单字意境开场与章节情绪转换页"
+  ],
+  "howToMake": [
+    "铺暖白水彩纸底（#FDFBF6）并叠全屏细微凹凸纸纹；整图保留至少三到四成纯净白纸，切忌涂满。",
+    "每个色团拆成 6–7 层极低透明度（约 15%–18%）的随机不规则多边形重叠，开启正片叠底让色块彼此融色。",
+    "给最外层边缘描一圈同色系压深一档的细边，模拟水分蒸发后颜料聚拢在边界的深色水痕，并随机洒 8–10 个极小飞溅点。",
+    "扩散动画用先快后慢（ease-out）曲线在约 1.8 秒内晕开，多团颜色错开 0.3 秒先后启动，中心字选常规粗细楷体淡淡浮出。"
+  ],
+  "commonPitfalls": [
+    "色团直接画成边界圆溜溜的标准圆，看起来像半透明泡泡而不是水彩。改为用多边形随机扰动生成不规则起伏边缘。",
+    "两种颜色叠加时上层直接把下层盖住，没有透明混色通透感。改为全部开启正片叠底或降低单层透明度。",
+    "扩散速度匀速慢慢放大，看着像普通 PPT 缩放图片。改为前快后慢并在停滞期收出深色水痕边。",
+    "颜料一路铺满整张画布边缘没有留白，显得闷重发脏。改为在主体周围与角落空出呼吸白纸。"
+  ],
+  "coreTraits": [
+    {
+      "label": "不规则深水痕",
+      "text": "每一团透明颜色边缘都呈自然凹凸起伏，且最外沿沉淀一圈更深的细水痕。"
+    },
+    {
+      "label": "透明叠色融合",
+      "text": "多块色彩层层正片叠底，交叠区域自然混出更深的新色而不生硬遮盖。"
+    },
+    {
+      "label": "先快后慢晕开",
+      "text": "颜色由内向外先迅速铺开再缓慢停住，贴合真实水珠在湿纸上的渗透规律。"
+    },
+    {
+      "label": "白纸留白飞溅",
+      "text": "四周大片暖白纹理纸保持干净，仅散落少量细小颜料飞溅点增强真实手感。"
+    }
+  ],
+  "by": "ft-intake",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "P-2a/S037"
 }

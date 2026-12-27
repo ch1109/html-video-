@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S163",
+  "enName": "Cozy Pixel Farm",
+  "definition": "清新像素田园里，像素农夫提壶沿田埂走过并洒水，五垄绿菜在浇水后肉眼可见地从小苗抽高并结出红黄饱满果实，一旁奶牛与小鸡在草地上悠闲踱步。",
+  "fitLimit": "追求写实摄影级高端商业大片或冷峻极简科技发布会，因为 16-bit 像素农场风格天然带有复古怀旧游戏童趣。",
+  "whyItWorks": "“亲手浇水→下一秒立刻发芽结果”是经营养成游戏最让人上瘾的正反馈闭环；用清晰统一的像素画风把五垄菜的成长和一旁慢悠悠的奶牛小鸡塞进同一幅田园里，几秒就能传递满屏丰收治愈感。",
+  "generalPromptZh": "以【田园养成或生态农业主题】创作 16-bit 像素治愈农场画面。清晰统一的像素网格构筑出温暖明媚的【像素田园场景】：画面中左侧五垄整齐棕土农田正呈现从小苗抽高到结满红黄果实的【生长作物序列】，一位戴草帽的像素农夫正沿田埂挥洒浅蓝像素水花；右侧嫩绿草地上奶牛与小鸡正悠闲踱步。全画面像素颗粒大小一致、色彩清亮治愈，避免模糊抗锯齿、高清写实贴图混搭与杂乱 UI 弹窗。",
+  "generalMotionZh": "以 5.0 秒田园循环为例：像素农夫自左向右依次走到五垄田边挥壶浇水，每浇一垄该垄作物随即逐阶抽高并结出红黄果实；右侧草地上的奶牛与小鸡全程悠闲踱步啄草，全片保持清晰像素跳帧节奏。",
+  "generalPromptEn": "Cozy 16-bit pixel-art farm scene for [FARMING_SIM_OR_GROWTH_THEME]. Built strictly on a crisp unified pixel grid with zero anti-aliasing blur, a sunny [PIXEL_PASTORAL_FARM] features five neat soil rows where [GROWING_CROP_ROWS] progress from tiny green sprouts to lush plants bearing bright red and yellow produce as a straw-hat pixel farmer walks along watering each row; nearby on green grass, a tiny cow and chickens stroll peacefully. Warm nostalgic palette; avoid mixed-resolution art, smooth vector gradients, or messy HUD clutter.",
+  "fitTasks": [
+    "模拟经营与独立农场游戏宣传短片",
+    "习惯养成、打卡成长与番茄钟陪伴应用视觉",
+    "有机生鲜、生态农业与农庄文旅趣味短视频",
+    "治愈系复古老游戏风科普与片头动画"
+  ],
+  "howToMake": [
+    "设定 320×180 或 480×270 基准像素画布，放大输出时强制使用最近邻插值（Nearest Neighbor）保证每颗像素边缘锐利如刀。",
+    "在画幅中左侧铺 5 垄整齐深棕农田，右侧草坪放置 1 头奶牛与 2 只小鸡，上方留出简洁木栅栏与暖阳绿树。",
+    "0.0–3.2 秒像素农夫沿田边逐垄停顿浇水（每垄 0.6 秒洒出 4–6 颗浅蓝像素水点），每被浇过的一垄在 0.5 秒内按“嫩苗→中株→挂红黄果实”3 阶跳帧成长。",
+    "奶牛与小鸡以 4–6fps 复古步态在草地上随机缓走、低头吃草，整幅田园充满生机。"
+  ],
+  "commonPitfalls": [
+    "像素颗粒大小不统一（例如主角用大颗粒像素、果实却贴了高清平滑贴图）：画面瞬间廉价山寨。改为全场景所有角色与道具严格共用同一像素网格密度。",
+    "农夫只顾着走来走去、地里的菜毫无变化：丢失养成回报爽感。改为务必做出浇水后逐垄长高挂果的清晰阶段演变。"
+  ],
+  "coreTraits": [
+    {
+      "label": "严守像素网格无混杂",
+      "text": "农夫、菜垄、水滴、奶牛与草地全部落在统一尺寸的清晰像素格上，绝不混入高分辨率矢量糊边。"
+    },
+    {
+      "label": "浇水与生长因果可见",
+      "text": "农夫走到哪一垄泼出像素水花，那一垄菜便紧接着由嫩芽、绿叶逐阶抽高结果，回报感十足。"
+    },
+    {
+      "label": "五垄作物错拍成熟",
+      "text": "五垄菜随农夫步伐自左向右依次成熟，挂出鲜亮红番茄与黄玉米等饱满果实，画面越看越丰盛。"
+    },
+    {
+      "label": "田边动物自在闲逛",
+      "text": "一旁草地上黑白奶牛慢悠悠甩尾踱步、黄小鸡轻啄地面，为辛勤耕作增添生动田园气息。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S163"
+}

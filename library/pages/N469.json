@@ -2,6 +2,7 @@
   "v": 1,
   "id": "N469",
   "definition": "给定起止两帧，重点查中段帧的运动路径、接触和遮挡有没有穿帮或断成两截",
+  "whyItWorks": "首尾两张静态帧好看并不代表过程成立，AI 常在中段帧出现手穿模、路径断裂或遮挡错乱；锁死首尾机位与光向压缩猜补空间，并强制单独抽查中段关键帧与物理接触点，才能守住动态连贯底线。",
   "generalPromptZh": "锁定机位与环境光线，从【起始帧状态】沿真实物理路径过渡至【结束帧状态】，重点保护中段手部接触、运动轨迹与遮挡层次连续无断裂，不要出现文字、标志或水印。",
   "generalPromptEn": "Lock the camera angle and lighting while transitioning smoothly from [START_FRAME_STATE] to [END_FRAME_STATE] along a realistic physical path. Keep hand contact, trajectory, and occlusion continuous with no breaks or distortion, and no text, logos, or watermarks.",
   "recipeProof": {
@@ -58,6 +59,6 @@
     ]
   },
   "by": "agent",
-  "at": "2026-12-27T16:34:00",
+  "at": "2026-12-27T18:53:19",
   "sourceKey": "Wave4-X04-MVP/F-X04-06"
 }

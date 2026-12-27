@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S165",
+  "enName": "Twilight Lake Fishing",
+  "definition": "温柔黄昏湖畔，一名垂钓者静坐岸边手持钓竿安静守候，水面红白浮标在漫长平缓涟漪后突然猛地一沉，头顶干脆跳出黄色感叹号，钓线瞬间绷直将鲜活游鱼提离水面。",
+  "fitLimit": "追求每秒高能轰炸、多线并发信息轰炸的硬核动作预告，因为垂钓美学的灵魂在于前半段漫长克制的安静蓄势。",
+  "whyItWorks": "全片把情绪压缩进一个经典的“极静—突动”反差里：前两三秒黄昏湖畔越安静，浮标突然一沉、头顶蹦出明黄感叹号、鱼儿哗啦跃出水面的那一刻就越畅快解压。",
+  "generalPromptZh": "以【休闲垂钓或耐心收获主题】创作黄昏湖边钓鱼插画视觉画面。暖橙与淡紫交融的温柔黄昏晚霞下，平静开阔的湖岸木栈道上坐着一位悠闲的【垂钓者主体】，手中细长钓竿刚刚顺势扬起弯出弧度，原本松弛的鱼线已瞬间绷直；垂钓者头顶跳出一枚醒目可爱的明黄感叹号，右侧湖面红白浮标刚沉入水花涟漪之中，一条银亮鲜活的【跃水游鱼】正伴随晶莹水珠被高高提离水面。静动反差鲜明、黄昏氛围温暖治愈，避免杂乱岸边人物、浑浊暗水与多余按钮界面。",
+  "generalMotionZh": "以 4.5 秒垂钓高潮为例：0.0–2.6 秒黄昏湖面微澜轻荡，垂钓者静坐守候、鱼线松垂；2.6–3.0 秒浮标猛然下沉荡起白圈，头顶弹出明黄感叹号；3.0–4.0 秒钓竿扬起弯弓、鱼线绷直将鲜活游鱼带水花提离水面；4.0–4.5 秒欢快收尾定格。",
+  "generalPromptEn": "Charming twilight lake fishing scene for [CASUAL_FISHING_OR_PATIENCE_THEME]. Beneath a serene warm-amber and lavender sunset sky, a cozy [SOLO_ANGLER] sits on a wooden lakeside pier pulling a bending fishing rod taut as a crisp yellow exclamation mark pops above their head; on the calm reflective water, the red-and-white bobber plunges into a white splash ring while a gleaming [LEAPING_FISH] rises cleanly out of the lake amid sparkling droplets. Peaceful contrast between stillness and joyful catch; avoid crowded docks, muddy water, or messy UI overlays.",
+  "fitTasks": [
+    "休闲钓鱼小游戏与佛系治愈类 App 宣传视频",
+    "户外垂钓装备、露营文旅与慢生活品牌短片",
+    "“耐心等待终有收获”主题故事化隐喻片头",
+    "播客舒缓片头与轻松日常短视频转场"
+  ],
+  "howToMake": [
+    "采用平视侧景构图：左侧木栈道或草岸坐着一名剪影或简笔垂钓者，右侧占画宽 65% 的湖面映着暖橙紫黄昏晚霞，细长鱼线松松垂入湖中红白浮标。",
+    "0.0–2.6 秒保持极度安静：仅湖面泛起极细微暖光波纹，浮标原地轻浮 2–3px，制造悠闲等待感。",
+    "2.6–3.0 秒浮标先急点一下随即猛沉入水并荡开一圈清晰白波纹，人物头顶在 0.12 秒内弹性蹦出一枚醒目明黄感叹号（!）。",
+    "3.0–4.2 秒钓者利落扬竿，鱼竿弯出有力弧度、松弛鱼线瞬间绷成直线，一条鲜活游鱼带着一簇晶莹弧形水花被高高提离水面，定格喜悦瞬间。"
+  ],
+  "commonPitfalls": [
+    "一开场第 0.5 秒就直接把鱼拉上来了：毫无垂钓等待的铺垫，高潮彻底失味。改为务必给足至少 2.5 秒的静谧守候期。",
+    "拉鱼时鱼线还是弯弯曲曲松垮挂着：缺乏拉力真实感。改为在扬竿瞬间把鱼线切换为紧绷直线并压弯竿尖。"
+  ],
+  "coreTraits": [
+    {
+      "label": "前半段留足静谧守候",
+      "text": "前 60% 时长维持湖面微澜与垂钓者纹丝不动的安静等待，蓄足“即将上钩”的屏息张力。"
+    },
+    {
+      "label": "浮标先沉触发鱼讯",
+      "text": "水面红白浮标先轻点两下试探再猛然没入水下荡起白圈，严格遵循真实垂钓观察顺序。"
+    },
+    {
+      "label": "钓线由松弛瞬间绷直",
+      "text": "原本自然下垂呈柔和弧线的细鱼线在提竿刹那崩成紧绷斜直线，竿梢顺势大幅弯弓。"
+    },
+    {
+      "label": "感叹号与鱼出水单高潮",
+      "text": "垂钓者头顶干脆弹出明黄感叹号，紧接着银亮游鱼伴随清脆水花跃出湖面，构成全片唯一高潮。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B3/S165"
+}

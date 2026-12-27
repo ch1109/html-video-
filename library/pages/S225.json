@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S225",
+  "enName": "Tabletop Paper-Cut Puppet",
+  "definition": "手工质感桌面上，由厚实牛皮纸板与亮银金属铆钉拼接成的扁平小人先灵活转头望向右侧贴着的照片，随即绕肩部铆钉抬起手臂精准指过去，目标“目的地”照片应声弹出醒目红框锁定。",
+  "fitLimit": "追求极简冰冷科技线条或高帧率写实 3D 影视特效的硬核硬件广告，因为牛皮纸板与铆钉偶属于鲜明的手工定格剧场风格。",
+  "whyItWorks": "纸板铆钉小人自带浓郁的“手工桌面剧场”亲切感，既不像真人出镜那样有拍摄门槛，又比冷冰冰的箭头生动十倍；“先转头看→再绕铆钉抬手指→照片应声套红框”的表演链条，把观众视线牵得服服帖帖。",
+  "generalPromptZh": "以【趣味科普或目的地讲解主题】创作桌面机械偶手工剪纸动画画面。柔和顶光照亮的温润浅色手工桌面上，左侧立着一只由多层牛皮卡纸剪裁、关节处镶嵌清晰金属圆铆钉的【纸板机械小人】，它已转头望向右侧并正绕肩肘铆钉抬起手臂精准指向一张贴在桌面的【目标说明照片】；被指中的照片四周刚刚亮起一道醒目鲜红强调框，所有纸片边缘均投出细腻真实的薄纸阴影。拼贴手感温润诙谐、构图干净有序，避免光滑 3D 渲染、杂乱桌面碎屑与模糊大字。",
+  "generalMotionZh": "以 4.0 秒指引讲解为例：0.0–0.7 秒纸板小人微动待机；0.7–1.2 秒先绕颈铆钉利落转头看向右侧照片；1.3–2.0 秒绕肩肘铆钉抬臂精准指向目标照片；2.0–2.4 秒目标照片应声弹出鲜红强调框；2.4–4.0 秒稳稳定格。",
+  "generalPromptEn": "Charming tabletop paper-cut riveted-puppet scene for [COURSE_EXPLAINER_OR_GUIDE_THEME]. On a softly lit warm craft desk, a layered kraft-cardboard [RIVETED_PAPER_PUPPET] on the left with tiny metallic brads at its neck, shoulder, and elbow has turned its head rightward and raised its jointed arm to point squarely at a pinned [TARGET_REFERENCE_PHOTO], which is instantly framed by a crisp bright red highlight box. Tactile layered paper shadows and cozy stop-motion charm; avoid glossy 3D shading, messy desk clutter, or unreadable tiny text.",
+  "fitTasks": [
+    "趣味知识课程讲解、人文社科与绘本式科普短片",
+    "手作工坊、文创品牌与复古拼贴风频道介绍",
+    "旅行攻略目的地指路与图文重点标注切片",
+    "轻松诙谐的定格拼贴风短视频开场"
+  ],
+  "howToMake": [
+    "铺设浅暖木纹或柔和浅灰卡纸桌面，左侧（x=28%）摆放由多层牛皮纸剪裁、关节嵌亮银小铆钉的纸板小人，右侧（x=68%）错落贴 2–3 张拍立得风格目标照片，每层均加轻微定向纸片投影。",
+    "严格把小人头部、大臂、小臂的旋转锚点锁死在对应金属铆钉正中心，动画采用略带 12fps 手工感的干脆缓动。",
+    "0.0–0.7 秒小人正视或微动待机；0.7–1.2 秒小人先绕颈部铆钉转头面向右侧照片；1.3–2.0 秒绕肩与肘部铆钉干脆抬起纸板手臂直指“目的地”照片。",
+    "2.0–2.4 秒手臂到位刹那，目标照片四周迅速绘出一道 4px 鲜红手绘或工整方框并轻弹 104% 聚焦，2.4–4.0 秒稳定定格供读图。"
+  ],
+  "commonPitfalls": [
+    "手臂旋转时脱离了肩部铆钉在半空错位漂移：手工机械偶的真实感瞬间破功。改为务必将骨骼锚点精准钉死在每个铆钉圆心。",
+    "手还没指过去红框就自己亮了，或者指着 A 照片却框了 B 照片：指引混乱。改为手尖停稳同一帧再点亮所指那张照片的红框。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分层牛皮纸板真实投影",
+      "text": "小人的头、躯干、上下臂与右侧照片均为独立剪纸层，每层边缘带有 2–3px 柔和纸片厚度投影。"
+    },
+    {
+      "label": "关节围绕实体金属铆钉转",
+      "text": "颈部、肩部与肘部清晰可见圆润铜银小铆钉，所有肢体旋转严格以铆钉圆心为物理轴心。"
+    },
+    {
+      "label": "先转眼看过去、再抬手指",
+      "text": "遵循真实人类肢体表演顺序：小人先干脆转头看定右侧照片，停顿 0.15 秒后再抬臂伸手指出。"
+    },
+    {
+      "label": "指尖落地与红框严格同步",
+      "text": "纸板手指刚稳稳指向“目的地”照片，该照片四周立刻咔嗒亮出一道利落鲜红强调框。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T18:53:19",
+  "sourceKey": "Outsource-W2A/W2A-B4/S225"
+}
