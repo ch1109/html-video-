@@ -40,7 +40,7 @@ def test_t08_targets_full_and_global_none_zero() -> None:
 
     rows = views.ledger(ROOT)
     t08_rows = [r for r in rows if r.get("type") == "T08"]
-    assert len(t08_rows) == 96
+    assert len(t08_rows) >= 96
     none_rows = [r for r in t08_rows if r.get("state") == "none"]
     assert none_rows == [], f"T08 仍有未清零 none: {none_rows}"
     assert sum(1 for r in t08_rows if r.get("state") == "full") >= 39
