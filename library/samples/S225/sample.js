@@ -1,7 +1,7 @@
 /* S225 桌面机械偶：纸板小人转头看向右边照片，抬起带金属铆钉的手臂指过去，“目的地”照片随后出现红框。 */
 AVSLook.sample("S225", {
   duration: 7,
-  create({ root, w, h, wide }) {
+  create({ root, w, h, params = {}, wide }) {
     const { ease, seg, lerp } = AVSLook;
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -9,6 +9,7 @@ AVSLook.sample("S225", {
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+    const headline = String(params.headline ?? "桌面机械偶").trim();
 
     return {
       facts: () => ({ id: "S225", rivetJoints: 2 }),
@@ -60,10 +61,19 @@ AVSLook.sample("S225", {
         ctx.beginPath(); ctx.roundRect(cx - cw * 0.5, cy - ch * 0.5, cw, ch, 10 * u); ctx.fill();
         ctx.fillStyle = "#60A5FA";
         ctx.fillRect(cx - cw * 0.42, cy - ch * 0.42, cw * 0.84, ch * 0.62);
-        ctx.fillStyle = "#1E293B";
-        ctx.font = `700 ${Math.round(28 * u)}px -apple-system, "PingFang SC", sans-serif`;
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("目的地", cx, cy + ch * 0.34);
+        if (headline) {
+          const capMaxW = cw * 0.84;
+          let cfs = Math.round(28 * u);
+          ctx.fillStyle = "#1E293B";
+          ctx.font = `700 ${cfs}px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif`;
+          const capW = ctx.measureText(headline).width;
+          if (capW > capMaxW && capW > 0) {
+            cfs = Math.max(12, Math.floor(cfs * (capMaxW / capW)));
+            ctx.font = `700 ${cfs}px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif`;
+          }
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(headline, cx, cy + ch * 0.34, capMaxW);
+        }
 
         if (boxK > 0.01) {
           ctx.save();

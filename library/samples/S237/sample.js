@@ -1,13 +1,53 @@
 /* S237 环形声纹盘：黑底圆盘像被声音刻下三层短线，白色扫描针绕中央“3”转动，低、中、高三圈各有不同颜色。 */
 AVSLook.sample("S237", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+    const headline = String(params.headline ?? "环形声纹盘").trim();
+    const drawHeadlineBadge = (text, { pos = "tl", dark = true, accent = "#F8C860", bg = null, border = null, ink = null, dy = 0 } = {}) => {
+      if (!text) return;
+      const pad = Math.round(Math.min(w, h) * 0.045);
+      const maxTextW = w * 0.42;
+      let fs = Math.round(Math.max(15, Math.min(34, Math.min(w, h) * 0.028)));
+      const family = '-apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+      ctx.save();
+      ctx.font = `700 ${fs}px ${family}`;
+      let tw = ctx.measureText(text).width;
+      if (tw > maxTextW && tw > 0) {
+        fs = Math.max(12, Math.floor(fs * (maxTextW / tw)));
+        ctx.font = `700 ${fs}px ${family}`;
+        tw = Math.min(ctx.measureText(text).width, maxTextW);
+      }
+      const dotR = Math.max(3, Math.round(fs * 0.17));
+      const gap = Math.round(fs * 0.45);
+      const hPad = Math.round(fs * 0.72);
+      const vPad = Math.round(fs * 0.42);
+      const bh = fs + vPad * 2;
+      const bw = Math.min(w - pad * 2, hPad * 2 + dotR * 2 + gap + tw);
+      const bx = pad;
+      const by = (pos === "bl" ? h - pad - bh : pad) + dy;
+      ctx.fillStyle = bg || (dark ? "rgba(15, 20, 30, 0.74)" : "rgba(255, 252, 248, 0.82)");
+      ctx.strokeStyle = border || (dark ? "rgba(255, 255, 255, 0.18)" : "rgba(30, 41, 59, 0.16)");
+      ctx.lineWidth = Math.max(1, Math.round(fs * 0.06));
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, bh * 0.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(bx + hPad + dotR, by + bh * 0.5, dotR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = ink || (dark ? "#F8FAFC" : "#1E293B");
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx + hPad + dotR * 2 + gap, by + bh * 0.5 + 0.5, maxTextW);
+      ctx.restore();
+    };
 
     const rings = [
       { r: 165, count: 48, color: "#FF6B6B", baseLen: 22, amp: 24, freq: 3 },
@@ -74,6 +114,7 @@ AVSLook.sample("S237", {
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("3", cx, cy + 3 * u);
+        drawHeadlineBadge(headline, { pos: "tl", dark: true, accent: "#FF6B6B", bg: "rgba(17, 19, 28, 0.78)", border: "rgba(255, 255, 255, 0.18)" });
       },
     };
   },

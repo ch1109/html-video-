@@ -1,7 +1,7 @@
 /* S224 滚珠分拣厂：红蓝黄小球从透明漏斗落下，经过会转的拨片，沿左右斜轨或中间落进甲、乙、丙三个槽。 */
 AVSLook.sample("S224", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
     const { lerp, clamp } = AVSLook;
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -9,6 +9,46 @@ AVSLook.sample("S224", {
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+    const headline = String(params.headline ?? "滚珠分拣厂").trim();
+    const drawHeadlineBadge = (text, { pos = "tl", dark = true, accent = "#F8C860", bg = null, border = null, ink = null, dy = 0 } = {}) => {
+      if (!text) return;
+      const pad = Math.round(Math.min(w, h) * 0.045);
+      const maxTextW = w * 0.42;
+      let fs = Math.round(Math.max(15, Math.min(34, Math.min(w, h) * 0.028)));
+      const family = '-apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+      ctx.save();
+      ctx.font = `700 ${fs}px ${family}`;
+      let tw = ctx.measureText(text).width;
+      if (tw > maxTextW && tw > 0) {
+        fs = Math.max(12, Math.floor(fs * (maxTextW / tw)));
+        ctx.font = `700 ${fs}px ${family}`;
+        tw = Math.min(ctx.measureText(text).width, maxTextW);
+      }
+      const dotR = Math.max(3, Math.round(fs * 0.17));
+      const gap = Math.round(fs * 0.45);
+      const hPad = Math.round(fs * 0.72);
+      const vPad = Math.round(fs * 0.42);
+      const bh = fs + vPad * 2;
+      const bw = Math.min(w - pad * 2, hPad * 2 + dotR * 2 + gap + tw);
+      const bx = pad;
+      const by = (pos === "bl" ? h - pad - bh : pad) + dy;
+      ctx.fillStyle = bg || (dark ? "rgba(15, 20, 30, 0.74)" : "rgba(255, 252, 248, 0.82)");
+      ctx.strokeStyle = border || (dark ? "rgba(255, 255, 255, 0.18)" : "rgba(30, 41, 59, 0.16)");
+      ctx.lineWidth = Math.max(1, Math.round(fs * 0.06));
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, bh * 0.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(bx + hPad + dotR, by + bh * 0.5, dotR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = ink || (dark ? "#F8FAFC" : "#1E293B");
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx + hPad + dotR * 2 + gap, by + bh * 0.5 + 0.5, maxTextW);
+      ctx.restore();
+    };
 
     const balls = [
       { col: "#EF4444", slot: 0, t0: 0.2 },
@@ -82,6 +122,7 @@ AVSLook.sample("S224", {
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(lbl, binX[i], binY + 34 * u);
         });
+        drawHeadlineBadge(headline, { pos: "tl", dark: true, accent: "#F97316", bg: "rgba(24, 28, 36, 0.78)", border: "rgba(148, 163, 184, 0.28)" });
       },
     };
   },

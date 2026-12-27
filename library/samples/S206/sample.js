@@ -1,7 +1,7 @@
 /* S206 街区年轮：等距街区从空白地块开始，楼房由中心向外一栋栋长起，颜色越新越深，左上年份同步走到 2020。 */
 AVSLook.sample("S206", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
     const { ease, seg, lerp } = AVSLook;
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -9,6 +9,7 @@ AVSLook.sample("S206", {
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+    const headline = String(params.headline ?? "街区年轮").trim();
 
     // 5x5 等距地块按距中心远近排序
     const lots = [];
@@ -51,9 +52,18 @@ AVSLook.sample("S206", {
         ctx.font = `900 ${Math.round(72 * u)}px ui-monospace, monospace`;
         ctx.textAlign = "left"; ctx.textBaseline = "top";
         ctx.fillText(`${year}`, 56 * u, 48 * u);
-        ctx.fillStyle = "#64748B";
-        ctx.font = `600 ${Math.round(24 * u)}px -apple-system, "PingFang SC", sans-serif`;
-        ctx.fillText("中心向外年代色阶：浅(1990) → 深(2020)", 56 * u, 128 * u);
+        if (headline) {
+          const maxW = w * 0.54;
+          let hfs = Math.round(28 * u);
+          ctx.fillStyle = "#475569";
+          ctx.font = `700 ${hfs}px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif`;
+          const hw = ctx.measureText(headline).width;
+          if (hw > maxW && hw > 0) {
+            hfs = Math.max(14, Math.floor(hfs * (maxW / hw)));
+            ctx.font = `700 ${hfs}px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif`;
+          }
+          ctx.fillText(headline, 56 * u, 128 * u, maxW);
+        }
 
         lots.forEach((b) => {
           const sx = cx + (b.gx - b.gy) * stepX;
