@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "id": "WK-0062",
+  "title": "当我用【midjourney+Runway】生成AI短片会发生什么",
+  "author": "阿加西Lin",
+  "say": "74 秒的 Midjourney + Runway 暗黑奇幻 AI 短片。全片大胆使用大面积纯黑暗部、深红逆光柱、红黑斗篷人像剪影与侧脸暖红轮廓光，极具电影张力地把 AI 早期生成在复杂动作和背景纹理上的瑕疵藏进阴影里。",
+  "take": "高度吻合 N222 的光影遮瑕心法：不要追求亮堂堂的全身全景平光，而是压出大片红黑高对比暗部，远处给单色逆光剪影，近处只给轮廓光打得最稳的半侧脸特写。",
+  "limits": "1. 题材偏暗黑奇幻魔王/史诗战斗，与 N222 原片现代街头/舞台氛围不同，重点借鉴“大片红黑剪影 + 局部轮廓光藏住 AI 瑕疵”的光影策略；2. 发布于 2023-08-03，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "标题注明 Midjourney + Runway",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1h8411d7r1/",
+      "why": ""
+    }
+  ],
+  "published": "2023-08-03",
+  "kinds": [
+    "ai",
+    "faceless"
+  ],
+  "seconds": 74,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1h8411d7r1/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 1803,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1h8411d7r1/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 45,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1h8411d7r1/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 41,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1h8411d7r1/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 9,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1h8411d7r1/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 23,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 5.0,
+      "to": 35.0,
+      "title": "红黑逆光大景藏住细节不稳",
+      "see": "第 5 至 35 秒，连续切出深红光柱从天而降的背影剪影、暗红兜帽人群群像以及强明暗对照的低调王座近景，大面积阴影与血红雾光吞没了背景多余细节，只留主体鲜明轮廓。",
+      "why": "把 AI 容易画糊、闪烁的背景和远景手指直接压进深黑剪影里，同时用单一鲜红逆光保证每镜影调高度统一。",
+      "how": "1. 在生图提示词中锁死高对比明暗对照与深红/纯黑双色基调；2. 远景和中景尽量采用逆光剪影构图，减少正面五官与手部露出；3. 加缓慢推进避免剧烈肢体变形。",
+      "refs": [
+        "N222"
+      ],
+      "dims": [
+        "color",
+        "material",
+        "motion"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 40.0,
+      "to": 70.0,
+      "title": "侧脸暖红轮廓光特写稳住主体",
+      "see": "第 40 至 70 秒，画面出现纯暗红背景下的黑衣披风背影、两人侧脸剪影对峙、半侧脸橙红轮廓光特写以及高对比火光暗调剑客挥刃近景，清晰细节几乎只放在面部轮廓最稳的一侧。",
+      "why": "远景用剪影拉氛围、近景用半侧脸加硬边轮廓光控精度，整条 74 秒 AI 短片几乎看不到违和穿帮。",
+      "how": "1. 对峙或情绪镜优先选侧脸剪影或半侧脸打强边缘光；2. 挥刀、转身等高动态镜压暗周围环境光并拉高对比；3. 控制每个镜头仅做单一慢推或微动。",
+      "refs": [
+        "N222"
+      ],
+      "dims": [
+        "color",
+        "layout",
+        "motion"
+      ]
+    }
+  ],
+  "sourceKey": "P5-T08/N222",
+  "by": "f15-t08-builder",
+  "at": "2026-12-27T14:30:00"
+}

@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0061",
+  "title": "How To Tell If We're Beating COVID-19",
+  "author": "Yyyyy__Xx",
+  "say": "436 秒的 minutephysics 经典科普原片 B 站搬运（《How To Tell If We're Beating COVID-19》）。全片用极简白底手绘火柴人和折线图，先对比线性刻度与对数刻度，再提出改画相空间曲线，并用蓝笔和红圈直接在数据图上批注核心结论。",
+  "take": "与 N218 原作 100% 吻合的教科书级示范：先亮出新坐标系的清晰效果，再退回旧线性坐标暴露视觉盲区，最后用醒目蓝笔/红圈直接画在真实图表上，让脱离主队列的拐点一眼跳出来。",
+  "limits": "1. 为 B 站公开搬运英文原版（无中字，发布于 2020-03-30，播放量较小但为原作完整 436 秒版本）；2. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（原作为 minutephysics 手绘白板与图表可视化）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1N54y1d74j/",
+      "why": ""
+    }
+  ],
+  "published": "2020-03-30",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 436,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1N54y1d74j/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 54,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1N54y1d74j/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1N54y1d74j/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1N54y1d74j/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1N54y1d74j/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 115.0,
+      "to": 180.0,
+      "title": "新旧坐标系切换对比暴露痛点",
+      "see": "第 115 至 180 秒，白底卡片打出“Idea 1: Use a Logarithmic Scale”后，画面先呈现整齐贴合斜线的双对数轨迹，再退回“linear scale”线性刻度显示曲线挤成一团难以分辨，紧接着引出“Idea 2”聚焦变化量。",
+      "why": "直接把好用的图和不好用的图放在前后相邻位置切换，观众不用背公式就能一秒懂为什么要换坐标系。",
+      "how": "1. 先给 2 秒清晰的新图成品建立直观预期；2. 切回旧图用同一份数据制造强烈对比；3. 用极简白底卡片标题切开每一步思路。",
+      "refs": [
+        "N218"
+      ],
+      "dims": [
+        "layout",
+        "narrative",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 220.0,
+      "to": 315.0,
+      "title": "蓝笔与红圈直接在图上批注",
+      "see": "第 220 至 315 秒，确立“New Cases vs Existing Cases”相空间坐标系后，手绘蓝色马克笔直接圈出纵横轴含义、在折线旁写下“Uncontrolled Exponential Growth”并画箭头指向脱离队伍的曲线；随后用红圈直接框出畸变区讲解“Caveat #1”。",
+      "why": "不另开文本框或字幕栏，直接用高饱和手绘蓝笔、红圈落笔在数据原图上，视线与结论零距离绑定。",
+      "how": "1. 原图表保持低对比黑白灰线条；2. 讲到哪个坐标轴或拐点就用单一强调色（如蓝笔或红圈）手绘圈出并贴 2–4 个短词；3. 批注跟随讲解逐条出现，避免一屏画满。",
+      "refs": [
+        "N218"
+      ],
+      "dims": [
+        "type",
+        "color",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "P5-T08/N218",
+  "by": "f15-t08-builder",
+  "at": "2026-12-27T14:30:00"
+}

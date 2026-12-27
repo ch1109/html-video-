@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0060",
+  "title": "【数据可视化】重磅！b站最全，公元1年-2100年，世界各国GDP变化排行，回首大国发展之路",
+  "author": "风中虾壳",
+  "say": "491 秒的长周期世界各国 GDP 数据可视化作品（公元 1 年至 2100 年），用统一的横向彩色条形布局与固定右上角单位刻度，串联百年历史节点并在关键年份弹出蓝色历史注释。",
+  "take": "很好的长周期结构化数据叙事参考：所有国家共享同一条刻度尺与色彩编码，观众只需盯住颜色位移就能在数分钟内看清数百年格局变迁，历史节点出现时用简短蓝字注释解释拐点原因。",
+  "limits": "1. 属于单图时间轴演进式动态条形图（Bar Chart Race），而非 Vox 原片那种横向并排多张小曲线的 small multiples 矩阵，重点借鉴“同结构切片跨长周期对比 + 异常节点高亮与简短解释”；2. 发布于 2018-08-27 且包含预测段（2019–2100），实际引用数据时需标明来源；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（B 站 UP 主自制数据可视化）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ns411F7tU/",
+      "why": ""
+    }
+  ],
+  "published": "2018-08-27",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 491,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ns411F7tU/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 167455,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ns411F7tU/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 1521,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ns411F7tU/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1665,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ns411F7tU/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 667,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ns411F7tU/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 646,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 20.0,
+      "to": 120.0,
+      "title": "长周期同结构切片对比与注释",
+      "see": "第 20 至 120 秒，白底极简坐标系中各国横向条形按公元 1000、1600、1820、1870、1950 等年份连续演化，右上角固定单位标签，关键拐点处出现简短蓝色历史批注说明当时发生的转折事件。",
+      "why": "保持所有时间切片的版式、坐标和颜色含义完全一致，观众就能靠视觉记忆瞬间对比出跨越数百年的趋势拐点。",
+      "how": "1. 把标题、单位与年份计数器锁死在固定位置；2. 重点对比对象用醒目高饱和色突出，其余对象降为中性灰或柔和辅助色；3. 拐点出现时只贴一行简短原因注释，不打断数据连续流。",
+      "refs": [
+        "N216"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 205.0,
+      "to": 340.0,
+      "title": "重点对象换色突出长期规律",
+      "see": "第 205 至 340 秒，时间轴快速扫过 1990 至 2040 年区间，少数核心经济体保持高对比红、黄、蓝条带一路拉开差距，2005 与 2019 年再次触发蓝字提示解释趋势变化与预测边界。",
+      "why": "先让观众靠色块位移看见“谁在异常跃升”的整体规律，再用简短节点说明补足原因，符合“先看规律再讲原理”的讲解顺序。",
+      "how": "1. 严格控制高亮强调色数量（不超过 3 个主角）；2. 实测历史与模型预测切换时明确弹出文字提示以免误导；3. 动画速度保持匀速可读，避免急促跳变。",
+      "refs": [
+        "N216"
+      ],
+      "dims": [
+        "color",
+        "rhythm",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "P5-T08/N216",
+  "by": "f15-t08-builder",
+  "at": "2026-12-27T14:30:00"
+}

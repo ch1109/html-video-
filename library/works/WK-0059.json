@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0059",
+  "title": "Salesforce Slack产品介绍，管理销售团队最有效的方法！",
+  "author": "自由侠部落",
+  "say": "71 秒的 Salesforce Slack 产品协作宣传片中字版。全片围绕同一笔“Edge Communications 许可续签”客户需求，在极简浅底 Slack 频道界面与 Salesforce 侧边详情卡片间平滑推近聚焦，将销售、客户成功与客服团队串进同一条对话流。",
+  "take": "极佳的 SaaS 界面聚焦参考：把无关侧栏和长列表压成低对比灰白底纹，镜头始终紧跟当前正在讨论的那一条消息气泡与关联记录卡，让复杂 B 端系统在 70 秒内一眼看懂。",
+  "limits": "1. 属于真实软件界面录制式产品介绍（非纯抽象灰条占位概念动画），重点借鉴“弱化非焦点界面 + 沿同一段对话串起多角色功能”；2. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（B 站中字搬运版）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15c41127Ho/",
+      "why": ""
+    }
+  ],
+  "published": "2023-12-14",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 71,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15c41127Ho/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 463,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15c41127Ho/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15c41127Ho/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15c41127Ho/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15c41127Ho/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 5.0,
+      "to": 28.0,
+      "title": "沿着同一段频道对话推近",
+      "see": "第 5 至 28 秒，从浅白灰底的 Slack 协作总界面出发，镜头紧跟同一笔客户许可需求的消息气泡，在左侧灰色导航与右侧弹出头像/表单面板间平滑推进，字幕同步说明“当收到客户的新增许可请求时”。",
+      "why": "只让正在讲解的那一条对话气泡清晰可读，其余菜单与历史消息退为低对比背景，观众不会被满屏密密麻麻的控件吓跑。",
+      "how": "1. 把整个工作区做成干净的浅底灰阶背景层；2. 用一个真实具体的客户请求贯穿全片而不是每项功能换新例子；3. 讲到哪一步就放大并高亮对应局部气泡，再平滑滑回窗口全局。",
+      "refs": [
+        "N215"
+      ],
+      "dims": [
+        "layout",
+        "narrative",
+        "motion"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 35.0,
+      "to": 65.0,
+      "title": "关联记录弹窗接续同一线索",
+      "see": "第 35 至 65 秒，同一笔“Edge Communications”案件继续推进，聊天界面侧边弹出精简后的案件详情与报价审批表单，最终收束到客服团队在 Salesforce 记录中查看完整上下文的画面。",
+      "why": "把原本分散在多个子系统的功能折叠进同一段协作对话的侧栏卡片里，结尾回到完整视图，因果链闭环。",
+      "how": "1. 将次要审批或详情做成从主对话右侧滑出的轻量卡片；2. 关键状态变化用单色标签和短字幕同步点明；3. 尾段拉远展示完整窗口让观众建立整体心理地图。",
+      "refs": [
+        "N215"
+      ],
+      "dims": [
+        "layout",
+        "narrative",
+        "rhythm"
+      ]
+    }
+  ],
+  "sourceKey": "P5-T08/N215",
+  "by": "f15-t08-builder",
+  "at": "2026-12-27T14:30:00"
+}

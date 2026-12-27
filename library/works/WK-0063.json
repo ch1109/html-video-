@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "id": "WK-0063",
+  "title": "在加速社会，为何我无法等待一杯咖啡？AI卓别林对话AI卡夫卡",
+  "author": "AI-Talk",
+  "say": "379 秒的 AI 人物对话短片（9.7 万播放，1.48 万点赞）。全片把 AI 卓别林与 AI 卡夫卡固定安排在同一张暗绿墙面双人座前，恒定柔和的暖色侧光从头保持到尾，仅靠双人同框、单人近景正反打与微表情撑起 6 分多钟的哲学对谈，中间穿插黑白资料影像。",
+  "take": "堪称 N223 的最佳中文 AI 案例：场景锁死一个固定座位、光影色温纹丝不动、角色只做克制转头与端咖啡动作，把 AI 最擅长的微表情与口型发挥到极致，彻底规避穿帮。",
+  "limits": "1. 场景为暗绿油画感固定墙面双人座（非雨夜酒吧卡座），且中间穿插多段黑白历史影像作为论证配画面，重点借鉴“单座位固定光影正反打 + 靠表情不靠大动作”；2. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "简介与画面未明示具体视频模型（AI 人物对口型与资料混剪）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Tb421n75r/",
+      "why": ""
+    }
+  ],
+  "published": "2024-07-05",
+  "kinds": [
+    "ai",
+    "faceless"
+  ],
+  "seconds": 379,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Tb421n75r/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 97002,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Tb421n75r/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 14861,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Tb421n75r/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 6369,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Tb421n75r/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 179,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Tb421n75r/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 950,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 10.0,
+      "to": 145.0,
+      "title": "同一座位恒定光影正反打",
+      "see": "第 10 至 145 秒，AI 卓别林与 AI 卡夫卡始终并排或单独坐在暗绿斑驳墙面与暖木色调座位里，主光方向、背景色温和衣着细节完全固定，在双人中景与两人各自单人近景之间稳定来回切换。",
+      "why": "场景越少、光越稳，观众对 AI 人物真实感的信任度越高；整场对话无需换景或大幅走动依然极抓人。",
+      "how": "1. 先生成一组同背景同主光方向的双人主镜与甲乙单人基准图；2. 全程锁定棕/灰服装、暗绿背景和暖侧光色温；3. 仅靠微表情、眼神偏转和口型切换推进对话回合。",
+      "refs": [
+        "N223"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 230.0,
+      "to": 365.0,
+      "title": "近景端杯微动作稳住收尾",
+      "see": "第 230 至 365 秒，穿插历史黑白镜头后再次稳稳落回同一双人座与双手捧起白瓷咖啡杯的近景特写，两人目光微移、神态松弛，最终在双人同框中静静收尾。",
+      "why": "把关键道具（一杯咖啡）和少量微表情安排在最稳的近景定格里，既呼应开头主题，又让情绪自然沉淀而无 AI 肢体失真。",
+      "how": "1. 长对话中每隔 1–2 个回合可短暂切出资料 B-roll 缓解单机位疲劳；2. 回到人物时严格复用原机位光影；3. 结尾用极小的道具动作（如捧杯）完成视觉闭环。",
+      "refs": [
+        "N223"
+      ],
+      "dims": [
+        "layout",
+        "motion",
+        "rhythm"
+      ]
+    }
+  ],
+  "sourceKey": "P5-T08/N223",
+  "by": "f15-t08-builder",
+  "at": "2026-12-27T14:30:00"
+}

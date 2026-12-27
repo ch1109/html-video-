@@ -1,0 +1,114 @@
+{
+  "v": 1,
+  "id": "WK-0064",
+  "title": "TED演讲 | 前所未有的数据统计演示方法 Hans Rosling",
+  "author": "杀死一次又一次的",
+  "say": "1173 秒的 Hans Rosling 经典 TED 演讲（中英双语字幕）。先拿观众熟悉的少数具名对象（瑞典学生与黑猩猩对比测试、中国与印度两个气泡）教会坐标和颜色含义，再一口气铺开上百个国家从 1962 到 2003 年的动态气泡点阵并做回放对照。",
+  "take": "与 N231 “先看少数认识的例子，再同样的看法铺开全部点” 如出一辙的鼻祖级示范：每一颗彩色气泡都代表一个国家、颜色和坐标从头到尾不变，观众完全不会迷失在海量散点里。",
+  "limits": "1. 属于线下 TED 舞台演讲录像（而非 The Pudding 的网页交互式滚动散点图），重点借鉴“先具名少数例子教学 + 同色同轴铺开大点阵”；2. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "Gapminder / Trendalyzer 动态气泡图软件（舞台大屏演示）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV12XQAYREiJ/",
+      "why": ""
+    }
+  ],
+  "published": "2025-03-13",
+  "kinds": [],
+  "seconds": 1173,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV12XQAYREiJ/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 646,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV12XQAYREiJ/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 9,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV12XQAYREiJ/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 40,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV12XQAYREiJ/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV12XQAYREiJ/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 9,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 230.0,
+      "to": 410.0,
+      "title": "先用两个具名点教会坐标读法",
+      "see": "第 230 至 410 秒，大屏切入 1962 年蓝底气泡坐标图，讲者先单独指认最大最熟悉的“中国”和“印度”气泡并说明颜色和大小含义，随后才把全图上百个国家按时间从 1962 年逐年动态推进到 2001 年。",
+      "why": "一上来铺满几百个点会让观众无从看起；先用两个大家叫得出名字的例子教会怎么读横纵轴与颜色，再展开全局就一目了然。",
+      "how": "1. 前期画面只亮 2–5 个观众熟知的具名样本并口头/标注解释坐标与颜色；2. 进入全局模式后严格保持同一套坐标方向与色彩映射；3. 每个小点/气泡清晰对应单个实体。",
+      "refs": [
+        "N231"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 460.0,
+      "to": 680.0,
+      "title": "大点阵回放对照整体分布",
+      "see": "第 460 至 680 秒，屏幕打出“INSTANT REPLAY”在 1962、1983、2003 三个年份间回放气泡移动轨迹，并进一步把全球人口展开成同色系分布曲线对照不同大洲的跨度变化。",
+      "why": "把全部样本用同一个颜色逻辑铺开并支持瞬间前后回看，分布集中在哪、哪几个点掉了队，一眼就能看明白。",
+      "how": "1. 保持颜色编码前后一贯；2. 铺开全部数据后提供 2–3 个关键年份定格或快速回放对比；3. 顺势指出数据统计口径或样本边界。",
+      "refs": [
+        "N231"
+      ],
+      "dims": [
+        "layout",
+        "rhythm",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "P5-T08/N231",
+  "by": "f15-t08-builder",
+  "at": "2026-12-27T14:30:00"
+}
