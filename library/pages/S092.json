@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S092",
+ "enName": "Mesh Gradient",
+ "definition": "由多团无边界大色块互相交融形成柔和流畅的色彩场，整屏覆盖均匀细腻的胶片微颗粒，用作高级感背景或实体包装视觉肌理。",
+ "fitLimit": "需要交代复杂情节、具体物件结构或精确数据坐标的主镜头，纯氛围色场无法独立承载叙事信息。",
+ "whyItWorks": "消除一切硬边线条后视线没有阻力，相邻高明度与低饱和过渡色在交界处不断自然混合出第三种中间色，微颗粒有效打散数码色带断层并增添纸感温度。",
+ "generalPromptZh": "柔和流体网格渐变视觉风格，无具象硬边物体，在 {background} 上铺开四到五团大尺度有机色块，选用 {palette} 彼此平滑渗融，色团边缘完全羽化消散并在交汇处自然催生柔和中间过渡色，整幅画面均匀覆盖细腻克制的哑光胶片微颗粒以消除数字断层，色彩清透温润不发灰不脏暗，可作为抽象氛围壁纸或 {subject} 的高级感视觉底色。",
+ "generalMotionZh": "按 4.0 秒无极柔和循环流动：各色团中心点沿彼此错开相位的小幅椭圆轨道正弦缓动漂移，边缘随距离平滑重新融合，交界处自然交替浮现出新色相；全过程无跳变无加速突变，0.0–2.0 秒色块行至对角位置形成色彩互换，2.0–4.0 秒丝滑回归起点，颗粒质感保持轻盈微颤。",
+ "generalPromptEn": "Soft fluid mesh gradient visual style with zero hard-edged shapes, four to five large organic color blobs blended smoothly across {background} using {palette}, completely feathered transitions melting seamlessly into harmonious intermediate hues where color fields meet, coated evenly with fine subtle matte film grain to prevent digital color banding, luminous airy tones free of muddy grays, usable either as a minimalist abstract backdrop or applied to {subject}, refined clean finish, no text, no watermark.",
+ "fitTasks": [
+  "SaaS 产品发布与 UI 发布会主视觉",
+  "护肤品、香氛与极简礼盒包装贴图",
+  "字幕底图、片头氛围衬底与转场",
+  "音乐电台与播客动态循环封面"
+ ],
+ "howToMake": [
+  "挑选 3–5 个邻近或低冲突明快色（如珊瑚橙×淡桃×雾蓝，或深绿×青柠×奶油白），避免互补色硬撞变褐。",
+  "在画布四角与偏中位置各放置大半径径向渐变/网格控制点，确保任意两团之间留有充分羽化缓冲带。",
+  "叠加 3%–8% 强度的细密单色胶片噪点，既压掉 8-bit 渐变色带断层，又带来实体哑光纸张手感。",
+  "用于实体包装或界面卡片时，让渐变色自然包裹棱角与转折面，搭配浅灰石材或纯白留白衬托。",
+  "动画里只让色团坐标做 8%–18% 画宽的小幅度椭圆游走，保持舒缓安静的呼吸节奏。"
+ ],
+ "commonPitfalls": [
+  "选色过于杂乱或正对互补色叠加，交界处发浑发灰像脏水。",
+  "缺少细腻噪点颗粒，导出压缩后大面积过渡区出现明显的梯级色带。",
+  "色团移动速度太快或边界过锐，破坏了松弛柔和的高级氛围。"
+ ],
+ "coreTraits": [
+  {
+   "label": "零硬边完全融色",
+   "text": "没有描边与具象轮廓，所有色块像颜料入水般平滑渗透衔接。"
+  },
+  {
+   "label": "细腻哑光微颗粒",
+   "text": "均匀轻盈的胶片/纸纹细噪点铺满全图，消除数码塑料感与色带断层。"
+  },
+  {
+   "label": "交界催生中间色",
+   "text": "暖橙与雾蓝、深绿与奶油白在过渡带自然混出淡桃与青柠等柔润新色。"
+  },
+  {
+   "label": "跨载体强适配性",
+   "text": "既能做纯抽象屏幕底图，也能无缝印上哑光礼盒或卡片充当主肌理。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

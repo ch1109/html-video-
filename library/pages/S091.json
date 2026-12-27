@@ -24,6 +24,49 @@
    }
   ]
  },
- "by": "content-builder",
- "at": "2026-12-27T08:12:37"
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00",
+ "enName": "Light Painting",
+ "definition": "以暗蓝或近黑夜色为画布，用长曝光记录运动点光源在空中拖出的连续发光丝带与飞溅火花，并让真实暖色反光映亮周围环境表面。",
+ "fitLimit": "明亮日光外景或要求极度平整干净的商务扁平信息图，光线轨迹一旦脱离暗环境反差就会发灰失效。",
+ "whyItWorks": "真实夜景提供静止而冷暗的参照物，高亮度连续光轨把不可见的时间轨迹凝固成具象线条，环境地面同步接住暖光漫反射，可信度与奇幻感同时拉满。",
+ "generalPromptZh": "长曝光夜景光绘摄影风格，{background} 保持深蓝冷暗夜色调与清晰低光轮廓，画面中 {subject} 保持静止并带有轻微暗影或半透明长曝光残影，前方半空中悬浮流畅连续的 {accent_color} 螺旋与环形光绘丝带，笔锋边缘伴随细密飞溅火星与自然衰减拖尾，发光轨迹真实照亮下方地面纹理与主体受光面并拉出温暖环境反射，空气通透安静，无生硬合成贴边感。",
+ "generalMotionZh": "按 4.0 秒长曝光书写节奏展开：0.1–2.8 秒高亮笔头携飞溅火星按正弦缓入缓出轨迹从左向右连续挥洒出主光环与辅助波浪线，已走过的光带持续保留并同步照亮下方地面；2.8–3.4 秒完整光迹短暂定格展示全貌；3.4–3.95 秒光带由亮转暗柔和熄灭，收束回静谧夜色。",
+ "generalPromptEn": "Long-exposure night light painting photography style, {background} rendered in deep cool indigo darkness with crisp low-light horizon and textures, {subject} held still with subtle ambient shadow or faint translucent long-exposure ghosting, continuous glowing ribbons and overlapping loops of {accent_color} suspended in midair ahead of the subject, accompanied by crisp flying spark trails and naturally tapering light tips, realistic warm light spill and reflections illuminating the ground surface and nearby object planes, clean photographic realism, no hard composited edges, no watermark.",
+ "fitTasks": [
+  "品牌周年庆与能量轨迹开篇片",
+  "夜间户外运动与音乐MV氛围镜头",
+  "创意魔法、数据流动视觉隐喻",
+  "节庆祝福与手工艺术展示"
+ ],
+ "howToMake": [
+  "底图优先选冷蓝暮色或星空夜景（天空 #08182E–#183558），确保地平线与环境暗部层次不死黑。",
+  "主光轨用暖琥珀金（#FFD28A 至 #FF8C2B），辅光轨搭少量冰青蓝（#8CD8FF）拉出冷暖层次。",
+  "让轨迹具备真实的笔压粗细起伏与交叠过曝白芯，外圈散射微细引力弧线落地的火星。",
+  "务必在光轨正下方地面、水面或主体迎光面补加随距离衰减的暖黄漫反射，杜绝“浮空贴纸感”。",
+  "人物或持灯者可保留 30%–60% 轻微运动模糊或半透明残影，强化长曝光摄影真伪感。"
+ ],
+ "commonPitfalls": [
+  "光轨像均匀粗细的霓虹矢量化管子，缺少白热灯芯、边缘柔晕和火花飞溅。",
+  "空中亮得刺眼，但脚下地面和旁边物体完全没有被照亮，一眼穿帮为后期硬贴。",
+  "背景抬得过亮发灰，削弱了长曝光光轨的发光通透度。"
+ ],
+ "coreTraits": [
+  {
+   "label": "冷夜暗底衬亮轨",
+   "text": "大片深蓝夜空与低饱和冷调前景稳住暗部，把高饱和暖光轨迹衬得极具张力。"
+  },
+  {
+   "label": "白芯暖晕双层光",
+   "text": "光带中心呈高亮白黄芯，外围过渡到暖金橙柔光，交叠处自然叠加提亮。"
+  },
+  {
+   "label": "细密火花抛物线",
+   "text": "丝带外缘甩出沿着重力下坠的微小火花弧线，落地瞬间弹出微小亮点。"
+  },
+  {
+   "label": "真实地面漫反射",
+   "text": "光轨下方的湿沙、草地或木面同步染上暖橙反光，牢牢锚定空间关系。"
+  }
+ ]
 }

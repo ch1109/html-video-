@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S108",
+ "enName": "Sunny Summer Beach",
+ "definition": "明朗晴空与亮蓝分层白浪拍向浅黄细沙，用高饱和明黄/红白单一道具与正午又短又硬的投影，营造通透清爽的夏日度假活力。",
+ "fitLimit": "深秋萧瑟情绪、暗黑悬疑推理或需要庄重典雅调性的高端晚宴片，正午强光与明快海滨撞色过于活泼跳跃。",
+ "whyItWorks": "大面积澄澈天海蓝与干净浅黄沙滩天然拉开冷暖清爽对比，正午高角度短促硬影立刻传递出“阳光炙热明朗”的季节体感，孤立亮色道具一眼即成度假符号。",
+ "generalPromptZh": "清爽明朗夏日海滨阳光视觉风格，正午通透晴空下大面积澄澈亮蓝海水推起两至三层清晰的白色浪花拍向浅金细沙海滩 {background}，退水湿沙带泛着干净柔和的阳光高光，广阔开阔的沙滩或海堤上孤立放置少量醒目高饱和 {accent_color} 配色 {subject} 作为唯一视觉焦点，正午强阳光在其底部投下又短又深、边缘利落的硬阴影，色彩干净明亮、饱和通透不油腻，洋溢松弛愉悦的海岛度假气息。",
+ "generalMotionZh": "按 4.0 秒明快无缝循环呈现：天空阳光射线缓缓均匀旋转；海面三层波浪前后错开节奏持续起伏推进，近岸白色浪花周期性推上沙滩又轻柔退回；海面远景小元素随正弦微幅轻晃，沙滩亮色道具平稳安坐稳住视觉重心。",
+ "generalPromptEn": "Bright crisp sunny summer beach visual style, clear midday sunlight over expansive vibrant turquoise-blue ocean rolling into two to three distinct white foamy wave bands washing onto clean pale golden sand {background}, glossy specular sheen along the wet shoreline sand strip, a single minimalist high-contrast {subject} in vivid {accent_color} placed cleanly as the sole focal accent casting a short dark crisp hard-edged midday shadow underneath, clean airy uncluttered coastal composition, crisp saturated refreshing tones without harsh filters, joyful carefree summer vacation vibe, no watermark.",
+ "fitTasks": [
+  "夏日防晒、冷饮与清凉快消广告",
+  "海岛旅游度假与民宿宣传主视觉",
+  "轻快 Vlog 片头与夏季换季活动页",
+  "儿童暑期科普与轻松生活插画"
+ ],
+ "howToMake": [
+  "蓝黄比例尽量拉成 6:4 或 7:3，海面取亮天蓝 #189AD3 与浅湖蓝，沙滩取暖米黄 #F6DCA0。",
+  "务必画出两到三层明暗递增的海水层次和清晰白浪边，退潮湿沙处带出窄条微亮反光。",
+  "核心道具（如遮阳伞、小车、躺椅、泳圈）选纯明黄 #FFD500 或红白条纹，与蓝海撞出极强清爽感。",
+  "将阳光设为正午高角度直射，在道具底侧压出一块面积小但边缘锐利偏深的短硬影，瞬间拉出夏日烈日感。"
+ ],
+ "commonPitfalls": [
+  "沙滩上塞满太多人群、脚印、垃圾桶和杂乱太阳伞，失去了通透放松的极简高级感。",
+  "阴影打得过于模糊散淡，画面变得像阴天海岸而非盛夏正午。",
+  "把海面调得发青发灰或过度 HDR 过饱和，失去清澈自然的通透呼吸感。"
+ ],
+ "coreTraits": [
+  {
+   "label": "亮蓝沙滩大块撞色",
+   "text": "高占比澄澈海蓝搭配干净浅金细沙，一眼让人感到清凉解暑。"
+  },
+  {
+   "label": "多层清晰白浪带",
+   "text": "海面分出两三道阶梯蓝浪与白色泡沫边，退水湿沙泛起明亮水光。"
+  },
+  {
+   "label": "正午又短又硬投影",
+   "text": "高角度日光压出利落深短阴影，真实传递盛夏阳光灼热通透的质感。"
+  },
+  {
+   "label": "单一亮黄道具点睛",
+   "text": "空旷海滩只摆一两件高饱和明黄或红白物件，干净利落绝不杂乱。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

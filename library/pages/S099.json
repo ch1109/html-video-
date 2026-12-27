@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S099",
+ "enName": "Suspense Thriller",
+ "definition": "大面积暗灰绿低照度空间里仅靠一束发灰冷光罩住孤独主体，辅以反常线索细节、逐字打印的时间戳记录与忽明忽暗的压迫节奏制造寒意。",
+ "fitLimit": "阳光欢快的美食种草、儿童教育或轻快产品卖点展示，阴冷灰绿调与空旷孤立构图会引发不安拒看。",
+ "whyItWorks": "单一锥形冷光剥离了周围安全边界，把大半个画幅交给未知暗处；视觉线索与冷冰文字记录制造逻辑矛盾，加上一瞬熄灯，逼迫观众反复搜寻阴影里的异常。",
+ "generalPromptZh": "悬疑惊悚写实电影感构图，大面积暗灰绿与近黑低照度空间 {background} 笼罩在压抑潮湿的静谧氛围中，画面核心区域仅被一束自上方或局部透出的发灰冷光锥照亮，孤立放置 {subject}，周围散落克制而反常的 {clue_detail} 暗示不久前发生过未知事件，暗处门缝、廊道或阴影深处保留若隐若现的未知纵深，表面纹理写实陈旧并带细腻胶片暗噪，左下角可预留暗部放置极简等宽冷白 {caption_text}。",
+ "generalMotionZh": "按 4.0 秒心理施压节奏展开：0.0–0.4 秒仅见孤立冷光锥与闪烁光标；0.4–1.7 秒左下角匀速逐字打出冷静客观的时间戳记录，制造文字与画面的微妙反差；1.8–3.2 秒右侧暗影深处极其缓慢地浮现未知轮廓；2.5–2.68 秒灯光骤暗一瞬再恢复，诱导观众重新审视画面，随后安静定格收束。",
+ "generalPromptEn": "Suspense thriller cinematic photorealistic style, vast dimly lit dark desaturated slate-green and near-black {background} steeped in cold eerie stillness, a single narrow harsh overhead cone of pale greenish-gray cold light isolating {subject}, accompanied by subtle unsettling {clue_detail} hinting at an unexplained recent presence, deep ominous shadow corridors and half-open thresholds disappearing into impenetrable darkness, weathered realistic surface textures with subtle low-light film grain, quiet dark negative space in the lower-left reserved for minimal monospace pale-white {caption_text}, tense atmospheric dread, no watermark.",
+ "fitTasks": [
+  "悬疑探案、都市怪谈与播客封面",
+  "密室逃脱、推理游戏开篇氛围片",
+  "反转剧情短片引子与悬念留白",
+  "科幻惊悚电影感章节转场"
+ ],
+ "howToMake": [
+  "全图主色压向低饱和灰绿 #1B2421、潮湿暗青 #2B3B38 与深黑 #070A09，彻底拿掉高饱和暖亮色。",
+  "仅布置一处强指向冷光（色温偏青灰 6500K–8000K），照亮占比不超过画幅 20%–30%。",
+  "在受光圈边缘安排一两个不合常理的冷静细节（虚掩暗缝、遗留物件、指向焦点的痕迹），不用血腥堆砌。",
+  "叠入轻微胶片颗粒，左下角配等宽小字时间戳 + 闪烁竖线光标，强化“档案记录”寒意。"
+ ],
+ "commonPitfalls": [
+  "整体亮度打太匀、补光过足，失去了阴影里随时可能冒出东西的未知压迫感。",
+  "直接依赖刺眼大红血字或夸张鬼脸吓人，拉低成廉价恐怖片质感。",
+  "暗部文字记录跑得过快，观众还没读完反转句灯光就闪过，削弱悬念。"
+ ],
+ "coreTraits": [
+  {
+   "label": "单一冷光锥照亮",
+   "text": "发灰偏青的孤立光束切开黑暗，光圈外大部分空间沉入未知暗影。"
+  },
+  {
+   "label": "低饱和灰绿暗调",
+   "text": "潮湿陈旧的墨绿与灰黑墙面自带冷峻压抑感，压低所有多余色彩。"
+  },
+  {
+   "label": "反常冷静线索物",
+   "text": "借湿痕、虚掩门缝或遗落物件制造轻微不对劲，靠想象放大寒意。"
+  },
+  {
+   "label": "打字机记录加闪灯",
+   "text": "等宽时间戳逐字浮现，搭配一次骤暗骤亮迫使观众反复回看阴影。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

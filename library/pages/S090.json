@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S090",
+ "enName": "Fractal Psychedelic",
+ "definition": "以自相似几何单元按固定比例与偏转角逐层无限嵌套，配合螺旋推进或平滑色温递进，制造永远望不到底的催眠纵深与视觉眩晕感。",
+ "fitLimit": "需要平实客观的产品说明、舒缓助眠的极简留白或信息密集的表格汇报，无限嵌套会强烈分散文字阅读注意力。",
+ "whyItWorks": "每一层缩小单元都复制了上一层的结构基因，大脑不断追逐向中心收束的下一个相似点，指数放大与色阶循环叠加后会形成强烈的穿越感。",
+ "generalPromptZh": "分形迷幻自相似嵌套视觉，画面由无限递归的 {subject} 单元铺满 {background}，每一层按固定缩小比例并叠加轻微旋转角向视觉中心逐级收束，大轮廓与内部细部重复同样的几何母题，清晰可见八层以上纵深层次，配色采用 {palette} 从外围向发光核心平滑递进或高饱和循环轮换，中心散发柔和聚焦亮光，构图对称平衡或呈对数螺线展开，精细锐利无杂乱噪点。",
+ "generalMotionZh": "按 4.0 秒指数匀速无缝推进：新一层微缩单元不断从中心核心浮现，随指数级放大稳步外扩至画幅边缘出画，相邻层级之间保持恒定旋转角度差构成旋涡流向；0.0–2.0 秒向外推进三层并完成半轮色相循环，2.0–4.0 秒再推进三层并精确重合回首帧，实现永无止境的穿越感。",
+ "generalPromptEn": "Fractal psychedelic self-similar visual, frame filled with infinitely nested units of {subject} inside {background}, each inner layer scaled down by a constant ratio with a slight progressive rotation converging toward a luminous central focal point, repeating the exact same geometric motif from outer macro frames down to delicate inner carvings across eight or more visible depth tiers, colored with {palette} transitioning smoothly or cycling vibrantly toward the glowing core, balanced radial symmetry or logarithmic spiral composition, razor-sharp crisp detail, no clutter, no watermark.",
+ "fitTasks": [
+  "电子音乐 VJ 循环背景与演出大屏",
+  "梦境穿越、意识流与概念短片转场",
+  "数学科普与黄金螺线/递归视觉化",
+  "品牌先锋创意主视觉海报"
+ ],
+ "howToMake": [
+  "先锁定一个剪影极具辨识度的基础母题（如拱门、星形、螺壳），保证缩小后轮廓仍清晰。",
+  "确定固定缩放系数（如 0.72–0.84）与每层偏转角（如 8°–18°），至少叠出 8–12 层递归纵深。",
+  "配色可选两类：冷深蓝→青绿→暖金发光核心的神秘纵深系，或粉橙青紫黄红六色高饱和迷幻轮换系。",
+  "把最亮的高光压在画面三分之一处或正中无穷远核心，避免四周边缘亮过中心破坏向心力。",
+  "制作循环动画时务必采用指数缩放而非线性缩放，并让周期结束时刚好整数层数无缝衔接。"
+ ],
+ "commonPitfalls": [
+  "使用线性缩放导致画面外层越走越慢、内层突然猛冲，穿越节奏显得生硬卡顿。",
+  "每层嵌套细节过碎且对比度拉太满，缩略图上糊成一团眩目花噪。",
+  "缺少明确的核心发光落点，视线在画面中无处收束。"
+ ],
+ "coreTraits": [
+  {
+   "label": "逐层自相似嵌套",
+   "text": "内部缩小的子结构完整复刻外层造型，连边框雕饰也呈同源小单元排布。"
+  },
+  {
+   "label": "定比缩放加微旋",
+   "text": "每推进一层固定缩小并略微偏转角度，静止图也能读出旋转下坠的动势。"
+  },
+  {
+   "label": "核心发光引力点",
+   "text": "外圈深暗、中心透出暖金或高亮光心，把视线牢牢拽向无限深处。"
+  },
+  {
+   "label": "双轨色彩策略",
+   "text": "既可用深蓝到暖金的优雅过渡，也可用高饱和多色轮换制造强迷幻张力。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

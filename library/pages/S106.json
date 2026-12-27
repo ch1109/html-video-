@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S106",
+ "enName": "Mid-Autumn Moonlit Night",
+ "definition": "深蓝夜空正中偏上高悬一轮硕大暖黄满月，桂枝轻垂、薄云慢流与暖光灯笼克制提亮近景，营造东方含蓄静美的团圆诗意。",
+ "fitLimit": "高速动感电子竞技、硬派科技发布会或高饱和夸张喜剧，沉静舒缓的东方留白氛围与强烈喧闹冲突不搭。",
+ "whyItWorks": "硕大温暖满月占据画面绝对视觉锚点，冷蓝天空与暖黄月辉形成舒缓色温平衡；前景暗影花枝或低矮团圆剪影只点不抢，留出极佳诗意呼吸感。",
+ "generalPromptZh": "东方中秋月夜静美视觉风格，深邃清澈的静谧靛蓝夜空 {background} 中央偏上方高悬一轮硕大饱满、带细腻月表纹理的暖金黄满月，右上角或顶部边缘斜探入几枝深色剪影花枝并点缀细密淡黄桂花与零星飘落花瓣，画面下方安置低矮安静的 {subject} 暗调剪影轮廓或层叠远山，近景仅靠一两盏暖琥珀灯光或窗光克制提亮轮廓，整幅画面冷暖协调、意境温润留白充足，可于满月中央留白托出端庄楷体 {headline_text}。",
+ "generalMotionZh": "按 4.0 秒诗意慢节奏运行：满月恒久明亮稳守中心，半透明薄云缓缓水平漂过，轻悬灯笼微幅慢摆，细小桂花自右上枝头悠然飘落；0.5–1.3 秒月中楷体短标题以 0.8 秒缓入缓出温和显现，1.3–3.4 秒静谧定格供赏读，3.4–4.0 秒文字轻柔淡去接回静夜。",
+ "generalPromptEn": "Serene Eastern Mid-Autumn moonlit night visual style, deep clear tranquil indigo sky {background} crowned by a giant luminous warm pale-gold full moon centered high with delicate subtle crater texture, graceful dark silhouette branches adorned with tiny clustered pale-yellow osmanthus blossoms dipping gently from the upper corner with sparse petals drifting softly downward, the lower edge anchored by quiet low-key silhouettes of {subject} or distant layered blue mountain ridges, restrained warm amber lantern or window glow softly kissing only the immediate foreground, poised poetic negative space leaving calm room for classic serif {headline_text} inside the moon if desired, no clutter, no watermark.",
+ "fitTasks": [
+  "中秋佳节祝福海报与品牌贺卡",
+  "茶饮、月饼与国风文创产品宣传",
+  "古诗词朗诵与东方美学背景片",
+  "家庭团圆记录与温情节日片尾"
+ ],
+ "howToMake": [
+  "月面占据画高约 35%–45% 居上居中，填充暖奶油黄 #FCE8A6 并叠入极柔和真实月海暗纹与微晕。",
+  "天空选用通透深靛蓝 #0E1F3F 至 #183259，底部配两至三层渐近剪影山峦或静谧庭院，不抢圆月。",
+  "右上角斜垂一枝桂花或花叶剪影打破几何绝对对称，几粒细小黄花瓣顺势飘向中景。",
+  "灯笼数量克制在 1–2 盏，色温与满月同属暖琥珀区间，仅轻轻点亮近处桌面或檐角。"
+ ],
+ "commonPitfalls": [
+  "把月亮画得过小又塞满过密建筑与炫彩灯光，瞬间丢失“一轮明月主导”的清雅格局。",
+  "满月外圈光晕过于刺眼爆白，连月表质感与叠加的月中文字都看不清。",
+  "灯笼红得过于刺目饱和，与深蓝宁静月夜产生廉价喜庆冲突。"
+ ],
+ "coreTraits": [
+  {
+   "label": "硕大满月居高锚定",
+   "text": "带柔润月海纹理的暖黄大圆月占据核心，天然吸引视线汇聚。"
+  },
+  {
+   "label": "斜垂桂枝破对称",
+   "text": "右上角探出暗影枝叶与细碎黄花飘落，一瞬点明东方金秋时节。"
+  },
+  {
+   "label": "深蓝静夜留白足",
+   "text": "大片澄净靛蓝天空不做杂乱堆砌，留出呼吸感与题字空间。"
+  },
+  {
+   "label": "微光暖笼安静烘托",
+   "text": "下方剪影仅靠一两处柔和暖灯克制提亮，团圆温情含蓄不喧哗。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

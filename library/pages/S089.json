@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S089",
+ "enName": "ASCII Art",
+ "definition": "在纯黑终端画布上以等宽网格排列的符号字符重构明暗与形体，靠字符笔画密度替代灰阶像素，形成复古命令行计算机视觉。",
+ "fitLimit": "需要细腻肤质还原、复杂照片级景深或低龄卡通亲和力的题材，低分辨率字符网格会丢失微表情与渐变细节。",
+ "whyItWorks": "人眼会自动把密集的 @、#、% 合并为亮面，把稀疏的 :、. 退为暗面，等宽单色网格自带强烈的早期终端记忆与程序生成秩序。",
+ "generalPromptZh": "复古终端 ASCII 字符画风格，纯黑背景 {background} 上铺满严格对齐的等宽字符网格（约 80 列 × 30 行比例），用单一发光 {accent_color} 等宽字体拼出 {subject} 的立体轮廓与表面纹理，受光亮面使用 @、#、% 等高密度笔画字符，中间过渡区使用 *、+、=，背光暗部逐步稀疏为 :、-、.，四周零星点缀极少量微小标点作为环境衬托，边缘锐利发光克制，无额外图形贴图。",
+ "generalMotionZh": "按 4.0 秒匀速无缝循环：等宽字符网格本身固定不动，仅通过更新每个格子的字符值表现变化；{subject} 匀速自转一圈（0.0–2.0 秒转过半圈，2.0–4.0 秒闭合回起点），同时虚拟光源方向随正弦曲线轻微左右摆动，带动高密度字符亮斑在表面平滑迁移。",
+ "generalPromptEn": "Retro terminal ASCII art style, pure black {background} filled with a strictly aligned monospace character grid (roughly 80 columns by 30 rows ratio), rendering the 3D form and surface pattern of {subject} exclusively with glowing single-color {accent_color} monospace glyphs, using dense characters like @, #, % for highlights, *, +, = for midtones, and sparse :, -, . for shadows, accented with a few isolated micro punctuation marks in the surrounding void, crisp terminal legibility, no raster overlays, no watermark.",
+ "fitTasks": [
+  "开发者工具与开源项目片头",
+  "黑客终端、AI 命令行演示包装",
+  "极客科普与算法可视化过场",
+  "复古数字艺术循环背景"
+ ],
+ "howToMake": [
+  "确定等宽网格密度（常用 60–100 列，行高约为字宽 1.8–2 倍），保证缩放后单个符号仍能看清。",
+  "先用单色柔和明暗渲染出主体轮廓和方向光球面，再按亮度分档映射字符集（如 ' .:-=+*#%@'）。",
+  "主体配色收敛为经典终端磷光绿 #4ADE80 配纯黑底 #0A0C0A，或琥珀橙、冰青单色系。",
+  "背景只留零散孤立字符（间距拉开），衬托中心主体的字符密度对比。",
+  "动画务必按网格重采样字符而非直接旋转位图，保持真正终端逐字符刷新的质感。"
+ ],
+ "commonPitfalls": [
+  "字符集太少或明暗分档不匀，主体变成一团平扁的井号色块，缺乏立体球感。",
+  "字体非等宽或行距过紧，导致纵向字符粘连、轮廓被拉成扁椭圆。",
+  "叠加过多霓虹光晕与彩色渐变，掩盖了字符本身干净利落的排布美感。"
+ ],
+ "coreTraits": [
+  {
+   "label": "等宽字符成体",
+   "text": "完全摒弃实心色块与描边，仅凭行列对齐的等宽符号勾勒形体边界。"
+  },
+  {
+   "label": "密度替代明暗",
+   "text": "高光处填满 @、#、% 粗密符号，背光处逐级稀疏为冒号、短横与圆点。"
+  },
+  {
+   "label": "单色终端磷光",
+   "text": "纯黑底色衬托单一亮绿色等宽字，一眼建立复古命令行识别度。"
+  },
+  {
+   "label": "零散微粒衬景",
+   "text": "四周黑底漂浮几处孤立小点与短划，既留呼吸感又呼应字符介质。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

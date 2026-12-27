@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S094",
+ "enName": "Cozy Healing Flat Illustration",
+ "definition": "低对比暖奶油与浅米沙配色、无硬黑描边的圆润扁平造型，配以呼吸般微动与缓慢飘落的花瓣，传递松弛安心的日常治愈氛围。",
+ "fitLimit": "硬核工业科技、冲突强烈的竞技对抗或暗黑悬疑题材，过于软糯的低对比粉暖色会削弱紧迫与专业锋芒。",
+ "whyItWorks": "全画面消除尖锐直角和刺眼纯黑，色值集中在高明度暖杏、奶白与淡粉区间，缓慢而规律的呼吸微动天然同步观众的放松节律。",
+ "generalPromptZh": "治愈系低对比暖调扁平插画风格，无黑色硬描边，画面以温柔的 {background} 为底（如浅奶油米色与暖沙色柔和坡地），居中安置造型圆润软萌的 {subject}，整体配色柔和收敛在 {palette} 的低饱和粉暖色调区间，仅用极浅的椭圆地面阴影交代着地关系，背景点缀极简圆云与柔和暖阳，空中稀疏斜飘着软粉花瓣与微小休止符号，留白宽裕安静。",
+ "generalMotionZh": "按 4.0 秒温柔呼吸节奏无缝循环：主体核心按正弦缓入缓出做约 7% 幅度的微鼓与回落，模拟熟睡或呼吸起伏；附属小细节轻柔慢摆；远景云朵缓慢水平飘移，花瓣以轻盈斜线持续飘落不间断，整体节奏慢而稳，没有任何突发弹性冲撞。",
+ "generalPromptEn": "Cozy healing low-contrast warm flat illustration style with no harsh black outlines, gentle {background} featuring soft cream-beige sky and muted sand hills, a rounded softly proportioned {subject} resting calmly near the center, cohesive low-saturation pastel palette of {palette} with minimal soft oval contact shadows grounding the figure, simple puffy cloud and pale glowing sun in the distance, sparse drifting soft petals floating diagonally through airy open space, calm comforting atmosphere, clean vector finish, no watermark.",
+ "fitTasks": [
+  "睡眠白噪音、冥想与有声书循环背景",
+  "宠物日常、母婴关怀与生活vlog片头",
+  "心理健康科普与暖心节日问候",
+  "咖啡烘焙与治愈系品牌小动画"
+ ],
+ "howToMake": [
+  "背景色选明度 90% 以上的奶油杏/浅米（#FFF0E3–#F8E5D4），地面压低半档成浅暖沙色（#E5BE9E）。",
+  "主体一律采用大圆角椭圆拼接，摒弃锐角和粗黑线，五官用极简弧线或柔和淡粉腮红点缀。",
+  "花瓣或飘落物用 2–3 档明度接近的淡珊瑚粉，大小错落、方向统一斜飘，密度克制。",
+  "脚下只加一块透明度 10%–18% 的柔暗椭圆接触影，既稳住重心又不破坏扁平轻盈感。",
+  "动效主律动锁定在 0.25–0.5 Hz 的呼吸周期，让云朵和花瓣做匀速缓慢层叠运动。"
+ ],
+ "commonPitfalls": [
+  "加了深黑粗描边或强反差阴影，画面瞬间变成普通儿童简笔画，失去柔雾治愈感。",
+  "背景飘落花瓣数量太多太密，像飞雪或干扰噪点，压过主角安静姿态。",
+  "主色调加入高饱和亮绿或电蓝，打破温润统一的低对比暖米氛围。"
+ ],
+ "coreTraits": [
+  {
+   "label": "去描边圆润体块",
+   "text": "全图省略硬黑线，仅靠奶白、浅杏与暖沙等邻近色块软化轮廓。"
+  },
+  {
+   "label": "低对比暖粉奶油调",
+   "text": "明度高且饱和度低，久看眼睛轻松不刺激，天生带有温暖午后气息。"
+  },
+  {
+   "label": "舒缓呼吸感微动",
+   "text": "主体幅度极轻的起伏与慢飘花瓣共同营造像白噪音一样的放松节奏。"
+  },
+  {
+   "label": "宽敞留白少元素",
+   "text": "前景只留主角，远景只配一云一日，视线无需在杂物间跳跃。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

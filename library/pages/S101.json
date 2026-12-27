@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S101",
+ "enName": "Cinematic Trailer",
+ "definition": "宽银幕上下黑边锁住电影画幅，黑场短句与情绪空镜越切越快，最终以慢推放大落到质感片名与上映信息，靠加速剪辑拉满期待感。",
+ "fitLimit": "需要稳态细读的图表课程、步骤教程或冗长产品参数页，高频硬切与黑场间隔会打断知识连贯理解。",
+ "whyItWorks": "2.39:1 上下黑边瞬间唤醒院线观影仪式感；“黑场留白→远景起势→火光冲突→眼神爆点→片名定音”的渐进加速切法，把情绪精准推到最高峰后一举收住。",
+ "generalPromptZh": "电影预告片宽银幕分镜构图，上下保留厚重纯黑遮幅黑边形成 2.39:1 宽银幕比例，暗调电影级 {background} 中居中聚焦具有强烈悬念张力的 {subject}，色彩采用高对比冷暖对撞的 {palette}，画面克制极简、主体占比明确，预留居中片名落点空间，配合细腻胶片颗粒与暗角聚焦，呈现大银幕高潮卡点前的屏息质感，可承接极简居中金属感或暖金色 {headline_text}。",
+ "generalMotionZh": "按 4.0 秒渐加速预告片节奏推进：0.0–1.1 秒纯黑银幕淡入淡出悬念短句；1.1–1.9 秒硬切远景并缓推放大约 12%；1.9–2.4 秒硬切高反差暖色冲突画面；2.4–2.8 秒极短闪切眼神/细节特写并快速放大；2.8–3.92 秒砸出金色片名与副标，保持轻微缓推至末尾淡出。",
+ "generalPromptEn": "Cinematic film trailer widescreen composition with bold solid black letterbox bars top and bottom creating a classic 2.39:1 scope frame, moody high-contrast dark {background} centering a dramatic evocative {subject}, stylized cinematic {palette} color contrast with strong focal isolation and generous negative space, subtle theatrical vignette and fine film grain evoking a suspenseful big-screen crescendo, leaving crisp room for centered warm-gold or metallic {headline_text} title card reveal, clean theatrical framing, no clutter, no watermark.",
+ "fitTasks": [
+  "品牌年度大片与发布会倒计时先导片",
+  "游戏大作/剧集上线悬念预告",
+  "个人作品集开场高光混剪",
+  "活动主视觉揭晓与史诗感章节卡"
+ ],
+ "howToMake": [
+  "先在上下各加画高 12%–13% 的纯黑遮幅（Letterbox），立刻定出宽银幕视觉语法。",
+  "安排 4–5 段递减时长镜头（如 1.1s → 0.8s → 0.5s → 0.4s → 1.2s 片名），让观众呼吸随剪辑加快。",
+  "冷调远景与暖金/赤红特写交替出现，靠色温硬切替代花哨转场特效。",
+  "每一段静图或实拍均叠加 8%–15% 慢推放大（scale 1.0→1.12），杜绝死板静止帧。",
+  "收尾片名采用拉宽字距的大衬线体或简洁粗黑体，配色取暖金 #E6C16E 或冷白，副标再缩小两档。"
+ ],
+ "commonPitfalls": [
+  "黑场、风景、特写每段时长一模一样，变成平庸幻灯片，毫无紧张加速感。",
+  "滥用旋转、翻页或闪光转场，破坏院线预告片最经典的干净硬切力量。",
+  "片名字距过挤或装饰花边太重，冲散大银幕收尾的庄重余韵。"
+ ],
+ "coreTraits": [
+  {
+   "label": "宽银幕上下黑边",
+   "text": "厚重上下遮幅压紧纵向视野，一帧就建立强烈的院线电影仪式感。"
+  },
+  {
+   "label": "镜头逐段加速切",
+   "text": "从黑场短句到特写闪帧时长一路压缩，精准把期待感推到顶点。"
+  },
+  {
+   "label": "冷暖交替强反差",
+   "text": "深蓝冷夜与火光暖赤硬切对撞，情绪跃升利落且无需复杂滤镜。"
+  },
+  {
+   "label": "落版片名稳收尾",
+   "text": "高潮急切后突然沉静放大暖金片名，留给观众回味与记忆锚点。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S100",
+ "enName": "Romantic Confession",
+ "definition": "柔焦桃粉光斑背景上居中放置律动红心与轻飘深浅花瓣，以洁白纤细楷体缓慢托出真挚短句，营造甜蜜轻盈的告白氛围。",
+ "fitLimit": "严肃商业财报、硬核科技拆解或冷峻悬疑叙事，高比例桃粉与心形元素会带来过强的私人浪漫属性。",
+ "whyItWorks": "大面积柔和失焦光斑把杂乱信息完全抹净，唯一高饱和红心稳锁中心视点，每两秒规律的轻跳模仿真实心动节拍，让简短告白词格外真挚耐看。",
+ "generalPromptZh": "浪漫柔美告白视觉风格，浅桃粉到珊瑚粉平滑晕染的 {background} 上铺满大小错落的白色半透明柔焦圆形光斑，画幅正中安置造型圆润饱满、边缘带轻柔外发光的 {subject}（主色调取温暖鲜亮的 {accent_color}），深粉与浅白两色花瓣沿着柔和斜线在空中轻盈飘散，下方留白区域居中排布洁白优雅的纤细楷体或手写体 {headline_text}，带极轻软阴影保证可读性，整体甜蜜通透、温柔干净。",
+ "generalMotionZh": "按 4.0 秒温柔心动循环运行：中央主体按每秒两次频率规律做轻微脉动放大（最大幅度约 9%）模拟轻快心跳；深浅花瓣自左向右柔和斜飘并持续补充；0.7–1.4 秒下方告白短句以缓入缓出柔和浮现，1.4–3.4 秒安心停留供阅读，3.4–4.0 秒轻柔淡出接回起点。",
+ "generalPromptEn": "Romantic soft-focus confession visual style, smooth blush-pink and peach gradient {background} filled with softly blurred translucent white circular bokeh orbs of varying sizes, centered clean rounded {subject} rendered in warm vivid {accent_color} with a gentle diffused outer glow, delicate deep-pink and pale-white petals drifting diagonally across the frame, clean open lower margin displaying graceful slim white serif or calligraphic {headline_text} with a faint soft drop shadow for crisp legibility, dreamy luminous tender atmosphere, clean finish, no watermark.",
+ "fitTasks": [
+  "情人节、七夕与纪念日告白贺卡",
+  "婚礼开场暖场与求婚VCR片尾",
+  "美妆香氛与甜品礼盒柔美宣传",
+  "情感电台封面与表白短句视频"
+ ],
+ "howToMake": [
+  "底色选浅桃粉 #FFD2DA 至 #FFAAB9 的柔顺径向渐变，避免刺眼荧光玫红。",
+  "全画布分散 10–20 个大小悬殊的白色柔光圈（透明度 15%–35%，高斯模糊柔化），拉开空间层次。",
+  "中心主体色值提纯至珊瑚玫红 #F24D6B，周围加一圈柔和同色光晕托出温热感。",
+  "花瓣选椭圆与水滴简化形，用深粉与纯白两色错开大小与角度，沿 20°–35° 统一斜向飘移。",
+  "文字首选清秀楷体或细衬线白字，字数控制在 4–10 字，加极浅暖粉阴影防止溶入亮斑。"
+ ],
+ "commonPitfalls": [
+  "背景粉色饱和度过高且光斑边界发硬，像老旧廉价喜帖贴纸。",
+  "心形跳动缩放幅度超过 20% 或节奏过急，显得局促滑稽而非心动温柔。",
+  "文字颜色太浅又没有柔影托底，在白色光斑飘过时瞬间看不清。"
+ ],
+ "coreTraits": [
+  {
+   "label": "桃粉渐变柔光斑",
+   "text": "柔和失焦的白色光圈悬浮在粉暖底色上，自带梦幻浅景深空气感。"
+  },
+  {
+   "label": "居中暖红心跳点",
+   "text": "饱满圆润的主体以规律轻跳稳住视觉重心，情绪直白纯粹。"
+  },
+  {
+   "label": "双色花瓣斜向飘",
+   "text": "浅白与深粉花瓣轻盈错落穿行画幅，增添温柔动态层次。"
+  },
+  {
+   "label": "纤细白字慢显收",
+   "text": "简短告白语居中缓缓浮现停留后淡去，不抢画面却直击情绪。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

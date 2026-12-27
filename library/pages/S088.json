@@ -24,6 +24,49 @@
    }
   ]
  },
- "by": "ft-intake",
- "at": "2026-12-27T01:36:45"
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00",
+ "enName": "Glitch Art",
+ "definition": "在清晰可读的主体或排版画面上注入横向条带错位、RGB/青红通道分离、扫描线与高饱和矩形碎块，用短暂可控的信号失真制造数字故障张力。",
+ "fitLimit": "需要温润治愈氛围、长时间精细文字阅读或严肃医疗政务播报的段落，高频撕裂会干扰信息信任感。",
+ "whyItWorks": "稳定帧建立结构锚点，短促切片错位打破视觉预期，红青重影与色块只停留在局部或毫秒级瞬间，观众在“失真”与“可读”的拉扯里立刻感到信号异常与赛博紧张感。",
+ "generalPromptZh": "数字故障艺术视觉风格，{subject} 置于 {background} 中保持主体轮廓清晰可辨，全图叠加细腻水平扫描线与局部横向条带切片错位，高对比边缘分离出克制的青红 RGB 通道重影，并在画面局部散布少量高饱和 {accent_color} 矩形像素碎块与轻微色带噪点，整体既保留原始结构又呈现信号短暂中断的干扰质感，无多余文字水印。",
+ "generalMotionZh": "以 3.2–4.0 秒循环节奏运行，遵循“静稳—短爆—恢复”律动：绝大多数时间画面保持可读，仅边缘带极轻微红青色偏；在 0.3–0.5 秒与 0.7–1.1 秒处各触发一次横向切片左右急拉并闪出青、黄、粉矩形碎块，每次持续约 0.1–0.2 秒后硬切回原位，2.0 秒前后再现一次较长抖动收束。",
+ "generalPromptEn": "Digital glitch art visual style, {subject} set against {background} with its main silhouette kept clearly readable, overlaid with fine horizontal scanlines and localized horizontal slice displacement, restrained cyan-red RGB chromatic channel separation along high-contrast edges, and sparse high-saturation {accent_color} rectangular pixel blocks and subtle banding noise scattered across select bands, preserving structural clarity while evoking a brief signal interruption, clean finish, no watermark.",
+ "fitTasks": [
+  "赛博科技与网络安全短片片头",
+  "悬疑反转或信号中断转场",
+  "电子音乐节拍卡点视觉包装",
+  "产品报错警示与赛博风海报"
+ ],
+ "howToMake": [
+  "先完成构图锐利、结构规整的原图或标题排版，作为故障叠加前的锚点底稿。",
+  "在局部横向带区（高约画面 2%–6%）裁切并左右位移 4–18px，避开核心人脸与主信息中心。",
+  "复制亮边与线条图层，将红通道与青/蓝通道分别水平错开 2–6px 形成色偏重影。",
+  "叠一层透明度 6%–14% 的水平细扫描线，再点缀少量亮粉、明黄、电青硬边小矩形碎块。",
+  "做动画时把故障爆发压在 2–5 帧内并硬切恢复，避免全程匀速摇晃造成视觉疲劳。"
+ ],
+ "commonPitfalls": [
+  "整幅画面持续大面积撕裂，观众完全辨认不出原本是什么主体或文字。",
+  "通道分离偏移过大，高光边缘发糊发脏，看起来像失焦而非数字信号错位。",
+  "故障碎块颜色过多且平均铺满四角，抢走主视觉焦点。"
+ ],
+ "coreTraits": [
+  {
+   "label": "横向切片错位",
+   "text": "局部细横带沿水平方向短暂错开，破坏笔直线条却保留整体轮廓。"
+  },
+  {
+   "label": "青红通道分离",
+   "text": "窗框、树梢或文字边缘出现青绿与洋红/红色像素重影，模拟色度同步偏差。"
+  },
+  {
+   "label": "细密水平扫描线",
+   "text": "暗底或整屏覆盖均匀细横纹，补足老式监视器与视频信号质感。"
+  },
+  {
+   "label": "克制色块点缀",
+   "text": "高饱和黄、青、粉硬边矩形只在故障瞬间局部闪现，用完即收。"
+  }
+ ]
 }

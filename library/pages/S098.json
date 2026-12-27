@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S098",
+ "enName": "Dark Gothic",
+ "definition": "深黑石砌与尖拱廊柱构筑高耸幽闭纵深，暗红帷幔或彩窗与攀爬枯藤收拢前景，全场仅靠簇拥烛火点亮神秘庄重的戏剧暗调。",
+ "fitLimit": "阳光明快的儿童教育、清新快消或扁平商务数据图表，压抑深暗的阴影和枯藤意象会带来距离感。",
+ "whyItWorks": "垂直伸展的尖拱线条引导视线向上拉高空间尺度，大面积暗影把环境压进神秘背景，暖黄摇曳的烛光成为唯一焦点光源，自带古典戏剧宿命感。",
+ "generalPromptZh": "暗黑哥特电影级氛围视觉，以深黑与低饱和冷灰石砌架构出高耸对称或透视纵深的尖拱廊柱与细长竖向立面 {background}，画面左右边缘与柱脚蔓延着暗红带刺枯藤与细小暗红花朵形成天然暗角画框，{subject} 安置在前景或透视汇聚点上，全场以错落点亮的暖琥珀烛台与跳动烛火作为唯一主光源，在粗糙石面、古老纹饰与暗红织物边缘勾出摇曳暖金轮廓光，幽邃神秘、层次细腻不死黑。",
+ "generalMotionZh": "按 4.0 秒幽暗生长与摇曳节奏展开：开场仅见深红尖拱背景与不安跳动的暖色烛火；0.1–2.4 秒左右两侧暗红/深绿带刺藤蔓由地面沿拱边曲线缓入缓出向上攀爬蔓延，叶片与暗红花朵随枝条经过依次绽放；2.4–3.5 秒藤蔓定型，烛火与光晕持续做微幅无规律闪烁；末尾藤蔓沿原路轻柔收退。",
+ "generalPromptEn": "Dark gothic cinematic visual style, towering vertical stone architecture with pointed arches, slender ribbed columns, and deep dramatic perspective forming {background} in near-black charcoal and muted slate tones, tangled dark crimson thorny vines with muted red blossoms creeping inward from both side edges and floor corners to frame the composition, {subject} positioned at the focal point or vanishing axis, lit solely by clusters of flickering warm amber candles and candelabras casting soft golden rim light across worn stone surfaces and rich dark burgundy drapery, deep moody shadows preserving fine texture detail without crushing to flat black, solemn atmospheric mystery, no watermark.",
+ "fitTasks": [
+  "悬疑古堡、暗黑奇幻与游戏剧情预告",
+  "香水、红酒与暗调复古奢侈品短片",
+  "万圣节与古典文学有声书视觉",
+  "金属/交响摇滚演出背景与海报"
+ ],
+ "howToMake": [
+  "建筑或框架多用 1:2 以上修长尖拱比例与对称列柱，拉出庄严肃穆的垂直压迫感。",
+  "主色调锁定近黑 #0D0B0C、灰石 #2B2A29、深酒红 #5A161A 三档，把亮部严格留给烛火 #FFB84D。",
+  "在画面左右边缘安排攀爬藤蔓、枯枝或残破帷幔做天然前景框，进一步收拢视觉中心。",
+  "暗部石砖与雾气需保留 6%–15% 的可见层次，靠烛火衰减和微弱冷灰雾光区分前中后景。"
+ ],
+ "commonPitfalls": [
+  "暗部直接压死成纯黑一大块，既看不出尖拱雕饰，也让画面显得廉价空洞。",
+  "暗红用得过于鲜艳荧光，丢失了哥特风格沉淀厚重的酒红陈旧感。",
+  "到处打满冷蓝紫补光或强顶灯，破坏了“唯烛火微明”的古典神秘氛围。"
+ ],
+ "coreTraits": [
+  {
+   "label": "高耸尖拱竖向构图",
+   "text": "修长尖拱廊柱与竖线构成宏大幽邃的纵深空间，拉满宗教与古堡仪式感。"
+  },
+  {
+   "label": "暗红酒色配枯藤",
+   "text": "低明度暗红彩窗、地毯与左右攀爬的带刺藤蔓共同压出危险优雅的边缘画框。"
+  },
+  {
+   "label": "烛火作为唯一光源",
+   "text": "暖黄跳动烛台只照亮近处石阶与桌面轮廓，让其余角落沉入深沉夜影。"
+  },
+  {
+   "label": "摇曳不稳光晕节奏",
+   "text": "火焰微弱而持续地晃动并同步改变暖光半径，让静谧场景始终暗藏张力。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

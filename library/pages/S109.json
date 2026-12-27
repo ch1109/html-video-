@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S109",
+ "enName": "Serene Polar Aurora",
+ "definition": "深蓝冰原或极夜海面上空飘荡着柔和弯曲的绿蓝紫极光光带，广阔低饱和雪地仅点缀极小主体或一扇暖窗微光，营造极度空旷圣洁的静谧感。",
+ "fitLimit": "热闹嘈杂的促销大促、高密度多栏图表或明快暖橙夏日题材，冰冷辽阔的极夜留白会压低喧嚣热络情绪。",
+ "whyItWorks": "极高占比的深蓝与冰白冷调瞬间清空多余情绪噪点，天际柔曲流动的极光提供轻盈的视觉引导线，画面角落极小的主体反衬出天地无比辽阔与安宁。",
+ "generalPromptZh": "极地极光静谧空旷视觉风格，高占比深靛蓝极夜星空与一望无际的冰蓝雪原或极地冰海 {background} 上下舒展，天际优雅横亘着两至三条柔和弯曲、半透明发光的 {accent_color} 极光缎带，极光微弱倒映在下方冰雪或深蓝水面上，画面左下或右下三分之一处极克制地点缀极小尺度的 {subject}，远处起伏着柔和低矮的冰山与雪脊轮廓，整体冷澈空灵、安宁纯净、大面积留白毫无拥挤感。",
+ "generalMotionZh": "按 4.0 秒空灵呼吸无缝循环：0.0–0.4 秒从蓝黑暗场柔和亮起如刚睁开眼；0.4–3.6 秒远方冰山极缓慢左移约 4%，前景浮冰略快形成安静视差，天际多色极光光带按正弦曲线柔缓摆动变形并微映冰面；3.6–4.0 秒轻柔暗回蓝黑，安静无缝衔接下轮循环。",
+ "generalPromptEn": "Serene polar aurora minimalist visual style, vast quiet deep-indigo arctic night sky above an expansive pale ice-blue snowfield or calm dark polar sea {background}, two to three gracefully curving translucent ribbons of luminous {accent_color} aurora borealis drifting across the upper sky and casting a faint soft glow across the snow or ice below, a tiny restrained scale {subject} nestled humbly in the lower-left or lower-right third emphasizing immense solitude and calm, low distant icy peaks or gentle snow ridges anchoring the horizon, ethereal tranquil clarity, expansive negative space, no clutter, no watermark.",
+ "fitTasks": [
+  "睡眠助眠、冥想与纯音乐动态背景",
+  "北欧极光旅行与户外羽绒品牌大片",
+  "环保公益、气候科普与自然纪录片",
+  "年终回顾安静治愈系开场/落版"
+ ],
+ "howToMake": [
+  "整体严格压进冷蓝谱系：天空 #061326 至 #132C4B，冰雪亮部取柔和冰蓝白 #A8C5DE 而非刺眼纯白。",
+  "极光光带保持 2–3 道柔软弧线，内部由底部偏亮翠绿/冰青向上渐隐成蓝紫并羽化消散在星空里。",
+  "画面留白率维持在 75% 以上，主体尺幅压到画宽 5%–15% 偏置三分线角落，立刻拉出“天地辽阔”的孤独诗意。",
+  "冰面或雪原可映出极淡的绿色环境反光；若放建筑小窗，只透一星极小的 2600K 暖光即可，切忌打亮四周。"
+ ],
+ "commonPitfalls": [
+  "把极光画成边缘锐利、像彩虹荧光灯管一样的实心彩带，失去薄纱流动的空灵通透。",
+  "主体放大塞满画面中间，完全破坏了极地美学最珍贵的“微小生命感与广袤留白”。",
+  "在雪地上强加过亮紫红霓虹光晕，使画面显得躁动俗气而不静谧。"
+ ],
+ "coreTraits": [
+  {
+   "label": "薄纱流动极光带",
+   "text": "柔和弯曲且边缘渐隐的绿蓝光带横过深空，轻微照亮下方冰雪表面。"
+  },
+  {
+   "label": "大面积冷蓝极留白",
+   "text": "深靛蓝夜空配一望无际的冰蓝雪原，彻底剥离多余喧嚣与杂物。"
+  },
+  {
+   "label": "微小主体衬辽阔",
+   "text": "极小尺度的静物偏置角落，用极致比例反差衬出天地的广阔安宁。"
+  },
+  {
+   "label": "慢视差呼吸显隐",
+   "text": "远景冰山几乎静止、浮冰缓缓错移，首尾轻暗淡出如安静的一呼一吸。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}
