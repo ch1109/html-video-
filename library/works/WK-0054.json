@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "id": "WK-0054",
+  "title": "【定格动画】纸想告诉你",
+  "author": "小小随9",
+  "say": "2 分半钟的手工定格动画短片《纸想告诉你》，全部片头、信件、网页、云朵海洋与照片均以牛皮纸、剪纸与真实双手逐帧拍摄完成。",
+  "take": "保留了真实纸张边缘阴影、折痕与人手入画摆放的触感，把平面网页与生活记忆转译成可触摸的纸片拼贴小剧场。",
+  "limits": "1. 发布于 2017 年，官方雪碧图单格分辨率为 160x90；属于学生/独立定格作品；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 160x90），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "实物剪纸、牛皮纸、单反逐帧定格拍摄（作品页未写具体剪辑软件）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17x411G73t/",
+      "why": ""
+    }
+  ],
+  "published": "2017-09-24",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 150,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17x411G73t/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 43545,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17x411G73t/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 681,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17x411G73t/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1437,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17x411G73t/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 9,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17x411G73t/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 767,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 30.0,
+      "title": "手工剪纸标题与纸面双手交互",
+      "see": "第 0 秒暖黄牛皮纸面上粘贴着剪裁成型的立体白纸字“纸想告诉你”与拼音纸条；第 30 秒真实双手合拢在绘有女孩头像与邮票边框的信纸上方，纸面投影自然柔和。",
+      "why": "全程保持同一暖色牛皮纸桌面和柔和侧顶光，让立体剪纸文字与真实人手处于同一物理空间，温暖且连贯。",
+      "how": "1. 选用带肌理的暖色牛皮纸作为固定俯拍背景；2. 固定三脚架垂直俯拍并保持单侧柔光一致；3. 偶尔让真实双手入画摆纸强化手工质感。",
+      "refs": [
+        "S040"
+      ],
+      "dims": [
+        "material",
+        "layout",
+        "type"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 66.0,
+      "to": 90.0,
+      "title": "多层彩色剪纸景片与照片拼贴",
+      "see": "第 66 秒蓝纸裁剪的波浪层与米白剪纸云朵构成简明分层海景；第 90 秒双手在裸色纸底上摆上一张高饱和绿色实拍照片，形成手绘剪纸与真实照片的材质反差拼贴。",
+      "why": "平面纸片与真实照片的混搭既保留了定格动画的童趣跳帧感，又能在情绪高点切入真实照片唤起共鸣。",
+      "how": "1. 用蓝色与米白卡纸分层叠放制造简易前后景；2. 帧率控制在逐帧感明显的 8–12fps；3. 关键回忆节点直接摆入裁切方正的实拍照片贴片。",
+      "refs": [
+        "S040"
+      ],
+      "dims": [
+        "material",
+        "color",
+        "transition"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/11",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

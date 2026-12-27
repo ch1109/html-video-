@@ -1,0 +1,132 @@
+{
+  "v": 1,
+  "id": "WK-0044",
+  "title": "AIGC情感叙事短片《Him》—【B站AI创作大赛-开放赛道】",
+  "author": "Kesynuj",
+  "say": "约 6 分钟的 AIGC 情感叙事短片《Him》，讲述独居女性与口袋里的 AI 设备“Him”建立亲密关系并最终告别的故事，片尾公开了多模型协同制作管线。",
+  "take": "固定室内暖光把近景对话人物肤色与轮廓压稳，再用多角度与夜景侧脸检验人物一致性；片尾直接列出五款视频生成模型，体现按镜头类型与表现需求组合不同模型的实战流程。",
+  "limits": "1. 本片为国产 B 站公开 AI 短片，并非 N224 原出处 YouTube 视频（2FTyd4waDgs）；片尾列出 5 款视频模型但未逐镜标注每镜具体对应的单个模型；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 480x270），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "Gemini 3 Pro（故事编辑）、Kling 2.6、Kling O1、Seedance 1.5 Pro、MiniMax Hailuo 2.3、Wan 2.6、CapCut Pro（据片尾第 325–337 秒实看字幕）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zfz7BVEHx/",
+      "why": ""
+    }
+  ],
+  "published": "2026-01-21",
+  "kinds": [
+    "ai",
+    "edit"
+  ],
+  "seconds": 352,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zfz7BVEHx/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 2086928,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zfz7BVEHx/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 112788,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zfz7BVEHx/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 24613,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zfz7BVEHx/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 1605,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zfz7BVEHx/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 3853,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 63.0,
+      "to": 81.0,
+      "title": "固定暖光近景对话与表情稳定性",
+      "see": "第 63 秒与第 81 秒均处于同一暖黄灯笼暗调室内，米白短袖女主坐在画面偏左位置，面部受光方向与虚化背景点光源保持一致，表情从直视微愣转向侧目微笑。",
+      "why": "锁定机位焦段、背景光源色温与服装颜色，让跨镜头切回时面部结构与肤色漂移更小，观众注意力集中在情绪细微变化。",
+      "how": "1. 对话场次统一固定暖色主光方向与背景虚化点光源位置；2. 角色着纯色低纹理衣物减少逐帧衣纹闪烁；3. 单镜只安排微幅转头或眼神变化。",
+      "refs": [
+        "N224"
+      ],
+      "dims": [
+        "material",
+        "camera",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 122.0,
+      "to": 203.0,
+      "title": "双视角对比与夜景侧脸一致性",
+      "see": "第 122 秒画面左右并列展示同一女性的微侧正面与右侧面近景，耳畔白色耳机与五官比例清晰一致；第 203 秒切至高楼夜景阳台，仍以右侧背侧脸入镜保持轮廓稳定。",
+      "why": "先在近景固定下对齐角色正侧面特征，再切换到逆光城市夜景时仍选择最稳的侧脸角度，避免全正面大动作失真。",
+      "how": "1. 制作前先为角色准备正面、四分之三侧面与侧脸参考图；2. 外景或暗光大场面优先采用背侧或侧脸轮廓镜头；3. 逐镜核对耳机等固定配饰位置。",
+      "refs": [
+        "N224"
+      ],
+      "dims": [
+        "camera",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 325.0,
+      "to": 331.0,
+      "title": "片尾披露多模型分工管线",
+      "see": "第 325 秒左侧黑底白字列出“Gemini 3 Pro”配合右侧画中画演示；第 331 秒左侧黑底白字完整列出“Kling 2.6 / Kling O1 / Seedance 1.5 Pro / MiniMax Hailuo 2.3 / Wan 2.6”五款视频生成模型，右侧配红色外套口袋中的设备特写。",
+      "why": "用黑底片尾卡清晰交代脚本编辑与五款视频模型的组合使用，打破单一模型硬撑全片的局限，给出可复用的多工具协作清单。",
+      "how": "1. 把镜头拆为近景口型表情与大场面动态两类；2. 按模型擅长项分别出片并用同一套角色参考图校验；3. 剪辑阶段统一调色收口。",
+      "refs": [
+        "N224"
+      ],
+      "dims": [
+        "narrative",
+        "type"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/01",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

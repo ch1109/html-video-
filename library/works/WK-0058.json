@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "id": "WK-0058",
+  "title": "【IGN】电影《沙丘2》正式预告",
+  "author": "IGN中国",
+  "say": "IGN 中国发布的科幻电影《沙丘2》正式预告片，展现广袤沙海、黑白红外角斗场、红色柔光导演字卡与逆光剪影群像。",
+  "take": "大场面预告片中光影与色彩的极端分段设计：红黑暗场柔光字卡承接情绪转场、黑白强光角斗场制造冷冽异质空间、黄昏沙脊逆光剪影放大史诗尺度。",
+  "limits": "1. 该 B 站稿件为 IGN 中国官方转载预告片，发布于 2023 年（距今超 3 年）；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 480x270），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "没有说明（官方电影预告片）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sL411a7hk/",
+      "why": ""
+    }
+  ],
+  "published": "2023-05-04",
+  "kinds": [
+    "edit"
+  ],
+  "seconds": 145,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sL411a7hk/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 177550,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sL411a7hk/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 4949,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sL411a7hk/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 787,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sL411a7hk/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 704,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sL411a7hk/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 5103,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 48.0,
+      "to": 106.0,
+      "title": "红黑柔光导演字卡与黑白强光对比",
+      "see": "第 48 秒暗红晕染黑底中央浮现细小暗金字“丹尼维勒纳夫 导演作品”；第 106 秒骤切为高反差黑白画面，两位角斗士背对与正对站立在强光照射的几何斜纹看台前。",
+      "why": "打破一成不变的黄沙暖色，用红黑过渡字卡自然把预告片引入冷峻黑白段落，视觉新鲜感与章节分隔感极强。",
+      "how": "1. 在章节转场处插入纯色渐变柔光字卡（如深红渐变至纯黑）；2. 关键冲突段落大幅度去色切换至高反差黑白影调；3. 字幕保持克制小号居中。",
+      "refs": [
+        "S101"
+      ],
+      "dims": [
+        "color",
+        "material",
+        "transition"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 117.0,
+      "to": 122.0,
+      "title": "黄昏沙海与沙脊披风逆光剪影",
+      "see": "第 117 秒低角度太阳位于地平线正中，奔跑者化作逆光小黑点穿越层次分明的金黄沙丘；第 122 秒主角立于高耸沙脊迎风张开披风，俯瞰下方密密麻麻的浅灰沙海人群。",
+      "why": "用极大天地比例和锐利逆光剪影交代主角与群体关系，无需台词就能讲出孤独与宏大感。",
+      "how": "1. 把光源置于人物正后方的低角度地平线位置；2. 压低人物前景占比至画幅 1/10 以下凸显地形尺度；3. 利用披风或轮廓线条增强剪影动态辨识度。",
+      "refs": [
+        "S101",
+        "S093"
+      ],
+      "dims": [
+        "material",
+        "layout",
+        "camera"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/15",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

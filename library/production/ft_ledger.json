@@ -449,6 +449,11 @@
       "state": "accepted",
       "kind": "works",
       "at": "2026-12-27T14:20:38"
+    },
+    "T08-2-works": {
+      "state": "accepted",
+      "kind": "works",
+      "at": "2026-12-27T14:27:19"
     }
   },
   "items": {
@@ -5134,6 +5139,216 @@
         }
       ],
       "at": "2026-12-27T14:20:38"
+    },
+    "T08-2-works/w01": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0044",
+      "digest": "6bd680de25f7564c563dd768cb7ee7962bc13ba26adaeb2232e064f64c058319",
+      "files": [
+        {
+          "path": "library/works/WK-0044.json",
+          "sha": "2907a491de26b04f6e806af842a6b1202166449e1509bd83217943ec0204ddea",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w02": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0045",
+      "digest": "f29664bf395c4a6b7015de5e442eb01f9999e779e7cfeac06b6cc1390a5eddaf",
+      "files": [
+        {
+          "path": "library/works/WK-0045.json",
+          "sha": "a58fb6a5a0fe7d2b1a095732b7fff795f990baf86b98ff99f9ffffdcf6e18996",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w03": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0046",
+      "digest": "a46386f18c3bcf0716e4a90393956f017da9a51eac21bdb9035b087eaf71b1e5",
+      "files": [
+        {
+          "path": "library/works/WK-0046.json",
+          "sha": "7596c9e913bce68769bee78cd661a3561a1213b6422c6e736a81e29723ed1dc4",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w04": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0047",
+      "digest": "0c4d4d8fe60a081249e41d65182c4e6a9872abe7592a0d181c877c713f0549cc",
+      "files": [
+        {
+          "path": "library/works/WK-0047.json",
+          "sha": "0ede2fa5f3547c211ac898c9abf8ed69709c474eb79ae3125227b012278c6492",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w05": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0048",
+      "digest": "d344e182b77628faf0d1e912915f613a9fa1ee6355e9dd0c4eb9697c5523c3b8",
+      "files": [
+        {
+          "path": "library/works/WK-0048.json",
+          "sha": "937d50bdbd1c18529d9a0afaefe8ace3b68bbf4297128179704957a5d29a4499",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w06": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0049",
+      "digest": "905cca014bc38c448b85df98610f410b342570a745589e6a697cc37cf8e7c676",
+      "files": [
+        {
+          "path": "library/works/WK-0049.json",
+          "sha": "b8db20bbb4986d66c7fb5e47a5392cd6051d38dfc63a03bff96e356c47bdfd82",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w07": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0050",
+      "digest": "a93c44e205827a1292f5fa8a1e8799261cdaa774226df43cc3055ec198056707",
+      "files": [
+        {
+          "path": "library/works/WK-0050.json",
+          "sha": "d4da1cc040700e61efaea9d1af4806526c81bb1ee6e63031f4673dcbba17292f",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w08": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0051",
+      "digest": "a3fcf2d7629354174b3b76a0751ed84ab65c33f0bbc740c8280b077612244da6",
+      "files": [
+        {
+          "path": "library/works/WK-0051.json",
+          "sha": "d4d260f1810d8982967af8269b7dac53b60342c7ff5fef731962221b367c74e1",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w09": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0052",
+      "digest": "cd66345846ccc774a57b2699bdd6e214c5f0402fbd5466498ca3ecc25c86ae4e",
+      "files": [
+        {
+          "path": "library/works/WK-0052.json",
+          "sha": "4a1eef7aac947ed99a11e24cb2a699ed66911e3b3f256e7508000e90cd4d2210",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w10": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0053",
+      "digest": "0de90e9750e2e0b76185fe942d0bac0e8274b77db9d4af8c04783947321b4f17",
+      "files": [
+        {
+          "path": "library/works/WK-0053.json",
+          "sha": "ba5e87af6fbcead6730e19d75fb09d1cb860025f606b912e17a24dfada9c1e98",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w11": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0054",
+      "digest": "4fb9ffc92c02b1ac0a6df1b75df4f12166d53eced1b1c72e4893f72fdddb42a5",
+      "files": [
+        {
+          "path": "library/works/WK-0054.json",
+          "sha": "90b588f175da232b52fb42b6f270a6371c2626213f081b2f22df0039fa80b10b",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w12": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0055",
+      "digest": "a707152377e9d5f59d2a13012716fc993f7e9ed14c82b585a29e5516f5c0fc4a",
+      "files": [
+        {
+          "path": "library/works/WK-0055.json",
+          "sha": "fb8952bc206e03d319692f6f49d442b6ea6ce9699847616cf6ce1141c203e0da",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w13": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0056",
+      "digest": "0f46b47362f84b395de0855176d7b15d3dc5095044abc7ec841a285d1f0f1cd4",
+      "files": [
+        {
+          "path": "library/works/WK-0056.json",
+          "sha": "bb780eafb8297e5726d208c1ca6215834d04f5fb018b97b8ff3940e65f45f4a4",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w14": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0057",
+      "digest": "87c4b228de0d936f816817dbbc56842bc5e5e3b59fa90ad37fd65503a1aac2a1",
+      "files": [
+        {
+          "path": "library/works/WK-0057.json",
+          "sha": "8aa0feeb260795fae70220b5a4028330d6ef250bea25a74ece9d1531ab2ebe6c",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
+    },
+    "T08-2-works/w15": {
+      "task": "T08-2-works",
+      "kind": "works",
+      "id": "WK-0058",
+      "digest": "cd21390ee9abf0876f32966d13b2d6898dc1197063ba8ce9b1aaf5cbe405447e",
+      "files": [
+        {
+          "path": "library/works/WK-0058.json",
+          "sha": "d40bd459f8662047f3aae6996964430a5f68cdb7d32032e7529a2082d016c855",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T14:27:19"
     }
   }
 }

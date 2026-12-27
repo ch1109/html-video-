@@ -1,0 +1,119 @@
+{
+  "v": 1,
+  "id": "WK-0052",
+  "title": "108秒《2018Apple发布会快闪回顾》",
+  "author": "wjl110_",
+  "say": "2018 年苹果秋季发布会经典的 108 秒快闪回顾短片，以极简黑底/白底交替与高密度大字卡片节奏串联发布会亮点。",
+  "take": "高度克制的排版对比：纯黑或纯白全屏只放 1–3 个居中无衬线大词，再穿插超大透明镂空字卡嵌套航拍画面，字少、留白多、切换快。",
+  "limits": "1. 该 B 站稿件为第三方搬运（原片为 Apple 官方 2018 年快闪回顾），发布于 2018 年且雪碧图单格分辨率为 160x90；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 160x90），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "没有说明（原片为 Apple 官方发布会片）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1AW411y7q9/",
+      "why": ""
+    }
+  ],
+  "published": "2018-09-13",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 117,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1AW411y7q9/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 1258,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1AW411y7q9/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 12,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1AW411y7q9/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 27,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1AW411y7q9/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1AW411y7q9/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 22,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 7.0,
+      "to": 76.0,
+      "title": "纯黑底居中大字与极端留白",
+      "see": "第 7 秒纯黑底上仅居中浮现白色无衬线大字“iPhone XS Max”；第 76 秒同样纯黑满屏留白，只在正中出现极小比例白字“head-to-head”。",
+      "why": "去掉一切多余装饰线与边框，通过同一黑底上的字号缩放制造强弱重音，在极快剪辑里观众仍能瞬间读准每个词。",
+      "how": "1. 底色锁定纯黑或纯白，画面留白率保持在 85% 以上；2. 每卡只放 1 个产品名或 2–3 个单词；3. 交替使用大字重音与小字蓄力控制呼吸感。",
+      "refs": [
+        "S004",
+        "S010"
+      ],
+      "dims": [
+        "type",
+        "layout",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 82.0,
+      "to": 94.0,
+      "title": "黑白闪切与巨字遮罩穿插实景",
+      "see": "第 82 秒骤然反转成纯白底黑字居中“There's”；第 94 秒铺满整个画幅的超大粗体英文“was”半透明叠加在航拍圆形总部建筑上空，形成字景穿插层次。",
+      "why": "用黑底白字与白底黑字的硬切制造视觉脉冲，再借巨型字形遮罩把排版文字融进空间实景。",
+      "how": "1. 在节奏加速段交替翻转纯黑底与纯白底；2. 关键转折词放大至占据画幅 60% 以上宽度作为半透明遮罩或镂空层；3. 遮罩内部衔接广角航拍或实拍动态。",
+      "refs": [
+        "S010",
+        "S004"
+      ],
+      "dims": [
+        "type",
+        "transition",
+        "color"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/09",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "id": "WK-0053",
+  "title": "【中英|RSA动画化演讲】破解动机问题老梗的惊人真相",
+  "author": "芮榛的人生乐章集",
+  "say": "英国皇家艺术学会（RSA）经典白板手绘动画演讲《驱动力：关于什么能激励我们的惊人真相》中英双语版，由讲者配音配合画师在白板上实时绘制思维图谱。",
+  "take": "纯白底板上黑红两色马克笔边画边讲，用真实人手引导观众视线一步步搭出复杂心理学模型，讲到结尾镜头拉远展现整张完整知识图谱。",
+  "limits": "1. 该 B 站稿件为第三方双语字幕搬运，发布于 2017 年，雪碧图单格分辨率为 160x90 且底部含双语字幕条；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 160x90），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "实拍白板马克笔手绘延时摄影（原制作方为 RSA Animate）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zx411L7Cr/",
+      "why": ""
+    }
+  ],
+  "published": "2017-11-20",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 648,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zx411L7Cr/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 1219,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zx411L7Cr/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 30,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zx411L7Cr/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 57,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zx411L7Cr/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 6,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Zx411L7Cr/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 39,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 78.0,
+      "to": 162.0,
+      "title": "白板实时手绘与双色强调",
+      "see": "第 78 秒纯白底板上真实人手握黑色马克笔在台阶示意图上作画，左侧关键词“REWARD”用红色醒目写就；第 162 秒镜头平移到新区域，红字先写“COGNITIVE SKILL”，黑字紧随写下“REWARDS DON'T WORK THAT WAY”。",
+      "why": "笔尖落到哪里观众视线就跟到哪里，黑色承载逻辑框架、红色只留给核心名词，极大降低抽象演讲的理解门槛。",
+      "how": "1. 使用纯白均匀打光底板；2. 仅保留黑（主线与正文）和红（唯一重点词）两支马克笔；3. 按口播顺序依次绘出图标再连成因果。",
+      "refs": [
+        "S034"
+      ],
+      "dims": [
+        "material",
+        "motion",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 306.0,
+      "to": 473.0,
+      "title": "段落大标题与全局知识地图展开",
+      "see": "第 306 秒白板上写出横跨画面的章节大字“3 FACTORS LEAD TO BETTER PERFORMANCE & PERSONAL”；第 473 秒镜头拉远，整张白板已被人物对话框、图表和连线填满，人手仍在局部补充关键词。",
+      "why": "先给清晰的大号手写章节标题，再把前后多个论点连接在同一张空间画布上，结尾观众能完整回看所有要点之间的关系。",
+      "how": "1. 事先规划整张白板的分区草图，每个章节留固定空白区；2. 切换主题时用平移镜头而不是硬切；3. 重要节点放大字号作为章节路标。",
+      "refs": [
+        "S034"
+      ],
+      "dims": [
+        "layout",
+        "type",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/10",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

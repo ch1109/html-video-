@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0051",
+  "title": "【预告片|中字】网络谜踪2 Missing 2",
+  "author": "远鉴字幕组",
+  "say": "悬疑桌面电影《网络谜踪2（Missing）》中字官方预告片，全部剧情几乎都在笔记本桌面、即时通讯气泡、FaceTime 视频窗口、iCloud 定位与地图搜索界面中推进。",
+  "take": "展示了“界面即叙事”的极高信息密度：不用旁白交代焦虑，只需弹出“Mom FaceTime unavailable”黑屏提示、在多个聊天与定位窗口间高速切换焦点、用光标敲出地图关键词。",
+  "limits": "1. 该稿件为远鉴字幕组搬运的官方预告片（非电影正片），发布于 2022 年底；片尾第 145 秒起含频道订阅引导卡，已避开；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 480x270），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "没有说明（桌面电影实拍与 UI 合成预告片）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1WK411d76U/",
+      "why": ""
+    }
+  ],
+  "published": "2022-11-21",
+  "kinds": [
+    "edit"
+  ],
+  "seconds": 168,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1WK411d76U/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 6533,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1WK411d76U/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 139,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1WK411d76U/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 8,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1WK411d76U/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 5,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1WK411d76U/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 18,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 45.0,
+      "title": "多窗口聊天气泡与通话中断提示",
+      "see": "第 0 秒同时打开左下蓝白聊天气泡窗、右下对话列表与右侧 FaceTime 实时来电画面，界面叠加紧密；第 45 秒直接放大到灰底特写并弹出白字“Mom / FaceTime unavailable”。",
+      "why": "先用堆叠的聊天和视频窗口营造信息喧嚣与忙碌感，随后骤然切至单个“无法接通”灰底弹窗，悬疑情绪瞬间拉满。",
+      "how": "1. 用真实比例的消息气泡、群聊列表与来电弹窗同屏排布；2. 转折处骤然放大到单一提示文字并留白 1–2 秒；3. 保持桌面字体与光标动作清晰可读。",
+      "refs": [
+        "S073"
+      ],
+      "dims": [
+        "narrative",
+        "layout",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 59.0,
+      "to": 89.0,
+      "title": "跨应用定位窗口与搜索框输入叙事",
+      "see": "第 59 秒桌面左侧叠开 iCloud Find My Friends 定位蓝条列表，右侧并行视频通话；第 89 秒全屏切为 Google Maps 浏览器窗口，搜索框正在键入“GETSEMANI ha”并弹出下拉候选地点。",
+      "why": "观众跟随光标和搜索建议栏一起“找线索”，把枯燥的推理步骤变成可视化的界面操作推进。",
+      "how": "1. 用真实浏览器标签页和定位面板串起线索链；2. 键入关键地名时适度推镜放大搜索框与下拉列表；3. 保持窗口间切换利落不拖沓。",
+      "refs": [
+        "S073"
+      ],
+      "dims": [
+        "narrative",
+        "camera",
+        "type"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/08",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

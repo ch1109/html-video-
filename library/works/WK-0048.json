@@ -1,0 +1,118 @@
+{
+  "v": 1,
+  "id": "WK-0048",
+  "title": "VOX 以巴冲突简史 (2016) 水山汉化",
+  "author": "altabili",
+  "say": "B 站汉化搬运的 Vox 2016 年经典短片《以巴冲突简史》，用 10 分钟梳理巴以土地边界演变、历史战争、新闻拼贴与冲突数据。",
+  "take": "全片示范了教科书级的解释型新闻视觉语法：高对比色块地图讲空间变动、米黄牛皮纸拼贴历史新闻照片讲事件、简洁折线面积图交代时间跨度。",
+  "limits": "1. 该 B 站稿件为第三方水山汉化搬运版且上传于 2021 年（距今超 5 年），官方雪碧图单格分辨率仅 160x90；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 160x90），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "没有说明（原制作方为 Vox）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15h411v7a9/",
+      "why": ""
+    }
+  ],
+  "published": "2021-05-15",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 619,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15h411v7a9/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 8478,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15h411v7a9/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 305,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15h411v7a9/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 240,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15h411v7a9/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 25,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15h411v7a9/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 89,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 116.0,
+      "to": 175.0,
+      "title": "高对比色块地图呈现领土演变",
+      "see": "第 116 秒黑灰底色上标出黄色标题“UN PROPOSAL 1947”，右侧地图用高饱和蓝色与绿色色块区分 Jewish state 与 Arab state；第 175 秒同一地图视角切为战争结束后蓝色大面积覆盖的对照格局。",
+      "why": "固定同一地图裁切边界，只让色块面积变化，无需复杂文字解释就能让观众直观读出前后版图对比。",
+      "how": "1. 锁定同一底图轮廓与色彩图例；2. 用 2–3 个高区分度纯色块代表不同方；3. 重要年份标题放左上角保持视觉锚点不变。",
+      "refs": [
+        "S067"
+      ],
+      "dims": [
+        "color",
+        "layout",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 346.0,
+      "to": 488.0,
+      "title": "新闻照片拼贴与历史趋势图表",
+      "see": "第 346 秒暖棕底面上三张撕边感新闻现场照片错落叠加，展现街头冲突画面；第 488 秒画面切换至斜角带框的数据折线面积图，绿蓝两色峰值起伏直观呈现历史事件频率变化。",
+      "why": "把宏观地图、纪实照片拼贴和量化趋势图交替使用，既有空间和人的温度，也有长期数据曲线收束论证。",
+      "how": "1. 地图讲清位置后，切入 2–3 张同主题旧照片拼贴增强纪实感；2. 段落结尾用带网格线和双色峰值的数据图总结趋势。",
+      "refs": [
+        "S040",
+        "S068"
+      ],
+      "dims": [
+        "material",
+        "narrative",
+        "color"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/05",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

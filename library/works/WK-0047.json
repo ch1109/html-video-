@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "id": "WK-0047",
+  "title": "从上往下看，原来中国东西差异这么大？【地球知识局】",
+  "author": "地球知识局",
+  "say": "地球知识局 3 分余钟的竖屏航拍地理科普，借银川飞往北京的航班视角，串联地形、干湿区分界线、农牧交错带与 400mm 等降水量线。",
+  "take": "在真实地形图与卫星图上叠加高对比绿色分界线、虚线航迹与红色地标气泡，每一跳先给宏观相对位置再落入实景，信息推进节奏紧凑清晰。",
+  "limits": "1. 原视频为 9:16 竖版构图，官方雪碧图两侧保留黑边；属于地理航拍图解而非财经走势；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 480x270），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "没有说明（地球知识局定制地形图与航拍标注）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV19ru4zrEBq/",
+      "why": ""
+    }
+  ],
+  "published": "2025-07-16",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 198,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV19ru4zrEBq/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 317403,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV19ru4zrEBq/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 26350,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV19ru4zrEBq/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 3874,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV19ru4zrEBq/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 381,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV19ru4zrEBq/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 413,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 20.0,
+      "to": 36.0,
+      "title": "宏观地形分界线与航线标注",
+      "see": "第 20 秒在三维起伏地形卫星图上横跨一条荧光绿色曲线并标出“干湿区分界线”与右侧“北京”；第 36 秒转为平面地形底图，蓝色虚线沿宁夏—内蒙古方向画出航迹并标出“银川河东机场”小飞机图标。",
+      "why": "底图保持自然地貌色相，只用荧光绿和亮蓝虚线承载唯一结论信息，观众 1 秒内就能抓住空间跨度。",
+      "how": "1. 卫星底图适度降饱和度留出信息层级；2. 同一张图最多突出 1–2 条高对比路径线或分界线；3. 用小飞机图标和红底白字气泡标注当前节点。",
+      "refs": [
+        "S067"
+      ],
+      "dims": [
+        "layout",
+        "type",
+        "color"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 108.0,
+      "to": 114.0,
+      "title": "多线叠加递进解释地理分区",
+      "see": "第 108 秒画面停留在河北与山西交界绿地卫星图上，只标出“张家口”“山西”“太行山脉”等坐标与航线节点；第 114 秒同底图上新增白色“400mm等降水量线”与“农牧区分界线”“第二阶梯分界线”两条虚线叠加对照。",
+      "why": "不在同一秒把所有线全堆上屏幕，而是保留底图不动、逐层加上地理分界线，帮助观众建立因果叠加关系。",
+      "how": "1. 固定同一底图机位 4–6 秒不乱晃；2. 先展示地标点位，间隔几秒再逐条绘制核心分界线；3. 每条线旁紧贴简短名称。",
+      "refs": [
+        "S067"
+      ],
+      "dims": [
+        "rhythm",
+        "layout",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/04",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0055",
+  "title": "《奥本海默》全新预告",
+  "author": "环球影业Official",
+  "say": "环球影业官方发布的诺兰电影《奥本海默》全新 3 分钟宽银幕预告片，以紧凑剪辑、黑场金句卡与火焰粒子视效推升核物理研发的压迫感。",
+  "take": "典型的大片预告三段式节奏控制：前半用爆裂火球与环境音效定调，中段反复用纯黑底细白字短句切断画面留悬念，尾段人物脸部叠化火焰直出极简片名卡。",
+  "limits": "1. 官方预告片发布于 2023 年（距今超 3 年），不含片内声音波形分析；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 480x270），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "没有说明（环球影业官方剪辑预告片）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1vh41157r8/",
+      "why": ""
+    }
+  ],
+  "published": "2023-05-08",
+  "kinds": [
+    "edit"
+  ],
+  "seconds": 184,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1vh41157r8/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 1528219,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1vh41157r8/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 36352,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1vh41157r8/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 8238,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1vh41157r8/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 3623,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1vh41157r8/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 22737,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 28.0,
+      "to": 111.0,
+      "title": "高对比视效画面与黑场短句急停",
+      "see": "第 28 秒纯黑深空右侧翻涌着高饱和橙黄爆炸火球；第 111 秒骤然切为全黑屏幕，居中只留一行克制白字台词“二战会就此结束”。",
+      "why": "剧烈运动的高亮火球突然被纯黑静音字卡截断，形成极强的呼吸反差，让关键台词直接刻进观众记忆。",
+      "how": "1. 在高能画面顶点硬切至 1.5–2 秒纯黑底白字卡；2. 每张字卡只保留一句核心悬念台词；3. 字体用细体小号保持克制。",
+      "refs": [
+        "S101"
+      ],
+      "dims": [
+        "rhythm",
+        "transition",
+        "type"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 162.0,
+      "to": 167.0,
+      "title": "人物叠化高潮与极简暗底片名卡",
+      "see": "第 162 秒主角戴帽正脸特写与橙黄烟火粒子多重叠化，眼神直视镜头；第 167 秒全部元素退场，纯黑底居中仅浮现暗灰金质感片名“奥本海默”与年份“2023”。",
+      "why": "收尾不做花哨炫光，而是把情绪叠到最满的一刻瞬间归零到暗底小号片名卡，留足余韵。",
+      "how": "1. 预告片高潮段将主角特写与核心意象（火光/烟尘）做 50% 混合叠化；2. 片名卡改用低亮度金属灰或暗白小字居中留大面积黑边；3. 下方紧跟上映年份。",
+      "refs": [
+        "S101"
+      ],
+      "dims": [
+        "transition",
+        "type",
+        "color"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/12",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

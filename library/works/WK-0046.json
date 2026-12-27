@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "id": "WK-0046",
+  "title": "好莱坞舞台剧本电影大赛-最佳Ai电影-Award Winner ｜ 漫长的道别",
+  "author": "Lachesis_352",
+  "say": "18 分钟的海外奖项获奖 AI 剧情短片《漫长的道别》，以复古欧式住宅、战争时期人物命运与跨季场景切换展开叙事。",
+  "take": "全片用统一的暖金室内光与高反差逆光窗框控制 AI 人物与环境融合度，人物常置于窗前剪影或壁炉侧光中，大幅降低生成画面的塑料感。",
+  "limits": "1. 片长 18 分钟，仅基于雪碧图抽帧查看关键光影镜头；属于单人情绪与时代场景长片，不强挂 N223 双人卡座正反打；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 480x270），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "AI 视频生成工具（具体模型列表作品页未说明）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ANBGYkEXN/",
+      "why": ""
+    }
+  ],
+  "published": "2024-12-15",
+  "kinds": [
+    "ai",
+    "edit"
+  ],
+  "seconds": 1089,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ANBGYkEXN/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 24592,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ANBGYkEXN/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 971,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ANBGYkEXN/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1151,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ANBGYkEXN/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 139,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ANBGYkEXN/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 97,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 45.0,
+      "to": 185.0,
+      "title": "室内暗场与落地窗逆光背影",
+      "see": "第 45 秒黑衣女子背对镜头站在昏暗欧式客厅中央，右侧金色壁灯与镜框勾勒微弱边缘光；第 185 秒同一发髻与着装背影站在对称双扇落地窗前，窗外秋叶金黄透亮，室内暗部沉稳。",
+      "why": "利用室内外大光比把主角压成清晰的逆光轮廓，把复杂面部细节让给环境氛围，跨时段转场自然连贯。",
+      "how": "1. 安排角色背对亮窗站在对称窗框中央；2. 控制室内暗部与窗外高亮形成 3 档以上反差；3. 保持发型与大衣剪影轮廓跨镜一致。",
+      "refs": [
+        "S093"
+      ],
+      "dims": [
+        "material",
+        "layout"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 230.0,
+      "to": 705.0,
+      "title": "室外暖阳侧光与壁炉暖调室内",
+      "see": "第 230 秒女子侧身倚靠石柱阳台，低角度暖阳打亮半边侧脸与金发，石雕阴影厚重；第 705 秒切入夜间壁炉客厅，女子坐于沙发右侧读信，暖橙火光成为主光源照亮书页与面部。",
+      "why": "不论昼夜都坚持单一明确方向的主光（太阳或壁炉），让阴影逻辑自洽，消除 AI 场景常见的多头乱光。",
+      "how": "1. 每个场景只设一个有物理来源的主光（窗户、夕阳或壁炉）；2. 给人物安排阅读、倚靠等低幅度稳定动作；3. 保持复古低饱和黄棕胶片色调。",
+      "refs": [
+        "S093"
+      ],
+      "dims": [
+        "material",
+        "color"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/03",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}

@@ -1,0 +1,136 @@
+{
+  "v": 1,
+  "id": "WK-0050",
+  "title": "日本连续企业爆破事件 | X调查会员",
+  "author": "X调查",
+  "say": "B 站知名案件纪实频道 X调查 23 分钟的真实档案解析，复盘 1970 年代日本连续企业爆破事件的背景、行动时间线与涉案小组成员。",
+  "take": "堪称档案调查类视频的范本：卫星图定位涉事大楼与区域色块、旧日文报纸剪报配日期印章、黑底极简时间线、黑白成员档案照排成一列逐一亮出。",
+  "limits": "1. 部分片尾帧右下角带“X调查 VIP”角标；属于长篇叙事解说，单段线索节奏偏慢；2. 通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（单格分辨率 480x270），未下载视频流、未逐秒连续播放或听音轨。",
+  "tools": "没有说明",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1GS421R7yw/",
+      "why": ""
+    }
+  ],
+  "published": "2024-07-21",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 1426,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1GS421R7yw/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 125445,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1GS421R7yw/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 4125,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1GS421R7yw/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 605,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1GS421R7yw/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 281,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1GS421R7yw/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 130,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 426.0,
+      "to": 612.0,
+      "title": "卫星底图定位与行政区色块高亮",
+      "see": "第 426 秒低饱和卫星图上以橙黄小标签依次标出“荒川桥”“三井物产”“三菱重工”位置；第 612 秒切入东京都行政区图，港区、中央区、千代田区分别用半透明蓝、黄、红三色块高亮区分。",
+      "why": "先给企业坐标再给城区范围，底图统一沉暗、标签与色块高对比浮出，空间脉络清晰利落。",
+      "how": "1. 卫星图降亮度压对比度作为底板；2. 重点点位统一用小号暖黄胶囊标签；3. 多区域对比时用低透明三色色块填充。",
+      "refs": [
+        "S071",
+        "S067"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 798.0,
+      "to": 858.0,
+      "title": "旧报纸剪报档案与黑底横轴时间线",
+      "see": "第 798 秒纯黑背景居中竖排展示 1975 年 4 月 19 日泛黄日文旧报纸剪报，左侧标注清晰白色日期“4月19日 1975年”；第 858 秒纯黑底上画出一条水平细金线时间轴，四个节点从左至右标出“4月19日—5月19日”全部爆破与逮捕节点。",
+      "why": "剪报建立一手史料真实感，紧接一条零冗余的黑底时间轴收束多个零碎日期，让观众不会迷失在案件细节里。",
+      "how": "1. 史料报纸抠图居中放置在纯黑底上并在左缘标明独立日期；2. 每讲完 3–4 个事件立刻切黑底横向时间线汇总节点。",
+      "refs": [
+        "S071",
+        "S029"
+      ],
+      "dims": [
+        "type",
+        "material",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 1110.0,
+      "to": 1170.0,
+      "title": "成员黑白档案照横向陈列与旧影切换",
+      "see": "第 1110 秒黑底上横向整齐排列四名“狼”小队成员黑白证件照，底部白字一一对应姓名；第 1170 秒左侧留日期“8月4日 1972年”，右侧切入历史彩色街景老照片档案。",
+      "why": "把人物档案统一成黑白等高方框横向排布，消除来源照片年代与色差杂乱，秩序感与档案感极强。",
+      "how": "1. 多名涉事人员照片统一转黑白并裁切为等宽等高方框；2. 底部对齐姓名且顶部左对齐小标题；3. 切回历史事件时保留左侧日期锚点。",
+      "refs": [
+        "S071"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2-works/07",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:27:19"
+}
