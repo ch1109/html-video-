@@ -37,6 +37,38 @@ const STATE_LABEL = {
     cancelled: "已拨回原态",
     error: "锁定项不可选",
   },
+  "scroll-drive": {
+    idle: "待滚动驱动",
+    dragging: "进度拖动中",
+    hover: "悬停预览停靠",
+    dropped: "已停靠到位",
+    cancelled: "已回弹至起点",
+    error: "停靠点已锁定",
+  },
+  "hover-focus": {
+    idle: "待悬停聚焦",
+    dragging: "响应移动中",
+    hover: "悬停预示",
+    dropped: "已聚焦选中",
+    cancelled: "已清除聚焦",
+    error: "禁用项不可选",
+  },
+  "compare-wipe": {
+    idle: "待拖动对比",
+    dragging: "分屏擦除中",
+    hover: "悬停对比点",
+    dropped: "已停在对比点",
+    cancelled: "已回弹至居中",
+    error: "对比点已锁定",
+  },
+  "skeleton-load": {
+    idle: "骨架占位中",
+    dragging: "正在加载内容",
+    hover: "悬停待切换",
+    dropped: "内容已显现",
+    cancelled: "已取消回骨架",
+    error: "加载失败可重试",
+  },
 };
 
 const acceptsItem = (zone, item) => {
@@ -53,6 +85,10 @@ const isSupportedConfig = (cfg) => {
   if (k === "card-expand") return Boolean(cfg.cards?.length);
   if (k === "inline-validate") return Boolean(cfg.fields?.length);
   if (k === "toggle-switch") return Boolean(cfg.modes?.length >= 2);
+  if (k === "scroll-drive") return Boolean(cfg.stops?.length >= 3);
+  if (k === "hover-focus") return Boolean(cfg.variant && cfg.items?.length >= 3);
+  if (k === "compare-wipe") return Boolean(cfg.beforeLabel && cfg.afterLabel && cfg.stops?.length >= 2);
+  if (k === "skeleton-load") return Boolean(cfg.blocks?.length >= 3 && cfg.modes?.length >= 2);
   return false;
 };
 
@@ -748,6 +784,731 @@ function mountToggleSwitch(host, { cfg, item, base }) {
   };
 }
 
+/** 模式四：滚动驱动进度沙盒（scroll-drive） */
+function mountScrollDrive(host, { cfg, item, base }) {
+  const stops = cfg.stops;
+  const axis = cfg.axis || "vertical";
+  const subject = cfg.subject || "主体";
+  const stopById = (id) => stops.find((s) => s.id === id);
+  let pos = Number(stops[0]?.at ?? 0);
+  let activeId = stops[0]?.id || "";
+  let errorId = null;
+
+  const shell = createSandboxShell(host, {
+    cfg,
+    item,
+    base,
+    kind: "scroll-drive",
+    defaultTitle: "滚动驱动交互沙盒",
+    defaultGuide: "拖动滚动进度条或点击停靠节点驱动场景；点锁定节点体验错误反馈，按 Esc 回弹起点。",
+    nameOf: (id, _z, ev) => `${stopById(id)?.label || id || ""}${ev?.at != null ? `（${Math.round(ev.at)}%）` : ""}`,
+  });
+
+  const paintStage = () => {
+    const pct = Math.max(0, Math.min(100, pos));
+    const stage = shell.body.querySelector("[data-sd-stage]");
+    const rng = shell.body.querySelector("[data-sd-range]");
+    const out = shell.body.querySelector("[data-sd-pct]");
+    const cap = shell.body.querySelector("[data-sd-cap]");
+    if (stage) stage.style.setProperty("--sd-p", (pct / 100).toFixed(3));
+    if (rng && document.activeElement !== rng) rng.value = String(pct);
+    if (out) out.textContent = `${Math.round(pct)}%`;
+    const cur = stopById(activeId) || stops.reduce((a, b) => (Math.abs(b.at - pct) < Math.abs(a.at - pct) ? b : a), stops[0]);
+    if (cap && cur) cap.textContent = `${cur.label}：${cur.detail}`;
+    shell.body.querySelectorAll("[data-sd-stop]").forEach((btn) => {
+      const id = btn.dataset.sdStop;
+      btn.setAttribute("aria-pressed", String(id === activeId && !errorId));
+      btn.classList.toggle("is-error", errorId === id);
+    });
+  };
+
+  shell.body.innerHTML = `
+    <div class="lk2-sb-sd" data-sd-axis="${esc(axis)}">
+      <div class="lk2-sb-sd-stage" data-sd-stage style="--sd-p:${(pos / 100).toFixed(3)}">
+        <div class="lk2-sb-sd-track" aria-hidden="true">
+          <div class="lk2-sb-sd-subject"><span>${esc(subject)}</span></div>
+        </div>
+        <div class="lk2-sb-sd-hud">
+          <span class="mono" data-sd-pct>${Math.round(pos)}%</span>
+          <p data-sd-cap></p>
+        </div>
+      </div>
+      <div class="lk2-sb-sd-ctrl">
+        <label class="lk2-sb-sd-label" for="lk2-sd-range-${esc(item?.id || "demo")}">模拟滚动进度</label>
+        <input id="lk2-sd-range-${esc(item?.id || "demo")}" type="range" class="lk2-scrub" data-sd-range min="0" max="100" step="1" value="${Math.round(pos)}" aria-label="模拟滚动进度">
+      </div>
+      <div class="lk2-sb-sd-stops" role="group" aria-label="停靠节点">
+        ${stops
+          .map(
+            (s) => `<button type="button" class="lk2-btn lk2-btn-sm lk2-sb-sd-stop${s.locked ? " is-locked" : ""}" data-sd-stop="${esc(s.id)}" aria-pressed="${s.id === activeId}"${s.locked ? ' aria-disabled="true"' : ""}>
+              <span>${esc(s.label)}</span>
+              <small class="mono">${Math.round(s.at)}%</small>
+              ${s.locked ? `<span class="lk2-sb-locktag">已锁定</span>` : ""}
+            </button>`
+          )
+          .join("")}
+      </div>
+    </div>`;
+
+  const applyStop = (id, { fromReplay = false } = {}) => {
+    const s = stopById(id);
+    if (!s) return;
+    if (s.locked) {
+      errorId = id;
+      if (!fromReplay) shell.record("error", id, "", "error", { at: s.at });
+      shell.setStatus("error", `「${s.label}」已锁定，当前阶段不可直接跳转。`);
+      paintStage();
+      return;
+    }
+    errorId = null;
+    activeId = id;
+    pos = Number(s.at);
+    if (!fromReplay) shell.record("stop", id, "", "dropped", { at: pos });
+    shell.setStatus("dropped", `已停靠至「${s.label}」（${Math.round(pos)}%）。`);
+    paintStage();
+  };
+
+  const revertStart = ({ fromReplay = false } = {}) => {
+    errorId = null;
+    activeId = stops[0]?.id || "";
+    pos = Number(stops[0]?.at ?? 0);
+    if (!fromReplay) shell.record("revert", activeId, "", "cancelled", { at: pos });
+    shell.setStatus("cancelled", `已回弹至起点「${stops[0]?.label || "0%"}」。`);
+    paintStage();
+  };
+
+  const rng = shell.body.querySelector("[data-sd-range]");
+  rng?.addEventListener("pointerenter", () => {
+    if (shell.isReplaying()) return;
+    shell.record("hover", activeId, "", "hover", { at: pos });
+    shell.setStatus("hover", "悬停在进度条上，拖动或用方向键模拟滚动。");
+  });
+  rng?.addEventListener("input", () => {
+    if (shell.isReplaying()) return;
+    errorId = null;
+    pos = Number(rng.value);
+    const nearest = stops.reduce((a, b) => (Math.abs(b.at - pos) < Math.abs(a.at - pos) ? b : a), stops[0]);
+    activeId = nearest.id;
+    shell.record("scrub", nearest.id, "", "dragging", { at: pos });
+    shell.setStatus("dragging", `滚动驱动中（${Math.round(pos)}%），接近「${nearest.label}」。`);
+    paintStage();
+  });
+  rng?.addEventListener("change", () => {
+    if (shell.isReplaying()) return;
+    const nearest = stops.reduce((a, b) => (Math.abs(b.at - pos) < Math.abs(a.at - pos) ? b : a), stops[0]);
+    if (!nearest.locked) {
+      activeId = nearest.id;
+      shell.record("settle", nearest.id, "", "dropped", { at: pos });
+      shell.setStatus("dropped", `已停在「${nearest.label}」（${Math.round(pos)}%）。`);
+    }
+    paintStage();
+  });
+  rng?.addEventListener("keydown", (e) => {
+    if (!shell.isReplaying() && e.key === "Escape") {
+      e.preventDefault();
+      revertStart();
+    }
+  });
+
+  shell.body.querySelectorAll("[data-sd-stop]").forEach((btn) => {
+    const id = btn.dataset.sdStop;
+    const s = stopById(id);
+    if (!s) return;
+    btn.addEventListener("mouseenter", () => {
+      if (shell.isReplaying()) return;
+      shell.record("hover", id, "", "hover", { at: s.at });
+      shell.setStatus("hover", `悬停在「${s.label}」（${Math.round(s.at)}%），点击跳到此停靠点。`);
+    });
+    btn.addEventListener("click", () => {
+      if (!shell.isReplaying()) applyStop(id);
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (!shell.isReplaying() && e.key === "Escape") {
+        e.preventDefault();
+        revertStart();
+      }
+    });
+  });
+
+  const reset = () => {
+    errorId = null;
+    activeId = stops[0]?.id || "";
+    pos = Number(stops[0]?.at ?? 0);
+    shell.resetLog();
+    shell.setStatus("idle", cfg.guide || "已重置到起点。");
+    paintStage();
+  };
+
+  const onKeyEsc = (e) => {
+    if (e.key === "Escape" && !shell.isReplaying() && host.contains(document.activeElement) && pos > Number(stops[0]?.at ?? 0)) {
+      e.preventDefault();
+      revertStart();
+    }
+  };
+  window.addEventListener("keydown", onKeyEsc);
+
+  shell.bindActions(reset, () =>
+    shell.replay(
+      (ev) => {
+        if (ev.type === "hover") shell.setStatus("hover", `悬停预览「${stopById(ev.item)?.label || ev.item}」`);
+        else if (ev.type === "scrub") {
+          pos = Number(ev.at ?? pos);
+          activeId = ev.item;
+          shell.setStatus("dragging", `滚动驱动中（${Math.round(pos)}%）`);
+          paintStage();
+        } else if (ev.type === "stop" || ev.type === "settle") applyStop(ev.item, { fromReplay: true });
+        else if (ev.type === "error") applyStop(ev.item, { fromReplay: true });
+        else if (ev.type === "revert") revertStart({ fromReplay: true });
+      },
+      () => {
+        errorId = null;
+        activeId = stops[0]?.id || "";
+        pos = Number(stops[0]?.at ?? 0);
+        paintStage();
+      }
+    )
+  );
+
+  paintStage();
+  return () => {
+    window.removeEventListener("keydown", onKeyEsc);
+    shell.destroy();
+  };
+}
+
+/** 模式五：悬停聚焦与邻项让位沙盒（hover-focus） */
+function mountHoverFocus(host, { cfg, item, base }) {
+  const items = cfg.items;
+  const variant = cfg.variant || "focus";
+  const byId = (id) => items.find((x) => x.id === id);
+  let hoverId = null;
+  let activeId = null;
+  let errorId = null;
+
+  const shell = createSandboxShell(host, {
+    cfg,
+    item,
+    base,
+    kind: "hover-focus",
+    defaultTitle: "悬停聚焦交互沙盒",
+    defaultGuide: "移动指针或 Tab 浏览各元素，点击或按 Enter 聚焦选中；点禁用项查看错误态，按 Esc 清除聚焦。",
+    nameOf: (id) => byId(id)?.label || id || "",
+  });
+
+  const paintState = () => {
+    const grid = shell.body.querySelector("[data-hf-grid]");
+    const detail = shell.body.querySelector("[data-hf-detail]");
+    const focusIdx = items.findIndex((x) => x.id === (hoverId || activeId));
+    if (grid) grid.dataset.hasFocus = String(focusIdx >= 0);
+    shell.body.querySelectorAll("[data-hf-item]").forEach((btn, idx) => {
+      const id = btn.dataset.hfItem;
+      const isActive = activeId === id && !errorId;
+      const isHover = hoverId === id && !isActive && !errorId;
+      const isErr = errorId === id;
+      const dist = focusIdx >= 0 ? idx - focusIdx : 0;
+      btn.classList.toggle("is-active", isActive);
+      btn.classList.toggle("is-hover", isHover);
+      btn.classList.toggle("is-error", isErr);
+      btn.setAttribute("aria-pressed", String(isActive));
+      btn.style.setProperty("--hf-dist", String(dist));
+      btn.style.setProperty("--hf-near", focusIdx >= 0 ? String(Math.max(0, 1 - Math.abs(dist) * 0.45)) : "0");
+    });
+    const cur = byId(errorId || activeId || hoverId);
+    if (detail) {
+      detail.textContent = cur
+        ? errorId
+          ? `「${cur.label}」当前已禁用：${cur.detail}`
+          : `${cur.label}：${cur.detail}`
+        : "移动指针或点击任意项查看局部聚焦与邻项联动效果。";
+    }
+  };
+
+  shell.body.innerHTML = `
+    <div class="lk2-sb-hf is-${esc(variant)}" data-hf-grid data-has-focus="false">
+      <div class="lk2-sb-hf-row" role="group" aria-label="聚焦元素组">
+        ${items
+          .map(
+            (it) => `<button type="button" class="lk2-sb-hf-item${it.disabled ? " is-disabled" : ""}" data-hf-item="${esc(it.id)}" aria-pressed="false"${it.disabled ? ' aria-disabled="true"' : ""}>
+              <strong>${esc(it.label)}</strong>
+              ${it.tag ? `<span class="lk2-tag">${esc(it.tag)}</span>` : ""}
+              ${it.disabled ? `<span class="lk2-sb-locktag">已禁用</span>` : ""}
+            </button>`
+          )
+          .join("")}
+      </div>
+      <p class="lk2-sb-hf-detail" data-hf-detail></p>
+    </div>`;
+
+  const grid = shell.body.querySelector("[data-hf-grid]");
+  grid?.addEventListener("pointermove", (e) => {
+    const r = grid.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    grid.style.setProperty("--mx", `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`);
+    grid.style.setProperty("--my", `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
+  });
+
+  const selectItem = (id, { fromReplay = false } = {}) => {
+    const it = byId(id);
+    if (!it) return;
+    if (it.disabled) {
+      activeId = null;
+      errorId = id;
+      if (!fromReplay) shell.record("error", id, "", "error");
+      shell.setStatus("error", `「${it.label}」已禁用，无法进入聚焦态。`);
+      paintState();
+      return;
+    }
+    errorId = null;
+    activeId = id;
+    if (!fromReplay) shell.record("select", id, "", "dropped");
+    shell.setStatus("dropped", `已聚焦「${it.label}」，按 Esc 清除聚焦回弹。`);
+    paintState();
+  };
+
+  const clearFocus = ({ fromReplay = false } = {}) => {
+    hoverId = null;
+    activeId = null;
+    errorId = null;
+    if (!fromReplay) shell.record("clear", "", "", "cancelled");
+    shell.setStatus("cancelled", "已清除聚焦，全部元素回弹复原。");
+    paintState();
+  };
+
+  shell.body.querySelectorAll("[data-hf-item]").forEach((btn) => {
+    const id = btn.dataset.hfItem;
+    const it = byId(id);
+    if (!it) return;
+    btn.addEventListener("pointerenter", () => {
+      if (shell.isReplaying()) return;
+      hoverId = id;
+      shell.record("hover", id, "", "hover");
+      shell.setStatus("hover", `悬停在「${it.label}」，点击或按 Enter 聚焦。`);
+      paintState();
+    });
+    btn.addEventListener("pointerdown", () => {
+      if (shell.isReplaying()) return;
+      shell.record("hold", id, "", "dragging");
+      shell.setStatus("dragging", `正在按压响应「${it.label}」…`);
+    });
+    btn.addEventListener("pointerleave", () => {
+      if (hoverId === id) {
+        hoverId = null;
+        paintState();
+      }
+    });
+    btn.addEventListener("click", () => {
+      if (!shell.isReplaying()) selectItem(id);
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (!shell.isReplaying() && e.key === "Escape") {
+        e.preventDefault();
+        clearFocus();
+      }
+    });
+  });
+
+  const reset = () => {
+    hoverId = null;
+    activeId = null;
+    errorId = null;
+    shell.resetLog();
+    shell.setStatus("idle", cfg.guide || "已重置。悬停或点击体验聚焦反馈。");
+    paintState();
+  };
+
+  const onKeyEsc = (e) => {
+    if (e.key === "Escape" && !shell.isReplaying() && host.contains(document.activeElement) && (activeId || hoverId || errorId)) {
+      e.preventDefault();
+      clearFocus();
+    }
+  };
+  window.addEventListener("keydown", onKeyEsc);
+
+  shell.bindActions(reset, () =>
+    shell.replay(
+      (ev) => {
+        if (ev.type === "hover") {
+          hoverId = ev.item;
+          shell.setStatus("hover", `悬停在「${byId(ev.item)?.label || ev.item}」`);
+          paintState();
+        } else if (ev.type === "hold") shell.setStatus("dragging", `响应移动中…`);
+        else if (ev.type === "select" || ev.type === "error") selectItem(ev.item, { fromReplay: true });
+        else if (ev.type === "clear") clearFocus({ fromReplay: true });
+      },
+      () => {
+        hoverId = null;
+        activeId = null;
+        errorId = null;
+        paintState();
+      }
+    )
+  );
+
+  paintState();
+  return () => {
+    window.removeEventListener("keydown", onKeyEsc);
+    shell.destroy();
+  };
+}
+
+/** 模式六：前后擦除对比沙盒（compare-wipe） */
+function mountCompareWipe(host, { cfg, item, base }) {
+  const stops = cfg.stops;
+  const stopById = (id) => stops.find((s) => s.id === id);
+  let wipe = 50;
+  let activeId = null;
+  let errorId = null;
+
+  const shell = createSandboxShell(host, {
+    cfg,
+    item,
+    base,
+    kind: "compare-wipe",
+    defaultTitle: "擦除对比交互沙盒",
+    defaultGuide: "拖动分屏线或滑块对比前后差异，点要点按钮跳到对应位置；点锁定点报错误，按 Esc 回到居中。",
+    nameOf: (id, _z, ev) => `${stopById(id)?.label || "分屏位置"}${ev?.at != null ? `（${Math.round(ev.at)}%）` : ""}`,
+  });
+
+  const paintWipe = () => {
+    const pct = Math.max(0, Math.min(100, wipe));
+    const stage = shell.body.querySelector("[data-cw-stage]");
+    const rng = shell.body.querySelector("[data-cw-range]");
+    const out = shell.body.querySelector("[data-cw-pct]");
+    if (stage) stage.style.setProperty("--cw-x", `${pct}%`);
+    if (rng && document.activeElement !== rng) rng.value = String(pct);
+    if (out) out.textContent = `${Math.round(pct)}%`;
+    const cur = stopById(errorId || activeId) || stops.reduce((a, b) => (Math.abs(b.at - pct) < Math.abs(a.at - pct) ? b : a), stops[0]);
+    const bt = shell.body.querySelector("[data-cw-before-txt]");
+    const at = shell.body.querySelector("[data-cw-after-txt]");
+    if (bt && cur) bt.textContent = cur.before;
+    if (at && cur) at.textContent = cur.after;
+    shell.body.querySelectorAll("[data-cw-stop]").forEach((btn) => {
+      const id = btn.dataset.cwStop;
+      btn.setAttribute("aria-pressed", String(id === activeId && !errorId));
+      btn.classList.toggle("is-error", errorId === id);
+    });
+  };
+
+  shell.body.innerHTML = `
+    <div class="lk2-sb-cw">
+      <div class="lk2-sb-cw-stage" data-cw-stage style="--cw-x:50%">
+        <div class="lk2-sb-cw-layer is-after">
+          <span class="lk2-sb-cw-tag">${esc(cfg.afterLabel)}</span>
+          <p data-cw-after-txt></p>
+        </div>
+        <div class="lk2-sb-cw-layer is-before">
+          <span class="lk2-sb-cw-tag">${esc(cfg.beforeLabel)}</span>
+          <p data-cw-before-txt></p>
+        </div>
+        <i class="lk2-sb-cw-line" aria-hidden="true"><b class="mono" data-cw-pct>50%</b></i>
+        <input type="range" class="lk2-sb-cw-range" data-cw-range min="0" max="100" step="1" value="50" aria-label="拖动分屏对比位置">
+      </div>
+      <div class="lk2-sb-sd-stops" role="group" aria-label="对比要点">
+        ${stops
+          .map(
+            (s) => `<button type="button" class="lk2-btn lk2-btn-sm${s.locked ? " is-locked" : ""}" data-cw-stop="${esc(s.id)}" aria-pressed="false"${s.locked ? ' aria-disabled="true"' : ""}>
+              <span>${esc(s.label)}</span>
+              <small class="mono">${Math.round(s.at)}%</small>
+              ${s.locked ? `<span class="lk2-sb-locktag">已锁定</span>` : ""}
+            </button>`
+          )
+          .join("")}
+      </div>
+    </div>`;
+
+  const applyStop = (id, { fromReplay = false } = {}) => {
+    const s = stopById(id);
+    if (!s) return;
+    if (s.locked) {
+      errorId = id;
+      if (!fromReplay) shell.record("error", id, "", "error", { at: s.at });
+      shell.setStatus("error", `「${s.label}」对比点已锁定，暂不可跳转。`);
+      paintWipe();
+      return;
+    }
+    errorId = null;
+    activeId = id;
+    wipe = Number(s.at);
+    if (!fromReplay) shell.record("stop", id, "", "dropped", { at: wipe });
+    shell.setStatus("dropped", `已停在对比点「${s.label}」（${Math.round(wipe)}%）。`);
+    paintWipe();
+  };
+
+  const revertCenter = ({ fromReplay = false } = {}) => {
+    errorId = null;
+    activeId = null;
+    wipe = 50;
+    if (!fromReplay) shell.record("revert", "", "", "cancelled", { at: 50 });
+    shell.setStatus("cancelled", "已回弹至 50% 居中对比位置。");
+    paintWipe();
+  };
+
+  const rng = shell.body.querySelector("[data-cw-range]");
+  rng?.addEventListener("pointerenter", () => {
+    if (shell.isReplaying()) return;
+    shell.record("hover", activeId || "", "", "hover", { at: wipe });
+    shell.setStatus("hover", "悬停在分屏线上，左右拖动擦除对比。");
+  });
+  rng?.addEventListener("input", () => {
+    if (shell.isReplaying()) return;
+    errorId = null;
+    wipe = Number(rng.value);
+    activeId = null;
+    shell.record("wipe", "", "", "dragging", { at: wipe });
+    shell.setStatus("dragging", `正在擦除对比（${Math.round(wipe)}%）。`);
+    paintWipe();
+  });
+  rng?.addEventListener("change", () => {
+    if (shell.isReplaying()) return;
+    shell.record("settle", "", "", "dropped", { at: wipe });
+    shell.setStatus("dropped", `已停在 ${Math.round(wipe)}% 对比位置。`);
+    paintWipe();
+  });
+  rng?.addEventListener("keydown", (e) => {
+    if (!shell.isReplaying() && e.key === "Escape") {
+      e.preventDefault();
+      revertCenter();
+    }
+  });
+
+  shell.body.querySelectorAll("[data-cw-stop]").forEach((btn) => {
+    const id = btn.dataset.cwStop;
+    const s = stopById(id);
+    if (!s) return;
+    btn.addEventListener("mouseenter", () => {
+      if (shell.isReplaying()) return;
+      shell.record("hover", id, "", "hover", { at: s.at });
+      shell.setStatus("hover", `悬停在「${s.label}」（${Math.round(s.at)}%）。`);
+    });
+    btn.addEventListener("click", () => {
+      if (!shell.isReplaying()) applyStop(id);
+    });
+  });
+
+  const reset = () => {
+    errorId = null;
+    activeId = null;
+    wipe = 50;
+    shell.resetLog();
+    shell.setStatus("idle", cfg.guide || "已重置到居中对比位置。");
+    paintWipe();
+  };
+
+  const onKeyEsc = (e) => {
+    if (e.key === "Escape" && !shell.isReplaying() && host.contains(document.activeElement) && wipe !== 50) {
+      e.preventDefault();
+      revertCenter();
+    }
+  };
+  window.addEventListener("keydown", onKeyEsc);
+
+  shell.bindActions(reset, () =>
+    shell.replay(
+      (ev) => {
+        if (ev.type === "hover") shell.setStatus("hover", "悬停对比点");
+        else if (ev.type === "wipe") {
+          wipe = Number(ev.at ?? wipe);
+          shell.setStatus("dragging", `擦除对比中（${Math.round(wipe)}%）`);
+          paintWipe();
+        } else if (ev.type === "stop" || ev.type === "error") applyStop(ev.item, { fromReplay: true });
+        else if (ev.type === "settle") {
+          wipe = Number(ev.at ?? wipe);
+          shell.setStatus("dropped", `已停在 ${Math.round(wipe)}%`);
+          paintWipe();
+        } else if (ev.type === "revert") revertCenter({ fromReplay: true });
+      },
+      () => {
+        errorId = null;
+        activeId = null;
+        wipe = 50;
+        paintWipe();
+      }
+    )
+  );
+
+  paintWipe();
+  return () => {
+    window.removeEventListener("keydown", onKeyEsc);
+    shell.destroy();
+  };
+}
+
+/** 模式七：骨架屏渐进加载沙盒（skeleton-load） */
+function mountSkeletonLoad(host, { cfg, item, base }) {
+  const blocks = cfg.blocks;
+  const modes = cfg.modes;
+  let phase = "skeleton"; // skeleton | loading | loaded | error
+  let modeId = modes[0]?.id || "normal";
+  let loadTimer = 0;
+
+  const shell = createSandboxShell(host, {
+    cfg,
+    item,
+    base,
+    kind: "skeleton-load",
+    defaultTitle: "骨架屏加载交互沙盒",
+    defaultGuide: "选择正常加载或模拟失败模式并点击开始加载，观察骨架到内容的切换；按 Esc 取消回退骨架态。",
+    nameOf: (id, _z, ev) => ev?.label || modes.find((m) => m.id === id)?.label || id || "",
+  });
+
+  const isErrorMode = (id) => /err|fail|失败/.test(`${id} ${modes.find((m) => m.id === id)?.label || ""}`.toLowerCase());
+
+  const paintBlocks = () => {
+    shell.body.querySelectorAll("[data-sk-mode]").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.skMode === modeId)));
+    const wrap = shell.body.querySelector("[data-sk-grid]");
+    if (!wrap) return;
+    wrap.dataset.phase = phase;
+    wrap.innerHTML = blocks
+      .map((b) => {
+        const failed = phase === "error" && (b.fail || !blocks.some((x) => x.fail));
+        if (phase === "skeleton" || phase === "loading") {
+          return `<div class="lk2-sb-sk-block is-${esc(b.kind)}${phase === "loading" ? " is-shimmer" : ""}" data-sk-block="${esc(b.id)}">
+            <span class="lk2-sb-sk-bar is-title"></span>
+            <span class="lk2-sb-sk-bar is-line"></span>
+            <span class="lk2-sb-sk-bar is-short"></span>
+          </div>`;
+        }
+        if (failed) {
+          return `<div class="lk2-sb-sk-block is-${esc(b.kind)} is-error" data-sk-block="${esc(b.id)}">
+            <strong>${esc(b.title)}</strong>
+            <p>该区块模拟加载失败，请重试。</p>
+            <button type="button" class="lk2-btn lk2-btn-sm" data-sk-retry="${esc(b.id)}">重试加载</button>
+          </div>`;
+        }
+        return `<div class="lk2-sb-sk-block is-${esc(b.kind)} is-loaded" data-sk-block="${esc(b.id)}">
+          <strong>${esc(b.title)}</strong>
+          <p>${esc(b.meta)}</p>
+        </div>`;
+      })
+      .join("");
+    wrap.querySelectorAll("[data-sk-retry]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (!shell.isReplaying()) startLoad(modes[0]?.id || modeId, { forcePass: true });
+      })
+    );
+  };
+
+  shell.body.innerHTML = `
+    <div class="lk2-sb-sk">
+      <div class="lk2-sb-sk-bar-ctrl">
+        <div class="lk2-seg-group" role="group" aria-label="加载模式">
+          ${modes.map((m) => `<button type="button" class="lk2-seg-btn" data-sk-mode="${esc(m.id)}" aria-pressed="${m.id === modeId}">${esc(m.label)}</button>`).join("")}
+        </div>
+        <div class="lk2-btn-row">
+          <button type="button" class="lk2-btn lk2-btn-sm lk2-btn-primary" data-sk="run">开始加载</button>
+          <button type="button" class="lk2-btn lk2-btn-sm" data-sk="cancel">取消回骨架</button>
+        </div>
+      </div>
+      <div class="lk2-sb-sk-grid" data-sk-grid data-phase="skeleton"></div>
+    </div>`;
+
+  const startLoad = (targetMode = modeId, { fromReplay = false, forcePass = false } = {}) => {
+    clearTimeout(loadTimer);
+    modeId = targetMode;
+    phase = "loading";
+    if (!fromReplay) shell.record("load_start", targetMode, "", "dragging", { label: forcePass ? "重试加载" : "开始加载" });
+    shell.setStatus("dragging", "骨架屏闪烁加载中…按 Esc 可随时取消回骨架态。");
+    paintBlocks();
+    const finish = () => {
+      if (!forcePass && isErrorMode(targetMode)) {
+        phase = "error";
+        if (!fromReplay) shell.record("load_err", targetMode, "", "error", { label: "加载失败" });
+        shell.setStatus("error", "模拟加载失败，请点击「重试加载」或切换回正常模式。");
+      } else {
+        phase = "loaded";
+        if (!fromReplay) shell.record("load_done", targetMode, "", "dropped", { label: "内容显现" });
+        shell.setStatus("dropped", "全部区块已由骨架平顺过渡至真实内容。");
+      }
+      paintBlocks();
+    };
+    if (fromReplay) finish();
+    else loadTimer = setTimeout(finish, 360);
+  };
+
+  const cancelLoad = ({ fromReplay = false } = {}) => {
+    clearTimeout(loadTimer);
+    phase = "skeleton";
+    if (!fromReplay) shell.record("cancel", modeId, "", "cancelled", { label: "取消回骨架" });
+    shell.setStatus("cancelled", "已取消加载，回到骨架占位态。");
+    paintBlocks();
+  };
+
+  shell.body.querySelectorAll("[data-sk-mode]").forEach((btn) => {
+    const id = btn.dataset.skMode;
+    btn.addEventListener("mouseenter", () => {
+      if (shell.isReplaying()) return;
+      shell.record("hover", id, "", "hover");
+      shell.setStatus("hover", `悬停在「${btn.textContent.trim()}」，点击切换加载模式。`);
+    });
+    btn.addEventListener("click", () => {
+      if (shell.isReplaying()) return;
+      modeId = id;
+      phase = "skeleton";
+      paintBlocks();
+      shell.record("mode", id, "", "hover");
+      shell.setStatus("hover", `已选择模式「${btn.textContent.trim()}」，点击「开始加载」触发。`);
+    });
+  });
+  shell.body.querySelector('[data-sk="run"]')?.addEventListener("click", () => {
+    if (!shell.isReplaying()) startLoad(modeId);
+  });
+  shell.body.querySelector('[data-sk="cancel"]')?.addEventListener("click", () => {
+    if (!shell.isReplaying()) cancelLoad();
+  });
+
+  const reset = () => {
+    clearTimeout(loadTimer);
+    modeId = modes[0]?.id || "normal";
+    phase = "skeleton";
+    shell.resetLog();
+    shell.setStatus("idle", cfg.guide || "已重置到骨架占位态。");
+    paintBlocks();
+  };
+
+  const onKeyEsc = (e) => {
+    if (e.key === "Escape" && !shell.isReplaying() && host.contains(document.activeElement) && phase !== "skeleton") {
+      e.preventDefault();
+      cancelLoad();
+    }
+  };
+  window.addEventListener("keydown", onKeyEsc);
+
+  shell.bindActions(reset, () =>
+    shell.replay(
+      (ev) => {
+        if (ev.type === "hover" || ev.type === "mode") {
+          modeId = ev.item || modeId;
+          shell.setStatus("hover", `选择模式「${modes.find((m) => m.id === modeId)?.label || modeId}」`);
+          paintBlocks();
+        } else if (ev.type === "load_start") {
+          phase = "loading";
+          shell.setStatus("dragging", "骨架屏闪烁加载中…");
+          paintBlocks();
+        } else if (ev.type === "load_err") {
+          phase = "error";
+          shell.setStatus("error", "模拟加载失败。");
+          paintBlocks();
+        } else if (ev.type === "load_done") {
+          phase = "loaded";
+          shell.setStatus("dropped", "内容已显现。");
+          paintBlocks();
+        } else if (ev.type === "cancel") cancelLoad({ fromReplay: true });
+      },
+      () => {
+        phase = "skeleton";
+        paintBlocks();
+      }
+    )
+  );
+
+  paintBlocks();
+  return () => {
+    clearTimeout(loadTimer);
+    window.removeEventListener("keydown", onKeyEsc);
+    shell.destroy();
+  };
+}
+
 export function mount(host, { item, profile, live, base, hasViewLack = false }) {
   const cfg = profile?.interactive || null;
   const canInteract = Boolean(live?.interactive === true && isSupportedConfig(cfg));
@@ -775,6 +1536,10 @@ export function mount(host, { item, profile, live, base, hasViewLack = false }) 
   if (kind === "card-expand") return mountCardExpand(host, { cfg, item, base });
   if (kind === "inline-validate") return mountInlineValidate(host, { cfg, item, base });
   if (kind === "toggle-switch") return mountToggleSwitch(host, { cfg, item, base });
+  if (kind === "scroll-drive") return mountScrollDrive(host, { cfg, item, base });
+  if (kind === "hover-focus") return mountHoverFocus(host, { cfg, item, base });
+  if (kind === "compare-wipe") return mountCompareWipe(host, { cfg, item, base });
+  if (kind === "skeleton-load") return mountSkeletonLoad(host, { cfg, item, base });
 
   // 默认路径：drag-snap（100% 保持 E125 现有 DOM 结构、选择器与六态语义不变）
   const items = cfg.items;

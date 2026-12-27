@@ -210,11 +210,14 @@ def _grade_notes(raw: Any) -> dict[str, Any]:
     return {"summary": _str(raw.get("summary"), "调色总述", 200), "checks": checks}
 
 
-INTERACT_KINDS = ("drag-snap", "card-expand", "inline-validate", "toggle-switch")
+INTERACT_KINDS = ("drag-snap", "card-expand", "inline-validate", "toggle-switch", "scroll-drive", "hover-focus", "compare-wipe", "skeleton-load")
+SCROLL_AXES = ("vertical", "horizontal", "depth")
+HOVER_VARIANTS = ("focus", "dock", "choreo", "breathe", "repel", "spotlight")
+SKELETON_KINDS = ("hero", "card", "list", "stat")
 
 
 def _interactive(raw: Any) -> dict[str, Any]:
-    """T11 交互沙盒配置（拖放吸附 / 卡片展开 / 行内校验 / 昼夜切换）。"""
+    """T11 交互沙盒配置（支持原有 4 类及波次二扩展 scroll-drive / hover-focus / compare-wipe / skeleton-load）。"""
     if not isinstance(raw, dict):
         raise _bad("interactive 须为对象")
     kind = _str(raw.get("kind") or "drag-snap", "交互类型", 40)
@@ -282,33 +285,127 @@ def _interactive(raw: Any) -> dict[str, Any]:
                 "errorHint": _str(f.get("errorHint"), "错误提示", 120),
             })
         return {**base, "fields": fields}
-    # toggle-switch
-    modes_raw = raw.get("modes")
-    if not isinstance(modes_raw, list) or len(modes_raw) != 2:
-        raise _bad("interactive(toggle-switch) 的 modes 须恰有 2 项")
-    modes, seen = [], set()
-    for m in modes_raw:
-        if not isinstance(m, dict) or not KEY.fullmatch(str(m.get("id") or "")) or m["id"] in seen:
-            raise _bad("interactive.modes 每项要有唯一英文小写编号 id")
-        seen.add(m["id"])
-        modes.append({
-            "id": m["id"],
-            "label": _str(m.get("label"), "模式名", 24),
-            "theme": _str(m.get("theme"), "主题标识", 24),
-            "summary": _str(m.get("summary"), "模式说明", 120),
+    if kind == "toggle-switch":
+        modes_raw = raw.get("modes")
+        if not isinstance(modes_raw, list) or len(modes_raw) != 2:
+            raise _bad("interactive(toggle-switch) 的 modes 须恰有 2 项")
+        modes, seen = [], set()
+        for m in modes_raw:
+            if not isinstance(m, dict) or not KEY.fullmatch(str(m.get("id") or "")) or m["id"] in seen:
+                raise _bad("interactive.modes 每项要有唯一英文小写编号 id")
+            seen.add(m["id"])
+            modes.append({
+                "id": m["id"],
+                "label": _str(m.get("label"), "模式名", 24),
+                "theme": _str(m.get("theme"), "主题标识", 24),
+                "summary": _str(m.get("summary"), "模式说明", 120),
+            })
+        out = {**base, "modes": modes}
+        if locked := raw.get("lockedOption"):
+            if isinstance(locked, str):
+                out["lockedOption"] = _str(locked, "禁用项", 80)
+            elif isinstance(locked, dict):
+                out["lockedOption"] = {
+                    "label": _str(locked.get("label"), "禁用项名称", 32),
+                    **({"hint": _str(locked.get("hint"), "禁用原因", 80)} if locked.get("hint") else {}),
+                }
+            else:
+                raise _bad("interactive.lockedOption 须为字符串或对象")
+        return out
+    if kind == "scroll-drive":
+        axis = _str(raw.get("axis") or "vertical", "滚动轴向", 20)
+        if axis not in SCROLL_AXES:
+            raise _bad(f"interactive(scroll-drive).axis 只认：{'、'.join(SCROLL_AXES)}")
+        stops_raw = raw.get("stops")
+        if not isinstance(stops_raw, list) or len(stops_raw) < 3:
+            raise _bad("interactive(scroll-drive).stops 至少需要 3 个停靠节点")
+        stops, seen = [], set()
+        for s in stops_raw[:8]:
+            if not isinstance(s, dict) or not KEY.fullmatch(str(s.get("id") or "")) or s["id"] in seen:
+                raise _bad("interactive.stops 每项要有唯一英文小写编号 id")
+            seen.add(s["id"])
+            stops.append({
+                "id": s["id"],
+                "label": _str(s.get("label"), "停靠标题", 24),
+                "at": _coord(s.get("at"), "停靠位置 at"),
+                "detail": _str(s.get("detail"), "停靠说明", 140),
+                "locked": bool(s.get("locked", False)),
+            })
+        out = {**base, "axis": axis, "stops": stops}
+        if raw.get("subject"):
+            out["subject"] = _str(raw.get("subject"), "主体短名", 24)
+        return out
+    if kind == "hover-focus":
+        variant = _str(raw.get("variant") or "", "聚焦变体", 24)
+        if variant not in HOVER_VARIANTS:
+            raise _bad(f"interactive(hover-focus).variant 只认：{'、'.join(HOVER_VARIANTS)}")
+        items_raw = raw.get("items")
+        if not isinstance(items_raw, list) or len(items_raw) < 3:
+            raise _bad("interactive(hover-focus).items 至少需要 3 项")
+        items, seen = [], set()
+        for it in items_raw[:8]:
+            if not isinstance(it, dict) or not KEY.fullmatch(str(it.get("id") or "")) or it["id"] in seen:
+                raise _bad("interactive.items 每项要有唯一英文小写编号 id")
+            seen.add(it["id"])
+            items.append({
+                "id": it["id"],
+                "label": _str(it.get("label"), "物件标题", 24),
+                **({"tag": _str(it.get("tag"), "短标签", 16)} if it.get("tag") else {}),
+                "detail": _str(it.get("detail"), "聚焦说明", 140),
+                "disabled": bool(it.get("disabled", False)),
+            })
+        return {**base, "variant": variant, "items": items}
+    if kind == "compare-wipe":
+        before_label = _str(raw.get("beforeLabel"), "左侧标签", 16)
+        after_label = _str(raw.get("afterLabel"), "右侧标签", 16)
+        if not before_label or not after_label:
+            raise _bad("interactive(compare-wipe) 须提供 beforeLabel 与 afterLabel")
+        stops_raw = raw.get("stops")
+        if not isinstance(stops_raw, list) or len(stops_raw) < 2:
+            raise _bad("interactive(compare-wipe).stops 至少需要 2 个对比要点")
+        stops, seen = [], set()
+        for s in stops_raw[:8]:
+            if not isinstance(s, dict) or not KEY.fullmatch(str(s.get("id") or "")) or s["id"] in seen:
+                raise _bad("interactive.stops 每项要有唯一英文小写编号 id")
+            seen.add(s["id"])
+            stops.append({
+                "id": s["id"],
+                "label": _str(s.get("label"), "对比要点", 24),
+                "at": _coord(s.get("at"), "对比位置 at"),
+                "before": _str(s.get("before"), "前态描述", 120),
+                "after": _str(s.get("after"), "后态描述", 120),
+                "locked": bool(s.get("locked", False)),
+            })
+        return {**base, "beforeLabel": before_label, "afterLabel": after_label, "stops": stops}
+    # skeleton-load
+    blocks_raw = raw.get("blocks")
+    if not isinstance(blocks_raw, list) or len(blocks_raw) < 3:
+        raise _bad("interactive(skeleton-load).blocks 至少需要 3 块")
+    blocks, seen_b = [], set()
+    for b in blocks_raw[:8]:
+        if not isinstance(b, dict) or not KEY.fullmatch(str(b.get("id") or "")) or b["id"] in seen_b:
+            raise _bad("interactive.blocks 每项要有唯一英文小写编号 id")
+        seen_b.add(b["id"])
+        bkind = _str(b.get("kind") or "card", "区块类型", 16)
+        if bkind not in SKELETON_KINDS:
+            raise _bad(f"interactive(skeleton-load).blocks[].kind 只认：{'、'.join(SKELETON_KINDS)}")
+        blocks.append({
+            "id": b["id"],
+            "kind": bkind,
+            "title": _str(b.get("title"), "区块标题", 28),
+            "meta": _str(b.get("meta"), "区块副文案", 80),
+            "fail": bool(b.get("fail", False)),
         })
-    out = {**base, "modes": modes}
-    if locked := raw.get("lockedOption"):
-        if isinstance(locked, str):
-            out["lockedOption"] = _str(locked, "禁用项", 80)
-        elif isinstance(locked, dict):
-            out["lockedOption"] = {
-                "label": _str(locked.get("label"), "禁用项名称", 32),
-                **({"hint": _str(locked.get("hint"), "禁用原因", 80)} if locked.get("hint") else {}),
-            }
-        else:
-            raise _bad("interactive.lockedOption 须为字符串或对象")
-    return out
+    modes_raw = raw.get("modes")
+    if not isinstance(modes_raw, list) or len(modes_raw) < 2:
+        raise _bad("interactive(skeleton-load).modes 至少需要 2 种加载模式")
+    modes, seen_m = [], set()
+    for m in modes_raw[:4]:
+        if not isinstance(m, dict) or not KEY.fullmatch(str(m.get("id") or "")) or m["id"] in seen_m:
+            raise _bad("interactive.modes 每项要有唯一英文小写编号 id")
+        seen_m.add(m["id"])
+        modes.append({"id": m["id"], "label": _str(m.get("label"), "模式名", 24)})
+    return {**base, "blocks": blocks, "modes": modes}
 
 
 def _template_meta(raw: Any) -> dict[str, Any]:

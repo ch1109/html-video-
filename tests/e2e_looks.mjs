@@ -567,6 +567,112 @@ const suites = {
           await done(p, `${id}-${w}`);
         }
       }),
+      // Wave 2A：自包含验证 4 种新 T11 交互原语六态交互 + 5 套新 T02 版式预设在 1280×800 / 390×844 零溢出（不依赖未合入的 library/pages）
+      async () => {
+        for (const [w, h] of [[1280, 800], [390, 844]]) {
+          const p = await v2("#looks?id=N235&view=T11", w, h);
+          const r = await p.evaluate(async () => {
+            const { mount } = await import("/assets/js/look-views/interact.js");
+            const { mount: mountLayout } = await import("/assets/js/look-views/layout.js");
+            const box = document.createElement("div");
+            box.className = "lk2-page";
+            document.body.prepend(box);
+            const live = { interactive: true };
+
+            // 1) scroll-drive: drag -> dropped -> locked error -> Esc cancelled
+            const sdStates = new Set();
+            const unSd = mount(box, {
+              live, item: { id: "DEMO", title: "sd" },
+              profile: { interactive: { kind: "scroll-drive", title: "滚动测试", guide: "g", axis: "depth", subject: "主体", stops: [
+                { id: "s1", label: "起点", at: 0, detail: "d1" },
+                { id: "s2", label: "中段", at: 50, detail: "d2" },
+                { id: "s3", label: "锁点", at: 100, detail: "d3", locked: true },
+              ] } },
+            });
+            sdStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            const rng = box.querySelector("[data-sd-range]");
+            rng.dispatchEvent(new PointerEvent("pointerenter"));
+            sdStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            rng.value = "40"; rng.dispatchEvent(new Event("input"));
+            sdStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            box.querySelector('[data-sd-stop="s2"]').click();
+            sdStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            box.querySelector('[data-sd-stop="s3"]').click();
+            sdStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            rng.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+            sdStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            const sdOver = document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2;
+            unSd();
+
+            // 2) hover-focus (dock): hover -> hold -> select -> disabled error -> Esc cancelled
+            const hfStates = new Set();
+            const unHf = mount(box, {
+              live, item: { id: "DEMO", title: "hf" },
+              profile: { interactive: { kind: "hover-focus", title: "聚焦测试", guide: "g", variant: "dock", items: [
+                { id: "a", label: "甲", tag: "热", detail: "da" },
+                { id: "b", label: "乙", detail: "db" },
+                { id: "c", label: "丙禁用", detail: "dc", disabled: true },
+              ] } },
+            });
+            hfStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            const bA = box.querySelector('[data-hf-item="a"]');
+            bA.dispatchEvent(new PointerEvent("pointerenter"));
+            hfStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            bA.dispatchEvent(new PointerEvent("pointerdown"));
+            hfStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            bA.click();
+            hfStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            box.querySelector('[data-hf-item="c"]').click();
+            hfStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            bA.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+            hfStates.add(box.querySelector("[data-sb-badge]")?.dataset.state);
+            const hfOver = document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2;
+            unHf();
+
+            // 3) compare-wipe + 4) skeleton-load 溢出检查
+            const unCw = mount(box, {
+              live, item: { id: "DEMO", title: "cw" },
+              profile: { interactive: { kind: "compare-wipe", title: "擦除测试", guide: "g", beforeLabel: "旧版", afterLabel: "新版", stops: [
+                { id: "c1", label: "要点一", at: 25, before: "旧文案说明", after: "新文案说明" },
+                { id: "c2", label: "锁定点", at: 80, before: "旧", after: "新", locked: true },
+              ] } },
+            });
+            const cwOver = document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2;
+            unCw();
+
+            const unSk = mount(box, {
+              live, item: { id: "DEMO", title: "sk" },
+              profile: { interactive: { kind: "skeleton-load", title: "骨架测试", guide: "g", blocks: [
+                { id: "h", kind: "hero", title: "头图区", meta: "优先渲染" },
+                { id: "c1", kind: "card", title: "卡片一", meta: "说明" },
+                { id: "c2", kind: "stat", title: "失败块", meta: "测试", fail: true },
+              ], modes: [{ id: "normal", label: "正常加载" }, { id: "error", label: "模拟失败重试" }] } },
+            });
+            const skOver = document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2;
+            unSk();
+
+            // 5) 5 套新 T02 版式预设长中文标题零溢出
+            let lyOver = true;
+            for (const pid of ["zen-margin", "bauhaus-geo", "editorial-spread", "four-panel-comic", "infographic-flow"]) {
+              mountLayout(box, {
+                profile: { layoutCompare: {
+                  content: { eyebrow: "对照", title: "短标题", longTitle: "这是一段超过二十四个字的长中文标题用于检测新版式预设在桌面与手机视口是否溢出", lead: "说明文本验证换行和边界。", stat: "42%", statLabel: "首落", imageNote: "占位图", items: [{ label: "字级", value: "主副两倍" }, { label: "留白", value: "四成" }] },
+                  modes: [{ id: pid, name: pid, hint: "h", order: [{ step: 1, label: "一", x: 20, y: 30 }] }, { id: "dense-stack", name: "紧凑", hint: "h", order: [] }],
+                } },
+              });
+              box.querySelector('[data-ly-opt="long"]')?.click();
+              lyOver &&= document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2;
+            }
+            box.remove();
+            return { sd: [...sdStates], hf: [...hfStates], noOver: sdOver && hfOver && cwOver && skOver && lyOver };
+          });
+          const all6 = ["idle", "hover", "dragging", "dropped", "error", "cancelled"];
+          ok(`Wave2A ${w}px scroll-drive 全6态`, all6.every((s) => r.sd.includes(s)), r.sd.join(","));
+          ok(`Wave2A ${w}px hover-focus 全6态`, all6.every((s) => r.hf.includes(s)), r.hf.join(","));
+          ok(`Wave2A ${w}px 4新原语+5新T02预设零溢出`, r.noOver);
+          await p.close();
+        }
+      },
       async () => { const p = await v2("#looks?id=N283"); ok("剪辑先看切点", (await type(p)) === "T07"); await p.tap("[data-c=near]"); await wait(1800); const t = await p.$eval("#lk2-primary-stage video", (n) => n.currentTime); ok("只循环切点前后", t > 0.4 && t < 3.4, String(t)); await done(p, "动作接剪"); },
       async () => {
         const p = await v2("#looks?id=N163"); ok("声音先听", (await type(p)) === "T09"); ok("不会自己出声", await p.$eval("[data-snd=toggle]", (n) => n.textContent.trim() === "试听")); ok("写明动作落在哪一秒", /0\.65/.test(await p.val("[data-snd=hit]")));
