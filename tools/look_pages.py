@@ -948,3 +948,99 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, 
     need = {"definition": "一句话定义", "coreTraits": "看得出的特点", "whyItWorks": "为什么有效", "howToMake": "怎么做", "commonPitfalls": "常见失败"}
     out["blank"] = [n for k, n in need.items() if not out[k]]
     return out
+
+
+DEFERRED_LIBS = {"A03", "A04", "X03"}
+
+
+def quality_report(root: Path) -> dict[str, Any]:
+    """只读输出详情页 v2 四档质量分层报告与 S 风格双语完整度快照。"""
+    from collections import Counter
+    from tools import look_views as views
+
+    every = lib.load_all(root)
+    pages_map = load_all(root)
+    samples = lib.samples(root)
+    box = {"pages": pages_map, "samples": samples, "works": {}, "clips": {}, "sketches": lib.sketch_index(root), "every": every}
+    rows = views.ledger(root)
+    view_by_id = {r["id"]: r for r in rows}
+
+    tiers = Counter()
+    deferred = 0
+    s_bilingual = Counter()
+    s_total = 0
+
+    for aid, a in every.items():
+        if a["kind"] == "style":
+            s_total += 1
+            p = pages_map.get(aid) or {}
+            for k in ("enName", "definition", "whyItWorks", "generalPromptZh", "generalPromptEn"):
+                if p.get(k):
+                    s_bilingual[k] += 1
+        place_lib = tax.place(root, a).get("lib") or ""
+        if place_lib in DEFERRED_LIBS:
+            deferred += 1
+            continue
+        p = pages_map.get(aid) or {}
+        vr = view_by_id.get(aid)
+        vstate = vr["state"] if vr else ""
+        has_core = bool(p.get("definition") and p.get("whyItWorks") and p.get("howToMake") and p.get("commonPitfalls"))
+        has_special = bool(
+            p.get("layoutCompare") or p.get("gradeNotes") or p.get("camera")
+            or p.get("story") or p.get("interactive") or p.get("recipeProof")
+            or p.get("soundLab") or (aid in samples)
+        )
+        has_any_text = bool(p.get("definition") or p.get("whyItWorks") or (a.get("spec") or {}).get("oneLine"))
+        if vstate == "full" and has_core and has_special:
+            tiers["S"] += 1
+        elif vstate == "full" and has_any_text:
+            tiers["A"] += 1
+        elif vstate in ("full", "part") or aid in samples or bool(p.get("cases")):
+            tiers["B"] += 1
+        else:
+            tiers["C"] += 1
+
+    active = sum(tiers.values())
+    by_view: dict[str, dict[str, int]] = {}
+    for r in rows:
+        t = by_view.setdefault(r["type"], {"total": 0, "full": 0, "part": 0, "none": 0})
+        t["total"] += 1
+        t[r["state"]] = t.get(r["state"], 0) + 1
+
+    return {
+        "totalAssets": len(every),
+        "activeAssets": active,
+        "deferredAssets": deferred,
+        "tiers": {k: tiers[k] for k in ("S", "A", "B", "C")},
+        "sTotal": s_total,
+        "sBilingual": dict(s_bilingual),
+        "views": by_view,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    import json
+    import sys
+    args = argv if argv is not None else sys.argv[1:]
+    cmd = args[0] if args else "check"
+    root = Path(__file__).resolve().parents[1]
+    if cmd == "check":
+        bad = check(root)
+        print("\n".join(bad) or f"{len(load_all(root))} 份详情页校验通过，没有问题")
+        return 1 if bad else 0
+    if cmd == "tier":
+        rep = quality_report(root)
+        t = rep["tiers"]
+        print(f"资产总计 {rep['totalAssets']}（纳管 {rep['activeAssets']}，暂缓库 {rep['deferredAssets']}）")
+        print(f"四档分布：S={t['S']} | A={t['A']} | B={t['B']} | C={t['C']}")
+        print(f"S 风格双语（共 {rep['sTotal']}）：{json.dumps(rep['sBilingual'], ensure_ascii=False)}")
+        for k in sorted(rep["views"]):
+            v = rep["views"][k]
+            print(f"  {k}: full {v['full']}/{v['total']} (part={v['part']}, none={v['none']})")
+        return 0
+    print("用法：python -m tools.look_pages [check|tier]")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
