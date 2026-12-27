@@ -1,4 +1,4 @@
-/** 交互演示（T11）与隔离交互沙盒（D4）：仅在 sample.interactive === true 时启用六态可操作沙盒（drag-snap / card-expand / inline-validate / toggle-switch）；否则诚实标「仅录屏演示」。 */
+/** 交互演示（T11）与隔离交互沙盒（D4）：支持 sample.interactive === true 或独立 page.interactive 配置启用六态可操作沙盒（drag-snap / card-expand / inline-validate / toggle-switch / scroll-drive / hover-focus / compare-wipe / skeleton-load）；否则诚实标「仅录屏演示」。 */
 import { esc } from "../look-api.js";
 import { player } from "./kit.js";
 
@@ -93,7 +93,7 @@ const isSupportedConfig = (cfg) => {
 };
 
 export const ready = (item, profile, live) =>
-  Boolean((live?.interactive && isSupportedConfig(profile?.interactive)) || item?.videoUrl || item?.imageUrl);
+  Boolean(((live ? live.interactive !== false : true) && isSupportedConfig(profile?.interactive)) || item?.videoUrl || item?.imageUrl);
 
 /** 通用 D4 沙盒外壳与事件时间线/回放管理器 */
 function createSandboxShell(host, { cfg, item, base, kind, defaultTitle, defaultGuide, nameOf = (x) => x }) {
@@ -1511,7 +1511,7 @@ function mountSkeletonLoad(host, { cfg, item, base }) {
 
 export function mount(host, { item, profile, live, base, hasViewLack = false }) {
   const cfg = profile?.interactive || null;
-  const canInteract = Boolean(live?.interactive === true && isSupportedConfig(cfg));
+  const canInteract = Boolean((live ? live.interactive !== false : true) && isSupportedConfig(cfg));
 
   // 非交互条目：严禁伪造按钮或可拖拽控件，明确标注「仅录屏演示」
   if (!canInteract) {
