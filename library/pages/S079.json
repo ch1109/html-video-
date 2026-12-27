@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S079",
+ "enName": "Streetwear Graffiti Sticker",
+ "definition": "粗犷灰砖墙底面上略微斜倾弹出超大粗黑描边明黄街头字并带颜料垂流，四周错落拍入高饱和撞色贴纸与手绘涂鸦折线，充满张扬鲜活的手作能量。",
+ "fitLimit": "要求严谨中正的金融法律声明，以及追求安静淡雅留白的文艺散文片。",
+ "whyItWorks": "厚实粗黑描边能让文字在复杂砖纹背景上瞬间跳脱，颜料滴流与歪斜排版流露率性的街头手感，依次拍入的亮色贴纸持续给眼睛制造好玩的新鲜刺激。",
+ "generalPromptZh": "潮流街头涂鸦贴纸海报构图，浅暖灰带水泥接缝的写实灰砖墙底面上，正中略微倾斜弹出超大特粗明黄色标题文字 {MAIN_SLOGAN}，配厚实纯黑粗描边与底部数道自然垂直下垂的黄色颜料滴流；四周不对称错落贴附数枚高饱和撞色贴纸元素（包括锯齿红底惊呼标、电光蓝倾斜标签 {ACCENT_TAG}、荧光绿圆脸贴纸）与左下角随手画出的黑色粗折线涂鸦 {DOODLE_ELEMENT}。整体张扬年轻、边缘带微粗糙印刷质感、贴纸不遮挡主字。",
+ "generalMotionZh": "按 4.0 秒街头活力节奏推进：0.0–0.3 秒主大字带轻度过冲快速弹出落定；0.4–1.6 秒字底部数道黄色颜料细流顺势缓慢下滴；0.5–1.4 秒三枚撞色贴纸按 0.3 秒间隔依次从不同角度啪地拍上墙面；1.2–1.8 秒黑色涂鸦折线流畅一笔画出；1.8–3.6 秒全体维持每秒约六次的定格微抖活力；3.6–4.0 秒利落缩走退场。",
+ "generalPromptEn": "Bold streetwear graffiti sticker poster laid over a light warm-gray concrete brick wall backdrop. Slightly tilted across the center bursts oversized chunky bright-yellow lettering reading {MAIN_SLOGAN}, wrapped in a heavy solid black outline with glossy vertical yellow paint drips trailing downward. Scattered asymmetrically around the headline without blocking it are vibrant die-cut sticker badges (including a spiky red burst tag, a tilted electric-blue label reading {ACCENT_TAG}, and a neon-green playful icon) plus a hand-drawn black zigzag marker doodle representing {DOODLE_ELEMENT} in the lower corner. Youthful, rebellious street aesthetic, crisp thick outlines, energetic handmade vibe.",
+ "fitTasks": [
+  "潮牌服饰与滑板鞋履发售片",
+  "街舞赛事与地下音乐现场海报",
+  "潮玩盲盒与潮流市集预告",
+  "年轻向短视频片头标题包装"
+ ],
+ "howToMake": [
+  "主标题严格精简在 2–3 个字内，外加足够厚实的纯黑粗描边以压住砖墙纹理干扰。",
+  "贴纸色板放开使用明黄、正红、荧光绿与电光蓝等高饱和撞色，形状涵盖锯齿、圆徽与斜标。",
+  "所有贴纸刻意做正负 8°–15° 错落旋转并沿主字外圈排布，严禁遮挡主词笔画。",
+  "停驻期间赋予整体微幅低频抽帧抖动（类似每秒 6 帧定格感），立刻带出鲜活涂鸦味。"
+ ],
+ "commonPitfalls": [
+  "文字黑描边过细，导致字体在砖墙底纹上发散模糊。",
+  "所有贴纸横平竖直齐整排成一行，瞬间变成僵硬促销模板。",
+  "所有贴纸和涂鸦在同一帧全部蹦出，缺少逐拍拍贴的爽感。",
+  "整体色调灰蒙蒙或贴纸数量太多盖住主口号。"
+ ],
+ "coreTraits": [
+  {
+   "label": "粗边跳字",
+   "text": "明黄主字包厚黑描边，即便贴在杂乱砖墙上仍一眼跳出。"
+  },
+  {
+   "label": "滴流手感",
+   "text": "字底垂下细长颜料滴流配随手涂鸦，透出鲜活街头手作味。"
+  },
+  {
+   "label": "撞色贴纸",
+   "text": "红绿蓝亮色贴纸斜倾拍落四周，营造不断叠加的新鲜感。"
+  },
+  {
+   "label": "定格微抖",
+   "text": "停驻时伴随低频抽帧轻晃，赋予静止海报鲜明潮流节奏。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S079"
+}

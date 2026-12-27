@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S081",
+ "enName": "Vertical Product Carousel Card",
+ "definition": "柔和浅米粉底上并排浮出三张纯白圆角推荐卡，居中主卡明显放大并按图、名、五星逐亮、标签与红心的固定顺序展示，两秒后整卡滑出换下一件。",
+ "fitLimit": "需要层层推导原理的硬核技术剖析，以及严肃沉重的纪实报道选题。",
+ "whyItWorks": "一屏只聚焦正中一件好物降低挑选负担，左右半露出的相邻卡片又自然暗示后面还有更多精彩；五星与标签把口碑拆成一眼秒懂的微模块。",
+ "generalPromptZh": "竖屏好物推荐轮播卡片 UI 构图，柔和温暖浅米粉背景（#F3EAE4）上横向并列三张带柔和浅阴影的纯白大圆角卡片；中央主卡显著放大居正中，左右两张辅助卡微缩微倾露出边缘提示可滑动；主卡内部自上而下固定顺序排布低饱和圆角方图区展示 {PRODUCT_SUBJECT}、深黑粗体短标题 {ITEM_TITLE}、五颗亮黄星星评分条配橙红分值 {RATING_SCORE}，卡片右侧点缀微浮小红心图标。整体清爽软萌、层次轻盈、亲切好逛。",
+ "generalMotionZh": "按 4.5 秒双卡轮播节奏推进：0.0–0.45 秒旧主卡带约 17° 微倾向左甩出画外，相邻卡片顺势先快后慢放大居中上位；0.2–1.3 秒五颗星从左向右依次点亮为暖黄；0.8–1.4 秒三个短口碑标签按 0.15 秒间隔逐个弹出；1.4–2.2 秒主卡稳稳停驻，右侧不断轻轻飘起小红心；2.2–4.5 秒再次甩出切换下一张重复同样节奏。",
+ "generalPromptEn": "Clean vertical product recommendation carousel UI layout over a soft warm cream-blush background (#F3EAE4). Three rounded pure-white cards with subtle soft shadows are arranged side by side: the center hero card is prominently scaled forward while flanking cards sit slightly tilted and recessed to hint at swiping. Inside the focal card, ordered top to bottom, sits a pastel rounded square image area showcasing {PRODUCT_SUBJECT}, a bold dark short title reading {ITEM_TITLE}, a glowing five-star yellow rating row beside the coral-red score {RATING_SCORE}, and a delicate floating red heart accent near the edge. Approachable, tidy, minimalist mobile lifestyle aesthetic.",
+ "fitTasks": [
+  "咖啡探店与好物清单种草",
+  "护肤彩妆与日用小物测评",
+  "优质应用与书单轮播推荐",
+  "本地生活与旅行打卡点合集"
+ ],
+ "howToMake": [
+  "底色选柔和低饱和浅米粉或奶杏色，让纯白圆角卡仅凭极轻阴影就能浮起来。",
+  "主卡宽度和缩放至少比左右辅卡大 15%–22%，辅卡轻微外倾约 4°–6° 形成天然景深。",
+  "主卡内部信息严格锁死“图 → 短名 → 评分 → 最多 3 个标签”顺序，保证滑卡时视线不迷路。",
+  "评分和评语务必来源真实；演示或模板场景需明示示例数据以免误导。"
+ ],
+ "commonPitfalls": [
+  "三张卡片画得一样大一样正，观众第一眼不知道先看哪件。",
+  "在单张小卡里塞进五六个标签或长评，显得局促拥挤。",
+  "换款时只替换卡内图片文字而外框纹丝不动，丢失滑牌乐趣。",
+  "随意编造高分好评数据，损害账号长期种草公信力。"
+ ],
+ "coreTraits": [
+  {
+   "label": "主次叠卡",
+   "text": "居中大卡压轴聚焦，两侧微倾辅卡暗示后面仍可滑动。"
+  },
+  {
+   "label": "固定信息序",
+   "text": "图、标题、评分、短标签位置统一，快速刷卡零认知负担。"
+  },
+  {
+   "label": "逐星点亮",
+   "text": "五星自左向右亮黄配红心飘起，把评价演成愉悦微反馈。"
+  },
+  {
+   "label": "甩出切牌",
+   "text": "整卡带微旋快速滑离并顶入新卡，节奏轻快顺滑好逛。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S081"
+}

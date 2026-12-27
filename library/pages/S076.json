@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S076",
+ "enName": "Pastoral Fresh Botanical",
+ "definition": "在通透浅米嫩绿或自然日光木质窗景中，错落呈现低饱和青绿植物与粉白小花并留出宽松上方空白，借舒缓生长与风摆动作传递松弛治愈气息。",
+ "fitLimit": "强调冷峻机械力量感的硬核工业设备，以及高声量红色倒计时大促广告。",
+ "whyItWorks": "高低错落且非同时发芽的生长规律贴合真实自然，植物根部稳固、顶端随风微摆让画面既安静又富有生气，大面积浅米嫩绿瞬间松弛紧绷神经。",
+ "generalPromptZh": "清新田园自然治愈系构图，柔和浅米嫩绿（#EEF5E6）背景配右上角淡黄暖阳光晕，下方铺展温和灰绿草地地面；数株高低错落、枝叶疏密不一的 {BOTANICAL_SUBJECT} 自地面向上舒展，点缀少量淡粉与纯白小花；画面上方宽阔留白区居中排布清秀低对比墨绿文字 {CALM_CAPTION}。画面亦可延展为自然日光旧木桌或窗台浅景深植物静物氛围，全程低饱和、空气感通透、不超过五种和谐柔和自然色。",
+ "generalMotionZh": "按 4.8 秒柔和呼吸节奏推进：0.0–0.9 秒静谧草地与顶部短文案先行呈现，少数矮芽悄然冒头；0.9–2.4 秒其余植物错峰 0.1–1.0 秒自地面向上缓入缓出拔高、展叶并隔株绽放淡粉白花；2.4–4.1 秒全体保持根部固定、茎梢随微风轻柔左右摇摆；4.1–4.7 秒优雅回缩归入地面完成循环。",
+ "generalPromptEn": "Fresh pastoral botanical illustration style over a soft pale sage-cream background (#EEF5E6) lit by a gentle pastel-yellow sun circle in the upper-right sky above a flat muted meadow-green ground strip. Varied-height stems of {BOTANICAL_SUBJECT} with delicate alternating leaves rise asymmetrically across the frame, dotted with scattered blush-pink and soft white blossoms. Generous airy upper negative space holds understated moss-green serif lettering reading {CALM_CAPTION}. Calm natural daylight mood, low-saturation organic palette under five harmonious hues, clean flat tactile softness, serene lifestyle aesthetic.",
+ "fitTasks": [
+  "有机农产与茶饮品牌开场短片",
+  "天然护肤与香氛生活方式广告",
+  "环保公益与慢生活Vlog片头",
+  "春日节气与园艺科普插画"
+ ],
+ "howToMake": [
+  "全画面色板控制在五种低饱和自然色以内（浅米白、嫩绿、叶绿、淡粉、暖鹅黄），绝不用荧光绿。",
+  "上方保留 35%–45% 干净空白用来放置简短文案与淡黄太阳光斑，避免植物花朵遮住文字。",
+  "各株植物刻意拉出高矮差距和 0.1–1.0 秒错峰生长时间，切忌像列兵一样整齐划一。",
+  "做摇摆动画时把旋转锚点死死钉在地面根部，只让上部茎叶柔和微摆。"
+ ],
+ "commonPitfalls": [
+  "所有植物一般高并同时弹起来，显得呆板机械。",
+  "叶色拉得过艳过饱和，失去清新温柔的田园质感。",
+  "整株连着根部左右平移晃动，违背植物自然受力逻辑。",
+  "密密麻麻铺满花朵堵死上方留白，短文案挤得喘不过气。"
+ ],
+ "coreTraits": [
+  {
+   "label": "浅绿低饱",
+   "text": "嫩米白与柔和草木绿交织，自带放松透气的自然滤镜。"
+  },
+  {
+   "label": "高矮错峰",
+   "text": "植株高矮不同、发芽先后不一，还原真实生长生态。"
+  },
+  {
+   "label": "根稳梢摆",
+   "text": "锚点固定地面仅让顶部随微风轻摇，受力自然灵动。"
+  },
+  {
+   "label": "留白托字",
+   "text": "上方留出宽阔纯净浅底安放短句，视觉舒展不拥挤。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S076"
+}

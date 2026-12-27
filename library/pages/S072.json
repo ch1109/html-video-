@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S072",
+ "enName": "Keynote Slide Deck",
+ "definition": "浅灰画布上连续推送版式统一的纯白幻灯片，左侧蓝色竖条锁定品牌脊梁，每页只讲一个焦点并通过居中放大或柱高变化引导目光。",
+ "fitLimit": "追求强戏剧张力的情绪叙事短片，或单页必须塞下数百字条款的密集文档。",
+ "whyItWorks": "统一不变的页面骨架让观众不需要重新适应排版，每次整页平移都意味着开启一个新论点，极低的心智成本非常适合工作与课程汇报。",
+ "generalPromptZh": "现代简约商务演示幻灯片版式，柔和浅冷灰背景中央悬浮一张大面积纯白矩形幻灯片页面，左侧边缘竖贯一条亮钴蓝强调色条（#2563EB）；左上角排布带圈数字序号与简洁粗黑体主标题 {SLIDE_TITLE}，页面中心宽阔区域整齐陈列 {KEY_CONTENT_MODULES} 并以同一钴蓝实心填充唯一重点项，其余保持浅灰蓝退后；画布外底部正中放置一排微小圆点页码指示器 {PROGRESS_DOTS}。整体干净利落、大面积留白、扁平矢量无冗余阴影。",
+ "generalMotionZh": "按 5.0 秒三页推演节奏推进：0.0–0.45 秒第一页自右向左快速推入并停稳读题；1.6–2.1 秒第二页整页从右侧推进将第一页推走，页面停稳后中央焦点模块放大约 16% 随即柔和回位；3.3–3.8 秒第三页同样自右向左推入，内部简洁柱组依次抬高落位；底部进度圆点随翻页同步切换深蓝激活态。",
+ "generalPromptEn": "Clean modern keynote slide deck presentation frame floating on a pale cool-gray backdrop. A crisp pure-white rectangular slide bears a vertical cobalt-blue accent bar (#2563EB) down its left edge. In the upper-left corner sits a circled step number next to a bold dark sans-serif heading reading {SLIDE_TITLE}. Centered inside the generous white canvas are {KEY_CONTENT_MODULES}, with a single focal element filled in solid cobalt blue while supporting items recede in soft ice-gray. Below the slide sits a tiny centered row of pagination dots representing {PROGRESS_DOTS}. Sharp flat corporate UI styling, disciplined spacing, uncluttered hierarchy.",
+ "fitTasks": [
+  "季度工作汇报与项目复盘",
+  "在线培训与方法论分点拆解",
+  "SaaS 与数码产品核心卖点发布",
+  "商业路演方案概览章节"
+ ],
+ "howToMake": [
+  "浅冷灰底衬纯白卡片，左侧保留 1.5%–2.5% 宽度的品牌主色竖条作为全局视觉锚点。",
+  "严守“每页一个标题、一个证据、不超过三项内容”原则，让重点卡片字号和填充色明显跃出。",
+  "相邻页面统一采用同一方向整页推入（如一律自右向左），并保持标题坐标完全锁死不跳动。",
+  "卡片强调放大或柱状图抬高动作必须在页面推稳后再触发，避免动作重叠显得仓促。"
+ ],
+ "commonPitfalls": [
+  "每翻一页就换一种花哨转场，打断连贯的逻辑节奏。",
+  "同页多个卡片同时放大或全部染成主色，反而失去重点。",
+  "页面还没停稳内部动画就抢跑结束，观众来不及阅读。",
+  "每页左上角标题字号或边距忽大忽小，翻页时视觉发晃。"
+ ],
+ "coreTraits": [
+  {
+   "label": "骨架锁死",
+   "text": "白底卡配左侧蓝竖条与固定标题位，翻页时视线零抖动。"
+  },
+  {
+   "label": "整页推换",
+   "text": "新页同向把旧页推出画外，话题段落切分清晰利落。"
+  },
+  {
+   "label": "单点高亮",
+   "text": "浅灰配角托起唯一深蓝实心焦点，一眼锁定该页答案。"
+  },
+  {
+   "label": "圆点示进",
+   "text": "画布底部三枚小点实时同步页序，建立清晰观看预期。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S072"
+}

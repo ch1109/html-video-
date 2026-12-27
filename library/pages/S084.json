@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S084",
+ "enName": "Abstract Expressionist Paint",
+ "definition": "粗纹米白画布上以高饱和红黄蓝黑纯色猛烈泼洒或厚涂刮刀交叠，爆发式的尖角飞溅与受重力缓慢下拉的细长颜料滴流形成极强的快慢情绪反差。",
+ "fitLimit": "要求洁净严整的商务报表数据，或强调细腻微距结构的信息说明。",
+ "whyItWorks": "每一次落笔和泼溅都是迅猛猛烈的爆发，紧接着的滴流又缓慢拉长，这种剧烈的快慢张力让情绪余味十足；高纯度色块层层压覆不断改写画面重心。",
+ "generalPromptZh": "抽象表现主义行动绘画艺术构图，温暖粗纹米白亚麻画布底面上激烈交叠着高饱和正红、钴蓝、明黄与纯黑的 {COLOR_SPLASH_ENERGY}，呈现粗犷不规则的泼洒色团、辐射状飞溅墨点以及受重力垂直滑落的数道纤细颜料滴流；画风兼具厚涂油画刮刀立体肌理与率性行动滴画气息，可隐约呼应 {ABSTRACT_MOOD_SUBJECT} 的情绪动势。边缘锐利粗野、留出足够米白画布呼吸区、色彩饱满不混浊。",
+ "generalMotionZh": "按 4.0 秒情绪爆发节奏展开：0.0–0.5 秒第一团红色迅猛炸开（前 0.15 秒完成大半扩张并强减速定住）；0.7–1.2 秒蓝色撞入并叠加飞点，红色底部同步开始缓慢重力滴流；1.4–1.9 秒明黄狠狠压上；2.1–3.1 秒纯黑与点缀亮色先后落位覆盖交错；3.1–3.5 秒整幅停驻让最后几道滴流落定；3.5–4.0 秒画幅轻柔淡出。",
+ "generalPromptEn": "Abstract expressionist action-painting composition on a warm raw off-white textured linen canvas. Bold high-saturation splashes of pure crimson, cobalt blue, cadmium yellow, and stark black convey {COLOR_SPLASH_ENERGY}, built from jagged organic splatter bursts, energetic flying droplets, and slender vertical paint drips pulled down by gravity. Combines thick expressive palette-knife impasto energy with visceral gestural drips, loosely evoking {ABSTRACT_MOOD_SUBJECT}. Crisp unmixed opaque pigments layered over generous raw-canvas breathing room, fierce emotional spontaneity, no tidy rounded shapes.",
+ "fitTasks": [
+  "摇滚爵士音乐视觉与演出大屏",
+  "现代舞与美术馆特展宣传片",
+  "情绪爆发段落与创意片头",
+  "街头艺术与联名潮品概念视觉"
+ ],
+ "howToMake": [
+  "底色选带自然麻布纹的暖米白画布，每团颜料之间刻意留出几处呼吸空白避免涂满。",
+  "严控纯色不透明度，让红黄蓝黑互相干脆覆盖叠加，避免调成半透明泥灰色。",
+  "色团边缘必须做出不规则锯齿尖角、放射飞点和垂直下拉的细流，拒绝圆滑气泡形。",
+  "动画务必配强减速曲线（开始极快、骤然收住）并紧跟慢速滴流，拉开情绪快慢反差。"
+ ],
+ "commonPitfalls": [
+  "把泼洒色块画成圆滚滚的规则椭圆或云朵，毫无冲击力。",
+  "色团像气球一样匀速慢慢胀大，完全丢失甩颜料的瞬时力度。",
+  "各色图层开启半透明混合，结果红蓝黄叠成一团脏灰。",
+  "只画主体大色团却漏掉周围飞溅小点和垂直重力滴流。"
+ ],
+ "coreTraits": [
+  {
+   "label": "瞬时泼开",
+   "text": "前 0.15 秒迅猛炸出不规则锯齿边缘，带出真实甩溅力道。"
+  },
+  {
+   "label": "飞点滴流",
+   "text": "四周散射小圆点配缓慢下坠细流，形成极强快慢反差。"
+  },
+  {
+   "label": "纯色叠压",
+   "text": "高饱红黄蓝黑互不调灰、干脆层叠，不断重塑画面重心。"
+  },
+  {
+   "label": "画布留白",
+   "text": "刻意保留温暖粗纹米白底色，衬托狂放笔触呼吸感。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S084"
+}

@@ -1,23 +1,67 @@
 {
-  "v": 1,
-  "id": "S074",
-  "cases": [
-    {
-      "id": "demo",
-      "media": "sketch:S074",
-      "title": "快闪",
-      "shortTitle": "快闪",
-      "cut": {
-        "kind": "na",
-        "at": null,
-        "sound": null,
-        "hasAudio": false,
-        "note": "仅有快闪示意动画，尚无正式案例音视频可核验切点"
-      },
-      "segments": [],
-      "traits": []
-    }
-  ],
-  "by": "measure_cuts",
-  "at": "2026-12-26T16:21:20"
+ "v": 1,
+ "id": "S074",
+ "cases": [
+  {
+   "id": "demo",
+   "media": "sketch:S074",
+   "title": "快闪",
+   "shortTitle": "快闪",
+   "cut": {
+    "kind": "na",
+    "at": null,
+    "sound": null,
+    "hasAudio": false,
+    "note": "仅有快闪示意动画，尚无正式案例音视频可核验切点"
+   },
+   "segments": [],
+   "traits": []
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "enName": "Kinetic Flash Typography",
+ "definition": "高饱和纯色背景按均匀节拍硬切，每屏只放一到三个字的巨大特粗标题，在整屏缩放、四行重复描边跳跃与左右半屏反色撞字三种版式间高频轮换。",
+ "fitLimit": "需要解释复杂逻辑的教程段落，以及提示禁止强闪烁或对光敏观众不友好的播放场景。",
+ "whyItWorks": "切换速度极快但版式规律恒定，大脑几拍就能摸清阅读套路；短词与反色突变不断刷新注意力，在最初几秒就能瞬间把人钉在屏幕前。",
+ "generalPromptZh": "高能快闪大字排版海报构图，极简纯色强撞色背景采用左右 50% 均分对撞布局（左侧 {COLOR_A}、右侧 {COLOR_B}），正中横跨分界线排布极大特粗无衬线文字 {SHORT_WORD} 并严格执行反色切割（左半呈 {COLOR_B}、右半呈 {COLOR_A}）；无任何图片、渐变、阴影或装饰边框，只靠锐利边缘、饱满字重与极致色块反差制造炸裂冲击感。",
+ "generalMotionZh": "按 4.0 秒等拍硬切节奏推进：每张卡片约 0.44 秒直接硬切切换、绝无淡入淡出。按三套固定版式循环轮换：第一拍整屏单字从 130% 瞬间压回 100%；第二拍同一词排成四行，仅一行实心、其余细描边且实心行逐拍下跳；第三拍左右 50% 撞色底与跨线文字反色硬切；末尾收口词稳定停留一拍压住节拍。",
+ "generalPromptEn": "High-energy kinetic flash typography poster on a flat high-saturation split-color canvas divided vertically 50/50 between {COLOR_A} and {COLOR_B}. Spanning dead center across the dividing seam sits a massive extra-bold sans-serif word reading {SHORT_WORD} rendered in inverted split contrast ({COLOR_B} on the left half, {COLOR_A} on the right half). Razor-sharp solid vector shapes, ultra-clean edges, zero imagery, zero gradients, zero drop shadows, maximum punchy graphic contrast.",
+ "fitTasks": [
+  "短视频前四秒抓眼开场钩子",
+  "新品发布会与活动预热快闪",
+  "运动潮流与竞赛口号宣发",
+  "招聘宣传与社团招新混剪"
+ ],
+ "howToMake": [
+  "配色控制在三到五组高反差纯色对（如红白、黑黄、蓝白），确保每一帧前景字都有极高对比度。",
+  "每屏文案严格砍成 1–3 个字或极短英文单词，字号撑满画高 50%–65% 左右。",
+  "全片只用硬切绝不加柔和淡入淡出，所有切换间隔严格锁在均匀节拍（常约 0.35–0.5 秒一屏）。",
+  "连续高频反色快闪总时长控制在 10 秒以内，剧烈变色频率每秒不超过 3 次以保护观看舒适度。"
+ ],
+ "commonPitfalls": [
+  "往单屏里硬塞完整长句，观众还没扫完就已经切走了。",
+  "滥用溶解或淡入淡出转场，瞬间拖垮鼓点节奏和爽感。",
+  "切换间隔忽快忽慢无节拍规律，画面显得杂乱无章。",
+  "从头到尾只重复居中一种版式，三秒后就丧失新鲜感。"
+ ],
+ "coreTraits": [
+  {
+   "label": "极短大字",
+   "text": "每屏只留一两字特粗黑体，撑满画幅中央直击视线。"
+  },
+  {
+   "label": "三式轮换",
+   "text": "单字砸屏、四行描边跳位与左右反色切割交替出现。"
+  },
+  {
+   "label": "纯色硬切",
+   "text": "零渐变零阴影零溶解，全靠高饱和色块与鼓点硬切。"
+  },
+  {
+   "label": "等拍克制",
+   "text": "切换节奏整齐匀称，并严控总时长避免光敏眩晕。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S074"
 }
