@@ -80,7 +80,14 @@ export async function renderStoryboardView(container, ctx) {
   container.querySelector("#sb-look").onclick = () => {
     desk?.pause();
     const cut = desk?.shot?.();
-    openLookPicker(ctx, { pid, ...(cut ? { seconds: [cut.startSec, cut.endSec], scopeLabel: "当前镜头" } : {}) });
+    openLookPicker(ctx, {
+      pid,
+      ...(cut ? { seconds: [cut.startSec, cut.endSec], scopeLabel: "当前镜头" } : {}),
+      onApplied: (s) => {
+        const note = s?.selection?.note || "";
+        if (note) ctx.toast(`已写入风格备注：${note.slice(0, 36)}${note.length > 36 ? "…" : ""}`);
+      },
+    });
   };
   container.querySelector("#sb-board").onclick = () => {
     desk?.pause();

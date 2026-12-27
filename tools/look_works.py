@@ -47,7 +47,7 @@ def folder(root: Path) -> Path:
 # ---------------------------------------------------------------- 官方播放器
 
 def _id(url: str) -> tuple[str, str]:
-    """链接 → （平台, 作品号）。认不出的返回空，只给原链接。"""
+    """链接 → （平台, 作品号）。认不出或暂不提供站内嵌入播放器（如 X）的返回空，由前端降级为外链打开。"""
     u = urllib.parse.urlsplit(str(url or ""))
     host, path, q = re.sub(r"^(www|m)\.", "", (u.hostname or "").lower()), u.path, urllib.parse.parse_qs(u.query)
     if host == "bilibili.com" and (m := re.match(r"/video/(BV[0-9A-Za-z]{10})", path)):
@@ -69,7 +69,11 @@ PLAYERS = {"bilibili": "哔哩哔哩", "youtube": "YouTube", "vimeo": "Vimeo", "
 
 
 def player(url: str, start: float = 0, end: float | None = None) -> dict[str, Any] | None:
-    """官方播放器的地址。seek=False 的平台不能跳到指定秒，页面要写明从头播。"""
+    """官方播放器的地址。
+
+    - seek=False 的平台（如 TikTok / 抖音）不支持直接跳到指定秒，前端须显式提示手动拖到对应时间；
+    - X 等平台暂未提供可跳秒的官方站内嵌入播放器，返回 None，由前端走外链新窗口打开。
+    """
     site, vid = _id(url)
     s = max(0, int(start or 0))
     if site == "bilibili":

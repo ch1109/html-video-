@@ -41,15 +41,23 @@ export async function openApply(v, upgrade = null) {
   };
   const selection = () => swapRefs({ ...(upgrade ? { ...state.selection, exclude: split($("#lk-not").value) } : pid && state ? mergeSelection(state.selection, scope()) : selNow()), note: $("#lk-note").value.trim() }, ups);
   async function load() {
-    state = pid ? await looks.project(pid, "state") : null;
+    const loadSeq = ++seq;
+    sent = "";
+    state = null;
+    go.disabled = true;
+    go.textContent = pid ? "应用" : "复制中文指令";
+    const nextState = pid ? await looks.project(pid, "state") : null;
+    if (loadSeq !== seq || !box.isConnected) return;
+    state = nextState;
     $("#lk-scope-row").hidden = !state || Boolean(upgrade);
-    if (upgrade) { $("#lk-not").value = (state.selection.exclude || []).join("、"); $("#lk-note").value = state.selection.note || ""; }
+    if (upgrade && state) { $("#lk-not").value = (state.selection.exclude || []).join("、"); $("#lk-note").value = state.selection.note || ""; }
     if (state) $("#lk-scope").innerHTML = (env.scope || env.seconds ? [["given", env.scopeLabel || "刚才选中的部分"]] : []).concat(scopes(state.timeline)).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
     await preview();
   }
   async function preview() {
     const n = ++seq;
     sent = ""; // 内容变了就是新的一次提交
+    go.disabled = true;
     $("#lk-range").hidden = !(state && $("#lk-scope").value === "range");
     go.textContent = pid ? "应用" : "复制中文指令";
     try {
@@ -73,12 +81,21 @@ export async function openApply(v, upgrade = null) {
       if (a === "external") { const r = pid ? await looks.project(pid, "preview", { selection: selection(), external: true }) : await looks.act("preview", { selection: selection(), external: true }); return copy(ctx, r.context, "已复制，编号都已展开，可直接发给别的工具"); }
       if (a !== "go") return;
       if (!pid) return copy(ctx, res.context, "已复制中文指令");
+      if (!state) return;
       go.disabled = true;
       sent ||= crypto.randomUUID(); // 断网后再点一次，服务器认得出是同一次
       const s = await looks.project(pid, "apply", { selection: selection(), baseRevision: state.revision, requestKey: sent });
       if (!upgrade) clearMix();
       ctx.closeModal();
       env.onApplied?.(s);
+      if (window.parent && window.parent !== window) {
+        const used = s?.resolved?.used || [];
+        const label = used.find((u) => u.ref?.startsWith("S"))?.name
+          || used[0]?.name
+          || s?.selection?.entries?.[0]?.style
+          || "";
+        window.parent.postMessage({ type: "avs-look-applied", pid, label, look: s?.selection || null }, window.location.origin);
+      }
       ctx.toast("已应用到作品，Agent 下次接手时会读到");
       openProjectLook(ctx, pid);
     } catch (x) { ctx.toast(x.message, true); go.disabled = false; if (x.code === "REVISION_CONFLICT") load(); }
