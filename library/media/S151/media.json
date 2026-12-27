@@ -32,6 +32,38 @@
       "height": 756,
       "sha": "d99eb6a23d670f3aa649ee901b23a033117452c4b9e0758873ecb8d94d382c1c",
       "at": "2026-12-25T09:15:14"
+    },
+    {
+      "role": "before",
+      "subject": "漫射无焦散光斑",
+      "alt": "浅米白色桌面偏左处放置一只透明多面切割厚底水晶水杯，内装半杯清水，俯斜约 35 度拍摄。在柔和阴天漫射光下，水杯右侧桌面仅投出极淡柔和的浅灰阴影，完全没有明亮弯曲的焦散光网或折射亮纹。",
+      "tool": "Gemini APP",
+      "prompt": "Edit the reference photo while keeping the exact same camera angle (35 degrees), warm off-white tabletop, and the exact position, facet geometry, and half-full water level of the clear faceted thick-bottom crystal tumbler on the left pixel-aligned. Change the harsh direct sunlight to soft overcast diffused daylight: completely remove all bright caustic light webs, luminous patterns, and rainbow fringes on the tabletop to the right, leaving only a very faint, soft, smooth pale-gray shadow beside the glass. Photorealistic photography, zero text, no watermarks.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B07/S151/a",
+      "file": "before-dfe76fbf.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "a90408844e3220fd88fbf8e34a158b1ca5d33d975bba693f04b96ae86b8bc185",
+      "at": "2026-12-27T01:51:31"
+    },
+    {
+      "role": "after",
+      "subject": "直射锐利焦散光网",
+      "alt": "与处理前相比，多面切割水晶水杯的位置、半杯水位高度、刻面几何与桌面俯视角完全对齐；低角度强直射阳光自左前方斜射穿透杯壁与清水，在杯子右侧浅米白桌面上投射出明亮锐利、如水波花瓣交织的亮白焦散光网与细微彩虹色散边（光网向右上方延伸）。",
+      "tool": "Gemini APP",
+      "prompt": "Photorealistic photograph shot at a 35-degree high angle of a clear faceted thick-bottom crystal tumbler half-filled with clear water, positioned on the left side of a clean warm off-white tabletop, completely unbranded. Strong low-angle direct sunlight from the upper left shines through the faceted glass and water, projecting vivid, razor-sharp luminous white caustic light webs and interlaced wave-like refraction patterns across the tabletop to the right of the glass, accompanied by delicate faint rainbow dispersion fringes along the brightest caustic edges. Horizontal 16:9, zero text, no logos, no watermarks.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B07/S151/b",
+      "file": "after-0d67a56f.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "6cf301e629d4c947886b0a9859102f47abdbe2c3727a814676bed2975677b0bc",
+      "at": "2026-12-27T01:51:32"
     }
   ]
 }

@@ -32,6 +32,38 @@
       "height": 756,
       "sha": "f0536a3c62c8dfbe135f9cd3bdad0049634962d67cb6ee8092f468498bceb07f",
       "at": "2026-12-25T09:15:05"
+    },
+    {
+      "role": "before",
+      "subject": "阴天无光束",
+      "alt": "与 B02-02-b.png 保持 0px 像素级对齐的彻底阴天温带混交林实景：林间空气清透无任何空中光束，整条蜿蜒落叶泥土小径及前景苔藓均处于均匀柔和的冷中性阴天漫射光下，无斜跨树干长影与暖黄阳光斑，左上树冠缝隙呈柔和浅灰白阴天天色，两侧树干与蕨类受光均匀自然。",
+      "tool": "Gemini APP",
+      "prompt": "Restore this overcast forest photograph (pixel-aligned to B02-02-b.png) to crisp, natural, high-resolution DSLR photography while keeping every single tree trunk, branch, fern, mossy root, and the exact winding dirt path in the exact same pixel position. Keep the entire scene in completely flat, shadowless, cool-neutral heavy overcast daylight: uniform soft pale light-gray cloudy sky in the upper-left treetops with zero sun glare, completely even shadowless brown dirt and fallen leaves across the entire winding path with zero sunlit patches and zero dark diagonal shadows, even cool overcast bark on all tree trunks, natural deep greens on the moss and ferns, and clear crisp forest air with zero sunbeams or mist. Realistic natural photograph, zero text, no watermarks.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B02/S137/a",
+      "file": "before-92376ddc.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "783d017623aa5460d35c2d98790b1f92fbe978e7c24b99a77f29a5f5c7bf0017",
+      "at": "2026-12-27T01:51:25"
+    },
+    {
+      "role": "after",
+      "subject": "斜阳体积光束",
+      "alt": "与处理前主树干、落叶小径及前景苔藓位置严格对齐，清晨暖金色低角度阳光从左上方穿过林冠湿雾拉出 4 至 5 道清晰斜向平行光柱，在地面落叶与树干侧面切出明亮暖金光斑，立体纵深感显著拉开。",
+      "tool": "Gemini APP",
+      "prompt": "参考附图的光束方向与森林氛围（不要照抄原图构图）：真实摄影照片，自然色彩，无插画感。场景：幽静的温带针叶与阔叶混交林中，一条铺满落叶的蜿蜒泥土小径从前景伸向中景深处，两侧矗立着几棵粗大深褐色树干，地面有苔藓和少量蕨类，没有人。这一张：清晨低角度暖金色阳光从左上方穿过枝叶缝隙，在轻薄林间湿雾中拉出 4 到 5 道清晰斜向的平行光柱，光柱照亮空气里零星漂浮的细小尘雾，并在地面落叶和树干侧面切出明亮斑块，未受光处保持冷绿深暗阴影。横版 16:9。画面里不要出现任何文字、字母、数字、标志、水印、名人或真实品牌。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B02/S137/b",
+      "file": "after-30ee637e.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "12355ff97ce327e27e439f4e099219733db6f14ccb99f6d8af8dc95115d31da2",
+      "at": "2026-12-27T01:51:26"
     }
   ]
 }

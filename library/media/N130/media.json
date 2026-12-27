@@ -35,33 +35,35 @@
     },
     {
       "role": "before",
-      "subject": "同一片晴天麦田小屋经深蓝青暮色压暗与降饱和后，由正午日光立刻转为黄昏蓝调时刻的沉",
-      "alt": "开阔麦田与白色小屋室外景，处理前为明亮晴日暖黄麦田，处理后天空压成深蓝暮色、麦田与白屋同步冷调压暗。",
-      "tool": "tools/look_t05_fx.py (n130_blue_hour, seed=1307, NumPy + SciPy + ffmpeg)",
-      "source": "own",
-      "license": "own",
-      "sourceKey": "T05-1/N130/01",
-      "file": "before-ce06dae9.webp",
+      "subject": "白昼阴晴自然光",
+      "alt": "平静河岸边并排坐落着几栋低矮欧洲石墙红褐瓦顶小屋，前景为单孔石拱小桥横跨水面。处于下午偏晚的柔和阴晴自然光下，天空呈浅淡灰白色，石墙与石桥为中性石灰色，所有屋窗均暗黑未亮灯，桥头两盏路灯熄灭，河面呈现平淡自然的倒影。",
+      "tool": "Gemini APP",
+      "prompt": "Edit the reference photo while keeping the exact same camera angle, composition, European stone cottages, roofs, windows, single-arch stone bridge, lampposts, riverbank, trees, and water surface pixel-aligned. Change the lighting from blue hour dusk to soft late-afternoon overcast daylight: pale light gray-white sky, neutral natural stone-gray walls and bridge, all cottage windows dark and unlit, bridge lampposts turned off with no glow, and calm muted natural daylight reflections on the river. Photorealistic photography, zero text, no watermarks.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B06/N130/a",
+      "file": "before-5fa73e1d.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "8ed50476c6e075a4de2b8ccea88b7c79aec72c30666b6954482efce5b788e7e6",
-      "at": "2026-12-27T01:36:47"
+      "sha": "845861fc7c5089a362139b114cb54b17c17a7dd07ee178bdfc8c29de1735274b",
+      "at": "2026-12-27T01:51:27"
     },
     {
       "role": "after",
-      "subject": "同一片晴天麦田小屋经深蓝青暮色压暗与降饱和后，由正午日光立刻转为黄昏蓝调时刻的沉",
-      "alt": "开阔麦田与白色小屋室外景，处理前为明亮晴日暖黄麦田，处理后天空压成深蓝暮色、麦田与白屋同步冷调压暗。",
-      "tool": "tools/look_t05_fx.py (n130_blue_hour, seed=1307, NumPy + SciPy + ffmpeg)",
-      "source": "own",
-      "license": "own",
-      "sourceKey": "T05-1/N130/02",
-      "file": "after-fde871b1.webp",
+      "subject": "日落后蓝调时刻",
+      "alt": "与处理前相比，石屋数量、屋顶轮廓、单孔石拱桥、桥头双灯与河岸线完全对齐；环境光切换为日落后蓝调时刻，天空沉为浓郁饱和宝蓝色，屋顶与石桥覆上冷蓝环境光，多扇屋窗与桥头两盏路灯亮起温暖琥珀黄光，并在深蓝河面上拉出摇曳的金橙色倒影。",
+      "tool": "Gemini APP",
+      "prompt": "Photorealistic photograph of several low-rise European stone-walled cottages with tiled roofs lined along a calm riverbank, with a single-arch stone bridge spanning the water in the foreground, no people. Captured during blue hour about twenty minutes after sunset: the sky is a rich saturated royal blue (not pitch black), roofs and stone bridge bathed in cool blue ambient light, while several cottage windows and two small lampposts on the bridge glow with warm amber-yellow light casting shimmering golden-orange reflections across the deep blue river. Horizontal 16:9, zero text, zero letters, zero numbers, no logos, no watermarks.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B06/N130/b",
+      "file": "after-893c0369.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "e0269618741baa043c78f9ed37062cd727564e5d64849a1aa98b84a0215f4976",
-      "at": "2026-12-27T01:36:47"
+      "sha": "903913958db2435b8f246d9a8113a98a26a1ca7e58460e39d2da0daf0f2effc4",
+      "at": "2026-12-27T01:51:27"
     }
   ]
 }

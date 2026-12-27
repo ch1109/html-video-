@@ -32,6 +32,38 @@
       "height": 756,
       "sha": "87e92cb3e1496b117960c81f9c28a70506204c85ca1c8b6429266a0e05ac2444",
       "at": "2026-12-25T11:06:18"
+    },
+    {
+      "role": "before",
+      "subject": "普通绿叶背景",
+      "alt": "柔和暖米灰虚化光斑背景前，一枝舒展的花枝斜插画面中，枝上带 4 片翠绿哑光叶片与 2 朵开放的淡粉白花朵。叶片可见自然叶脉纹理，枝干呈木质，花瓣柔和不透明，无任何玻璃棱镜折射或彩虹色散。",
+      "tool": "Gemini APP",
+      "prompt": "Edit the reference macro photo while keeping the exact same camera angle, background bokeh, diagonal branch path, and exact positions and shapes of all leaves and both open flowers pixel-aligned. Transform the transparent glass petals, glass leaves, and glass stem into completely natural opaque real botanical plant tissue: matte emerald-green leaves with natural fine veins, realistic woody stem, and soft pale pink-white organic flower petals with gentle natural sunlight and zero glass refraction or rainbow dispersion. Photorealistic macro photography, zero text, no watermarks.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B07/S136/a",
+      "file": "before-d28d114b.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "4b49cf30b73979d2b43890a4b2f06982d58df0f902c96c3ef54b92103e0dd60e",
+      "at": "2026-12-27T01:51:30"
+    },
+    {
+      "role": "after",
+      "subject": "透光棱镜玻璃花叶",
+      "alt": "与处理前相比，花枝走向、4 片叶片与 2 朵花的位置大小及背景光斑完全对齐；花瓣、叶片与枝干变为清澈透明的手工吹制彩色玻璃质感（淡粉花瓣配淡青琥珀色叶尖），侧逆光穿透玻璃厚边呈现清晰弯曲折射、晶亮高光点与细微彩虹色散。",
+      "tool": "Gemini APP",
+      "prompt": "Photorealistic macro photograph against a soft warm beige-gray sunlit bokeh background, featuring a graceful flowering branch extending diagonally across the frame with three leaves and two open blooms. The entire branch, leaves, and petals are crafted from clear hand-blown tinted glass (pale pink petals, translucent cyan and amber-tipped leaves); strong side-backlight passes through the thick glass edges creating crisp curved optical refraction, bright specular highlights, and delicate rainbow prismatic dispersion along the rims. Horizontal 16:9, zero text, no logos, no watermarks.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B07/S136/b",
+      "file": "after-24f752bd.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "70428cde226fa7f81d3f9e0af33cf05aa8962be3bb94ad2899797977d7b0eef4",
+      "at": "2026-12-27T01:51:31"
     }
   ]
 }
