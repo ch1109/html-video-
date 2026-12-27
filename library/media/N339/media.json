@@ -1,0 +1,41 @@
+{
+  "id": "N339",
+  "items": [
+    {
+      "role": "video",
+      "subject": "三拍动作工艺对照",
+      "alt": "5秒油彩玻璃动画工艺对照短视频（12fps湿画逐格推改）。背光磨砂毛玻璃中央暖黄透亮四周深普鲁士蓝厚涂，普鲁士蓝与燃赭油画笔触角色在持久化湿画布上拖出流动残影，走近拿起透光藤黄圆球并转身放下。",
+      "tool": "Python (PIL/NumPy) + ffmpeg 确定性程序化渲染",
+      "prompt": "统一题目：同一角色完成“发现目标、走近拿起、转身放下”三拍动作（5.0s，1280×720）。工艺：油彩玻璃动画（Paint-on-Glass Animation）。以背光油彩玻璃动画工艺呈现【主体场景】向【下一形态】演变，使用厚薄不一的慢干油彩与指抹肌理在透光底板上逐格推改融合，保留【明暗透光反差】与上一帧自然残影痕迹",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "P4W2-F08/N339/video",
+      "file": "video-2a63e1ee.mp4",
+      "poster": "video-2a63e1ee.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 24.0,
+      "sound": false,
+      "sha": "da032c384e7ce0d228aad9276b796ce454ca9c30619760dae7cd940feda3aee0",
+      "at": "2026-12-27T11:55:00"
+    },
+    {
+      "role": "example",
+      "subject": "洋葱皮多帧叠影关键帧",
+      "alt": "油彩玻璃动画洋葱皮多帧叠影截图：透光毛玻璃底板上叠加厚涂湿油彩残影关键姿与主姿，呈现柔和油润涂抹边界，标注触地线、重心点轨迹与视线箭头。",
+      "tool": "Python (PIL/NumPy) 确定性程序化渲染（含触地线/重心点/视线标尺）",
+      "prompt": "统一题目洋葱皮叠影对照（不印词条名供遮名盲测）：叠加0.8s发现、2.3s走近、3.0s拿起、4.7s放下关键姿，标出触地线、重心点轨迹与视线箭头。工艺：油彩玻璃动画。",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "P4W2-F08/N339/onion",
+      "file": "example-90d92799.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "2f8f3c3b4a9f36702b81b2867e787e9bb48fe62f0852400b78bf9e63900f985a",
+      "at": "2026-12-27T11:55:00"
+    }
+  ]
+}
