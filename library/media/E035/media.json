@@ -1,0 +1,35 @@
+{
+  "id": "E035",
+  "items": [
+    {
+      "role": "before",
+      "subject": "与连续涂抹的长曝不同，时间窗切片保留最近 12 帧的离散位置残影（快处疏、慢处密",
+      "alt": "基于规格同源闭合曲线（g12-space-material.js#L11）渲染 u=0.42：处理前仅绘制当前清晰光头；处理后按 E035 规格保留最近 12 帧离散时间窗切片，随帧龄衰减尺寸与亮度，并把清晰主体层叠在切片之上。",
+      "tool": "基于 library/sketches/g12-space-material.js#L11 闭合曲线按 E035 规格实现 12 帧离散切片（1280x720，u=0.42，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/E035/01",
+      "file": "before-4c260148.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "8c616311342e92b1f801fd82af510934df72d50b76c23ab7a8b59727292a5da3",
+      "at": "2026-12-27T08:36:46"
+    },
+    {
+      "role": "after",
+      "subject": "与连续涂抹的长曝不同，时间窗切片保留最近 12 帧的离散位置残影（快处疏、慢处密",
+      "alt": "基于规格同源闭合曲线（g12-space-material.js#L11）渲染 u=0.42：处理前仅绘制当前清晰光头；处理后按 E035 规格保留最近 12 帧离散时间窗切片，随帧龄衰减尺寸与亮度，并把清晰主体层叠在切片之上。",
+      "tool": "基于 library/sketches/g12-space-material.js#L11 闭合曲线按 E035 规格实现 12 帧离散切片（1280x720，u=0.42，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/E035/02",
+      "file": "after-4781263f.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "bd8d7ac93961767110589260fdd505a9804f6390720a99e384730ae027f0c5be",
+      "at": "2026-12-27T08:36:46"
+    }
+  ]
+}

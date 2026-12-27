@@ -1,0 +1,35 @@
+{
+  "id": "E031",
+  "items": [
+    {
+      "role": "before",
+      "subject": "同一张中性棋盘与黑圆底版打开 26 条竖向柱镜玻璃折射后，黑圆边缘被分条错位、每",
+      "alt": "中性浅灰白棋盘中央一个纯黑实心圆。处理前棋盘与圆边平整笔直；处理后在 t=1.9s 开启 26 条竖向柱镜折射与光带扫过，左侧已归零，中间出现条状错位与细微色散，右侧保留待扫折射态。",
+      "tool": "library/samples/E031/effect.js + sample.js（原厂 WebGL 着色器，ribs=26, shift=3, t=1.9s, on=0/1，Puppeteer GPU 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/E031/01",
+      "file": "before-d99f79a2.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "2e42196a277923f9fb579e669236d242f16b837bd37c5245b01ceec3f7462916",
+      "at": "2026-12-27T08:36:44"
+    },
+    {
+      "role": "after",
+      "subject": "同一张中性棋盘与黑圆底版打开 26 条竖向柱镜玻璃折射后，黑圆边缘被分条错位、每",
+      "alt": "中性浅灰白棋盘中央一个纯黑实心圆。处理前棋盘与圆边平整笔直；处理后在 t=1.9s 开启 26 条竖向柱镜折射与光带扫过，左侧已归零，中间出现条状错位与细微色散，右侧保留待扫折射态。",
+      "tool": "library/samples/E031/effect.js + sample.js（原厂 WebGL 着色器，ribs=26, shift=3, t=1.9s, on=0/1，Puppeteer GPU 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/E031/02",
+      "file": "after-18957220.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "8aed50684de66d04ff1d155a73af3e5b0b72a4005f34d5f3bde8bd26b37f1cb5",
+      "at": "2026-12-27T08:36:45"
+    }
+  ]
+}

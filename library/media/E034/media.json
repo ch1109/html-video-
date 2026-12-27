@@ -1,0 +1,35 @@
+{
+  "id": "E034",
+  "items": [
+    {
+      "role": "before",
+      "subject": "同一枚深黑光滑三叶绳结在视角不变时仅开启掠角薄膜着色后，朝向镜头的正面仍保持近黑",
+      "alt": "借规格绑定的关联样片 S213（Three.js）渲染：左侧为暗灰背景前的黑色光滑三叶绳结，右侧为「转过来才看见」白字标题。处理前 power=0 为纯近黑反光态；处理后 power=1.0 仅在掠角边缘浮现紫青金玫瑰四段色带。",
+      "tool": "library/samples/S213/sample.js（Three.js，t=2.0s, shape=knot, range=0.55, power=0.0/1.0，Puppeteer GPU 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/E034/01",
+      "file": "before-a50a0582.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "d60230c3b5226ed9aab6a08fa09ec8b19112ec3e4828ef220010167448952d90",
+      "at": "2026-12-27T08:36:45"
+    },
+    {
+      "role": "after",
+      "subject": "同一枚深黑光滑三叶绳结在视角不变时仅开启掠角薄膜着色后，朝向镜头的正面仍保持近黑",
+      "alt": "借规格绑定的关联样片 S213（Three.js）渲染：左侧为暗灰背景前的黑色光滑三叶绳结，右侧为「转过来才看见」白字标题。处理前 power=0 为纯近黑反光态；处理后 power=1.0 仅在掠角边缘浮现紫青金玫瑰四段色带。",
+      "tool": "library/samples/S213/sample.js（Three.js，t=2.0s, shape=knot, range=0.55, power=0.0/1.0，Puppeteer GPU 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/E034/02",
+      "file": "after-b78cf890.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "cefa01e8edcd6f30a45f57652ee68206d2a354600131ea33cb39bfdb3f30bcbf",
+      "at": "2026-12-27T08:36:45"
+    }
+  ]
+}

@@ -21,6 +21,36 @@
       "code": "video-b09c9d42.html.txt",
       "sha": "5c0c78e637175686508c7a1a6fc07c63d90b4b49b34b4d4f624755e1ba54913d",
       "at": "2026-12-25T15:26:56"
+    },
+    {
+      "role": "before",
+      "subject": "锁死前景 8 段平直街道与居中黄伞人一像素不动，仅把远端 16 段街道和两排小楼",
+      "alt": "N256 原厂 Canvas 源码（video-b09c9d42.html.txt）在 t=7.8s 停步态下同帧开关 curlP 与 topPersonAlpha：处理前 curlP=0 为平直一点透视街道；处理后 curlP=1 后 16 段沿半径 700 圆弧上卷至头顶并显示倒立红伞人。",
+      "tool": "library/media/N256/video-b09c9d42.html.txt（原厂 Canvas 源码，1920x1080 完整取景后 Lanczos 缩放至 1280x720，t=7.8s，curlP=0/1，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/N256/01",
+      "file": "before-d618069c.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "d4ab14fe8801793da9bb784d87342ce3e25a8cb0002fa48c29b2991614e7bd34",
+      "at": "2026-12-27T08:36:46"
+    },
+    {
+      "role": "after",
+      "subject": "锁死前景 8 段平直街道与居中黄伞人一像素不动，仅把远端 16 段街道和两排小楼",
+      "alt": "N256 原厂 Canvas 源码（video-b09c9d42.html.txt）在 t=7.8s 停步态下同帧开关 curlP 与 topPersonAlpha：处理前 curlP=0 为平直一点透视街道；处理后 curlP=1 后 16 段沿半径 700 圆弧上卷至头顶并显示倒立红伞人。",
+      "tool": "library/media/N256/video-b09c9d42.html.txt（原厂 Canvas 源码，1920x1080 完整取景后 Lanczos 缩放至 1280x720，t=7.8s，curlP=0/1，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-2/N256/02",
+      "file": "after-d6f6ea62.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "edfdd567e1ae55cff4b6d2533a71eff60e4380beeab6304c4fcad44b773ef15f",
+      "at": "2026-12-27T08:36:46"
     }
   ]
 }
