@@ -1,0 +1,21 @@
+{
+  "id": "N324",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "中性纪实旁白播报",
+      "alt": "约 7.31 秒中性纪实播报女声：语速 165，积分响度 -16.0 LUFS，响度范围仅 0.4 LU，真峰值 -4.6 dBTP。",
+      "tool": "macOS say + ffmpeg 确定性合成与处理",
+      "prompt": "用中性平稳女声以约【语速】字/分朗读【纪实段落】，总长约【时长】秒。保持音高起伏克制，时间与数字前后略作清晰断顿，句尾自然落稳不上扬推销，高通 80Hz 去闷并按 -16 LUFS 归一化。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave2A-T09-2/F17-D01/audio",
+      "file": "audio-322676f7.m4a",
+      "type": "audio",
+      "seconds": 7.31,
+      "sha": "1a95162f495ed02bfd2095854341d7ca987a7cd46e4d804bddb1980ef2417b48",
+      "at": "2026-12-27T11:58:08",
+      "lufs": -16.0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "N328",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "动态压缩与峰值限幅对照",
+      "alt": "约 16.82 秒动态压缩限幅前后对照（前段→0.5s静音→后段）：处理前轻重句落差 17.43 dB（LRA 8.9 LU），处理后收稳至 1.08 dB（LRA 1.5 LU，真峰值 -4.6 dBTP）。",
+      "tool": "macOS say + ffmpeg 确定性合成与处理",
+      "prompt": "生成一段【人声动态压缩与峰值限幅】前后对照，总长约【时长】秒。前段包含压低 -12dB 的轻句与抬高 +6dB 的重句形成剧烈起伏且不破音；静音 0.5 秒后，后段用压缩器收窄大小声落差并加峰值限幅与 -16 LUFS 归一化。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave2A-T09-2/F17-E02/audio",
+      "file": "audio-3ad5ee4d.m4a",
+      "type": "audio",
+      "seconds": 16.82,
+      "sha": "2b82cc0f8e77f0e0316e4438f7200036a28beba59ab736e2e9d749059bef2c06",
+      "at": "2026-12-27T11:58:09",
+      "lufs": -14.6
+    }
+  ]
+}

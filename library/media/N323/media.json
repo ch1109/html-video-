@@ -1,0 +1,21 @@
+{
+  "id": "N323",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "关门阻隔声音过渡",
+      "alt": "约 8.03 秒试听：前段户外语音与轻风声频谱质心 2479.3 Hz（RMS -18.93 dB），关门后切入低通与短混响降至 422.6 Hz（RMS -25.0 dB）。",
+      "tool": "macOS say + ffmpeg 确定性合成与处理",
+      "prompt": "为【门内门外切换场景】生成约【时长】秒声音过渡。前段人声与轻环境声保持清晰全频，关门声响起后迅速切入约 380–520Hz 低通滤波与短小室内混响并整体降约 6dB，高频立刻发闷发远，全程无音乐。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave2A-T09-2/F17-C02/audio",
+      "file": "audio-0fd038e2.m4a",
+      "type": "audio",
+      "seconds": 8.03,
+      "sha": "9658ea787f0d25e5112e3ea4e366eef242c12934a03f34fe3da632ba2371155e",
+      "at": "2026-12-27T11:58:07",
+      "lufs": -17.8
+    }
+  ]
+}

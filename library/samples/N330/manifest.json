@@ -1,0 +1,63 @@
+{
+  "id": "N330",
+  "title": "元胞自动机",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["Canvas 2D"],
+  "note": "确定性康威生命游戏（B3/S23）与 HighLife（B36/S23）网格演化，任意跳转 seek(t) 逐帧完全一致。",
+  "params": [
+    {
+      "key": "density",
+      "label": "网格列数",
+      "type": "number",
+      "min": 24,
+      "max": 64,
+      "step": 4,
+      "default": 44
+    },
+    {
+      "key": "speed",
+      "label": "演化步速（代/秒）",
+      "type": "number",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "key": "rule",
+      "label": "演化规则",
+      "type": "choice",
+      "options": {
+        "conway": "康威生命 B3/S23",
+        "highlife": "高生命 B36/S23"
+      },
+      "default": "conway"
+    },
+    {
+      "key": "palette",
+      "label": "配色方案",
+      "type": "choice",
+      "options": {
+        "cyan": "深海青光",
+        "amber": "炭底琥珀",
+        "ink": "纸面墨格"
+      },
+      "default": "cyan"
+    },
+    {
+      "key": "seed",
+      "label": "初始种子",
+      "type": "number",
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "default": 7
+    }
+  ]
+}

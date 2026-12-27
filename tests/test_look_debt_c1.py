@@ -80,8 +80,14 @@ def test_d7_general_prompt_en_supported_for_craft_and_missing_en_spec():
 
 
 def test_d7_en_whole_missing_spec_raises_prompt_not_ready():
+    # S037 已于 P-2a（528baacb）补齐 generalPromptEn，动态挑选仍缺英文提示词的风格条目继续验证拦截规则
+    all_pages = pages.load_all(REPO)
+    missing_id = next(
+        aid for aid, a in sorted(lib.load_all(REPO).items())
+        if aid.startswith("S") and not (a.get("spec") or {}).get("en") and not (all_pages.get(aid) or {}).get("generalPromptEn")
+    )
     with pytest.raises(lib.LookError) as exc:
-        prompts.desk(REPO, {"id": "S037", "lang": "en", "whole": True})
+        prompts.desk(REPO, {"id": missing_id, "lang": "en", "whole": True})
     assert exc.value.code == "PROMPT_NOT_READY"
     assert exc.value.status == 409
     assert exc.value.message == "这一条还没有英文提示词，请切回中文"

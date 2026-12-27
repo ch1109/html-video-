@@ -1,0 +1,21 @@
+{
+  "id": "N325",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "停顿留白对比重音",
+      "alt": "约 7.45 秒停顿与重音对照：前段轻收 RMS -24.56 dB，中段严格 0.70 秒静默留白，后段强调 RMS -18.95 dB。",
+      "tool": "macOS say + ffmpeg 确定性合成与处理",
+      "prompt": "用同一人声分两段读出【铺垫与反转句】，总长约【时长】秒。前半句语速偏快且音量略收低约 3dB，中间插入精确 0.7 秒静音留白，后半句放慢语速并提亮中频强调关键定语与核心词。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave2A-T09-2/F17-D02/audio",
+      "file": "audio-e0b7cb27.m4a",
+      "type": "audio",
+      "seconds": 7.45,
+      "sha": "ffdc8f6ffa524fd69a6282d93a2c7980d72eecaa0be75e01023e66279a2ab615",
+      "at": "2026-12-27T11:58:08",
+      "lufs": -17.5
+    }
+  ]
+}
