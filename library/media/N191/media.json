@@ -21,6 +21,36 @@
       "code": "video-089dc3f3.html.txt",
       "sha": "d2654d51f69c9b882cacaf0dae2d26e02775db63ef3c0809ba84175c2daba236",
       "at": "2026-12-25T11:11:36"
+    },
+    {
+      "role": "before",
+      "subject": "锁死远山、中山、树林、五座村屋、挑担子小人与近处草坡位置不动，仅打开四层漂移雾带",
+      "alt": "N191 原厂 Canvas 源码（video-089dc3f3.html.txt）在 t=7.0s（挑担子小人位于村屋前、草坡后）同帧切换 fogP：处理前 fogP=0，五层景物颜色接近且暗沉；处理后 fogP=1，按距离梯度混入灰绿雾色并叠加四层柔边雾带，近处草坡保持 0% 混雾深色，远近层次分明。",
+      "tool": "library/media/N191/video-089dc3f3.html.txt（原厂 Canvas 源码，t=7.0s, fogP=0/1，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/N191/01",
+      "file": "before-77a4d0e6.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "c182859db497b2cc496b44fbb73b461414623760a7c14e1fbae3939fb86a73d9",
+      "at": "2026-12-27T11:55:15"
+    },
+    {
+      "role": "after",
+      "subject": "锁死远山、中山、树林、五座村屋、挑担子小人与近处草坡位置不动，仅打开四层漂移雾带",
+      "alt": "N191 原厂 Canvas 源码（video-089dc3f3.html.txt）在 t=7.0s（挑担子小人位于村屋前、草坡后）同帧切换 fogP：处理前 fogP=0，五层景物颜色接近且暗沉；处理后 fogP=1，按距离梯度混入灰绿雾色并叠加四层柔边雾带，近处草坡保持 0% 混雾深色，远近层次分明。",
+      "tool": "library/media/N191/video-089dc3f3.html.txt（原厂 Canvas 源码，t=7.0s, fogP=0/1，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/N191/02",
+      "file": "after-2ca18be6.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "5f7489c3c1125ce6c4d75c446b00b6d8a8b8fb3b1694901df99dea7bc2a81b8e",
+      "at": "2026-12-27T11:55:15"
     }
   ]
 }

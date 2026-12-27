@@ -1,0 +1,35 @@
+{
+  "id": "S013",
+  "items": [
+    {
+      "role": "before",
+      "subject": "在深蓝径向光晕与青色方格底图一像素不动的前提下，叠加发光同心圆环、72 刻度外圈",
+      "alt": "深蓝黑底（#04121f）叠中心青蓝径向光晕与细青色网格。处理前仅渲染背景与网格；处理后在 t=1.2s 叠加原厂全部 HUD 元素，包括发光同心圆环、72 刻度表盘、旋转弧段、中心圆点、扇形扫描束与四角数据条面板。",
+      "tool": "library/sketches/g01-flat-tech.js#L19-L20（2D Canvas 2x 放大至 1280x720，t=1.2s，开关 HUD 层，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S013/01",
+      "file": "before-2a34b3f9.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "6177a275a04a7776828c0af8c06be2cf527c286bb1cb229a800c886e76aa0743",
+      "at": "2026-12-27T11:55:15"
+    },
+    {
+      "role": "after",
+      "subject": "在深蓝径向光晕与青色方格底图一像素不动的前提下，叠加发光同心圆环、72 刻度外圈",
+      "alt": "深蓝黑底（#04121f）叠中心青蓝径向光晕与细青色网格。处理前仅渲染背景与网格；处理后在 t=1.2s 叠加原厂全部 HUD 元素，包括发光同心圆环、72 刻度表盘、旋转弧段、中心圆点、扇形扫描束与四角数据条面板。",
+      "tool": "library/sketches/g01-flat-tech.js#L19-L20（2D Canvas 2x 放大至 1280x720，t=1.2s，开关 HUD 层，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S013/02",
+      "file": "after-6b10b248.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "29f0bd9b4848b685f36832cbeb5dec0d16c783834d20da666cc5f06a91324411",
+      "at": "2026-12-27T11:55:15"
+    }
+  ]
+}

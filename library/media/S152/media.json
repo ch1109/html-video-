@@ -32,6 +32,36 @@
       "height": 756,
       "sha": "136db97c163a025a95c6994f0082a49ad9143f491a9f5924456d077b2920a0b4",
       "at": "2026-12-25T11:06:11"
+    },
+    {
+      "role": "before",
+      "subject": "同一个透明玻璃容器和左侧竖向高光纹丝不动，从纯空容器切换到左右粉红与宝蓝双股液体",
+      "alt": "暖米灰渐变背景中央一只灰色圆底玻璃杯，内侧左侧有一道圆角竖向白高光条。处理前 k=0, on=0 为纯空玻璃杯；处理后 t=1.85s，左右同时倾倒粉红与宝蓝液流，通过高斯模糊加全幅透明度阈值锐化，液流与杯内翻滚波团粘连成一体并在交汇处自然过渡橙紫配色。",
+      "tool": "library/sketches/g07-blender.js#L12（2D Canvas 2x 放大至 1280x720，修正 getImageData 全幅尺寸为 W*KX×H*KX，t=1.85s，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S152/01",
+      "file": "before-da9b2161.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "c755cd52d29c5abfcb796af0db2b168d12bdd25497b59543384274a1d928dc11",
+      "at": "2026-12-27T11:55:17"
+    },
+    {
+      "role": "after",
+      "subject": "同一个透明玻璃容器和左侧竖向高光纹丝不动，从纯空容器切换到左右粉红与宝蓝双股液体",
+      "alt": "暖米灰渐变背景中央一只灰色圆底玻璃杯，内侧左侧有一道圆角竖向白高光条。处理前 k=0, on=0 为纯空玻璃杯；处理后 t=1.85s，左右同时倾倒粉红与宝蓝液流，通过高斯模糊加全幅透明度阈值锐化，液流与杯内翻滚波团粘连成一体并在交汇处自然过渡橙紫配色。",
+      "tool": "library/sketches/g07-blender.js#L12（2D Canvas 2x 放大至 1280x720，修正 getImageData 全幅尺寸为 W*KX×H*KX，t=1.85s，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S152/02",
+      "file": "after-669a7e1f.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "b8fb8a4e1078b83025ceed948ec9ef60d8ab5270a7d7b9a697d28b0b8e9c9bb9",
+      "at": "2026-12-27T11:55:17"
     }
   ]
 }

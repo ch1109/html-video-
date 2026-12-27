@@ -32,6 +32,36 @@
       "height": 756,
       "sha": "058e83fce5c04cb6b83be4361264c9199966e30be971cb3ba193afbcde40ef54",
       "at": "2026-12-25T11:06:14"
+    },
+    {
+      "role": "before",
+      "subject": "锁死同一张斑驳灰水泥石材底噪，仅把苔藓生长进度从 0 推到 0.56，就能清楚看",
+      "alt": "pixel(3) 放大渲染的斑驳灰石底面。处理前生长度 k=0，全画面为灰白深浅起伏的水泥噪点；处理后生长度 k=0.56，沿噪声边界蔓延出大片像素块状苔藓，边缘浅绿、内里深绿，底部生长出嫩绿细茎橙顶小花，中间与左上石材底纹仍清晰可比对。",
+      "tool": "library/sketches/g05-healing.js#L36（2D Canvas 2x 放大至 1280x720，k=0 与 k=0.56，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S125/01",
+      "file": "before-5990a2e9.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "25d6719c72f2c4b72f5757440d73f726ed68456b149a1b70bd39452cce938b5f",
+      "at": "2026-12-27T11:55:16"
+    },
+    {
+      "role": "after",
+      "subject": "锁死同一张斑驳灰水泥石材底噪，仅把苔藓生长进度从 0 推到 0.56，就能清楚看",
+      "alt": "pixel(3) 放大渲染的斑驳灰石底面。处理前生长度 k=0，全画面为灰白深浅起伏的水泥噪点；处理后生长度 k=0.56，沿噪声边界蔓延出大片像素块状苔藓，边缘浅绿、内里深绿，底部生长出嫩绿细茎橙顶小花，中间与左上石材底纹仍清晰可比对。",
+      "tool": "library/sketches/g05-healing.js#L36（2D Canvas 2x 放大至 1280x720，k=0 与 k=0.56，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S125/02",
+      "file": "after-58a21fe5.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "92ad53bbde511a102d74e0c70262ac25bbbfbcdce00750f9cb8a9cb88e12e805",
+      "at": "2026-12-27T11:55:16"
     }
   ]
 }

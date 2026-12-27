@@ -414,6 +414,16 @@
       "state": "accepted",
       "kind": "asset",
       "at": "2026-12-27T08:36:47"
+    },
+    "T02-3": {
+      "state": "accepted",
+      "kind": "layout_compare",
+      "at": "2026-12-27T11:55:13"
+    },
+    "T05-3": {
+      "state": "accepted",
+      "kind": "asset",
+      "at": "2026-12-27T11:55:17"
     }
   },
   "items": {
@@ -4267,6 +4277,250 @@
         }
       ],
       "at": "2026-12-27T08:36:47"
+    },
+    "T02-3/S001": {
+      "task": "T02-3",
+      "kind": "layout_compare",
+      "id": "S001",
+      "digest": "55d33bbbb30511f3f9c174066ce02be5cad63c65ac71940411d90bac8bc150f7",
+      "files": [
+        {
+          "path": "library/pages/S001.json",
+          "sha": "a05001a09da0941f0e3fce86683390fdb7cb9a95b52f6b2371a1ed9b076f3030",
+          "before": "library/production/rolled-back/ft-T02-3-20261227115513/library/pages/S001.json"
+        }
+      ],
+      "at": "2026-12-27T11:55:13"
+    },
+    "T02-3/S003": {
+      "task": "T02-3",
+      "kind": "layout_compare",
+      "id": "S003",
+      "digest": "968556dbf706c979ba1d39adf0fb6c1dca74df252dab1777791ea48b3d71809f",
+      "files": [
+        {
+          "path": "library/pages/S003.json",
+          "sha": "e5ece7cc07396ba0fb8f9fafeae2ff4b766f4bcd2e66c4d533037ed1c8ee06cf",
+          "before": "library/production/rolled-back/ft-T02-3-20261227115513/library/pages/S003.json"
+        }
+      ],
+      "at": "2026-12-27T11:55:13"
+    },
+    "T02-3/S078": {
+      "task": "T02-3",
+      "kind": "layout_compare",
+      "id": "S078",
+      "digest": "4b594e5ff4ea0c9bf7f7735c50dd3b1d036f0d54d4ec0cace9ac7d3907da7f50",
+      "files": [
+        {
+          "path": "library/pages/S078.json",
+          "sha": "af50b37a7e567b5e208113eb4df4e5906b4724fa7e020ea1d117855c2a830dc3",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T11:55:13"
+    },
+    "T02-3/S096": {
+      "task": "T02-3",
+      "kind": "layout_compare",
+      "id": "S096",
+      "digest": "526cda3260c1c7ab1f70b706425fcfb7ee0e0c09832dbe69e8a806a1cb1fded0",
+      "files": [
+        {
+          "path": "library/pages/S096.json",
+          "sha": "dd7a18bbe5720d84039b797c7d54dfaeb5aa3ca520f8ff5f6ac1004e41c8b26d",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T11:55:13"
+    },
+    "T02-3/S065": {
+      "task": "T02-3",
+      "kind": "layout_compare",
+      "id": "S065",
+      "digest": "62084329973596ef98203092398fb049c1dcdb8b54cf4825e011bca9ccc22d2f",
+      "files": [
+        {
+          "path": "library/pages/S065.json",
+          "sha": "f9fb223dbfb9a8c17cca05726198870e4213a53ec7e15aaa7c402383685bc7f0",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T11:55:13"
+    },
+    "T05-3/S210": {
+      "task": "T05-3",
+      "kind": "asset",
+      "id": "S210",
+      "digest": "4fd7e6cea4082fb3e69922ebd5e7b00d752c65f04733a0148808cbd6b0ec38f4",
+      "files": [
+        {
+          "path": "library/media/S210/after-10197c75.webp",
+          "sha": "2dac9b0b34de36f2eb43e4c4e9bc5f49d7329080883d9f0eaae4b892b8f0ddb2",
+          "before": ""
+        },
+        {
+          "path": "library/media/S210/before-a87a98da.webp",
+          "sha": "41066ccf7001416b78d3c99cf71652696f1967d317aae036ade31a5e9ec17c6e",
+          "before": ""
+        },
+        {
+          "path": "library/media/S210/media.json",
+          "sha": "b6c95a32bc8cce5ec60e9aa589c795f91fb74bb435e0a70d768b48dd0379480f",
+          "before": ""
+        },
+        {
+          "path": "library/pages/S210.json",
+          "sha": "555e3be7fc6817271b215a47d4303c51994c648fca1ff4ad5da7876ae289e604",
+          "before": "library/production/rolled-back/ft-T05-3-20261227115514/library/pages/S210.json"
+        }
+      ],
+      "at": "2026-12-27T11:55:15"
+    },
+    "T05-3/N191": {
+      "task": "T05-3",
+      "kind": "asset",
+      "id": "N191",
+      "digest": "fd9fe2e587976473ee4b81a645a4e3c4d282508a43a06730ab0efeeb313af568",
+      "files": [
+        {
+          "path": "library/media/N191/after-2ca18be6.webp",
+          "sha": "143e447004fe5e0aa7e56ea082e8f46a253218ab76591c3823e9cc21a833daee",
+          "before": ""
+        },
+        {
+          "path": "library/media/N191/before-77a4d0e6.webp",
+          "sha": "6c589b1abf33a119e27c0b01e483b72ffde7174911024e7b52eea9a4b65cc501",
+          "before": ""
+        },
+        {
+          "path": "library/media/N191/media.json",
+          "sha": "28cbc655b7f698b51df6451f79534b6b6080924b3ec012cda29956b12bab5df8",
+          "before": "library/production/rolled-back/ft-T05-3-20261227115515/library/media/N191/media.json"
+        },
+        {
+          "path": "library/pages/N191.json",
+          "sha": "d0075872215cdaa31cb2108c699682e6589571d74abdfa705388047bd3ba2793",
+          "before": "library/production/rolled-back/ft-T05-3-20261227115515/library/pages/N191.json"
+        }
+      ],
+      "at": "2026-12-27T11:55:15"
+    },
+    "T05-3/S013": {
+      "task": "T05-3",
+      "kind": "asset",
+      "id": "S013",
+      "digest": "723620b010387fed8fc51ae29dc46b5890e098dcad325da0fab23e3abe348020",
+      "files": [
+        {
+          "path": "library/media/S013/after-6b10b248.webp",
+          "sha": "9aeccb4aa696b4d4c498e42f755e275704f23277da683e2e94044d4d4a395614",
+          "before": ""
+        },
+        {
+          "path": "library/media/S013/before-2a34b3f9.webp",
+          "sha": "32c94d5e72ff462300f2663fc0db2ff1f55b3ad59f6de88240bde3a30969065c",
+          "before": ""
+        },
+        {
+          "path": "library/media/S013/media.json",
+          "sha": "c144209de984510fb71f26486e25e2a78751a52ffa46f148fa98169ed538e704",
+          "before": ""
+        },
+        {
+          "path": "library/pages/S013.json",
+          "sha": "879c82d6a63063dfac97cefeb8f88caa7056c7efe06cca1f0b9faebdb6f2ea88",
+          "before": "library/production/rolled-back/ft-T05-3-20261227115515/library/pages/S013.json"
+        }
+      ],
+      "at": "2026-12-27T11:55:15"
+    },
+    "T05-3/S125": {
+      "task": "T05-3",
+      "kind": "asset",
+      "id": "S125",
+      "digest": "b18e24ecfadcf24b1151e4eb358f5c14f22868ff5a8f302a7cd1224115198fa9",
+      "files": [
+        {
+          "path": "library/media/S125/after-58a21fe5.webp",
+          "sha": "004998bcfc93189060b2a3f1d9bb32305cf0f4beca1ca4dc9d6c64958ffc146c",
+          "before": ""
+        },
+        {
+          "path": "library/media/S125/before-5990a2e9.webp",
+          "sha": "9c4e531baad36a83287e5ea68b8a6727147bcca8432067ceda016a2e7c8563de",
+          "before": ""
+        },
+        {
+          "path": "library/media/S125/media.json",
+          "sha": "05301e7c0184d980ceb3667f61bfa5a4c4e78ca230931f5d320bf698a6351ec5",
+          "before": "library/production/rolled-back/ft-T05-3-20261227115515/library/media/S125/media.json"
+        },
+        {
+          "path": "library/pages/S125.json",
+          "sha": "77998ddc9136a93aa19376f9021d0e517ee91d147a829adaad0965620e984d83",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T11:55:16"
+    },
+    "T05-3/S147": {
+      "task": "T05-3",
+      "kind": "asset",
+      "id": "S147",
+      "digest": "cea2aeefb22b231cbeac056f4c7987298e547d1d8d12a89c0e079c83f33231a6",
+      "files": [
+        {
+          "path": "library/media/S147/after-afc01989.webp",
+          "sha": "134c775a5a36c6e6c6861392c818f68270a7e4796de332243a4f4477f24489fb",
+          "before": ""
+        },
+        {
+          "path": "library/media/S147/before-c3e84902.webp",
+          "sha": "beea5e3562c35543b483cf12f23dbc516f16295bbc6a3595961d97def4024170",
+          "before": ""
+        },
+        {
+          "path": "library/media/S147/media.json",
+          "sha": "a859ce467a2d4ed547e940218adf866643951a6fa508a88299472a447942f01e",
+          "before": ""
+        },
+        {
+          "path": "library/pages/S147.json",
+          "sha": "9e91959eba7955eb7a017610667b9853c879bc99a2ec19bc184efc4be9465b69",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T11:55:16"
+    },
+    "T05-3/S152": {
+      "task": "T05-3",
+      "kind": "asset",
+      "id": "S152",
+      "digest": "9046151fcff777c8eea014bde607b58b60764528046b8e49ab17a63f1685c6f7",
+      "files": [
+        {
+          "path": "library/media/S152/after-669a7e1f.webp",
+          "sha": "4fc5c688d307897bdf2cc609820d45eb3fdab1bfcf229a56f7877239c343127e",
+          "before": ""
+        },
+        {
+          "path": "library/media/S152/before-da9b2161.webp",
+          "sha": "b83a050b08a83ea0eacb5940985c01c162f8154eff6b4f6ba835c3ef386b2688",
+          "before": ""
+        },
+        {
+          "path": "library/media/S152/media.json",
+          "sha": "0005bda3c5a90fc30d5440190338fe887a7441ce022015265a8865c308c2b2a1",
+          "before": "library/production/rolled-back/ft-T05-3-20261227115516/library/media/S152/media.json"
+        },
+        {
+          "path": "library/pages/S152.json",
+          "sha": "873f33a2217a4d4a09a16f232534fabe031daac87c98dc6a1a03d29495bf5fc3",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T11:55:17"
     }
   }
 }

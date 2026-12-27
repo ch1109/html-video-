@@ -1,0 +1,35 @@
+{
+  "id": "S210",
+  "items": [
+    {
+      "role": "before",
+      "subject": "同一幅几何静物海报在左侧「看清形状」黑色大字纹丝不动的前提下，仅开启 28 条竖",
+      "alt": "浅灰白背景左侧为黑色粗体「看清/形状」两行标题，右侧为程序渲染的钴蓝圆环、橙色球体、浅米白圆柱与前景小球。处理前 on=0 关闭折射，几何体光滑完整；处理后 on=1 开启 28 条竖向柱镜玻璃，标题保持清晰不动，静物被切段折射出阶梯与色散。",
+      "tool": "library/samples/S210/sample.js + library/samples/E031/effect.js（WebGL 原厂着色器，t=2.35s, tone=ember, on=0/1，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S210/01",
+      "file": "before-a87a98da.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "9c664ef59ffd3aca7bec9c2faadb387ac64bb732025dcc483e9ad816dc5cf47d",
+      "at": "2026-12-27T11:55:14"
+    },
+    {
+      "role": "after",
+      "subject": "同一幅几何静物海报在左侧「看清形状」黑色大字纹丝不动的前提下，仅开启 28 条竖",
+      "alt": "浅灰白背景左侧为黑色粗体「看清/形状」两行标题，右侧为程序渲染的钴蓝圆环、橙色球体、浅米白圆柱与前景小球。处理前 on=0 关闭折射，几何体光滑完整；处理后 on=1 开启 28 条竖向柱镜玻璃，标题保持清晰不动，静物被切段折射出阶梯与色散。",
+      "tool": "library/samples/S210/sample.js + library/samples/E031/effect.js（WebGL 原厂着色器，t=2.35s, tone=ember, on=0/1，Puppeteer 渲染）",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-3/S210/02",
+      "file": "after-10197c75.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "2b024b7b5fb5caa6d3859bcfcd1547dce0e3d590d896e6f25a5f0efd4e27858e",
+      "at": "2026-12-27T11:55:14"
+    }
+  ]
+}
