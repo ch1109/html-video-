@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "id": "WK-0110",
+  "title": "How a Car Engine Works",
+  "author": "Animagraffs",
+  "say": "以高精度 3D 等距剖切视角逐层拆解内燃机四大行程、气门凸轮与冷却润滑系统，章节清晰直观。",
+  "limits": "已通过 YouTube 官方 oEmbed 接口验真 HTTP 200 及作者 Animagraffs；按官方公开章节时间码核对 00:14–01:22 四行程剖切与 03:54–05:02 冷却循环，未逐帧下载离线观看。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=ZQvfHyfgBtA",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2021-01-21",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 468,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 14.0,
+      "to": 82.0,
+      "title": "四行程剖切动态拆解",
+      "see": "气缸体半透明剖开，活塞、连杆、曲轴与进排气门沿等距斜角同步运转并标注进气/压缩/做功/排气。",
+      "why": "固定清晰斜视角叠加逐层剖开，复杂机械因果在无冗长旁白下也可一眼看懂。",
+      "refs": [
+        "N850"
+      ],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 234.0,
+      "to": 302.0,
+      "title": "冷却液流向分层透视",
+      "see": "壳体退隐后用高对比色流线沿水道演示冷却循环路径与节温器开关逻辑。",
+      "why": "先给整体结构定位再只点亮单一子系统，避免多管线同时抢戏。",
+      "refs": [
+        "N850"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Stage1-T08-Fill/N850",
+  "by": "agent",
+  "at": "2026-12-27T20:19:20"
+}

@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "id": "WK-0114",
+  "title": "创意定格动画纸片的《旅程》",
+  "author": "小胡的第二大脑",
+  "say": "通过多层卡纸折页与逐帧定格拍摄，让平面纸片随书页翻转立起为有厚纸切边与柔和斜影的微缩故事场景。",
+  "limits": "已通过 B 站官方公开 API 验真 HTTP 200（code=0），实测片长 308 秒、播放量 10,552；未下载离线逐帧审看。",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1M7411L7pB",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2020-02-12",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 308,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1M7411L7pB",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 10552,
+      "at": "2026-12-27",
+      "basis": "B站官方公开API实测"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 30.0,
+      "to": 95.0,
+      "title": "纸片场景翻折弹起与景深斜影",
+      "see": "厚卡纸建筑与人物沿折痕逐步立起，侧逆柔光在纸面投影出真实材质厚度与纵深。",
+      "why": "真实物理折痕与投影自带无法用纯平面贴图模仿的童话触感与手作信任。",
+      "refs": [
+        "N854"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Stage1-T08-Fill/N854",
+  "by": "agent",
+  "at": "2026-12-27T20:19:20"
+}

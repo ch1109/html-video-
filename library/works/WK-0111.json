@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "id": "WK-0111",
+  "title": "你其实一直在被控制？定格拼贴动画《String》",
+  "author": "搭顺风车呀",
+  "say": "采用撕边纸片与印刷剪报拼贴进行低帧率定格位移，借提线视觉隐喻串联社会观察主题。",
+  "limits": "已通过 B 站官方公开 API 验真 HTTP 200（code=0），实测片长 222 秒、播放量 10；未下载离线逐帧审看。",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1aqS7zyE8z",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2026-12-26",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 222,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1aqS7zyE8z",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 10,
+      "at": "2026-12-27",
+      "basis": "B站官方公开API实测"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 15.0,
+      "to": 60.0,
+      "title": "剪报拼贴角色与抽格位移",
+      "see": "手撕白边纸片角色在纹理纸底上以定格抽帧节奏移动并配合短影体现层高。",
+      "why": "粗糙纸纹边缘与低帧率顿挫感直接强化手工杂志与评论短片的作者温度。",
+      "refs": [
+        "N851"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Stage1-T08-Fill/N851",
+  "by": "agent",
+  "at": "2026-12-27T20:19:20"
+}
