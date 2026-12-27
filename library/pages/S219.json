@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S219"
+  "sourceKey": "Outsource-W2A/W2A-B4/S219",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布。",
+        "example": "圆头玩具厂"
+      }
+    ],
+    "locked": [
+      "米白底（#F6F1E7）搭建蓝立柱（#2563EB）+ 红横梁（#DC2626）圆头支架（线宽 22u）",
+      "3 枚挂牌按 1.1s 间隔以 scaleX 依次翻面，固定露出 ×、■、× 几何符号",
+      "前景两只黄黑圆轮同步以 2.4 rad/s 旋转，由红色曲柄连杆实时串接驱动"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg 工具",
+      "挂牌符号使用系统无衬线字体（-apple-system, sans-serif），无外链依赖"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 8 秒（海报帧 4.5 秒）；适合童趣机械联动与轻科普演示，不适合严肃金融或暗黑科技发布会。"
+  }
 }

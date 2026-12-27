@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B3/S181"
+  "sourceKey": "Outsource-W2A/W2A-B3/S181",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将此字段绘入字盘，画面固定拼出“见字如面旧”。",
+        "example": "活字印房"
+      }
+    ],
+    "locked": [
+      "炭黑底（#1C1D22）排布 7×5 活字网格，背景块水平镜像（scale(-1,1)）模拟铅灰反字",
+      "中间行（r=2）固定亮面活字“见字如旧”，0.8–2.6s 将“旧”右移让出第 4 格",
+      "2.8–4.4s 朱红“面”字块（#C92A2A）带 out5 缓动自上方落入拼成完整句"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg/lerp 工具",
+      "字块采用系统衬线回退链（Songti SC, STSong, serif），零外链依赖"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 7 秒（海报帧 5.6 秒）；适合出版文化与汉字排版开场，不适合软萌卡通或荧光赛博题材。"
+  }
 }

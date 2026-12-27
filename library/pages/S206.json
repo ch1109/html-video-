@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S206"
+  "sourceKey": "Outsource-W2A/W2A-B4/S206",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布。",
+        "example": "街区年轮"
+      }
+    ],
+    "locked": [
+      "暖灰纸底（#F4F1EA）采用 painter 排序的 5×5 等距立方体网格，固定斜俯视角",
+      "按距中心欧氏距离 ring 依次拔地长起（0.4–5.6s），越外圈 hsl(214,42%,L) 越深",
+      "左上等宽年份计数器在 0.3–6.8s 线性推进 1990→2020 并附固定色阶图例"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 等距多边形绘制，使用 AVSLook 的 ease/seg/lerp 工具",
+      "年份与图例采用系统等宽及无衬线字体回退链，零外链依赖"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 8 秒（海报帧 6.8 秒）；适合城市扩张与时序年代演变演示，不适合写实幕墙或人物特写。"
+  }
 }

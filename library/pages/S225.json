@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S225"
+  "sourceKey": "Outsource-W2A/W2A-B4/S225",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，卡片固定标注“目的地”。",
+        "example": "桌面机械偶"
+      }
+    ],
+    "locked": [
+      "暖纸背景（#E9DFCF）配底部桌面木边（#CBB597），左侧放置牛皮纸板双铆钉小人",
+      "严格三拍动作：0.7–1.8s 眼珠右移转头、1.9–3.3s 抬臂指向（out5）、3.6–4.6s 亮红框",
+      "wide 与竖屏微调小人与右侧照片卡片的横向站位（0.30/0.68 vs 0.28/0.66）"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg/lerp 工具",
+      "卡片文字采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅（含 wide 站位重排），固定时长 7 秒（海报帧 5.4 秒）；适合手工剧场式目标指认，不适合冷冽 3D 硬件广告。"
+  }
 }

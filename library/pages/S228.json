@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S228"
+  "sourceKey": "Outsource-W2A/W2A-B4/S228",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，三章文案内置于脚本。",
+        "example": "固定舞台长文案"
+      }
+    ],
+    "locked": [
+      "9 秒等分三章，背景色随章硬切 #F4EFE6→#E7F2EC→#F9ECEF",
+      "陶土花盆全程锚定不动（wide 偏左，竖屏居上），依次生长茎、双叶与 6 瓣粉花",
+      "右侧/下方文案每 3 秒上下位移 48u 翻页进出并带透明度淡入淡出"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg 工具",
+      "章节正文采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅（含 wide 左图右文/竖屏上图下文），固定时长 9 秒（海报帧 6.2 秒）；适合三段式成长讲解，不适合快剪混剪。"
+  }
 }

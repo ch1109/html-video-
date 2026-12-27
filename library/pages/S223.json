@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S223"
+  "sourceKey": "Outsource-W2A/W2A-B4/S223",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "五字文案",
+        "effect": "真实绑定 5 张悬挂翻面纸牌正面汉字（上限 5 字，不足补“·”，超出截断前 5 字），由黄球撞击后依次翻出。",
+        "example": "一步一个印"
+      }
+    ],
+    "locked": [
+      "暖米底（#F7F2E8）顶部绘制微下垂细横绳，5 张红背纸牌（#C9332B）等距悬挂",
+      "黄球（#F4B400）在 0.2–1.1s 撞击首牌后弹落，触发间隔 0.42s 的连锁翻面与衰减摆动",
+      "wide 与竖屏自动切换牌宽（170u / 126u）及间距（28u / 16u），字号随牌宽等比缩放"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg/lerp 工具",
+      "牌面汉字采用系统无衬线字体（-apple-system, PingFang SC, Noto Sans SC）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅（含 wide 牌距重排），固定时长 7 秒（海报帧 5.6 秒）；适合 5 字短句/成语金句开场，超过 5 字会被脚本自动截断。"
+  }
 }

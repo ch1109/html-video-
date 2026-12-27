@@ -127,5 +127,25 @@
   },
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S235"
+  "sourceKey": "Outsource-W2A/W2A-B4/S235",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，读数固定由 96.4 滚至 103.7 kPa。",
+        "example": "数值仪表纸"
+      }
+    ],
+    "locked": [
+      "温润米纸底（#F4EFE4）居中放置圆角浅白表框（#FCF9F2，宽上限 860u）",
+      "0.7–5.6s 等宽数字按 ease.io 从 96.4 滚至 103.7，+ 号、小数点与 kPa 位置锁死",
+      "下方 95–105 刻度尺上的红三角指针（#DC2626）与数字严格同步滑指"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg/lerp 工具",
+      "数字与刻度使用系统等宽字体（ui-monospace, SF Mono, Menlo, monospace）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 7 秒（海报帧 5.2 秒）；适合突出单一关键指标变化，不适合 6 组以上多维表格横向对比。"
+  }
 }
