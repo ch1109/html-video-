@@ -1279,8 +1279,38 @@
 .lk2-tpl-box li span { display: block; }
 .lk2-tpl-box li small { display: block; color: var(--lk2-muted); font-size: 11.5px; }
 
+/* Wave 4 · X04 T12 只读 AI 配方对照视图（recipeProof，零假滑杆，双端防溢出） */
+.lk2-rp { display: grid; gap: 14px; min-width: 0; }
+.lk2-rp-banner { display: grid; gap: 4px; padding: 11px 14px; border-radius: 10px; border: 1px dashed var(--lk2-amber-ink); background: var(--lk2-amber-soft); color: var(--lk2-amber-ink); font-size: 12.5px; }
+.lk2-rp-banner strong { font-size: 13px; }
+.lk2-rp-banner span { opacity: 0.92; overflow-wrap: anywhere; }
+.lk2-rp-sec { display: grid; gap: 8px; min-width: 0; }
+.lk2-rp-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.lk2-rp-in-card { display: grid; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--lk2-hair); background: var(--lk2-surf); min-width: 0; }
+.lk2-rp-in-body { display: grid; gap: 4px; min-width: 0; }
+.lk2-rp-in-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lk2-rp-in-head strong { font-size: 13px; color: var(--lk2-ink); }
+.lk2-rp-in-body p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--lk2-ink2); overflow-wrap: anywhere; }
+.lk2-rp-outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.lk2-rp-out-card { margin: 0; display: grid; gap: 7px; padding: 10px; border-radius: 10px; border: 1px solid var(--lk2-hair); background: var(--lk2-surf); min-width: 0; }
+.lk2-rp-out-card figcaption { display: grid; gap: 3px; font-size: 12.5px; color: var(--lk2-ink2); line-height: 1.5; }
+.lk2-rp-out-card figcaption strong { color: var(--lk2-ink); font-size: 13px; }
+.lk2-rp-thumb { display: block; width: 100%; padding: 0; border: 1px solid var(--lk2-hair); border-radius: 8px; overflow: hidden; background: var(--lk2-bg); cursor: zoom-in; aspect-ratio: 16 / 9; }
+.lk2-rp-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lk2-rp-note { margin: 0; }
+.lk2-rp-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lk2-rp-bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; align-items: start; }
+.lk2-rp-fail { margin: 0; display: grid; gap: 7px; padding: 10px; border-radius: 10px; border: 1px solid var(--lk2-red); background: #fdf2f0; min-width: 0; }
+.lk .lk2-rp-fail { background: #3A1F1A; }
+.lk2-rp-fail figcaption { display: grid; gap: 4px; font-size: 12.5px; line-height: 1.55; color: var(--lk2-ink); }
+.lk2-rp-fail figcaption p { margin: 0; overflow-wrap: anywhere; }
+.lk2-rp-fail-tag { justify-self: start; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--lk2-red); color: #fff; }
+.lk2-rp-related { display: grid; gap: 8px; padding: 12px; border-radius: 10px; border: 1px solid var(--lk2-hair); background: var(--lk2-surf); min-width: 0; }
+.lk2-rp-related strong { font-size: 13px; color: var(--lk2-ink); }
+.lk2-rp-foot { display: flex; justify-content: flex-start; padding-top: 2px; }
+
 @media (max-width: 900px) {
-  .lk2-tpl-grid { grid-template-columns: 1fr; }
+  .lk2-tpl-grid, .lk2-rp-rules { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 680px) {

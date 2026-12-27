@@ -24,7 +24,9 @@ LISTS = {"fitTasks": (6, 40), "howToMake": (8, 200), "commonPitfalls": (8, 160)}
 CASE = {"title": 40, "shortTitle": 12, "topicTag": 12, "storyNote": 240, "highlights": 60, "variantLabel": 12, "diffSummary": 120}
 COMPARE = {"title": 20, "subtitle": 40, "fixedNote": 200, "commonPoint": 200}
 SYNC_MODES = ("independent", "same_start", "same_timeline", "anchor")
-FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", "views", "camera", "story", "layoutCompare", "gradeNotes", "interactive", "templateMeta", *TEXTS, *LISTS}
+FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", "views", "camera", "story", "layoutCompare", "gradeNotes", "interactive", "templateMeta", "recipeProof", *TEXTS, *LISTS}
+RECIPE_MODES = ("multi-frame", "compare", "sequence")
+RECIPE_INPUT_ROLES = ("ref", "prompt", "frame")
 GRADE_ZONES = ("skin", "shadow", "highlight", "accent")
 INTERACT_STATES = ("idle", "dragging", "hover", "dropped", "cancelled", "error")
 # 机位示意画哪一种。只说明谁在动，不代表实测轨迹
@@ -433,6 +435,109 @@ def _template_meta(raw: Any) -> dict[str, Any]:
     }
 
 
+def _recipe_proof(root: Path, raw: Any) -> dict[str, Any]:
+    """X04 只读 AI 配方对照证据校验（不伪造可调滑杆）。"""
+    if not isinstance(raw, dict):
+        raise _bad("recipeProof 须为对象")
+    mode = _str(raw.get("mode") or "", "配方模式", 24)
+    if mode not in RECIPE_MODES:
+        raise _bad(f"recipeProof.mode 只认：{'、'.join(RECIPE_MODES)}")
+    tool = _str(raw.get("tool"), "工具说明", 80)
+    if not tool:
+        raise _bad("recipeProof.tool 必填")
+    inputs_raw = raw.get("inputs")
+    if not isinstance(inputs_raw, list) or not (1 <= len(inputs_raw) <= 4):
+        raise _bad("recipeProof.inputs 须为 1–4 项")
+    inputs = []
+    for it in inputs_raw:
+        if not isinstance(it, dict):
+            raise _bad("recipeProof.inputs 每项须为对象")
+        role = _str(it.get("role") or "", "输入类型", 16)
+        if role not in RECIPE_INPUT_ROLES:
+            raise _bad(f"recipeProof.inputs[].role 只认：{'、'.join(RECIPE_INPUT_ROLES)}")
+        label = _str(it.get("label"), "输入标题", 24)
+        ref = str(it.get("media") or "").strip()
+        text = _str(it.get("text"), "输入说明", 300) if it.get("text") else ""
+        if not ref and not text:
+            raise _bad("recipeProof.inputs 每项至少须提供 media 或 text 之一")
+        if ref and (not MEDIA.fullmatch(ref) or not _media(root, ref)):
+            raise _bad(f"recipeProof.inputs 的画面不存在：{ref}")
+        inputs.append({"role": role, "label": label, **({"media": ref} if ref else {}), **({"text": text} if text else {})})
+
+    outputs_raw = raw.get("outputs")
+    if not isinstance(outputs_raw, list) or not (2 <= len(outputs_raw) <= 6):
+        raise _bad("recipeProof.outputs 须为 2–6 项")
+    outputs = []
+    for it in outputs_raw:
+        if not isinstance(it, dict):
+            raise _bad("recipeProof.outputs 每项须为对象")
+        ref = str(it.get("media") or "").strip()
+        if not ref or not MEDIA.fullmatch(ref) or not _media(root, ref):
+            raise _bad(f"recipeProof.outputs 的画面不存在：{ref or '空'}")
+        check_txt = _str(it.get("check"), "输出核对要点", 140)
+        if not check_txt:
+            raise _bad("recipeProof.outputs 每项须写明 check 核对要点")
+        outputs.append({"label": _str(it.get("label"), "输出标题", 24), "media": ref, "check": check_txt})
+
+    locks_raw, free_raw = raw.get("locks"), raw.get("freeVars")
+    if not isinstance(locks_raw, list) or not (1 <= len(locks_raw) <= 8):
+        raise _bad("recipeProof.locks 须为 1–8 项")
+    if not isinstance(free_raw, list) or not (1 <= len(free_raw) <= 8):
+        raise _bad("recipeProof.freeVars 须为 1–8 项")
+    out: dict[str, Any] = {
+        "mode": mode,
+        "tool": tool,
+        **({"modelNote": _str(raw.get("modelNote"), "模型说明", 200)} if raw.get("modelNote") else {}),
+        **({"outputNote": _str(raw.get("outputNote"), "输出边界说明", 200)} if raw.get("outputNote") else {}),
+        "inputs": inputs,
+        "outputs": outputs,
+        "locks": [_str(x, "锁定约束", 100) for x in locks_raw],
+        "freeVars": [_str(x, "允许变化", 100) for x in free_raw],
+    }
+    if fail := raw.get("failureExample"):
+        if not isinstance(fail, dict):
+            raise _bad("recipeProof.failureExample 须为对象")
+        fref = str(fail.get("media") or "").strip()
+        if not fref or not MEDIA.fullmatch(fref) or not _media(root, fref):
+            raise _bad(f"recipeProof.failureExample 的画面不存在：{fref or '空'}")
+        fnote = _str(fail.get("note"), "失败原因", 180)
+        if not fnote:
+            raise _bad("recipeProof.failureExample.note 必填")
+        out["failureExample"] = {"media": fref, "note": fnote}
+    if rels := raw.get("relatedAssets"):
+        if not isinstance(rels, list) or len(rels) > 6:
+            raise _bad("recipeProof.relatedAssets 最多 6 项")
+        known = set(lib.all_ids(root))
+        bad_rels = [str(x) for x in rels if str(x) not in known]
+        if bad_rels:
+            raise _bad(f"recipeProof.relatedAssets 含未知编号：{'、'.join(bad_rels)}")
+        out["relatedAssets"] = [str(x) for x in rels]
+    return out
+
+
+def _fill_recipe_proof(root: Path, raw: dict[str, Any] | None, *, sk_idx: dict[str, Any] | None = None, s_idx: dict[str, Any] | None = None, every: dict[str, dict[str, Any]] | None = None) -> dict[str, Any] | None:
+    """将 recipeProof 中的媒体引用解析为前端可用的 imageUrl/posterUrl，并补齐关联资产名称。"""
+    if not raw:
+        return None
+    all_assets = every if every is not None else lib.load_all(root)
+
+    def _pic(ref: str) -> dict[str, str]:
+        m = _media(root, ref, sk_idx=sk_idx, s_idx=s_idx, every=all_assets) if ref else None
+        if not m:
+            return {}
+        img_url = m.get("imageUrl") or m.get("posterUrl") or ""
+        return {"imageUrl": img_url, "posterUrl": m.get("posterUrl") or img_url}
+
+    inputs = [{**it, **(_pic(it["media"]) if it.get("media") else {})} for it in raw.get("inputs") or []]
+    outputs = [{**it, **_pic(it["media"])} for it in raw.get("outputs") or []]
+    out: dict[str, Any] = {**raw, "inputs": inputs, "outputs": outputs}
+    if fail := raw.get("failureExample"):
+        out["failureExample"] = {**fail, **_pic(fail["media"])}
+    if rels := raw.get("relatedAssets"):
+        out["relatedAssets"] = [{"id": aid, "name": all_assets[aid]["name"]} for aid in rels if aid in all_assets]
+    return out
+
+
 def _views(raw: dict[str, Any], ids: list[str]) -> dict[str, Any]:
     """另外能从哪些角度看，每个角度先看哪个画面、哪一段、注意什么。"""
     from tools import look_views
@@ -565,6 +670,8 @@ def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
         out["interactive"] = _interactive(x)
     if x := raw.get("templateMeta"):
         out["templateMeta"] = _template_meta(x)
+    if x := raw.get("recipeProof"):
+        out["recipeProof"] = _recipe_proof(root, x)
     return {**out, **{k: raw[k] for k in ("by", "at", "sourceKey") if raw.get(k)}}
 
 
@@ -835,6 +942,7 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, 
         "soundLab": lab, "text": None if cases else words(a, spec, (libs.get(place["lib"]) or {}).get("detail") or {}),
         "slots": slots.of(root, aid, box), "views": p.get("views") or {}, "story": p.get("story"), "camera": {**p["camera"], "name": CAMERAS[p["camera"]["kind"]]} if p.get("camera") else None,
         "layoutCompare": p.get("layoutCompare"), "gradeNotes": p.get("gradeNotes"), "interactive": p.get("interactive"), "templateMeta": p.get("templateMeta"),
+        "recipeProof": _fill_recipe_proof(root, p.get("recipeProof"), sk_idx=sk_idx, s_idx=s_idx, every=all_assets),
     }
     out["view"] = views.resolve(root, a, out, (s_idx if s_idx is not None else lib.samples(root)).get(aid), view=view, entry=entry)
     need = {"definition": "一句话定义", "coreTraits": "看得出的特点", "whyItWorks": "为什么有效", "howToMake": "怎么做", "commonPitfalls": "常见失败"}

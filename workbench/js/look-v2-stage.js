@@ -63,6 +63,10 @@ export function renderV2PrimaryStage(host, store, toast, o = {}) {
   if (profile.mode === "sound" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T09" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T10" && profile.story) { host.__lk2StageStop = VIEWS.T10.mount(host, { profile }); return; }
+  if (type === "T12" && profile?.recipeProof && !(state.stageMode === "live" && VIEWS.T12.ready(item, profile, sampleCandidate))) {
+    host.__lk2StageStop = VIEWS.T12.mountRecipe(host, { profile, toast, onZoom: openZoomDialog });
+    return;
+  }
   if (type === "T02" && VIEWS.T02.ready(item, profile)) {
     const stop = VIEWS.T02.mount(host, { item, profile });
     state.t05Note = "";

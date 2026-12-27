@@ -167,3 +167,142 @@ export function mount(host, { store, toast, item, profile, live, redraw }) {
 
   return stop;
 }
+
+const RP_MODE_LABEL = {
+  "multi-frame": "多帧一致性核对",
+  compare: "双结果对照",
+  sequence: "首尾衔接序列",
+};
+
+const RP_ROLE_LABEL = {
+  ref: "参考图",
+  prompt: "条件说明",
+  frame: "关键帧",
+};
+
+/** 只读 AI 配方对照视图（X04 recipeProof）：诚实展示证据与约束，绝不伪造假参数滑杆或假生成按钮。 */
+export function mountRecipe(host, { profile, toast, onZoom }) {
+  const rp = profile?.recipeProof;
+  if (!rp) return () => {};
+  const inputs = Array.isArray(rp.inputs) ? rp.inputs : [];
+  const outputs = Array.isArray(rp.outputs) ? rp.outputs : [];
+  const locks = Array.isArray(rp.locks) ? rp.locks : [];
+  const freeVars = Array.isArray(rp.freeVars) ? rp.freeVars : [];
+  const fail = rp.failureExample || null;
+  const related = Array.isArray(rp.relatedAssets) ? rp.relatedAssets : [];
+  const modeTxt = RP_MODE_LABEL[rp.mode] || rp.mode || "配方对照";
+
+  const zoomBtn = (url, label, cap, cls = "lk2-rp-thumb") =>
+    url
+      ? `<button type="button" class="${cls}" data-rp-zoom="${esc(url)}" data-rp-label="${esc(label)}" data-rp-cap="${esc(cap)}" aria-label="放大查看 ${esc(label)}"><img src="${esc(url)}" alt="${esc(label)}" loading="lazy"></button>`
+      : "";
+
+  host.innerHTML = `
+    <div class="lk2-rp" data-rp-mode="${esc(rp.mode || "")}">
+      <div class="lk2-rp-banner" role="note">
+        <strong>只读配方对照 · 尚未接入在线 AI 生成运行器</strong>
+        <span>${esc(modeTxt)} · 工具：${esc(rp.tool || "")}${rp.modelNote ? ` · ${esc(rp.modelNote)}` : ""}</span>
+      </div>
+
+      <section class="lk2-rp-sec">
+        <span class="lk2-eyebrow">1. 参考输入与条件</span>
+        <div class="lk2-rp-inputs">
+          ${inputs
+            .map(
+              (it) => `<article class="lk2-rp-in-card">
+                ${zoomBtn(it.imageUrl || it.posterUrl, it.label, `${RP_ROLE_LABEL[it.role] || it.role} · ${it.label}`)}
+                <div class="lk2-rp-in-body">
+                  <div class="lk2-rp-in-head">
+                    <span class="lk2-tag">${esc(RP_ROLE_LABEL[it.role] || it.role)}</span>
+                    <strong>${esc(it.label)}</strong>
+                  </div>
+                  ${it.text ? `<p>${esc(it.text)}</p>` : ""}
+                </div>
+              </article>`
+            )
+            .join("")}
+        </div>
+      </section>
+
+      <section class="lk2-rp-sec">
+        <span class="lk2-eyebrow">2. 多帧 / 多图输出核对（点图放大）</span>
+        <div class="lk2-rp-outputs">
+          ${outputs
+            .map(
+              (it) => `<figure class="lk2-rp-out-card">
+                ${zoomBtn(it.imageUrl || it.posterUrl, it.label, `${it.label} · ${it.check}`)}
+                <figcaption>
+                  <strong>${esc(it.label)}</strong>
+                  <span>${esc(it.check)}</span>
+                </figcaption>
+              </figure>`
+            )
+            .join("")}
+        </div>
+        ${rp.outputNote ? `<p class="lk2-meta-text lk2-rp-note">${esc(rp.outputNote)}</p>` : ""}
+      </section>
+
+      <section class="lk2-rp-sec">
+        <span class="lk2-eyebrow">3. 锁定约束 vs 允许变化</span>
+        <div class="lk2-rp-rules">
+          <div class="lk2-tpl-box is-lock">
+            <span class="lk2-eyebrow">锁定约束（${locks.length}）</span>
+            <ul>${locks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="lk2-tpl-box is-slot">
+            <span class="lk2-eyebrow">允许变化（${freeVars.length}）</span>
+            <ul>${freeVars.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </section>
+
+      ${
+        fail || related.length
+          ? `<section class="lk2-rp-sec">
+              <span class="lk2-eyebrow">4. 常见失败反例与关联实战案例</span>
+              <div class="lk2-rp-bottom">
+                ${
+                  fail
+                    ? `<figure class="lk2-rp-fail">
+                        ${zoomBtn(fail.imageUrl || fail.posterUrl, "常见失败反例", fail.note)}
+                        <figcaption>
+                          <span class="lk2-rp-fail-tag">失败反例</span>
+                          <p>${esc(fail.note)}</p>
+                        </figcaption>
+                      </figure>`
+                    : ""
+                }
+                ${
+                  related.length
+                    ? `<div class="lk2-rp-related">
+                        <strong>关联实战案例</strong>
+                        <div class="lk2-btn-row">
+                          ${related.map((r) => `<a class="lk2-btn lk2-btn-sm" href="#looks?id=${encodeURIComponent(r.id)}">${esc(r.name || r.id)}</a>`).join("")}
+                        </div>
+                      </div>`
+                    : ""
+                }
+              </div>
+            </section>`
+          : ""
+      }
+
+      <div class="lk2-rp-foot">
+        <button type="button" class="lk2-btn lk2-btn-sm lk2-btn-primary" data-rp="save">保存配方要求到作品</button>
+      </div>
+    </div>`;
+
+  host.querySelectorAll("[data-rp-zoom]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const url = btn.dataset.rpZoom;
+      if (url && typeof onZoom === "function") onZoom(url, btn.dataset.rpLabel || "", btn.dataset.rpCap || "");
+    })
+  );
+  host.querySelector('[data-rp="save"]')?.addEventListener("click", () => {
+    const btn = document.querySelector('.lk2-page [data-act="apply"]');
+    if (btn) btn.click();
+    else toast?.("当前页面未挂载「应用到作品」操作按钮");
+  });
+
+  return () => {};
+}

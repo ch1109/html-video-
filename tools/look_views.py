@@ -91,7 +91,7 @@ def able(page: dict[str, Any], sample: dict[str, Any] | None) -> dict[str, bool]
     cut_na = any(c.get("kind") == "na" for c in cuts) and not has_cut
     return {"still": has("image"), "pair": has("before_after"), "moving": has("video", "live_video"), "join": has("ab_video"), "film": has("film"),
             "segments": any(c.get("segments") for c in cases), "cut": has_cut, "cutNa": cut_na, "live": bool(params), "swap": {"from", "to"} <= set(pics), "interactive": bool((sample or {}).get("interactive")),
-            "layoutCompare": bool(page.get("layoutCompare")), "gradeNotes": bool(page.get("gradeNotes")), "templateMeta": bool(page.get("templateMeta")),
+            "layoutCompare": bool(page.get("layoutCompare")), "gradeNotes": bool(page.get("gradeNotes")), "templateMeta": bool(page.get("templateMeta")), "recipeProof": bool(page.get("recipeProof")),
             "audio": bool(lab.get("tracks")), "scene": bool(lab.get("scenes")), "story": bool(page.get("story")), "camera": bool(page.get("camera")), "text": bool(page.get("text"))}
 
 
@@ -122,7 +122,7 @@ def proof(kind: str, x: dict[str, bool]) -> tuple[str, str]:
         return ("full", "") if x["story"] else ("part", "还没有同一件事的两种讲法可以比") if x["text"] or seen else ("none", "还没有讲法示例")
     if kind == "T11":
         return ("full", "") if x["interactive"] else ("part", "只有录好的演示，还不能动手试") if seen else ("none", "还没有能操作的演示，先看文字说明")
-    return ("full", "") if x["live"] else ("part", "没有能直接换内容的模板，只能保存创作要求") if seen or x["text"] else ("none", "还没有模板")
+    return ("full", "") if x["live"] or x["recipeProof"] else ("part", "没有能直接换内容的模板，只能保存创作要求") if seen or x["text"] else ("none", "还没有模板")
 
 
 # ---------------------------------------------------------------- 选哪一种
@@ -174,7 +174,7 @@ def resolve(root: Path, a: dict[str, Any], page: dict[str, Any], sample: dict[st
         else:
             note = f"这一条不能{TYPES[view]['name']}：{proof(view, x)[1]}。先给你{TYPES[base]['name']}"
     # 按资产决定的，只放确实有专门证据的，不把每条都配齐一排按钮
-    sure = {"T03": x["moving"] and (x["live"] or x["segments"]), "T05": x["pair"], "T06": x["camera"], "T07": x["cut"], "T08": x["film"], "T09": x["audio"], "T10": x["story"], "T11": x["interactive"], "T12": x["live"]}
+    sure = {"T03": x["moving"] and (x["live"] or x["segments"]), "T05": x["pair"], "T06": x["camera"], "T07": x["cut"], "T08": x["film"], "T09": x["audio"], "T10": x["story"], "T11": x["interactive"], "T12": x["live"] or x["recipeProof"]}
     more = [*own, *(want or {}).get("more", []), *([k for k, v in sure.items() if v] if (want or {}).get("any") else [])]
     keep = [k for k in dict.fromkeys([base, *more]) if k == base or k in own or sure.get(k, proof(k, x)[0] == "full")]
 
@@ -221,6 +221,7 @@ def ledger(root: Path) -> list[dict[str, Any]]:
             "gradeNotes": bool(v["able"]["gradeNotes"]) if v else False,
             "camera": bool(v["able"]["camera"]) if v else False,
             "templateMeta": bool(v["able"]["templateMeta"]) if v else False,
+            "recipeProof": bool(v["able"]["recipeProof"]) if v else False,
             "interactiveKind": _interactive_kind(box["pages"].get(i)),
         })
     return out
@@ -283,7 +284,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    次看法 T11：{len(sec_t11)} 条（{sdist}）")
         elif k == "T12":
             tm = sum(1 for r in mine if r.get("templateMeta"))
-            print(f"    其中：含模板元数据 {tm} 条")
+            rp = sum(1 for r in mine if r.get("recipeProof"))
+            print(f"    其中：含模板元数据 {tm} 条，含配方对照证据 {rp} 条")
         for why, c in Counter(r["lack"] for r in mine if r["lack"]).most_common():
             print(f"    {c} 条：{why}")
     print(f"普通资料页：{sum(not r['type'] for r in rows)} 条")
