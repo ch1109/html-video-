@@ -523,7 +523,7 @@ def show(root: Path, cid: str, asset: str, drop: bool = False) -> None:
             c.pop("note", None)
             c.update(old)
         elif not drop and c["id"] == cid and c.get("asset") != asset:
-            c.setdefault("was", {k: c[k] for k in ("asset", "role", "note") if k in c})
+            c["was"] = {k: c[k] for k in ("asset", "role", "note", "was") if k in c}
             c.pop("note", None)
             c.update(asset=asset, role="demo")
     _put(folder(root) / "combos.json", json.dumps(d, ensure_ascii=False, indent=1) + "\n")
