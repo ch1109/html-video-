@@ -1,6 +1,49 @@
 {
  "v": 1,
  "id": "S061",
+ "definition": "在近乎全黑的影棚暗场中仅放置单件核心产品，由一盏方向明确的窄角暖白聚光自前上方扫射勾勒亮边与材质差异，下方光滑黑色台面映出亮度减弱的对称倒影。",
+ "fitLimit": "不适合展示极度依赖生活使用场景的日常百货或多件套装横向大对比，因为全黑暗场抽离了环境语境，且只为单件主角预留了纯净的聚光舞台。",
+ "whyItWorks": "四周背景彻底压黑后，观众视线无处逃逸只能聚焦于单件产品；移动的窄角聚光比物体本身移动更能清晰揭示磨砂、玻璃、抛光金属和哑光漆面的反光差别，微弱倒影则稳稳托住产品的分量。",
+ "generalPromptZh": "暗场影棚单件产品摄影风格：背景为近乎全黑的深炭色平滑渐变，四周干净无任何杂物。画面正中偏下静置一件无标签或干净标识的【核心产品主体】，采用【产品主材质与配色】，置于光滑的黑色镜面台面上；台面映出产品轮廓清晰但亮度显著减弱的倒影。布光严格使用一盏来自【主光方位】（推荐前左上方）的窄角暖白聚光，在产品边缘与弧肩勾出锐利细长的条形亮边，另一侧自然柔和渐入暗部，必要时在玻璃或液体底部形成聚焦暖光池。不要四面平均打亮、不要背景杂乱道具、不要让倒影亮得抢过本体。",
+ "generalMotionZh": "以 4.0 秒影棚展示为例：0.0–1.0 秒固定长焦略俯视机位，单件产品绕中心竖轴缓慢转向一侧（最大约 32 度），前上方窄角暖白聚光同步向同侧平移，高光亮边顺着瓶肩或棱边流畅滑过；1.0–3.0 秒产品与灯光平稳回正并继续转向另一侧；3.0–4.0 秒优雅回到正面居中位。",
+ "generalPromptEn": "Minimalist dark-studio single-product photograph against a clean near-black charcoal gradient backdrop with zero clutter. Center a single unbranded or cleanly labeled [PRODUCT_SUBJECT] crafted in [PRODUCT_MATERIAL_AND_COLOR] on a smooth glossy black mirror tabletop that displays a clear yet noticeably dimmer symmetrical reflection. Light strictly with one narrow warm-white key spotlight positioned at [KEY_LIGHT_DIRECTION] (classically upper front-left), carving crisp slender strip rim highlights across edges and shoulders while letting the opposite side fall softly into shadow, creating a subtle focused glow through translucent materials where applicable. No flat even lighting from all sides, no cluttered props, and no mirror reflection as bright as the product itself.",
+ "fitTasks": [
+  "硬件数码、耳机腕表与精密器具新品亮相",
+  "香水玻璃瓶、美妆护肤与酒类主视觉",
+  "精致礼品与工艺细节的质感特写镜头",
+  "产品发布片的核心卖点间隔与定格收尾"
+ ],
+ "howToMake": [
+  "压暗背景为炭黑平滑渐变（如 #15171C 到 #2C2F38），清理全部多余装饰，确保四周留黑。",
+  "只布一盏明确方向的主光（如前上方暖白窄角聚光 #FFF0D8）外加微弱冷灰环境补光，拉出锐利亮边与深沉暗面。",
+  "台面设为光滑深色反射面（#1A1C22），将倒影亮度严格压到本体的 10%–25%，避免抢戏。",
+  "产品居中略低摆放，用略高于中部的偏长焦固定机位，减少透视变形，保持真实比例和材质一致。",
+  "动画时让产品做 ±30 度缓慢往返转动，同时让主灯横移扫过表面，放大哑光与金属的光泽反差。"
+ ],
+ "commonPitfalls": [
+  "四面八方平均打满白光，产品平得像证件照毫无轮廓张力；改法是砍掉多余辅光，锁死单侧窄角聚光。",
+  "倒影亮度做得和产品本体一样强，画面上下颠倒喧宾夺主；改法是压暗台面反射率并令倒影自然衰减。",
+  "产品转动速度太快，观众连标签和边缘工艺都没看清；改法是拉长到 4 秒左右温和往返。",
+  "背景里不小心露出了灯架、灰尘或多余道具，破坏纯净暗棚；改法是清空背景并保留干净渐暗晕影。"
+ ],
+ "coreTraits": [
+  {
+   "label": "纯净近黑暗场",
+   "text": "四周背景彻底压黑且无杂物，整幅画面只为居中单件产品服务。"
+  },
+  {
+   "label": "单聚光勾亮边",
+   "text": "依靠一盏方向明确的主光在金属、玻璃或磨砂边缘打出锐利细亮边。"
+  },
+  {
+   "label": "暗调镜面倒影",
+   "text": "光滑深色台面映出产品的对称倒影，但亮度明显弱于本体不抢戏。"
+  },
+  {
+   "label": "缓转与光扫动",
+   "text": "产品小角度缓慢往返并伴随主光横移，清楚对比不同材质反光差异。"
+  }
+ ],
  "gradeNotes": {
   "summary": "同一只磨砂深绿玻璃香水瓶与银色金属盖机位完全不变，背景与桌面由浅灰漫射切换为暗棚聚光镜面，突出瓶身轮廓与底部透光。",
   "checks": [

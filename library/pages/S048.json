@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S048",
+ "definition": "在干净米白或浅暖底面上呈现一张单色正红剪纸，整幅图案完全依靠对称排布的镂空孔洞露出底色来勾勒造型，纸面无内部渐变与描边，仅靠极轻的投影暗示薄纸质感。",
+ "fitLimit": "不适合与民俗节庆无关的现代科技产品或需要塞入大段文字的画面，因为精细镂空结构会降低文字可读性，而正红对称窗花带有鲜明的传统年节属性。",
+ "whyItWorks": "对称的几何秩序带来稳定与仪式感；只依靠“剪空—露底”形成图案，用极简的两色对比就做出精细繁复的观感。动态上如果逐瓣展开，前几瓣留有悬念，合拢成完整图形的瞬间会带给观众强烈的满足感。",
+ "generalPromptZh": "米白色纯净底面上平放一张单一正红色纸剪出的对称镂空剪纸窗花，带有极轻微的浅红褐落地投影。在装饰花边外框内，以严格的【对称方式】（左右对称或八重旋转对称）排布【核心民俗或主题图案】，所有轮廓、纹理、锯齿、水滴孔与细节均完全依靠镂空露出米白底色来形成。整张纸保持单一正红平涂。不要彩色拼接、不要红色内部渐变或金色描边、不要发光效果、不要过于细碎导致看不清的微小孔洞。",
+ "generalMotionZh": "以 4.0 秒逐瓣展开为例：0.0–0.2 秒米白底面保持干净空白；0.2–1.6 秒红色剪纸从正上方起沿顺时针扇形遮罩一瓣接一瓣展开，同时整体由 80% 放大到 100% 并从微偏角度转正；1.6–3.4 秒完整对称图案稳稳停住供观众欣赏细节；3.4–4.0 秒按相反顺序快速收拢回起始空白。",
+ "generalPromptEn": "A single-sheet vibrant crimson-red paper-cut window lattice resting flat on a clean off-white background with a very subtle warm drop shadow. Within a decorative scalloped border, arrange [CENTRAL_MOTIF] in strict [SYMMETRY_MODE] (bilateral or eight-fold radial symmetry). Form every contour, pattern, serrated edge, teardrop, and interior detail exclusively through clean cut-out negative spaces revealing the cream paper underneath. Keep the red paper strictly solid and monochrome. No multi-color fills, no internal gradients or gold outlines, no glowing effects, and no microscopic holes that vanish at small scale.",
+ "fitTasks": [
+  "春节、元宵、婚礼等传统喜庆祝福片",
+  "非遗民俗科普与地方文化宣传开场",
+  "节庆片头标题定格与活动倒计时",
+  "文创礼品包装与东方美学品牌过渡"
+ ],
+ "howToMake": [
+  "严格锁定两色方案：温暖米白底（#F7EAD0）配单一正红纸面（#CF1F26），拒绝额外杂色或金色镶边。",
+  "先设计好基础对称单元（左右镜像，或相隔 45 度的八瓣旋转对称），确保每瓣孔洞几何形状完全一致。",
+  "所有细节依靠“挖空露底”表达，常用水滴形、菱形、月牙、圆孔与锯齿小三角，孔洞留足宽度以免缩小后糊成一片。",
+  "在整张红纸右下偏出极轻的浅红褐柔影，交代“一张薄纸贴在底面上”的实体触感。",
+  "动画采用扇形遮罩逐瓣揭示，配合微幅放大转正，合拢成圆后至少停 1.5–2.0 秒。"
+ ],
+ "commonPitfalls": [
+  "整张窗花直接透明度淡入，丢掉了“展开”的惊喜节奏；改法是用扇形遮罩顺时针逐瓣打开。",
+  "每一瓣的花纹画得各不相同，破坏了剪纸最具识别度的旋转或镜像对称；改法是复用同一单元路径。",
+  "为了显得华丽加上金色描边和发光，瞬间变回普通海报；改法是保持纯粹单色薄红纸加镂空露底。",
+  "镂空线条剪得像头发丝一样细，在手机小屏上直接糊掉；改法是简化为清晰醒目的中大几何孔洞。"
+ ],
+ "coreTraits": [
+  {
+   "label": "纯正单红两色",
+   "text": "整张剪纸保持单一正红平涂，靠浅米底色透出形成黑白般的锐利反差。"
+  },
+  {
+   "label": "严格对称排布",
+   "text": "图案遵循严谨的左右镜像或六/八重旋转对称，每个单元孔洞形状一致。"
+  },
+  {
+   "label": "镂空负形绘形",
+   "text": "内部纹理全靠挖空水滴、菱形、锯齿与弧缝露出底面，不靠画线叠加。"
+  },
+  {
+   "label": "薄纸轻投影感",
+   "text": "纸片边缘与底面之间仅隔一条极浅的柔和投影，交代轻薄手工材质。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S048"
+}

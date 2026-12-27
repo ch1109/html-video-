@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S055",
+ "definition": "由棱面分明的硬边三角或多边形平面拼成的低面数三维场景，表面完全哑光无写实贴图，依靠单一方向的平行光为每个朝向不同的平面打出锐利明暗分界。",
+ "fitLimit": "不适合展示依赖真实细腻材质的产品（如皮具、化妆品、丝绸）或需要生动面部微表情的角色剧情，因为粗犷棱面会抹去表面细节与柔润神态。",
+ "whyItWorks": "剥离曲面和杂乱贴图后，物体最核心的体块比例反而一目了然；每个硬边平面拥有单一纯净明暗，在场景轻微转动或视角视差移动时，各面轮流受光变亮，立体空间感清晰而轻快。",
+ "generalPromptZh": "棱面分明的低多边形三维场景，所有【核心地形与景物元素】均由清晰硬边的哑光三角平面拼合而成，表面完全无贴图纹理，棱线锐利干脆。采用【环境与主体配色】搭配柔和天空竖向渐变，以单一方向的【主光方向与色调】斜射，在各个朝向不同的平面间形成锐利干净的明暗分界与清楚投影。整体造型高度概括、简洁清爽。不要光滑圆润曲面、不要写实草木岩石贴图、不要给每个小面随机乱涂花哨颜色。",
+ "generalMotionZh": "以 4.0 秒往返微转为例：0.0–1.0 秒略高的俯视机位固定，整片低多边形小景绕竖轴按正弦曲线缓缓向一侧转动至约 23 度，棱面随光照角度轮流切换明暗，前景物件产生清晰视差；1.0–3.0 秒平稳转回正面并继续摆向另一侧；3.0–4.0 秒回到起始角度实现无缝循环，场景内核心小主体可同步做轻量原地弹跳。",
+ "generalPromptEn": "Faceted low-poly 3D scene where all [TERRAIN_AND_SUBJECT_ELEMENTS] are constructed from crisp, flat-shaded triangular polygons with completely matte surfaces, sharp hard edges, and zero photographic textures. Style the scene in a [ENVIRONMENT_COLOR_PALETTE] against a gentle vertical sky gradient. Illuminate with a single directional [KEY_LIGHT_DIRECTION_AND_TONE] to produce clean, sharp value shifts across differently angled facets and crisp cast shadows. Keep geometry simplified and readable. No smooth rounded shading, no realistic foliage or rock textures, and no randomly rainbow-colored triangles.",
+ "fitTasks": [
+  "自然环保、地理科普与城市规划短片",
+  "游戏化讲解、沙盘漫游与路线建立",
+  "动物故事与户外旅行类轻松开场",
+  "概念建筑与微缩岛屿场景展示"
+ ],
+ "howToMake": [
+  "关闭平滑法线（Flat Shading），确保每个三角面独立计算朝向并输出一块纯净均匀的明暗色值。",
+  "全场景严格禁用照片贴图和凹凸纹理，仅保留 3–5 种核心色块（如绿地、灰山、雪白、橙色主体点缀）。",
+  "只布一盏明确方向的平行主光（例如左上侧斜射），搭配微弱环境光，让受光面与背光面自然拉开锐利界线。",
+  "控制道具造型在 3–4 种以内（如锥形树、多面体石头、折面建筑），保持几何语汇高度统一。",
+  "动画让整个场景在 ±20–25 度范围内往返缓转，用透视视差和面光闪烁交代三维体积。"
+ ],
+ "commonPitfalls": [
+  "不小心打开平滑着色或加了细分曲面，标志性棱面全部糊没；改法是强制硬边平面着色。",
+  "往低多边形模型上贴写实草地、树皮和砖墙贴图，视觉极度割裂；改法是去掉所有写实贴图只留哑光纯色。",
+  "为了“多彩”给每个三角面随机填不同色，看起来像打碎的彩色玻璃；改法是同一物体只用一种基础色，靠光照分明暗。",
+  "场景自转速度太快让人眼花头晕；改法是改为 4 秒一轮的慢速小角度往返摆动。"
+ ],
+ "coreTraits": [
+  {
+   "label": "硬边三角棱面",
+   "text": "所有山体、建筑、植物与生物均由清楚硬边的平面拼成，关闭平滑过渡。"
+  },
+  {
+   "label": "纯哑光零贴图",
+   "text": "表面干爽哑光，不含任何写实照片纹理、高光反射或繁杂花纹。"
+  },
+  {
+   "label": "单方向光分面",
+   "text": "依靠单一主光方向在相邻平面间打出锐利的明暗阶梯与清楚投影。"
+  },
+  {
+   "label": "缓转视差显体",
+   "text": "轻微往返旋转使不同折面轮流变亮，靠透视关系轻快展现三维空间。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S055"
+}

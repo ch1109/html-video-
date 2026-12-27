@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S054",
+ "definition": "在清晰可见短纤维的米色和纸上留出大片呼吸空白，以不对称平衡排布一两样低饱和季节静物或植物（如淡绯樱花、灰绿松枝、墨蓝器物），常配细微金箔与靠边竖排衬线字。",
+ "fitLimit": "不适合快节奏促销卖货或高密度数据汇报，因为大片留白与舒缓的竖排阅读节奏会稀释紧迫感，也会大幅压缩信息展示容量。",
+ "whyItWorks": "大小悬殊的少数元素分占斜角，中间宽阔的和纸空白自然构成视觉呼吸区，让飘落的花瓣或雪点有路可走；温润短纤维肌理与低饱和淡绯、灰绿、墨蓝带来安静克制的季节诗意。",
+ "generalPromptZh": "印在米色和纸上的日式和风静物拼贴插画，纸面清晰可见细腻短纤维肌理，并保留超过六成的大片不对称留白。画面仅选用一两样【季节性植物或器物主题】，采用低饱和度【和风淡雅配色】（如淡绯、灰绿、墨蓝、暖褐）呈现柔和边缘与平涂色块，周围克制散落几粒细碎金箔碎片与稀疏的【飘落季节小元素】（如花瓣或圆雪点）。不要左右死板对称、不要高饱和粉色铺满全屏、不要密集暴雪般遮挡留白、不要现代居中大粗字。",
+ "generalMotionZh": "以 4.0 秒季节静观为例：0.0–0.4 秒和纸底面、主体植物与器物安静就位，稀疏花瓣或雪点从右上向左下轻缓斜落并轻微摆动；0.4–1.4 秒靠边位置的竖排衬线短字与小红印轻柔淡入；1.4–3.4 秒停留约 2 秒供安静阅读，花朵微微摇曳、下方细水纹缓缓起伏；3.4–4.0 秒文字轻柔淡出并自然接回开头。",
+ "generalPromptEn": "Japanese washi-paper collage still life illustration printed on warm cream paper filled with visible delicate short fibers. Preserve over sixty percent asymmetrical negative space and feature only one or two [SEASONAL_SUBJECT] elements in a soft desaturated [WAFU_COLOR_PALETTE] (muted blush, sage green, ink blue, warm brown) with gentle flat edges, accented by tiny scattered gold-foil flecks and sparse drifting [FALLING_SEASONAL_PARTICLES] such as petals or snow dots. No rigid mirror symmetry, no neon pink flooding the canvas, no heavy blizzard density crowding the empty space, and no bold centered modern typography.",
+ "fitTasks": [
+  "四季更替、赏花与节气主题短视频",
+  "茶道、和食、温泉旅馆与文创品牌片",
+  "诗意俳句、散文朗读与生活方式开场",
+  "安静克制的季节促销或新品礼遇转场"
+ ],
+ "howToMake": [
+  "铺设温暖米色和纸底（#F4ECDC），叠加约 200–300 条低透明度浅褐短纤维，营造真实触感。",
+  "采用斜角不对称构图：例如主体植物从右上斜探入画，器物或红日压在偏左，文字靠最左或最右边缘，中间留出大片空白。",
+  "主色严格不超过四种，保持低饱和柔和色调（淡绯 #F3B7C4、灰绿 #5B7F8A、墨褐 #2F2622 与一点朱红印 #C73E3A）。",
+  "点缀极少量碎金箔与 10–16 片稀疏飘落物，让每片落花之间都有充裕空气感。",
+  "文字选用字距宽松的竖排衬线体放在边侧，入场后停留约 2 秒让观众慢读。"
+ ],
+ "commonPitfalls": [
+  "花瓣或雪点洒得密密麻麻像暴风雪，淹没了和纸呼吸感；改法是砍掉七成颗粒，保持稀疏轻盈。",
+  "强迫症般把元素排成左右对称且把标题压在正中，失去和风不对称美；改法是移到斜角留出大片偏置空白。",
+  "用大面积高饱和亮粉色铺满屏幕，显得腻味廉价；改法是压回低饱和淡绯色并让米色和纸占主导。",
+  "塞入五六种不相干的道具显得杂乱；改法是每屏只留一两样最能代表季节的静物。"
+ ],
+ "coreTraits": [
+  {
+   "label": "短纤维和纸底",
+   "text": "米暖纸面清晰可见零散短纤维肌理，局部可点缀极少细碎金箔。"
+  },
+  {
+   "label": "不对称大留白",
+   "text": "少数元素偏置斜角互相平衡，画面中大片区域保持干净空白。"
+  },
+  {
+   "label": "低饱和淡雅色",
+   "text": "以淡绯、灰绿、墨蓝、墨褐为主，主色克制不超过四种。"
+  },
+  {
+   "label": "稀疏缓慢飘落",
+   "text": "花瓣、雪点或细水纹以缓慢柔和的速度轻动，配靠边竖排衬线字。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S054"
+}

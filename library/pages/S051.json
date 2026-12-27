@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S051",
+ "definition": "在带柔和釉面光泽的冷白瓷器器形内，仅用深浅两到三档钴蓝绘制缠枝花卉、山水或云纹，全部纹样严格约束在器物轮廓遮罩之内，常伴随由下往上生长闭合的动画。",
+ "fitLimit": "不适合冒充真实馆藏文物的学术鉴定展示，也不适合追求五彩斑斓活泼气氛的儿童题材，因为单色钴蓝与冷白釉面天然克制清雅，且只能承载有限的色彩编码。",
+ "whyItWorks": "只用蓝白两色却靠深浅分水画出丰富层次，素白底瓷先建立清晰器形，再让对称纹样从底部生长至肩口闭合，观众能直观获得“一件器物被绘成”的工艺愉悦与秩序感。",
+ "generalPromptZh": "一件置于干净冷白或深木台面背景上的【青花瓷器形】，素白光滑的瓷釉表面带柔和两侧暗部渐变与轻微高光光泽。仅用深浅两到三档【钴蓝青花色】在瓷面绘出【对称或环绕纹样】（如缠枝花卉、山水松石、如意云纹），器口与圈足处配几条平行弦纹。所有蓝色花纹均严格限定在瓷器轮廓边缘之内，器物下方带柔和浅影。不要花纹溢出器形边界、不要混入红黄紫等其他彩色、不要把瓶盘画成毫无明暗的平面剪影。",
+ "generalMotionZh": "以 4.0 秒纹样生长为例：0.0–0.5 秒冷白素瓷静立画面中央，底部刚点出两粒钴蓝花芽；0.5–1.2 秒左右镜像的蓝色藤蔓对称向上蜿蜒攀爬至器腹，叶片按路径进度依次冒出；1.1–2.0 秒中央主花边旋转边舒展绽放；2.0–2.4 秒藤蔓抵肩，口沿与底足的水平弦纹同时环绕闭合；2.4–3.5 秒定格欣赏完整器物；3.5–4.0 秒纹样轻柔退回素瓷状态。",
+ "generalPromptEn": "A [PORCELAIN_VESSEL_SHAPE] resting against a clean cool-white or dark wood backdrop, featuring a smooth white glazed ceramic body with subtle soft lateral shading and gentle specular sheen. Paint [DECORATIVE_BLUE_PATTERN] exclusively within the vessel's silhouette using two to three tonal shades of [COBALT_BLUE_TONE], framed by fine parallel ring bands around the rim and foot. Confine every stroke strictly inside the ceramic mask with a soft contact shadow beneath. No patterns bleeding outside the vessel edge, no purple tints or extra non-blue colors, and no flat unshaded silhouette.",
+ "fitTasks": [
+  "瓷器、茶文化与传统工艺品宣传片",
+  "东方美学礼品包装与新品揭示镜头",
+  "文博文旅与地方非遗主题短片",
+  "雅致品牌标识或章回标题的过渡页"
+ ],
+ "howToMake": [
+  "先建好冷白干净底（如 #EEF3F8）与居中器形，用横向渐变（两侧浅灰蓝、中间纯白）做出柔和的圆柱釉面立体光泽。",
+  "将所有青花纹样放进严格贴合器形的遮罩容器里，杜绝任何一条藤蔓或花瓣超出瓷器边缘。",
+  "严格控制颜色仅用白瓷底与 2–3 档钴蓝（如深蓝 #1F4EA8 与浅分水蓝 #5F8AD8），模仿青花浓淡分水。",
+  "沿器口、肩部和圈足画上几道细弦纹锁住构图，主纹样尽量采用左右镜像或环绕对称排布。",
+  "动画按“素瓶亮相—藤蔓上爬—主花旋开—弦纹收口—停留赏玩”编排，画满后至少停 1 秒。"
+ ],
+ "commonPitfalls": [
+  "纹样线条直接画歪溢出瓶身边缘，穿帮感极重；改法是把所有纹样严格裁剪在器形遮罩内。",
+  "蓝色调偏紫或顺手加入了绿叶红花，失去青花神韵；改法是收拢为纯正钴蓝的深浅两三档。",
+  "纹样整张图片突然淡入，像后贴的贴纸；改法是沿路径从底部向上生长并让花朵旋开。",
+  "瓶身没有左右明暗渐变，看起来像一块平板白剪纸；改法是补充柔和圆柱受光渐变与底影。"
+ ],
+ "coreTraits": [
+  {
+   "label": "纯净蓝白两色",
+   "text": "全画只用冷白瓷面与深浅两三档钴蓝，不含其他杂色或偏紫调色。"
+  },
+  {
+   "label": "纹样锁在器内",
+   "text": "所有山水、云纹与缠枝花卉均严格贴合瓷器轮廓遮罩，绝不越界。"
+  },
+  {
+   "label": "由底向上生长",
+   "text": "动态时素瓷先立，藤蔓对称攀升、主花旋开，弦纹绕口收拢闭合。"
+  },
+  {
+   "label": "釉面柔和立体",
+   "text": "器物两侧微暗、中央高光顺滑，配合浅影表现出温润光滑的瓷釉感。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S051"
+}

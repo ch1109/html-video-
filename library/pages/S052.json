@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S052",
+ "definition": "深褐底面上先合拢或摊开左右两根实体木轴，再让米黄画心在卷轴边界内横向匀速展开滚动，沿途山川、村镇、桥梁与行人连续不断，无需切镜便串起时间与空间。",
+ "fitLimit": "不适合展示彼此没有先后顺序的并列卖点清单，也不适合需要单主体极大特写的竖屏画面，因为长卷横长构图会把有效画心高度压缩在一条横带内。",
+ "whyItWorks": "“先展开卷轴、再浏览画心”符合人类看画与翻书的真实经验，木轴边框持续锚定阅读视窗；景物不切镜地连续左移，自然把抽象的时间历程转化为沿途依次经过的空间风景。",
+ "generalPromptZh": "在【背景桌面底色】（推荐深褐木桌）上横向展开一幅传统书画长卷：左右两侧立着两根带深褐轴头的浅木色实体卷轴，米黄色旧纸画心上下各嵌一条褐色锦边装饰。画心内部严格裁切在两根卷轴边界之间，沿下三分之一水平线连续描绘【依次排列的多个场景要素】（如远近灰绿山峦、屋舍、拱桥、林木与行进的小人物），采用传统温润设色与柔和笔触。不要画心超出卷轴边界、不要场景断层硬切、不要过艳荧光色彩或现代边框。",
+ "generalMotionZh": "以 4.5 秒展卷游览为例：0.0–0.2 秒合拢的卷轴静立深色背景中央；0.2–1.3 秒左右两根木轴缓入缓出地向两侧反向拉开至画面左右边距，露出米黄画心与锦边；0.9–4.1 秒画心景物按远山略慢、近景略快的连续层次匀速向左滚动约半个画面宽，行人伴随微小步行摆动；4.1–4.5 秒整幅画面柔和渐暗收尾。",
+ "generalPromptEn": "A traditional horizontal handscroll painting partially or fully unrolled across a [BACKGROUND_SURFACE] (classically dark walnut brown). Frame the scroll with two solid light-wood cylindrical rollers capped with dark brown finials on the left and right edges, enclosing an aged cream-paper canvas bordered top and bottom by warm brown brocade trim. Strictly clip the continuous panoramic artwork inside the roller frame, portraying [SEQUENTIAL_SCENERY_ELEMENTS] arranged seamlessly along the lower third in muted traditional washes of sage green, warm ochre, and brown. No painted elements leaking past the scroll frame, no abrupt scene cuts, no neon colors, and no modern UI borders.",
+ "fitTasks": [
+  "城市历史、古城运河与家族沿革短片",
+  "企业发展历程与项目里程碑时间轴",
+  "博物馆长卷数字导览与文化科普",
+  "多站式旅行路线与分段故事开场"
+ ],
+ "howToMake": [
+  "先铺稳深褐桌面底（#4B3A2A），居中绘制一对带深褐轴头（#5A2F1C）的浅木色竖向卷轴，占画幅高度约 78%。",
+  "为画心设置严密的裁切遮罩，内铺暖米黄旧纸底（#EAD9B0），上下各留窄褐色锦边（#8A6A3A）。",
+  "把 3–6 个场景按时间先后首尾相接地画成一整条长宽画幅，共用一条地平线与统一的灰绿/赭褐设色。",
+  "远山与近景街镇分两层叠加，保持画面下方三分之一排布建筑与人物，上方留出素纸天际。",
+  "动画务必先完成约 1 秒的双轴外扩揭示，再让画心匀速横移，每段重点景物至少留在可视区 1 秒以上。"
+ ],
+ "commonPitfalls": [
+  "两根卷轴动都没动，画心就已经整张铺满屏幕，失去“展卷”仪式感；改法是强制先合拢再由两轴向外拉开。",
+  "各段场景像是拼凑的不同图片硬切过去，地平线和配色断裂；改法是统一背景纸色与连续地平线。",
+  "横移速度飙得飞快，观众刚看清房子就滑走；改法是降速保证每段场景有超过 1 秒辨认时间。",
+  "画心里的山峰或屋顶越界盖在了木轴上面，遮挡穿帮；改法是用裁切区域把所有画心元素锁在卷轴内侧。"
+ ],
+ "coreTraits": [
+  {
+   "label": "双实体木轴框",
+   "text": "左右两侧始终保留立体的浅木色卷轴与深褐轴头，界定清晰的长画窗口。"
+  },
+  {
+   "label": "先展开后滚动",
+   "text": "动作严格遵循两轴向两侧拉开露出画心，再启动景物横向匀速游览。"
+  },
+  {
+   "label": "无缝长卷不断",
+   "text": "不同时间或地点的场景顺着同一水平线连续衔接，全程不切镜头。"
+  },
+  {
+   "label": "旧纸锦边设色",
+   "text": "米黄旧纸搭配褐色上下锦边与低饱和灰绿赭棕，整体古朴连贯。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S052"
+}

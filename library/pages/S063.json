@@ -1,6 +1,49 @@
 {
  "v": 1,
  "id": "S063",
+ "definition": "镜头在深浅渐变的三维空间里持续向前穿行，大量分层散落的卡片与几何元素沿纵深轴由远及近加速放大向四周掠过；只有落在固定清晰焦平面的一段锐利清楚，过远与过近均自然虚化。",
+ "fitLimit": "不适合需要观众逐条细读的长文字内容，也不适合长时间连续播放给容易眩晕的受众，因为持续前推和近景虚化掠过会快速消耗视觉注意力。",
+ "whyItWorks": "“近大远小、近快远慢”叠加真实的“远虚、中实、近大虚”焦平面景深，几条空间线索完全一致，即便只是简单的平面卡片，观众也能立刻感受到穿梭在真实纵深空间里的速度与层次。",
+ "generalPromptZh": "深邃纵深穿梭 3D 空间背景，采用从【顶部深色调】过渡到【底部暖亮色调】的竖向平滑渐变（经典为深蓝到紫再到暖橙）。空间内沿前后多层纵深轴均匀散落着十余个【穿梭卡片或几何元素】，各带轻微随机倾角从中心远端向四周扩散。严格呈现光学景深层次：极远处元素较小且轻微模糊，中景焦平面上的元素边缘锐利清晰，逼近镜头的前景元素显著放大并产生大幅度柔和虚化掠向画边。不要所有层级一样清晰、不要单纯平面整体缩放、不要元素边缘生硬闪现。",
+ "generalMotionZh": "以 4.0 秒匀速循环穿梭为例：0.0–2.0 秒固定焦距镜头持续沿纵深轴向前匀速推进一半路程，约一半的卡片与几何体从远处模糊渐大变清，穿过最锐利的中景清晰区后迅速放大并大幅虚化掠过画面四周出画；2.0–4.0 秒走完全程，远处新元素持续淡入补位，排列刚好无缝接回起始帧。",
+ "generalPromptEn": "Dynamic depth-of-field fly-through background transitioning vertically from [TOP_DEEP_COLOR] to [BOTTOM_WARM_COLOR] (classically deep navy through violet to warm peach-orange). Scatter over a dozen stylized [FLOATING_CARD_ELEMENTS] evenly across deep longitudinal layers, gently tilted and radiating outward from the center horizon. Apply convincing optical depth of field: distant elements appear small and softly blurred, midground elements crossing the fixed focal plane stay razor sharp and legible, and near-camera foreground elements scale up dramatically with heavy smooth bokeh blur as they sweep past the edges. No uniform all-sharp focus, no flat 2D global zoom, and no abrupt popping appearances.",
+ "fitTasks": [
+  "年度回顾、品牌大事件与照片墙穿梭",
+  "活动混剪与多条用户故事的快速串联",
+  "产品发布片的多素材过渡背景",
+  "演讲或纪录片开场的时空穿行镜头"
+ ],
+ "howToMake": [
+  "铺设深浅情绪强的竖向渐变底（如 #101A3A 经 #3B3F7A 到 #F0A07A），让卡片在暗顶亮底间自然跳出。",
+  "准备 3–4 类简洁元素（如圆角信息卡、圆形、文档卡、三角形）按 18 层左右深度均匀排布，横向范围略宽于画幅避免两侧空洞。",
+  "明确划定单一清晰焦平面（例如全程约 1/3 距离处），按偏离焦平面的距离计算高斯虚化，近端允许大面积强模糊。",
+  "按真实距离倒数控制缩放和向四周散开的位移速度，自然产生“远慢近快”的真实透视感。",
+  "在极远端和极近端加上透明度淡入淡出，避免物体突然冒出或闪断；需要读清的内容务必在焦平面放慢停留。"
+ ],
+ "commonPitfalls": [
+  "全场景每个元素从远到近都锐利清晰，画面平得像一堆贴纸飞来飞去；改法是强制加入前后景深虚化。",
+  "偷懒做成整张画布的二维放大动画，元素之间没有速度差；改法是让每个元素沿独立纵深轴按距离倒数缩放。",
+  "元素在远端或眼前毫无过渡地突然闪现消失；改法是给最远和最近端各留一段透明度淡入淡出区间。",
+  "穿梭速度太快，哪怕经过清晰区也看不清任何图片或字词；改法是放慢推进速度或单独在焦点处减速停留。"
+ ],
+ "coreTraits": [
+  {
+   "label": "远近加速透视",
+   "text": "物体沿纵深由中心向四周散开，越靠近镜头放得越大、掠过越快。"
+  },
+  {
+   "label": "固定清晰焦平面",
+   "text": "只有处在特定中景距离的元素锐利清晰，过远与过近均自然虚化。"
+  },
+  {
+   "label": "近景大虚掠边",
+   "text": "逼近镜头的前景元素大幅度虚化并从四周边缘滑出，强化穿梭临场感。"
+  },
+  {
+   "label": "连续循环补位",
+   "text": "旧卡片出画同时远端柔和淡入新卡片，整段飞行连贯无缝不中断。"
+  }
+ ],
  "camera": {
   "kind": "push",
   "note": "0.0–4.0秒全程在深蓝至暖橙渐变空间内持续前推穿梭，悬浮几何块与卡片由远景模糊放大转清后掠过两侧出画，全段保持匀速前移循环无停顿。",
