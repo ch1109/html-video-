@@ -1,12 +1,13 @@
 /** 风格库详情页真实点击检查。
- * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,atlas,see,compare,cuts,taste,touch,find,room,views,like] [--shots=目录]
+ * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4301 [--pid=PROJECT-E2E-xxx] [--allow-real-project] [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,atlas,see,compare,cuts,taste,touch,find,room,views,like] [--shots=目录]
  * 只在隔离工作区跑：会保存变体、改提示词、建任务单、导出一段视频。 */
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { findChromeExecutable } from "../tools/export_html_video.mjs";
 
 const arg = (k, d = "") => (process.argv.find((x) => x.startsWith(`--${k}=`)) || "").slice(k.length + 3) || d;
-const base = arg("base", "http://127.0.0.1:4199"), only = arg("only").split(",").filter(Boolean);
+const base = arg("base", "http://127.0.0.1:4301"), only = arg("only").split(",").filter(Boolean);
+const targetPid = arg("pid"), allowRealProject = process.argv.includes("--allow-real-project");
 if (/:4173/.test(base)) throw new Error("4173 是正在使用的工作台，请在隔离工作区跑");
 const browser = await puppeteer.launch({ executablePath: findChromeExecutable(), headless: true, args: ["--use-angle=metal", "--enable-gpu"] });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -716,7 +717,13 @@ const suites = {
     await p.tap(".lk-like-ask .btn-primary"); ok("什么都没选就提示", await p.until(() => document.querySelector(".lk-like .lk-msg").textContent));
     await p.tap('.lk-like-parts input[value="transition"]'); await p.tap(".lk-like-ask .btn-primary"); ok("列出能做出来的样片，自己排第一", await p.until(() => document.querySelectorAll(".lk-like-side li").length > 1 && document.querySelector(".lk-like-side input:checked").value === "E061"));
     await p.fill(".lk-like [name=own]", "雨停之前，先别急着走"); await p.tap(".lk-like-side form .btn"); await p.tap(".lk-like [data-k=use]"); await p.waitForSelector("#lk-pid");
-    const pid = await p.$eval("#lk-pid", (n) => [...n.options].map((x) => x.value).find(Boolean)); await p.select("#lk-pid", pid); ok("写入前先看会改什么", await p.until(() => document.querySelector(".lk-apply [data-a=go]")?.textContent === "应用" && !document.querySelector(".lk-apply [data-a=go]").disabled && document.querySelector("#lk-diff")?.textContent.includes("甩镜横扫")));
+    const opts = await p.$$eval("#lk-pid option", (n) => n.map((x) => x.value).filter(Boolean));
+    const pid = targetPid ? opts.find((v) => v === targetPid) : opts.find((v) => /^(PROJECT-E2E-|ZZ-PYTEST-)/.test(v)) || opts[0];
+    if (!pid) throw new Error(targetPid ? `找不到指定项目 ${targetPid}` : "没有可用于测试的项目，请先用 --pid=PROJECT-E2E-xxx 指定隔离测试项目");
+    if (!allowRealProject && !/^(PROJECT-E2E-|ZZ-PYTEST-|TEST-)/.test(pid)) {
+      throw new Error(`拒绝向真实生产项目 ${pid} 写入 E2E 脏数据；请使用隔离工作区、传入 --pid=PROJECT-E2E-xxx，或显式确认 --allow-real-project`);
+    }
+    await p.select("#lk-pid", pid); ok("写入前先看会改什么", await p.until(() => document.querySelector(".lk-apply [data-a=go]")?.textContent === "应用" && !document.querySelector(".lk-apply [data-a=go]").disabled && document.querySelector("#lk-diff")?.textContent.includes("甩镜横扫")));
     await p.tap(".lk-apply [data-a=go]"); ok("加进作品", await p.until(() => document.querySelector(".lk-state")?.textContent.includes("甩镜横扫"))); await p.tap(".lk-state [data-a=undo]"); ok("能撤销", await p.until(() => !document.querySelector(".lk-state")?.textContent.includes("甩镜横扫")));
     ok("全程没有连外站", !outside.length, outside[0]); ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
     const q = await open("#looks?id=N008", 1440, 900, "v2"); await q.until(() => document.querySelector("[data-act=like]")); await q.tap("[data-act=like]"); await q.waitForSelector(".lk-like-ask"); await q.tap('.lk-like-parts input[value="sound"]'); await q.tap(".lk-like-ask .btn-primary");

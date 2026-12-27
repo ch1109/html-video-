@@ -301,7 +301,12 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             return
         if method in ("GET", "HEAD") and path.startswith("/assets/"):
             rel = path[len("/assets/"):]
-            if rel == "editor/build/app.js":
+            # 历史原型页不再通过生产静态路由对外暴露
+            if rel == "prototypes" or rel.startswith("prototypes/"):
+                self._send_json(404, {"error": "原型页已从生产路由下线"})
+                return
+            # 仅在预构建产物缺失时兜底编译，避免 GET 请求产生写盘副作用
+            if rel == "editor/build/app.js" and not (self.ui_dir / "editor/build/app.js").is_file():
                 from tools.edit import build_ui
                 build_ui()
             if rel in ("three/three.core.js","three/three.module.js"):

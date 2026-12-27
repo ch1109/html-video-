@@ -1,5 +1,5 @@
 /** 我的研究室真实点击检查：收录、选段、领取、核对、借用到作品、撤销。
- * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,tries,odd,front,web,links,layout]
+ * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4301] [--shots=目录] [--only=main,files,image,states,use,tries,odd,front,web,links,layout]
  * 只在隔离工作区跑：会收录素材、新建测试作品。素材全部现场生成。 */
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -10,7 +10,7 @@ import puppeteer from "puppeteer-core";
 import { findChromeExecutable } from "../tools/export_html_video.mjs";
 
 const arg = (k, d = "") => (process.argv.find((x) => x.startsWith(`--${k}=`)) || "").slice(k.length + 3) || d;
-const base = arg("base", "http://127.0.0.1:4199"), root = arg("root"), shots = arg("shots"), only = arg("only").split(",").filter(Boolean);
+const base = arg("base", "http://127.0.0.1:4301"), root = arg("root"), shots = arg("shots"), only = arg("only").split(",").filter(Boolean);
 if (/:4173/.test(base)) throw new Error("4173 是正在使用的工作台，请在隔离工作区跑");
 if (!root || !existsSync(path.join(root, "tools/ops.py"))) throw new Error("要用 --root 指明隔离工作区");
 const here = path.dirname(fileURLToPath(import.meta.url)), wait = (ms) => new Promise((r) => setTimeout(r, ms));

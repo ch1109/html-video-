@@ -60,22 +60,27 @@ def table(root: Path) -> dict[str, dict[str, Any]]:
     return cat._cached(cat.folder(root) / "experience.csv", build, {})
 
 
-_BY_LIB_CACHE: dict[int, dict[str, dict[str, Any]]] = {}
+_BY_LIB_CACHE: dict[str, tuple[tuple[int, int], dict[str, dict[str, Any]]]] = {}
 
 
 def by_lib(root: Path) -> dict[str, dict[str, Any]]:
     """每个专业库跟着走的那一种。X03 全是特例，取最常见的看法。"""
+    csv_path = cat.folder(root) / "experience.csv"
+    if not csv_path.is_file():
+        return {}
+    st = csv_path.stat()
+    stamp = (st.st_mtime_ns, st.st_size)
+    cache_key = str(csv_path)
+    hit = _BY_LIB_CACHE.get(cache_key)
+    if hit and hit[0] == stamp:
+        return hit[1]
     rows = table(root)
-    cid = id(rows)
-    if cid in _BY_LIB_CACHE:
-        return _BY_LIB_CACHE[cid]
     out: dict[str, dict[str, Any]] = {}
     for code in dict.fromkeys(i[:3] for i in rows):
         mine = [r for i, r in rows.items() if i.startswith(code)]
         plain = next((r for r in mine if not r["own"]), None)
         out[code] = plain or {**mine[0], "type": Counter(r["type"] for r in mine).most_common(1)[0][0], "more": [], "any": True, "own": False}
-    _BY_LIB_CACHE.clear()
-    _BY_LIB_CACHE[cid] = out
+    _BY_LIB_CACHE[cache_key] = (stamp, out)
     return out
 
 

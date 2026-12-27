@@ -22,3 +22,6 @@ package = ["fonttools[woff]==4.69.1", "brotli==1.2.1", "zopfli==0.4.3"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q"
+markers = [
+  "slow: 重型渲染、浏览器导出、外部重工具或全库扫描慢测试",
+]

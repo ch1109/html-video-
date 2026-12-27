@@ -112,6 +112,7 @@ def repo_rmt():
     shutil.rmtree(d, ignore_errors=True)
 
 
+@pytest.mark.slow
 def test_remotion_three_scene_deterministic_and_not_blank(repo_rmt, tmp_path):
     """真实渲染（约 20 秒）：ThreeCanvas + 原生 postprocessing 手动合成 + 种子星点；still 两次逐字节一致且非空。"""
     from tools import _remotion
@@ -169,6 +170,7 @@ def _bright_centroid_x(path: Path) -> float:
     return sum(xs) / len(xs) if xs else float("nan")
 
 
+@pytest.mark.slow
 def test_remotion_theatre_keyframes_follow_frame(repo_rmt, tmp_path):
     """S8 Theatre.js 渲染实测（约 30 秒）：手写关键帧状态，sequence.position = frame/fps；
     同一帧两次逐字节一致，方块位置随帧移动且与线性插值吻合。"""

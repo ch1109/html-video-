@@ -121,6 +121,7 @@ def test_unanalyzed_dim_says_so_instead_of_reusing_the_whole_description(root):
 
 # ---------------------------------------------------------------- 全量内容
 
+@pytest.mark.slow
 def test_every_asset_is_analyzed_and_prompts_are_clean():
     g = an.gaps(ROOT)
     assert len(g["items"]) >= 369 and not [r["id"] for r in g["items"] if r["missing"]]

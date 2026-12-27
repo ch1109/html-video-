@@ -47,6 +47,7 @@ def test_list_and_describe():
     assert rc == 0 and d["level"] == "project" and d["long"] is True and "projectId" in d["params"]["required"]
 
 
+@pytest.mark.slow
 def test_chain_plan_to_render_matches_studio(clone):
     for op in ("project.plan", "project.assemble", "project.check", "project.render"):
         rc, out = call(op, {"projectId": clone})

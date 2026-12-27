@@ -81,6 +81,7 @@ def tmp_pid():
     shutil.rmtree(ROOT / "projects" / pid, ignore_errors=True)
 
 
+@pytest.mark.slow
 @pytest.mark.skipif(sys.platform != "darwin", reason="首版占位配音依赖 macOS say")
 def test_end_to_end_first_cut_via_mcp(tmp_pid):
     async def go():

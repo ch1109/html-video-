@@ -56,6 +56,7 @@ def test_cinema_selection(tmp_path,proj):
     assert new["shots"][0]["studio"]["prop"]=="folio"
 
 
+@pytest.mark.slow
 def test_offline_proof_and_export(tmp_path,proj):
     data=stage(proj)
     ctx=ops.Ctx(root=tmp_path)

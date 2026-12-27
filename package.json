@@ -5,6 +5,12 @@
   "engines": {
     "node": ">=22.19"
   },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p workbench/editor/tsconfig.json",
+    "build:editor": ".venv/bin/python -c 'from tools.edit import build_ui; build_ui()'",
+    "test:e2e:looks": "node tests/e2e_looks.mjs --base=http://127.0.0.1:4301",
+    "test:e2e:research": "node tests/e2e_research.mjs --base=http://127.0.0.1:4301"
+  },
   "devDependencies": {
     "@react-three/fiber": "9.8.2",
     "@remotion/bundler": "4.0.549",

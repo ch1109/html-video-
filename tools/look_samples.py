@@ -52,12 +52,19 @@ def manifest(root: Path, sample_id: str) -> dict[str, Any]:
 
 
 @functools.lru_cache(maxsize=64)
+def _data_url_cached(path_str: str, mtime_ns: int, size: int) -> str:
+    path = Path(path_str)
+    mime = "jpeg" if path.suffix == ".jpg" else path.suffix[1:]
+    return f"data:image/{mime};base64,{base64.b64encode(path.read_bytes()).decode()}"
+
+
 def data_url(rel: str, root: Path = ROOT) -> str:
     """样片自带的默认画面。样片页没有网络也没有同源身份，画布要读像素，只能写进页面里。"""
     path = (root / rel).resolve()
     if not path.is_relative_to((root / "library").resolve()) or path.suffix not in (".webp", ".jpg", ".png") or not path.is_file():
         raise LookError("INVALID_PARAM", f"找不到默认画面 {rel}", 500)
-    return f"data:image/{'jpeg' if path.suffix == '.jpg' else path.suffix[1:]};base64,{base64.b64encode(path.read_bytes()).decode()}"
+    st = path.stat()
+    return _data_url_cached(str(path), st.st_mtime_ns, st.st_size)
 
 
 def clean_params(m: dict[str, Any], raw: dict[str, Any] | None, root: Path = ROOT) -> dict[str, Any]:

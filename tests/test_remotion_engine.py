@@ -162,6 +162,7 @@ def test_compositions_output_parser():
     assert got == {"Main": ("30", "1080", "1920", "220"), "Other": ("25", "640", "360", "50")}
 
 
+@pytest.mark.slow
 @pytest.mark.skipif(not rm.TSC_BIN.exists() or not (ROOT / "node_modules/.bin/remotion").exists(), reason="未安装 Remotion 依赖")
 def test_real_pipeline_render(repo_project_dir):
     """真实端到端（约 15 秒）：两幕、220 帧、带配音；check 拦截类型错误；成片规格与登记正确。"""

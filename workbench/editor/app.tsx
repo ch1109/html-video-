@@ -853,6 +853,10 @@ function App({ initial }: { initial: Doc }) {
             label={range ? "循环区间" : c ? "选中的片段" : "整部作品"}
             span={range ? [range[0] / fps, range[1] / fps] : c ? [c.start / fps, (c.start + c.duration) / fps] : [0, t.duration / fps]}
             onOpen={() => player.current?.pause()}
+            onApplied={(payload) => {
+              const scope = range ? "循环区间" : c ? "选中的片段" : "整部作品";
+              notify(payload.label ? `已记录风格「${payload.label}」到${scope}（待重新渲染/交回 AI 应用）` : `已保存风格选择到${scope}`);
+            }}
           />
           <ShortcutHelp />
           <button onClick={() => show("历史")}>

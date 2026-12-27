@@ -278,6 +278,7 @@ def sample(out: Path, js: str = JS, aid: str = "E014", **more) -> None:
     deliver(out, 样片=[{"编号": sid, "演的是什么": "订单打开", "看完要明白": "还是同一张订单", "自查": {"横版没有字被切掉": "是，第 2 秒看的"}}])
 
 
+@pytest.mark.slow
 def test_sample_runs_offline_then_hangs_under_the_same_asset(env):
     root, work = env
     _, out = task(env, "sample", "E014")
@@ -293,6 +294,7 @@ def test_sample_runs_offline_then_hangs_under_the_same_asset(env):
     back(env, before)
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("js,more,say", [
     (JS.replace("root.style", "fetch('/x'); root.style"), {}, "没有运行"),
     (JS.replace("seg(t, 0, 2.5)", "Math.random()"), {}, "不稳定的写法"),
