@@ -1,6 +1,48 @@
 {
  "v": 1,
  "id": "S167",
+ "definition": "采用极简几何矢量色块与紧贴背后的高速下坡跟拍视角，借雪地滚转倾斜与远近树木飞掠传递清脆爽快的滑行速度感。",
+ "fitLimit": "需要保持严肃水平线稳定的建筑摄影或静态长文阅读页，倾斜地平线容易让人分心。",
+ "whyItWorks": "纯白高明度雪坡滤掉了多余细节，让亮橙主角和细小旗杆的相对位移成为唯一视觉信号，轻度地平线滚转直接触发身体平衡感知。",
+ "generalPromptZh": "极简扁平矢量高速滑行漫游场景，清爽天蓝晴空配纯白圆日与淡灰蓝三角形雪山远景，整片浅灰白雪坡占据下半画幅并随转弯微幅倾斜约 6 度，下方居中高对比暖橙色【滑行主角背影】，远方散落极简小三角松树与彩色旗门沿透视飞掠放大，右下角标清爽深色【速度数字】，干净明快。",
+ "generalPromptEn": "Minimalist flat-vector high-speed downhill gliding scene, crisp sky blue with a flat pale sun and soft blue-gray triangular snow-capped peaks, expansive pale off-white snow slope tilted gently about 6 degrees to convey carving momentum, high-contrast warm-orange [GLIDER_SUBJECT] anchored near bottom-center, sparse tiny geometric pines and colored slalom flags zooming outward in perspective, clean bold numeric readout displaying [SPEED_READOUT] in bottom-right corner.",
+ "fitTasks": [
+  "冰雪运动与户外速度主题",
+  "游戏操作手感与竞速指标演示",
+  "清爽活力的运动品牌片头",
+  "产品提速对比与极限冲刺转场"
+ ],
+ "howToMake": [
+  "天空用清亮天蓝 #58A4D9 配纯白扁平圆日，远山取低对比灰蓝三角剪影与雪顶。",
+  "雪地占画幅 55%–62%，使用柔和极浅灰白渐变 #EDF4F8 至 #FFFFFF，避免刺眼全白无层次。",
+  "主角居中偏下并保持相对稳定位置，服装取高对比暖橙 #F59E0B 配深藏青细节。",
+  "在远方地平线以下随机（确定性种子）撒布成对小三角旗门与松树，沿透视中心加速外扩。",
+  "配合 4–8° 柔和正弦地平线滚转与右下角简洁粗体时速读数，强调流畅高速。"
+ ],
+ "commonPitfalls": [
+  "地平线滚转角度过大（超过 15°）或频率太快，导致画面令人眩晕。",
+  "雪地全填纯白 #FFFFFF，让前景速度线和微弱坡度感完全消失。",
+  "主角衣服用浅蓝或白色，融入背景雪坡失去焦点。",
+  "旗门与松树过于密集，破坏极简清爽的几何构图。"
+ ],
+ "coreTraits": [
+  {
+   "label": "微倾地平动感",
+   "text": "天际雪山随压弯节奏轻度左右滚转倾斜，无需晃动即可体感转弯离心力。"
+  },
+  {
+   "label": "高对比极简人物",
+   "text": "亮橙滑雪者配深蓝裤与红雪板，在整片冷白蓝雪原上成为绝对锚点。"
+  },
+  {
+   "label": "远小近大纵深",
+   "text": "旗门与小三角松树从雪坡远端稀疏散开，沿透视放射飞速放大掠出。"
+  },
+  {
+   "label": "右下时速角标",
+   "text": "清爽深色等宽数字在纯白前景右下角跳动，直观量化当前速度。"
+  }
+ ],
  "camera": {
   "kind": "push",
   "note": "4.0秒示意视频：跟拍机位紧随橙衣滑雪者沿雪坡全程向前推进（0.0–4.0秒无停顿），松树与旗杆持续放大掠出底边；同时随压弯节奏左右滚转地平线（1.0秒左高右低、3.0秒右高左低）。",
@@ -10,6 +52,6 @@
   ]
  },
  "by": "ft-intake",
- "at": "2026-12-26T23:56:35",
+ "at": "2026-12-27T14:05:26",
  "sourceKey": "T06-2/S167"
 }

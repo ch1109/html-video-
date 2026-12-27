@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S205",
+ "definition": "将地理海拔拆解为逐层堆叠的哑光彩色地形等高薄片，切面展示纵深厚度并配合简洁垂直海拔标尺完成直观科普。",
+ "fitLimit": "追求照片级岩壁苔藓细节的旅游风光片，抽象阶梯切片会滤掉自然植被纹理。",
+ "whyItWorks": "三维连续地形在屏幕上容易失去绝对高度判断，切成 6–10 层等高实体薄片并配单侧标尺后，高程梯度瞬间变得可数可比。",
+ "generalPromptZh": "哑光三维等高线地形切片模型，纯净浅灰白素底，将【地形或统计对象】拆分为九层均匀厚度的平顶彩色阶梯薄片，自底向上呈深青蓝、翠绿、草黄、暖赭至米白顶点自然色阶，侧面带清晰柔和立体阴影，右侧外留空域配极简细线垂直标尺与【海拔或数值刻度】，教学科普模型风格。",
+ "generalPromptEn": "Matte 3D stepped topographic slice model on a clean pale off-white studio backdrop, representing [TERRAIN_OR_DATA_OBJECT] stacked from nine uniform-thickness flat-top contour layers, natural elevation palette progressing from deep teal-blue through sage green, warm sand yellow, and terracotta brown to an off-white peak, crisp vertical slab edges with soft shading, minimalist linear vertical scale ruler neatly aligned on the right margin showing [SCALE_VALUES], educational infographic aesthetic.",
+ "fitTasks": [
+  "地理地貌与海拔形成科普",
+  "城市规划与流域坡度讲解",
+  "登山路线与高差变化图示",
+  "数据集分层分布可视化"
+ ],
+ "howToMake": [
+  "底色选纯净浅灰白 #ECEFE9，突出彩色哑光分层模型，阴影柔和不刺眼。",
+  "将总高程均分为 7–10 层挤出薄片，每层厚度占模型总高 8%–11%。",
+  "色彩按经典地形色阶递进：深青蓝→翠绿→嫩黄绿→沙黄→暖褐→乳白顶点。",
+  "右侧留出约 15% 空间画 1–2px 深灰青垂直标尺，等距标出关键数值刻度与单位。",
+  "动态演绎时可先按 0.12s 错峰从下到上堆叠，再切换至平视剖面升起标尺。"
+ ],
+ "commonPitfalls": [
+  "切片层数过多（超过 16 层）显得繁琐密碎，失去简洁纸模节奏。",
+  "各层颜色明度跳跃无规律，违背从低到高的直觉色阶逻辑。",
+  "切片侧面与顶面受光无区分，导致叠层黏成一坨平面彩块。",
+  "标尺文字贴得过近或直接压在地形边缘，阅读互相干扰。"
+ ],
+ "coreTraits": [
+  {
+   "label": "层叠等高切片",
+   "text": "从深青蓝低洼到米白山顶按 9 层渐次叠加，轮廓起伏一清二楚。"
+  },
+  {
+   "label": "侧切剖面厚边",
+   "text": "每片薄板具有明显垂直厚度与暗侧阴影，呈现真实纸模立体感。"
+  },
+  {
+   "label": "色阶海拔映射",
+   "text": "蓝绿→草绿→米黄→赭褐→雪白的自然色带，不看图例也能读懂高低。"
+  },
+  {
+   "label": "外侧线性标尺",
+   "text": "右侧配简洁细竖线海拔标尺与整百米刻度，数据锚点清晰不压山体。"
+  }
+ ],
+ "sourceKey": "P-2b-2/S205",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:05:26"
+}

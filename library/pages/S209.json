@@ -1,6 +1,48 @@
 {
  "v": 1,
  "id": "S209",
+ "definition": "对准画面中心同心圆不断垂直推进缩放，借几何套嵌圆窗与右下同步跳变的比例尺，把宏观日常与微观结构连成一镜。",
+ "fitLimit": "没有层级包含关系的普通商品多角度展示，硬套圆形放大镜容易造成牵强感。",
+ "whyItWorks": "单纯放大很容易迷失“现在有多小”，把镜头死锁同心圆心并配上右下角真实比例尺，能用一镜到底的惊奇感说清跨量级结构。",
+ "generalPromptZh": "宏观至微观连续同心圆缩放科普画面，垂直俯视对称中心构图，暖褐统一色域背景上展开圆形白边放大视窗，内部清晰展现【微观几何或蜂窝纹理】，正中央嵌套下一级圆形入口，右下角深色圆角标签配白色线段比例尺标明【当前长度单位】，科学严谨易读，无多余文字噪音。",
+ "generalPromptEn": "Continuous macro-to-micro concentric zoom educational graphic, top-down symmetrical composition in a cohesive warm-umber tonal palette, crisp white-rimmed circular lens aperture revealing intricate [MICRO_CELL_PATTERN] with a nested smaller circle centered inside for the next scale jump, neat dark rounded badge at bottom-right containing a clean white scale bar labeled [SCALE_UNIT], precise scientific diagram aesthetic.",
+ "fitTasks": [
+  "材料科学与生物微观结构科普",
+  "食品工艺与纤维纹理揭秘",
+  "芯片制造与精密光学量级对比",
+  "宏观至微观叙事开篇钩子"
+ ],
+ "howToMake": [
+  "选定一个中心对称的【起始宏观圆形主体】，确保每一级微结构均从正中央圆孔长出。",
+  "全程统一主色域（如暖褐、深蓝或冷灰），减少跨层级切换时的视觉突兀。",
+  "每级放大采用先停 0.4–0.6s 供读清结构、再加速推进 0.8–1.0s 的停顿节奏。",
+  "圆孔边界加 3–5px 纯白细环作为明确视线收口，环外内容略作暗化或柔化处理。",
+  "右下角固定深半透圆角胶囊，放置等长白线刻度与随级跳变的清晰长度单位。"
+ ],
+ "commonPitfalls": [
+  "缩放中心偏移导致每层圆洞歪斜晃动，破坏连贯钻入感。",
+  "缺少右下角比例尺或单位标注不清，观众不知道放大了多少倍。",
+  "相邻两层色彩反差太剧烈，像突然硬切到了毫不相关的另一张图。",
+  "各层级停留时间过短（小于 0.3s），人眼还没看清纹理就已飞走。"
+ ],
+ "coreTraits": [
+  {
+   "label": "同心圆孔嵌套",
+   "text": "外层大圆边缘留出暗褐虚底，圆心再嵌套下一尺度微结构逐级过渡。"
+  },
+  {
+   "label": "连续蜂窝纹理",
+   "text": "微观层以规整重复六边形几何网点表达精密规律，质感直观可辨。"
+  },
+  {
+   "label": "动态比例尺",
+   "text": "右下深色胶囊内白线标尺同步切换厘米、毫米至微米，尺度感立即可信。"
+  },
+  {
+   "label": "暖褐统一色域",
+   "text": "从宏观物体到微观蜂窝全程保持同色系暖褐赭黄，跨级缩放不跳戏。"
+  }
+ ],
  "camera": {
   "kind": "zoom",
   "note": "4.0秒示意视频：垂直俯拍机位不动，连续三级变焦（0.0–0.46秒静止杯面5厘米；0.46–1.33秒推至气泡1毫米并短停至1.79秒；1.79–2.75秒推至蜂窝1微米并停至3.12秒；3.12–4.0秒拉回杯面）。",
@@ -10,6 +52,6 @@
   ]
  },
  "by": "ft-intake",
- "at": "2026-12-26T23:56:35",
+ "at": "2026-12-27T14:05:26",
  "sourceKey": "T06-2/S209"
 }

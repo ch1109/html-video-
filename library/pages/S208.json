@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S208",
+ "definition": "以干净正交轴测角度掀开屋顶与前墙、露出内部多格功能分区，并配合圆角气泡标签按工序依次点亮流程的示意图。",
+ "fitLimit": "强情绪真人故事或追求写实光影质感的品牌电影，简洁几何块会显得偏理性工具化。",
+ "whyItWorks": "掀开外壳让内部原本被遮挡的跨部门协作变成一张全局地图，用亮底色 + 浮标逐格点亮，把枯燥文字流程转化为空间动线。",
+ "generalPromptZh": "正交轴测剖面流程示意图，浅灰白纯净背景上放置切去屋顶与前墙的【多房间功能空间】模型，低饱和暖米墙面划分清晰方格区域，简洁纯色几何块代表工位与设备，按步骤高亮【当前激活房间】底色为柔和主题色并配白边彩色圆角文字气泡标出【节点名称】，整体干净理性易懂。",
+ "generalPromptEn": "Clean orthographic isometric cutaway workflow diagram on a soft pale gray-white background, roof and front walls lifted away to reveal [MULTI_ROOM_SPACE] divided into neat square zones, low-saturation warm cream walls with simple solid-color geometric blocks representing desks and equipment, highlighting [ACTIVE_ZONE] with soft pastel floor tints and crisp white-bordered rounded pill labels displaying [STEP_NAMES], uncluttered instructional infographic aesthetic.",
+ "fitTasks": [
+  "工厂或门店运作流程拆解",
+  "多部门协作链路可视化",
+  "建筑功能分区导览动画",
+  "系统模块数据流转演示"
+ ],
+ "howToMake": [
+  "固定正交等距视角（Iso 30°），墙高约为底边长 25%–35%，前侧两面墙半切或移除以便窥视。",
+  "底色选柔和浅冷灰 #E6ECEA，墙体用浅暖米白 #F3EAD9 并保持轻薄均匀受光。",
+  "内部分为 3–6 个清晰方格区域，家具均简化为纯色块体，未激活区统一低饱和。",
+  "当前步骤将对应地面高亮为单一主题色（如珊瑚红、雾蓝、草绿），上方弹出白边圆角胶囊标签。",
+  "按工序每隔 0.5–0.8s 依次点亮并保持之前已完成的柔和提示。"
+ ],
+ "commonPitfalls": [
+  "外墙遮挡过大，导致后排房间家具与操作台被挡住看不全。",
+  "所有房间同时高饱和闪烁，观众分不清流程从哪里开始往哪走。",
+  "胶囊标签文字过长或与屋顶边缘重叠，破坏干净轴测构图。",
+  "加入过于写实的木纹和噪点，喧宾夺主削弱流程可读性。"
+ ],
+ "coreTraits": [
+  {
+   "label": "正交掀顶剖构",
+   "text": "无透视畸变的 30° 轴测底座同时看清所有房间与墙体分隔关系。"
+  },
+  {
+   "label": "单格高亮聚焦",
+   "text": "当前讲解房间铺亮柔粉或天蓝色底面，其余未激活区域退回浅米灰。"
+  },
+  {
+   "label": "白边胶囊标签",
+   "text": "醒目彩色圆角胶囊配白描边悬浮房间正上方，流程节点一眼扫清。"
+  },
+  {
+   "label": "低饱和方块建模",
+   "text": "桌台与箱体全简化为无多余材质噪点的干净低多边形几何块。"
+  }
+ ],
+ "sourceKey": "P-2b-2/S208",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:05:26"
+}

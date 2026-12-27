@@ -1,6 +1,48 @@
 {
  "v": 1,
  "id": "S130",
+ "definition": "采用严格中轴一点透视与对称夹道构图，配合柔和浅粉雾感色板与连续前推运动，形成纵深绵延的通道视角。",
+ "fitLimit": "需要严肃压抑或复杂多信息图表展示的商务汇报，浅粉柔和隧道会分散文字阅读。",
+ "whyItWorks": "对称隧道天然引导视线直奔中心远方，搭配持续中轴前推能激发强烈的“进入新篇章”代入感，粉色柔雾更适合温暖抒情主题。",
+ "generalPromptZh": "一点透视对称通道插画，柔和春雾低饱和粉绿配色，笔直浅暖小路从底边对称收束至画心暖白光晕消失点，两侧成对排列【夹道景物或花树】向远方逐层缩小，前景大块半透明元素微虚擦边，空中斜飘稀疏粉白【飘落微粒】，扁平柔和治愈插画风格，适合中轴平稳前推镜头。",
+ "generalPromptEn": "Symmetrical one-point perspective tunnel illustration in soft pastel pink and spring green palette, straight pale warm path converging neatly toward a glowing off-white vanishing point at center frame, paired rows of [LINING_TREES_OR_ARCHES] receding symmetrically with oversized semi-transparent foreground clusters brushing the frame edges, sparse floating [DRIFTING_PETALS] drifting across the air, clean airy flat vector style tailored for a smooth forward push-in.",
+ "fitTasks": [
+  "春季新品发布与旅行开场",
+  "毕业回忆与时间穿梭段落",
+  "抒情音乐 MV 推进镜头",
+  "品牌愿景与通道式章节过渡"
+ ],
+ "howToMake": [
+  "将唯一消失点锁在画面水平正中、垂直 48%–52% 位置，左右对称布置至少 6 对立柱或树木。",
+  "道路由底边宽幅收窄至远端中心，两侧草坪或背景取低饱和粉绿 #B8D49E。",
+  "花冠或遮挡物使用半透明重叠圆层呈现柔和层次，前景最近一对透明度降为 35%–55% 擦边掠过。",
+  "在画面中心远方放置微亮暖白光晕（柔光圆斑），增强向光明前行的引导力。",
+  "配合 4.0s 全程中轴匀速前推（无急停急起）并撒落 15–30 片飘动花瓣。"
+ ],
+ "commonPitfalls": [
+  "消失点偏移或左右树排间距不对称，前推时镜头会显得歪斜发晕。",
+  "花瓣密度过高像下暴雪，遮挡道路透视与主体远方光晕。",
+  "粉色过艳发荧光，缺乏春雾般的通透清新感。",
+  "前景树干不透明且过于粗黑，前推掠过时造成刺眼闪烁。"
+ ],
+ "coreTraits": [
+  {
+   "label": "严格一点透视",
+   "text": "道路边线与树干顶梢严格汇向画心消失点，对称张力极强。"
+  },
+  {
+   "label": "浅粉绿低反差",
+   "text": "嫩粉花冠、浅暖道路与粉绿草坪全在高明度低饱和区间，轻盈柔和。"
+  },
+  {
+   "label": "分层半透花团",
+   "text": "前景大团半透明圆簇擦过镜头两侧，远景逐排收束形成空气纵深。"
+  },
+  {
+   "label": "斜飘落瓣节奏",
+   "text": "零星粉白椭圆形花瓣散布道路与空中，赋予静态通道轻柔动感。"
+  }
+ ],
  "camera": {
   "kind": "push",
   "note": "主看4.0秒示意视频：全程沿中轴平稳前推（0.0–4.0秒无停顿），两侧樱花树持续向画框外扩并掠过，花瓣飘落。另两张应用静图均为对称中轴低/平拍固定视角（骑行者背影、低贴水面木船），供构图参考。",
@@ -10,6 +52,6 @@
   ]
  },
  "by": "ft-intake",
- "at": "2026-12-26T23:56:35",
+ "at": "2026-12-27T14:05:26",
  "sourceKey": "T06-2/S130"
 }

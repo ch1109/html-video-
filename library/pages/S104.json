@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S104",
+ "definition": "冷蓝暮雪森林中嵌入一栋透出暖黄炉火与串灯的深木小屋，借大面积冷蓝与小块暖金的强烈色温对比营造冬夜安宁。",
+ "fitLimit": "强调明快清爽夏日感或冷峻工业科技展示的选题，厚重积雪与暖黄灯光带有强烈季节属性。",
+ "whyItWorks": "冷暗广阔的环境与小而亮的暖光庇护所构成经典心理锚点，视线会毫不犹豫地锁在暖窗内部，同时保持冬夜安静松弛。",
+ "generalPromptZh": "冬夜蓝调雪林写实场景，高大针叶松林覆盖厚雪统一呈冷蓝暮色，【建筑主体】安稳坐落右侧积雪中，门窗透出 2600K 暖琥珀灯光与柔和檐下串灯，暖光洒亮门前雪地并延伸出【引导路径或脚印】，空中多层景深斜落细雪与前景虚化大雪片，空气通透安静。",
+ "generalPromptEn": "Photorealistic blue-hour winter snow forest scene, towering snow-laden evergreen pines washed in cool indigo twilight, [BUILDING_SUBJECT] nestled on the right snowfield with warm 2600K amber light and delicate porch string lights spilling softly across the snow, subtle [LEADING_PATH_OR_FOOTPRINTS] guiding the eye to the entrance, multi-layered falling snowflakes with large soft bokeh flakes in the foreground, calm crisp winter atmosphere.",
+ "fitTasks": [
+  "冬季节日问候与品牌短片",
+  "治愈系故事与有声书背景",
+  "家居供暖与茶饮广告氛围",
+  "年终总结温暖收尾镜头"
+ ],
+ "howToMake": [
+  "环境光与阴影统一设为冷蓝灰 #2C4866 至 #4B6E92，色温偏冷 7500K–9500K。",
+  "主光源置于建筑窗户内部（色温 2400K–2800K），暖橙黄光通过玻璃柔和溢洒至门前积雪。",
+  "雪地前景制造浅脚印或压痕引导线，斜指向主体入口位置。",
+  "分三层撒落斜飘雪花：远景极小低对比、中景清晰圆点、前景大颗 6–12px 虚化散景雪片。",
+  "暗部雪林保留树干与积雪层次细节，避免天空与树影死黑一片。"
+ ],
+ "commonPitfalls": [
+  "整幅画面打光太亮，把雪夜拍成阴天雪景，失去暖窗庇护反差。",
+  "雪花大小一致且分布机械均匀，像贴了一层静态噪点网。",
+  "窗户暖光过曝成纯白死块，看不出室内微弱暖色家具或灯树轮廓。",
+  "暖光只停留在窗玻璃上，没有按距离衰减洒向门廊与雪面。"
+ ],
+ "coreTraits": [
+  {
+   "label": "冷蓝暖金反差",
+   "text": "背景雪林统一压在深冷蓝调，唯一暖金橙光集中于木屋门窗。"
+  },
+  {
+   "label": "前景景深飞雪",
+   "text": "大颗失焦虚化雪花贴近镜头飘落，叠加远景细密雪粒拉开层次。"
+  },
+  {
+   "label": "地面脚印引导",
+   "text": "一串微凹脚印从前景雪地弯向木屋门廊，自然带入视线焦点。"
+  },
+  {
+   "label": "屋檐暖光串灯",
+   "text": "细碎琥珀串灯勾勒木屋檐口并映亮门廊积雪，增强生活气息。"
+  }
+ ],
+ "sourceKey": "P-2b-2/S104",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:05:26"
+}

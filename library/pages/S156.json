@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S156",
+ "definition": "采用 45° 等距剖面视角切开两面墙与屋顶，在深暗静谧外景中展示铺满暖灯、绿植与日常物件的微缩治愈室内箱庭。",
+ "fitLimit": "强调真人面部情绪特写或高速追逐动作的叙事段，等距微缩拉远了人与镜头的心理距离。",
+ "whyItWorks": "剖面视角一次性交代了完整空间动线与物件关系，深暗背景衬托内部暖光箱庭，自带令人着迷的“窥探理想小屋”微缩魅力。",
+ "generalPromptZh": "温馨等距剖面三维微缩房间，35 度正交俯视角切开前两面墙与屋顶露出厚实截面，悬浮在纯净深蓝紫微星夜空中央，室内以原木、织物与垂吊绿植布置【功能空间】与【核心家具】，由多盏暖黄色台灯与吊灯洒出局部柔光，窗外透出微量冷蓝夜光，生活小物精致成簇，材质细腻温和。",
+ "generalPromptEn": "Cozy isometric cutaway 3D miniature room, crisp 35-degree orthographic diorama angle slicing open the front two walls and roof to show thick architectural cross-sections, floating centered against a clean deep indigo-violet starry night void, richly furnished [ROOM_TYPE] featuring [CORE_FURNITURE] in warm wood, soft textiles, and trailing houseplants, lit by multiple cozy 2700K lamps with faint cool blue night light entering the arched windows, tactile micro details.",
+ "fitTasks": [
+  "家居设计与室内软装方案展示",
+  "音乐白噪音与学习陪伴直播背景",
+  "产品生态与生活方式空间解读",
+  "游戏场景美术与功能分区演示"
+ ],
+ "howToMake": [
+  "机位采用标准等距正交（Iso 30°–35° 俯角）切开前侧两面墙与屋顶，露出整齐厚墙剖面。",
+  "背景保持深蓝紫夜色纯底（#1A182D 至 #26233E）并撒极淡微星，零杂物抢镜。",
+  "主色调定为原木棕、米白织物与自然绿植，墙面刷低饱和暖白灰。",
+  "房间内布置 3–4 盏暖黄局部点光源（2500K–2900K），窗外透入一丝冷蓝夜光形成冷暖微差。",
+  "家具与摆件按功能区成簇排列，保留 15%–25% 连续木地板避免拥挤。"
+ ],
+ "commonPitfalls": [
+  "使用大广角透视畸变而非正交等距，导致墙面与地板歪斜不像剖面模型盒。",
+  "屋顶或外墙厚度纸片般单薄，缺少立体箱庭的扎实剖面边沿。",
+  "内部照明均匀发白没有局部暖灯明暗起伏，看起来像干涩白模。",
+  "背景过于明亮杂乱，削弱了室内暖光浮在夜空中的聚焦效果。"
+ ],
+ "coreTraits": [
+  {
+   "label": "剖面箱庭透视",
+   "text": "斜 45° 正交等距切出地板厚度与双墙截面，像打开精细模型盒。"
+  },
+  {
+   "label": "深暗夜空托底",
+   "text": "外侧深紫蓝微星背景完全纯净，将所有视觉焦点聚拢回房间内部。"
+  },
+  {
+   "label": "多点暖灯布光",
+   "text": "床头灯、纸吊灯与落地灯多点散布 2600K 暖光，勾出层次明暗。"
+  },
+  {
+   "label": "高密度生活小物",
+   "text": "绿植、书架、木箱与唱片等小道具错落成组，充满居住烟火气。"
+  }
+ ],
+ "sourceKey": "P-2b-2/S156",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:05:26"
+}

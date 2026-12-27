@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S161",
+ "definition": "用清晰炭黑描边、两到三阶硬切平涂色块与局部网点天空构建的三渲二卡通画风，兼顾三维空间透视与手绘漫画清晰度。",
+ "fitLimit": "需要呈现逼真食材油光、真实皮肤毛孔或精密医学解剖细节的写实演示。",
+ "whyItWorks": "三渲二既能借助三维机位灵活运动，又用卡通描边和硬切色块滤掉写实噪点，在手机小屏和高速转场中拥有极佳辨识度。",
+ "generalPromptZh": "日式三渲二卡通赛璐璐画风，干净利落的炭黑轮廓描边，明暗仅分两到三阶硬切平涂色块无软渐变，亮暖色天空叠细腻半调圆点网纹理，描绘【主体人物或交通工具】置身【开阔户外场景】中，色彩清透阳光明快，前景细节精致、远景山峦块面简洁，漫画与动画质感兼备。",
+ "generalPromptEn": "Crisp cel-shaded toon-3D anime illustration style, clean uniform dark charcoal ink outlines, hard-edged two-to-three-step flat color shading with zero soft gradients, warm sunlit yellow sky textured with fine halftone dots, showing [SUBJECT] placed in [OUTDOOR_SCENE], vivid harmonious palette with simplified distant hills and crisp foreground linework, bright Japanese animated film look, no watermark.",
+ "fitTasks": [
+  "动画番剧风品牌宣传片",
+  "旅行与青春题材剧情短片",
+  "游戏角色展示与技能演绎",
+  "需要统一画风的系列知识IP"
+ ],
+ "howToMake": [
+  "着色器改用阶梯化漫反射（Toon Ramp），每件物体只留 2–3 个清晰明暗色块阶梯。",
+  "全局开启背面法线扩边或屏幕空间描边，线宽控制在 1.5–3px、颜色取深棕黑或炭蓝黑。",
+  "高饱和亮色天空或背景局部叠 5%–10% 细密半调圆点网（Halftone Dots）增强纸媒漫画味。",
+  "山体、树叶与草地简化为大块面概括结构，仅在近景木纹与边角加少量手绘排线点缀。",
+  "确保人物与背景色相拉开足够距离，主视觉色保持清晰干净。"
+ ],
+ "commonPitfalls": [
+  "轮廓线粗细忽大忽小或出现断裂锯齿，破坏手绘线稿的整洁感。",
+  "阴影过渡过度柔和渐变，变得像廉价普通塑料 3D 而非三渲二。",
+  "背景细节描边比主角还密集粗黑，导致人物融进场景看不清。",
+  "亮暗色阶对比不足（亮度差小于 20%），画面发灰扁平缺乏阳光感。"
+ ],
+ "coreTraits": [
+  {
+   "label": "硬边赛璐璐阴影",
+   "text": "人物与景物只分亮部、主色、暗部两至三阶硬切，绝无软渐变泥感。"
+  },
+  {
+   "label": "一致炭黑轮廓线",
+   "text": "建筑、人物与铁轨边缘均有干净利落的暗黑描边，轮廓一秒分离。"
+  },
+  {
+   "label": "网点渐变天空",
+   "text": "亮黄晴空叠以细密半调网点纹理，强化日式复古漫画印刷特征。"
+  },
+  {
+   "label": "干净补色冷暖",
+   "text": "暖黄天空、青绿山峦与灰褐木构彼此高区分，远近层次分明。"
+  }
+ ],
+ "sourceKey": "P-2b-2/S161",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:05:26"
+}

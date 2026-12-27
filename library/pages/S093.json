@@ -1,6 +1,48 @@
 {
  "v": 1,
  "id": "S093",
+ "definition": "依托大面积明亮背景并大幅抽弱前景主体补光，将人物或物体压黑为锐利纯剪影，靠肢体轮廓与环境光边传递克制情绪。",
+ "fitLimit": "需要看清表情细节、产品表面纹路或教学操作步骤的镜头，剪影会丢失正面信息。",
+ "whyItWorks": "抽掉五官和繁琐纹理迫使观众关注姿态与空间距离，高明暗反差带来极强的留白感与想象余地，且对实拍布光成本极其友好。",
+ "generalPromptZh": "极简室内逆光剪影纪实摄影，大面积高亮落地窗透出【室外背景氛围】，粗黑垂直窗棂将画面分割为克制几何比例，室内补光彻底抽弱，【主体人物或物体】置于右侧亮窗前呈现纯黑锐利侧影，仅在朝光边缘留出极细微灰亮轮廓，动作线条清楚独立，地面隐约映出微弱暗倒影，构图干净克制。",
+ "generalPromptEn": "Minimalist indoor backlit silhouette documentary photograph, expansive bright floor-to-ceiling windows framing [OUTSIDE_BACKDROP], bold black vertical window mullions dividing the frame cleanly, interior fill light fully removed so [SUBJECT] stands in sharp pure-dark side profile inside the right window bay with only a razor-thin cool rim highlight along the sunlit edge, clear pose separation against the bright glass, subtle floor reflection, restrained poetic framing.",
+ "fitTasks": [
+  "访谈纪实匿名人物剪影",
+  "悬疑、反思与情绪留白段落",
+  "人物登场预告与品牌态度海报",
+  "窗边逆光极简人文摄影"
+ ],
+ "howToMake": [
+  "将人物或主体安置在明亮落地窗、天幕或灯箱前 0.5–1.5m，背景曝光比主体高 4–6 档。",
+  "彻底关闭或移走室内正面补光灯，用黑旗遮挡墙面反射，压实主体暗部至黑灰区间（RGB 8–22）。",
+  "让主体呈正侧面或 3/4 侧面姿态并拉开手臂与躯干空隙，防止轮廓粘成一块黑团。",
+  "按前景背景亮度比锁定相机曝光，确保亮窗保留微弱树林或云层细节不过曝死白。",
+  "后期仅轻拉对比度与微抬黑位，保持边缘干净无噪点溢光。"
+ ],
+ "commonPitfalls": [
+  "人物正面朝镜头且双臂紧贴身体，剪影变成认不清动作的黑柱子。",
+  "室内仍有明显漏光反射，暗部发灰发脏失去锐利剪影力度。",
+  "背景过曝惨白且边缘溢出紫边光晕，破坏轮廓清晰度。",
+  "主体正处于粗黑窗柱中央重合，剪影与建筑结构粘连看不清。"
+ ],
+ "coreTraits": [
+  {
+   "label": "强逆光亮背景",
+   "text": "整面落地窗透出均匀高亮灰白阴天光，把空间切成极简明暗两极。"
+  },
+  {
+   "label": "纯黑锐利剪影",
+   "text": "主体正面几乎不留肤色与衣物细节，靠侧脸、抬手与站姿说话。"
+  },
+  {
+   "label": "细微边缘轮廓光",
+   "text": "手肘、衣襟与鼻梁朝窗一侧勾出极细灰亮边，轮廓立体不糊。"
+  },
+  {
+   "label": "几何竖框分割",
+   "text": "黑色窗棂把画面切割出不等宽三联节奏，人物稳停右格黄金位。"
+  }
+ ],
  "gradeNotes": {
   "summary": "落地窗、窗外阴天树林与扶窗人物机位完全不变，仅抽弱室内补光使人物与室内墙面压黑成锐利剪影，凸显身形轮廓。",
   "checks": [
@@ -25,5 +67,6 @@
   ]
  },
  "by": "content-builder",
- "at": "2026-12-27T08:12:37"
+ "at": "2026-12-27T14:05:26",
+ "sourceKey": "P-2b-2/S093"
 }

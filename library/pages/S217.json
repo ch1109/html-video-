@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S217",
+ "definition": "模拟孔版印刷双色半透明叠印效果，以荧光粉与孔雀青两版在纸纹底上错位套色，交叠处自然正片叠底出深紫暗调。",
+ "fitLimit": "要求精准还原产品真实肤色与金属反光的电商实拍广告，双色油墨会彻底改变原物色彩。",
+ "whyItWorks": "双专色叠印自带强烈的印刷复古温度，极简配色让图形轮廓格外清晰，第三种深紫色免费来自物理叠墨而非额外用色。",
+ "generalPromptZh": "孔版印刷 risograph 双专色套印插画，粗糙米白纸张纹理底，严格限定荧光粉与深孔雀青双色油墨正片叠底混合，重叠处自然呈现深紫色，描绘【主体建筑或物件】与【几何背景纹样】，保留 2 至 4 像素轻微手工套准错位与颗粒油墨露白质感，平面简洁线条明快。",
+ "generalPromptEn": "Two-color risograph overprint illustration on rough cream cotton paper grain background, strictly using fluorescent pink and deep teal soy inks with multiply blending that naturally creates rich purple overlaps, illustrating [MAIN_SUBJECT] over [GEOMETRIC_PATTERN], slight 2-to-4-pixel deliberate misregistration between ink layers, grainy ink texture letting warm paper peek through, clean bold graphic shapes, no watermark.",
+ "fitTasks": [
+  "独立文化活动与展览海报",
+  "设计方法与印刷工艺科普",
+  "创意播客封面与片头动画",
+  "手工感杂志插图"
+ ],
+ "howToMake": [
+  "底色选微暖粗糙棉纸 #F3EFE2，全图叠加 6%–12% 细颗粒噪点与微弱油墨斑驳。",
+  "只设两个专色图层：亮荧光粉 #E84B8A 与深孔雀青 #14505E，混合模式设为正片叠底（Multiply）。",
+  "把两版图层相互偏移 2–5px 模拟人工套色微差，重叠处自然产生深梅紫 #4B1D4A。",
+  "主体用等距线条与大面积平涂色块表达，避免超过 3 级复杂渐变。",
+  "动效入场可让两版分别从左右滑向中央，在套准点微差处停稳。"
+ ],
+ "commonPitfalls": [
+  "使用过多油墨颜色（4 色以上）导致叠色浑浊发黑。",
+  "忘记开启正片叠底混合，两色直接遮盖而没有叠出第三色。",
+  "边缘过于锐利光滑无纸纹噪点，看起来像普通矢量扁平图。",
+  "套色错位过大（超过 15px），造成视觉重影发晕难以辨识主体。"
+ ],
+ "coreTraits": [
+  {
+   "label": "限色叠印混紫",
+   "text": "只用高纯荧光粉与深孔雀青两版油墨，重叠区自动混合成浓紫。"
+  },
+  {
+   "label": "粗纸颗粒露底",
+   "text": "米白粗糙纸面透过网点颗粒显露出来，边缘带手工油墨肌理。"
+  },
+  {
+   "label": "轻微套准错位",
+   "text": "粉版与青版故意保留 2–4px 微错位，一眼看出双版印刷特征。"
+  },
+  {
+   "label": "粗线条图形化",
+   "text": "海浪、建筑与光束全用简洁几何轮廓与等距弧线归纳，少碎细节。"
+  }
+ ],
+ "sourceKey": "P-2b-2/S217",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:05:26"
+}

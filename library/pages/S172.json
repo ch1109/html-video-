@@ -1,6 +1,48 @@
 {
  "v": 1,
  "id": "S172",
+ "definition": "在深紫黑夜色城市天际线上叠加霓虹品红、青蓝光边与横向细速度线，以侧视横移跟拍呈现疾速跃迁的都市节奏。",
+ "fitLimit": "柔和温暖的亲子故事或主打纸面素净阅读的科普长图，高对比霓虹容易显得喧闹。",
+ "whyItWorks": "深色低噪建筑剪影充当天然画布，极少面积的霓虹描边就能拉满夜间都市张力，侧视横移配合水平速度线让奔跑动势一目了然。",
+ "generalPromptZh": "深色赛博都市横版跑酷矢量场景，深夜紫黑天空与三层剪影高楼构成强视差背景，屋檐边缘亮起纤细品红霓虹灯带，楼体稀疏点缀【城市招牌或窗灯色调】，【主角剪影或骑行者】稳居画面左侧三分之一处跨跃屋顶，身后拖带亮色飘带与微弱青色残影，空中飞掠细长半透明水平速度线，利落酷飒夜间动势。",
+ "generalPromptEn": "Dark cyberpunk rooftop parkour side-scrolling vector scene, deep indigo-black night sky behind three parallax layers of silhouetted city skyscrapers, crisp neon magenta rim lines along foreground rooftop edges with sparse glowing [WINDOW_AND_SIGN_ACCENTS], luminous [RUNNER_SUBJECT] anchored at the left rule-of-thirds leaping across gaps with a trailing scarf and subtle cyan motion ghost, delicate translucent horizontal speed streaks slicing the air.",
+ "fitTasks": [
+  "电子科技与夜跑运动品牌宣传",
+  "游戏横版跑酷概念与片头演绎",
+  "潮流音乐视觉与节奏卡点背景",
+  "城市夜生活主题快切转场"
+ ],
+ "howToMake": [
+  "夜空与建筑底层统一压在深靛紫黑 #0B061E 至 #1A1038，只保留微弱冷暖明暗层。",
+  "分三层剪影楼群（远/中/近），水平横移速度按 1 : 2 : 3.5 比例拉开视差。",
+  "屋檐顶边刷 2–3px 亮品红 #FF2E93 或青蓝 #00F0FF 发光线，窗格稀疏点缀暖黄与亮青小方块。",
+  "主角保持在画面左三分之一处水平稳住，搭配亮色飘带与 2–3 帧淡青半透运动残影。",
+  "空中横向布置 6–12 条低透明度 1px 青白速度线持续掠过。"
+ ],
+ "commonPitfalls": [
+  "霓虹发光色铺满大面积墙面，画面过曝杂乱看不清楼层轮廓。",
+  "三层楼群速度相同没有视差差值，丢失横向穿越的空间感。",
+  "人物放在绝对正中或太靠近边缘，削弱前方跑道延伸的呼吸余量。",
+  "窗灯排列过于密集整齐像棋盘格，显得生硬机械。"
+ ],
+ "coreTraits": [
+  {
+   "label": "深暗荧光强反差",
+   "text": "深夜紫黑楼体衬托高纯品红与青蓝霓虹边缘，少量暖黄方窗点缀节奏。"
+  },
+  {
+   "label": "视差横移楼群",
+   "text": "近景屋檐快掠、中景招牌跟进、远景高楼慢滑，形成清晰速度层次。"
+  },
+  {
+   "label": "水平发光速度线",
+   "text": "纤细半透明青白横线贯穿夜空，直观强化向左飞奔的瞬时冲力。"
+  },
+  {
+   "label": "发光锚点主角",
+   "text": "纯白或高亮剪影跑者稳居左侧三分之一，配飘带与残影一秒识别。"
+  }
+ ],
  "camera": {
   "kind": "truck",
   "note": "4.0秒示意视频：侧视横移跟拍机位全程向右平移（0.0–4.0秒），白衣跑者稳居左三分之一处跨跃霓虹屋顶；远景楼群与近景粉边屋檐及招牌持续向左飞掠（每0.25秒移30–34像素）。",
@@ -10,6 +52,6 @@
   ]
  },
  "by": "ft-intake",
- "at": "2026-12-26T23:56:35",
+ "at": "2026-12-27T14:05:26",
  "sourceKey": "T06-2/S172"
 }
