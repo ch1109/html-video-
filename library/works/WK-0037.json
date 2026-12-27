@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "id": "WK-0037",
+  "title": "【动态歌词排版】红黑（蔡文静版）|“阿妍，我们的第一年来了”",
+  "author": "姑凉该吃药了",
+  "say": "228 秒的红黑动态歌词排版作品，整片把画面严格锁死在纯黑、暗红与米白三种颜色内，利用错落缩放的书法/衬线歌词字块直接融进暗红花瓣剪影构图中。",
+  "take": "全片示范了“极端克制三色系+主歌词放大成视觉锚点”的威力：无需复杂动画背景，仅靠黑底、暗红剪影与米白/正红双色字号反差，就能撑满三分半钟的情绪张力。",
+  "limits": "1. 底图偏暗红花瓣暗调插画而非硬边木刻版画风，仅重点借鉴“严格锁三色（红/黑/米白）+ 动态歌词融入构图”；2. 发布于 2022-04-10，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（简介注明底图来源“江今月”）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1kY4y1i7mq/",
+      "why": ""
+    }
+  ],
+  "published": "2022-04-10",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 228,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1kY4y1i7mq/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 8571,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1kY4y1i7mq/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 105,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1kY4y1i7mq/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 165,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1kY4y1i7mq/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 30,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1kY4y1i7mq/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 13,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 10.0,
+      "to": 50.0,
+      "title": "红黑米白三色排歌词",
+      "see": "第 10 至 50 秒，全屏锁定纯黑背景、深暗红玫瑰剪影与米白/正红文字三种颜色，核心情绪词（如“蓝”“尽”）以放大粗字跃出，其余副句用小号米白字错落排在周围。",
+      "why": "砍掉所有多余色相只留红、黑、米白三色，歌词本身就能同时承担字幕和画面构图的双重作用。",
+      "how": "1. 在工程色板里硬锁 3 个颜色（暗黑底、单一高对比主色红、暖米白字）；2. 把每句里最抓耳的 1–2 个字放大 2–3 倍并换用主色红；3. 其余歌词保持小号米白并贴着主体留白排布。",
+      "refs": [
+        "N221"
+      ],
+      "dims": [
+        "color",
+        "type",
+        "layout"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 105.0,
+      "to": 145.0,
+      "title": "重音词斜排嵌进画面",
+      "see": "第 105 至 145 秒，画面继续维持暗红剪影与黑底，随副歌重音把“呼啸”“红”“执”等单字放大拉斜、叠加在红色笔触底纹上，与米白小字形成强对比。",
+      "why": "通过改变单字的倾角、字号和红白归属，即使底图几乎静止不动，也能跟着歌词节奏生出强烈起伏。",
+      "how": "1. 副歌段把关键词做轻微斜向排布或拆成上下错位；2. 在单字背后垫一道同色系干笔或色块衬底；3. 确保非重点歌词仍然保持低字重不抢戏。",
+      "refs": [
+        "N221"
+      ],
+      "dims": [
+        "type",
+        "color",
+        "rhythm"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/11",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

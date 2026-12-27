@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "id": "WK-0029",
+  "title": "用1000个卫星轨道画一只miku！",
+  "author": "中梓星音",
+  "say": "330 秒的傅里叶级数圆圈绘图作品，作者用自研卫星轨道（本轮圆周）系统一圈套一圈地旋转叠加，末端笔尖实时勾勒出初音未来角色轮廓，并在末尾用四宫格对比不同圆数量的精度变化。",
+  "take": "用“深青黑底发光细线+结尾白底四宫格定量对比”两种视觉状态完成科普闭环：前半段用旋转圆圈营造视觉奇观，结尾直接用 25、100、500、1000 个圆并排对照证明“圆越多、线条越准”。",
+  "limits": "1. 中段穿插工程代码与原理截图，纯圆圈绘图集中在开头与结尾；2. 发布于 2018-08-03，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "作者在简介中公开源码仓库 github.com/ruanluyu/FourierCircleDrawing",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Gs411372c/",
+      "why": ""
+    }
+  ],
+  "published": "2018-08-03",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 330,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Gs411372c/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 209437,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Gs411372c/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 10351,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Gs411372c/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 9141,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Gs411372c/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 896,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Gs411372c/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 1697,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 60.0,
+      "title": "旋转圆圈勾勒轮廓",
+      "see": "第 0 至 60 秒，深青绿色暗底上大圆边上紧接着小圆、层层嵌套旋转，最末端的发光笔尖沿着轨迹一笔一划画出人物头部与长发轮廓，圆环交错自带微弱发光。",
+      "why": "直接从空黑底开始画，观众第一秒就能看懂“圆套圆的末端在画画”，不需要先背数学公式。",
+      "how": "1. 使用深色纯底并给绘制轨迹与末端笔尖加轻微发光；2. 圆环轮廓用低透明度细线避免遮挡已画出的主线条；3. 从简单头部轮廓起笔再推进到复杂细节。",
+      "refs": [
+        "N229"
+      ],
+      "dims": [
+        "motion",
+        "material",
+        "color"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 280.0,
+      "to": 310.0,
+      "title": "圆数量四宫格精度比",
+      "see": "第 281 至 306 秒，画面切为纯白背景四宫格，四个角落分别标明“25个圆”“100个圆”“500个圆”“1000个圆”，并排同步绘制同一张人物轮廓：25 圆版仅剩粗略圆弧轮廓，1000 圆版已细腻贴合发丝与服饰边线。",
+      "why": "同一个轮廓并排改变圆的数量，不需要一句旁白，观众一眼就能明白“圆越多，图形越准”。",
+      "how": "1. 对比段改用干净白底与统一蓝色细线消除干扰；2. 用 2×2 四宫格固定同样尺寸、同样起笔进度；3. 仅改变圆数量参数并在每格旁标注简短数字。",
+      "refs": [
+        "N229"
+      ],
+      "dims": [
+        "layout",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/03",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

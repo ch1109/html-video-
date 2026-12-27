@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "id": "WK-0027",
+  "title": "【游戏开发秘籍】用算法让NPC集体“开窍”？Boids鸟群算法详解！",
+  "author": "Voidmatrix",
+  "say": "329 秒的游戏开发算法科普短片，用简洁的白色三角形箭头图解与绿色粒子群演示，讲清 Boids 鸟群模拟算法如何在没有中央指挥的情况下仅靠三条局部规则产生群体飞行效果。",
+  "take": "先用中心化集群做反例，再把画面切到纯黑底白字列出“分离、对齐、聚合”三条规则，接着用一对白色空心三角形逐条叠加受力箭头，最后直接放开绿色三角群在黑底自由聚散转向，抽象逻辑一眼就懂。",
+  "limits": "1. 属于横屏编程讲解视频，中段含代码窗口与卡通课堂背景切换，非纯视觉艺术短片；2. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（视频含代码演示片段）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XgM1zQEF5/",
+      "why": ""
+    }
+  ],
+  "published": "2025-06-14",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 329,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XgM1zQEF5/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 163589,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XgM1zQEF5/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 8204,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XgM1zQEF5/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 10778,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XgM1zQEF5/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 214,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XgM1zQEF5/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 760,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 160.0,
+      "to": 170.0,
+      "title": "三条规则极简清单",
+      "see": "第 160 至 165 秒，纯黑背景正中依次列出三行白字：“1. 分离规则：个体会自主移动避开拥挤”“2. 对齐规则：个体会朝着周围同伴的平均移动方向前进”“3. 聚合规则：个体会朝着周围同伴的平均位置移动”。",
+      "why": "演示前先用黑底白字把全部复杂行为压缩成三条短句，观众看后续动画时自带清晰的观察线索。",
+      "how": "1. 在模拟画面开始前切 3–5 秒纯黑字卡；2. 最多只列 3 条编号规则，每条不超过 20 字；3. 保持字号统一、左对齐居中排布，避免配图分散注意力。",
+      "refs": [
+        "N228"
+      ],
+      "dims": [
+        "narrative",
+        "type"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 190.0,
+      "to": 230.0,
+      "title": "三角箭头叠加受力",
+      "see": "第 190 至 225 秒，纯黑画布上先只放两个白色空心小三角形，随后逐步叠加横向双向箭头、向内聚合箭头和速度对齐箭头，每增加一条规则只亮出对应的方向线。",
+      "why": "一次只讲一对个体的局部受力关系，观众不需要同时盯几十只鸟就能理解每个个体为什么会转弯。",
+      "how": "1. 用极简白色三角形代表个体朝向；2. 规则拆成 3 个阶段，逐阶段叠加单色箭头与短字幕；3. 背景保持纯黑并隐藏代码或多余网格。",
+      "refs": [
+        "N228"
+      ],
+      "dims": [
+        "motion",
+        "layout",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 245.0,
+      "to": 260.0,
+      "title": "三角鸟群自由聚散",
+      "see": "第 245 至 255 秒，纯黑背景上数十个绿色小三角形各自朝飞行方向排列，无需中央领头者便形成局部聚集、同步转向与绕开障碍的群飞走势。",
+      "why": "前段的规则字卡和双个体受力图在这里立刻兑现成可见的群体涌现现象，前后闭环干脆。",
+      "how": "1. 在纯色暗底上运行高对比度单色（如亮绿或纯白）三角个体；2. 控制个体尺寸细小并拉出群落间的疏密空隙；3. 留足 5 秒以上连续运动不切镜，让观众看清转弯波纹的传递。",
+      "refs": [
+        "N228"
+      ],
+      "dims": [
+        "motion",
+        "rhythm"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/01",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

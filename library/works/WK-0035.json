@@ -1,0 +1,133 @@
+{
+  "v": 1,
+  "id": "WK-0035",
+  "title": "（设计师必看）2021 ui动效趋势合集",
+  "author": "整点设计",
+  "say": "421 秒的《2021 UI 动效趋势合集》，按编号大字卡将全片分成多个章节（微交互、AR/VR、数据可视化、3D、身份验证、语音交互等），展示大量干净背景上搭配动态小图标讲解产品功能的界面案例。",
+  "take": "全片用“统一蓝紫大字卡编号+单一干净场景界面演示”串联几十个小案例，尤其是语音交互章节中伴随状态跳动的小声波图标与卡片交互，是极佳的“大字卡分段+图标陪讲”参考。",
+  "limits": "1. 属于多案例汇编转载合集，画面底部偶有原合集文字角标；2. 发布于 2021-01-29，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（国外 UI 动效趋势汇编）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Qr4y1K7pJ/",
+      "why": ""
+    }
+  ],
+  "published": "2021-01-29",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 421,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Qr4y1K7pJ/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 948,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Qr4y1K7pJ/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 8,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Qr4y1K7pJ/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 46,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Qr4y1K7pJ/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Qr4y1K7pJ/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 4,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 10.0,
+      "to": 30.0,
+      "title": "编号大字卡开章节",
+      "see": "第 10 至 25 秒，亮蓝渐变底色居中大字卡写着“01 Advanced Micro Interactions”，紧接着切到深灰与浅白干净背景下的移动端微交互卡片与图标动效。",
+      "why": "每讲一类新功能前先抛一张干净编号大字卡，能瞬间清空上一个案例的视觉残留。",
+      "how": "1. 为每个功能章节准备统一色调的编号大字卡（如 01/02/03）；2. 停留 1.5–2 秒后直接切入干净纯色底上的功能演示卡片；3. 全程保持一屏一个演示场景。",
+      "refs": [
+        "N214"
+      ],
+      "dims": [
+        "type",
+        "narrative",
+        "transition"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 108.0,
+      "to": 134.0,
+      "title": "数据章节卡接小界面",
+      "see": "第 108 至 129 秒，蓝紫渐变底大字卡“03 Useful Data Visualization”切入，随后展示黑底节点连线动效与白底紫蓝气泡数据卡片界面。",
+      "why": "统一的编号分段卡把风格迥异的数据演示统合进了清晰有序的目录结构里。",
+      "how": "1. 保持章节字卡的排版、编号位置和圆点背景完全固定；2. 只更换标题文字和演示卡片内容；3. 卡片外围留足浅色呼吸空间。",
+      "refs": [
+        "N214"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "transition"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 210.0,
+      "to": 235.0,
+      "title": "声波图标随状态变化",
+      "see": "第 210 至 235 秒，大字卡“06 Voice User Interface”后切入极简白底与深底界面，中央一颗会随语音节奏缩放变幻的蓝色声波球与波形小图标陪着对话框完成交互响应。",
+      "why": "把抽象的“正在听/正在处理”状态交给界面旁一个会动的小图标去表达，观众扫一眼就知道当前卡在哪个状态。",
+      "how": "1. 选一个圆润简单的几何小图标（如声波球或眨眼圆标）放在演示区旁；2. 为待机、聆听、完成三态设计明显不同的大小/颜色/波形动效；3. 周围界面保持极简留白。",
+      "refs": [
+        "N214"
+      ],
+      "dims": [
+        "motion",
+        "layout",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/09",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

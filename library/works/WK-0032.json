@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "WK-0032",
+  "title": "「Apple苹果 宣传片」讲件大事 苹果官网 快闪版介绍iPhone XS 中文字幕",
+  "author": "shHj",
+  "say": "234 秒的 Apple 官网 iPhone XS / Apple Watch Series 4 快闪版宣传片中字搬运版，整片依靠“黑/白纯底极简大字蓄力，重音瞬间炸开高饱和彩色产品画面”的节奏推进卖点。",
+  "take": "极具代表性的黑白文字蓄力与彩色爆发公式：80% 的转折句都只放一行极简无衬线短字压住画面，每当念到新特性关键词，立刻甩出满屏彩色流体壁纸或硬件特写，张力拉满且阅读零负担。",
+  "limits": "1. 属于 Apple 官方宣传片 B 站搬运配中字版本；2. 发布于 2018-10-06，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（原片为 Apple 官方快闪宣传片）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zW41127jg/",
+      "why": ""
+    }
+  ],
+  "published": "2018-10-06",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 234,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zW41127jg/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 41500,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zW41127jg/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 439,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zW41127jg/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 913,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zW41127jg/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 21,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zW41127jg/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 651,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 5.0,
+      "to": 22.0,
+      "title": "黑底白字爆出彩屏",
+      "see": "第 5 至 22 秒，纯黑底居中一行白字“Apple's big event. / 苹果的大事”短暂蓄力，随后突然爆出两部 iPhone XS 满屏橙紫流体壁纸的特写画面，再压回纯黑底出现极短过渡字。",
+      "why": "极简黑白字先收紧呼吸、把观众视觉阈值拉低，紧接着扑面而来的高饱和彩色屏幕瞬间制造反差爆发。",
+      "how": "1. 先用 1–2 秒纯黑底配单行白色无衬线短字蓄力；2. 在音乐重音点硬切满屏高饱和彩色产品画面；3. 彩色爆发不超过 2 秒后再次回到黑底短字承接。",
+      "refs": [
+        "N220"
+      ],
+      "dims": [
+        "color",
+        "type",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 32.0,
+      "to": 49.0,
+      "title": "提问字卡切彩色机群",
+      "see": "第 32 至 49 秒，纯黑底出现简短反问字卡“Depth Control? / 景深控制？”，下一瞬猛切明亮彩色背景上倾斜展开的多款 iPhone 产品与景深人像演示。",
+      "why": "用一句不超过 4 个词的黑白问句停住节奏，立刻用彩色多机画面给出答案，比平铺直叙说明功能有劲得多。",
+      "how": "1. 每个卖点前放一张黑白反问词卡（2–4 字）；2. 答案镜头换成大色块明快背景与动态构图；3. 严格控制单屏只交代一个卖点。",
+      "refs": [
+        "N220"
+      ],
+      "dims": [
+        "narrative",
+        "transition",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 75.0,
+      "to": 96.0,
+      "title": "白底黑字接彩色快切",
+      "see": "第 75 至 96 秒，底色反转为纯白配居中粗黑字“What else is / 还有什么”，紧接着爆发暗红高对比“Yoga / 瑜伽”实拍画面，并穿插亮彩大字“from your / 数码表冠”与白色字卡收束。",
+      "why": "后半段把黑底切换为白底蓄力，同样保持“单行短字→彩色爆发”的结构，既换了节奏空气感又不丢全片统一性。",
+      "how": "1. 全片中后段可将蓄力底色由纯黑反转为纯白；2. 爆发画面可把主标题词直接嵌入彩图或与实拍人物做对比叠压；3. 结尾用极简品牌小标志落回纯色静场。",
+      "refs": [
+        "N220"
+      ],
+      "dims": [
+        "color",
+        "type",
+        "transition"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/06",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

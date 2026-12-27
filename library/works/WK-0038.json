@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0038",
+  "title": "【动态设计】Showreel 2025 动态作品合集",
+  "author": "Muxiaobilibili",
+  "say": "112 秒的《Motion Showreel 2025》动态作品合集（原作为设计师 Martin Naumann），集中展示多组高饱和柔和多色流体渐变、虹彩光环折射与缓慢拉伸变形的彩色绸带状视觉。",
+  "take": "整片是极佳的现代渐变彩带质感参考：避免生硬线性双色渐变，而用多色有机曲线融合出带着空气透光感的丝绸带面，边缘柔和、运动克制缓慢。",
+  "limits": "1. 属于 Martin Naumann 的动态设计作品合集 B 站转载版，并非白底大标题后持续飘动一条彩带的网页 Hero 演示，重点借鉴“多色流体彩带缓慢变形质感”；2. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "简介给出 Behance 原页 behance.net/gallery/227882403/Motion-Showreel-2025（具体制作软件未写）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1qxfCBhETD/",
+      "why": ""
+    }
+  ],
+  "published": "2026-02-24",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 112,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1qxfCBhETD/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 2813,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1qxfCBhETD/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 59,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1qxfCBhETD/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 126,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1qxfCBhETD/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1qxfCBhETD/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 4,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 24.0,
+      "to": 54.0,
+      "title": "虹彩渐变球缓慢变形",
+      "see": "第 24 至 54 秒，多组高饱和紫、青、粉、黄渐变圆环与柔光球体在画面正中缓慢旋转融合，折射出细腻的虹彩过渡与柔和暗角边缘。",
+      "why": "把高饱和多色压进丝滑连续的渐变光环里并放慢变形速度，视觉高级不刺眼，非常适合当现代科技网页或开场背景。",
+      "how": "1. 选用 3–4 个相邻或撞色柔和色相制作网格/径向渐变；2. 给主体加适度羽化与玻璃般通透叠压；3. 把变形动画周期拉长到 6–10 秒，避免急促跳变。",
+      "refs": [
+        "N226"
+      ],
+      "dims": [
+        "color",
+        "material",
+        "motion"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 66.0,
+      "to": 96.0,
+      "title": "液态彩带缓慢拉伸",
+      "see": "第 66 至 96 秒，画面先后展现横向流动的多彩液态光晕、丝绸状曲面波纹以及粉橙黄绿交织的柔和彩带，整体变形舒缓连续，中央局部保有足够均匀区域承载文字。",
+      "why": "彩色绸带缓慢拉伸变形时依然保留连贯的明暗梯度，能把观众视线自然引向中央留白或标题位置。",
+      "how": "1. 用带低频噪波驱动的曲面或路径控制彩带缓慢摆动；2. 控制最亮与最暗色块不要碎成小斑点，留出大片连贯色面以保证标题可读性；3. 转场用同色系光晕自然溶入。",
+      "refs": [
+        "N226"
+      ],
+      "dims": [
+        "color",
+        "motion",
+        "layout"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/12",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

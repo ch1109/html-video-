@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0030",
+  "title": "指数增长与流行病 3blue1brown",
+  "author": "bili_38282157552",
+  "say": "537 秒的 3Blue1Brown 数学科普《指数增长与流行病》中字搬运版，在纯黑背景上用同一批早期病例数据先后对比线性坐标与对数坐标，演示曲线如何被拉直并提炼出增长规律。",
+  "take": "这是“同一批数据只换一把尺子”的教科书范式：先让线性坐标下的折线陡得冲出屏幕，再在数据点位置不变的情况下把纵轴刻度换成对数坐标，曲线瞬间变直，紧接着拟合直线并写下结论数字。",
+  "limits": "1. B 站该账号为搬运账号（非 3Blue1Brown 官方号），播放量样本很小（186）；2. 发布于 2020-03-14，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（原片为 3Blue1Brown 使用 Manim 制作）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17E411V7PK/",
+      "why": ""
+    }
+  ],
+  "published": "2020-03-14",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 537,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17E411V7PK/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 186,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17E411V7PK/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 3,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17E411V7PK/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17E411V7PK/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17E411V7PK/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 10.0,
+      "to": 50.0,
+      "title": "线性坐标曲线陡升",
+      "see": "第 10 至 50 秒，纯黑背景的直角坐标系内显示 Recorded COVID-19 cases outside mainland China 散点与虚线，早期贴着横轴平趴，临近右端陡峭上扬至 21,395，难以看清前半段变化节奏。",
+      "why": "先用熟悉的线性刻度展示“数据陡得吓人、前半段挤成一团”，制造认知痛点，为换尺子做足铺垫。",
+      "how": "1. 黑底细灰轴配高对比单色数据点；2. 先完整播完线性坐标下的急剧抬升；3. 保持画面其余元素静止，不急着上结论。",
+      "refs": [
+        "N217"
+      ],
+      "dims": [
+        "layout",
+        "narrative",
+        "color"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 110.0,
+      "to": 145.0,
+      "title": "对数刻度拉直并拟合",
+      "see": "第 110 至 141 秒，同一批数据点并未更换，坐标轴标注切换为“(Logarithmic scale)”，纵轴改为 100/1000/10000 等比刻度，原本陡翘的曲线变成几乎笔直的斜线，随后画出绿色拟合线“Linear regression R² = 0.975”并标出“×10 every 16 days”。",
+      "why": "先看点拉直、再画拟合线、最后写规律文字，顺序克制明确，观众无需推导公式就能记住“对数把指数拉成直线”。",
+      "how": "1. 严禁硬切两张不同构图的图，保留标题、横轴与数据点色彩不变；2. 在纵轴旁明示“对数刻度”；3. 确认曲线变直后再叠加一条直线拟合与一句数值规律。",
+      "refs": [
+        "N217"
+      ],
+      "dims": [
+        "motion",
+        "narrative",
+        "type"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/04",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

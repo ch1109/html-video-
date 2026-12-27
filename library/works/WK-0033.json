@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0033",
+  "title": "【二维动画】创意简约几何运动图形动态设计MG解说动画《Kira Brand Relaunch》527",
+  "author": "陆家嘴虎哥",
+  "say": "66 秒的《Kira Brand Relaunch》品牌升级动态设计短片搬运版，整片以圆形、圆环、小圆点与正方形为主角，在高饱和绿、深墨绿、深灰和纯白底色间不断变形重组并收束为品牌标志。",
+  "take": "典型的极简几何变形示范：所有元素都在同一套几何语汇（圆与方）里交接，画面中心永远锚定一个核心形状，切换章节时连底色与图形比例一起干净利落换档。",
+  "limits": "1. 原作为 Vimeo 上 Vucko 团队的《Kira Brand Relaunch》，B 站为转载搬运版本（播放 607）；2. 发布于 2022-11-15，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（原作为 Vucko 二维 MG 动态设计）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LP411g7TK/",
+      "why": ""
+    }
+  ],
+  "published": "2022-11-15",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 66,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LP411g7TK/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 607,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LP411g7TK/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 10,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LP411g7TK/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 37,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LP411g7TK/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LP411g7TK/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 7,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 6.0,
+      "to": 28.0,
+      "title": "圆环与方块居中交接",
+      "see": "第 6 至 24 秒，画面依次切换深墨绿底上的同心白点圆环、亮绿底上的深紫圆角方块配白色星标、以及白底上的细黑曲线圆笔触，核心几何始终钉在屏幕中央位置。",
+      "why": "只用圆和方两种最基础形状搭配整屏换底色，哪怕每隔几秒大变样，观众依然觉得像同一股能量一路流下去。",
+      "how": "1. 把图形库限制在圆形、圆环、方块和圆点四种基础元件；2. 每次切镜让新旧主体在画面正中重合交接；3. 用 3–4 种高区分度纯色满底（墨绿/亮绿/纯白）区分章节。",
+      "refs": [
+        "N219"
+      ],
+      "dims": [
+        "color",
+        "layout",
+        "transition"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 30.0,
+      "to": 56.0,
+      "title": "几何拆分汇成像素标",
+      "see": "第 30 至 54 秒，黑底亮绿圆环裂成两半，随后展开为网格化几何拼块，再切到深灰底旋转的浅蓝带孔方块与白底上拼接成“Kira”形态的像素色块，末尾落回墨绿底白字标志。",
+      "why": "从单一圆环拆出丰富组合，最后又收束回由圆和方组成的品牌文字，让品牌视觉识别显得既统一又会呼吸。",
+      "how": "1. 中段把核心圆环切半或阵列化展开以丰富节奏；2. 后段引入相同宽高比的小方块拼接出品牌字母轮廓；3. 结尾回到开头主底色并停稳在简洁标志上。",
+      "refs": [
+        "N219"
+      ],
+      "dims": [
+        "motion",
+        "type",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/07",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

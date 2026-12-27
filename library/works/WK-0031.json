@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0031",
+  "title": "Apple 硬件宣传片合集",
+  "author": "I南笙北執I",
+  "say": "1117 秒的 Apple 硬件宣传片合集，开篇 0–120 秒完整呈现 AirPods 硬件透视宣传段：在浅灰白净底上将耳机钉住居中，外壳逐渐变透明并依次展示内部 W1 芯片与声学导管结构。",
+  "take": "整段透视镜头牢牢守住“位置不变、外壳变淡、内部留色”三原则：外观和剖面在完全相同的画框锚点上完成交接，观众视线不用移动一毫米就能看懂耳机里面藏了什么。",
+  "limits": "1. 属于非官方搬运合集，总长 1117 秒且公开预览雪碧图仅覆盖前 120 秒，因此本条片段严格仅截取前 120 秒实看核验部分；2. 发布于 2020-04-30，播放样本较低（326）；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（原片为 Apple 官方硬件宣传片）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1UC4y1p7nA/",
+      "why": ""
+    }
+  ],
+  "published": "2020-04-30",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 1117,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1UC4y1p7nA/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 326,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1UC4y1p7nA/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 7,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1UC4y1p7nA/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1UC4y1p7nA/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1UC4y1p7nA/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 18.0,
+      "to": 55.0,
+      "title": "耳机钉住外壳变透明",
+      "see": "第 18 至 48 秒，浅灰白底上白色 AirPods 耳机始终钉在画面正中不挪位，随后白色外壳渐隐转为半透明轮廓，中央露出深灰金属光泽的“W1”方形芯片特写与内部声学腔体结构。",
+      "why": "外壳变透明时主体坐标与大小纹丝不动，观众能清楚对照外部曲线与内部芯片的真实装配位置。",
+      "how": "1. 使用明亮均匀的浅灰白背景；2. 锁死产品机位与缩放，仅用透明度或遮罩退去外壳图层；3. 外壳褪去后把焦点交给单个高对比内部元件（如带丝印的芯片）。",
+      "refs": [
+        "N225"
+      ],
+      "dims": [
+        "material",
+        "camera",
+        "transition"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 90.0,
+      "to": 120.0,
+      "title": "内部收束回整机外观",
+      "see": "第 90 至 119 秒，硬件剖面与机身线条展示结束，画面切回浅灰白净底下的完整双耳 AirPods 入充电盒正面定格，两侧留白宽阔干净。",
+      "why": "讲完内部结构后用完全一致的浅底色拉回完整成品外观，首尾呼应，让精密硬件感落回清爽日常产品印象。",
+      "how": "1. 内部透视收尾时保持同色系浅底；2. 由局部特写切回正视角完整产品与收纳盒；3. 结尾至少停稳 2 秒不叠加多余角标。",
+      "refs": [
+        "N225"
+      ],
+      "dims": [
+        "layout",
+        "narrative",
+        "transition"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/05",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}
