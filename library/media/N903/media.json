@@ -2,20 +2,36 @@
   "id": "N903",
   "items": [
     {
-      "role": "example",
+      "role": "after",
       "subject": "暗调演播室口播采访标准三点布光人像单帧",
       "alt": "人物坐于深暖灰暗调背景前，左侧暖柔主光塑造面部立体感、右侧轻补光稳住暗部反差、后上方清晰轮廓光勾勒发丝肩线分离背景，无文字。",
       "tool": "Gemini Image Generation",
       "prompt": "Cinematic studio interview medium portrait photograph demonstrating classic three-point lighting, full bleed 16:9 widescreen: directional warm key light camera-left, gentle fill camera-right, crisp rim backlight separating hair and shoulders from dark studio backdrop. Strictly no text.",
       "source": "ai",
       "license": "ai",
-      "sourceKey": "Outsource-W1-B2/C03-02/img",
-      "file": "example-25223a1b.webp",
+      "sourceKey": "Outsource-W1-B2/C03-02/img/after",
+      "file": "after-92924e71.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "33a73294092bffd300caaf3a0a68579ec9905f1778ebd04f64eabe3d4531e211",
-      "at": "2026-12-27T19:03:45"
+      "sha": "d3aa86d69881d474bc38e381f22cd01398a5694ff7f9e0fbc177fec94ae7f92a",
+      "at": "2026-12-27T21:59:54"
+    },
+    {
+      "role": "before",
+      "subject": "撤除暖主光与肩发轮廓光后的普通均匀平光坐姿人像",
+      "alt": "与 N903 成图保持 0px 像素级重合，不仅女士五官、眼镜、发型、深灰西装与导演椅背角完全不动，且全部背景结构与道具均 100% 完整保留——包括左后方大块矩形灰板、右后方两排垂直木质吸音格栅墙面以及右下角黑色落地音箱。光照已从暖色三点布光改为普通中性冷白吸顶灯均匀平光，头顶与右肩发丝上的暖金轮廓光彻底消失，面部左右光比拉平为低反差中性正面平光。全图零文字与水印。",
+      "tool": "Gemini APP",
+      "prompt": "Relight this seated portrait from warm three-point studio lighting to flat, even, neutral-cool overhead office ceiling lighting. CRITICAL HIGHEST-PRIORITY CONSTRAINT: You MUST preserve 100% of every background object and architectural structure in its exact 0px position—do NOT delete, remove, blur out, or simplify ANY background item! Specifically keep: 1) the large rectangular grey acoustic panel on the left background wall with its exact edges; 2) BOTH vertical wooden acoustic slat panels on the right background wall; 3) the tall black floor-standing speaker in the lower right corner; and 4) the woman's exact face, glasses, hair, dark grey blazer, and director's chair corner. Lighting change only: turn off the warm golden rim/hair light on the top of her head and right shoulder hair completely, brighten and neutralize the background into flat cool-neutral room light, and flatten the warm key-to-fill contrast on her face so both sides of her face have equal, flat, low-contrast neutral frontal illumination. 16:9 full bleed, no white border, no text, no watermark.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B122/N903/before",
+      "file": "before-0bbea114.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "53448a84896a6f5f58110eb6086569570b36b0256f797640272b613fae5e8b55",
+      "at": "2026-12-27T21:59:54"
     }
   ]
 }

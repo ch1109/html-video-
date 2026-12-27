@@ -2,20 +2,36 @@
   "id": "N841",
   "items": [
     {
-      "role": "example",
+      "role": "after",
       "subject": "正上方高打对称蝴蝶状鼻下影人像",
       "alt": "深中性灰背景前的复古好莱坞蝴蝶光黑白人像棚拍。一位盘复古波浪短发、戴水滴耳坠、穿深色缎面露肩礼服的虚构女士正脸严格正对镜头。单一高位主光严格架于镜头正前方垂直中轴上方：双颊与下颌暗影左右高度对称，两瞳正上方 12 点钟位映出对称眼神光，鼻尖正下方垂直居中投出一小块左右严格对称的小蝴蝶翅膀状阴影，颈部同步落有居中对称弧影，零文字水印。",
       "tool": "Gemini APP",
       "prompt": "经典复古好莱坞蝴蝶光（Butterfly / Paramount Lighting）黑白灰人像棚拍。深中性灰背景前，一位虚构女士**正脸严格垂直正对镜头、下巴微抬平视**。**【最高灯位铁令：单一高位主灯必须 100% 严格架在镜头正前方垂直中轴线上方，绝不偏左或偏右！】**两侧双眼瞳孔正上方（**12 点钟正中位置**）映出对称眼神光；**左颊与右颊亮度完全对称相等**（双颊外缘同样对称微收优雅暗影）；**鼻尖正下方垂直居中清晰投出一小块左右严格对称的蝴蝶翅膀状小阴影**（绝对不向左或向右歪斜！）；下巴正下方在颈部投出对称居中的弧形阴影。画面满出血铺满整张 16:9 画布，不要外加纯白画框或多余页边距，零文字水印。",
       "source": "ai",
       "license": "ai",
-      "sourceKey": "OUT-B104/W0988/a",
-      "file": "example-d17af952.webp",
+      "sourceKey": "OUT-B104/W0988/a/after",
+      "file": "after-c5ac213c.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "d41e33e1f4eb83aaa23e20f80acc98b1a89fc372316ef1b5301ae4607209a21b",
-      "at": "2026-12-27T18:56:51"
+      "sha": "44d0a3916965ed6d0bdea1d173a5ed275b5a952989e8fc5d66cfd5c161d1b75c",
+      "at": "2026-12-27T21:59:49"
+    },
+    {
+      "role": "before",
+      "subject": "消除鼻下对称蝴蝶影与雕塑暗调后的平光黑白人像",
+      "alt": "与 N841 成图保持 0px 重合，严格保留纯黑白影调及波浪短发、水滴耳坠、深色缎面露肩礼服女士的正面构图。光源已彻底重打为正面无影漫射平光（平光证件照光线），鼻尖正下方对称深灰蝴蝶阴影大幅抹平填亮至平缓浅灰，双颊外缘、颧骨下方、下颌底面与颈部深阴影全面填亮柔化，头顶高光减弱，整张脸与颈部灰阶平坦柔和、毫无雕塑立体感。全图零文字与水印。",
+      "tool": "Gemini APP",
+      "prompt": "Relight this pure black-and-white monochrome portrait (strictly B&W, zero color) with completely flat, shadowless frontal ring-light / overcast flat studio lighting like a flat B&W ID photo. Her entire face—especially the philtrum directly beneath her nose, both outer cheeks, under her cheekbones, beneath her chin, and her entire neck—is smoothly and evenly lit in uniform, shadowless light grey tones with zero dark shadow under her nose and zero sculpting shadows on her cheeks or neck. Her hair has soft, matte, low-contrast highlights with no bright overhead spotlight shine. Keep her exact face, wavy bob hair, drop earrings, satin dress, and framing in the exact same position. 16:9 full bleed, no text, no watermark.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B120/N841/before",
+      "file": "before-7f364611.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "7c3abdaa3e6ace7a7e21fc7db218c76a9b368bc73f4ae7ff8887ad3b33e7677d",
+      "at": "2026-12-27T21:59:49"
     }
   ]
 }

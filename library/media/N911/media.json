@@ -2,20 +2,36 @@
   "id": "N911",
   "items": [
     {
-      "role": "example",
+      "role": "after",
       "subject": "前景小片红砖天台无缝延展成绵延历史城区的场景延伸画面",
       "alt": "前景写实红砖盆栽露台与远处绵延至天际线的成片屋顶、穹顶街区严格统一消失点透视、侧逆暖夕阳光向与自然空气透视，无文字。",
       "tool": "Gemini Image Generation",
       "prompt": "Cinematic VFX set-extension wide shot photograph, full bleed 16:9: foreground sunlit terracotta rooftop terrace seamlessly extending along exact matching vanishing point, warm side afternoon sunlight, atmospheric haze, and film grain into vast historic cityscape. Strictly no text.",
       "source": "ai",
       "license": "ai",
-      "sourceKey": "Outsource-W1-B2/M04-03/img",
-      "file": "example-1ecf5a5c.webp",
+      "sourceKey": "Outsource-W1-B2/M04-03/img/after",
+      "file": "after-d521844b.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "e07427b20ca4f8a83d318cecec80e40d131a059a05da62418bd811b599a57883",
-      "at": "2026-12-27T19:03:50"
+      "sha": "a12d8ad01f3d119d9b74da762e7356d637a576dad485022fc63878098affb2d2",
+      "at": "2026-12-27T21:59:55"
+    },
+    {
+      "role": "before",
+      "subject": "仅保留前景红砖盆栽露台的绘景延伸前实拍空景底板",
+      "alt": "与 N911 成图保持前景红砖矮墙、红砖露台地面、全部陶盆植物、木凳与铜浇水壶的形状与光影 0px 完全重合。前景栏杆之外原本绵延至天际线的成片屋顶、穹顶街区与戏剧云天已 100% 彻底清除，替换为简洁空旷的素净灰白无云天空与栏杆外一截平淡空白浅灰低墙及远方零星树梢，完整呈现绘景延伸前的原始实拍空景底板。全图零文字与水印。",
+      "tool": "Gemini APP",
+      "prompt": "严格基于参考图进行反向合成编辑，保持前景写实红砖墙、露台地面、栏杆及全部盆栽植物的形状与光影 0px 完全不动。核心变化：移除远处绘景延伸出的成片绵延屋顶、穹顶街区与壮丽云天。将前景露台栏杆之外的整个远景彻底替换为平淡简单的空旷实拍背景——仅留淡淡的素净灰白无戏剧云层阴灰天空与栏杆外贴近处一截简单平淡的空白浅灰低墙与稀疏树梢远缘，彻底清掉成片绵延屋顶与穹顶街区，作为尚未进行场景延伸绘景合成的原始实拍底板。零文字、零水印。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B122/N911/before",
+      "file": "before-ff0cd899.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "4088ff38b07b7dc5f454d3ccce420f1e42cb645a89bafe22ca869276f4619bac",
+      "at": "2026-12-27T21:59:55"
     }
   ]
 }

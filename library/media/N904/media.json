@@ -2,20 +2,36 @@
   "id": "N904",
   "items": [
     {
-      "role": "example",
+      "role": "after",
       "subject": "正面美妆特写上下夹光（上方柔光主光+下方反光板）人像",
       "alt": "柔和浅灰背景下正面美妆人像受上方主光与下方反光板夹光照明，眼窝阴影显著柔化、双眼现上下双眼神光并保留鼻下柔和蝶形结构，无文字。",
       "tool": "Gemini Image Generation",
       "prompt": "High-end beauty studio close-up portrait demonstrating classic clamshell lighting (overhead softbox key light + lower curved reflector fill), full bleed 16:9: smooth under-eye fill, subtle symmetrical nose shadow, dual top-and-bottom catchlights in eyes. Strictly no text.",
       "source": "ai",
       "license": "ai",
-      "sourceKey": "Outsource-W1-B2/C03-10/img",
-      "file": "example-c80250cf.webp",
+      "sourceKey": "Outsource-W1-B2/C03-10/img/after",
+      "file": "after-3ab109bb.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "b350978390076f9227e3e8c0e7279306af138ca82d4dfddeef5bb571fc2c6da2",
-      "at": "2026-12-27T19:03:46"
+      "sha": "0d2bbfe913bd2775f7facde49c8fa3e14b9c8400efd7e0b46d719c014e609348",
+      "at": "2026-12-27T21:59:54"
+    },
+    {
+      "role": "before",
+      "subject": "撤除下方反光板补光后的日常单顶光人像",
+      "alt": "与 N904 成图保持 0px 重合，浅灰背景、正面人像五官、盘发与露肩构图完全不变。双瞳下方的反光板补光亮点已消除，双眉下方眼窝、鼻尖底面、下唇下沿以及下巴正下方至整个颈部与锁骨区域自然落下清晰深沉的向下单顶光阴影，与额头鼻梁亮部形成鲜明的未经下反光板柔化对比。全图零文字与水印。",
+      "tool": "Gemini APP",
+      "prompt": "彻底重打光线为撤除下方反光板后的偏硬普通单顶光：彻底移除双瞳下方的反光板补光亮点，并明显加深压暗双眉下方眼窝、鼻尖底面、下唇下方、下巴正下方直至整个颈部和锁骨区域的向下投射阴影，同时保留额头、鼻梁与颧骨顶面的偏亮高光，形成一眼可辨的“上亮下暗、颈部与眼窝发暗”的普通单顶光原片效果。保持人物五官、发型、浅灰背景与构图位置完全不变。零文字、零水印。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B122/N904/before",
+      "file": "before-f7f54433.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "0c47d9baeba6af991ab492078490b218a85c9b4a6e8b39ea408465bd6da20d52",
+      "at": "2026-12-27T21:59:55"
     }
   ]
 }

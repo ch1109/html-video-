@@ -2,20 +2,36 @@
   "id": "N837",
   "items": [
     {
-      "role": "example",
+      "role": "after",
       "subject": "深灰背景标准三点布光虚构肖像",
       "alt": "深中性灰无接缝背景下，一名穿深蓝色粗针织毛衣的短发青年微侧身坐姿直视镜头。画面左侧主光照亮其左半侧脸颊与鼻梁，右侧面颊有弱补光托住阴影层次未死黑，头顶右侧发丝及画面右侧肩部边缘带有清晰轮廓亮线，将人物与深灰背景干净分开，四角无文字与水印。",
       "tool": "Gemini APP",
       "prompt": "标准摄影棚人像实拍教学照：深中性灰连续无接缝背景下，一位穿深蓝针织衫的虚构短发青年微侧半身坐姿看向镜头。画面同时清晰呈现经典三点布光效果——①左前 45 度柔和主光清晰塑出左脸与鼻梁立体亮面；②右侧弱补光柔和托住右脸暗面细节不死黑；③右后上方轮廓逆光精准在头发边缘与右肩勾出一道明亮干净的分离轮廓亮线。画面满出血铺满整张 16:9 画布，不要外加纯白画框或多余页边距，零文字水印。",
       "source": "ai",
       "license": "ai",
-      "sourceKey": "OUT-B104/W0947/a",
-      "file": "example-b5111a85.webp",
+      "sourceKey": "OUT-B104/W0947/a/after",
+      "file": "after-691c9e9d.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "2d138aa38dc2d91886859b2bc97a65b49e123265cb22cfc04a8e12cee95292aa",
-      "at": "2026-12-27T18:56:50"
+      "sha": "e9e272af197a23ee5f77c556bb334611d4947e6ae380ce63a7414794ac6d17aa",
+      "at": "2026-12-27T21:59:47"
+    },
+    {
+      "role": "before",
+      "subject": "撤除三点塑形与轮廓光后的均匀平光青年肖像",
+      "alt": "与 N837 成图保持 0px 像素级重合，穿深蓝粗针织毛衣短发青年的五官、坐姿、朝向及灰底构图完全不动。头顶发丝及右肩边缘的明亮轮廓勾边光已彻底消除，面部主副光比拉平为低反差、均匀平淡的正面室内漫射光，左右脸颊亮度接近均等，背景呈均匀中性浅灰，人物与背景立体分离感明显减弱。全图零文字与水印。",
+      "tool": "Gemini APP",
+      "prompt": "Relight this studio portrait into flat, dull, even front-lit room lighting with zero dramatic studio lighting. Completely eliminate the rim light / hair light on the top of his hair and shoulders, and completely flatten the key-to-fill contrast across his face so both cheeks, nose, and neck have flat, uniform, shadowless frontal illumination with lower contrast and slightly flatter uniform grey background. Keep the man's exact face, expression, hair, navy knitted sweater, and framing unchanged. No text, no watermark.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B120/N837/before",
+      "file": "before-ecf4cee8.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "4d96aab09baa87808908934d89449f96444d015c4187c658884da9d0130b147b",
+      "at": "2026-12-27T21:59:47"
     }
   ]
 }

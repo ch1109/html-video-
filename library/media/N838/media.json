@@ -2,20 +2,36 @@
   "id": "N838",
   "items": [
     {
-      "role": "example",
+      "role": "after",
       "subject": "暗背景右颊倒三角亮斑古典人像",
       "alt": "深暗暖褐色无缝背景下，一位蓄灰白短须、穿深棕粗呢人字纹外套的虚构中年男子微侧脸看向画面左前方。高位硬侧主光自画面左上方斜射并压暗暗侧补光：画面左侧受光脸温暖立体，鼻梁投下的斜影向右下方严密延伸并与背光右侧脸颊暗影闭合，在暗面左眼正下方清晰独立切出一小块标准封闭的倒三角形伦勃朗受光亮斑，双瞳带清亮眼神光，零文字水印。",
       "tool": "Gemini APP",
       "prompt": "经典古典人像伦勃朗光（Rembrandt Lighting）摄影棚实拍。深暗暖褐无缝背景前，一位穿深棕粗呢外套、蓄短须的虚构中年男子微侧脸看向左前方。**【最高布光铁令：背光侧眼下必须切出独立封闭的倒三角形亮斑！】**将偏硬的单一主光架在画面**左上方高侧（约 50°–60° 偏侧后）**并彻底撤去暗侧补光——画面左侧受光半边脸温暖明亮立体；而**鼻子投下的斜长锐利阴影必须明确向右下延伸，并与画面右侧整片深沉的脸颊暗影严密连接闭合**；在画面右侧深沉阴影笼罩的脸颊上、**人物左眼的正下方，独立清晰地留出一小块边界明确、宽度不超过眼睛宽度、高度不超过鼻底的经典封闭倒三角形受光亮斑**，瞳孔带清亮眼神光。画面满出血铺满整张 16:9 画布，不要外加纯白画框或多余页边距，零文字水印。",
       "source": "ai",
       "license": "ai",
-      "sourceKey": "OUT-B104/W0948/a",
-      "file": "example-be99753c.webp",
+      "sourceKey": "OUT-B104/W0948/a/after",
+      "file": "after-9abfe0f2.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "012df00e62bf2742a86907ffb1fb936b70d1957639c3ed465b3f865c34201bf8",
-      "at": "2026-12-27T18:56:50"
+      "sha": "dcebebfb3f03ba6a0f1f9532e16b2a95571d32b72616c87f3ae00fe391b81f99",
+      "at": "2026-12-27T21:59:47"
+    },
+    {
+      "role": "before",
+      "subject": "消除封闭倒三角光斑与深重鼻影后的柔和均匀男像",
+      "alt": "与 N838 成图保持 0px 像素级重合，蓄灰白短须、穿深棕粗呢人字纹外套中年男子的五官、皱纹、胡须与构图完全不动。物理光源已彻底重打为相机正前方大面积无影正面环形平光，右脸（男子左眼下方）原本独立的倒三角亮斑与斜拉深鼻影彻底抹平消失，左右脸颊、两侧眼窝、鼻翼两侧及胡须亮度 1:1 完全均等平淡，背景为均匀中深暖褐灰无聚光晕影。全图零文字与水印。",
+      "tool": "Gemini APP",
+      "prompt": "Relight this portrait with bright, completely flat, shadowless frontal ring-light illumination mounted directly on the camera lens. Both sides of the man's face—his left cheek, right cheek, both eye sockets, both sides of his nose, and his entire beard—are illuminated with 100% equal, uniform, shadowless brightness from ear to ear, completely flat and even like a flat passport photo with zero side shading and zero light-shadow pattern on his right cheek. Background is even flat medium-dark brown. Keep his exact facial features, wrinkles, beard, brown herringbone tweed jacket, and framing in the exact same position. 16:9 full bleed, no text, no watermark.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B120/N838/before",
+      "file": "before-9571f9a5.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "756cdc06972e182fd9c0ed4d5724ebb158d762b38fd05a44dacc2c0044d49f29",
+      "at": "2026-12-27T21:59:48"
     }
   ]
 }

@@ -2,20 +2,36 @@
   "id": "N844",
   "items": [
     {
-      "role": "example",
+      "role": "after",
       "subject": "超低角斜擦老石墙浮雕纹理拉长微影",
       "alt": "特写拍摄一面浅灰褐色风化粗糙灰泥石墙，低角度金色硬光近乎平行墙面自画面左侧擦过。墙面每一颗粗砂颗粒、横向刮痕、裂缝与剥落边缘都在右侧拖出清晰锐利的细长暗影，表面凹凸肌理立体分明，无文字水印。",
       "tool": "Gemini APP",
       "prompt": "建筑材质微距细节摄影：一束极其低角度、几乎紧贴壁面平行擦过的金色夕阳硬光从左侧斜扫过一面看似平凡的浅暖灰旧风化灰泥砖墙与粗糙凿痕石板。每一粒微小的砂粒凸起、风化凹坑、裂缝边缘与灰泥刀痕都在低角度擦光下拖出一条条清脆锐利的细长黑微影，将原本平坦墙面的立体肌理强力凸显出来。画面满出血铺满整张 16:9 画布，不要外加纯白画框或多余页边距，零文字水印。",
       "source": "ai",
       "license": "ai",
-      "sourceKey": "OUT-B105/W0957/a",
-      "file": "example-baa62ee2.webp",
+      "sourceKey": "OUT-B105/W0957/a/after",
+      "file": "after-992f48a5.webp",
       "type": "image",
       "width": 1344,
       "height": 756,
-      "sha": "82b1e9f61b439764888e7fef084bbeca30d9b2e06a9a7ca8f8476e2802323ca0",
-      "at": "2026-12-27T18:56:52"
+      "sha": "41a0f9f2a31601f5c6ddbdf36e52f4fb064804b721d8ddef8ce6abcc910c4e82",
+      "at": "2026-12-27T21:59:51"
+    },
+    {
+      "role": "before",
+      "subject": "撤除低角侧擦硬光后的平淡漫射光灰泥石墙",
+      "alt": "与 N844 成图保持 0px 像素级重合，粗糙灰泥石墙上的大裂缝、左侧剥落边缘、横向刮痕与颗粒分布位置完整保留未模糊变形。经两轮反向去光去影重绘后，原极低角度金色侧擦阳光导致的左侧亮棱高光、每颗砂粒向右拉出的黑色硬投影及右侧深黑死影已全面消除并提亮柔化为冷静中性的浅灰褐漫射平光，凹凸浮雕立体感大幅减弱、整体平坦柔和低反差。全图零文字与水印。",
+      "tool": "Gemini APP",
+      "prompt": "Remove ALL shadows and bright edge highlights from this stucco stone wall so it looks completely flat, dull, and shadowless under heavy overcast cloudy sky. Erase every black shadow next to every small pebble, sand grain, and horizontal groove, and remove the bright highlight along the left vertical edge—fill all shadowed crevices and bright spots with flat, uniform, soft medium-grey stucco color so the 3D bumpy relief disappears and only the flat grey-beige surface and main crack lines remain in the exact same positions. Very low contrast, completely flat neutral grey-beige diffuse light, no directional sun, no warm tones, no text, no watermark.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "OUT-B121/N844/before",
+      "file": "before-27614732.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "1c6971ea61a7369f5ff3ac853f8f95d8b400338924a06f581813d0155799f35a",
+      "at": "2026-12-27T21:59:51"
     }
   ]
 }
