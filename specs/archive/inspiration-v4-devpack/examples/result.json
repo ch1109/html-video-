@@ -1,0 +1,71 @@
+{
+  "schema": "research/1",
+  "taskId": "demo-17",
+  "sourceId": "ref-9",
+  "revision": 2,
+  "attempt": 1,
+  "outcome": "review",
+  "summary": "近层先展开，远层稍后露出，两层在结束前停稳。",
+  "names": [
+    {
+      "zh": "分层展开",
+      "en": "staggered reveal",
+      "basis": "编辑描述"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "focusId": "p1",
+      "observation": "近层先移开，远层随后出现，最后共同停住。"
+    }
+  ],
+  "hypotheses": [
+    "录屏不能确认是否由滚动驱动。"
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "dimension": "motion.order",
+      "basis": [
+        "e1"
+      ],
+      "keep": "近层先开始，远层后开始，结束前同时静止。",
+      "replace": [
+        "主体",
+        "颜色",
+        "文字"
+      ],
+      "exclude": [
+        "black_background"
+      ],
+      "failure": "两层同帧起动或结尾仍在移动。"
+    }
+  ],
+  "mapping": {
+    "kind": "gap",
+    "ids": [],
+    "reason": "需核对近邻，缺少输入事件证据，不强归滚动叙事。"
+  },
+  "outputs": [
+    {
+      "target": "code",
+      "ruleIds": [
+        "r1"
+      ],
+      "text": "为{主体}建立前后两层。近层先启动，远层后启动，结束前停稳。沿用底色，禁用黑底。"
+    },
+    {
+      "target": "video",
+      "ruleIds": [
+        "r1"
+      ],
+      "text": "{主体}的近层先打开，远层随后露出，两层完全停稳后留出观看时间。不要黑底。"
+    }
+  ],
+  "test": "将书页替换为展柜，逐帧核对两层启动顺序和末尾静止。",
+  "limitations": [
+    "尚未试做",
+    "无法确认原技术栈"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "research/1",
+  "taskId": "demo-17",
+  "sourceId": "ref-9",
+  "revision": 2,
+  "attempt": 1,
+  "taxonomy": "2.1",
+  "intent": "只借打开时的前后顺序，不要黑底",
+  "exclude": [
+    "black_background"
+  ],
+  "targets": [
+    "code",
+    "video"
+  ],
+  "inputs": [
+    {
+      "id": "clip",
+      "kind": "video",
+      "durationMs": 10000,
+      "canRead": true,
+      "canRedistribute": false
+    }
+  ],
+  "focus": [
+    {
+      "id": "p1",
+      "inputId": "clip",
+      "kind": "time",
+      "startMs": 5000,
+      "endMs": 8000
+    }
+  ]
+}
