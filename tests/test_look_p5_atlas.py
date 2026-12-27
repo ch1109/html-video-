@@ -18,11 +18,12 @@ def test_field01_count_strictly_567_and_states():
     terms01 = d01["terms"]
     assert len(terms01) == 567
     counts = Counter(t["state"] for t in terms01)
-    assert counts["own"] == 347
-    assert counts["variant"] == 59
-    assert counts["doubt"] == 111
-    assert counts["alias"] == 14
-    assert counts["moved"] == 36
+    assert counts["doubt"] == 0
+    assert counts["own"] == 348
+    assert counts["variant"] == 60
+    assert counts["alias"] == 17
+    assert counts["moved"] == 40
+    assert counts["archive"] == 102
     assert sum(counts.values()) == 567
 
 
@@ -39,9 +40,11 @@ def test_a_class_promotions_and_honest_retentions():
     w0121 = every["W0121"]
     assert w0121["state"] == "variant" and w0121["to"] == "W0119"
     assert atlas.clean(ROOT, "W0121", w0121) == []
-    # 诚实保留 doubt 的 2 条
-    assert every["W0120"]["state"] == "doubt" and len(every["W0120"]["sources"]) == 1
-    assert every["W0141"]["state"] == "doubt" and len(every["W0141"]["sources"]) == 1
+    # W5A 终裁：W0120 升格为 own（3 个权威源），W0141 已归档（含来源与理由）
+    assert every["W0120"]["state"] == "own" and len(every["W0120"]["sources"]) >= 2
+    assert atlas.clean(ROOT, "W0120", every["W0120"]) == []
+    assert every["W0141"]["state"] == "archive" and len(every["W0141"]["sources"]) >= 1
+    assert atlas.clean(ROOT, "W0141", every["W0141"]) == []
 
 
 def test_b_class_moved_cleanly_with_zero_links_or_combos():

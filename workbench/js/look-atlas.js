@@ -185,7 +185,7 @@ export async function termView(v, id) {
   const fid = d.field || "01", s = d.sub[t.sub], g = s && d.group[s.id[0]];
   const use = d.byId[t.to] && t.state === "alias" ? d.byId[t.to] : t, have = pics(v, use), demo = have.filter((l) => l.role === "demo"), ax = d.axes?.[t.axis], ref = refOf(use);
   const dest = v.data.taxonomy.fields?.find((f) => f.id === t.dest)?.name || "", hero = have[0];
-  const gone = t.state === "moved" ? `这个词归在「${esc(dest)}」，不是一种画面风格。${esc(t.why)}。` : t.state === "alias" ? `就是「${esc(use.name)}」的另一个叫法。${esc(t.why)}。` : "";
+  const gone = t.state === "moved" ? `这个词归在「${esc(dest)}」，不是一种画面风格。${esc(t.why)}。` : t.state === "alias" ? `就是「${esc(use.name)}」的另一个叫法。${esc(t.why)}。` : t.state === "archive" ? `已归档（不再作为独立画面风格使用）：${esc(t.why)}。` : "";
   const dimEntries = Object.entries(t.dimValues || {}).filter(([, val]) => asList(val).length);
   const nearHtml = t.near?.length ? t.near.map((n) => {
     const label = n.id && d.byId[n.id] ? `<button type="button" class="lk-link" data-term="${n.id}">${esc(d.byId[n.id].name)}</button>` : `<strong>${esc(n.name || n.id || "")}</strong>`;
@@ -209,10 +209,10 @@ export async function termView(v, id) {
         <p class="lk-line">${gone || (t.say ? esc(t.say) : `还没有考据，目前只有名称和暂定的归类（${esc(ax?.name || t.axis || "")}）。`)}</p>
         ${dimEntries.length ? `<ul class="at-dims" aria-label="维度取值">${dimEntries.map(([k, val]) => `<li><span>${esc(d.axes?.[k]?.name || k)}</span><b>${esc(asList(val).join("、"))}</b></li>`).join("")}</ul>` : ""}
         ${t.plain?.length ? `<p class="at-plain"><b>常被说成：</b>${t.plain.map(esc).join(" / ")}</p>` : ""}
-        ${hero || t.state === "moved" ? "" : `<p class="at-nopic">待补图</p>`}${t.signs ? `<ul class="at-signs">${t.signs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${hero || t.state === "moved" || t.state === "archive" ? "" : `<p class="at-nopic">待补图</p>`}${t.signs ? `<ul class="at-signs">${t.signs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${t.state === "variant" ? `<p>属于 <button type="button" class="lk-link" data-term="${t.to}">${esc(t.toName)}</button>。${esc(t.why)}。</p>` : ""}${t.state === "doubt" ? `<p>证据不足：${esc(t.why)}。</p>` : ""}
         ${factsHtml ? `<dl class="lk-facts">${factsHtml}</dl>` : ""}
-        ${t.state === "alias" ? `<div class="lk-acts lk-acts2"><button type="button" class="btn btn-primary" data-term="${use.id}">看「${esc(use.name)}」</button></div>` : t.state === "moved" ? "" : `<div class="lk-acts lk-acts2"><button type="button" class="btn btn-primary" data-a="mix">${hasRule(ref) ? "已在组合里" : "加入组合"}</button><button type="button" class="btn" data-a="use">应用到作品</button></div>`}
+        ${t.state === "alias" ? `<div class="lk-acts lk-acts2"><button type="button" class="btn btn-primary" data-term="${use.id}">看「${esc(use.name)}」</button></div>` : t.state === "moved" || t.state === "archive" ? "" : `<div class="lk-acts lk-acts2"><button type="button" class="btn btn-primary" data-a="mix">${hasRule(ref) ? "已在组合里" : "加入组合"}</button><button type="button" class="btn" data-a="use">应用到作品</button></div>`}
         ${paramsHtml}${promptHtml}
         ${t.sources || t.from ? `<details class="at-src"><summary>来历和来源</summary>${t.from ? `<p>${esc(t.from)}</p>` : ""}<ul>${(t.sources || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><br>${esc(x.says)}</li>`).join("")}</ul></details>` : ""}</div></div>
     ${have.length > 1 ? `<section><h2 class="lk-sideh">更多画面</h2><ul class="lk-wall lk-cards-grid">${have.slice(1).map((l) => shot(v, `data-open="${l.id}"`, v.names[l.id].name, l.note, l.id, l.role === "near", 4)).join("")}</ul></section>` : ""}

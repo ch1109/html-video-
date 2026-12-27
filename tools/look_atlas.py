@@ -47,7 +47,7 @@ AXES: dict[str, dict[str, Any]] = {
     "era": {"name": "年代", "ask": "像哪个时代", "one": False, "dims": ["material", "color"]},
     "tech": {"name": "技术表现", "ask": "靠什么技术实现", "one": True, "dims": ["material"]},
 }
-STATES = {"raw": "待考据", "own": "独立", "alias": "别名", "variant": "变体", "moved": "移到别的领域", "doubt": "证据不足"}
+STATES = {"raw": "待考据", "own": "独立", "alias": "别名", "variant": "变体", "moved": "移到别的领域", "doubt": "证据不足", "archive": "已归档"}
 LIVE = ("raw", "own", "variant", "doubt")  # 还算在这个领域里的
 
 
@@ -121,7 +121,7 @@ def term(root: Path, wid: str) -> dict[str, Any]:
 
 
 def settle(root: Path, wid: str) -> dict[str, Any]:
-    """真正拿来用的那一条：别名换成本名。移走的用不了，照实说。"""
+    """真正拿来用的那一条：别名换成本名。移走或归档的用不了，照实说。"""
     t = term(root, wid)
     if t["state"] == "alias":
         t = term(root, t["to"])
@@ -129,6 +129,8 @@ def settle(root: Path, wid: str) -> dict[str, Any]:
         name = next((f["name"] for f in fields(root) if f["id"] == t["dest"]), t["dest"])
         tail = "不是一种画面风格" if t.get("field") == "01" else "不在当前领域"
         raise LookError("TERM_MOVED", f"「{t['name']}」归在「{name}」，{tail}", 409)
+    if t["state"] == "archive":
+        raise LookError("TERM_ARCHIVED", f"「{t['name']}」已归档，不再作为独立风格使用", 409)
     return t
 
 
@@ -435,7 +437,7 @@ def clean(root: Path, wid: str, raw: dict[str, Any]) -> list[str]:
             bad.append("看得见的特征至少 3 条")
         if not raw.get("near"):
             bad.append("没写最容易和谁混")
-    elif state in ("alias", "moved") and not hosts:
+    elif state in ("alias", "moved", "archive") and not hosts:
         bad.append("至少一个来源")
     allow_named_near = t["field"] != "01"
     for n in raw.get("near") or []:
@@ -454,13 +456,13 @@ def clean(root: Path, wid: str, raw: dict[str, Any]) -> list[str]:
         to = every.get(raw.get("to") or "")
         if not to or to["id"] == wid:
             bad.append("没写是哪个词的" + STATES[state] + "，或者那个词不在词表里")
-        elif to["state"] in ("alias", "moved"):
-            bad.append(f"「{to['name']}」自己已经并走或移走，不能再指向它")
+        elif to["state"] in ("alias", "moved", "archive"):
+            bad.append(f"「{to['name']}」自己已经并走、移走或归档，不能再指向它")
     if state != "own" and state != "variant" and any(x.get("to") == wid and x["state"] in ("alias", "variant") for x in every.values()):
-        bad.append("别的词正指着它，不能并走或移走")
+        bad.append("别的词正指着它，不能并走、移走或归档")
     if state == "moved" and raw.get("dest") not in {f["id"] for f in fields(root)} - {t["field"]}:
         bad.append("没写移到哪个领域")
-    if state in ("alias", "variant", "moved", "doubt") and len(raw.get("why") or "") < 8:
+    if state in ("alias", "variant", "moved", "doubt", "archive") and len(raw.get("why") or "") < 8:
         bad.append("没写理由")
     return bad
 
@@ -586,8 +588,8 @@ def check(root: Path) -> list[str]:
     for x in links(root):
         if x["term"] not in every or x["asset"] not in assets:
             out.append(f"对应关系指向不存在的内容：{x['term']} {x['asset']}")
-        elif every[x["term"]]["state"] in ("alias", "moved"):
-            out.append(f"{x['term']} 已经并走或移走，对应的作品要改挂")
+        elif every[x["term"]]["state"] in ("alias", "moved", "archive"):
+            out.append(f"{x['term']} 已经并走、移走或归档，对应的作品要改挂")
         if (x["term"], x["asset"]) in seen:
             out.append(f"对应关系重复：{x['term']} {x['asset']}")
         seen.add((x["term"], x["asset"]))
@@ -607,7 +609,7 @@ def check(root: Path) -> list[str]:
 def review(root: Path) -> str:
     every, L = terms(root), ["# 词表要你确认的地方\n"]
     names = {f["id"]: f["name"] for f in fields(root)}
-    for k, title in (("alias", "并进别的词"), ("variant", "算作某个词的变体"), ("moved", "移到别的领域"), ("doubt", "证据不足，先留着")):
+    for k, title in (("alias", "并进别的词"), ("variant", "算作某个词的变体"), ("moved", "移到别的领域"), ("doubt", "证据不足，先留着"), ("archive", "已归档")):
         rows = [t for t in every.values() if t["state"] == k]
         L += [f"## {title}（{len(rows)}）\n", *[f"- {t['name']}" + (f" → {every[t['to']]['name']}" if t.get("to") else f" → {names[t['dest']]}" if t.get("dest") else "") + f"。{t['why']}" for t in rows], ""]
     s = status(root)
