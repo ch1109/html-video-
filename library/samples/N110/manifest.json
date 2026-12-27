@@ -1,0 +1,95 @@
+{
+  "id": "N110",
+  "title": "横条错位",
+  "kind": "craft",
+  "effect": true,
+  "uses": [
+    "N110"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.85,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "底层完整预绘后场，前场均分等高横条自上而下按短时差单双反向错峰滑出，逐条露出底下的新画面。",
+  "fit": "同构图但明暗或状态反差剧烈的停电、异常、撕裂感切换",
+  "unfit": "需要平静抒情或连续柔和呼吸感的过渡段落",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.6,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 1.2
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "stripes",
+      "label": "横条数量",
+      "type": "number",
+      "min": 4,
+      "max": 18,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "key": "stagger",
+      "label": "错峰比例",
+      "type": "number",
+      "min": 0.15,
+      "max": 0.75,
+      "step": 0.05,
+      "default": 0.45
+    },
+    {
+      "key": "edgeShade",
+      "label": "切口阴影强度",
+      "type": "number",
+      "min": 0.0,
+      "max": 0.4,
+      "step": 0.02,
+      "default": 0.16
+    }
+  ]
+}

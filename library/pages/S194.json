@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S194",
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "弹性工具坞：弧线让位与吸附",
+    "guide": "划过侧栏工具感受弧线推开让位；点击选中吸附内容区，点击冻结工具触发错误态，按 Esc 复位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "dock",
+    "items": [
+      {
+        "id": "select",
+        "label": "选择箭头",
+        "tag": "常用",
+        "detail": "主工具放大贴近画布边缘，上下邻项沿柔顺弧线轻微让开。",
+        "disabled": false
+      },
+      {
+        "id": "brush",
+        "label": "手绘笔刷",
+        "tag": "绘制",
+        "detail": "选中时弹出笔径小标签并稳稳吸附到左侧工作边缘。",
+        "disabled": false
+      },
+      {
+        "id": "crop",
+        "label": "裁切框选",
+        "tag": "构图",
+        "detail": "激活时邻近按钮对称回弹拉开间距，避免误触旁边图标。",
+        "disabled": false
+      },
+      {
+        "id": "plugin",
+        "label": "插件插槽",
+        "tag": "未安装",
+        "detail": "点击未加载插件触发缺失提示，保持原工具坞秩序不乱。",
+        "disabled": true
+      }
+    ]
+  }
+}

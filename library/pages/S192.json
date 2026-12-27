@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S192",
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "焦点工作台：仅高亮当前操作区",
+    "guide": "移动光标或按方向键切换区域；点击确认进入聚焦态，点击锁定区域触发错误提示，按 Esc 退回默认。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "focus",
+    "items": [
+      {
+        "id": "canvas",
+        "label": "中央主画布",
+        "tag": "编辑区",
+        "detail": "保持原色与锐利边缘，其余面板柔和降对比度退至背景。",
+        "disabled": false
+      },
+      {
+        "id": "layers",
+        "label": "左侧图层栏",
+        "tag": "结构",
+        "detail": "选中时单独恢复清晰度，方便核对层级顺序与显隐状态。",
+        "disabled": false
+      },
+      {
+        "id": "props",
+        "label": "右侧参数栏",
+        "tag": "调节",
+        "detail": "聚焦数值滑块与颜色项，减少旁边预览框的视觉干扰。",
+        "disabled": false
+      },
+      {
+        "id": "export",
+        "label": "导出锁定区",
+        "tag": "只读",
+        "detail": "演示未授权区域的禁用拦截，点击后切入错误提示并可回退。",
+        "disabled": true
+      }
+    ]
+  }
+}

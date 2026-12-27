@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "N234",
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "鼠标走到哪亮到哪：暗场手电筒",
+    "guide": "移动光标或切换节点照亮暗处物件；点击定格当前光圈，点击暗锁区域触发错误提示，按 Esc 展开恢复。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "spotlight",
+    "items": [
+      {
+        "id": "lantern",
+        "label": "桌面旧台灯",
+        "tag": "左上",
+        "detail": "圆形光斑移至此处时显出暖黄灯罩纹理与木桌细纹。",
+        "disabled": false
+      },
+      {
+        "id": "compass",
+        "label": "黄铜指北针",
+        "tag": "中央",
+        "detail": "强光圈扫过表面反出细腻金属高光，指针刻度清晰可见。",
+        "disabled": false
+      },
+      {
+        "id": "notebook",
+        "label": "手写笔记页",
+        "tag": "右下",
+        "detail": "停留后暗角逐步退开，纸面铅笔批注与折角一览无余。",
+        "disabled": false
+      },
+      {
+        "id": "vault",
+        "label": "封存暗格",
+        "tag": "未解锁",
+        "detail": "模拟无法照透的锁定区域，点击触发错误态并提示解锁。",
+        "disabled": true
+      }
+    ]
+  }
+}

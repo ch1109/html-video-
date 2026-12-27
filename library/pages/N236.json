@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "id": "N236",
+  "interactive": {
+    "kind": "skeleton-load",
+    "title": "先给轮廓再给内容：骨架占位",
+    "guide": "切换「正常加载」与「模拟失败重试」查看灰块骨架如何原地填满且不跳版；按 Esc 重置回占位初始态。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "blocks": [
+      {
+        "id": "hero-banner",
+        "kind": "hero",
+        "title": "顶部主视觉横幅",
+        "meta": "固定高宽比占位，加载完成后原图无缝落位零抖动。",
+        "fail": false
+      },
+      {
+        "id": "stat-row",
+        "kind": "stat",
+        "title": "关键指标摘要",
+        "meta": "先出两段短灰条锁定行高，数值到位直接原地替换。",
+        "fail": false
+      },
+      {
+        "id": "feed-card",
+        "kind": "card",
+        "title": "精选案例卡片",
+        "meta": "图文比例预先锁死，杜绝加载途中下方正文突然跳动。",
+        "fail": false
+      },
+      {
+        "id": "remote-list",
+        "kind": "list",
+        "title": "远端评论列表",
+        "meta": "模拟弱网请求超时触发错误态，支持原位重试拉取。",
+        "fail": true
+      }
+    ],
+    "modes": [
+      {
+        "id": "normal",
+        "label": "正常加载"
+      },
+      {
+        "id": "error",
+        "label": "模拟失败重试"
+      }
+    ]
+  }
+}

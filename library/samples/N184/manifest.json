@@ -1,0 +1,86 @@
+{
+  "id": "N184",
+  "title": "叠化看时间过去",
+  "kind": "craft",
+  "effect": true,
+  "uses": [
+    "N184"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "保持底层画面 100% 不透明，将后一张画面按先慢后快再慢的透明度曲线慢慢盖上去，整体亮度不塌陷不发灰。",
+  "fit": "同机位时间流逝、季节更替、创作过程前后演变",
+  "unfit": "快节奏动作戏或前后构图完全无关的场景硬切",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.6,
+      "max": 3.0,
+      "step": 0.05,
+      "default": 1.8
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "柔和"
+    },
+    {
+      "key": "warmth",
+      "label": "中段光色偏移",
+      "type": "number",
+      "min": 0.0,
+      "max": 0.35,
+      "step": 0.01,
+      "default": 0.06
+    },
+    {
+      "key": "lumaLift",
+      "label": "防发灰亮度补偿",
+      "type": "number",
+      "min": 0.0,
+      "max": 0.2,
+      "step": 0.01,
+      "default": 0.05
+    }
+  ]
+}

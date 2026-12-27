@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S195",
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "桌面编舞：多窗口前后交接",
+    "guide": "悬停或键盘切换任务窗口，观察前后景交替；点击切至前景，点击受限窗触发错误态，按 Esc 恢复总览。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "choreo",
+    "items": [
+      {
+        "id": "brief",
+        "label": "任务单窗口",
+        "tag": "起点",
+        "detail": "作为任务锚点始终露出标题条，其余窗口绕它前后错位。",
+        "disabled": false
+      },
+      {
+        "id": "draft",
+        "label": "文稿编辑窗",
+        "tag": "进行中",
+        "detail": "前移成为主舞台，参考素材窗同步退至半遮挡后排。",
+        "disabled": false
+      },
+      {
+        "id": "preview",
+        "label": "成片预览窗",
+        "tag": "核对",
+        "detail": "平滑滑入中央并略微放大，仍留出左上任务标题以防迷路。",
+        "disabled": false
+      },
+      {
+        "id": "archive",
+        "label": "归档保险箱",
+        "tag": "锁定",
+        "detail": "模拟只读归档窗口拦截编辑请求，按 Esc 可直接撤回。",
+        "disabled": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "id": "N233",
+  "interactive": {
+    "kind": "scroll-drive",
+    "title": "产品不动，说明往上走：定焦讲解",
+    "guide": "滚动进度切换右侧文字段落，左侧产品同步点亮对应部位；点击未开放拆解段触发错误态，按 Esc 回开头。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "axis": "vertical",
+    "stops": [
+      {
+        "id": "body",
+        "label": "机身握持感",
+        "at": 0.0,
+        "detail": "相机稳锁左半区，右栏先讲重量配平与防滑纹路。",
+        "locked": false
+      },
+      {
+        "id": "lens",
+        "label": "镜头光学组",
+        "at": 36.0,
+        "detail": "镜头圈随之高亮放大一圈，说明文字聚焦近距对焦距离。",
+        "locked": false
+      },
+      {
+        "id": "dial",
+        "label": "顶部波轮组",
+        "at": 72.0,
+        "detail": "高亮区跳至机顶拨盘，交代单手盲操切换参数的手感。",
+        "locked": false
+      },
+      {
+        "id": "internal",
+        "label": "内部密封舱",
+        "at": 100.0,
+        "detail": "售后专享拆解说明已锁定，点击演示错误提示与回退。",
+        "locked": true
+      }
+    ],
+    "subject": "手持相机"
+  }
+}

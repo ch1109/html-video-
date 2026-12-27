@@ -1,0 +1,19 @@
+{
+  "id": "N236",
+  "title": "先给轮廓再给内容",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N236"],
+  "duration": 5.6,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "同总时长分屏对比白屏转圈与同位灰块骨架屏：骨架带 1.6s 周期扫光，并按标题→图片→步骤原地 0.3s 零位移填入。",
+  "params": [
+    {"key": "dish", "label": "菜谱标题", "type": "text", "max": 12, "role": "title", "default": "番茄鸡蛋面"},
+    {"key": "paper", "label": "外底色", "type": "color", "default": "#EFEAE0"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "S194",
+  "title": "弹性工具坞",
+  "kind": "style",
+  "effect": true,
+  "interactive": true,
+  "uses": ["S194"],
+  "duration": 5.4,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "左侧七个彩色工具连成弧线，光标上下滑过时靠近图标连续放大并向内容区伸出，右侧页面标题条与卡片同步换色。",
+  "params": [
+    {"key": "brand", "label": "工作区标题", "type": "text", "max": 10, "role": "title", "default": "弹性工具坞"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#F2F4F7"}
+  ]
+}

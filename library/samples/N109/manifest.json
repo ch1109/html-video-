@@ -1,0 +1,89 @@
+{
+  "id": "N109",
+  "title": "推挤换页",
+  "kind": "craft",
+  "effect": true,
+  "uses": [
+    "N109"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "单一进度值同步驱动两张整屏画面紧贴边缘同向推走，零缝隙、零回弹过冲，干脆翻过时间或状态。",
+  "fit": "同构图对比明显的季节更替、早晚切换、改造前后整页推进",
+  "unfit": "两场色调过度接近缺乏换页对比感的画面",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.35,
+      "max": 2.0,
+      "step": 0.05,
+      "default": 0.8
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "柔和"
+    },
+    {
+      "key": "direction",
+      "label": "推的方向",
+      "type": "choice",
+      "options": {
+        "向左": "向左",
+        "向右": "向右",
+        "向上": "向上",
+        "向下": "向下"
+      },
+      "default": "向左"
+    },
+    {
+      "key": "seamShadow",
+      "label": "拼缝轻阴影",
+      "type": "number",
+      "min": 0.0,
+      "max": 0.45,
+      "step": 0.02,
+      "default": 0.14
+    }
+  ]
+}

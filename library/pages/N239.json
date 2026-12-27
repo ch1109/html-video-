@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "id": "N239",
+  "interactive": {
+    "kind": "compare-wipe",
+    "title": "拉一下看从前和现在：竖线卷帘",
+    "guide": "左右拖动竖线滑块或点击对比要点即时扫看前后差异；点击锁定对照点触发错误提示，按 Esc 回到中位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "beforeLabel": "修复前原图",
+    "afterLabel": "修复后定稿",
+    "stops": [
+      {
+        "id": "sky",
+        "label": "天空明暗层次",
+        "at": 22.0,
+        "before": "阴天灰白发闷，云层边缘细节粘连。",
+        "after": "压暗蓝调显出云块过渡，通透不死白。",
+        "locked": false
+      },
+      {
+        "id": "bridge",
+        "label": "桥体灯光对比",
+        "at": 56.0,
+        "before": "石桥表面平淡均匀，缺少视觉焦点。",
+        "after": "桥头路灯泛起暖金光晕，冷暖前后拉开。",
+        "locked": false
+      },
+      {
+        "id": "water",
+        "label": "水面反光细节",
+        "at": 84.0,
+        "before": "倒影偏灰浑浊，亮部缺少波纹断点。",
+        "after": "水面清晰映出灯色碎光，层次立体利落。",
+        "locked": false
+      },
+      {
+        "id": "raw-lock",
+        "label": "底片原始档案",
+        "at": 98.0,
+        "before": "受保护母带只读存档，不可直接覆写。",
+        "after": "如需导出无损母版请先解锁校验权限。",
+        "locked": true
+      }
+    ]
+  }
+}

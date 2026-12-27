@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "id": "N232",
+  "interactive": {
+    "kind": "scroll-drive",
+    "title": "往下滚就潜到海底：多维联动",
+    "guide": "拖动滚动进度或点击水层停靠点，同步切换明暗底色、深度数字与出现生物；点击深沟禁区看错误态，按 Esc 复位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "axis": "depth",
+    "stops": [
+      {
+        "id": "sunlight",
+        "label": "海面日光层",
+        "at": 0.0,
+        "detail": "明亮青蓝水面透下碎光，表层鱼群与深度 0 米同步就位。",
+        "locked": false
+      },
+      {
+        "id": "twilight",
+        "label": "中层暮光区",
+        "at": 38.0,
+        "detail": "天光明显转冷压暗，半透明水母浮出并更新当前水深读数。",
+        "locked": false
+      },
+      {
+        "id": "midnight",
+        "label": "深海午夜层",
+        "at": 74.0,
+        "detail": "背景沉入靛黑，仅留微弱生物荧光点亮轮廓与细字说明。",
+        "locked": false
+      },
+      {
+        "id": "trench",
+        "label": "海沟封闭段",
+        "at": 100.0,
+        "detail": "水压超限暂未开放探索，点击触发错误提示可一键回升。",
+        "locked": true
+      }
+    ],
+    "subject": "海洋下潜"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "S192",
+  "title": "焦点工作台",
+  "kind": "style",
+  "effect": true,
+  "interactive": true,
+  "uses": ["S192"],
+  "duration": 5.2,
+  "poster": 2.35,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "软件界面整体褪成暖灰，光标移到目标卡片后仅该卡恢复彩色并弹出放大详卡，带虚线连回原位，含锁定项报错与收起复原。",
+  "params": [
+    {"key": "targetTitle", "label": "焦点卡片名", "type": "text", "max": 10, "role": "title", "default": "导出"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#EFECE6"},
+    {"key": "accent", "label": "聚焦绿色", "type": "color", "default": "#1F9D6D"},
+    {"key": "btnColor", "label": "按钮蓝色", "type": "color", "default": "#2563EB"}
+  ]
+}

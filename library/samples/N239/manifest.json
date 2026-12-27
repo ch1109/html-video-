@@ -1,0 +1,19 @@
+{
+  "id": "N239",
+  "title": "拉一下看从前和现在",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N239"],
+  "duration": 5.6,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "同机位两版河岸共用完全一致的远山、拱桥与岸线坐标，光标抓着白色竖线圆钮左右来回拖动对比烟囱与绿树。",
+  "params": [
+    {"key": "leftLabel", "label": "左侧标签", "type": "text", "max": 8, "default": "从前"},
+    {"key": "rightLabel", "label": "右侧标签", "type": "text", "max": 8, "default": "现在"}
+  ]
+}

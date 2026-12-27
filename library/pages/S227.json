@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "S227",
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "会呼吸的图标：轮廓表达状态",
+    "guide": "悬停预览不同反馈姿态，点击锁定当前状态；点击失败项模拟重试提示，按 Esc 回到待机呼吸。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "breathe",
+    "items": [
+      {
+        "id": "idle-pulse",
+        "label": "等待处理",
+        "tag": "呼吸",
+        "detail": "单色线框按慢节奏微微扩缩，提示后台仍在安静运行。",
+        "disabled": false
+      },
+      {
+        "id": "sync-ring",
+        "label": "正在同步",
+        "tag": "进度",
+        "detail": "轮廓转为轻快闭合环动，节奏匀称但不抢走正文注意力。",
+        "disabled": false
+      },
+      {
+        "id": "done-check",
+        "label": "完成确认",
+        "tag": "成功",
+        "detail": "线条收紧折成干净对勾并定住，明确告知已保存完成。",
+        "disabled": false
+      },
+      {
+        "id": "retry-warn",
+        "label": "网络中断",
+        "tag": "需重试",
+        "detail": "点击触发错误警示态与抖动提示，引导点击重新尝试。",
+        "disabled": true
+      }
+    ]
+  }
+}

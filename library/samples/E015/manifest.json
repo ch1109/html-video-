@@ -1,0 +1,19 @@
+{
+  "id": "E015",
+  "title": "邻项让位",
+  "kind": "effect",
+  "effect": true,
+  "interactive": true,
+  "uses": ["E015"],
+  "duration": 5.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "选中的图标按距离权重变大并向外伸出，邻项按远近连续让出间隙，内容面板即时同步，返回时如水波复位。",
+  "params": [
+    {"key": "title", "label": "标题", "type": "text", "max": 10, "role": "title", "default": "邻项让位"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#F5F3EE"}
+  ]
+}

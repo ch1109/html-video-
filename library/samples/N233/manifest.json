@@ -1,0 +1,20 @@
+{
+  "id": "N233",
+  "title": "产品不动，说明往上走",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N233"],
+  "duration": 5.6,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "左侧头盔结构图全程固定不动，右侧三段说明随滚动切换，讲到哪层只高亮对应部件，后脑旋钮旋转一圈，收束恢复全貌。",
+  "params": [
+    {"key": "title", "label": "标题", "type": "text", "max": 12, "role": "title", "default": "骑行头盔结构"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#F3F1EB"},
+    {"key": "accent", "label": "高亮橙色", "type": "color", "default": "#E8743B"}
+  ]
+}

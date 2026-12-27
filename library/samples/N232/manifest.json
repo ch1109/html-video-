@@ -1,0 +1,19 @@
+{
+  "id": "N232",
+  "title": "往下滚就潜到海底",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N232"],
+  "duration": 6.0,
+  "poster": 3.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "单一滚动进度同步驱动滚动条、页面位移、连续水色渐变（浅蓝→深蓝→近黑）、生物更替和深度读数 0→4000m。",
+  "params": [
+    {"key": "title", "label": "标题", "type": "text", "max": 12, "role": "title", "default": "往下滚就潜到海底"},
+    {"key": "maxDepth", "label": "最大深度（米）", "type": "number", "min": 1000, "max": 6000, "step": 500, "default": 4000}
+  ]
+}

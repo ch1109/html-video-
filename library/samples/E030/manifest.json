@@ -1,0 +1,92 @@
+{
+  "id": "E030",
+  "title": "同形跨尺度",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E030"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "围绕中心同心圆边界向外穿越放大，后一张画面在同一个圆口内由小长大接住视线，伴随比例尺圆环切换感完成跨尺度衔接。",
+  "fit": "宏观到微观、物件到内部结构、概念层级递进的示意连接",
+  "unfit": "需要如实标注连续实拍镜头的纪录片场景",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.7,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 1.35
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "柔和"
+    },
+    {
+      "key": "ringColor",
+      "label": "同心环颜色",
+      "type": "color",
+      "default": "#E6CFA0"
+    },
+    {
+      "key": "zoomStrength",
+      "label": "穿入放大力度",
+      "type": "number",
+      "min": 1.0,
+      "max": 3.0,
+      "step": 0.05,
+      "default": 1.85
+    },
+    {
+      "key": "ringWidth",
+      "label": "圆口描边粗细",
+      "type": "number",
+      "min": 0.004,
+      "max": 0.04,
+      "step": 0.002,
+      "default": 0.016
+    }
+  ]
+}

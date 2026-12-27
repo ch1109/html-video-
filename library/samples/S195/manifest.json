@@ -1,0 +1,19 @@
+{
+  "id": "S195",
+  "title": "桌面编舞",
+  "kind": "style",
+  "effect": true,
+  "interactive": true,
+  "uses": ["S195"],
+  "duration": 5.4,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "三个应用窗口轮流登台并退回底边标签位，核心文件胶囊始终稳停中央轴心，展示退场与进场重叠交接。",
+  "params": [
+    {"key": "fileName", "label": "文件胶囊名", "type": "text", "max": 12, "role": "title", "default": "提案.pdf"},
+    {"key": "paper", "label": "桌面底色", "type": "color", "default": "#EAEFF8"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "id": "E015",
+  "interactive": {
+    "kind": "hover-focus",
+    "title": "邻项让位：焦点放大推开四周",
+    "guide": "移动光标或方向键选中侧栏图标，看当前项放大且邻项顺次避让；点击禁用项看拦截，按 Esc 复原。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "variant": "repel",
+    "items": [
+      {
+        "id": "home",
+        "label": "总览首页",
+        "tag": "导航",
+        "detail": "放大后向右探出托盘边缘，下方两项柔和下移让出空隙。",
+        "disabled": false
+      },
+      {
+        "id": "library",
+        "label": "灵感库房",
+        "tag": "核心",
+        "detail": "成为视觉中心时上下邻项对称拉开，不出现重叠挤压。",
+        "disabled": false
+      },
+      {
+        "id": "timeline",
+        "label": "剪辑轨道",
+        "tag": "工作",
+        "detail": "选中项尺寸翻倍并附清晰名称，边缘小图标保持齐整对齐。",
+        "disabled": false
+      },
+      {
+        "id": "admin",
+        "label": "系统锁定",
+        "tag": "禁用",
+        "detail": "演示受权限限制项无法展开，点击后进入错误反馈态。",
+        "disabled": true
+      }
+    ]
+  }
+}

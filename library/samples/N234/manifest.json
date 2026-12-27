@@ -1,0 +1,19 @@
+{
+  "id": "N234",
+  "title": "鼠标走到哪亮到哪",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N234"],
+  "duration": 5.6,
+  "poster": 2.9,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "全黑开场，光标带出边缘柔和的圆形手电光斑依次照亮旧椅子、立式钢琴与睡猫，末尾扩满全屏揭晓暖黄斜顶阁楼全貌。",
+  "params": [
+    {"key": "headline", "label": "开场悬念字", "type": "text", "max": 10, "role": "title", "default": "这里有什么"},
+    {"key": "darkBg", "label": "暗幕底色", "type": "color", "default": "#0B0C0E"}
+  ]
+}
