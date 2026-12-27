@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "id": "WK-0086",
+  "title": "How Machines Learn",
+  "author": "CGP Grey (@CGPGrey)",
+  "say": "仅靠眉眼弧度与少量道具就在固定白板舞台里撑起生动情绪反馈，是表情播报间的标杆做法。",
+  "limits": "已抽帧核验前 5 分钟（00:00–05:00）核心火柴人播报舞台与黑板文案段落。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=R9OHn5ZF4Uo",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2017-12-18",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 540,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=R9OHn5ZF4Uo",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 12000000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 60.0,
+      "title": "极简浅灰舞台上的表情火柴人与望远镜机器人",
+      "see": "00:00 浅灰纹理固定白板上，皱眉火柴人操作 ATM，右侧戴绿帽小机器人举望远镜偷看；00:50 开心火柴人张开双臂，脑后长出彩色神经网络连线。",
+      "why": "仅靠眉眼弧度与少量道具就在固定白板舞台里撑起生动情绪反馈，是表情播报间的标杆做法。",
+      "refs": [
+        "S226",
+        "S228"
+      ],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 100.0,
+      "to": 210.0,
+      "title": "固定黑板舞台长文案拆解与领奖台淘汰对比",
+      "see": "01:40 深绿黑板上分列蜜蜂与数字 3 特征词表（wings/stripes/insect 对 no wings/3-shaped），火柴人手持教鞭逐条讲解；03:20 固定 1-2-3 领奖台与火炉同屏演示机器筛选。",
+      "why": "镜头纹丝不动，靠黑板与领奖台承托高密度分类长文案（S228），信息井然有序且极省制作成本。",
+      "refs": [
+        "S226",
+        "S228"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/27",
+  "by": "agent",
+  "at": "2026-12-27T19:00:56"
+}

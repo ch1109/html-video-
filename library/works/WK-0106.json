@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "id": "WK-0106",
+  "title": "But what is a Fourier series? From heat flow to drawing with circles | DE4",
+  "author": "3Blue1Brown (@3blue1brown)",
+  "say": "堪称“圆套圆画出一条鱼”（N242）的数学原型真片，直观展示多个匀速圆叠加绘出任意复杂轮廓。",
+  "limits": "原片约 24 分钟，已抽帧核验前 5 分钟（00:00–05:00）复数圆环首尾相接一笔画轮廓与三维波浪叠加段落。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=r6sGWTCMz2k",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2019-06-30",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 1440,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=r6sGWTCMz2k",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 19000000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 60.0,
+      "title": "大小递减旋转圆环首尾相接一笔勾勒闭合轮廓",
+      "see": "00:00 黑底顶部排列编号 -3 到 3 的旋转矢量圆，下方叠加圆环末端拖出蓝色光迹；00:50 数十根首尾相接的白色旋转矢量箭头持续联动，最末端笔尖拉出连续亮黄与白点闭合线条轮廓。",
+      "why": "堪称“圆套圆画出一条鱼”（N242）的数学原型真片，直观展示多个匀速圆叠加绘出任意复杂轮廓。",
+      "refs": [
+        "N242",
+        "S020"
+      ],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 145.0,
+      "to": 215.0,
+      "title": "三维热传导波面与多频正弦分量程序化合成",
+      "see": "02:30 三维灰格坐标系内黄蓝双波沿网格起伏；03:20 顶部并排五个加权波面（×0.81、×-0.53 等）同步合成下方复杂三维曲线。",
+      "why": "全程由开源代码引擎 Manim 程序化生成，视觉极度干净严谨，完美破零程序化视频与创意编程域（F16）。",
+      "refs": [
+        "N242",
+        "S020"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B2/15",
+  "by": "agent",
+  "at": "2026-12-27T19:00:56"
+}

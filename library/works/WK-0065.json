@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "id": "WK-0065",
+  "title": "Stripe Sessions 2026 keynote in 12 minutes",
+  "author": "Stripe",
+  "say": "单页只抛出一个高对比白底焦点卡片，随后用同构网格的逐格点亮承接概念展开，讲者固定在右侧小窗不抢主屏注意力，高效建立发布会演示的节奏感。",
+  "limits": "已抽帧实看 00:00–01:53（0.15–0.2 fps）核实幻灯片切页、白底卡片与等距模块展开片段，未完整观看剩余 10 分钟；views 为页面显示的 15K 近似值，片长按标题 12 分钟折算为 720 秒。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=8F4XyWYqZi8",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2026-04-30",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 720,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=8F4XyWYqZi8",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 15000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 53.0,
+      "to": 84.0,
+      "title": "Stripe Projects 白底卡片切入与等距模块阵列点亮",
+      "see": "亲眼看到的抽帧画面：00:53 左侧深蓝幻灯片展示纯白卡片并用黄底高亮关键句，右侧小窗停靠演讲者；01:00–01:20 切至等距方块网格，逐批点亮紫色、金色、红色模块图标并铺满视野。",
+      "why": "单页只抛出一个高对比白底焦点卡片，随后用同构网格的逐格点亮承接概念展开，讲者固定在右侧小窗不抢主屏注意力，高效建立发布会演示的节奏感。",
+      "refs": [
+        "S072"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-P0/01",
+  "by": "agent",
+  "at": "2026-12-27T19:00:55"
+}

@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "id": "WK-0079",
+  "title": "4K CAB VIEW: True to eye view of the Flåm Railway (Myrdal - Flåm)",
+  "author": "RailCowGirl (@RailCowGirl)",
+  "say": "固定轨道中心透视加隧道明暗节拍，自带天然的景别切换器，非常适合表现四季列车穿越感。",
+  "limits": "原片为全程驾驶室实景慢电视，已抽帧核验前 10 分钟（00:00–10:00）高海拔雪峰至山谷转换段。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=qee-VS8MvMs",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2020-06-19",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 3000,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=qee-VS8MvMs",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 329000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 120.0,
+      "title": "雪山站台发车驶入木梁防雪隧道",
+      "see": "00:00 第一人称轨道视角从红木雪山车站出发，前方红色列车驶出隧道；01:40 列车穿行木柱防雪走廊，左侧窗口闪过雪坡光影。",
+      "why": "固定轨道中心透视加隧道明暗节拍，自带天然的景别切换器，非常适合表现四季列车穿越感。",
+      "refs": [
+        "S139"
+      ],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 200.0,
+      "to": 420.0,
+      "title": "出洞豁然开朗的残雪冰湖与春意桦林",
+      "see": "03:20 轨道贴着积雪峻峰与冰湖弯行；05:00 穿过黑暗隧道洞口亮白强光；06:40 驶入初绿山坡与枯黄白桦交织的溪谷。",
+      "why": "借隧道全黑到亮白出口完成海拔与季节感过渡，短短数分钟呈现冬雪向春谷的景观演变。",
+      "refs": [
+        "S139"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/20",
+  "by": "agent",
+  "at": "2026-12-27T19:00:56"
+}

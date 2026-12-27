@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "id": "WK-0093",
+  "title": "epic conway's game of life",
+  "author": "Rational Animations (@RationalAnimations)",
+  "say": "极简黑白离散方格仅凭局部邻域规则即可稳定产出周期脉冲与定向滑翔，完美示范元胞自动机（N330）。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=C2vgICfQawE",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2011-10-04",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 240,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=C2vgICfQawE",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 5600000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 90.0,
+      "title": "四条局部演化规则与滑翔机对角发射",
+      "see": "00:00–00:40 黑底白字逐条交代二维方格网格的生死邻域规则；01:20 深灰细密方格上两台脉冲器沿对角线稳定射出白色滑翔机队列。",
+      "why": "极简黑白离散方格仅凭局部邻域规则即可稳定产出周期脉冲与定向滑翔，完美示范元胞自动机（N330）。",
+      "refs": [
+        "S083",
+        "N243",
+        "N330"
+      ],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 115.0,
+      "to": 210.0,
+      "title": "四向对称雪花晶簇扩散与几何方阵涌现",
+      "see": "02:00 中心亮格向外对称生长出繁复四向雪花星纹并向右发射粒子束；02:40–03:20 画面涌现大规模几何阵列与旋转对称脉冲花纹。",
+      "why": "从单点出发自动生长出四向对称雪花（N243）与规则几何旋转纹样（S083），一作贯通生成艺术与涌现算法。",
+      "refs": [
+        "S083",
+        "N243",
+        "N330"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B2/02",
+  "by": "agent",
+  "at": "2026-12-27T19:00:56"
+}

@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "id": "WK-0103",
+  "title": "Why can't prices just stay the same?",
+  "author": "Vox (@Vox)",
+  "say": "先抛反常识选题问题再用数据折线锁定冲突点，展现典型新闻解释视频的选题与脚本开篇叙事（F18）。",
+  "limits": "已抽帧核验前 4 分钟（00:00–04:00）通胀曲线引入、价格贴纸循环图解与核心论点转折段。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=NLtnm_bRzPw",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2024-05-15",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 360,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=NLtnm_bRzPw",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 2500000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 50.0,
+      "title": "多国 CPI 折线飙升开场与黄色高亮锚定异常点",
+      "see": "00:00 浅米底色上美英欧元区三条 CPI 折线冲破 10% 绿线，右上方用透明暖黄块高亮峰值；00:40 切入美国长期物价指数单线缓升并黄框框住 2023 节点。",
+      "why": "先抛反常识选题问题再用数据折线锁定冲突点，展现典型新闻解释视频的选题与脚本开篇叙事（F18）。",
+      "refs": [
+        "S240",
+        "N002",
+        "D03-01"
+      ],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 80.0,
+      "to": 170.0,
+      "title": "黄色价签美元符号贴纸与资金流向拆解闭环",
+      "see": "01:20 粗绿字 VIRTUOUS INFLATION CYCLE 上方悬着多张写满 $$$ 的黄色价签贴纸；02:00–02:40 绿色箭头把人群、价签贴纸、汽车家电消费与购物袋逐级串联拆解钱的去向。",
+      "why": "用高辨识度黄色价签/小票贴纸（S240）与分流箭头把金钱层层消耗可视化，同时呼应“一百杯之后”的资金漏斗拆解（N002）。",
+      "refs": [
+        "S240",
+        "N002",
+        "D03-01"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B2/12",
+  "by": "agent",
+  "at": "2026-12-27T19:00:56"
+}

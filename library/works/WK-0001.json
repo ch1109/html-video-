@@ -1,13 +1,18 @@
 {
   "v": 1,
   "id": "WK-0001",
-  "title": "Dear Upstairs Neighbors",
-  "author": "Connie He",
+  "title": "Dear Upstairs Neighbors | Official Trailer",
+  "author": "Google DeepMind (@googledeepmind / Connie He)",
   "dateOf": "制作文章那天",
   "say": "先画分镜、概念图和角色设定，用这些画训练模型。动作由动画师先做一遍粗稿，模型照着画。现实用冷色，幻想用粗笔触和霓虹色。",
   "take": "画风靠自己的画来定，动作靠粗稿来带，文字只补充说明。",
-  "limits": "只读了文章，没看到成片。训练专用模型要有自己的画和团队。",
+  "limits": "公开渠道目前为 Google DeepMind 官方 35 秒预告片，已完整逐段抽帧核验。",
   "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=eCk5VFKKz08",
+      "why": "原片主链接"
+    },
     {
       "platform": "blog.google",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/dear-upstairs-neighbors/",
@@ -23,13 +28,45 @@
   "kinds": [
     "ai"
   ],
-  "seconds": null,
-  "seen": "text",
+  "seconds": 35,
+  "seen": "page",
   "access": "ok",
-  "checkedAt": "2026-12-25",
-  "heat": [],
-  "clips": [],
-  "sourceKey": "FT-aifilm/w1",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=eCk5VFKKz08",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 61000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 13.0,
+      "title": "深蓝卧室与霓虹高跟鞋下楼声效具象化",
+      "see": "00:00 暗蓝色卧室里女孩在桌前打哈欠；00:06 一双霓虹洋红高跟鞋沿深蓝楼梯弹跳而下，每落一级炸出粉蓝粒子光斑。",
+      "why": "将楼上噪音转译成高饱和霓虹视觉冲击，与冷暗卧室形成强色温反差，6秒内交代冲突起因。",
+      "refs": [],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 13.0,
+      "to": 33.0,
+      "title": "笔触缠绕旋转、震动闹钟与手写故障片名",
+      "see": "00:13 人物在漆黑空间旋转，周身被紫青绿手绘霓虹笔触缠绕；00:20 绿色闹钟在青色网格与音箱前高频抖动；00:26 黑底故障噪点上出现抖动白色手写片名 DEAR UPSTAIRS NEIGHBORS。",
+      "why": "用高频笔触叠加与器物震动放大失眠烦躁感，片名直接沿用抖动手写字体，情绪首尾一致。",
+      "refs": [],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/01",
   "by": "library",
-  "at": "2026-12-26T00:19:05"
+  "at": "2026-12-27T19:00:55"
 }

@@ -2,29 +2,66 @@
   "v": 1,
   "id": "WK-0005",
   "title": "A Face Only a Mother Could Love",
-  "author": "Robert Gaudette",
+  "author": "Robert Gaudette (@RobertGaudetteAI)",
   "dateOf": "放映那天",
   "say": "八分钟短片，讲一个面部受伤的巴黎男人。报道说他大量重复生成，直到前后镜头对得上，接成 30 秒以上的长场面。",
   "take": "宁可多生成几遍挑接得上的，也不把接不上的硬剪在一起。",
-  "limits": "来源是转述报道，没看到作者自己的说明。",
+  "limits": "已对 0–180 秒区间按 0.1fps 抽帧核验主要段落与时间码，未逐帧播放 180 秒后片尾字幕。",
   "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=wytfCS-N8Sk",
+      "why": "原片主链接"
+    },
     {
       "platform": "letsdatascience.com",
       "url": "https://letsdatascience.com/news/runway-showcases-ai-generated-shorts-to-packed-audience-3825c8ad",
       "why": ""
     }
   ],
-  "published": "2026-06-11",
+  "published": "2026-04-23",
   "kinds": [
     "ai"
   ],
-  "seconds": null,
-  "seen": "text",
+  "seconds": 180,
+  "seen": "page",
   "access": "ok",
-  "checkedAt": "2026-12-25",
-  "heat": [],
-  "clips": [],
-  "sourceKey": "FT-aifilm/w5",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=wytfCS-N8Sk",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 21000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 40.0,
+      "title": "黑胶落针、面具墙片名与复古厨房独舞",
+      "see": "00:00–00:10 复古房间里人物放上黑胶并给唱针落盘特写；00:20 满墙面具中央挂着笑脸纸袋并叠白字衬线片名；00:30–00:40 主角在暖黄复古厨房独自起舞。",
+      "why": "用黑胶唱针声画开场锁定怀旧基调，面具墙居中构图直接点题，独舞镜头埋下情感反差。",
+      "refs": [],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 100.0,
+      "to": 140.0,
+      "title": "孩童高频切换多款面具蒙太奇",
+      "see": "01:40–02:20 孩童依次佩戴戏剧笑脸、骷髅、半面与纸袋面具的居中近景快切蒙太奇。",
+      "why": "固定机位与居中构图下连续置换面具材质，让身份伪装与疏离感在无台词状态下层层递进。",
+      "refs": [],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/05",
   "by": "library",
-  "at": "2026-12-26T00:19:05"
+  "at": "2026-12-27T19:00:55"
 }

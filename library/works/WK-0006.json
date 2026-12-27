@@ -2,28 +2,65 @@
   "v": 1,
   "id": "WK-0006",
   "title": "Lily",
-  "author": "Zoubeir ElJlassi",
+  "author": "zouba pav (Zoubeir ElJlassi)",
   "say": "整片保持阴沉的调子。先用 AI 帮忙画分镜，定下角色长什么样，再生成画面。",
   "take": "全片守住一种调子，比每个镜头都好看更重要。",
-  "limits": "来源是工具厂商的文章，没写画面怎么保持一致。",
+  "limits": "已对前 180 秒按 0.1fps 抽帧核验核心叙事与对白字幕画面，180 秒后片尾未全量展开。",
   "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=f2d40eY7P1s",
+      "why": "原片主链接"
+    },
     {
       "platform": "blog.google",
       "url": "https://blog.google/intl/en-mena/company-news/technology/lily-the-winner-of-the-global-ai-film-award/",
       "why": ""
     }
   ],
-  "published": "2026-01-14",
+  "published": "2026-01-11",
   "kinds": [
     "ai"
   ],
-  "seconds": null,
-  "seen": "text",
+  "seconds": 180,
+  "seen": "page",
   "access": "ok",
-  "checkedAt": "2026-12-25",
-  "heat": [],
-  "clips": [],
-  "sourceKey": "FT-aifilm/w6",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=f2d40eY7P1s",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 161000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 40.0,
+      "title": "黏土定格雨窗咖啡、街头涂鸦与夜雨电车",
+      "see": "00:00 湿润碎裂瓷砖上的黏土双脚；00:10 主角在雨痕咖啡馆窗边搅咖啡，窗外是蓝白突尼斯街景；00:20–00:40 图书馆雨窗吃三明治、走过 FREEDOM 涂鸦墙并乘绿色夜雨电车。",
+      "why": "全程保留手指捏痕与雨滴玻璃反射，用四段日常独行镜头把孤独质感焊死在黏土材质里。",
+      "refs": [],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 80.0,
+      "to": 140.0,
+      "title": "麻布沙发血渍布偶与幻觉对峙",
+      "see": "01:20 麻布沙发上出现带血渍的布偶；01:50–02:20 主角与布偶正反打对峙，画面底部字幕显示 This isn't real. It's all in my head 与 Stop it. You're just an object。",
+      "why": "材质由温润黏土切入粗糙麻布与破旧布偶，正反打逼近特写将心理崩塌具象化。",
+      "refs": [],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/06",
   "by": "library",
-  "at": "2026-12-26T00:19:05"
+  "at": "2026-12-27T19:00:55"
 }

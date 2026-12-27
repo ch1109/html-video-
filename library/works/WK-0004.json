@@ -1,30 +1,67 @@
 {
   "v": 1,
   "id": "WK-0004",
-  "title": "Dreams of Violets",
-  "author": "Ash Koosha、Pooya Koosha",
+  "title": "Dreams of Violets | Official Announcement Trailer",
+  "author": "Fountain Originals (@FountainOriginals / Ash Koosha, Pooya Koosha)",
   "dateOf": "采访更新于 6 月",
   "say": "75 分钟的长片，画面由 AI 生成。先写剧本，按传统拍片排好每场戏；剪辑、配乐、声音和调色由人来做。",
   "take": "先把每场戏怎么走想好，再去生成。",
-  "limits": "只读了采访。作者自己说构图和动作“还有很长的路要走”。",
+  "limits": "公开视频为官方 80 秒先导预告片，已完整抽帧核验。",
   "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=KN9NDpikYeM",
+      "why": "原片主链接"
+    },
     {
       "platform": "烂番茄",
       "url": "https://editorial.rottentomatoes.com/article/dreams-of-violets-ai-film-interview/",
       "why": ""
     }
   ],
-  "published": "2026-06",
+  "published": "2026-05-27",
   "kinds": [
     "ai"
   ],
-  "seconds": null,
-  "seen": "text",
+  "seconds": 80,
+  "seen": "page",
   "access": "ok",
-  "checkedAt": "2026-12-25",
-  "heat": [],
-  "clips": [],
-  "sourceKey": "FT-aifilm/w4",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=KN9NDpikYeM",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 93000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 26.0,
+      "title": "轮椅男孩走廊远眺与德黑兰雪山街景",
+      "see": "00:00–00:13 坐轮椅的男孩背影望向阳光洒入的走廊窗，接德黑兰雪山与米拉德塔远景（字幕 A gap in the earth.）；00:20–00:26 街头女子浅景深特写与眼部特写。",
+      "why": "从封闭室内剪向宏大城市雪山再急速推近眼部特写，三次景别跃迁快速建立压抑与个人视角。",
+      "refs": [],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 40.0,
+      "to": 73.0,
+      "title": "夜色警阵火光、室内蒙眼哭泣与灰空战机",
+      "see": "00:40–00:46 夜间防暴警盾阵接女子在火光前举手；01:00–01:13 室内蒙眼男子落泪、男孩在阳台掩面，以及灰暗天空划过的喷气机剪影。",
+      "why": "冷灰与火光橙交替快切，以沉默的人物掩面与天空剪影收尾，避免过度直白却留出沉重余韵。",
+      "refs": [],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/04",
   "by": "library",
-  "at": "2026-12-26T00:19:05"
+  "at": "2026-12-27T19:00:55"
 }

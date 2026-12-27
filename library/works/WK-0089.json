@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "id": "WK-0089",
+  "title": "But what is a neural network? | Deep learning chapter 1",
+  "author": "3Blue1Brown (@3blue1brown)",
+  "say": "纯黑底色配 Manim 数学矢量动画，先给全貌拓扑再清屏落回单节点定义，是图解代码剧场的典范节奏。",
+  "limits": "已抽帧核验前 5 分钟（00:00–05:00）神经网络结构与隐藏层程序化图解段。",
+  "links": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "why": "原片主链接"
+    }
+  ],
+  "published": "2017-10-05",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 1140,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 25000000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 100.0,
+      "to": 160.0,
+      "title": "手写数字输入与 784 维神经网络节点连线",
+      "see": "01:40 纯黑舞台左侧展示手写数字 1，中央由 784 个输入圆点经两层绿点隐藏层连向右侧 0–9 输出节点并黄框高亮 1；02:30 清屏只留单圆点与定义 Neuron -> Thing that holds a number。",
+      "why": "纯黑底色配 Manim 数学矢量动画，先给全貌拓扑再清屏落回单节点定义，是图解代码剧场的典范节奏。",
+      "refs": [
+        "S239"
+      ],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 200.0,
+      "to": 260.0,
+      "title": "手写数字 9 映射 784 节点与隐藏层黄框悬念",
+      "see": "03:20 手写数字 9 展开为竖排 784 节点列；04:10 完整网络展开后，金色方框套住中间两层并浮出大号黄色问号与标题 Hidden layers。",
+      "why": "把抽象矩阵映射具象为节点明暗与高亮线框，用视觉问号精准引导下一步算法推导。",
+      "refs": [
+        "S239"
+      ],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/30",
+  "by": "agent",
+  "at": "2026-12-27T19:00:56"
+}

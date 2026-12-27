@@ -1,12 +1,11 @@
 {
   "v": 1,
   "id": "WK-0003",
-  "title": "Air Head",
-  "author": "shy kids",
+  "title": "Sora Presents: \"Air Head\" by shy kids",
+  "author": "OpenAI (@OpenAI / shy kids)",
   "dateOf": "采访文章那天",
   "say": "主角的头是一只黄气球。气球颜色常常不对，靠后期重新上色统一。20 秒的素材往往只剪两三秒来用。",
   "take": "主角没有脸，就少了脸前后不一样这个大麻烦。",
-  "limits": "只读了采访，没看成片。用的是 2024 年的早期工具，现在的问题可能不同。",
   "links": [
     {
       "platform": "No Film School",
@@ -24,14 +23,14 @@
       "why": "写明了原作链接"
     }
   ],
-  "published": "2024-04-02",
+  "published": "2024-04-05",
   "kinds": [
     "ai"
   ],
-  "seconds": null,
-  "seen": "text",
+  "seconds": 78,
+  "seen": "page",
   "access": "ok",
-  "checkedAt": "2026-12-25",
+  "checkedAt": "2026-12-27",
   "heat": [
     {
       "platform": "YouTube",
@@ -42,10 +41,41 @@
       "value": 250000,
       "at": "2026-12-25",
       "basis": "页面显示“25万次观看”，是约数"
+    },
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=9oryIMNVtto",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 251000,
+      "at": "2026-12-27",
+      "basis": "页面显示（W6 外包核验）"
     }
   ],
-  "clips": [],
-  "sourceKey": "FT-aifilm/w3",
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 26.0,
+      "title": "逆光骑行切入黄色气球头主角肖像",
+      "see": "00:00–00:13 绿门前人物与逆光单车轮特写；00:20 穿条纹毛衣的黄色气球头男孩端坐灰背景前；00:26 主角奔跑穿过城市喷泉广场。",
+      "why": "先以日常实拍质感建立现实基调，再突然给出气球头定帧肖像，荒诞设定瞬间成立。",
+      "refs": [],
+      "dims": []
+    },
+    {
+      "id": "c2",
+      "from": 33.0,
+      "to": 60.0,
+      "title": "仙人掌温室通道与人群上空升空气球",
+      "see": "00:33 气球头主角走在两侧密布尖刺仙人掌的温室过道；00:46–00:53 航拍黄色气球在人群上空升起并切逆光细绳剪影；01:00 主角静立在满屋彩色气球的儿童生日派对中。",
+      "why": "用尖刺仙人掌与脆弱气球并置制造无对白视觉悬念，随后借生日派对群像把孤独感拉满。",
+      "refs": [],
+      "dims": []
+    }
+  ],
+  "sourceKey": "Outsource-W6/W6-B1/03",
   "by": "library",
-  "at": "2026-12-26T00:19:05"
+  "at": "2026-12-27T19:00:55"
 }
