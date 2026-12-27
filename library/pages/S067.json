@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S067",
+ "enName": "Documentary Map Diagram",
+ "definition": "低饱和深墨绿海域配米褐色等高线陆地，镜头缓慢推近并用红色虚线沿真实方位逐步画出路径，终点落下细白引线标注地名与示意说明。",
+ "fitLimit": "需要街景级实时导航精度的出行指南，或与地理空间毫无关联的纯情绪题材。",
+ "whyItWorks": "先交待大格局再平滑推进到重点区域，观众始终清楚自己身处何处；虚线按时间逐步延伸，将冰冷的距离转化成有过程的叙事行程。",
+ "generalPromptZh": "纪录片级低饱和地理图解画面，深墨绿暗角水域底色（#23312F）托起米褐橄榄色块陆地（#B7AA82 至 #C4B88F），地表叠加半透明细等高线与一条蓝灰弯曲水系（#5F8A94），表达 {TERRAIN_CONTEXT}；一条鲜红粗虚线（#C8372D）带起止圆点拱形串联 {ROUTE_PATH}；终点处斜拉出极细白色折线引出衬线地名 {LOCATION_LABEL} 与小号示意说明。整体带柔和暗角、沉稳克制、无花哨立体阴影。",
+ "generalMotionZh": "按 5.0 秒节奏展开：0.0–3.2 秒底图以缓入缓出缓慢推近约 1.8 倍并朝终点方向平稳平移；0.7–2.7 秒红色虚线自起点圆点沿着路径曲线依次画满至终点；2.4–3.0 秒路线接近抵达时，白色引线与衬线地名及示意小注柔和淡入；3.0–4.3 秒稳稳停住供观众看清地理关系；4.3–5.0 秒标注淡出、底图缓缓拉回。",
+ "generalPromptEn": "Documentary-style low-saturation cartographic diagram on a vignetted deep slate-green sea (#23312F). Muted khaki and olive landmasses (#B7AA82 to #C4B88F) feature delicate translucent contour lines and a winding blue-gray river (#5F8A94) depicting {TERRAIN_CONTEXT}. A bold crimson dashed route (#C8372D) anchored by round start and end dots arcs along {ROUTE_PATH}. At the destination, a hairline white angled leader line extends to a crisp serif place label reading {LOCATION_LABEL} above a tiny disclaimer note. Subtle edge vignette, serious editorial tone, flat layered textures, no glossy 3D effects.",
+ "fitTasks": [
+  "历史战役与迁徙路线复盘",
+  "地理科普与河流流域讲解",
+  "旅行纪实与航线行程交代",
+  "新闻深度调查背景地图"
+ ],
+ "howToMake": [
+  "水域统一压在深墨绿 #23312F 并加柔和暗角，陆地控制在低饱和米褐橄榄色系，保持层次不刺眼。",
+  "只用一种高辨识红 #C8372D 画带起止圆点的虚线路径（线段约 9px、间隔 6px），确保在地形上清晰跳出。",
+  "标注引线用 1px 纯白细折线独立置于缩放层之外，防止镜头放大时地名发虚或比例失真。",
+  "所有推测或简化轨迹必须在主标签下方以小字注明示意说明，边界与方位务必核对真实资料。"
+ ],
+ "commonPitfalls": [
+  "开场就把整条路线一次性画完，丢失行程推进的悬念感。",
+  "地名文字跟着底图一起缩放，放大后边缘发糊或遮挡终点。",
+  "镜头推近方向偏离主路径终点，观众失去空间方向感。",
+  "随意编造地理坐标或边界细节，削弱纪录片可信度。"
+ ],
+ "coreTraits": [
+  {
+   "label": "先全后近",
+   "text": "缓慢推镜把全局轮廓拉向关键节点，建立清晰方位感。"
+  },
+  {
+   "label": "虚线生发",
+   "text": "红虚线按时间顺序拱向终点，把空间距离演成移动过程。"
+  },
+  {
+   "label": "折线引注",
+   "text": "白细线从终点斜拉至留白区落字，主次分明不压路线。"
+  },
+  {
+   "label": "低饱沉稳",
+   "text": "深绿米褐配色压住燥气，红色只承担路线唯一焦点。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S067"
+}

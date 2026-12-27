@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S068",
+ "enName": "Financial Chart Explainer",
+ "definition": "在深邃蓝黑网格画布上按时间顺序逐根绘出对比色蜡烛走势，待拐点显现后右上展开明黄结论底条并同步圈注末端区间。",
+ "fitLimit": "缺乏真实数据依据的情绪喊单，或承诺固定收益的营销推广片。",
+ "whyItWorks": "观众先完整看清先起后落再回升的走势过程，最后才跳出结论条与黄圈，逻辑上先给证据再下判断，显得客观紧凑且有说服力。",
+ "generalPromptZh": "深蓝黑暗底（#0D131F）财经数据解说版式，铺设极淡水平参考网格线，画布中下部自左向右整齐排布红绿高对比 {CHART_SERIES} 呈现阶段性起伏与拐点；右上角留白区放置醒目明黄实心底条配粗黑无衬线大字 {CONCLUSION_HEADLINE}，走势图末端关键区间以一圈细明黄圆环精准圈出，左上角极小灰白字标注 {SOURCE_OR_DEMO_NOTE}。画面干脆利落、无多余花哨图标与背景噪点。",
+ "generalMotionZh": "按 4.0 秒紧凑节奏推进：0.1–2.2 秒网格保持静止，蜡烛柱或走势节点自左向右依时间轴逐根生长显现，先经历波动回调再拉升；2.0–2.4 秒右上明黄底条自左向右快速展开露出黑体结论；2.3–2.6 秒明黄细圆圈淡入精准套住末端拐点；2.6–3.5 秒全图静止供阅读；3.5–4.0 秒圆圈、高亮条与图表按反序干脆收回。",
+ "generalPromptEn": "Dark navy-charcoal (#0D131F) financial chart explainer layout with faint horizontal gridlines across the background. Along the lower-middle frame, crisp contrasting red-and-green bars depicting {CHART_SERIES} step cleanly from left to right showing fluctuation and a turning point. In the upper-right negative space sits a bold solid yellow highlight bar with chunky black sans-serif text reading {CONCLUSION_HEADLINE}, echoed by a thin yellow circle highlighting the key terminal cluster of bars. Tiny muted gray text in the top-left displays {SOURCE_OR_DEMO_NOTE}. Clean, authoritative broadcast-data aesthetic, sharp vector shapes, zero clutter.",
+ "fitTasks": [
+  "财经资讯与市场行情解说",
+  "企业营收与销量周期复盘",
+  "流量价格走势与拐点分析",
+  "行业研报核心数据短视频"
+ ],
+ "howToMake": [
+  "画布底色压暗至深蓝黑 #0D131F，网格线透明度控制在 8%–12%，保证走势柱成为绝对主角。",
+  "全片遵守统一的涨跌配色口径（A 股红涨绿跌或国际绿涨红跌），不可前后混用或随意变色。",
+  "明黄高亮色全屏严格限定在“右上结论条”与“末端圈注环”两处，形成直接的文字-数据视线映射。",
+  "左下或左上角常驻小号来源与时间周期标注，示例模拟数据必须清晰写明非真实行情。"
+ ],
+ "commonPitfalls": [
+  "图表还没画完就抢先弹出结论条，显得先射箭后画靶。",
+  "同屏高亮多个黄条或圈注多个点，反而模糊真正拐点。",
+  "圈注位置与结论文字所指时间段对不上，引发专业质疑。",
+  "漏标涨跌颜色定义、时间范围或数据来源，缺乏严谨度。"
+ ],
+ "coreTraits": [
+  {
+   "label": "逐根推演",
+   "text": "蜡烛按时间依次生长，先看完整波动再接住最终判断。"
+  },
+  {
+   "label": "黄条落论",
+   "text": "右上角明黄底黑字高反差收口，一句话概括核心拐点。"
+  },
+  {
+   "label": "同色圈注",
+   "text": "细黄圆圈精确锁定末端区域，把结论文字钉回数据上。"
+  },
+  {
+   "label": "口径透明",
+   "text": "角落保留灰白小字注明示例走势或来源，维持克制可信。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S068"
+}

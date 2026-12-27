@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S071",
+ "enName": "Case File Investigation Board",
+ "definition": "暗角软木板上微倾钉着白边照片与时间便签，鲜红图钉作支点牵出红线依次连成闭合线索网，末尾一枚红印章由大压小重重盖下定音。",
+ "fitLimit": "轻松明亮的日系商品促销，或影射真实无关人员的未经证实指控内容。",
+ "whyItWorks": "每一根红线伸向下一个节点都在暗示因果关联，观众会不由自主沿着线自行推理；红印章的急速压落将发散的线索收束成一个极具冲击力的结论。",
+ "generalPromptZh": "悬疑档案调查软木线索板俯拍构图，暖棕颗粒软木板背景叠加四周聚光暗角，板面带随意微倾角度错落钉着数张拍立得白边线索卡 {EVIDENCE_ITEMS} 与一张浅米黄方形便签纸 {KEY_NOTE_TEXT}；每张卡片顶部居中压着鲜红圆形图钉，一条醒目绷直的鲜红细线索依次串联各枚图钉形成闭合折线关系网，画面中央留出印章落点空间供 {STAMP_VERDICT} 红色方印压印。整体呈写实暗调侦查氛围、轻微纸片投影、克制悬疑感。",
+ "generalMotionZh": "按 4.8 秒悬疑节奏推进：0.0–0.25 秒暗角软木板上仅静置拍立得卡片与便签，建立疑问空间；0.25–2.9 秒鲜红细线从起点图钉出发，按每段约 0.45 秒的匀速逐段连接至所有线索节点并闭合；3.0–3.25 秒红线闭环瞬间，结论红印章从两倍大小急促砸落至板面原位；3.25–4.3 秒稳稳定格供凝视线索关系；4.3–4.8 秒印章淡出、红线按原路退回。",
+ "generalPromptEn": "Top-down detective investigation corkboard composition with warm brown textured cork and soft moody edge vignetting. Slightly tilted Polaroid-style white-bordered evidence cards depicting {EVIDENCE_ITEMS} are pinned asymmetrically alongside a pale cream square sticky note reading {KEY_NOTE_TEXT}. Glossy red push pins anchor the top of each item, connected in sequence by a taut vivid red string forming a closed angular network. Open central cork space accommodates a bold red verdict stamp reading {STAMP_VERDICT}. Realistic paper shadows, restrained suspenseful tungsten lighting, tactile analog archive aesthetic.",
+ "fitTasks": [
+  "深度人物与商业内幕梳理",
+  "悬疑案件与历史谜案科普",
+  "品牌溯源与关键事件时间线",
+  "剧本杀与推理互动开场"
+ ],
+ "howToMake": [
+  "软木底面叠加强暗角压暗四角，把聚光中心自然收拢到中央被红线包围的区域。",
+  "线索照片与便签做 3°–8° 的自然随机微倾并加浅短投影，避免像相册一样横平竖直。",
+  "所有红线端点必须严丝合缝落在图钉圆心，按真实叙事时间顺序一段段依次画出。",
+  "结尾印章动作务必干脆（由大到小 0.2 秒压定），切忌使用拖沓柔和的淡入。"
+ ],
+ "commonPitfalls": [
+  "红线一开始就全盘铺出，丧失逐条抽丝剥茧的推理快感。",
+  "照片排列得过度齐整像网格相册，缺少现场拼凑的真实感。",
+  "红线直接斜穿过照片中央人脸或文字区，显得粗糙凌乱。",
+  "在虚构悬疑片中使用真实无关人员照片，带来肖像与名誉风险。"
+ ],
+ "coreTraits": [
+  {
+   "label": "图钉锚定",
+   "text": "拍立得与便签靠红图钉微倾固定，自带真实档案触感。"
+  },
+  {
+   "label": "红线连结",
+   "text": "红线按因果顺序一段段连成闭环，激发观众自行推理。"
+  },
+  {
+   "label": "聚光暗角",
+   "text": "软木板边缘压暗、中心提亮，强化私密侦查的紧绷气氛。"
+  },
+  {
+   "label": "重章收尾",
+   "text": "红印章由大急缩砸落板面，把散落线索压成一个明确结论。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S071"
+}

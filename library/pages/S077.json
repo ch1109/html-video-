@@ -90,6 +90,50 @@
    }
   ]
  },
- "by": "p4w2-t02",
- "at": "2026-12-27T11:45:59"
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "enName": "High-Impact Promo Burst",
+ "definition": "高饱和鲜红放射条纹底上居中放置明黄锯齿爆炸牌，以超大描边价格与划掉原价的强烈对比聚拢全部视线，配合彩纸飘落与节拍脉冲拉满抢购紧迫感。",
+ "fitLimit": "追求静谧格调的艺术与奢侈品品牌，以及需要严谨克制的公益医疗内容。",
+ "whyItWorks": "四周旋转放射线把视线强制聚向画面正中，先看到高价再划线跳出低价形成鲜明心理落差，让用户在两秒内毫无思考阻力地记住优惠力度。",
+ "generalPromptZh": "高冲击电商大促海报构图，饱和正红与深红相间的放射状条纹自中心向外满铺整个画面；顶部居中压出带深红粗描边的明黄特粗无衬线活动标题 {PROMO_HEADLINE}；画面正中占据最大视觉面积的是一枚鲜黄多齿爆炸贴标牌，内部先置浅灰小字划线原价 {ORIGINAL_PRICE}，其下醒目排列超大白描边正红特粗数字 {SALE_PRICE} 及极小号示例注脚 {DEMO_NOTE}；画面四周散落少量白黄红彩纸碎片但避开文字区。全程高饱和、热力十足、直击利益点。",
+ "generalMotionZh": "按 4.0 秒两轮快拍节奏推进：0.0–0.7 秒明黄爆炸贴随背景放射线缓慢旋转并以每秒两次的节拍轻微胀缩（放大约 7%），先展示原价；0.7–0.9 秒红线干脆划掉原价，大号价格在 0.2 秒内快速滚动砸落至优惠现价；0.9–2.0 秒稳稳停住供观众记住价格，彩纸持续轻快飘落；2.0–4.0 秒可再做一轮脉冲强调巩固记忆。",
+ "generalPromptEn": "High-impact e-commerce promotional burst poster featuring saturated crimson and scarlet alternating sunburst rays radiating from the center of the frame. At the top sits a chunky bold yellow sans-serif headline with a thick dark-red outline reading {PROMO_HEADLINE}. Dominating the dead center is a large vivid yellow jagged starburst badge showcasing a smaller struck-through original anchor price reading {ORIGINAL_PRICE} above a massive red-filled white-outlined sale figure reading {SALE_PRICE} with a tiny disclaimer note reading {DEMO_NOTE}. Scattered white, yellow, and red rectangular confetti flakes fall around the edges without obstructing the price. Energetic, urgent retail aesthetic, crisp bold vector outlines.",
+ "fitTasks": [
+  "电商大促节点限时价格揭示",
+  "直播间秒杀口播贴片与转场",
+  "线下门店周年庆清仓海报",
+  "外卖与团购满减抢购弹窗"
+ ],
+ "howToMake": [
+  "底板锁定高饱和红黄撞色组合，放射条纹中心严格对齐爆炸贴圆心，强化向心聚焦。",
+  "主现价字号至少是原价数字的 2.5 倍以上并加纯白粗描边，确保一秒内先读到手价。",
+  "原价保留短暂展示后再用斜线快速划除，配合现价数字滚落制造清晰心理锚定。",
+  "四周彩纸保持稀疏并贴近边缘分布，严禁遮挡价格小数点、货币符号或活动期限。"
+ ],
+ "commonPitfalls": [
+  "同一屏塞入三四个不同商品价格，视线来回打架全没记住。",
+  "原价与现价字号拉不开差距，消费者感觉不到折扣力度。",
+  "飘落的彩纸片过大过密直接盖住价格数字或币种符号。",
+  "使用虚构抬高原价误导消费，或演示素材未标明示例价。"
+ ],
+ "coreTraits": [
+  {
+   "label": "放射聚焦",
+   "text": "旋转红纹所有射线汇向中央爆炸牌，视线无处逃逸。"
+  },
+  {
+   "label": "红黄撞色",
+   "text": "极致高饱和红黄搭配白描边红字，在信息流里瞬间抢眼。"
+  },
+  {
+   "label": "锚定落差",
+   "text": "先现原价再快速划线滚出低价，两秒直观建立划算感。"
+  },
+  {
+   "label": "跟拍脉冲",
+   "text": "标牌配合节拍轻快胀缩并撒落稀疏彩纸，拉满热闹气氛。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S077"
 }

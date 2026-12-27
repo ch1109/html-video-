@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S073",
+ "enName": "Chat Thread Narrative",
+ "definition": "在干净极简的自制聊天界面里，让短句气泡左右错落逐条弹出，借关键句之前那三个跳动的输入中圆点拉长停顿、制造悬疑反转或幽默抖包袱。",
+ "fitLimit": "需要庄重公信力的官方公告，或用虚构对话冒充真实聊天记录作为指控证据。",
+ "whyItWorks": "聊天窗口是所有人每天面对的熟界面，观众会把“三个点一直在闪却没发出来”本能读作犹豫或隐瞒，极简的停顿就能生出很强的代入紧张感。",
+ "generalPromptZh": "极简自制手机聊天叙事界面构图，柔和浅暖灰聊天底板上方设有一条简洁浅白顶栏并居中写有对象名称 {CONTACT_NAME}；画面左右两侧以高区分度的纯色圆形头像区分对话双方，左侧白底圆角气泡显示 {LEFT_MESSAGES}，右侧清新浅绿圆角气泡显示 {RIGHT_MESSAGE}；气泡间留出宽裕垂直呼吸感并采用大号清晰无衬线黑字，无任何真实社交软件标识、状态栏图标或花哨装饰背景。",
+ "generalMotionZh": "按 5.5 秒情绪节奏展开：0.2–0.6 秒首条左侧白气泡从头像侧微过冲弹性弹出；1.2–1.6 秒右侧浅绿气泡紧接回复；1.6–2.3 秒左侧气泡位出现三个循环起伏的“输入中”圆点故意让人等待；2.3–2.7 秒反转短句气泡突然弹出改变气氛；3.3–3.9 秒整列对话上滚并出现短暂迟疑回复；4.1–5.1 秒对方再次输入却未发出，随后全屏轻柔淡出。",
+ "generalPromptEn": "Minimalist custom messaging interface narrative layout over a soft warm off-white chat background. A clean pale header bar centers the contact label {CONTACT_NAME}. Two distinctly colored flat circular avatars anchor opposite sides of the screen, framing rounded white incoming speech bubbles showing {LEFT_MESSAGES} on the left and a soft pastel-green outgoing bubble displaying {RIGHT_MESSAGE} on the right. Crisp readable dark sans-serif typography, generous vertical spacing between messages, completely generic UI with zero real-world app logos, no status bar clutter, clean modern flat rendering.",
+ "fitTasks": [
+  "悬疑反转与惊悚短视频钩子",
+  "都市情感与家庭群情景短剧",
+  "搞笑吐槽与客服误会段子",
+  "故事型账号开篇三秒留存"
+ ],
+ "howToMake": [
+  "使用完全中性自制的顶栏和纯色圆头像，左右双方头像色相与气泡底色务必拉足对比（如左橙白配右蓝绿）。",
+  "单条气泡严格控制在短句（2–12 字），保证手机竖屏或横屏缩略图里一扫就能读完。",
+  "故意错开消息间隔：常规寒暄短促弹出，关键反转句前务必塞入 0.7–1.2 秒的跳动输入三点。",
+  "新消息顶起旧消息时采用平滑滚动过渡，杜绝画面生硬跳帧。"
+ ],
+ "commonPitfalls": [
+  "每条消息弹出的间隔机械均等，完全丢失等待与反转张力。",
+  "把一整段长篇大论塞进单个气泡，观众根本没耐心读完。",
+  "左右两侧头像颜色相近或气泡底色雷同，一眼分不清谁在说话。",
+  "直接仿冒真实即时通讯软件商标，或伪造真实人物聊天截图误导观众。"
+ ],
+ "coreTraits": [
+  {
+   "label": "左右分明",
+   "text": "高对比双色头像配白绿错落气泡，扫一眼即分说话双方。"
+  },
+  {
+   "label": "短句逐弹",
+   "text": "每条信息简短锐利、从头像侧轻弹落位，模拟真实打字感。"
+  },
+  {
+   "label": "三点悬念",
+   "text": "在反转句前特意插入跳动的输入圆点，借停顿拉满张力。"
+  },
+  {
+   "label": "中性无标",
+   "text": "纯自制极简界面剔除一切真实软件标识，安全且百搭题材。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S073"
+}

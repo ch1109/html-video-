@@ -90,6 +90,50 @@
    }
   ]
  },
- "by": "ft-intake",
- "at": "2026-12-27T11:55:13"
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "enName": "Editorial Magazine Spread",
+ "definition": "仿照实体精品刊物的跨页对开网格，用低饱和陶土红或暖米单色底衬托巨大高对比衬线主标，与右侧规整的窄行宽双栏细线正文区形成优雅留白对话。",
+ "fitLimit": "追求喧闹快拍叫卖的强促销切片，以及依赖繁密编号图标拆解的步骤说明书。",
+ "whyItWorks": "左右对页通过大面积色块与精致字距建立起从容克制的呼吸感，翻页时视觉重量在图像与超大字间优雅互换，却始终锚定在同一套出版网格上。",
+ "generalPromptZh": "高端纸刊杂志跨页编辑版式构图，温暖低饱和陶土砖红满版单色背景（亦可切米白铜版纸底）；左半跨页稳稳安放一枚极巨大、笔画粗细反差优雅的高对比衬线主标题或单字 {HERO_TYPOGRAPHY}，呈柔和暖米象牙白色；右半跨页严格对齐等宽双栏，整齐排布模拟文章行长的细水平米白正文排线块 {COLUMN_COPY_LINES}；右下角低调放置极小号衬线页码 {PAGE_NUMBER}。整体考究克制、边距宽阔、无多余装饰图标与阴影。",
+ "generalMotionZh": "按 4.0 秒杂志翻页节奏推进：0.0–1.6 秒前一张跨页（如左人像静物配右衬线标题）静静停驻供细腻端详；1.6–2.4 秒整页沿水平方向以缓入缓出平滑左移切换，仿佛优雅翻至下一页砖红跨页；2.4–3.6 秒新跨页大字与双栏正文稳稳停留（停留远长于滑动）；3.6–4.0 秒继续平稳滑回形成循环。",
+ "generalPromptEn": "Refined editorial magazine spread layout set on a warm low-saturation terracotta brick-red full-bleed background. The left half of the spread anchors an oversized elegant high-contrast serif display character or short headline reading {HERO_TYPOGRAPHY} in soft ivory cream. The right half follows a strict two-column print grid filled with neatly spaced thin horizontal ivory lines representing {COLUMN_COPY_LINES}, with a tiny serif page folio reading {PAGE_NUMBER} tucked into the bottom-right corner. Generous outer margins, crisp flat print aesthetic, unhurried literary elegance, zero decorative icons or drop shadows.",
+ "fitTasks": [
+  "时尚生活与美学品牌故事片",
+  "设计师与人物深度专访开场",
+  "人文书评与文学播客视觉包装",
+  "季节特辑与精品画册章节页"
+ ],
+ "howToMake": [
+  "全局选定一套高对比优雅衬线字体承担主标题与页码，严格禁止混用圆体或可爱装饰字。",
+  "保持四周页边距宽阔且前后两页绝对一致，右半页正文严格控制在窄行宽双栏内。",
+  "单页坚持单一视觉重心原则（要么主打大字版面，要么主打优质人像静物），绝不两头抢戏。",
+  "跨页滑动过渡控制在 0.7–0.9 秒缓入缓出，静止阅读停留时间至少是滑动时长的两倍。"
+ ],
+ "commonPitfalls": [
+  "每页既塞满大图又顶着超大字标题，失去杂志该有的留白呼吸。",
+  "误用活泼圆体或厚重黑体当主标题，气质瞬间变廉价。",
+  "翻页时左右页边距或基线位置不统一，丢失出版网格秩序。",
+  "滑屏速度太快且停留过短，观众根本来不及读出优雅氛围。"
+ ],
+ "coreTraits": [
+  {
+   "label": "衬线大标",
+   "text": "宽大高对比衬线字定调气质，自带纸质精品刊物高级感。"
+  },
+  {
+   "label": "跨页双栏",
+   "text": "左右重视觉与窄双栏文本清晰分工，行距均匀极易阅读。"
+  },
+  {
+   "label": "陶土暖底",
+   "text": "低饱和砖红配暖象牙白文字，色温柔和温润而不刺眼。"
+  },
+  {
+   "label": "停长动短",
+   "text": "静止停留远大于平缓翻页时间，营造不慌不忙的阅读感。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S078"
 }

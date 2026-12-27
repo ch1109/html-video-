@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S082",
+ "enName": "Sports Broadcast Versus",
+ "definition": "深蓝动态斜纹背景前，红蓝两块统一倾斜角的色带从两侧冲入夹住中央纯白斜切比分牌，比分跳动瞬间整牌放大震动并迸发短促黄色放射光。",
+ "fitLimit": "强调合作共赢的和谐品牌宣言，以及节奏舒缓平静的冥想或教学视频。",
+ "whyItWorks": "倾斜几何天然自带速度感和对抗火药味，红蓝左右夹击直指中央白牌比分；仅在得分那一瞬猛烈爆发随后立刻恢复，让更新后的比分显得更抓人。",
+ "generalPromptZh": "体育竞技赛事对阵比分牌构图，深海军蓝动态斜条纹背景上横贯一条统一约 8°–12° 倾斜角的对抗主带：左侧高饱和正红斜切色带标出白色粗斜体 {TEAM_A_NAME}，右侧高饱和电光蓝斜切色带标出白色粗斜体 {TEAM_B_NAME}，正中嵌入一块倾斜度一致的纯白锐边比分主牌展示超大深藏青数字 {MATCH_SCORE}，主牌下方居中紧贴一条明黄斜切细横条写有深色 {MATCH_CLOCK_STATUS}。画面硬朗锐利、零圆角零柔和投影、充满赛场张力。",
+ "generalMotionZh": "按 4.0 秒热血节奏展开：0.1–0.5 秒红蓝两侧色带从画外先快后慢高速对冲夹住中央白色比分牌；0.5–1.5 秒对阵信息稳稳定格展示原比分；1.5–1.62 秒得分瞬间数字猛地跳变为新比分，白牌放大约 14% 并做极短促震动，四周短暂迸出明黄锐利射线；1.62–1.95 秒迅速收稳散去射线；1.95–3.6 秒稳定展示新比分，末尾两侧干脆滑出。",
+ "generalPromptEn": "Dynamic sports broadcast versus scoreboard graphic against a deep navy diagonal-striped arena backdrop. Two bold opposing skewed banners lock sharply around a central white angled scorecard: the vivid red left wing displays bold white slanted text reading {TEAM_A_NAME}, the bright royal-blue right wing displays {TEAM_B_NAME}, and the crisp pure-white center plate showcases oversized deep-navy digits reading {MATCH_SCORE}. Tucked cleanly beneath the center plate sits a slanted bright-yellow timing bar showing {MATCH_CLOCK_STATUS}. Sharp razor edges, unified italic slant angle, zero rounded corners, electrifying athletic energy.",
+ "fitTasks": [
+  "球赛与电子竞技对阵预告",
+  "实时比分播报与精彩进球卡点",
+  "辩论赛与校园竞技PK开场",
+  "产品参数硬核对比对决栏"
+ ],
+ "howToMake": [
+  "全画面的色带、白牌、底部黄条和斜体文字必须共用同一倾斜角（推荐 8°–12°），速度感才统一。",
+  "对抗双方锁定高饱和冷暖对立色（红蓝、橙青、紫黄），绝不用相近色削弱阵营对抗。",
+  "比分板保持纯净高对比白底黑字并占中央最大面积，底部黄色时间条仅作轻巧补充。",
+  "得分震动与放射闪光严格限制在 0.3–0.5 秒内完成，随后迅速归稳确保比分读清。"
+ ],
+ "commonPitfalls": [
+  "左右色带、中牌与时间条的倾斜角度各自为政，视觉显歪。",
+  "比分变化毫无动效反馈，观众错失进球得分的兴奋瞬间。",
+  "得分后画面一直抖动不停，导致观众看不清到底几比几。",
+  "红蓝双方色相过于接近或彩度过暗，失去对抗火药味。"
+ ],
+ "coreTraits": [
+  {
+   "label": "统一斜切",
+   "text": "全屏色块和字体共用一致倾斜角，天然带出疾速对抗感。"
+  },
+  {
+   "label": "红蓝对冲",
+   "text": "冷暖双色带从两侧夹击中央，立刻立住鲜明双方阵营。"
+  },
+  {
+   "label": "白牌镇中",
+   "text": "纯白大块比分牌锁死画心，超大深色数字一秒读清战况。"
+  },
+  {
+   "label": "短促爆点",
+   "text": "得分仅在瞬间放大微震迸光，收稳后依然利落耐看。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S082"
+}

@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S083",
+ "enName": "Generative Geometric Grid",
+ "definition": "在严整深色网格里填入五六种克制明快色与有限基础几何模块，靠固定随机种子按斜线铺开，再让各格错峰旋转九十度不断拼出意外的新图案。",
+ "fitLimit": "需要极强单一产品实物特写聚焦的带货画面，或大段细小密集文字叠加排布。",
+ "whyItWorks": "单看每一格都极其简单好懂，组合起来却千变万化；局部突然旋转九十度时原本断开的弧线与色块瞬间接通成新图形，制造极具秩序感的好奇与惊喜。",
+ "generalPromptZh": "包豪斯与现代生成艺术几何网格构图，满幅严整无留白的 12×7 方形网格阵列无缝拼接，每一格随机填入有限基础几何模块（四分之一圆、同心圆环、对角三角、平行细条纹与双弧转角），配色严格限定在 {PALETTE_COLORS} 等六七种高饱和明快复古撞色与深底色之间；相邻格子的圆弧与斜边在拼接边界形成 {VISUAL_MOTIF_PATTERN} 的奇妙视觉连结。平面纯粹无描边、无渐变、零文字杂物、极具秩序节奏与构成美感。",
+ "generalMotionZh": "按 4.0 秒算法循环推进：0.0–1.4 秒几何方块按左上至右下对角斜线波次依次长大铺满，相邻斜线延迟约 0.09 秒；0.9–1.8 秒各格错开起点陆续平滑旋转 90°，弧线与色条意外接合成新图形；1.8–2.9 秒短暂停顿并微调局部模块；2.9–3.8 秒再次错峰转回 90°；3.5–4.0 秒全网格轻巧同步缩小退出形成闭环。",
+ "generalPromptEn": "Modern Bauhaus-inspired generative geometric grid composition filling the full frame edge to edge in a crisp 12-by-7 modular square matrix. Every tile contains one clean flat vector primitive (quarter-circle arcs, concentric rings, diagonal split triangles, parallel stripe bars, or curved corner connectors) rendered strictly within {PALETTE_COLORS} against deep dark neutral tiles. Adjacent arcs and diagonals accidentally align across cell seams to form rhythmic {VISUAL_MOTIF_PATTERN} patterns. Crisp razor-flat vector art, zero gradients, zero drop shadows, playful algorithmic precision.",
+ "fitTasks": [
+  "设计峰会与艺术节主视觉背景",
+  "展陈大屏等候画面与动态墙",
+  "创意包装与建筑数学视觉科普",
+  "电子杂志章节转场过场片"
+ ],
+ "howToMake": [
+  "全局网格务必严丝合缝（如 16:9 用 12×7 或 8×5），所有格子尺寸绝对统一不留缝隙偏差。",
+  "只选 3–6 种基础几何母题与固定调色板，靠模块旋转方向创造无限丰富变奏。",
+  "程序生成时务必锁定固定随机种子，确保每次渲染、重播和修改衔接完全一致。",
+  "旋转动画保持每格错开 0.1–0.5 秒触发，杜绝所有方块僵硬地在同一拍同步翻面。"
+ ],
+ "commonPitfalls": [
+  "每帧重新随机抽图导致画面疯狂闪烁，完全看不出构成美。",
+  "调色板失控塞进十几种杂色，模块之间失去了整体和谐感。",
+  "网格间距参差不齐，破坏了包豪斯算法美学最核心的秩序感。",
+  "在高度花哨的生成阵列上直接叠细小正文，观众根本读不清字。"
+ ],
+ "coreTraits": [
+  {
+   "label": "严整模数",
+   "text": "满屏等大正方形无缝拼接，以极强网格秩序托住丰富变化。"
+  },
+  {
+   "label": "有限母题",
+   "text": "圆弧、条纹与三角反复组合，靠少量色板生出万千排法。"
+  },
+  {
+   "label": "错峰旋合",
+   "text": "相邻方块分批旋转九十度，让断开的弧线意外接成新图案。"
+  },
+  {
+   "label": "种子锁定",
+   "text": "规则化随机配合固定种子，保证每次重播都稳健可控。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S083"
+}

@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S069",
+ "enName": "Medical Cross-Section Illustration",
+ "definition": "在浅薄荷绿或洁净浅蓝白底上呈现结构清晰的柔和剖面插画，搭配由外向内逐条伸出的青绿细引线与文字标注，冷静安心地讲清身体内部层次。",
+ "fitLimit": "代替专业医生做出个人诊断建议的内容，或依赖暗黑血腥渲染制造恐吓的猎奇题材。",
+ "whyItWorks": "剖面把看不见的内部层理直接铺开，柔和低饱和的青绿、暖粉与米白配色大幅减轻观众对生理结构的视觉不适，引线按空间顺序逐条落字方便记忆。",
+ "generalPromptZh": "洁净医学科普剖面插画风格，柔和浅薄荷蓝白渐变背景上居中偏左绘制一处结构准确的 {ANATOMICAL_SUBJECT} 横切剖面，采用低饱和哑光暖粉、米杏、浅灰蓝细腻分层着色并带柔和半透明边缘过渡，清晰区分各层组织与 {INTERNAL_ELEMENTS}；右侧留白区预留整洁水平排列空间，以纤细青绿圆点折线依次引出 {STRUCTURE_LABELS}，角落附极小号示意标注。整体安心清爽、严谨易懂、无血腥强反光。",
+ "generalMotionZh": "按 4.8 秒舒缓节奏呈现：0.0–0.4 秒仅保留剖面主体做极轻微的呼吸或脉搏律动；0.4–2.2 秒四条青绿引线按从外层到内腔的空间顺序依次绘出，每条绘制约 0.5 秒、间隔 0.35 秒，线条抵达终点后对应中文名称柔和淡入；2.2–4.2 秒全部标注稳稳停留供记忆，内部微动持续轻缓运行；4.2–4.8 秒引线与文字同步柔和收回。",
+ "generalPromptEn": "Clean medical cross-section illustration style on a soft pale mint-blue to white background. Positioned slightly left of center is an anatomically clear cutaway of {ANATOMICAL_SUBJECT}, rendered in calm low-saturation matte blush pink, warm cream, and soft translucent slate-blue layers with smooth edges distinguishing internal tissues and {INTERNAL_ELEMENTS}. Clean right-side negative space holds crisp teal dot-tipped leader lines pointing horizontally to neat labels for {STRUCTURE_LABELS}, with a subtle tiny diagram caption in the bottom corner. Reassuring, clinical yet approachable textbook aesthetic, zero gore, no harsh specular glare.",
+ "fitTasks": [
+  "心血管与器官结构健康科普",
+  "口腔与皮肤护理原理解析",
+  "患者教育与诊室科普屏",
+  "生物学与植物组织课堂图解"
+ ],
+ "howToMake": [
+  "背景保持极浅冷薄荷绿或浅蓝白（明度 92%–96%），让温和低饱和的粉米色解剖剖面自然浮现。",
+  "引线使用统一青绿细线并在起点加实心小圆点，所有水平延伸段右对齐锁在同一垂直线，严禁交叉。",
+  "若是矢量平涂插画可用均匀平色配柔和层级；若是半透明立体科普图，只留极轻暗部过渡，避开湿滑血腥高光。",
+  "动画时先让剖面建立微弱生理律动，再严格按由外到内或由主到次顺序逐条伸出引线并落字。"
+ ],
+ "commonPitfalls": [
+  "所有标注和引线同时弹出，信息堆在一起无从读起。",
+  "使用高饱和鲜红配漆黑阴影，引发观众生理不适和焦虑。",
+  "引线互相交叉或斜穿核心组织区域，破坏阅读秩序。",
+  "未核对专业解剖比例与术语，或省略示意说明。"
+ ],
+ "coreTraits": [
+  {
+   "label": "温和低饱",
+   "text": "浅薄荷底配哑光暖粉米黄，既看清层次又消除血腥压迫。"
+  },
+  {
+   "label": "剖面直观",
+   "text": "直接切开展示内外多层结构，省去绕弯的文字描述。"
+  },
+  {
+   "label": "有序引线",
+   "text": "青绿圆点细线从外向内逐条拉出，文字右端规整对齐。"
+  },
+  {
+   "label": "轻缓律动",
+   "text": "内部微幅胀缩或流动赋予画面生命感，但不抢标注焦点。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S069"
+}

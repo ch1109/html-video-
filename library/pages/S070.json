@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S070",
+ "enName": "Broadcast News Package",
+ "definition": "深蓝斜纹演播室背景下，用底部通栏白底标题条、红斜切角标与最底端滚动字幕构建权威资讯包装，借主窗左缩配合现场窗右滑实现连线分屏。",
+ "fitLimit": "冒充真实电视台或媒体机构发布虚假新闻的内容，以及需要细腻留白的情绪叙事短片。",
+ "whyItWorks": "固定的版面坐标让观众无需重新找字，红色角标立刻锚定事件状态，主窗让位给现场窗的物理位移把话语权从演播室自然交到事件现场。",
+ "generalPromptZh": "新闻播报包装双窗连线构图，深海军蓝动态暗斜条纹背景上规整悬浮两个等高矩形视窗：左侧为 {PRIMARY_STUDIO_VIEW}，右侧为 {FIELD_SCENE_VIEW}，两窗之间留出清晰蓝底间距；视窗下方横贯一条干净纯白底色通栏标题条写有粗黑体 {HEADLINE_TEXT}，标题条左上角斜压一枚鲜红底白字状态角标 {STATUS_TAG}，画面最底端贯穿深蓝黑细栏排布白色连续滚动字幕 {TICKER_TEXT}。整体规整、醒目、零多余装饰。",
+ "generalMotionZh": "按 5.0 秒演播室包装节奏推进：0.1–0.6 秒红色状态角标与纯白标题条率先从左侧先快后慢滑入到位；0.8–1.4 秒原本占满画面的主窗平滑向左收窄至半宽，同时右侧现场视窗顺势滑入对齐形成双窗；1.4–4.2 秒双窗稳稳停驻，底部滚动字幕保持匀速左移不中断；4.2–4.8 秒现场窗退回、主窗复原并滑走标题条。",
+ "generalPromptEn": "Broadcast news split-screen packaging layout over a deep navy-blue diagonal-striped studio backdrop. Two crisp equal-height rectangular frames sit side by side with a clean gap: the left frame holds {PRIMARY_STUDIO_VIEW} and the right frame displays {FIELD_SCENE_VIEW}. Beneath them spans a full-width solid white lower-third headline bar with bold dark sans-serif text reading {HEADLINE_TEXT}, topped on the left by a slanted vivid red live-style status badge reading {STATUS_TAG}. Along the very bottom edge runs a dark navy ticker ribbon displaying scrolling white micro-copy {TICKER_TEXT}. Authoritative, clean television graphics aesthetic, flat crisp edges, stable readable text zones.",
+ "fitTasks": [
+  "行业资讯周报与要闻汇总",
+  "活动与发布会现场连线包装",
+  "校园与企业内部新闻播报",
+  "赛事或政策快讯多机位呈现"
+ ],
+ "howToMake": [
+  "背景选用深海军蓝斜条纹，双窗之间保留 2%–3% 间隔，让信息容器利落脱离背景。",
+  "标题条底色保持纯白且占画面底部约 14%–18% 安全区，文字字号须确保一行完整放下不折行。",
+  "状态角标用斜切鲜红块配白字压住标题条左上边缘，制造电视直播的即时辨识度。",
+  "最底端滚动条字体小而均匀、速度缓慢平稳，确保不与上方主标题抢视觉重心。"
+ ],
+ "commonPitfalls": [
+  "标题文字过长被迫缩得极小或折成两行，破坏通栏稳重感。",
+  "分屏动画中左右两个画面窗口互相重叠穿帮。",
+  "底部滚动字幕流速太快闪烁不停，根本看不清字句。",
+  "直接套用真实电视台台标或虚构新闻来源，引发合规风险。"
+ ],
+ "coreTraits": [
+  {
+   "label": "固定信息带",
+   "text": "角标、白条标题与底端字幕各有专属槽位，扫视极快。"
+  },
+  {
+   "label": "主让副进",
+   "text": "演播主窗主动左缩腾出空间，现场画面顺滑接入成双屏。"
+  },
+  {
+   "label": "深底托白字",
+   "text": "暗蓝斜纹背景配高对比白底标题条，复杂画面下依旧清晰。"
+  },
+  {
+   "label": "底栏持续流",
+   "text": "细长字幕条慢速左移补充背景信息，维持播报现场感。"
+  }
+ ],
+ "by": "p2b-writer-1",
+ "at": "2026-12-27T14:20:00",
+ "sourceKey": "P-2b-1/S070"
+}
