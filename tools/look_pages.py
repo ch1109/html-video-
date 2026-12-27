@@ -594,7 +594,16 @@ def check(root: Path) -> list[str]:
 
 # ---------------------------------------------------------------- 画面
 
-def _media(root: Path, ref: str, *, sk_idx: dict[str, Any] | None = None, s_idx: dict[str, Any] | None = None, every: dict[str, dict[str, Any]] | None = None) -> dict[str, Any] | None:
+def _media(
+    root: Path,
+    ref: str,
+    *,
+    sk_idx: dict[str, Any] | None = None,
+    s_idx: dict[str, Any] | None = None,
+    shows_idx: dict[str, Any] | None = None,
+    works_idx: dict[str, dict[str, Any]] | None = None,
+    every: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any] | None:
     """一个画面的地址、来路、能不能换内容。文件不在就返回空。"""
     from tools import look_api, look_slots as slots, look_works as works
     m = MEDIA.fullmatch(ref)
@@ -602,7 +611,7 @@ def _media(root: Path, ref: str, *, sk_idx: dict[str, Any] | None = None, s_idx:
         return None
     kind, key = m[1], m[2]
     if kind == "sample":
-        s = lib.samples(root).get(key) or lib.shows(root).get(key)
+        s = (s_idx if s_idx is not None else lib.samples(root)).get(key) or (shows_idx if shows_idx is not None else lib.shows(root)).get(key)
         w = look_api._wall(root, s) if s else None
         if not w or not w["loop"]:
             return None
@@ -615,7 +624,7 @@ def _media(root: Path, ref: str, *, sk_idx: dict[str, Any] | None = None, s_idx:
         return x and _file(aid, x)
     if kind == "clip":
         hit = works.CLIP.fullmatch(key)
-        w = works.load_all(root).get(hit[1]) if hit else None
+        w = (works_idx if works_idx is not None else works.load_all(root)).get(hit[1]) if hit else None
         c = next((c for c in w["clips"] if c["id"] == hit[2]), None) if w else None
         return c and _film(works.clip(w, c))
     a = (every if every is not None else lib.load_all(root)).get(key)
@@ -643,7 +652,17 @@ def _show(row: dict[str, Any]) -> dict[str, Any]:
 
 # ---------------------------------------------------------------- 拼成一页
 
-def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, Any]], *, s_idx: dict[str, Any] | None = None, sk_idx: dict[str, Any] | None = None, every: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+def _auto(
+    root: Path,
+    a: dict[str, Any],
+    used: set[str],
+    clips: list[dict[str, Any]],
+    *,
+    s_idx: dict[str, Any] | None = None,
+    shows_idx: dict[str, Any] | None = None,
+    sk_idx: dict[str, Any] | None = None,
+    every: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
     """还没人写解说的画面也要能看：标题用文件自己的说明，不编。"""
     all_assets = every if every is not None else lib.load_all(root)
     aid, out = a["id"], []
@@ -651,12 +670,13 @@ def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, A
         if (ref := f"clip:{c['ref']}") not in used:
             out.append({"id": f"film-{c['ref'].lower().replace('#', '-')}", "media": ref, **_film(c), "title": c["title"], "shortTitle": c["title"][:8], "storyNote": c["see"], "highlights": c["why"], "by": f"{c['author']}《{c['workTitle']}》"})
     s = (s_idx if s_idx is not None else lib.samples(root)).get(aid)
-    if s and f"sample:{aid}" not in used and (m := _media(root, f"sample:{aid}", sk_idx=sk_idx, s_idx=s_idx, every=all_assets)):
+    if s and f"sample:{aid}" not in used and (m := _media(root, f"sample:{aid}", sk_idx=sk_idx, s_idx=s_idx, shows_idx=shows_idx, every=all_assets)):
         dur, spec = s["duration"], a.get("spec") or {}
         out.append({"id": "sample", "media": f"sample:{aid}", **m, "title": s.get("title") or a["name"], "shortTitle": "样片", "storyNote": s.get("note") or "",
                     "segments": [{"start": round(p["from"] * dur, 2), "end": round(p["to"] * dur, 2), "label": re.split(r"[，。；,;]", p["action"])[0][:14]} for p in (spec.get("phases") or [])[:5]]})
-    for i, x in lib.shows(root, aid).items():
-        if f"sample:{i}" not in used and (m := _media(root, f"sample:{i}")):
+    aid_shows = {i: m for i, m in shows_idx.items() if i.startswith(f"{aid}-")} if shows_idx is not None else lib.shows(root, aid)
+    for i, x in aid_shows.items():
+        if f"sample:{i}" not in used and (m := _media(root, f"sample:{i}", sk_idx=sk_idx, s_idx=s_idx, shows_idx=shows_idx, every=all_assets)):
             out.append({"id": f"show-{i[-1]}", "media": f"sample:{i}", **m, "title": x["title"], "shortTitle": x["title"][:8], "storyNote": x.get("note") or ""})
     files = [x for x in media.view(root, aid) if not x["missing"]]
     by = {x["role"]: x for x in files}
@@ -671,7 +691,7 @@ def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, A
     for n, x in enumerate(files, 1):
         if x["role"] != "variant" and (ref := f"file:{aid}/{x['file']}") not in used:
             out.append({"id": f"file-{n}", "media": ref, **_file(aid, x), "title": x.get("subject") or f"示例 {n}", "shortTitle": (x.get("subject") or f"示例 {n}")[:8], "storyNote": x.get("alt") or ""})
-    if not s and a["kind"] != "tech" and f"sketch:{aid}" not in used and (m := _media(root, f"sketch:{aid}", sk_idx=sk_idx, s_idx=s_idx, every=all_assets)):
+    if not s and a["kind"] != "tech" and f"sketch:{aid}" not in used and (m := _media(root, f"sketch:{aid}", sk_idx=sk_idx, s_idx=s_idx, shows_idx=shows_idx, every=all_assets)):
         out.append({"id": "sketch", "media": f"sketch:{aid}", **m, "title": "动作示意", "shortTitle": "示意"})
     for n, x in enumerate(lib.tech_demos(root, a) if a["kind"] == "tech" else [], 1):
         if x.get("loop"):
@@ -747,6 +767,7 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, 
     a = all_assets[aid]
     s_idx = box["samples"] if box else None
     sk_idx = box["sketches"] if box else None
+    shows_idx = box["shows"] if box else None
     m_own = (s_idx if s_idx is not None else lib.samples(root)).get(aid)
     if s_idx is not None and not m_own and a["kind"] != "tech":
         k = lib.sketch(root, a, sk_idx, s_idx)
@@ -754,14 +775,33 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, 
         from tools import look_sketch
         m_own = s_idx.get(shown) or look_sketch.live_manifest(root, shown)
     spec = look_resolve.filled(root, a, manifest=m_own if s_idx is not None else None).get("spec") or {}
-    p, place = load(root, aid), tax.place(root, a)
+    p = (box["pages"].get(aid) or {}) if box else load(root, aid)
+    place = tax.place(root, a)
     libs = tax.libs(root)
-    fill = lambda rows: [_show({**c, **m, **({"by": "《{}》".format(works.load_all(root)[m["work"]]["title"])} if m["mediaType"] == "film" else {}), "styleId": c.get("styleId") or m["styleId"]}) for c in rows or [] if (m := _media(root, c["media"], sk_idx=sk_idx, s_idx=s_idx, every=all_assets))]  # noqa: E731
+    works_idx: dict[str, dict[str, Any]] | None = None
+
+    def _works() -> dict[str, dict[str, Any]]:
+        nonlocal works_idx
+        if works_idx is None:
+            works_idx = works.load_all(root)
+        return works_idx
+
+    def fill(rows: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+        filled_rows = []
+        for c in rows or []:
+            w_idx = _works() if c["media"].startswith("clip:") else None
+            m = _media(root, c["media"], sk_idx=sk_idx, s_idx=s_idx, shows_idx=shows_idx, works_idx=w_idx, every=all_assets)
+            if m:
+                extra = {"by": "《{}》".format(_works()[m["work"]]["title"])} if m["mediaType"] == "film" else {}
+                filled_rows.append(_show({**c, **m, **extra, "styleId": c.get("styleId") or m["styleId"]}))
+        return filled_rows
+
     cases, variants, close = fill(p.get("cases")), fill(p.get("variants")), fill(p.get("nearStyles"))
     for c in close:
         c["styleName"] = all_assets[c["styleId"]]["name"]
     used = {c["media"] for c in [*(p.get("cases") or []), *(p.get("variants") or [])]}
-    auto = [_show(c) for c in _auto(root, a, used, works.by_ref(root).get(aid, []), s_idx=s_idx, sk_idx=sk_idx, every=all_assets)]
+    clips = (box["clips"] if box else works.by_ref(root)).get(aid, [])
+    auto = [_show(c) for c in _auto(root, a, used, clips, s_idx=s_idx, shows_idx=shows_idx, sk_idx=sk_idx, every=all_assets)]
     films = [c for c in [*cases, *auto] if c["grade"] == "film"]
     rank = {"applied": 0, "principle": 1}
     cases = [*films, *[c for c in cases if c["grade"] != "film"], *sorted((c for c in auto if c["grade"] != "film"), key=lambda c: rank[c["grade"]])]

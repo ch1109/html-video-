@@ -127,16 +127,36 @@ def proof(kind: str, x: dict[str, bool]) -> tuple[str, str]:
 
 # ---------------------------------------------------------------- 选哪一种
 
+_LINKS_BY_ASSET_CACHE: dict[str, tuple[list[dict[str, str]], int, dict[str, list[dict[str, str]]]]] = {}
+
+
+def _links_by_asset(root: Path) -> dict[str, list[dict[str, str]]]:
+    """按资产编号索引 cat.links(root)，将 plan() 查询从线性扫描降至 O(1)。"""
+    links = cat.links(root)
+    key = str(root)
+    hit = _LINKS_BY_ASSET_CACHE.get(key)
+    if hit is not None and hit[0] is links and hit[1] == len(links):
+        return hit[2]
+    idx: dict[str, list[dict[str, str]]] = {}
+    for x in links:
+        idx.setdefault(x["asset"], []).append(x)
+    if len(_LINKS_BY_ASSET_CACHE) >= 8:
+        _LINKS_BY_ASSET_CACHE.clear()
+    _LINKS_BY_ASSET_CACHE[key] = (links, len(links), idx)
+    return idx
+
+
 def plan(root: Path, a: dict[str, Any], entry: str = "") -> dict[str, Any] | None:
     """按条目或所在库，这一条该先看什么。技术和没归类的没有建议，用普通资料页。"""
     rows, eid = table(root), str(entry or "").split("@")[0]
-    if eid in rows and any(x["entry"] == eid and x["asset"] == a["id"] for x in cat.links(root)):
+    asset_links = _links_by_asset(root).get(a["id"], ())
+    if eid in rows and any(x["entry"] == eid for x in asset_links):
         return {**rows[eid], "from": "entry", "entry": eid}
     code = tax.place(root, a).get("lib") if a["kind"] != "tech" else ""
     base = by_lib(root).get(code or "")
     if not base:
         return None
-    mine = [rows[x["entry"]] for x in cat.links(root) if x["asset"] == a["id"] and x["role"] == "demo" and x["entry"].startswith(code)]
+    mine = [rows[x["entry"]] for x in asset_links if x["role"] == "demo" and x["entry"].startswith(code)]
     if mine and all(r["own"] for r in mine) and len({r["type"] for r in mine}) == 1:
         return {**mine[0], "from": "special"}
     return {**base, "from": "library"}
