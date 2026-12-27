@@ -1,7 +1,7 @@
 /* S235 数值仪表纸：米纸仪表上，数字轮从 96.4 滚到 103.7，正号、小数点和 kPa 保持原位，下方红三角同步指向刻度。 */
 AVSLook.sample("S235", {
   duration: 7,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
     const { ease, seg, lerp } = AVSLook;
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -9,6 +9,7 @@ AVSLook.sample("S235", {
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+    const headline = String(params.headline ?? "数值仪表纸").trim();
 
     return {
       facts: () => ({ id: "S235", start: 96.4, end: 103.7 }),
@@ -32,6 +33,25 @@ AVSLook.sample("S235", {
         ctx.strokeStyle = "#CFC5B4";
         ctx.lineWidth = 3 * u;
         ctx.beginPath(); ctx.roundRect(cx - bw * 0.5, cy - bh * 0.42, bw, bh, 18 * u); ctx.fill(); ctx.stroke();
+        if (headline) {
+          const npMaxW = bw * 0.72;
+          let nfs = Math.round(24 * u);
+          const nx = cx - bw * 0.5 + 34 * u;
+          const ny = cy - bh * 0.42 + 34 * u;
+          ctx.save();
+          ctx.fillStyle = "#C9332B";
+          ctx.beginPath(); ctx.arc(nx + 5 * u, ny, 5 * u, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#57534E";
+          ctx.font = `700 ${nfs}px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif`;
+          const nw = ctx.measureText(headline).width;
+          if (nw > npMaxW && nw > 0) {
+            nfs = Math.max(12, Math.floor(nfs * (npMaxW / nw)));
+            ctx.font = `700 ${nfs}px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif`;
+          }
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(headline, nx + 20 * u, ny + 1 * u, npMaxW);
+          ctx.restore();
+        }
 
         // 固定原位的 + 号、数字滚轮、固定小数点、固定 kPa
         const fSize = Math.round(126 * u);
