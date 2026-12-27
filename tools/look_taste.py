@@ -218,7 +218,8 @@ def explore(root: Path, every: dict[str, Any], d: dict[str, Any], count: int = 6
         if any(v in f.get(k, ()) for k, v in no):
             continue
         fresh = [k for k, vs in f.items() if k in liked and not vs & liked[k]] if liked else list(f)
-        rows.append((len(fresh), i, f))
+        same_liked = sum(1 for k, vs in f.items() if k in liked and vs & liked[k]) if liked else 0
+        rows.append((len(fresh) - same_liked, i, f))
     rows.sort(key=lambda r: (-r[0], r[1]))
     out: list[tuple[int, str, dict[str, set[str]]]] = []
     while rows and len(out) < count:  # 彼此也要不一样

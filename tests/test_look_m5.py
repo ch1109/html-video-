@@ -38,9 +38,9 @@ def test_m5_n069_t05_grade_notes_and_strict_c05_near_styles():
     gn = p["gradeNotes"]
     assert gn and gn["summary"]
     assert {c["zone"] for c in gn["checks"]} == {"skin", "shadow", "highlight", "accent"}
-    # 相近风格铁律：严禁跨库凑数，只能推 C05 同库，且封面必须取调色后效果图
-    assert len(p["nearStyles"]) == 3
-    assert {c["styleId"] for c in p["nearStyles"]} == {"N070", "N181", "N271"}
+    # 相近风格铁律：严禁跨库凑数，只能推 C05 同库，且封面必须取调色后效果图（含波次二B新增 N358）
+    assert len(p["nearStyles"]) >= 3
+    assert {"N070", "N181", "N271"} <= {c["styleId"] for c in p["nearStyles"]}
     for c in p["nearStyles"]:
         assert tax.place(REPO, lib.get(REPO, c["styleId"]))["lib"] == "C05"
         assert "after-" in (c.get("imageUrl") or c.get("posterUrl") or ""), c
