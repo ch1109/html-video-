@@ -1,0 +1,37 @@
+{
+  "id": "N356",
+  "items": [
+    {
+      "role": "before",
+      "subject": "天空替换合成（处理前）",
+      "alt": "同一幅河畔石屋与石拱桥实景仅替换顶部过曝灰白阴天为暖金粉紫晚霞，并同步染暖桥下水波倒影，天际线锐利无白边。",
+      "tool": "Puppeteer + Canvas/WebGL 确定性同构图渲染",
+      "prompt": "拍摄【建筑或山水实景天际线】，原图天空平淡过曝发灰。沿屋顶轮廓、烟囱、灯笼与桥脊等清晰边缘精细分离天空蒙版，去除白边卤晕后替换为【目标天象与云层渐变】，并同步让前景石墙受光面与下方水面波纹倒影微微吸收新天空的冷暖反光，保持全部建筑与水岸像素级零位移。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave2B-fx-color/F10-A03/before",
+      "file": "before-629d3bba.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "31c912b8a7ff8fc0aa451fffa8abed42ff6dac0fafd351516a3b68e3734d1783",
+      "at": "2026-12-27T12:50:50"
+    },
+    {
+      "role": "after",
+      "subject": "天空替换合成（处理后）",
+      "alt": "同一幅河畔石屋与石拱桥实景仅替换顶部过曝灰白阴天为暖金粉紫晚霞，并同步染暖桥下水波倒影，天际线锐利无白边。",
+      "tool": "Puppeteer + Canvas/WebGL 确定性同构图渲染",
+      "prompt": "拍摄【建筑或山水实景天际线】，原图天空平淡过曝发灰。沿屋顶轮廓、烟囱、灯笼与桥脊等清晰边缘精细分离天空蒙版，去除白边卤晕后替换为【目标天象与云层渐变】，并同步让前景石墙受光面与下方水面波纹倒影微微吸收新天空的冷暖反光，保持全部建筑与水岸像素级零位移。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "Wave2B-fx-color/F10-A03/after",
+      "file": "after-ccd58b1c.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sha": "70b0334459a4ec4bd9d7fbfd67c2c1a2a5cf6d171194506bb8b120a08b3c707a",
+      "at": "2026-12-27T12:50:51"
+    }
+  ]
+}
