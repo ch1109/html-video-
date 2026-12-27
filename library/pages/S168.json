@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S168",
+ "definition": "用横条纹扫描带透视切出向前高速飞驰的伪 3D 路面与红白路肩，紫粉橙晚霞挂在半带横杠的大日和城市剪影后面，固定像素小跑车稳居中下并在弯道左右微移避让逼近敌车。",
+ "fitLimit": "沉稳古典文物纪录、安静助眠频道或需要大段落白底黑字细腻阅览的科研论文解读，因为剧烈高速紫粉强饱和滚动太躁动晃眼。",
+ "whyItWorks": "哪怕没有真正三维相机矩阵，靠路面条纹依透视反比加速往镜头下冲和路肩左右甩弯偏移，在毫秒级就能触发人从小对赛车机厅的爽快记忆；顶部计分和时间码自带游戏紧张目标感，一秒把普通讲解拉成激烈“限时闯关”。",
+ "generalPromptZh": "以【极速冲刺或限时闯关主题】制作 1980 年代复古街机伪 3D 竞速风格画面。天空为深紫过渡至洋红粉与晚霞橙的合成波天际线，地平线中央挂着下半部切有水平扫描横条的暖黄粉大落日与紫黑城市方块剪影；下方一条宽大深紫条纹公路向地平线收尖，镶着亮黄中虚线和红白急滚路肩。画面正中下方驶着一辆锐利像素【主角车辆】（如亮红方正赛车），两旁棕榈剪影与远处【对手障碍物】沿弯道由远及近透视放大逼近，画幅顶缘分挂等宽像素风计分与计时字样。全图关闭柔滑抗锯齿保持硬边像素块感、无现代实拍、无杂乱写实路面脏痕。",
+ "generalMotionZh": "以 4.0 秒双向弯道疾驰循环为例：0.0–2.0 秒整条透视红白路肩条纹按每秒约四段的高频近快远慢透视法高速向镜头底部下冲，道路平稳弯曲偏向一侧同时前景红车略向弯心压位，远处小蓝车与棕榈沿路边急剧放大冲向近景擦肩掠过；2.0–4.0 秒路面弯向反侧摆动带动天际剪影微幅逆向视差平移，另一辆远端车辆再度从小点迫近并稳稳衔接循环。",
+ "generalPromptEn": "Retro 1980s OutRun-style pseudo-3D arcade racing game screen conveying [SPEED_OR_CHALLENGE_THEME]. Transition the upper sky from deep violet (#2A0A5A) through hot magenta (#FF5A9A) into fiery sunset orange above a mid-frame horizon, featuring a large horizontally striped sunset disc behind blocky dark-purple city silhouettes. Below, stretch a wide striped purple asphalt highway with dashed yellow centerline and red-and-white alternating rumble curbs converging to the vanishing point, flanked by crisp pixel palm trees and oncoming [OPPONENT_OR_OBSTACLE] zooming toward the camera. Position a sharp pixel-art [HERO_VEHICLE] centered near the bottom edge with classic pixel-font SCORE and TIME HUD readouts along the top margin. Crisp nearest-neighbor pixel edges, no anti-aliased blurring, no photorealism, and no complex shadows.",
+ "fitTasks": [
+  "竞速比拼、效率工具极速翻倍演示",
+  "80 年代复古电子合成波音乐或游戏怀旧专栏",
+  "需要强速度冲劲与计时压迫感的活动预告片头",
+  "闯关打分、进度条或年度极速成长数据展示"
+ ],
+ "howToMake": [
+  "天空沿 y=0 到地平线（y=49%）做出深紫→洋红粉（#FF5A9A）→夕阳橙平滑纵向过渡；地平线正中放占画宽约两成的黄粉落日并在其下半截划开 4–6 条横向透明扫描缝。",
+  "地平线前方立一整排暗紫矩形高楼与零星小黄窗点剪影，再把深青黑地面水平分出随近远逐渐增厚的条带透视感。",
+  "正中心向下展开宽三角路面，用亮暗两档深紫水平分段，黄虚线中心标配红白交替路肩；注意条纹速度必须遵守近快远慢透视公式（每越靠近底部宽度与移速指数级加大）。",
+  "主车（如鲜红方正像素车 #FF2A4A，宽约画宽 22%）稳停在约 y=85% 底部中路并随弯曲微左右平移，远处地平线处冒出小蓝对手车与两排棕榈树一路顺透视变大扑来。",
+  "最上方 y=5% 左右左右分别放上等宽像素字分值与倒计时，注意所有像素车身与字块关闭柔边平滑抗锯齿（保持 crisp 锐利像素阶）。"
+ ],
+ "commonPitfalls": [
+  "路面用整张固定直线图左右平移来假装拐弯，条纹速度却近处跟远处一样慢：观众立刻觉得像在看呆板的纸片滑动，毫无立体前冲感。改为让水平每一条扫面线都按弯曲偏移量逐行弧弯并加速向底冲。",
+  "把像素车辆和棕榈树放得开了高斯平滑抗锯齿模糊：像低分辨率被拉糊了的烂图而非故意复古像素风。改为启用最近邻像素硬边采样维持颗粒方正。",
+  "背景城市剪影和落日完全不动：当路大拐大弯时太阳死死钉在同一点毫无随动视差。改为让远处天际剪影随弯道方向做小幅度反向视差缓移。"
+ ],
+ "coreTraits": [
+  {
+   "label": "紫粉橙复古晚霞",
+   "text": "天际线由深紫（#2A0A5A）过渡至洋粉再到夕阳橙，典型 80 年代街机合成波夜景配色。"
+  },
+  {
+   "label": "扫描线切半大落日",
+   "text": "低悬地平线上的黄粉渐变大太阳下半部切出一条条水平空白横纹，前景立一排紫黑方形城市轮廓。"
+  },
+  {
+   "label": "红白路肩伪 3D 路面",
+   "text": "双层深紫交错沥青路面底部铺宽、向地平线缩成窄尖点，两侧贴着随近远急剧加快滚动的红白路牙。"
+  },
+  {
+   "label": "顶角像素等宽 HUD",
+   "text": "最上缘固定挂出纯白 SCORE 计分与明黄 TIME 倒计时像素点阵字，底部像素主角车保持清晰硬边缘。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S168",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:36:29"
+}

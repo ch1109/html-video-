@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S170",
+ "definition": "以极暗石室地牢为主景、严守统一正方形大像素颗粒，借主角周边窄光圈把未开启房间压在深黑战争迷雾里，门推开瞬间邻室才点亮露出怪物宝箱与白光挥砍弧线，左上方排着像素红心血格。",
+ "fitLimit": "必须一开始就从上帝俯瞰全局对照所有板块比例的仪表盘或组织架构图，因为黑色战争迷雾主动遮死了九成未抵达信息。",
+ "whyItWorks": "用“未知黑暗笼罩一切、唯有脚下微光随人物推进逐一揭晓”的经典地牢探索视角，直接调动人的步步探秘心理——未知角落随时藏着怪物或宝箱的好奇，比一上来摊开全图白纸更具代入步步逼近感。",
+ "generalPromptZh": "以【步步探索或逐关解锁主题】制作俯视复古像素地牢风格（8-bit/16-bit Pixel Art）动画画面。纯黑底（#0C0A14）上分布两座灰紫石砖密室并由一道窄小石走廊和橙棕木门相连，石墙挂着微微亮起暖光的像素火把，左上角固定显示像素红心血格。一名清晰蓝衣像素【探索角色】处在主角光圈明视半径内穿过昏暗石室，未被开启的远处房间笼罩在黑色战争迷雾中直到推门才点亮显出隐藏的【未知目标与宝物】（如像素守卫与金宝箱）并伴一瞬纯白月牙光刃。严格保持全屏整数倍粗像素网格边界锐利、禁止混用高清矢量平滑线条、禁止全图一次性亮如白昼、无现代字体水印。",
+ "generalMotionZh": "以 4.0 秒推门探险循环为例：0.0–1.3 秒四周黑雾围拢中心约两成画宽微光，左室蓝衣像素骑士沿地砖匀速稳步走到右侧木门前；1.3–1.6 秒抵达门口时木门骤开、黑暗中的右室瞬间点亮显出一绿一红两只像素怪与金边宝箱；1.6–2.7 秒骑士稳步穿过窄石走廊跨进右室接近两怪；2.7–3.3 秒向两旁利落甩出一抹白色像素弯月剑弧光后短停 0.3 秒；3.3–4.0 秒切黑收暗回归起点左室完成循环。",
+ "generalPromptEn": "Top-down retro pixel art dungeon crawler scene illustrating [EXPLORATION_OR_UNLOCK_THEME] against a pitch-black void (#0C0A14) using strictly uniform blocky pixel grid proportions throughout. Arrange two grey-purple stone brick chambers linked by a narrow corridor and an orange-brown wooden door lit by wall torches, with crisp pixel heart icons in the top-left HUD. Center a bright-blue-cloaked [EXPLORER_SPRITE] inside a narrow circular visibility spotlight; keep the adjacent chamber concealed under pitch-black fog of war until the door opens to reveal colorful pixel monsters, a golden treasure chest, and a crisp white crescent sword slash arc. Sharp unsmoothed pixel grid edges, no high-resolution vector overlays, no full-map daylight illumination, and no modern text.",
+ "fitTasks": [
+  "步骤解锁型知识讲解、逐层过关剧情叙述",
+  "悬疑探秘、软件新功能开箱或安全攻防演练",
+  "复古独立角色扮演游戏实录展示与设计解析",
+  "需要制造“一步一步点亮未知领域”体验的开篇"
+ ],
+ "howToMake": [
+  "全画铺死近纯黑底色（#0C0A14），把整个空间格网定在统一整数倍虚拟低像素网格（如 160×90 格再整倍数放大显示，关闭平滑插值）。",
+  "在左右分立布局两个灰紫石砖（#57506E）封闭石室，中间连一道仅高 14% 的窄砖走廊并在门框处卡上一扇橙棕厚木门（#A8642A），墙挂晃动亮黄小火把。",
+  "左上角常驻 4 颗 8-bit 血条小像素红心（3 颗亮红、1 颗暗灰），主角造型简单明快（灰盔配亮蓝斗篷，高约画高 12%），避免多余像素零碎。",
+  "全屏盖一层随主角中心随动的径向圆形柔黑光圈遮罩（半径约画宽 18%–22%）：开场右室彻底藏进黑暗里，待主角走到门边推门瞬间才淡亮邻室露出绿怪、红怪和金边宝箱。",
+  "最后走到怪物跟前用 0.3–0.5 秒甩出一道高对比纯白半月形像素剑弧光收束后，返回起手黑室循环。"
+ ],
+ "commonPitfalls": [
+  "开局第一帧就把两边所有房间、宝箱和敌人通通照得一览无余：丧失了探索未知空间和推门“惊见”的核心机制乐趣。改为未开门前右侧必须压入彻底隐黑迷雾。",
+  "小人或文字用了高清矢量平滑锯齿，石砖却是粗大马赛克颗粒：画面立刻显露出像素拼凑不统一的假山寨味。改为一切元素包括圆弧刀光与血条全部锁死在同一像素栅格倍数下。",
+  "人物直接穿墙而过或是移动步子滑冰无格子滞顿感：失掉地牢物理边界感。改为人物严格绕石墙走廊居中过门。"
+ ],
+ "coreTraits": [
+  {
+   "label": "强限制圆环战争迷雾",
+   "text": "外墙外缘和尚未进入的隔壁石室全都陷在全黑遮罩中，只在主角周围约两成宽小圈看清砖块。"
+  },
+  {
+   "label": "方正对齐像素方块格",
+   "text": "地面灰紫石砖、火把火焰、角色头盔和左上血心全都由同一尺寸正方形大颗粒像素精确拼就。"
+  },
+  {
+   "label": "推门触发局部渐亮",
+   "text": "主角没跨进木门之前绝不提前泄密邻屋内容，只有靠近推门那一刻黑暗隔壁室才唰地亮起。"
+  },
+  {
+   "label": "清晰纯色小敌与孤光刃",
+   "text": "高对比绿红纯色怪与金宝箱衬在灰暗紫石砖上极具识别，攻击只用一瞬纯白像素月牙弧光交代。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S170",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:36:29"
+}

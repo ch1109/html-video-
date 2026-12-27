@@ -2,49 +2,49 @@
  "v": 1,
  "id": "S079",
  "enName": "Streetwear Graffiti Sticker",
- "definition": "粗犷灰砖墙底面上略微斜倾弹出超大粗黑描边明黄街头字并带颜料垂流，四周错落拍入高饱和撞色贴纸与手绘涂鸦折线，充满张扬鲜活的手作能量。",
- "fitLimit": "要求严谨中正的金融法律声明，以及追求安静淡雅留白的文艺散文片。",
- "whyItWorks": "厚实粗黑描边能让文字在复杂砖纹背景上瞬间跳脱，颜料滴流与歪斜排版流露率性的街头手感，依次拍入的亮色贴纸持续给眼睛制造好玩的新鲜刺激。",
- "generalPromptZh": "潮流街头涂鸦贴纸海报构图，浅暖灰带水泥接缝的写实灰砖墙底面上，正中略微倾斜弹出超大特粗明黄色标题文字 {MAIN_SLOGAN}，配厚实纯黑粗描边与底部数道自然垂直下垂的黄色颜料滴流；四周不对称错落贴附数枚高饱和撞色贴纸元素（包括锯齿红底惊呼标、电光蓝倾斜标签 {ACCENT_TAG}、荧光绿圆脸贴纸）与左下角随手画出的黑色粗折线涂鸦 {DOODLE_ELEMENT}。整体张扬年轻、边缘带微粗糙印刷质感、贴纸不遮挡主字。",
- "generalMotionZh": "按 4.0 秒街头活力节奏推进：0.0–0.3 秒主大字带轻度过冲快速弹出落定；0.4–1.6 秒字底部数道黄色颜料细流顺势缓慢下滴；0.5–1.4 秒三枚撞色贴纸按 0.3 秒间隔依次从不同角度啪地拍上墙面；1.2–1.8 秒黑色涂鸦折线流畅一笔画出；1.8–3.6 秒全体维持每秒约六次的定格微抖活力；3.6–4.0 秒利落缩走退场。",
- "generalPromptEn": "Bold streetwear graffiti sticker poster laid over a light warm-gray concrete brick wall backdrop. Slightly tilted across the center bursts oversized chunky bright-yellow lettering reading {MAIN_SLOGAN}, wrapped in a heavy solid black outline with glossy vertical yellow paint drips trailing downward. Scattered asymmetrically around the headline without blocking it are vibrant die-cut sticker badges (including a spiky red burst tag, a tilted electric-blue label reading {ACCENT_TAG}, and a neon-green playful icon) plus a hand-drawn black zigzag marker doodle representing {DOODLE_ELEMENT} in the lower corner. Youthful, rebellious street aesthetic, crisp thick outlines, energetic handmade vibe.",
+ "definition": "在浅灰水泥砖墙网格底上居中倾斜放置超大粗黑厚描边亮色汉字，字脚挂出数道垂直流下的油漆细垂条，四周错落弹出硬边贴纸与黑色折线涂鸦并保留轻微抖动。",
+ "fitLimit": "要求严谨庄重可信度的政务通报、严肃医疗科普或精密金融研报，因为斜倾粗框、颜料流淌与卡通炸裂贴纸会彻底消解权威正式感。",
+ "whyItWorks": "水泥砖格天然携带街头墙壁的现场暗示，粗黑外描边和纵向滴流把平面字体变成刚刚喷上去的实体涂鸦，四周错开弹出且微微抖动的贴纸又补足年轻潮酷的闹腾节奏，在信息流里半秒就能钉住视线。",
+ "generalPromptZh": "将【街头核心短词】做成潮流街头砖墙涂鸦标题海报，背景是满铺错缝的浅灰米色砖墙网格。正中微微倾斜放置超大亮黄色特粗【字形风格】主字，外围包着厚实纯黑描边并配淡淡洋红底雾，文字底缘垂直向下淌出几条带黑边的油漆滴流长线；画面四角错落贴着粗黑描边的锯齿爆炸小标、白边亮蓝胶囊牌、亮绿卡通圆表情和黑色锯齿手绘折线。画面平直满亮，无压暗影棚、无真实街头行人杂物、无对齐网格死板排版、无水印。",
+ "generalMotionZh": "以 4.0 秒墙面喷涂动画为例：0.0–0.3 秒亮黄厚黑边主字在砖墙中央伴随轻微回弹过冲拍出；0.4–1.6 秒文字下方多条油漆垂条自上而下顺滑淌落到位，同时隔 0.3 秒在左上、右上、右下依次弹出锯齿签、标签牌与笑脸圆贴纸；1.2–1.8 秒左下角手绘黑色锯齿折线沿笔顺迅速划出；1.8–3.6 秒整组文字与贴纸保持约每秒 4 次低频轻微摇晃定格；3.6–4.0 秒全员快速缩小收出画面。",
+ "generalPromptEn": "Street graffiti and sticker-bomb poster design featuring [CORE_SLOGAN] centered on a flat light-grey staggered brick wall grid. Render the bold tilted headline in bright yellow with an extra-thick pure black outline and subtle magenta spray halo behind it, plus vertical black-outlined [DRIP_STYLE] paint drips hanging cleanly from the bottom strokes. Scatter bold black-outlined stickers asymmetrically around the margins, including a red jagged burst badge, a tilted bright blue white-bordered pill label, a bright green winking smiley circle, and hand-drawn black zigzag doodle lines. Flat crisp graphic lighting, no realistic street clutter, no symmetrical poster grids, and no watermarks.",
  "fitTasks": [
-  "潮牌服饰与滑板鞋履发售片",
-  "街舞赛事与地下音乐现场海报",
-  "潮玩盲盒与潮流市集预告",
-  "年轻向短视频片头标题包装"
+  "滑板、街舞、潮流运动服饰新品预告",
+  "音乐节、Livehouse 或青年街头快闪开场",
+  "短平快两三字态度的频道片头或转场",
+  "限量联名潮玩单品的促销与活动宣传"
  ],
  "howToMake": [
-  "主标题严格精简在 2–3 个字内，外加足够厚实的纯黑粗描边以压住砖墙纹理干扰。",
-  "贴纸色板放开使用明黄、正红、荧光绿与电光蓝等高饱和撞色，形状涵盖锯齿、圆徽与斜标。",
-  "所有贴纸刻意做正负 8°–15° 错落旋转并沿主字外圈排布，严禁遮挡主词笔画。",
-  "停驻期间赋予整体微幅低频抽帧抖动（类似每秒 6 帧定格感），立刻带出鲜活涂鸦味。"
+  "铺满浅灰错缝砖墙底色（如 #D9D5CC 配稍深砖缝），不要加真实脏污照片透视，保持正平视平面节奏。",
+  "选用特粗圆润或方正黑体，仅放 2–3 个主字于画中（字高约画布高 45%），整体逆时针倾约 4°–7°，亮黄填充（#FFEC3D）配占字高 5%–8% 的加粗纯黑轮廓。",
+  "在主字几笔底缘下拉 5–7 条垂直圆头油漆滴流线，长度错落占画面高 10%–27%，同样包一圈窄黑描边防融化。",
+  "在主字四角避让处错开摆放 3–4 个粗黑边小元素：锯齿红炸签、白框亮蓝标签、亮绿表情贴纸与手绘黑锯齿折线，倾斜角度各自错开 6°–15°。",
+  "动效上先让主字 0.3 秒内稍过头弹出，随后油漆滴流向下滑出、四周贴纸隔 0.25–0.3 秒陆续拍上墙面并保持低频微幅摆动。"
  ],
  "commonPitfalls": [
-  "文字黑描边过细，导致字体在砖墙底纹上发散模糊。",
-  "所有贴纸横平竖直齐整排成一行，瞬间变成僵硬促销模板。",
-  "所有贴纸和涂鸦在同一帧全部蹦出，缺少逐拍拍贴的爽感。",
-  "整体色调灰蒙蒙或贴纸数量太多盖住主口号。"
+  "主字描边太细且没有垂直滴流：看起来像普通电商促销气泡字，丢失喷漆厚重街头味。改为把黑描边拉粗到字宽的八分之一左右并拉长竖直滴流条。",
+  "把贴纸在四个角对称齐平摆好：画面立刻显得呆板像课程封面模板。改为让每枚贴纸角度正负交错、大小按 1:1.4 拉开。",
+  "所有贴纸和滴流在第一帧同时出现：失去逐个拍上墙的手工爽感。改为大字先砸中墙面，半拍后再让滴流下滑与贴纸接力拍入。"
  ],
  "coreTraits": [
   {
-   "label": "粗边跳字",
-   "text": "明黄主字包厚黑描边，即便贴在杂乱砖墙上仍一眼跳出。"
+   "label": "浅灰砖墙网格",
+   "text": "背景为平铺错缝排列的浅灰米色砖块线格，不抢主体纯色却自带街头墙面质感。"
   },
   {
-   "label": "滴流手感",
-   "text": "字底垂下细长颜料滴流配随手涂鸦，透出鲜活街头手作味。"
+   "label": "厚黑描边滴流主字",
+   "text": "中央斜倾超大亮色字自带占字高约 6% 的粗黑描边，下缘拖出数根垂直带圆头油漆流痕。"
   },
   {
-   "label": "撞色贴纸",
-   "text": "红绿蓝亮色贴纸斜倾拍落四周，营造不断叠加的新鲜感。"
+   "label": "异形波普小贴纸",
+   "text": "四周空位斜贴着锯齿爆炸签、圆角白框标牌和眨眼笑脸圆贴纸，各自带有粗黑硬边。"
   },
   {
-   "label": "定格微抖",
-   "text": "停驻时伴随低频抽帧轻晃，赋予静止海报鲜明潮流节奏。"
+   "label": "高饱和撞色喷雾",
+   "text": "亮黄主字与红、蓝、薄荷绿贴纸形成高纯度对比，字背后可垫一点荧光粉喷漆散光。"
   }
  ],
  "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
+ "at": "2026-12-27T14:36:29",
  "sourceKey": "P-2b-1/S079"
 }

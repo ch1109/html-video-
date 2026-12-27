@@ -2,49 +2,49 @@
  "v": 1,
  "id": "S069",
  "enName": "Medical Cross-Section Illustration",
- "definition": "在浅薄荷绿或洁净浅蓝白底上呈现结构清晰的柔和剖面插画，搭配由外向内逐条伸出的青绿细引线与文字标注，冷静安心地讲清身体内部层次。",
- "fitLimit": "代替专业医生做出个人诊断建议的内容，或依赖暗黑血腥渲染制造恐吓的猎奇题材。",
- "whyItWorks": "剖面把看不见的内部层理直接铺开，柔和低饱和的青绿、暖粉与米白配色大幅减轻观众对生理结构的视觉不适，引线按空间顺序逐条落字方便记忆。",
- "generalPromptZh": "洁净医学科普剖面插画风格，柔和浅薄荷蓝白渐变背景上居中偏左绘制一处结构准确的 {ANATOMICAL_SUBJECT} 横切剖面，采用低饱和哑光暖粉、米杏、浅灰蓝细腻分层着色并带柔和半透明边缘过渡，清晰区分各层组织与 {INTERNAL_ELEMENTS}；右侧留白区预留整洁水平排列空间，以纤细青绿圆点折线依次引出 {STRUCTURE_LABELS}，角落附极小号示意标注。整体安心清爽、严谨易懂、无血腥强反光。",
- "generalMotionZh": "按 4.8 秒舒缓节奏呈现：0.0–0.4 秒仅保留剖面主体做极轻微的呼吸或脉搏律动；0.4–2.2 秒四条青绿引线按从外层到内腔的空间顺序依次绘出，每条绘制约 0.5 秒、间隔 0.35 秒，线条抵达终点后对应中文名称柔和淡入；2.2–4.2 秒全部标注稳稳停留供记忆，内部微动持续轻缓运行；4.2–4.8 秒引线与文字同步柔和收回。",
- "generalPromptEn": "Clean medical cross-section illustration style on a soft pale mint-blue to white background. Positioned slightly left of center is an anatomically clear cutaway of {ANATOMICAL_SUBJECT}, rendered in calm low-saturation matte blush pink, warm cream, and soft translucent slate-blue layers with smooth edges distinguishing internal tissues and {INTERNAL_ELEMENTS}. Clean right-side negative space holds crisp teal dot-tipped leader lines pointing horizontally to neat labels for {STRUCTURE_LABELS}, with a subtle tiny diagram caption in the bottom corner. Reassuring, clinical yet approachable textbook aesthetic, zero gore, no harsh specular glare.",
+ "definition": "在极浅薄荷绿绿调纯底上摆出层次分明的物体横切面或纵剖图，外软内实的各层用柔和对比色区分，引线从边缘圆点平折伸向一侧逐一标出名称。",
+ "fitLimit": "需要直观呈现真实手术现场质感或机械金属严苛公差尺寸的工程验收片，因为低饱和柔色剖面弱化了真实血肉光泽与精密加工公差。",
+ "whyItWorks": "把被表皮挡住的内部构造剥开后，再用统一的水平对齐文字替代绕圈乱指的箭头，读者视线能顺着“左剖面看位置、右列读名称”两条通道快速对号入座，消除对专业解剖或内部拆解的畏难心理。",
+ "generalPromptZh": "把【剖面主体】（如横切器官、植物断面或多层结构物）做成柔和蓝绿调科普剖面示意图。主体居于画面左侧，清晰分出【层次数量】层不同浅暖杏色或淡粉米色嵌套构造，边缘配温和细描边；右侧从上到下用带起点圆点的深青绿折线依次水平对齐标出【标注词组】。背景为均匀极浅薄荷蓝绿配一块半透明浅绿底圆，无杂乱背景物、无刺眼鲜红大黑边、无水印、无重叠引线。",
+ "generalMotionZh": "以 4.0 秒标注演示为例：0.0–0.3 秒背景稳定，左侧多层环形剖面开始按 1 秒一次微幅搏动胀缩并带动内部小结构轻晃；0.3–1.85 秒自上而下隔 0.35 秒依次伸出四条平折细引线，每条用 0.5 秒滑到右缘后淡入对应深青绿文字；1.85–3.5 秒所有文字稳定停驻供观众逐条读清，左侧剖面持续轻柔搏动；3.5–3.9 秒引线与名称顺滑收回，仅留干净剖面回到起点状态循环。",
+ "generalPromptEn": "Clean medical and science educational cutaway diagram of [SUBJECT], placed on the left side over a soft pale mint-green background with a subtle translucent circular backing. Render [LAYER_COUNT] distinct nested cross-section layers in soft warm pastel peach, cream, and muted coral tones with gentle shading and thin smooth outlines. From anchor dots on each layer, extend crisp teal leader lines diagonally and horizontally to align neatly on the right with clear labels for [ANNOTATION_LABELS]. Minimalist uncluttered composition, no harsh blood-red or heavy black outlines, no overlapping lines, no watermarks.",
  "fitTasks": [
-  "心血管与器官结构健康科普",
-  "口腔与皮肤护理原理解析",
-  "患者教育与诊室科普屏",
-  "生物学与植物组织课堂图解"
+  "医学器官、牙科或病理机制讲解",
+  "植物果实、土壤或地质断层科普",
+  "家电滤芯、防护服或鞋底多层结构拆解",
+  "需要温和不吓人呈现内部构造的知识栏目"
  ],
  "howToMake": [
-  "背景保持极浅冷薄荷绿或浅蓝白（明度 92%–96%），让温和低饱和的粉米色解剖剖面自然浮现。",
-  "引线使用统一青绿细线并在起点加实心小圆点，所有水平延伸段右对齐锁在同一垂直线，严禁交叉。",
-  "若是矢量平涂插画可用均匀平色配柔和层级；若是半透明立体科普图，只留极轻暗部过渡，避开湿滑血腥高光。",
-  "动画时先让剖面建立微弱生理律动，再严格按由外到内或由主到次顺序逐条伸出引线并落字。"
+  "选极浅薄荷绿（如 #E6F5F3）铺满背景，并在剖面侧下方叠一块透明度 25%–40% 的略深浅绿圆盘当局部衬底。",
+  "将横切或纵剖主体放在画面左侧 x=32%–40% 位置，按真实厚度比例画出 3–4 层嵌套轮廓，明度控制在 75%–95%，禁止纯大红配纯黑。",
+  "为每条标注确定左端圆点锚位（直径约画面高 1.5%），以 30°–45° 斜拉出再平折到右侧统一左缘对齐线（约 x=68%–72%）。",
+  "在所有引线拐平处排好同号深青绿字（如 #1F5A62，字高占画面 6%–8%），线距保持均等防打架，右下角用淡小字标明图示名称。",
+  "动态呈现时让中心主体微弱呼吸（幅度 2%–4%），标注线隔 0.3–0.4 秒从外层向内层逐一长出，全部读完停稳后再收。"
  ],
  "commonPitfalls": [
-  "所有标注和引线同时弹出，信息堆在一起无从读起。",
-  "使用高饱和鲜红配漆黑阴影，引发观众生理不适和焦虑。",
-  "引线互相交叉或斜穿核心组织区域，破坏阅读秩序。",
-  "未核对专业解剖比例与术语，或省略示意说明。"
+  "四条引线从剖面乱穿交叉指到文字区：观众眼睛顺线找位置时会直接迷路。改为按外、中、内从上到下排序，确保引线互不跨线。",
+  "解剖或内部配色太鲜红配粗黑线：观感变得血腥不适、观众直接划走。改为把红降饱和成暖粉杏色（如 #F6C3B0、#EF9F90）配柔和深青绿线。",
+  "开场一瞬间所有引线和名词全堆到屏幕上：信息量同时压顶分不清主次。改为每次只长出一条线并亮出对应名词，按节奏逐层落定。"
  ],
  "coreTraits": [
   {
-   "label": "温和低饱",
-   "text": "浅薄荷底配哑光暖粉米黄，既看清层次又消除血腥压迫。"
+   "label": "柔浅薄荷底盘",
+   "text": "背景只用很浅的薄荷蓝绿与半透圆衬底铺平，没有杂乱桌面或暗角。"
   },
   {
-   "label": "剖面直观",
-   "text": "直接切开展示内外多层结构，省去绕弯的文字描述。"
+   "label": "平滑分层剖面",
+   "text": "主体被完整切开露出三层以上同心或套叠结构，每层靠低饱和配色直接区分。"
   },
   {
-   "label": "有序引线",
-   "text": "青绿圆点细线从外向内逐条拉出，文字右端规整对齐。"
+   "label": "平折圆点引线",
+   "text": "每个标注先落一个纯色小圆点，引出细直斜线再水平拐平，整齐排向右侧一列文字。"
   },
   {
-   "label": "轻缓律动",
-   "text": "内部微幅胀缩或流动赋予画面生命感，但不抢标注焦点。"
+   "label": "微柔边缘阴影",
+   "text": "组织边界保留微弱内凹渐变与柔描边，既保严谨科普感又避开刺眼血色与死黑。"
   }
  ],
  "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
+ "at": "2026-12-27T14:36:29",
  "sourceKey": "P-2b-1/S069"
 }

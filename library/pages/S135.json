@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S135",
+ "definition": "蓝天大朵圆云下起伏着柔顺绿丘坡，采用统一粗深色封闭外描边和干脆分档的三色阶赛璐珞明暗块（绝不加写实塑料反光），呈现红瓦农舍、圆冠树与悠闲动物左右缓步的明亮故事感。",
+ "fitLimit": "严峻工业灾难、高科技精密拆解或要求写实光追质感、真实皮革金属触感的商业产品微距短片，因为扁平硬边卡通色阶会削弱真实感。",
+ "whyItWorks": "统一粗黑包边与简洁明快的赛璐珞硬分档色阶（cel-shading）主动帮大脑过滤掉繁杂材质纹理，让人一眼把注意力全放在温暖农舍、圆润山丘和小动物散步的生活叙事里，观众不用思考就能秒入轻松童话语境。",
+ "generalPromptZh": "以【田园日常或乡野故事主题】绘制明亮卡通渲染赛璐珞风格（cel-shaded）插画。高明度晴天蓝背景浮着白胖弧云，翠绿分层柔和缓坡上坐落着红屋顶米白墙【乡村建筑】、几株绿球冠大树与几只正在吃草踱步的【动物或人物主角】。全部对象拥有均匀一致的深色外部轮廓描边与两档清晰硬边界明暗平涂色阶（无写实反光高光），用嫩绿、暖米白、亮天蓝与珊瑚红构建温暖童话感，无复杂照片纹理、无暗黑压抑调、无杂乱内线描边、无文字。",
+ "generalMotionZh": "以 4.0 秒悠闲田园往返为例：0.0–2.0 秒高空圆润白云缓缓向右飘行，前景黑白圆斑小牛随轻快柔和正弦节奏往坡右端缓慢迈腿踱步，树冠随和风轻微右摇、整体视角轻轻向右侧小幅横移；2.0–4.0 秒白云放缓，小牛和视点平稳折返缓缓踱步回左侧起位且树冠回摆，4.0 秒稳妥接回初始帧循环。",
+ "generalPromptEn": "Bright cel-shaded pastoral cartoon illustration portraying [PASTORAL_STORY_SCENE] under a cheerful azure sky (#3FA4F0 to #BFE8FF) dotted with puffy white clouds. Layer rolling verdant green hills across foreground and background slopes populated by a cozy red-roofed cream cottage, rounded green trees, and [VILLAGE_CHARACTERS_OR_ANIMALS]. Enforce crisp uniform dark outer ink outlines and clean two-tone flat hard-edged shading planes without photorealistic reflections, smooth 3D gradients, or heavy interior hatching. Warm inviting daylight palette, calm unhurried composition, and no text overlays.",
+ "fitTasks": [
+  "儿童故事绘本、童谣儿歌及温馨寓言短片",
+  "有机牧场农业、牛奶蜂蜜等天然食品品牌故事",
+  "轻量舒缓、毫无攻击性的日常品牌小剧场",
+  "介绍乡野旅行节奏与慢生活方式的叙事插画"
+ ],
+ "howToMake": [
+  "铺底天空用干净亮天蓝（#3FA4F0）至浅雾蓝（#BFE8FF）渐变，顶空点几朵白胖球边白云缓缓横移。",
+  "用宽平滑绿抛物弧线拉开前景中央绿草坡（#6FC24A）与左右后景深一点山坡（#57AD48），切分清楚的前中后三层山坡。",
+  "居中偏左安置小巧红屋顶（#E2503F）米白农舍，旁边立着树干粗棕、圆润分两层深浅绿球冠的小树；草坡右侧画黑白斑点圆身小动物，给一切主外轮廓包上均匀 2–4px 深墨黑实线。",
+  "切记房屋侧墙与树冠阴面仅做一档硬边界暗色面，绝不加任何柔和摄影级渐变高光与写实反光斑点。",
+  "做动画时让整体镜头与云、动物按极缓正弦往返（约 4 秒慢摇 1–2 个步态），树叶略呈柔晃，动作温和不要快步闪跳。"
+ ],
+ "commonPitfalls": [
+  "给圆树冠和奶牛表面叠加 3D 塑料反光和高斯柔糊投影：手绘赛璐珞感瞬间变廉价塑料玩具。改为切用硬边缘平色阶分面。",
+  "外轮廓描边忽粗忽细或连建筑内部门缝砖块全描上粗黑线：显得乱糟糟像乱画填色稿。改为只把外轮廓锁死均匀粗线，内部微细结构省去或极淡。",
+  "让镜头像动作大片一样晃来晃去推拉：破坏宁静乡村呼吸感。改为机位只做极温和的缓慢横向平扫或静止看牛羊缓移。"
+ ],
+ "coreTraits": [
+  {
+   "label": "统一粗深描边线",
+   "text": "房屋、树冠和动物轮廓全由粗细均匀的深灰黑封闭实线包牢，内部折痕只用细少内线。"
+  },
+  {
+   "label": "明快分档硬边色块",
+   "text": "物体向阳面和背阴面直接切出两三档纯正明度块面，绝无写实模糊柔影或高亮玻璃光泽。"
+  },
+  {
+   "label": "柔和亮蓝高明度配色",
+   "text": "亮天蓝配嫩草绿、米白墙与鲜红斜屋顶，全画明亮温暖没有压抑阴沉死黑阴影。"
+  },
+  {
+   "label": "舒缓错落田园动势",
+   "text": "前景绵羊或奶牛从容平稳散步，后景朵云慢移、圆树冠轻微随风摇动，带出童话小故事氛围。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S135",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:36:29"
+}

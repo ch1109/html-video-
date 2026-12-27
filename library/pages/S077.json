@@ -1,6 +1,49 @@
 {
  "v": 1,
  "id": "S077",
+ "enName": "High-Impact Promo Burst",
+ "definition": "以高饱和正红放射旋转条纹铺满背景，顶部微倾悬出粗深红描边明黄标题，正中巨大的明黄锯齿爆炸贴伴随节拍一胀一缩并划掉高价横杠、瞬间滚出低价核心数字，周围持续飘落小彩纸。",
+ "fitLimit": "静谧腕表品鉴或长期稳健理财科普，因为高饱和刺眼红黄撞色与急躁脉冲胀缩直接让人觉得喧嚣急迫，违背平静信任调性。",
+ "whyItWorks": "大脑遇到强烈高对比红黄与向心聚拢放射线时会自动停止犹豫，而“先亮高价、一划擦去、数字骤跌锁定低价”的直觉顺序比同时扔给用户两张静态列表数字强数倍地制造“不抢就亏”的急迫对比落差。",
+ "generalPromptZh": "以【促销主题或优惠产品】制作高反差电商大促撞色动态海报。满屏底层是纯正红（#E5141F）叠加 10 组亮红从中心发出的缓慢旋转放射条纹；正上方微反倾排着明黄填充、深暗红粗描边的粗体短【促销标题】，画面正下方居中撑起一只大号明黄锯齿爆炸标牌，内含上方小字标出的【原价数字】（并有一道红线划掉）以及居中超大白边红字的唯一核心【现价数字】，底下极小字注清楚【示例或条款说明】；画面周围零星飘落少量黄白小矩形纸屑但不遮盖数字中心。配色锐利高饱和、禁止塞满多组价格比、无杂乱商品堆积、无灰暗泥色。",
+ "generalMotionZh": "以 4.0 秒两轮节奏脉冲循环为例：0.0–0.7 秒背景放射红条慢转、彩纸自上旋转飘落，爆炸贴以每秒两次幅度鼓胀 7% 展示原价与初始高价数字；0.7–0.9 秒一根鲜红斜或横线瞬间划掉原价，同时中心超大号价格数字在 0.2 秒内急滚跌落至现价低数字；0.9–2.0 秒低价大字带着爆炸贴脉动稳稳停定供观众看清；2.0–4.0 秒重起第二轮由高到低脉冲滚价演示，4.0 秒无缝对接初帧。",
+ "generalPromptEn": "High-impact red-and-yellow e-commerce flash-sale promotional graphic for [PROMO_SUBJECT]. Fill the entire background with vibrant crimson (#E5141F) and 10 slowly rotating bright-red radial sunburst stripes converging at center. Top-center tilts a bold yellow headline with thick dark-maroon stroke for [PROMO_HEADLINE]; bottom-center spotlights a large pulsing 18-point yellow starburst badge displaying a smaller [ORIGINAL_PRICE] struck through by a red slash above a huge white-outlined crimson [FINAL_PRICE] (nearly 30% of frame height), with a small honest [PRICE_FOOTNOTE] underneath. Scatter sparse tumbling white and yellow confetti rectangles only around the outer periphery without blocking numbers. Bold flat vector pop contrast, no multiple competing price tags, and no muddy shading.",
+ "fitTasks": [
+  "限时折扣、爆品秒杀与周年大促开门红主图视频",
+  "电商直播间引流切片首 3 秒抢注焦点画面",
+  "新品首发直降补贴或会员专属底价揭晓卡片",
+  "线下门店周末清仓活动大屏快速吸睛轮播"
+ ],
+ "howToMake": [
+  "底层铺纯正红（#E5141F）并从中心 (50%, 50%) 均匀射出 10–12 组亮红（#FF3A2A）宽射线，让射线保持低速持续旋转指向屏幕正中。",
+  "顶部偏中心（约 y=12%–15%）略反倾 3° 摆出 4 字以内的粗体促销标题，使用明黄填色（#FFE53B）配极深酒红粗描边（#8A0010），字高约占画高 17%。",
+  "正下方中心（50%, 62%）压入 16–20 角的明黄锯齿爆炸贴牌（顺时针倾约 3°），里面上方排七成小号原价（并预设一条红删除线），正中撑开白描边亮红现价数字（字高约占画高 28%–30%），底端必按规范注出一小行【价格备注】（如示例价或活动有效期）。",
+  "撒落 15–20 片白、黄、橙小长方彩纸以极低层级在四周慢慢翻落，务必注意让开爆炸贴中心数字区域避免打架遮挡。",
+  "配合 4 秒双轮或单轮脉冲：爆炸贴随半秒节奏涨缩约 7%，原价横杠划过瞬间用 0.2 秒快速滚出新低价并稳住至少 1.1 秒让读者看真切。"
+ ],
+ "commonPitfalls": [
+  "同一个牌子里把三种满减、券后价、原价全摆得差不多大：观众要算半天根本找不到卖多少钱。改为只保留唯一巨大核心现价数字，其余规则退到卡片小栏备查。",
+  "落下的彩纸、光效片片飞到核心现价数字前面把它盖花：直接砸了最重要的购买信息。改为明确规定彩纸仅落在最外围与底层之上、严禁穿插数字图层前面。",
+  "写虚构原价或忘记注明活动条件/示例价：触发合规质疑且降低信任度。改为所有对比基准价均保证真实并在底行或附卡给出清晰活动周期。"
+ ],
+ "coreTraits": [
+  {
+   "label": "满屏红黄放射撞色",
+   "text": "背景被由中心向外辐射转动的正红与亮红十组条纹占满，衬托中央正明黄锯齿主标牌。"
+  },
+  {
+   "label": "唯一巨大现价焦点",
+   "text": "爆炸贴中心只占一个巨大到撑出牌子的白描边红数字（如占画高近三成），绝不被副标签抢位。"
+  },
+  {
+   "label": "划线锚定前后价格差",
+   "text": "原价高数字安静列在上方并被正红横线迅速划掉，直接垫衬下方滚动停定的低价力度。"
+  },
+  {
+   "label": "跟拍脉冲与漂落彩纸",
+   "text": "锯齿标牌按拍点一胀一缩，同时画框里均匀转着十多片黄白橙矩形小彩纸碎不挡主数字。"
+  }
+ ],
  "layoutCompare": {
   "content": {
    "eyebrow": "限时 48 小时 · 示例",
@@ -91,49 +134,6 @@
   ]
  },
  "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
- "enName": "High-Impact Promo Burst",
- "definition": "高饱和鲜红放射条纹底上居中放置明黄锯齿爆炸牌，以超大描边价格与划掉原价的强烈对比聚拢全部视线，配合彩纸飘落与节拍脉冲拉满抢购紧迫感。",
- "fitLimit": "追求静谧格调的艺术与奢侈品品牌，以及需要严谨克制的公益医疗内容。",
- "whyItWorks": "四周旋转放射线把视线强制聚向画面正中，先看到高价再划线跳出低价形成鲜明心理落差，让用户在两秒内毫无思考阻力地记住优惠力度。",
- "generalPromptZh": "高冲击电商大促海报构图，饱和正红与深红相间的放射状条纹自中心向外满铺整个画面；顶部居中压出带深红粗描边的明黄特粗无衬线活动标题 {PROMO_HEADLINE}；画面正中占据最大视觉面积的是一枚鲜黄多齿爆炸贴标牌，内部先置浅灰小字划线原价 {ORIGINAL_PRICE}，其下醒目排列超大白描边正红特粗数字 {SALE_PRICE} 及极小号示例注脚 {DEMO_NOTE}；画面四周散落少量白黄红彩纸碎片但避开文字区。全程高饱和、热力十足、直击利益点。",
- "generalMotionZh": "按 4.0 秒两轮快拍节奏推进：0.0–0.7 秒明黄爆炸贴随背景放射线缓慢旋转并以每秒两次的节拍轻微胀缩（放大约 7%），先展示原价；0.7–0.9 秒红线干脆划掉原价，大号价格在 0.2 秒内快速滚动砸落至优惠现价；0.9–2.0 秒稳稳停住供观众记住价格，彩纸持续轻快飘落；2.0–4.0 秒可再做一轮脉冲强调巩固记忆。",
- "generalPromptEn": "High-impact e-commerce promotional burst poster featuring saturated crimson and scarlet alternating sunburst rays radiating from the center of the frame. At the top sits a chunky bold yellow sans-serif headline with a thick dark-red outline reading {PROMO_HEADLINE}. Dominating the dead center is a large vivid yellow jagged starburst badge showcasing a smaller struck-through original anchor price reading {ORIGINAL_PRICE} above a massive red-filled white-outlined sale figure reading {SALE_PRICE} with a tiny disclaimer note reading {DEMO_NOTE}. Scattered white, yellow, and red rectangular confetti flakes fall around the edges without obstructing the price. Energetic, urgent retail aesthetic, crisp bold vector outlines.",
- "fitTasks": [
-  "电商大促节点限时价格揭示",
-  "直播间秒杀口播贴片与转场",
-  "线下门店周年庆清仓海报",
-  "外卖与团购满减抢购弹窗"
- ],
- "howToMake": [
-  "底板锁定高饱和红黄撞色组合，放射条纹中心严格对齐爆炸贴圆心，强化向心聚焦。",
-  "主现价字号至少是原价数字的 2.5 倍以上并加纯白粗描边，确保一秒内先读到手价。",
-  "原价保留短暂展示后再用斜线快速划除，配合现价数字滚落制造清晰心理锚定。",
-  "四周彩纸保持稀疏并贴近边缘分布，严禁遮挡价格小数点、货币符号或活动期限。"
- ],
- "commonPitfalls": [
-  "同一屏塞入三四个不同商品价格，视线来回打架全没记住。",
-  "原价与现价字号拉不开差距，消费者感觉不到折扣力度。",
-  "飘落的彩纸片过大过密直接盖住价格数字或币种符号。",
-  "使用虚构抬高原价误导消费，或演示素材未标明示例价。"
- ],
- "coreTraits": [
-  {
-   "label": "放射聚焦",
-   "text": "旋转红纹所有射线汇向中央爆炸牌，视线无处逃逸。"
-  },
-  {
-   "label": "红黄撞色",
-   "text": "极致高饱和红黄搭配白描边红字，在信息流里瞬间抢眼。"
-  },
-  {
-   "label": "锚定落差",
-   "text": "先现原价再快速划线滚出低价，两秒直观建立划算感。"
-  },
-  {
-   "label": "跟拍脉冲",
-   "text": "标牌配合节拍轻快胀缩并撒落稀疏彩纸，拉满热闹气氛。"
-  }
- ],
+ "at": "2026-12-27T14:36:29",
  "sourceKey": "P-2b-1/S077"
 }

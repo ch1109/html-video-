@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S141",
+ "definition": "大幅柔暖米黄素净高空留白下仅重叠三层光滑无噪点的低饱和沙棕色沙丘，沙脊顺滑分成受光浅橙与锐利深棕影面，微小深色行进队列或孤立器物紧贴亮暗分界线缓缓向右移并贴地拉出长影。",
+ "fitLimit": "热闹拥挤的街市货品展示、快节奏高频爆点促销或需要大量明快对比标签分栏的功能教学，因为大面积单色沙海留白和极小主体会让促销显得冷清。",
+ "whyItWorks": "大幅抽掉一切杂物只留光影切开的顺滑弧面和极小行列后，“天大地大而行者渺小”的孤寂尺度立刻立住了；观众看着小小的队列紧贴沙脊一寸一寸往前挪，不需要写“路途漫漫”四个字也能体会到跨越漫长时光的坚持。",
+ "generalPromptZh": "以【远行坚守或孤独探索主题】制作极简主义沙漠沙丘视觉画面。上半部分大片留白为柔米杏渐变晴天与右上方一枚微白淡日（无云无飞鸟），中下叠放三层毫无杂质的顺滑弧线沙丘，由后向前依次加深为浅橙、暖橙与深橙褐，且沿弯曲线条清晰切出明暗两半阴影分界面；焦点沙脊线上紧排着一组尺寸仅占画面高度 8% 左右的微小深褐剪影【极小旅途剪影】（如缓行驼队、孤身行者或单扇门），向左后沙坡拖下又直又长的斜影。全画色彩统一低反差暖沙系、严禁堆砌绿洲仙人掌与帐篷、无颗粒噪点、无文字。",
+ "generalMotionZh": "以 4.0 秒沙海缓行循环为例：0.0–0.32 秒大漠沙脊与淡淡太阳纹丝不动，焦点沙脊左方的三只微缩剪影轻柔由透明淡入落定；0.32–3.68 秒队列保持极其匀慢而克制的步速沿着沙脊微坡顺畅向右走过约画面宽 7%，地面拖着长长平行黑影随之微微斜移；3.68–4.0 秒队列在右侧柔和淡出画面，使下一个循环无痕接回左坡原点起走。",
+ "generalPromptEn": "Minimalist desert dune composition conveying [JOURNEY_OR_SOLITUDE_THEME], featuring expansive calm empty sky in soft apricot-cream (#F3D8C0 to #F7E8D4) with a subtle pale matte sun at the upper right. Overlap only three smooth sweeping sand dunes progressing from pale peach-sand in the back to deep terracotta-ochre in the front, carved by crisp curving ridge lines separating sunlit faces from muted shadow slopes. Place a tiny dark-brown silhouette [TINY_TRAVELER_MOTIF] (under 9% of frame height) traversing the central sunlit ridge and casting long parallel diagonal shadows across the dark flank. Restrained warm monochrome palette, zero noise grain, no cacti, no tents, no clouds, and no text.",
+ "fitTasks": [
+  "长途跋涉、丝绸之路与人文探索精神主题开场",
+  "强调时间跨度、韧性与孤独坚守的品牌形象片",
+  "散文独白、禅意思考与留白海报标题衬底",
+  "旅行远行或回归极简内心世界的章节转折"
+ ],
+ "howToMake": [
+  "上方天空从浅杏奶白（#F3D8C0）渐过渡到近米白（#F7E8D4），右上高空 (78%, 23%) 点一枚低反差泛白淡日（半径约画高 8%），绝不加云彩炫光。",
+  "横向只画三层彼此交叠的弯曲沙丘大块面（后层浅橙 #EEC09C → 中层暖橙 #E2A67E → 前层深橙褐 #D18D66），在每条波形山脊线下侧用深两成的同色顺曲线画出明暗阴影分界。",
+  "在焦点沙脊线上放置一组尺寸极微缩的深褐轮廓剪影（例如身高仅占画面高 6%–9% 的一列旅人驼队或孤门，相隔占画宽约 4%），并向背阳左下斜拖长影。",
+  "地面只用零星几道横向极短极细淡亮小扬尘，严谨杜绝添入仙人掌、枯骨头、账篷或大号文字标题。",
+  "动效上令沙脊和浅日保持不动，仅让极微小队列在 0.08–0.92 周期内平稳匀速沿着沙脊线前行约画宽 7% 且脚部伴轻微节奏交替，头尾分别用 8% 区间平滑淡入淡出完成无痕循环。"
+ ],
+ "commonPitfalls": [
+  "三道沙丘画成从左到右平行波浪等高排排坐：画面瞬间像三层海浪或图表波纹失去真实纵深。改为让三道脊线左右交错斜穿汇聚，拉大前后起伏高度差。",
+  "微缩人物或骆驼走路速度快过背景尺度，看起来像玩具火车飞快飙过沙山：瞬间毁掉宏大寂静尺度。改为极其匀速缓慢地挪动微小步幅。",
+  "往沙漠里硬添仙人掌、枯树桩、吉普车队和飞鸟填满空白：破坏“少即是多”的极简空灵质感，降格为普通旅游风光画。改为坚持不添加额外符号。"
+ ],
+ "coreTraits": [
+  {
+   "label": "极度节制的大天留白",
+   "text": "高饱和云朵、飞鸟和繁琐远景全部拿掉，极简柔暖米天占据画面上半部四五成以上。"
+  },
+  {
+   "label": "亮暗锐利分界沙脊",
+   "text": "光滑沙丘毫无砂砾躁点干扰，顶线弯出S形弧度并直截了当分成受光柔沙与暗影深褐面。"
+  },
+  {
+   "label": "微缩剪影与长斜影",
+   "text": "主脊上方行走的三五微缩剪影高仅约画高一成不到，往背光沙坡扯出又细又长的斜黑影。"
+  },
+  {
+   "label": "极低对比暖沙同色系",
+   "text": "全画只围绕奶白、沙杏、焦橙褐与深棕运行，稳稳压出克制、苍茫与漫长跋涉的寂静感。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S141",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:36:29"
+}

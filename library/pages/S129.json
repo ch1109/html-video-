@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S129",
+ "definition": "蓝天柔云之上悬浮着由平整绿草台面与粗粝倒锥岩体构成的孤立浮空岛，岛上立着微缩树木、红顶小屋与水潭，一条白水瀑布从崖边直坠入下方云海，四周配几座小岛错拍缓慢悬浮呼吸。",
+ "fitLimit": "脚踏实地交代真实城市交通线路图、实拍地理考察或追求严谨重力学物理验证的工业仿真片，因为违背常理的浮空岩体与不合实拍逻辑的垂瀑会破坏可信写实感。",
+ "whyItWorks": "人们见过无数山峰站台，却罕见把整座大地连根拔起吊在空中的奇观；“平稳的草屋生活”加上“底端断落悬空”的反常张力以及永不停歇坠入云海的瀑布，立刻带出离开庸常地面的奇幻开场体验。",
+ "generalPromptZh": "以【奇幻世界或云端家园主题】绘制空中漂浮岛屿奇观画面。清爽晴空下底部铺着厚实白球形云海，空中清晰悬垂着一座顶面平整翠绿、底端收束成粗砺岩石倒锥的主浮空岛，岛顶疏朗立着【微缩建筑与植物】（如一间红顶小屋与几株林木），右前水潭溢出白蓝相间的竖直瀑布倾泻直坠下方白云；左右上方散落两座半大配套悬浮小岛并透出底层天光显出悬空感。色彩明快清朗、物体比例克制留出草原呼吸空间、无地平线地面连线、无混乱积木堆砌、无文字。",
+ "generalMotionZh": "以 4.0 秒失重悬浮循环为例：0.0–2.0 秒中心大浮空岛按平滑正弦曲线缓缓向上升起约画高 2% 并带着约 7 度微小水平转角朝一侧转正，左右两座小岛故意慢半拍交替起伏，同时悬崖右方的白色瀑布内部二十余条水纹持续稳定向下冲刷循环两次；2.0–4.0 秒主岛与副岛平稳沉降并微微回转还原首帧方位，全程瀑布奔流不停。",
+ "generalPromptEn": "Whimsical floating sky island landscape portraying [FANTASY_REALM_OR_HAVEN] suspended high above a dense bank of fluffy white cumulus clouds under a crisp azure-to-pale-sky gradient (#6FB4EA to #D9F0FB). Anchor the center with a prominent faceted inverted-cone rock island topped with lush green grass, [ISLAND_STRUCTURES] (such as a small red-roofed cottage and trees), and a bright pond whose edge spills a translucent white-and-blue striped waterfall straight down into the mist. Flank both sides with two smaller floating companion islets leaving clear sky gaps beneath the pointed bottoms to highlight zero-gravity suspension. Crisp clean geometry or hand-painted clarity, no cluttered props, no grounded horizon anchor, and no text.",
+ "fitTasks": [
+  "奇幻小说世界观介绍与幻想冒险动画开篇",
+  "乌托邦理念、独立社区或云端创意概念比喻",
+  "游戏大世界浮空场景展示或沙盒建城主题",
+  "脱离日常束缚、展现天马行空想象的转场"
+ ],
+ "howToMake": [
+  "天幕用清爽淡天蓝（#6FB4EA）往地平线渐白（#D9F0FB），底层 y=72% 以下铺满厚实立体的白球云团当做漂浮基准面。",
+  "中心摆主浮岛（约占画宽 38%–45%）：上层草面占约 10% 画高，下层褐色多面体倒锥岩体尖端扎到接近云海上方 y=86%（注意绝不能被云完全挡住悬空感）。",
+  "岛顶放三两棵松树、一间极简米白红顶小屋（尺寸不能撑满全岛，保留三成草地露白）和一处圆水池，从右前边角向下泄出一道宽占画宽 6%–8% 的半透明白色瀑布条带配下行蓝色水纹。",
+  "左右上方稍高位置分别配出尺寸约为主岛一半的小副浮岛，拉开前中后纵深与高低对比。",
+  "做动画时主岛正弦缓慢上下沉浮约画面高 2% 且带 5°–7° 微左右扭转，小副岛刻意错开四分之一拍漂浮，瀑布条带内蓝色短水线匀速循环下冲。"
+ ],
+ "commonPitfalls": [
+  "云海堆得太高把主岛下半截岩石尖锥完全吞没：画面一秒失效成坐落在地面的普通山包，彻底失去“浮空”惊奇感。改为保留云层上方与尖端底部清晰的纯蓝底空隙。",
+  "主岛和旁边两座小岛像捆在一根棍子上同步上上下下：丧失各自失重的梦幻空间感。改为让小副岛和主岛保持相位差异步起伏。",
+  "把建筑塞得比山岛边缘还要挤、树大过房四五倍：瞬间失衡变成堆满乐高的玩具盘。改为限制房屋占岛宽四分之一以内且严格控制元素数量。"
+ ],
+ "coreTraits": [
+  {
+   "label": "平草顶倒锥悬岩",
+   "text": "主岛上面顶着平坦鲜绿草坪，底下收成尖锐粗砺或低多边形岩石倒锥直指向下，和云端断开。"
+  },
+  {
+   "label": "微缩地标显大尺",
+   "text": "岛上仅摆三四棵树、一间红瓦小屋或灯塔，尺寸远小于整座岩体，烘托岛屿的磅礴体量。"
+  },
+  {
+   "label": "断崖悬瀑坠云海",
+   "text": "草坪水潭溢出成一束垂直白丝瀑布冲下悬崖边缘，落进底层翻涌的蓬松白云堆里。"
+  },
+  {
+   "label": "错拍微晃悬浮",
+   "text": "中间大主岛与左右陪衬小副岛不在同一拍子上起伏升降，显出自在的失重悬浮。"
+  }
+ ],
+ "sourceKey": "P-2b-1/S129",
+ "by": "ft-intake",
+ "at": "2026-12-27T14:36:29"
+}

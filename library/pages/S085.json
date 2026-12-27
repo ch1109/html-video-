@@ -2,49 +2,49 @@
  "v": 1,
  "id": "S085",
  "enName": "Op Art Optical Illusion",
- "definition": "仅凭高对比纯黑白等距平行条纹或棋盘格的规则疏密弯曲，在全平面的画布上欺骗人眼产生球体鼓包、凹陷或浮雕起伏的强烈错觉。",
- "fitLimit": "容易诱发光敏或偏头痛不适的观影场景，以及需要叠放大量细小文字的阅读页面。",
- "whyItWorks": "大脑天生习惯把线条的弯曲疏密翻译成三维表面的起伏曲率，纯黑与纯白把视觉边缘反差推到极限，无需任何阴影渐变就能生出令人眩目的立体体积。",
- "generalPromptZh": "经典欧普艺术纯黑白视错觉构图，满屏铺展极度规整、高对比纯黑（#000000）与纯白（#FFFFFF）等距平行波纹条带（或精密黑白棋盘格网格）；线条在 {DISPLACEMENT_CENTER} 区域发生平滑连续的数学位移弯曲与疏密挤压，在完全平面的画布上逼真幻化出 {ILLUSORY_FORM} 的立体鼓起或凹凸错觉。全画面零彩色、零灰色渐变阴影、零文字与额外杂物，锐利纯粹如印刷实验图。",
- "generalMotionZh": "按 4.0 秒无缝眩惑循环推进：整幅黑白条纹保持慢速匀速向下滚动（4 秒走过两个完整线距确保首尾无缝闭合）；同时中央隐形隆起鼓包按平滑正弦曲线从偏左缓慢滑向中央再偏右后折返，经过之处实时撑开并弯曲黑白线条，宛如一颗无形圆球在条纹布面之下悄然滚动。",
- "generalPromptEn": "Classic high-contrast op art optical illusion filling the entire frame with razor-sharp equidistant pure black (#000000) and pure white (#FFFFFF) parallel stripes. Around {DISPLACEMENT_CENTER}, smooth mathematically continuous displacement warps and compresses the line spacing to conjure the striking 3D illusion of {ILLUSORY_FORM} bulging beneath the surface. Strictly binary black-and-white palette, zero gray shading gradients, zero color accents, zero text or extra objects, crisp hypnotic screen-print precision.",
+ "definition": "用等宽纯黑纯白高反差平行波纹条或方格铺满全画幅，借助局部规律性弯曲拉伸挤出鼓胀或凹陷的立体视错觉，全程不使用任何灰色阴影或高光渐变。",
+ "fitLimit": "必须叠加密集小号文字解释或需要中老年长时间盯着看的高频节奏片段，因为细密高反差条纹会严重切碎小字边缘且久看易引发视觉眩晕。",
+ "whyItWorks": "人眼视觉皮层对高频黑白规则图案非常敏感，当直线在特定区域突然同步弧弯时，大脑会自动把“平面线距疏密”解释成“三维曲面隆起”；不用打光也不用建贴图，仅靠二维波形变换就能制造出持续吸引视线的魔术式悬浮动感。",
+ "generalPromptZh": "制作一张纯黑白欧普视错觉艺术画面，全屏无缝铺满高反差纯黑与纯白等宽【几何阵型】（平行横条纹或紧密方格），绝对不包含任何灰色渐变、彩色元素、投影或外框白边。画面中存在一处隐藏的【隐形起伏体】（如圆球隆起或浮雕曲面），仅通过让经过该区域的黑白线条向两侧规律弯曲撑开与疏密缩放，就能清晰显出三维鼓胀错觉；无文字、无灰雾、无写实材质。",
+ "generalMotionZh": "以 4.0 秒无缝循环波浪为例：0.0–1.0 秒满屏横向黑白波纹匀速缓慢下移，中央下方撑起的球形隆起向右摆动约画面宽 9%；1.0–3.0 秒条纹维持恒定极慢下移速度（每 2 秒走一个波纹周期），鼓包平滑穿过正中向左摆至对称极限位，线条随其行进方向即时弓弯与复原；3.0–4.0 秒鼓包平稳摆回中央起点，上下条纹恰好无缝对齐开头位置循环。",
+ "generalPromptEn": "High-contrast black-and-white Op Art optical illusion filling the entire frame edge to edge with strictly alternating pure black and pure white [PATTERN_TYPE] (parallel horizontal waves or dense checkerboard grid), using zero greyscale shading, zero gradients, and zero color accents. Embed an invisible [DISTORTION_FORM] (such as a bulging sphere or smooth relief contour) solely by smoothly warping, curving, and stretching the line spacing across the center without any explicit outlines. Crisp razor-sharp edges, no shadows, no text, and no realistic textures.",
  "fitTasks": [
-  "前卫时装秀与电子音乐演出背景",
-  "视觉科学科普与错觉艺术展陈",
-  "潮流品牌极简抓眼三秒开场",
-  "先锋杂志封面与转场视觉冲击"
+  "抓住首三秒注意力的抽象片头与转场",
+  "视错觉、几何规律与视觉心理科普插图",
+  "电子音乐、前卫时尚演出大屏背景",
+  "展示曲面凹凸力学或波形传递的抽象隐喻"
  ],
  "howToMake": [
-  "全片严格锁死纯黑 #000000 与纯白 #FFFFFF 二值高对比，绝不掺杂灰色渐变阴影。",
-  "条纹或棋盘格基础间距必须保持绝对精密均匀，只有被位移场影响处才发生连续曲率变形。",
-  "动态滚动速度刻意压慢（推荐 4 秒移动两到三倍间距），杜绝高频闪烁引发观众眼晕。",
-  "确保画布内只有这单一几何错觉场，切忌再叠放花哨装饰物破坏立体欺骗感。"
+  "底面严守纯白（#FFFFFF）配近黑（#0A0A0A），关掉所有软阴影和灰度羽化，抗锯齿开在恰到好处防锯齿即可。",
+  "铺满全屏水平波纹或棋盘方格，单条带或方格边长取画面高度的 2.0%–2.8%，太宽显粗笨、太窄会严重摩尔纹闪动。",
+  "在画面中央设计局部曲面形变场（半径约画布宽 24%–32%）：按球面隆起或凹陷函数把经过该区的水平线向上下两边弧弯挤密。",
+  "如果加入浮动立体雕塑（如隐藏面孔或球体），始终用“仅折弯条纹而不描边”的做法，不要画实心轮廓线穿帮。",
+  "开动周期循环：条纹垂向慢速匀速移动（4 秒才移动 1.5–2 个条纹间距），隆起鼓包按慢正弦曲线横向轻轻晃动。"
  ],
  "commonPitfalls": [
-  "偷偷添加灰色柔光阴影去“帮衬”立体感，反而破坏纯正欧普味。",
-  "条纹粗细画得随心所欲，视觉上只觉得歪扭而产生不了鼓包错觉。",
-  "滚动和位移摆动过快造成强烈频闪，让人立刻想划走。",
-  "在错觉条纹上强行叠加复杂标题或小字，双方互相干扰看不清。"
+  "为了做出球感而在弯曲处叠加半透明灰色立体阴影：一下子破坏欧普视错觉纯粹性，变成普通灰白 3D 球。改为彻底去掉灰色，全靠线宽间距扭曲造型。",
+  "条纹移动速度过快或间隔太细（小于画高 1%）：视频编码压缩后糊成一片灰并造成剧烈频闪不适。改为保持条宽占画高 2% 以上且控制平移极缓慢。",
+  "在黑白密集波纹上直接放细线字标题：字体会被条纹切碎看不清。改为如需放字必须加独立实色底牌把文字完整托起。"
  ],
  "coreTraits": [
   {
-   "label": "纯黑白二值",
-   "text": "极致黑白对比把边缘张力拉满，拒绝任何灰色过渡阴影。"
+   "label": "纯黑白二色高反差",
+   "text": "画面里绝对没有灰色过渡、阴影模糊或彩色点缀，只有近黑与纯白的锐利边界。"
   },
   {
-   "label": "位移生体",
-   "text": "全靠条纹疏密与弯曲曲率欺骗人眼，平画布长出鼓包体积。"
+   "label": "满屏密集周期阵",
+   "text": "等宽黑白条纹或方格一直铺满画布四边不留白框，单条宽度仅占画面高约 2%–3%。"
   },
   {
-   "label": "规则重复",
-   "text": "精密等距平行线铺满全屏，微小变形即可放大成剧烈起伏。"
+   "label": "纯形变出假立体",
+   "text": "局部条纹向外弧形撑开加宽或向中心收缩聚拢，单靠线条扭曲就显出球体或轮廓起伏。"
   },
   {
-   "label": "慢速无缝",
-   "text": "匀速缓滑配合正弦往返鼓包，既保持魔性又避免频闪晕眩。"
+   "label": "慢速平移防频闪",
+   "text": "整张条纹缓慢平稳平移并伴随鼓起位置来回穿梭，不以剧烈闪烁刺伤眼睛。"
   }
  ],
  "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
+ "at": "2026-12-27T14:36:29",
  "sourceKey": "P-2b-1/S085"
 }

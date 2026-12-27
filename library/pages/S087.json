@@ -2,49 +2,49 @@
  "v": 1,
  "id": "S087",
  "enName": "Surreal Paper Collage",
- "definition": "在暖橙黄复古颗粒纸或手撕纸层次天空下，把日常熟悉的物件通过意外替代、跨界嫁接和颠倒比例拼贴在一起，以平静缓动的姿态唤起怪诞幽默的梦境联想。",
- "fitLimit": "要求直白交代产品操作步骤的教学视频，或严肃规整的技术参数说明书。",
- "whyItWorks": "单看画面里的每一样元素人人都认得，但它们偏偏以违背常理的尺度与位置凑到了一起，大脑会本能停下来寻找隐藏的隐喻；缓慢漂浮的微动让怪诞感更加迷离。",
- "generalPromptZh": "超现实复古手撕纸拼贴插画构图，充满细腻颗粒与纤维纸纹的暖橙黄渐层天空铺满上半画幅，底部衔接低饱和青绿草坡或屋顶剪影；画面围绕核心隐喻 {SURREAL_CONCEPT} 错落拼贴三到五组比例极端颠倒的熟悉物件，包含 {HYBRID_HERO_SUBJECT} 与漂浮的 {SECONDARY_ODDITIES}。所有元素共用统一的复古胶片暖调与细微撕纸毛边、轻微平面阴影，构图奇异却安宁舒展。",
- "generalMotionZh": "按 5.0 秒梦境缓动节奏推进：0.0–2.5 秒主体中的奇异替换器官缓慢转向一侧，悬浮的错位物件按平滑正弦曲线轻微上浮（幅度仅约画高 3%），空中点缀物缓缓横移；2.5–5.0 秒一切又悠悠转向另一侧并温柔下沉回到起始位置，全程克制、平滑、波澜不惊。",
- "generalPromptEn": "Surreal vintage paper-cut collage illustration set beneath a warmly textured grainy amber-ochre sky crafted from layered hand-torn paper strata, above a muted teal-green pastoral ridge or rooftop horizon. Centering on the conceptual metaphor of {SURREAL_CONCEPT}, three to five familiar everyday motifs are reassembled with bold impossible scale distortion, pairing {HYBRID_HERO_SUBJECT} alongside gently floating {SECONDARY_ODDITIES}. Every element shares unified retro print grain, subtle torn-paper deckled edges, muted warm-and-teal palette cohesion, and calm dreamlike stillness.",
+ "definition": "把原本比例毫无关系的人物躯干、巨型动物、奇异植物或日常工具，按粗糙彩纸拼贴质感放进同一张暖黄与青绿纯底构图里，靠反常比例错位和缓慢悬浮制造梦境般观感。",
+ "fitLimit": "必须严谨普及真实生物尺度、历史建筑或产品尺寸规格的教学片与电商开箱片，因为错位拼贴的夸张比例会直接误导观众产生错误尺寸认知。",
+ "whyItWorks": "大脑日常习惯用“猫比房小、西装上面长人脸”快速扫图，而一旦把几件真实剪贴质感日常物在尺度和组装关系上故意错置，观众就会停下来反复端详细节之间的隐喻关联，从而把抽象概念牢牢记住。",
+ "generalPromptZh": "以【核心隐喻主题】创作一组超现实纸艺拼贴风格视觉画面。暖杏至姜黄渐变带微颗粒撕纸云空下衬出一小片青灰绿地面，中央放置由【主体错位组合】（如西装躯干配巨型几何视觉机关）构成的主焦，周围错落安排 2 到 3 组打破真实比例的【比例错位配角】（如微小行人仰望比楼高的菌类或背负小屋的水生动物）。全部元素保持统一水粉剪贴纸张颗粒与清晰彩边，使用暖黄、青绿、深蓝配点缀正红统一配色，动作安静缓慢、无杂物堆砌、无写实真照片混拼、无文字。",
+ "generalMotionZh": "以 4.0 秒梦境悬浮循环为例：0.0–2.0 秒中央核心大眼球的蓝色虹膜平滑从正中缓慢向左端斜视，左侧长着三根细腿的背房深蓝大鱼随微弱正弦波上浮约画面高 3%，天空两侧带黑翅膀的小时钟同步向左右平移微距；2.0–4.0 秒虹膜缓缓转向右端再平稳回到正中回望观众，大鱼下沉复位、带翅时钟飞回起点，全程零突兀加速。",
+ "generalPromptEn": "Surreal paper-cutout collage illustration conveying [METAPHOR_CONCEPT] set against a warm apricot-to-ochre textured sky gradient above a muted teal-green ground plane. Compose a clean focal hybrid such as [SURREAL_JUXTAPOSITION], flanked by two or three radically scale-inverted supporting motifs (like a tiny silhouette next to an oversized mushroom or a dwelling riding a large deep-blue creature). Unify every piece with visible paper-grain texture, clean cutout silhouettes, muted warm amber, dusty teal, navy, and restrained crimson accents. Slow calm framing, no messy visual clutter, no mismatched photorealistic cutouts, and no text.",
  "fitTasks": [
-  "观念表达与社会现象隐喻短片",
-  "文学杂志与播客封面动态插画",
-  "独立音乐 MV 与梦境题材开场",
-  "品牌哲学与心理情绪创意视觉"
+  "哲理散文、睡眠梦境或心理学概念视频",
+  "文化艺术刊物封面与观念类主题片头",
+  "歌词意境插画、独立播客与专辑动画视觉",
+  "跳出常规写实限制的品牌隐喻故事"
  ],
  "howToMake": [
-  "把全屏核心物件控制在 3–5 组以内，围绕同一个清晰矛盾隐喻做替换、嫁接或大小颠倒。",
-  "务必给来自不同素材的元素统一叠加同色系复古暖调色偏与细颗粒纸纹，消除拼凑割裂感。",
-  "采用手撕纸纤维毛边或干脆剪纸轮廓配极轻层间投影，让复古杂志拼贴触感真实可信。",
-  "动效切记缓慢平静（幅度仅占画高 2%–4% 的柔和正弦漂浮），用一本正经的慢衬托荒诞感。"
+  "天空选用渐变暖杏到姜黄（#E9B45C 到 #F3DCAE），地面配青灰绿（#4D7F78），整幅图叠加微细纸浆纤维颗粒以统合一切剪影。",
+  "全屏只选 3–5 组核心主体拼合：一个主焦错位结合体（如无头躯干配超大眼睛或热气球）配 2–3 组尺幅倒挂副角（小人配巨菇、背房子的深蓝鱼）。",
+  "所有对象必须遵从同一个剪贴光影扁平度（无孤立 3D 渲染配纯平面简笔画），尽量在剪贴层边缘留出极薄纸边质感。",
+  "用红日或红伞点染 10%–15% 的视觉亮色做焦点定位，其余配角留在深海蓝与墨黑稳住画面底盘。",
+  "做动画时只给少数局部加上 2%–4% 画高的正弦慢速上下浮动，或令中心大眼睛沿水平往返慢望，整段节奏保持安静从容。"
  ],
  "commonPitfalls": [
-  "毫无主题地乱堆一堆怪东西，变成一眼看腻的荒诞杂货铺。",
-  "每个拼贴素材各带不同的明暗、画风与分辨率，显得粗糙敷衍。",
-  "让超现实主体夸张鬼畜乱跳，破坏深沉幽默的梦境格调。",
-  "主体焦点不够明确，各种大小物件互抢重心看不出想说什么。"
+  "一股脑往屏幕上堆砌十几件各不相干的奇特玩意：画面彻底变成杂物堆摊，观众不知所云。改为严格砍剩 3–5 组有关联隐喻的主体并留出宽阔天空。",
+  "把高写实抠图写真直接粘进粗扁平剪纸画里：画风彻底裂开显得廉价拼凑。改为统一使用纸纹噪点、统一手绘扁平笔触或撕纸边缘。",
+  "让拼贴物体像搞笑表情包一样高速乱跳抽搐：毁掉幽微奇幻的心境。改为动作慢且稳，只做柔缓悬浮呼吸与眼神轻移。"
  ],
  "coreTraits": [
   {
-   "label": "替代嫁接",
-   "text": "用日常物件意外取代原本部位，一眼激发联想与隐喻解读。"
+   "label": "撕边剪纸颗粒底",
+   "text": "背景与色块带着水粉彩纸毛边或明显颗粒噪点，如同用手剪出并粘上画面的纸片。"
   },
   {
-   "label": "比例颠倒",
-   "text": "故意拉垮熟悉物之间的正常大小关系，瞬间造出超现实感。"
+   "label": "反常识尺度拼装",
+   "text": "把房屋缩在动物背上、将人头换成气球或大眼、让蘑菇高过小人四倍，制造荒诞尺寸差。"
   },
   {
-   "label": "纸纹统一",
-   "text": "暖橙黄与青绿复古纸肌理裹住所有元素，消除异质割裂。"
+   "label": "低饱和暖冷配比",
+   "text": "高明度暖姜黄天空搭配沉稳深青绿地面及点缀正红细节，所有物体色相保持在同一套纸盒里。"
   },
   {
-   "label": "平静浮游",
-   "text": "幅度极轻的缓慢正弦漂浮，用郑重克制反衬画面的荒诞。"
+   "label": "安静慢节奏漂浮",
+   "text": "画面元素并不滑稽蹦跳，而是只做轻微正弦慢漂或眼球转动，像安静的奇幻梦境。"
   }
  ],
  "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
+ "at": "2026-12-27T14:36:29",
  "sourceKey": "P-2b-1/S087"
 }

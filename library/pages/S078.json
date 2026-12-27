@@ -1,6 +1,49 @@
 {
  "v": 1,
  "id": "S078",
+ "enName": "Editorial Magazine Spread",
+ "definition": "以传统纸质人文杂志跨页为蓝本，用留白宽敞的极简非对称格网托起高对比大号衬线字体标题或半幅人像，辅文极克制地压缩成窄栏对齐排布，依靠整屏平滑横滑切出纯色大单字反差换页。",
+ "fitLimit": "急匆匆叫卖抢购数字、满天漂浮弹幕反应或每半秒硬切一个炸框的快节奏电商秒杀与街机闯关游戏片。",
+ "whyItWorks": "把电脑或手机视频瞬间还原成一本高质印刷物跨页对折的翻阅质感，窄行宽降低了人眼追行的视觉阻力，而从沉稳图配文页猛然整页平推进单字满版红页的反差节奏，给观众带来从容、深读又有呼吸感的编辑格调。",
+ "generalPromptZh": "以【专题或生活杂志主题】排布双页交替的期刊编辑跨页版式卡片。严格保持整洁对称的外缘纸边与右下小角页码。第一跨页左侧占半幅铺暖卡其底色配极简扁平【左侧视觉主像】，右侧米白纸底正中排下粗体高对比衬线【两行主标题】（第二行可用砖红点明重点）与下方短窄行宽几行灰色说明块；整幅平推滑入第二跨页，改用整屏沉稳低饱和砖红底，左侧占满仅一个超大米白衬线【单字大核心字】，右侧严整齐对排出两窄栏简洁正文行块。坚持宋体锐利衬线、绝佳透气留白、严禁圆体软萌字、严禁页面全图满字挤死。",
+ "generalMotionZh": "以 4.0 秒杂志翻页平推循环为例：0.0–1.6 秒第一幅米白左图右文杂志内页静稳停驻，留给观众从左像依次扫过衬线双行大标题和短栏正文与页码；1.6–2.4 秒整张画幅沿水平方向顺滑且带着缓入缓出平滑左移推开，引出砖红底色下一页；2.4–3.6 秒第二幅砖红超大米白单字配右侧两栏细正文的跨页稳稳停定在画面上供阅读；3.6–4.0 秒页面继续平滑左移推滑接回首幅画面，完成不断翻阅感循环。",
+ "generalPromptEn": "Editorial magazine spread motion layout showcasing [EDITORIAL_THEME] with clean consistent outer margins and tiny bottom-right folio page numbers. Spread one splits evenly between a warm muted taupe panel on the left holding a minimalist [LEFT_VISUAL_PORTRAIT_OR_IMAGE] and an off-white paper panel (#F5F2EC) on the right featuring a bold high-contrast serif [TWO_LINE_HEADLINE] (accented in terracotta on the second line) above short neat narrow-measure text lines. Slide horizontally into spread two bathed in rich matte terracotta (#B0452E), pairing a monumental off-white serif [GIANT_SINGLE_CHARACTER] on the left with balanced twin narrow body-copy columns on the right. Crisp print-publication hierarchy, generous breathing whitespace, no rounded bubbly display fonts, and no cluttered pages.",
+ "fitTasks": [
+  "时尚生活季刊、人物深度专访与艺术纪录专栏",
+  "文艺散文集介绍、新书发布与策展开篇导语",
+  "家居香氛、茶器或手工工坊品牌故事片",
+  "需要在长短视频中建立“从容阅读顺序”的章节过场"
+ ],
+ "howToMake": [
+  "严格确定全片一致的安全页边距（建议四边缩进 5%–8%），并在底端统一角落写好微小的页码编目（如 12 / 13）提示翻页感。",
+  "首页（跨页一）对半切分：左半 50%–52% 铺温暖中灰卡其纯底摆极简扁平人像或摄影静物；右半铺素净米白纸色（#F5F2EC），中上摆两行粗体衬线标题（行距匀称，可用第二行砖红点缀），下方安放 5–6 行短宽行正文条。",
+  "次页（跨页二）大胆换用完整饱润的砖红纯底（#B0452E），在左侧仅立一个占画高 65%–70% 的米白超高对比衬线单字，右侧对称均分成两竖窄栏整齐排布 10–12 行细正文字条，切忌页页都满是图与大字混战。",
+  "严格锁定只用宋体（高对比衬线标题）和极克制的无衬线辅助小号页码，坚决禁用大圆弧软萌卡通字体破坏期刊沉静调。",
+  "换页动效控制在 0.7–0.9 秒整页匀速缓入缓出水平左移推入新页，每页到位后务必停稳至少 1.2–1.6 秒供观众安安静静把字和呼吸读下来。"
+ ],
+ "commonPitfalls": [
+  "标题随便拉了个粗圆黑或可爱艺术圆体字：高雅书刊气一秒钟垮掉成幼儿园板报。改为必须采用横细竖粗、有锐利三角形笔锋的衬线宋体/明体。",
+  "每张翻页既要塞进全幅满张图、又要写三行超大字加四条数据栏：跨页彻底被撑爆无一寸白可喘。改为严格遵从“单页只有一个绝对视觉中心”的少即是多原则。",
+  "左右滑动切页速度飙进 0.2 秒以内刚一晃就飞过去了：观众眼睛来不及落焦就晕了。改为保证平推在 0.8 秒左右平滑到位且给予充分的停留驻留时间。"
+ ],
+ "coreTraits": [
+  {
+   "label": "非对称纸刊跨页格",
+   "text": "一侧满版铺照片或底色，另一侧保留大片暖米白纸底配大标与短栏正文，严格对齐内外边距。"
+  },
+  {
+   "label": "高对比衬线主角标题",
+   "text": "主标题或核心单字选用竖粗横细带优雅衬脚的宋体字（次页甚至占画高七成），彻底压住版面气场。"
+  },
+  {
+   "label": "克制短栏正文块",
+   "text": "说明书文字严守短行宽排成规整单列或双列并拉足行距，只在底角悄悄落一枚微小页码数字。"
+  },
+  {
+   "label": "整页顺滑平推换面",
+   "text": "换页时不是渐隐而是连同底色块整个跨页左右平滑推开，切入高饱和纯砖红等对比色调次页。"
+  }
+ ],
  "layoutCompare": {
   "content": {
    "eyebrow": "生活季刊 · 春日特辑",
@@ -91,49 +134,6 @@
   ]
  },
  "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
- "enName": "Editorial Magazine Spread",
- "definition": "仿照实体精品刊物的跨页对开网格，用低饱和陶土红或暖米单色底衬托巨大高对比衬线主标，与右侧规整的窄行宽双栏细线正文区形成优雅留白对话。",
- "fitLimit": "追求喧闹快拍叫卖的强促销切片，以及依赖繁密编号图标拆解的步骤说明书。",
- "whyItWorks": "左右对页通过大面积色块与精致字距建立起从容克制的呼吸感，翻页时视觉重量在图像与超大字间优雅互换，却始终锚定在同一套出版网格上。",
- "generalPromptZh": "高端纸刊杂志跨页编辑版式构图，温暖低饱和陶土砖红满版单色背景（亦可切米白铜版纸底）；左半跨页稳稳安放一枚极巨大、笔画粗细反差优雅的高对比衬线主标题或单字 {HERO_TYPOGRAPHY}，呈柔和暖米象牙白色；右半跨页严格对齐等宽双栏，整齐排布模拟文章行长的细水平米白正文排线块 {COLUMN_COPY_LINES}；右下角低调放置极小号衬线页码 {PAGE_NUMBER}。整体考究克制、边距宽阔、无多余装饰图标与阴影。",
- "generalMotionZh": "按 4.0 秒杂志翻页节奏推进：0.0–1.6 秒前一张跨页（如左人像静物配右衬线标题）静静停驻供细腻端详；1.6–2.4 秒整页沿水平方向以缓入缓出平滑左移切换，仿佛优雅翻至下一页砖红跨页；2.4–3.6 秒新跨页大字与双栏正文稳稳停留（停留远长于滑动）；3.6–4.0 秒继续平稳滑回形成循环。",
- "generalPromptEn": "Refined editorial magazine spread layout set on a warm low-saturation terracotta brick-red full-bleed background. The left half of the spread anchors an oversized elegant high-contrast serif display character or short headline reading {HERO_TYPOGRAPHY} in soft ivory cream. The right half follows a strict two-column print grid filled with neatly spaced thin horizontal ivory lines representing {COLUMN_COPY_LINES}, with a tiny serif page folio reading {PAGE_NUMBER} tucked into the bottom-right corner. Generous outer margins, crisp flat print aesthetic, unhurried literary elegance, zero decorative icons or drop shadows.",
- "fitTasks": [
-  "时尚生活与美学品牌故事片",
-  "设计师与人物深度专访开场",
-  "人文书评与文学播客视觉包装",
-  "季节特辑与精品画册章节页"
- ],
- "howToMake": [
-  "全局选定一套高对比优雅衬线字体承担主标题与页码，严格禁止混用圆体或可爱装饰字。",
-  "保持四周页边距宽阔且前后两页绝对一致，右半页正文严格控制在窄行宽双栏内。",
-  "单页坚持单一视觉重心原则（要么主打大字版面，要么主打优质人像静物），绝不两头抢戏。",
-  "跨页滑动过渡控制在 0.7–0.9 秒缓入缓出，静止阅读停留时间至少是滑动时长的两倍。"
- ],
- "commonPitfalls": [
-  "每页既塞满大图又顶着超大字标题，失去杂志该有的留白呼吸。",
-  "误用活泼圆体或厚重黑体当主标题，气质瞬间变廉价。",
-  "翻页时左右页边距或基线位置不统一，丢失出版网格秩序。",
-  "滑屏速度太快且停留过短，观众根本来不及读出优雅氛围。"
- ],
- "coreTraits": [
-  {
-   "label": "衬线大标",
-   "text": "宽大高对比衬线字定调气质，自带纸质精品刊物高级感。"
-  },
-  {
-   "label": "跨页双栏",
-   "text": "左右重视觉与窄双栏文本清晰分工，行距均匀极易阅读。"
-  },
-  {
-   "label": "陶土暖底",
-   "text": "低饱和砖红配暖象牙白文字，色温柔和温润而不刺眼。"
-  },
-  {
-   "label": "停长动短",
-   "text": "静止停留远大于平缓翻页时间，营造不慌不忙的阅读感。"
-  }
- ],
+ "at": "2026-12-27T14:36:29",
  "sourceKey": "P-2b-1/S078"
 }

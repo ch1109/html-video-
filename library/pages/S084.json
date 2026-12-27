@@ -2,49 +2,49 @@
  "v": 1,
  "id": "S084",
  "enName": "Abstract Expressionist Paint",
- "definition": "粗纹米白画布上以高饱和红黄蓝黑纯色猛烈泼洒或厚涂刮刀交叠，爆发式的尖角飞溅与受重力缓慢下拉的细长颜料滴流形成极强的快慢情绪反差。",
- "fitLimit": "要求洁净严整的商务报表数据，或强调细腻微距结构的信息说明。",
- "whyItWorks": "每一次落笔和泼溅都是迅猛猛烈的爆发，紧接着的滴流又缓慢拉长，这种剧烈的快慢张力让情绪余味十足；高纯度色块层层压覆不断改写画面重心。",
- "generalPromptZh": "抽象表现主义行动绘画艺术构图，温暖粗纹米白亚麻画布底面上激烈交叠着高饱和正红、钴蓝、明黄与纯黑的 {COLOR_SPLASH_ENERGY}，呈现粗犷不规则的泼洒色团、辐射状飞溅墨点以及受重力垂直滑落的数道纤细颜料滴流；画风兼具厚涂油画刮刀立体肌理与率性行动滴画气息，可隐约呼应 {ABSTRACT_MOOD_SUBJECT} 的情绪动势。边缘锐利粗野、留出足够米白画布呼吸区、色彩饱满不混浊。",
- "generalMotionZh": "按 4.0 秒情绪爆发节奏展开：0.0–0.5 秒第一团红色迅猛炸开（前 0.15 秒完成大半扩张并强减速定住）；0.7–1.2 秒蓝色撞入并叠加飞点，红色底部同步开始缓慢重力滴流；1.4–1.9 秒明黄狠狠压上；2.1–3.1 秒纯黑与点缀亮色先后落位覆盖交错；3.1–3.5 秒整幅停驻让最后几道滴流落定；3.5–4.0 秒画幅轻柔淡出。",
- "generalPromptEn": "Abstract expressionist action-painting composition on a warm raw off-white textured linen canvas. Bold high-saturation splashes of pure crimson, cobalt blue, cadmium yellow, and stark black convey {COLOR_SPLASH_ENERGY}, built from jagged organic splatter bursts, energetic flying droplets, and slender vertical paint drips pulled down by gravity. Combines thick expressive palette-knife impasto energy with visceral gestural drips, loosely evoking {ABSTRACT_MOOD_SUBJECT}. Crisp unmixed opaque pigments layered over generous raw-canvas breathing room, fierce emotional spontaneity, no tidy rounded shapes.",
+ "definition": "在原色亚麻或米白粗糙画布上不预先打底线，连续将几团带长尖刺边缘的超高饱和实色颜料直接泼开叠压，每团下方拖出纤细竖直重力流痕，四周撒落大小不一的飞溅圆点。",
+ "fitLimit": "要求边界齐整严谨的数据柱状图、条款列表或需要长时间静心阅读的长文字界面，因为杂乱尖刺色团和飞点会干扰细小文字的识别。",
+ "whyItWorks": "高速爆裂开来的尖角配合随后静静淌下的细竖流痕，把“瞬间爆发的冲劲”和“失重松弛的余韵”同时定格在一幅面上；原色纯度高而不混灰，使音乐节拍或激烈情绪转换无需一句讲解就能被观众直接踩中拍子。",
+ "generalPromptZh": "把【情绪或节奏主题】做成抽象表现派泼溅颜料视觉，底面为保留真实颗粒肌理的暖米白【纸布媒介】。不打草稿线，直接将【色系数量】团超高饱和不透明实色颜料错位叠泼在画布中，每团带不规则尖锐外刺、四周离心飞溅二十余颗大小圆滴，下方垂直淌下几道细长重力流痕；色团互相直接盖压不混成灰，保留大片米白底留白，无规整几何框、无渐变光晕、无文字。",
+ "generalMotionZh": "以 4.0 秒节拍泼洒为例：0.0–0.5 秒第一团朱红颜料在前 0.15 秒瞬间爆裂泼出尖刺形状与飞点；0.7–1.2 秒深蓝在右下泼开的同时红色下方开始垂出竖向流痕；1.4–1.9 秒明黄在上方泼溅；2.1–3.1 秒碳黑与粉红先后叠盖在交界处，所有滴流线缓慢淌尽；3.1–3.5 秒整幅饱满构图静止停住；3.5–3.95 秒画面柔和淡出画布退场。",
+ "generalPromptEn": "Abstract expressionist paint-splatter artwork representing [RHYTHM_OR_MOOD] on an unpainted warm off-white [CANVAS_MEDIUM] with visible grain texture. Directly splash [COLOR_COUNT] vibrant opaque primary and accent colors overlapping asymmetrically near the center, featuring ragged spiky blast edges, scattered radial splash droplets of varied sizes, and thin vertical gravity paint drips running down beneath each mass. Keep crisp opaque color layering without muddy semi-transparent blending, preserve generous blank canvas margins, no neat geometric frames, no soft airbrush gradients, and no text.",
  "fitTasks": [
-  "摇滚爵士音乐视觉与演出大屏",
-  "现代舞与美术馆特展宣传片",
-  "情绪爆发段落与创意片头",
-  "街头艺术与联名潮品概念视觉"
+  "电子音乐、鼓点或强节奏歌词卡点背景",
+  "情绪爆发瞬间的转折切屏画面",
+  "当代艺术展览或创意品牌自由主张片头",
+  "产品性能冲破局限的比喻型过渡帧"
  ],
  "howToMake": [
-  "底色选带自然麻布纹的暖米白画布，每团颜料之间刻意留出几处呼吸空白避免涂满。",
-  "严控纯色不透明度，让红黄蓝黑互相干脆覆盖叠加，避免调成半透明泥灰色。",
-  "色团边缘必须做出不规则锯齿尖角、放射飞点和垂直下拉的细流，拒绝圆滑气泡形。",
-  "动画务必配强减速曲线（开始极快、骤然收住）并紧跟慢速滴流，拉开情绪快慢反差。"
+  "铺底采用带细微纤维颗粒的暖米画布色（如 #F6F1E7），严禁整屏涂满不留空。",
+  "挑选 4–5 种高纯度原色（红 #E63B2E、深蓝 #1F3FA8、镉黄 #F2B61F、碳黑 #151515、亮粉），分设错落中心点且互相边缘局部重叠。",
+  "用不规则多边形给每个色团做出横宽略大于竖高的形态，四周向外拉出长短错落的尖刺分叉与 20–30 颗外甩大小圆点，保持实色不透明盖压而非半透混灰。",
+  "在每个主色团下部垂直绘出 3–5 条 2–4 像素宽的细竖线，长度控制在画布高 15%–36% 且顶端粗、底端圆润。",
+  "按每拍 0.5–0.7 秒间隔逐团泼出：前 0.15 秒爆开九成形状，紧接着在后续 0.8 秒内缓慢向下拉长垂流细线。"
  ],
  "commonPitfalls": [
-  "把泼洒色块画成圆滚滚的规则椭圆或云朵，毫无冲击力。",
-  "色团像气球一样匀速慢慢胀大，完全丢失甩颜料的瞬时力度。",
-  "各色图层开启半透明混合，结果红蓝黄叠成一团脏灰。",
-  "只画主体大色团却漏掉周围飞溅小点和垂直重力滴流。"
+  "把色团画成边缘光滑椭圆且没有飞点滴流：看起来像吹起的水彩泡泡，完全失去抛甩力量。改为拉出锐利长尖角并加离心飞溅圆点。",
+  "所有色团打开半透明混合：红蓝黄叠在一起搅成泥灰色块。改为使用 100% 不透明实色强盖压，保持各自纯净鲜亮。",
+  "均匀慢速扩张长大：像打气球一样软绵无力。改为前 3 帧急冲爆开到位，再转为极慢垂流与停顿。"
  ],
  "coreTraits": [
   {
-   "label": "瞬时泼开",
-   "text": "前 0.15 秒迅猛炸出不规则锯齿边缘，带出真实甩溅力道。"
+   "label": "亚麻纸布底肌理",
+   "text": "背景保留未经打磨的暖米白纸纹或亚麻布纹理，留出透气空白让颜色显得浓重。"
   },
   {
-   "label": "飞点滴流",
-   "text": "四周散射小圆点配缓慢下坠细流，形成极强快慢反差。"
+   "label": "尖刺边缘实色团",
+   "text": "几团高饱和原色互不退让直接叠加盖住，外圈拉出不规则尖锐喷溅毛刺而非圆滑轮廓。"
   },
   {
-   "label": "纯色叠压",
-   "text": "高饱红黄蓝黑互不调灰、干脆层叠，不断重塑画面重心。"
+   "label": "竖向重力细流痕",
+   "text": "色团下半部自然挂出三五条垂直向下的细长流淌竖线，交代液体泼上去后的重力感。"
   },
   {
-   "label": "画布留白",
-   "text": "刻意保留温暖粗纹米白底色，衬托狂放笔触呼吸感。"
+   "label": "散射离心飞沫点",
+   "text": "主色团外围按径向散布二十余颗大大小小的圆滴飞点，最远可甩到画面边缘附近。"
   }
  ],
  "by": "p2b-writer-1",
- "at": "2026-12-27T14:20:00",
+ "at": "2026-12-27T14:36:29",
  "sourceKey": "P-2b-1/S084"
 }
