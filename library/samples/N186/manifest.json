@@ -1,0 +1,92 @@
+{
+  "id": "N186",
+  "title": "像素散开重组",
+  "kind": "craft",
+  "effect": true,
+  "uses": [
+    "N186"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "整幅画面被拆成整齐的像素方块，按列依次错峰缩小翻转并换为新画面颜色，再稳稳落回原格拼合完成。",
+  "fit": "数字感科技风、游戏与像素专题、状态重构切换",
+  "unfit": "追求自然写实电影感的人物情感戏",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.4,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 1.05
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "柔和"
+    },
+    {
+      "key": "cols",
+      "label": "方块列数",
+      "type": "number",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "stagger",
+      "label": "列错峰度",
+      "type": "number",
+      "min": 0.2,
+      "max": 0.8,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "key": "gapColor",
+      "label": "底槽颜色",
+      "type": "color",
+      "default": "#0f1218"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "N152",
+  "title": "撕开旧画面",
+  "kind": "craft",
+  "effect": true,
+  "uses": [
+    "N152"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "沿同一条不规则确定性折线从上往下撕开旧画面，裂边露出白色纸芯并向底层新画面投出柔和阴影。",
+  "fit": "打破旧叙事、档案翻旧迎新、手工拼贴风转场",
+  "unfit": "追求极简无痕平滑感的产品发布会镜头",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.4,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 0.95
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "柔和"
+    },
+    {
+      "key": "paperColor",
+      "label": "纸芯颜色",
+      "type": "color",
+      "default": "#f2efe7"
+    },
+    {
+      "key": "jagged",
+      "label": "锯齿幅度",
+      "type": "number",
+      "min": 0.01,
+      "max": 0.08,
+      "step": 0.005,
+      "default": 0.04
+    },
+    {
+      "key": "shadowStrength",
+      "label": "投影强度",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.85,
+      "step": 0.05,
+      "default": 0.55
+    }
+  ]
+}

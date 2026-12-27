@@ -1,0 +1,93 @@
+{
+  "id": "N028",
+  "title": "路人遮挡",
+  "kind": "craft",
+  "effect": true,
+  "uses": [
+    "N028"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.55,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "近景深色人形剪影紧贴镜头横向扫过，在剪影完整铺满屏幕的一瞬切换背景画面，滑出后露出全新的时空。",
+  "fit": "不同地点或时间之间自然暗切、街景Vlog衔接",
+  "unfit": "需要一直清晰盯住画面中央字幕或数据的教程段",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.4,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 0.95
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "direction",
+      "label": "走过方向",
+      "type": "choice",
+      "options": {
+        "向左": "向左",
+        "向右": "向右"
+      },
+      "default": "向左"
+    },
+    {
+      "key": "occluderColor",
+      "label": "剪影颜色",
+      "type": "color",
+      "default": "#101218"
+    },
+    {
+      "key": "softness",
+      "label": "边缘柔化",
+      "type": "number",
+      "min": 0.008,
+      "max": 0.08,
+      "step": 0.004,
+      "default": 0.025
+    }
+  ]
+}
