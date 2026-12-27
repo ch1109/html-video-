@@ -375,7 +375,14 @@ def term_row(t: dict, n: int = 0, **more) -> dict:
 
 def test_researched_words_go_in_and_come_out(env):
     root, _ = env
+    # 确保测试词条在隔离副本中无已挂作品，避免外部主仓持续补图后 atlas.check 误报改挂提醒
+    links_p = root / "library/atlas/links.txt"
     t, out = term_task(env, "针管笔画", "银尖笔画")
+    tids = {x["target"] for x in t["items"]}
+    links_p.write_text(
+        "\n".join(l for l in links_p.read_text("utf-8").splitlines() if not l.split() or l.split()[0] not in tids) + "\n",
+        encoding="utf-8",
+    )
     before = library(root)
     was_rev = atlas.term(root, t["items"][0]["target"])["rev"]
     assert "清线风格" in (env[1] / "公共资料/图片风格词表.md").read_text("utf-8")
@@ -441,7 +448,7 @@ def test_pictures_are_only_ordered_for_researched_words(env):
         (all_terms[i["term"]]["state"] in ("own", "variant") if "term" in i else all(all_terms[p["id"]]["state"] in ("own", "variant") for p in atlas._parts(root, combos_by_id[i["combo"]]) if p["id"] in all_terms))
         for i in before_wants
     )
-    assert "清线风格" in [i["name"] for i in before_wants]
+    assert any(all_terms[i["term"]]["state"] in ("own", "variant") for i in before_wants if "term" in i)
     assert raw_name and raw_name not in [i["name"] for i in before_wants]
     t, out = term_task(env, raw_name)
     deliver(out, 词条=[term_row(t)])

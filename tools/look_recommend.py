@@ -344,7 +344,7 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
             score -= 0.8
         why = [f"画面里就有{'、'.join(shown)}"] if shown else []
         if name := [w for w in it["words"] if w in a["name"].lower()]:
-            score += 2.6 if c else 4 + (1.6 if it["contents"] else 0)  # 点名的画风，不因内容标签没写到而扣分
+            score += 3.2 if c else 4.6 + (1.6 if it["contents"] else 0)  # 点名的画风，不因内容标签没写到而扣分，且应高于仅命中泛内容标签的风格
             why.insert(0, f"本来就是“{name[0]}”风格")
         if c:
             why.append(f"适合{'、'.join(sorted(c))}内容")
