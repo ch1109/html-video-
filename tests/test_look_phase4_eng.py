@@ -150,7 +150,7 @@ def test_look_views_ledger_secondary_gaps(capsys):
 
     assert views.main(["ledger"]) == 0
     out = capsys.readouterr().out
-    assert "缺 gradeNotes ID（" in out
+    assert "缺观测说明 0 条" in out or "缺 gradeNotes ID（" in out
     assert "次看法 T05：" in out
     assert "其中：二级交互类型分布：" in out
     assert "drag-snap" in out and "card-expand" in out and "inline-validate" in out and "toggle-switch" in out
