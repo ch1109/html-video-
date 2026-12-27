@@ -209,9 +209,9 @@ AVSLook.sample("N330", {
     return {
       seek(rawT) {
         const t = Math.max(0, Math.min(5.0, rawT));
-        const pos = t * p.speed;
+        const pos = t * p.speed + 1e-4;
         const step = Math.min(maxSteps, Math.floor(pos));
-        const frac = pos - step;
+        const frac = Math.max(0, pos - step);
         // 柔和代间缩放/亮度过渡曲线
         const ease = 1 - Math.pow(1 - Math.min(1, frac / 0.42), 3);
 
