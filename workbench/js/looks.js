@@ -59,6 +59,7 @@ export async function mountLooks(host, ctx, env) {
   if (/^[VMCDAX]\d{2}-\d{2}/.test(env.compare || "")) return versusView(view, env.compare.split(","));
   if (env.compare) return compareView(view, env.compare.split(",").filter((i) => names[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
+  if (env.id) ctx.toast("未找到该条目，已返回列表", true);
   if (env.entry) return entryView(view, env.entry);
   if (env.term) return termView(view, env.term);
   if (env.combo) return comboView(view, env.combo);

@@ -702,6 +702,51 @@ const suites = {
           await done(p, `N466-${w}`);
         }
       },
+      async () => {
+        const p = await v2("#looks?id=N370", 1440, 900);
+        const ready = await p.until(() => {
+          const st = document.querySelector("[data-runner-status]");
+          const sel = document.querySelector("[data-runner-project]");
+          return st?.dataset.runnerStatus === "online" && (sel?.options.length || 0) >= 2;
+        }, 10000);
+        ok("N370 T12 运行器在线且列出真实项目", ready);
+        const targetPid = await p.$eval("[data-runner-project]", (s) => s.options[1]?.value || "");
+        await p.select("[data-runner-project]", targetPid);
+        await p.fill("[data-runner-note]", "E2E断线保留测试备注");
+        const paramSel = ".lk2-panel input[type=text], .lk2-tpl input[type=text], .lk2-params input[type=text]";
+        const hasParamInput = await p.$(paramSel);
+        if (hasParamInput) await p.fill(paramSel, "断线测试新标题");
+        const doneBefore = await p.$$eval(".lk2-runner-badge.is-done", (n) => n.length);
+        await p.evaluate(() => {
+          window.__origFetch = window.fetch;
+          window.fetch = async (url, init) => {
+            const u = String(url?.url || url);
+            if (/\/api\/(looks\/run|projects\/[^/]+\/looks?\/trial)(\?|$)/.test(u)) {
+              return new Response(JSON.stringify({ ok: false, error: { code: "RUNNER_OFFLINE", message: "运行器已断开，任务未执行" } }), { status: 503, headers: { "Content-Type": "application/json" } });
+            }
+            if (/\/api\/looks\/runs(\?|$)/.test(u)) {
+              return new Response(JSON.stringify({ items: [], runner: { online: false, engine: "local-chromium", reason: "运行器已断开" } }), { status: 200, headers: { "Content-Type": "application/json" } });
+            }
+            return window.__origFetch(url, init);
+          };
+        });
+        await p.tap("[data-runner-go]");
+        const errShown = await p.until(() => Boolean(document.querySelector("[data-runner-error]")) && document.querySelector("[data-runner-status]")?.dataset.runnerStatus === "offline", 6000);
+        const kept = await p.evaluate(({ pid, pSel, hasP }) => ({
+          pidOk: document.querySelector("[data-runner-project]")?.value === pid,
+          noteOk: document.querySelector("[data-runner-note]")?.value === "E2E断线保留测试备注",
+          paramOk: !hasP || document.querySelector(pSel)?.value === "断线测试新标题",
+          doneAfter: document.querySelectorAll(".lk2-runner-badge.is-done").length,
+          noOver1440: document.documentElement.scrollWidth <= innerWidth + 1,
+        }), { pid: targetPid, pSel: paramSel, hasP: Boolean(hasParamInput) });
+        ok("N370 运行器503离线红框报错+保留全部输入+绝不假成功+1440零溢出", errShown && kept.pidOk && kept.noteOk && kept.paramOk && kept.doneAfter === doneBefore && kept.noOver1440, JSON.stringify({ errShown, ...kept, doneBefore }));
+        await p.evaluate(() => { if (window.__origFetch) window.fetch = window.__origFetch; });
+        await done(p, "N370-runner-1440");
+        const pm = await v2("#looks?id=N370", 390, 844);
+        await pm.until(() => Boolean(document.querySelector(".lk2-runner")), 8000);
+        ok("N370 手机390px运行器零溢出", await pm.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+        await done(pm, "N370-runner-390");
+      },
       ...["S056", "E124", "E068", "N024", "N283", "N163", "N005", "N001"].map((id) => async () => {
         const p = await v2(`#looks?id=${id}`, 390, 844); ok(`${id} 手机宽不溢出`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         const bare = await p.$$eval(".lk2-page button, .lk2-page select, .lk2-page input", (n) => n.filter((x) => !(x.textContent.trim() || x.ariaLabel || x.title || x.labels?.length)).map((x) => x.outerHTML.slice(0, 120))); ok(`${id} 控件都有名字`, !bare.length, bare.join(" | ")); await p.close();

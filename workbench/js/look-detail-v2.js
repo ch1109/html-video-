@@ -208,7 +208,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
       const r = await looks.act("clone", { id: profile.id, params: state.params || {}, aspect: state.viewingAspect }), u = URL.createObjectURL(new Blob([r.html], { type: "text/html" }));
       Object.assign(document.createElement("a"), { href: u, download: r.filename || `${profile.id}.html` }).click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
     },
-    async "export-mp4"() { toast("正在导出视频…"); const r = await looks.act("export", { id: profile.id, params: {}, aspect: state.viewingAspect }); toast(`导出完成：${r.width}×${r.height}`); window.open(r.url, "_blank", "noopener"); },
+    async "export-mp4"() { toast("正在导出视频…"); const r = await looks.act("export", { id: profile.id, params: state.params || {}, duration: state.paramSec || null, aspect: state.viewingAspect }); toast(`导出完成：${r.width}×${r.height}`); window.open(r.url, "_blank", "noopener"); },
   };
   body.onclick = (e) => {
     const b = e.target.closest("button"), s = b?.dataset;

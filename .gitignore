@@ -97,6 +97,8 @@ projects/*/.render-cache/
 projects/*/.production.lock
 projects/*/previews/prepared/
 projects/*/previews/takes/
+previews/look/
+projects/*/previews/look/
 
 # 可由 scripts/v3/portable.py 从已核验成片生成的本机看片包
 quality/v3/AVS-V3-screening.zip

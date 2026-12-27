@@ -1,5 +1,5 @@
 /** 模板试换（T12）：分区展示可替换槽位、锁定项、依赖与输出边界，并复用实时参数舞台试换文字/配色/画幅；同步导出给普通 live 视图共用。 */
-import { esc } from "../look-api.js";
+import { looks, esc } from "../look-api.js";
 import { paramPanel } from "../look-params.js";
 import { lookStage, transport } from "../look-stage.js";
 
@@ -165,7 +165,322 @@ export function mount(host, { store, toast, item, profile, live, redraw }) {
     document.querySelector('.lk2-page [data-more="export-html"]')?.click();
   });
 
-  return stop;
+  const runnerHost = document.createElement("section");
+  runnerHost.className = "lk2-runner";
+  runnerHost.setAttribute("data-runner-box", "");
+  runnerHost.setAttribute("aria-label", "运行器试做与产物溯源");
+  host.append(runnerHost);
+  const stopRunner = mountRunner(runnerHost, { store, toast, profile, live });
+
+  return () => {
+    stopRunner?.();
+    stop?.();
+  };
+}
+
+const RUN_STATUS_META = {
+  queued: { label: "排队中", cls: "is-pending" },
+  running: { label: "渲染中", cls: "is-running" },
+  done: { label: "已验证可播", cls: "is-done" },
+  failed: { label: "未执行失败", cls: "is-failed" },
+  interrupted: { label: "已中断", cls: "is-failed" },
+  cancelled: { label: "已取消", cls: "is-muted" },
+};
+
+const fmtBytes = (n) => {
+  const num = Number(n || 0);
+  if (!num) return "—";
+  if (num < 1024) return `${num} B`;
+  if (num < 1024 * 1024) return `${(num / 1024).toFixed(1)} KB`;
+  return `${(num / (1024 * 1024)).toFixed(2)} MB`;
+};
+
+const fmtTime = (iso) => {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso).slice(0, 19).replace("T", " ");
+  const p = (x) => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+};
+
+const fmtParams = (params) => {
+  const ent = Object.entries(params || {});
+  if (!ent.length) return "默认参数";
+  return ent
+    .slice(0, 4)
+    .map(([k, v]) => {
+      const sv = typeof v === "string" && v.startsWith("data:") ? "自定义图片" : String(v);
+      return `${k}=${sv.length > 18 ? `${sv.slice(0, 18)}…` : sv}`;
+    })
+    .join("、") + (ent.length > 4 ? ` 等 ${ent.length} 项` : "");
+};
+
+/** 持久化异步试做运行器面板（QA18 / QA26）：状态、项目选择、异步轮询、断线红框保输入、来源与产物严格分栏。 */
+function mountRunner(host, { store, toast, profile, live }) {
+  let alive = true;
+  let pollTimer = null;
+  let runner = { online: true, engine: "local-chromium", reason: "正在检测运行器状态…", estimate: { seconds: 10, cost: "本机逐帧渲染（无外部API费用）", durationRange: [1, 60] } };
+  let runs = [];
+  let projects = [];
+  let selectedPid = "";
+  let noteText = "";
+  let busy = false;
+  let errMsg = "";
+  let activeRunId = "";
+
+  const projName = (pid) => {
+    if (!pid) return "仅模板试跑";
+    const hit = projects.find((p) => (p.projectId || p.id) === pid);
+    return hit?.title || hit?.name || pid;
+  };
+
+  const latestSource = () => {
+    const first = runs[0]?.source;
+    if (first) return first;
+    return {
+      assetId: profile.id,
+      assetName: profile.name || profile.id,
+      revision: profile.revision ?? store.state?.detailData?.asset?.revision ?? "—",
+      sampleSha: live?.sampleSha || "",
+      origin: live?.id ? `library/samples/${live.id}` : "当前模板实时参数",
+    };
+  };
+
+  const draw = () => {
+    if (!alive || !host.isConnected) return;
+    const est = runner.estimate || { seconds: 10, cost: "本机逐帧渲染（无外部API费用）" };
+    const src = latestSource();
+    const badgeCls = runner.online ? "is-online" : "is-offline";
+    const badgeTxt = runner.online ? "运行器在线" : "运行器已断开 / 离线";
+    const runningNow = busy || runs.some((r) => r.id === activeRunId && (r.status === "queued" || r.status === "running"));
+
+    const runsHtml = runs.length
+      ? runs
+          .map((r) => {
+            const meta = RUN_STATUS_META[r.status] || { label: r.status || "未知", cls: "is-muted" };
+            const art = r.status === "done" && r.artifact?.verified && r.artifact?.url ? r.artifact : null;
+            const kindLabel = r.kind === "project_trial" ? `项目试做 · ${projName(r.projectId)}` : "模板试跑";
+            const inp = r.inputs || {};
+            return `<article class="lk2-runner-card ${meta.cls}" data-run-id="${esc(r.id)}">
+              <header class="lk2-runner-card-head">
+                <span class="lk2-runner-badge ${meta.cls}">${esc(meta.label)}</span>
+                <strong>${esc(kindLabel)}</strong>
+                <span class="lk2-meta-text">${esc(fmtTime(r.createdAt))}</span>
+              </header>
+              <dl class="lk2-runner-card-meta">
+                <div><dt>记录编号</dt><dd class="mono">${esc(r.id)}</dd></div>
+                <div><dt>参数与画幅</dt><dd>${esc(fmtParams(inp.params))} · ${esc(inp.aspect || "16:9")} · ${esc(inp.duration ?? "—")}s</dd></div>
+                ${inp.note ? `<div><dt>试做备注</dt><dd>${esc(inp.note)}</dd></div>` : ""}
+              </dl>
+              ${r.error ? `<p class="lk2-runner-card-err" role="alert">失败原因：${esc(r.error)}</p>` : ""}
+              ${
+                art
+                  ? `<div class="lk2-runner-artifact">
+                      <video controls preload="metadata" playsinline src="${esc(art.url)}" aria-label="已验证试做视频 ${esc(r.id)}"></video>
+                      <div class="lk2-runner-artifact-bar">
+                        <span class="lk2-meta-text">${esc(art.width)}×${esc(art.height)} · ${esc(art.duration)}s · ${esc(fmtBytes(art.bytes))} · SHA-256 <code class="mono">${esc(String(art.sha256 || "").slice(0, 12))}</code></span>
+                        <a class="lk2-btn lk2-btn-sm" href="${esc(art.url)}" download="${esc(r.assetId)}-${esc(r.id)}.mp4">下载 MP4</a>
+                      </div>
+                    </div>`
+                  : ""
+              }
+            </article>`;
+          })
+          .join("")
+      : `<p class="lk2-meta-text lk2-runner-empty">暂无试做运行记录。调整上方参数后点击「运行器真实试做」，产物会持久化保留在此处供回溯与播放。</p>`;
+
+    host.innerHTML = `
+      <div class="lk2-runner-head">
+        <div class="lk2-runner-title">
+          <span class="lk2-eyebrow">异步试做与产物溯源</span>
+          <h3>运行器试做与产物溯源</h3>
+        </div>
+        <span class="lk2-runner-status ${badgeCls}" data-runner-status="${runner.online ? "online" : "offline"}" title="${esc(runner.reason || "")}">${esc(badgeTxt)}</span>
+      </div>
+      <p class="lk2-meta-text lk2-runner-est">预计耗时约 ${esc(est.seconds ?? 10)} 秒 · ${esc(est.cost || "本机逐帧渲染（无外部API费用）")}${runner.online ? "" : ` · ${esc(runner.reason || "当前不可执行新任务")}`}</p>
+      <div class="lk2-runner-controls">
+        <label class="lk2-runner-field">
+          <span>目标去向</span>
+          <select data-runner-project>
+            <option value=""${selectedPid ? "" : " selected"}>仅模板试跑</option>
+            ${projects
+              .map((p) => {
+                const pid = p.projectId || p.id;
+                const label = p.title || p.name || pid;
+                return `<option value="${esc(pid)}"${pid === selectedPid ? " selected" : ""}>项目试做：${esc(label)}（不改正式轨）</option>`;
+              })
+              .join("")}
+          </select>
+        </label>
+        <label class="lk2-runner-field lk2-runner-field-note">
+          <span>试做备注（可选）</span>
+          <input type="text" data-runner-note maxlength="200" value="${esc(noteText)}" placeholder="例如：开场三秒标题配色试换">
+        </label>
+        <button type="button" class="lk2-btn lk2-btn-primary lk2-runner-go" data-runner-go${runningNow ? " disabled" : ""}>${runningNow ? "运行器处理中…" : "运行器真实试做"}</button>
+      </div>
+      ${errMsg ? `<div class="lk2-runner-error" role="alert" data-runner-error><strong>试做未执行 / 失败</strong><span>${esc(errMsg)}（已保留你当前的全部参数、项目选择与备注）</span></div>` : ""}
+      <div class="lk2-runner-split">
+        <section class="lk2-runner-col lk2-runner-source" aria-label="参考来源">
+          <span class="lk2-eyebrow">参考来源（只读）</span>
+          <dl class="lk2-runner-dl">
+            <div><dt>资产编号</dt><dd class="mono">${esc(src.assetId || profile.id)}</dd></div>
+            <div><dt>修订版本</dt><dd>第 ${esc(src.revision ?? "—")} 次修订</dd></div>
+            <div><dt>样片校验</dt><dd class="mono">${esc(src.sampleSha ? String(src.sampleSha).slice(0, 8) : "—")}</dd></div>
+            <div><dt>来源说明</dt><dd>${esc(src.origin || "模板源码")}</dd></div>
+          </dl>
+          <p class="lk2-meta-text">参考来源与试做产物严格分开记录；项目试做仅写入预览目录，绝不改写项目正式脚本、剪辑轨或主版本。</p>
+        </section>
+        <section class="lk2-runner-col lk2-runner-results" aria-label="试做与运行产物">
+          <div class="lk2-runner-res-head">
+            <span class="lk2-eyebrow">试做与运行产物（持久化可追溯 · ${runs.length} 条）</span>
+            <button type="button" class="lk2-link" data-runner-refresh>刷新记录</button>
+          </div>
+          <div class="lk2-runner-list">${runsHtml}</div>
+        </section>
+      </div>`;
+
+    host.querySelector("[data-runner-project]")?.addEventListener("change", (e) => {
+      selectedPid = e.target.value;
+    });
+    host.querySelector("[data-runner-note]")?.addEventListener("input", (e) => {
+      noteText = e.target.value;
+    });
+    host.querySelector("[data-runner-refresh]")?.addEventListener("click", () => {
+      refreshAll();
+    });
+    host.querySelector("[data-runner-go]")?.addEventListener("click", () => {
+      submitRun();
+    });
+  };
+
+  const schedulePoll = (runId) => {
+    clearTimeout(pollTimer);
+    if (!alive || !runId) return;
+    pollTimer = setTimeout(async () => {
+      if (!alive) return;
+      try {
+        const res = await looks.act("runstatus", { runId });
+        if (!alive) return;
+        if (res.runner) runner = res.runner;
+        const r = res.run;
+        if (r) {
+          const idx = runs.findIndex((x) => x.id === r.id);
+          if (idx >= 0) runs[idx] = r;
+          else runs.unshift(r);
+          if (r.status === "queued" || r.status === "running") {
+            draw();
+            schedulePoll(runId);
+            return;
+          }
+          activeRunId = "";
+          if (r.status === "done") {
+            errMsg = "";
+            toast?.(`试做完成，产物已验证可播（${r.id}）`);
+          } else {
+            errMsg = r.error || `运行未完成（状态：${r.status}）`;
+            toast?.(errMsg, true);
+          }
+          draw();
+          refreshAll();
+        }
+      } catch (err) {
+        if (!alive) return;
+        activeRunId = "";
+        runner = { ...runner, online: false, reason: err.message || "无法连接运行器" };
+        errMsg = err.message || "轮询运行状态失败";
+        draw();
+      }
+    }, 1500);
+  };
+
+  const refreshAll = async () => {
+    try {
+      const [st, listRes] = await Promise.all([
+        looks.act("runner").catch((err) => ({ online: false, engine: "local-chromium", reason: err.message || "无法连接运行器", estimate: runner.estimate })),
+        looks.act("runs", { id: profile.id }).catch(() => null),
+      ]);
+      if (!alive) return;
+      if (st) runner = st;
+      if (listRes?.items) runs = listRes.items;
+      if (listRes?.runner) runner = listRes.runner;
+      draw();
+      const pending = runs.find((r) => r.status === "queued" || r.status === "running");
+      if (pending && !activeRunId) {
+        activeRunId = pending.id;
+        schedulePoll(pending.id);
+      }
+    } catch {
+      if (alive) draw();
+    }
+  };
+
+  const submitRun = async () => {
+    if (busy || !alive) return;
+    const { state } = store;
+    const payload = {
+      id: profile.id,
+      params: { ...(state.params || {}) },
+      aspect: state.viewingAspect || live?.aspects?.[0] || "16:9",
+      duration: state.paramSec || live?.duration || null,
+      selectedTraits: (state.selectedTraits || []).map((t) => t.label || t.dimLabel || t.id).filter(Boolean),
+      note: noteText.trim(),
+    };
+    busy = true;
+    errMsg = "";
+    draw();
+    try {
+      const res = selectedPid
+        ? await looks.project(selectedPid, "trial", payload)
+        : await looks.act("run", payload);
+      if (!alive) return;
+      busy = false;
+      if (res.runner) runner = res.runner;
+      if (res.run) {
+        runs = [res.run, ...runs.filter((x) => x.id !== res.run.id)];
+        activeRunId = res.run.id;
+        toast?.("已提交到运行器，正在后台逐帧渲染…");
+        draw();
+        schedulePoll(res.run.id);
+      }
+    } catch (err) {
+      if (!alive) return;
+      busy = false;
+      activeRunId = "";
+      const offline = err.status === 503 || err.code === "RUNNER_OFFLINE" || !err.status;
+      if (offline) {
+        runner = { ...runner, online: false, reason: err.message || "运行器已断开或离线" };
+      }
+      errMsg = err.message || "运行器请求失败，任务未执行";
+      toast?.(errMsg, true);
+      // 重新拉取历史，确保刚落盘的 failed 记录以及历史已验证产物完整可见
+      try {
+        const listRes = await looks.act("runs", { id: profile.id });
+        if (alive && listRes?.items) runs = listRes.items;
+        if (alive && listRes?.runner) runner = listRes.runner;
+      } catch {
+        /* 断网时保留当前已加载的历史记录 */
+      }
+      draw();
+    }
+  };
+
+  draw();
+  looks
+    .projects()
+    .then((rows) => {
+      if (!alive) return;
+      projects = (Array.isArray(rows) ? rows : []).filter((p) => !p.archived);
+      draw();
+    })
+    .catch(() => {
+      /* 拉不到项目列表时降级为仅模板试跑 */
+    });
+  refreshAll();
+
+  return () => {
+    alive = false;
+    clearTimeout(pollTimer);
+  };
 }
 
 const RP_MODE_LABEL = {

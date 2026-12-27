@@ -218,6 +218,18 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return use.clone(root, None, b, by=by)
     if action == "export":
         return use.export(root, None, b)
+    if action == "runner":
+        from tools import look_runner as runner
+        return runner.status(root)
+    if action == "run":
+        from tools import look_runner as runner
+        return runner.start(root, _project(root, b["projectId"]) if b.get("projectId") else None, b, by=by)
+    if action == "runs":
+        from tools import look_runner as runner
+        return {"items": runner.listing(root, asset_id=str(b.get("id") or ""), project_id=str(b.get("projectId") or ""), limit=int(b.get("limit") or 30)), "runner": runner.status(root)}
+    if action == "runstatus":
+        from tools import look_runner as runner
+        return {"run": runner.get(root, str(b.get("runId") or b.get("run_id") or "")), "runner": runner.status(root)}
     if action == "work":
         from tools import look_works
         return look_works.view(root, look_works.get(root, b.get("id")))
@@ -294,6 +306,12 @@ def project_act(root: Path, pid: str, action: str, b: dict[str, Any], *, by: str
         return use.clone(root, p, b, by=by)
     if action == "export":
         return use.export(root, p, b)
+    if action == "trial":
+        from tools import look_runner as runner
+        return runner.start(root, p, b, by=by)
+    if action == "runs":
+        from tools import look_runner as runner
+        return {"items": runner.listing(root, asset_id=str(b.get("id") or ""), project_id=pid, limit=int(b.get("limit") or 30)), "runner": runner.status(root)}
     if action == "install":
         return look.install(root, p, b.get("effectId") or "")
     if action == "evaluate":
