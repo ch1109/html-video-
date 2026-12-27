@@ -17,7 +17,7 @@ AVSLook.sample("S211", {
       g.fillStyle = P.near; g.beginPath(); g.moveTo(0, h); g.lineTo(0, h * 0.84); g.bezierCurveTo(w * 0.16, h * 0.8, w * 0.3, h * 0.87, w * 0.46, h * 0.945); g.lineTo(w * 0.56, h); g.fill();
       [[0.055, 0.86, 1.25], [0.135, 0.85, 1.75], [0.225, 0.873, 1.35], [0.3, 0.9, 0.95]].forEach(([x, y, s]) => tree(w * x * (tall ? 1.5 : 1), h * y, s * u));
     });
-    const pics = await Promise.all(["A", "B"].map(async (k, i) => (p["img" + k] ? X.paint(w, h, ((im) => (g) => X.cover(g, im, 0, 0, w, h))(await X.load(p["img" + k]))) : scene(i === 1))));
+    const pics = await Promise.all([p.from, p.to].map(async (src, i) => (src ? X.paint(w, h, ((im) => (g) => X.cover(g, im, 0, 0, w, h))(await X.load(src))) : scene(i === 1))));
     const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; root.appendChild(cv);
     const gl = cv.getContext("webgl", { preserveDrawingBuffer: true, antialias: false }); if (!gl) throw new Error("这台设备不能运行 WebGL");
     const vs = "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}";

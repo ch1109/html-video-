@@ -1,8 +1,10 @@
 {
-  "id": "S193", "title": "对象接力", "kind": "style", "effect": false, "uses": ["E014"], "duration": 10, "poster": 7.6,
-  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["DOM"], "note": "界面为示意，不对应某个真实产品。",
+  "id": "S193", "title": "对象接力", "kind": "style", "effect": false, "uses": ["E014"], "vendor": ["draw"], "duration": 10, "poster": 7.6,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["DOM", "Canvas 2D"], "note": "界面为示意，不对应某个真实产品。默认前后两张素材可替换预览。",
   "tests": ["long", "bilingual", "data"],
   "params": [
+    {"key": "from", "label": "前一段素材", "type": "image", "role": "media", "file": "library/samples/E014-2/assets/artifact_book.webp", "default": ""},
+    {"key": "to", "label": "后一段素材", "type": "image", "role": "media", "file": "library/samples/E014-2/assets/artifact_lamp.webp", "default": ""},
     {"key": "folder", "label": "文件夹名", "type": "text", "max": 12, "default": "本周材料"},
     {"key": "title", "label": "文档标题", "type": "text", "max": 14, "role": "title", "default": "客户回访记录"},
     {"key": "p1", "label": "要点一", "type": "text", "max": 24, "role": "p1", "default": "多数人卡在第二步的身份核对"},
