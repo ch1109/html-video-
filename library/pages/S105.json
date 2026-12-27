@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S105",
+ "enName": "New Year Fireworks",
+ "definition": "深蓝静谧夜空上错落绽放升空、盛放与垂散不同阶段的金红烟火，底部剪影人群或屋脊承接璀璨倒影与暖金轮廓光，洋溢庆典欢腾。",
+ "fitLimit": "清冷极简科技发布、严肃财经说明或需要大面积白底细排表的文档型视频，高对比夜空烟火会强烈分散阅读焦点。",
+ "whyItWorks": "烟火从细长上升尾迹、球形初绽到下垂散落的阶段差异赋予静帧强烈时间感；下方低矮暗色天际线与水面反光稳住重心，倒计时与祝福语顺理成章爆发。",
+ "generalPromptZh": "新年夜空烟火庆典视觉风格，深邃干净的藏蓝夜空 {background} 占据画面上方三分之二以上，空中高低错落绽放三至四朵处于不同阶段的烟火——细长金色升空尾迹、盛放放射状主烟火与缓缓垂落散开的星屑，主烟火以暖金色 {accent_color} 为主并点缀克制绯红或青蓝尾芒，画面下方三分之一安置低矮深暗的 {subject} 剪影与零星温暖小窗灯火，水面或屋脊边缘清晰映出上方烟火的碎金倒影与暖色轮廓光，空中略带淡淡烟雾层次，喜庆大气不杂乱。",
+ "generalMotionZh": "按 4.0 秒跨年倒数爆发节奏展开：0.0–3.0 秒夜空中央依次切换空心描边倒计时数字“3→2→1”，伴随左、右、中三束烟火先后升空并错拍炸开；3.0–4.0 秒倒数归零，数字淡出并亮起暖金色节日祝福标题，中央主烟火同步向外大幅扩散散落，底部城市或屋脊灯火保持安稳亮起。",
+ "generalPromptEn": "Festive New Year night fireworks visual style, deep clean midnight-blue sky {background} occupying the upper two-thirds of the frame, three to four multi-stage fireworks staggered at varied heights, showing a streaking rising launch trail, a grand full-bloom main burst, and gracefully cascading golden sparks, primarily rendered in luminous warm gold {accent_color} with restrained crimson or cyan accent sparks and subtle drifted night smoke, the lower third grounded by low dark silhouettes of {subject} with scattered cozy tiny warm window lights and crisp shimmering golden reflections or rim light tracing rooflines and water surfaces below, celebratory yet clean grand atmosphere, no watermark.",
+ "fitTasks": [
+  "跨年晚会倒计时与新年祝福短片",
+  "品牌周年庆与里程碑达成庆祝卡",
+  "文旅城市夜景宣传与节庆海报",
+  "活动开场高潮与收尾致谢片尾"
+ ],
+ "howToMake": [
+  "天空底色选干净深靛蓝 #09152B 至 #162B4E，保留微微蓝调与轻薄烟雾，避免压成死黑。",
+  "同屏务必混搭“刚升空的斜线尾迹 + 盛放大朵主花 + 开始下垂衰减的侧花”三种阶段，避免同时齐爆显假。",
+  "前景剪影控制在画高 20%–32% 左右，屋脊、栏杆或肩膀边缘补上一圈淡淡暖金轮廓光，把天空与地面扣紧。",
+  "若有江面/水巷，用细碎横向拉扯的暖金倒影呼应上方烟火位置，空间纵深立刻倍增。"
+ ],
+ "commonPitfalls": [
+  "所有烟火大小相同、对称排成一排且同时盛开，一眼像廉价复制贴图。",
+  "天空用纯黑毫无烟雾呼吸感，下方景物完全没有被烟火照出轮廓反光。",
+  "叠加太多种霓虹荧光色，丢失了暖金配点缀绯红的经典新年高级庆典感。"
+ ],
+ "coreTraits": [
+  {
+   "label": "多阶段错落烟火",
+   "text": "上升尾迹、盛放放射球体与垂落金屑同屏呈现，静止画面也满含动态节奏。"
+  },
+  {
+   "label": "深蓝夜空托金红",
+   "text": "干净深靛蓝背景把暖金主烟火与点缀红芒衬得通透灿烂而不刺眼。"
+  },
+  {
+   "label": "倒影与轮廓光呼应",
+   "text": "水面碎金反光与屋檐人物微暖描边，让空中盛景稳稳落在人间场景里。"
+  },
+  {
+   "label": "低重心剪影前景",
+   "text": "城市或人群剪影压在底端三分之一，为上方烟火和倒计时文字留足天空。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

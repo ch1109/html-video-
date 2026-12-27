@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S107",
+ "enName": "Playful Halloween",
+ "definition": "深紫向焦橙渐变的万圣夜空下，圆胖发光南瓜灯此起彼伏蹦跳、蝙蝠剪影掠过满月，搭配粗边手写搞怪字呈现轻松俏皮的微惊悚节日感。",
+ "fitLimit": "严肃医疗金融汇报、庄重悼念纪实或追求真实恐怖压迫感的惊悚大片，可爱卡通南瓜和跳跃动势会冲淡严肃度。",
+ "whyItWorks": "紫橙撞色天幕一眼锁死万圣节基因，圆润饱满的南瓜比例与搞笑锯齿咧嘴将“吓人元素”转化为憨态可掬的欢乐感，错拍蹦跳充满派对律动。",
+ "generalPromptZh": "轻松搞怪的扁平矢量万圣节派对插画风格，背景为由上层深茄紫平滑过渡至地平线焦橙色的黄昏夜空 {background}，右侧高悬一轮明亮淡黄大圆月，画面下方以纯暗剪影地面与几笔暗影枝干剪影稳住重心，前台整齐或错落排列造型圆胖、面带搞怪发光笑脸的 {subject}（主色调鲜亮温暖的 {accent_color}），眼嘴镂空处透出亮黄微光，空中穿插几只展翅飞过的深紫黑小蝙蝠剪影，上方正中配圆润粗深紫描边橙黄手写感 {headline_text}，俏皮可爱毫不血腥。",
+ "generalMotionZh": "按 4.0 秒欢快派对无缝循环：多只发光主体按错开相位以每秒约两次的弹性节奏上下此起彼伏蹦跳（最高约画高 6%），镂空发光笑脸偶尔轻闪微亮；多只蝙蝠剪影扇动翅膀匀速横穿满月与天空，周期结束恰好回归循环起点，全程节奏轻快幽默。",
+ "generalPromptEn": "Playful goofy flat-vector Halloween illustration style, smooth vertical twilight gradient {background} shifting from deep plum purple at the top to vibrant burnt orange near the horizon, a large bright pale-yellow full moon glowing in the upper right, grounded by a dark silhouette hilltop and simple bare tree silhouette, charming chubby glowing {subject} rendered in bright cheerful {accent_color} with silly grinning cut-out faces radiating soft warm yellow inner light, several crisp dark bat silhouettes fluttering across the moon and sky, top center leaving room for chunky rounded orange-yellow hand-lettered {headline_text} with thick dark-purple outline, spooky-cute festive charm, no gore, no watermark.",
+ "fitTasks": [
+  "万圣节活动海报与主题派对邀请函",
+  "快消糖果、奶茶季节限定短视频",
+  "儿童英语与节日互动趣味课件",
+  "游戏万圣节皮肤/活动预告彩蛋"
+ ],
+ "howToMake": [
+  "夜空纵向渐变锁定深紫 #2B0B4F → 绛紫 #6B2A4A → 焦橙 #D95B1C，一秒认出万圣节氛围。",
+  "主角与道具边缘尽量圆胖可爱，挖空五官用三角形眼、锯齿嘴配合亮黄 #FFE680 发光面表达喜感。",
+  "天空大月亮与飞翔蝙蝠做成极简强剪影对比，增加背景层次而不抢前台主体。",
+  "上方大字用胖粗手写字体，内填亮橙黄并包一层 4–6px 深紫粗描边，保证清晰弹出。"
+ ],
+ "commonPitfalls": [
+  "比例过写实或加上阴暗血迹纹理，偏离“轻松搞怪”变成令人排斥的真恐怖。",
+  "三只以上角色完全同步起落蹦跳，画面显得僵硬机械而非错落有致的热闹。",
+  "地面、枯树与背景色拉不开明度差，所有暗色元素糊成一团。"
+ ],
+ "coreTraits": [
+  {
+   "label": "紫橙撞色万圣夜",
+   "text": "上紫下橙顺滑渐变的天空，不用额外文字也自带鲜明节日身份。"
+  },
+  {
+   "label": "圆胖发光搞怪相",
+   "text": "咧嘴三角眼镂空亮黄微光，把小怪元素做得憨态可掬又吸睛。"
+  },
+  {
+   "label": "圆月蝙蝠剪影衬景",
+   "text": "亮黄大圆月衬托飞过的深紫蝙蝠，轻松拉开前后景对比。"
+  },
+  {
+   "label": "错拍弹性蹦跳感",
+   "text": "多个主体此起彼伏起落配合粗边手写短词，派对欢脱气息扑面而来。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

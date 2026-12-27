@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S097",
+ "enName": "Fairytale Picture Book",
+ "definition": "温润木桌衬托下的居中翻页硬壳跨页绘本，左右页通过中缝翻折实现昼夜、前后或场景切换，配以圆柔手写字与暖心色调。",
+ "fitLimit": "高信息密度的实时数据看板或硬派金属赛博宣传，翻页书本结构更适合单线推进的故事章节。",
+ "whyItWorks": "真实书页中缝投影与翻页物理动作把抽象剪辑变成“翻看一页童话”的熟悉体感，每次翻页自然完成一次场景、时间或情绪的对偶转换。",
+ "generalPromptZh": "温馨童话绘本跨页展示构图，俯拍视角下深暖木质桌面 {background} 中央平放一本厚边圆角翻开的双跨页硬壳绘本，书页中间带有细腻自然的中缝折痕阴影，左右对开纸面以简洁柔和的扁平纸感插画描绘 {subject} 的静谧场景，配色取用温润柔和的 {palette}，页内留白充足并可在一侧点缀圆润手写感 {headline_text}，边缘干净柔和，整体宛如睡前阅读的实体精装童话书。",
+ "generalMotionZh": "按 4.0 秒翻页叙事节奏运行：0.0–1.2 秒展示左侧与右侧组成的起始跨页静景；1.2–2.2 秒右页围绕书本中缝以 1.0 秒缓入缓出平滑向左翻折，翻动过程中同步呈现背面阴影过渡并揭露出全新的对页场景与标题；2.2–3.5 秒新跨页安心定格供阅读；最后 0.5 秒快速翻回首帧以适配循环展示。",
+ "generalPromptEn": "Cozy fairytale picture book open-spread composition, top-down view of a rounded hardcover book lying flat at the center of a warm matte wooden desk {background}, delicate realistic gutter shadow along the center spine crease, gentle flat paper-textured storybook illustration across both facing pages depicting {subject} in a calm charming scene using the harmonious palette of {palette}, generous clean margins with rounded gentle hand-lettered {headline_text} placed calmly on one page, soft storybook lighting, tangible printed-page warmth, no clutter, no watermark.",
+ "fitTasks": [
+  "睡前故事、儿童启蒙与绘本推介",
+  "品牌故事书与“前世今生”翻页对照",
+  "婚礼纪念册与家庭年度回忆章节",
+  "节气科普与温暖治愈类图文转视频"
+ ],
+ "howToMake": [
+  "背景选用低对比度暖棕木纹桌面，亮度压低于书页白边，突出居中书本的实体轮廓。",
+  "硬壳书外圈留一圈柔和纸白硬边，中缝处加一条左右各宽 3%–5% 的细腻渐变暗影，立出翻开立体感。",
+  "两套对页建议做成强反差配对（如晴朗暖昼对静谧蓝夜），让翻页瞬间的惊喜感最大化。",
+  "文字优先选用圆润楷体或可爱无衬线体，单页不超过 2–6 字短标题，留足呼吸感。"
+ ],
+ "commonPitfalls": [
+  "中缝缺少投影且页面平贴画布，翻页动作看起来像普通平面卡片滑动而非真书。",
+  "跨页插画塞满繁杂高饱和细节，压住了纸质绘本温润安静的气质。",
+  "翻页速度过快（小于 0.4 秒）或透视畸变过猛，观众来不及感受前后场景转化。"
+ ],
+ "coreTraits": [
+  {
+   "label": "木桌硬壳书构图",
+   "text": "暖棕桌面居中托起白边圆角双跨页绘本，自带翻阅实体书的仪式感。"
+  },
+  {
+   "label": "中缝折痕柔影",
+   "text": "书脊中线两侧的细腻阴影让扁平插画自然贴合真实开卷弧面。"
+  },
+  {
+   "label": "昼夜对偶翻页",
+   "text": "右页绕中缝翻折揭开另一时段，一次翻页即可完成故事时间跳跃。"
+  },
+  {
+   "label": "极简圆柔手写字",
+   "text": "留白充足的右页居中浮现简短暖心词汇，像绘本封底一样让人安心。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

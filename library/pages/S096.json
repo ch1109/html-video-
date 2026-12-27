@@ -90,6 +90,48 @@
    }
   ]
  },
- "by": "ft-intake",
- "at": "2026-12-27T11:55:13"
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00",
+ "enName": "Four-Panel Comic Strip",
+ "definition": "用粗黑硬边框切出 2×2 四格等大漫画分镜，按从左到右、从上到下 Z 字顺序逐格交代起、承、转、合，靠格间留白制造停顿与反差笑点。",
+ "fitLimit": "需要大场面史诗运镜、复杂多线宏大叙事或连续丝滑一镜到底的视觉片，四格结构强依赖短促单步笑点与明确反转。",
+ "whyItWorks": "均匀硬框与白色沟槽把一段连续事件切分成四个独立停拍，观众一眼知道阅读方向，每格只承载一个动作或一句气泡台词，第四格的意外对比因此格外干脆好笑。",
+ "generalPromptZh": "清爽明快的现代四格漫画分镜布局，在 {background} 上以均匀粗黑硬描边和干净白沟槽切分为 2×2 四等分漫画格，各格分别采用柔和区分的 {palette} 浅底色，格内以简洁圆润、表情夸张易懂的扁平卡通画风描绘 {subject} 的起承转合四个连续节拍（起势交代、状态承接、意外转折、反差反转），每格上方配简洁圆角白底黑边对话气泡承载短促 {caption_text}，留白整洁阅读顺序清晰。",
+ "generalMotionZh": "按 4.0 秒 Z 字顺序逐格弹入节奏：左上第一格率先弹出（0.25 秒微过冲弹稳），此后每隔约 0.75 秒依次弹出右上、左下与右下第四格；第三格出现惊讶表情时可叠加微幅快速抖动，第四格反转揭晓后全四格完整停留约 1.1 秒让观众看懂笑点，末尾同步收束退场。",
+ "generalPromptEn": "Clean playful modern four-panel comic strip layout divided into a 2x2 grid of equal panels by bold uniform black borders and crisp white gutters on {background}, each panel tinted in a distinct soft shade from {palette}, simple rounded flat-cartoon illustration inside depicting {subject} across four sequential comedic beats (setup, continuation, sudden twist, punchline reveal) with exaggerated expressive faces, crisp rounded white speech bubbles with black outlines containing short {caption_text} where needed, uncluttered framing, instantly readable Z-order flow, no watermark.",
+ "fitTasks": [
+  "职场吐槽与日常乌龙轻喜剧短片",
+  "产品痛点对比与反转种草科普",
+  "账号 IP 角色表情与短段子连载",
+  "社交媒体教程四步拆解图"
+ ],
+ "howToMake": [
+  "四格之间统一白沟槽宽度（画宽 2%–3.5%）与黑边框粗细（4–6px），杜绝高低错位或随意重叠。",
+  "四格背景色各自选用低饱和区分底（如浅米黄、浅雾蓝、浅樱粉、浅薄荷绿），帮助眼睛瞬间定位当前格。",
+  "每格严格遵守“一个动作 + 至多一句短台词”，删去冗长旁白，让角色表情直接说话。",
+  "第 3 格与第 4 格之间制造最大表情反差或视角拉远，抖出包袱后再留足 1 秒阅读停顿。"
+ ],
+ "commonPitfalls": [
+  "单格里塞入两三段密密麻麻的文字气泡，破坏了漫画一扫而过的轻快笑点。",
+  "边框粗细不一或四格面积悬殊，削弱了标准四格的等拍停顿节奏。",
+  "四格底色一模一样且构图角度不变，滑看时容易看串格或感到平淡。"
+ ],
+ "coreTraits": [
+  {
+   "label": "粗黑框等分四格",
+   "text": "2×2 均匀分格配合清晰白色沟槽，天生建立从左上到右下的阅读节律。"
+  },
+  {
+   "label": "每格一拍浅底色",
+   "text": "各格微换淡黄、淡蓝、淡粉或淡绿底色，清晰区分时间推进节点。"
+  },
+  {
+   "label": "极简夸张表情",
+   "text": "用圆润大眼与极简符号瞬间传达开心、疑惑、震惊与得意反转。"
+  },
+  {
+   "label": "气泡短句抖包袱",
+   "text": "圆角白底黑边对话框只写三五字短句，把留白留给画面笑点。"
+  }
+ ]
 }

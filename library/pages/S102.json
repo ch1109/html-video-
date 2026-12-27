@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S102",
+ "enName": "Game Quest Map",
+ "definition": "深色俯视简化关卡地图上串连编号节点与路径，以高亮定位标推进、经验条增长及底部金框向导对话框完成游戏化进度引导。",
+ "fitLimit": "纯氛围抒情散文、无清晰步骤边界的访谈或极度追求写实摄影的纪录段落，强 UI 元素会让人跳戏成游戏界面。",
+ "whyItWorks": "玩家大脑天然懂得“沿线跳站—节点变金—经验条涨满—NPC 提示”，把枯燥的课程目录、攻略步骤或项目里程碑转成闯关成就感，信息结构一目了然。",
+ "generalPromptZh": "扁平矢量游戏关卡任务地图界面风格，俯视深蓝灰 {background} 散布柔和低对比度极简地形元素，画面中部以折线路径依次串连若干圆角编号关卡节点，已到达与当前经过节点点亮暖金色 {accent_color} 并停靠醒目红白定位图钉，未解锁节点保持暗灰冷静色，左上角悬浮圆角深底荧光绿进度经验条，底部横置宽幅深底亮金细描边向导对话框并配左侧极简角色头像与 {headline_text}、{caption_text} 提示区，清爽锐利层次分明。",
+ "generalMotionZh": "按 4.0 秒闯关推进节奏展开：0.0–0.4 秒定位标稳停起始节点；0.4–1.7 秒定位标沿折线路径缓入缓出滑向目标站，途径节点同步亮为金色；1.5–1.8 秒底部向导对话框先快后慢向上升起；1.6–2.4 秒左上经验条顺势拉长增长；1.8–3.0 秒向导提示文字逐字打出，末尾停留供阅读。",
+ "generalPromptEn": "Clean flat vector game quest map UI style, top-down dark slate-navy {background} dotted with subtle low-contrast stylized terrain icons, a crisp winding polyline path connecting circular numbered milestone nodes across the center, completed and active nodes illuminated in warm golden {accent_color} with a crisp red-and-white map pin resting on the current stop while upcoming nodes remain muted cool gray, rounded dark progress XP bar with bright mint-green fill in the top-left corner, wide dark bottom dialogue panel framed with a thin bright gold border featuring a simple square avatar portrait and crisp {headline_text} plus {caption_text} prompt text, playful polished game UI clarity, no watermark.",
+ "fitTasks": [
+  "在线课程章节导航与闯关路线图",
+  "产品迭代里程碑与年度任务盘点",
+  "新手入门指引与步骤化教程动画",
+  "游戏攻略解说与直播进度条包装"
+ ],
+ "howToMake": [
+  "底图用深蓝黑 #141B26 配低对比小树木/地貌图标（不透明度 15%–25%），确保路线与节点第一眼跳出。",
+  "路径用 6–10px 浅金或暖米折线连贯各圆圈节点，已达成点用亮金 #FFD45A，未达成点压成暗灰蓝。",
+  "定位红标与左上经验绿条作为唯一亮撞色，分别承担“我在哪”和“进度涨了多少”双重视觉反馈。",
+  "底部对话框距底留出安全边距，描边用 2–3px 金线配纯深底，头像区与文字区左右分明。"
+ ],
+ "commonPitfalls": [
+  "背景森林或网格纹理对比太强，把金色节点和连线淹没在花背景里。",
+  "同时亮起十几个节点或堆叠多层弹窗，失去清晰的单步闯关引导。",
+  "定位标、经验条和对话框在同一帧一起蹦出，缺乏先后因果反馈感。"
+ ],
+ "coreTraits": [
+  {
+   "label": "暗底金线关卡链",
+   "text": "深蓝灰俯视底图上用折线串连圆节点，金色高亮已通关、暗灰留待解锁。"
+  },
+  {
+   "label": "醒目定位图钉",
+   "text": "红白定位标沿路径平滑跳转，实时指明观众当前所在步骤。"
+  },
+  {
+   "label": "经验条正向反馈",
+   "text": "左上荧光绿进度条随节点抵达即时伸长，直观激发继续看下去的动力。"
+  },
+  {
+   "label": "金框向导对话框",
+   "text": "底部深色金边对话栏配头像与短文案，把生硬说明包装成贴心任务提示。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}

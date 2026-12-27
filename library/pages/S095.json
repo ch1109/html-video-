@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S095",
+ "enName": "Shonen Action Manga",
+ "definition": "高反差黑白墨线、网点纸肌理与密集放射状速度线叠加硬切分格，只留唯一鲜红作为视觉引爆点的燃系热血漫画风格。",
+ "fitLimit": "需要舒缓平静的长镜头风景、柔美温情的日常治愈或全彩写实美食展示，强攻击性的黑线与速度线会造成压迫感。",
+ "whyItWorks": "放射状速度线强行把所有视线聚焦到画面发力点，极简黑白灰让高光白芒和浓黑墨影极具爆炸张力，而全图唯一的鲜红元素会在零点一秒内锁死视觉焦点。",
+ "generalPromptZh": "高反差热血黑白少年漫画风格，以锐利硬朗的钢笔墨线、浓密黑影排线与经典灰阶网点纸绘制 {subject} 处于 {background} 的爆发性瞬间，四周向焦点中心辐射密集的黑色速度线与尖锐白芒冲击波，整体严格控制为纯白纸底、纯黑墨线与灰阶网点，仅将画面中最关键的单一视觉重点赋予高饱和 {accent_color} 作为唯一点睛强调色，构图凌厉富有透视张力，可配倾斜手写爆炸框或硬朗分格。",
+ "generalMotionZh": "按 3.6–4.0 秒强冲击硬切分镜推进：0.0–0.45 秒特写画面沿速度线强减速骤停，随后停住仅保留放射线微颤抖动；1.3 秒左右硬切至双格对比构图，剪影主体疾滑入格、大字由大急缩砸位；2.6 秒左右再硬切锯齿爆炸框，强调色大字重砸落定，全片秉持“急动—定格”的干脆停顿。",
+ "generalPromptEn": "High-contrast black-and-white shonen action manga illustration style, crisp aggressive ink linework, dense cross-hatching shadows, and classic halftone screentone dots depicting {subject} at a dramatic peak moment within {background}, dense radial black speed lines and jagged white impact bursts converging fiercely toward the focal point, strictly limited to crisp white paper, deep black ink, and halftone grays with only one single key focal element highlighted in vivid {accent_color}, dynamic foreshortened framing, raw graphic energy, no muddiness, no watermark.",
+ "fitTasks": [
+  "运动竞技高光与突破瞬间剪辑",
+  "硬核产品卖点爆发与“开燃”转场",
+  "游戏大招演示与热血番剧风片头",
+  "力量感知识拆解与反转爆点定格"
+ ],
+ "howToMake": [
+  "先在画幅外或发力核心确定唯一透视灭点，所有速度线严格沿该中心呈疏密不等的放射排列。",
+  "阴影区用粗细变化的钢笔排线叠加 30%–60% 规则网点纸，保留大块锐利纯白高光提亮爆发处。",
+  "严格执行“95% 黑白灰 + 5% 单一强调红（#E62020）”，绝不添加第二套彩色干扰焦点。",
+  "分镜切换时多用斜切白色格沟、硬切与 1–2 帧白色闪烁制造纸页爆破般的冲击节奏。",
+  "动态里动作必须强减速瞬间落定（ease-out 极陡），停住期间只让速度线微幅高频抖动。"
+ ],
+ "commonPitfalls": [
+  "把红色洒满背景、衣服和文字多处，唯一视觉焦点的爆发力瞬间稀释。",
+  "速度线粗细间距完全均匀像计算机放射滤镜，缺少手绘墨线的锐利轻重变化。",
+  "过渡使用柔滑淡入淡出，拖慢了热血漫画最讲究的干脆硬切气势。"
+ ],
+ "coreTraits": [
+  {
+   "label": "黑白墨线加网点",
+   "text": "高对比钢笔排线结合经典漫画网点灰阶，纸张质感凌厉粗犷。"
+  },
+  {
+   "label": "向心放射速度线",
+   "text": "密集尖锐线条自四周聚向主体焦点，即使静止图也像正在出拳疾驰。"
+  },
+  {
+   "label": "唯一鲜红引爆点",
+   "text": "全图克制为黑白灰，仅靠一抹鲜红瞬间锁定全场最关键物体。"
+  },
+  {
+   "label": "硬切加急动定格",
+   "text": "动作瞬间砸到位后立刻停住，只保留背景线条颤抖延长余震。"
+  }
+ ],
+ "by": "p2b-writer-2",
+ "at": "2026-12-27T14:15:00"
+}
