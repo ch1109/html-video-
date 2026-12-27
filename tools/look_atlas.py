@@ -177,6 +177,40 @@ _STOP_PHRASES = (
 _STOP_CHARS = set("的得地了着过呢吧啊呀嘛哦嗯么这那哪什谁怎很挺极太较更只就也还又才都把被让给从到向和与或及而并是上一在能会要我你他她它")
 _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 _PUNCT_RE = re.compile(r"[\s,，、。；：:！？!?（）()「」『』“”\"'·—…-]+")
+# 面向中文创作者口语的通用同义词组（领域无关，仅做低权召回补充）
+_SYNONYMS: tuple[tuple[str, ...], ...] = (
+    ("q弹", "弹性", "回弹", "挤压拉伸"),
+    ("一镜到底", "长镜头", "不切镜"),
+    ("手绘", "手画", "逐帧", "线条画"),
+    ("留白", "负空间", "空旷"),
+    ("撞色", "互补色", "对比色"),
+    ("慢动作", "升格", "变速"),
+    ("卡点", "踩拍", "节拍", "鼓点"),
+    ("抠像", "去背", "抠图", "分层抠"),
+    ("渐隐", "叠化", "溶解", "交叉淡"),
+    ("颗粒", "噪点", "胶片质感"),
+    ("磨砂", "毛玻璃", "背景模糊"),
+    ("拉丝", "金属拉丝", "各向异性"),
+    ("爆炸图", "零件拆开", "轴向拆解"),
+    ("滚动", "下滑", "视差"),
+    ("骨架屏", "占位加载", "灰框"),
+    ("打字机", "逐字打字", "敲字"),
+    ("描边生长", "一笔一划", "线条生长"),
+    ("错峰", "一个接一个", "依次进场"),
+    ("低饱和", "莫兰迪", "温柔安静"),
+    ("无衬线", "黑体", "粗黑"),
+    ("衬线", "宋体", "明体"),
+    ("花字", "关键词强调", "情绪字"),
+    ("音效", "声效", "拟音"),
+    ("铺底", "垫音", "氛围长音"),
+    ("钩子", "前三秒", "开场抓人"),
+    ("倒叙", "结果先抛", "结论先行"),
+    ("折纸", "纸艺", "立体书"),
+    ("水墨", "墨韵", "宣纸"),
+    ("拼贴", "剪报", "剪贴"),
+    ("定格", "抽格", "逐格"),
+)
+_NEG_CLAUSE_RE = re.compile(r"(?:不要|别用|不想用|不用|避免|去掉|排除|别像|别做成|不是|别搞|别弄|别放)([^\s,，。；;！!？?]+)")
 
 
 def _strip_stop(s: str) -> str:
@@ -187,6 +221,30 @@ def _strip_stop(s: str) -> str:
     return "".join(ch for ch in _PUNCT_RE.sub("", t) if ch not in _STOP_CHARS)
 
 
+def _neg_terms(raw_q: str) -> set[str]:
+    """提取否定表达后的实义词/双字，用于排序惩罚而非误删。"""
+    out: set[str] = set()
+    for m in _NEG_CLAUSE_RE.finditer(str(raw_q or "")):
+        seg = _strip_stop(m.group(1).lower())
+        if len(seg) >= 2:
+            out.add(seg[:6])
+            for i in range(len(seg) - 1):
+                out.add(seg[i:i + 2])
+    return out
+
+
+def _syn_expand(q_low: str) -> set[str]:
+    """命中通用口语同义词组时返回扩展双字集合，作低权辅助召回。"""
+    extra: set[str] = set()
+    for grp in _SYNONYMS:
+        if any(g in q_low for g in grp):
+            for term_g in grp:
+                tc = _PUNCT_RE.sub("", term_g)
+                for i in range(len(tc) - 1):
+                    extra.add(tc[i:i + 2])
+    return extra
+
+
 def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str, Any]]:
     """按名称、英文名、别名、大白话说法、说明和特征找。别名指到本名，移走的不列。
 
@@ -194,7 +252,9 @@ def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str,
     去噪后的连续双字（q_core）匹配及基于当前候选词条集动态计算的字符 IDF 加权。
     """
     from tools import look_recommend as rec
-    q_norm = rec.norm(rec.NEGATION.sub(" ", str(q or "")).strip())
+    raw_q = str(q or "")
+    neg_words = _neg_terms(raw_q)
+    q_norm = rec.norm(rec.NEGATION.sub(" ", raw_q).strip())
     if not q_norm:
         return []
     every = terms(root)
@@ -228,6 +288,9 @@ def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str,
     q_pairs = pairs(q_clean)
     q_core_pairs = pairs(q_core)
     q_core_cjk = set(_CJK_RE.findall(q_core))
+    syn_pairs = _syn_expand(q_norm) - q_pairs - q_core_pairs
+    # 若正查询已显式出现某词，则不对该词施加否定惩罚
+    neg_words = {nw for nw in neg_words if nw not in q_clean}
 
     best: dict[str, tuple[float, dict[str, Any], str]] = {}
     for t, names, plains, body, b_pairs, bc_pairs, cjk_set in prepared:
@@ -249,10 +312,19 @@ def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str,
             extra_bg = (q_core_pairs & bc_pairs) - hit_bg
             if extra_bg:
                 score += 1.0 * sum((idf(bg[0]) + idf(bg[1])) * 0.5 for bg in extra_bg)
+            if syn_pairs:
+                syn_hit = syn_pairs & (b_pairs | bc_pairs)
+                if syn_hit:
+                    score += 0.65 * sum((idf(bg[0]) + idf(bg[1])) * 0.5 for bg in syn_hit)
         if q_core_cjk:
             hit_cjk = q_core_cjk & cjk_set
             if hit_cjk:
                 score += 0.4 * sum(idf(c) for c in hit_cjk)
+        if neg_words:
+            if any(nw in n for nw in neg_words for n in names):
+                score -= 12.0
+            elif any(nw in pl for nw in neg_words for pl in plains):
+                score -= 6.0
         if score < 2.5:
             continue
         to = every.get(t.get("to") or "") if t["state"] == "alias" else t
@@ -595,12 +667,20 @@ def check(root: Path) -> list[str]:
         seen.add((x["term"], x["asset"]))
     for c in combos(root):
         try:
-            taken = Counter(p["axis"] for p in _parts(root, c))
+            parts = _parts(root, c)
+            taken = Counter((every[p["id"]]["field"] if p["id"] in every else "01", p["axis"]) for p in parts)
             [settle(root, p) for p in c["parts"] if WID.fullmatch(p)]
         except (LookError, KeyError) as e:
             out.append(f"组合 {c['id']} 用不了：{getattr(e, 'message', e)}")
             continue
-        out += [f"组合 {c['id']} 里有两个{AXES[a]['name'] if a in AXES else a}" for a, n in taken.items() if n > 1 and (a not in AXES or AXES[a]["one"])]
+        for (fid, a), n in taken.items():
+            if n <= 1:
+                continue
+            ax_map = axes_of(root, fid)
+            if a in ax_map and ax_map[a].get("one"):
+                out.append(f"组合 {c['id']} 里有两个{ax_map[a]['name']}")
+            elif a not in ax_map and (a not in AXES or AXES[a]["one"]):
+                out.append(f"组合 {c['id']} 里有两个{AXES[a]['name'] if a in AXES else a}")
         if c.get("asset") and (c["asset"] not in assets or c.get("role") not in cat.ROLES):
             out.append(f"组合 {c['id']} 的作品不对")
     return out

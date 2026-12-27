@@ -97,6 +97,29 @@ def test_atlas_find_strip_stop_and_empty_boundary():
     assert atlas.find(ROOT, "的了着过", limit=5, field="01") == []
 
 
+def test_c4_asks05_asks07_exact_terms_negation_and_ood30():
+    """C4 升级验证：asks-05/07 无粗粒度小类码、否定词惩罚生效、OOD 30 题 Top-5 >= 25/30。"""
+    import re
+    for fn in ("asks-05.json", "asks-07.json"):
+        asks = json.loads((atlas.folder(ROOT) / fn).read_text("utf-8"))["items"]
+        for it in asks:
+            assert all(not re.fullmatch(r"[A-F]\d{2}", str(w)) for w in it["want"]), f"{fn} 仍含粗粒度小类码: {it}"
+
+    # 否定词惩罚：搜“极简画面，不要漫画”不得把名称含“漫画”的词条排在第一位
+    res = atlas.find(ROOT, "极简画面，不要漫画", limit=5, field="01")
+    assert res and "漫画" not in res[0]["name"], f"否定词惩罚未生效，首位为 {res[0]}"
+
+    ood = json.loads((atlas.folder(ROOT) / "asks-ood-30.json").read_text("utf-8"))["items"]
+    assert len(ood) == 30
+    hits = 0
+    for it in ood:
+        rows = atlas.find(ROOT, it["say"], limit=5, field=it["field"])
+        want = set(it["want"])
+        if any(r["id"] in want or r["name"] in want for r in rows):
+            hits += 1
+    assert hits >= 25, f"OOD 30 题 Top-5 仅 {hits}/30 < 25"
+
+
 # ---------------------------------------------------------------- sound_lab 通道
 
 def _make_sound_lab_delivery(work: Path, task_id: str, rows: list[dict]) -> Path:
