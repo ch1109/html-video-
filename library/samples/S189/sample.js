@@ -1,8 +1,9 @@
 /* S189 声先画后：开场几乎全黑，居中弧形声波纹、括号声音提示和底部波形条先建立听觉线索，随后黑幕横向撕开窄亮缝上下扩开露出完整景致。 */
 AVSLook.sample("S189", {
   duration: 8,
-  create({ root, w, h }) {
-    const { ease, seg, lerp } = AVSLook;
+  create({ root, w, h, params = {} }) {
+    const { ease, seg } = AVSLook;
+    const headline = String(params.headline ?? "声先画后").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
@@ -49,11 +50,21 @@ AVSLook.sample("S189", {
             ctx.beginPath(); ctx.arc(w * 0.5, h * 0.44, r, -0.7, 0.7); ctx.stroke();
             ctx.beginPath(); ctx.arc(w * 0.5, h * 0.44, r, Math.PI - 0.7, Math.PI + 0.7); ctx.stroke();
           }
-          // 括号声音提示
-          ctx.fillStyle = "#E2E8F0";
-          ctx.font = `600 ${Math.round(32 * u)}px -apple-system, "PingFang SC", sans-serif`;
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText("（海浪拍岸 · 远方汽笛轻响）", w * 0.5, h * 0.44);
+          // 括号声音提示（绑定 headline，空串隐藏不留空括号）
+          if (headline) {
+            const label = `（${headline}）`;
+            const maxW = w * 0.72;
+            let fs = Math.round(34 * u);
+            ctx.font = `600 ${fs}px "Noto Sans SC", -apple-system, "PingFang SC", sans-serif`;
+            const tw = ctx.measureText(label).width;
+            if (tw > maxW && tw > 0) {
+              fs = Math.max(Math.round(18 * u), Math.floor((fs * maxW) / tw));
+              ctx.font = `600 ${fs}px "Noto Sans SC", -apple-system, "PingFang SC", sans-serif`;
+            }
+            ctx.fillStyle = "#E2E8F0";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(label, w * 0.5, h * 0.44, maxW);
+          }
 
           // 底部跳动波形条
           const bars = 28;

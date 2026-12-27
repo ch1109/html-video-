@@ -1,8 +1,9 @@
 /* S074 快闪：高饱和纯色背景按均匀节拍硬切，每屏1-3字特粗标题，在整屏缩放、四行重复描边跳跃与左右半屏反色撞字三种版式间高频轮换。 */
 AVSLook.sample("S074", {
   duration: 6,
-  create({ root, w, h }) {
-    const { ease, seg, lerp } = AVSLook;
+  create({ root, w, h, params = {} }) {
+    const { ease, lerp } = AVSLook;
+    const headline = String(params.headline ?? "快闪").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
@@ -11,10 +12,10 @@ AVSLook.sample("S074", {
     const u = Math.min(w, h) / 1080;
 
     const beats = [
-      { mode: 0, bg: "#E11D48", fg: "#FFFFFF", text: "快！" },
+      { mode: 0, bg: "#E11D48", fg: "#FFFFFF", text: headline, isHeadline: true },
       { mode: 1, bg: "#111827", fg: "#FACC15", text: "节奏感" },
       { mode: 2, bg: "#2563EB", fg: "#FFFFFF", text: "硬切" },
-      { mode: 0, bg: "#FACC15", fg: "#111827", text: "别眨眼" },
+      { mode: 0, bg: "#FACC15", fg: "#111827", text: headline, isHeadline: true },
       { mode: 1, bg: "#7C3AED", fg: "#FFFFFF", text: "高饱和" },
       { mode: 2, bg: "#10B981", fg: "#0F172A", text: "撞字" },
       { mode: 0, bg: "#F97316", fg: "#FFFFFF", text: "直给" },
@@ -33,15 +34,23 @@ AVSLook.sample("S074", {
         ctx.fillRect(0, 0, w, h);
 
         if (B.mode === 0) {
-          // 整屏缩放特粗大字
+          // 整屏缩放特粗大字（主标题传入空串时隐藏不留空框）
+          if (!B.text) return;
           const sc = lerp(1.38, 1.0, ease.out5(local));
+          const maxW = w * 0.86;
+          let fs = Math.round(240 * u);
           ctx.save();
           ctx.translate(w * 0.5, h * 0.5);
           ctx.scale(sc, sc);
+          ctx.font = `900 ${fs}px "Noto Sans SC", -apple-system, "PingFang SC", sans-serif`;
+          const tw = ctx.measureText(B.text).width;
+          if (tw > maxW && tw > 0) {
+            fs = Math.max(Math.round(48 * u), Math.floor((fs * maxW) / tw));
+            ctx.font = `900 ${fs}px "Noto Sans SC", -apple-system, "PingFang SC", sans-serif`;
+          }
           ctx.fillStyle = B.fg;
-          ctx.font = `900 ${Math.round(240 * u)}px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(B.text, 0, 0, w * 0.88);
+          ctx.fillText(B.text, 0, 0, maxW);
           ctx.restore();
         } else if (B.mode === 1) {
           // 四行重复描边跳跃

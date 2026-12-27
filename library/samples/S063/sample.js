@@ -1,14 +1,49 @@
 /* S063 景深穿梭：镜头在深浅渐变三维空间持续向前穿行，分层卡片与几何元素沿纵深轴加速放大掠过，仅焦平面锐利清晰。 */
 AVSLook.sample("S063", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
     const { rng } = AVSLook;
+    const headline = String(params.headline ?? "景深穿梭").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+
+    const drawBadge = (text) => {
+      if (!text) return;
+      const pad = Math.round(Math.min(w, h) * 0.045);
+      const maxTextW = w * 0.42;
+      const minFs = Math.max(12, Math.round(16 * u));
+      let fs = Math.max(18, Math.round(30 * u));
+      ctx.save();
+      ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+      let tw = ctx.measureText(text).width;
+      if (tw > maxTextW && tw > 0) {
+        fs = Math.max(minFs, Math.floor((fs * maxTextW) / tw));
+        ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+        tw = Math.min(maxTextW, ctx.measureText(text).width);
+      }
+      const barW = Math.max(3, Math.round(4 * u));
+      const gap = Math.round(fs * 0.42);
+      const px = Math.round(fs * 0.56);
+      const py = Math.round(fs * 0.32);
+      const boxW = Math.ceil(px + barW + gap + tw + px);
+      const boxH = Math.ceil(fs + py * 2);
+      const r = Math.round(Math.min(boxH * 0.28, 10 * u));
+      ctx.fillStyle = "rgba(8,12,23,0.56)";
+      ctx.strokeStyle = "rgba(56,189,248,0.28)";
+      ctx.lineWidth = Math.max(1, u * 1.2);
+      ctx.beginPath(); ctx.roundRect(pad, pad, boxW, boxH, r); ctx.fill(); ctx.stroke();
+      const barH = Math.round(fs * 0.86);
+      ctx.fillStyle = "#38BDF8";
+      ctx.beginPath(); ctx.roundRect(pad + px, pad + (boxH - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+      ctx.fillStyle = "#F8FAFC";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(text, pad + px + barW + gap, pad + boxH * 0.5 + fs * 0.03, maxTextW);
+      ctx.restore();
+    };
 
     const rd = rng(6301);
     const palette = ["#38BDF8", "#F472B6", "#FACC15", "#A78BFA", "#34D399"];
@@ -79,6 +114,7 @@ AVSLook.sample("S063", {
           }
           ctx.restore();
         });
+        drawBadge(headline);
       },
     };
   },

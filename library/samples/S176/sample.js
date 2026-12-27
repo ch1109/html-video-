@@ -1,14 +1,49 @@
 /* S176 节奏音游：四色长条音符沿深紫透视轨道飞来，碰到底部按键发光冲出一圈涟漪，连击数字不断上涨。 */
 AVSLook.sample("S176", {
   duration: 8,
-  create({ root, w, h, wide }) {
+  create({ root, w, h, params = {}, wide }) {
     const { clamp } = AVSLook;
+    const headline = String(params.headline ?? "节奏音游").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+
+    const drawBadge = (text) => {
+      if (!text) return;
+      const pad = Math.round(Math.min(w, h) * 0.045);
+      const maxTextW = w * 0.42;
+      const minFs = Math.max(12, Math.round(16 * u));
+      let fs = Math.max(18, Math.round(30 * u));
+      ctx.save();
+      ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+      let tw = ctx.measureText(text).width;
+      if (tw > maxTextW && tw > 0) {
+        fs = Math.max(minFs, Math.floor((fs * maxTextW) / tw));
+        ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+        tw = Math.min(maxTextW, ctx.measureText(text).width);
+      }
+      const barW = Math.max(3, Math.round(4 * u));
+      const gap = Math.round(fs * 0.42);
+      const px = Math.round(fs * 0.56);
+      const py = Math.round(fs * 0.32);
+      const boxW = Math.ceil(px + barW + gap + tw + px);
+      const boxH = Math.ceil(fs + py * 2);
+      const r = Math.round(Math.min(boxH * 0.28, 10 * u));
+      ctx.fillStyle = "rgba(20,9,36,0.68)";
+      ctx.strokeStyle = "rgba(255,77,141,0.34)";
+      ctx.lineWidth = Math.max(1, u * 1.2);
+      ctx.beginPath(); ctx.roundRect(pad, pad, boxW, boxH, r); ctx.fill(); ctx.stroke();
+      const barH = Math.round(fs * 0.86);
+      ctx.fillStyle = "#FF4D8D";
+      ctx.beginPath(); ctx.roundRect(pad + px, pad + (boxH - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+      ctx.fillStyle = "#F8FAFC";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(text, pad + px + barW + gap, pad + boxH * 0.5 + fs * 0.03, maxTextW);
+      ctx.restore();
+    };
 
     const laneColors = ["#FF4D8D", "#38BDF8", "#FACC15", "#4ADE80"];
     const notes = [];
@@ -125,6 +160,7 @@ AVSLook.sample("S176", {
         ctx.fillStyle = "#C4A8FF";
         ctx.font = `700 ${Math.round(22 * u)}px -apple-system, "PingFang SC", sans-serif`;
         ctx.fillText("COMBO", cx, h * 0.04 + 78 * u);
+        drawBadge(headline);
       },
     };
   },

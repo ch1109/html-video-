@@ -1,14 +1,49 @@
 /* S165 钓鱼休闲：黄昏湖边一个人安静垂钓，浮标忽然一沉，黄色感叹号跳出，鱼被提离水面。 */
 AVSLook.sample("S165", {
   duration: 7,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
     const { ease, seg, lerp } = AVSLook;
+    const headline = String(params.headline ?? "钓鱼休闲").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+
+    const drawBadge = (text) => {
+      if (!text) return;
+      const pad = Math.round(Math.min(w, h) * 0.045);
+      const maxTextW = w * 0.42;
+      const minFs = Math.max(12, Math.round(16 * u));
+      let fs = Math.max(18, Math.round(30 * u));
+      ctx.save();
+      ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+      let tw = ctx.measureText(text).width;
+      if (tw > maxTextW && tw > 0) {
+        fs = Math.max(minFs, Math.floor((fs * maxTextW) / tw));
+        ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+        tw = Math.min(maxTextW, ctx.measureText(text).width);
+      }
+      const barW = Math.max(3, Math.round(4 * u));
+      const gap = Math.round(fs * 0.42);
+      const px = Math.round(fs * 0.56);
+      const py = Math.round(fs * 0.32);
+      const boxW = Math.ceil(px + barW + gap + tw + px);
+      const boxH = Math.ceil(fs + py * 2);
+      const r = Math.round(Math.min(boxH * 0.28, 10 * u));
+      ctx.fillStyle = "rgba(30,27,75,0.56)";
+      ctx.strokeStyle = "rgba(253,186,116,0.34)";
+      ctx.lineWidth = Math.max(1, u * 1.2);
+      ctx.beginPath(); ctx.roundRect(pad, pad, boxW, boxH, r); ctx.fill(); ctx.stroke();
+      const barH = Math.round(fs * 0.86);
+      ctx.fillStyle = "#FDBA74";
+      ctx.beginPath(); ctx.roundRect(pad + px, pad + (boxH - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+      ctx.fillStyle = "#FFF7ED";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(text, pad + px + barW + gap, pad + boxH * 0.5 + fs * 0.03, maxTextW);
+      ctx.restore();
+    };
 
     return {
       facts: () => ({ id: "S165", biteAt: 2.8 }),
@@ -81,6 +116,7 @@ AVSLook.sample("S165", {
           ctx.beginPath(); ctx.moveTo(-36 * u, 0); ctx.lineTo(-64 * u, -20 * u); ctx.lineTo(-64 * u, 20 * u); ctx.closePath(); ctx.fill();
           ctx.restore();
         }
+        drawBadge(headline);
       },
     };
   },

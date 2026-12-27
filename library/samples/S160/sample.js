@@ -1,14 +1,49 @@
 /* S160 机械爆炸拆解：装配体沿中心轴线按序匀速拉开，零件悬浮停稳露出内部嵌套与色块分工，再原路反向收回闭合。 */
 AVSLook.sample("S160", {
   duration: 8,
-  create({ root, w, h, wide }) {
-    const { ease, seg, lerp } = AVSLook;
+  create({ root, w, h, params = {}, wide }) {
+    const { ease, seg } = AVSLook;
+    const headline = String(params.headline ?? "机械爆炸拆解").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
     root.appendChild(cv);
     const ctx = cv.getContext("2d");
     const u = Math.min(w, h) / 1080;
+
+    const drawBadge = (text) => {
+      if (!text) return;
+      const pad = Math.round(Math.min(w, h) * 0.045);
+      const maxTextW = w * 0.42;
+      const minFs = Math.max(12, Math.round(16 * u));
+      let fs = Math.max(18, Math.round(30 * u));
+      ctx.save();
+      ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+      let tw = ctx.measureText(text).width;
+      if (tw > maxTextW && tw > 0) {
+        fs = Math.max(minFs, Math.floor((fs * maxTextW) / tw));
+        ctx.font = `700 ${fs}px "Noto Sans SC", "PingFang SC", -apple-system, sans-serif`;
+        tw = Math.min(maxTextW, ctx.measureText(text).width);
+      }
+      const barW = Math.max(3, Math.round(4 * u));
+      const gap = Math.round(fs * 0.42);
+      const px = Math.round(fs * 0.56);
+      const py = Math.round(fs * 0.32);
+      const boxW = Math.ceil(px + barW + gap + tw + px);
+      const boxH = Math.ceil(fs + py * 2);
+      const r = Math.round(Math.min(boxH * 0.28, 10 * u));
+      ctx.fillStyle = "rgba(15,20,32,0.68)";
+      ctx.strokeStyle = "rgba(96,196,255,0.32)";
+      ctx.lineWidth = Math.max(1, u * 1.2);
+      ctx.beginPath(); ctx.roundRect(pad, pad, boxW, boxH, r); ctx.fill(); ctx.stroke();
+      const barH = Math.round(fs * 0.86);
+      ctx.fillStyle = "#60C4FF";
+      ctx.beginPath(); ctx.roundRect(pad + px, pad + (boxH - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+      ctx.fillStyle = "#E5EEFF";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(text, pad + px + barW + gap, pad + boxH * 0.5 + fs * 0.03, maxTextW);
+      ctx.restore();
+    };
 
     const parts = [
       { name: "后盖壳体", offset: -2.2, color: "#3D4F6B", top: "#53688A", rad: 120, thick: 34 },
@@ -97,6 +132,7 @@ AVSLook.sample("S160", {
             ctx.restore();
           }
         });
+        drawBadge(headline);
       },
     };
   },
