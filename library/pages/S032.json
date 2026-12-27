@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S032",
+ "definition": "由橙、橘黄、米黄、棕与砖红五种纯暖色组成六瓣起伏的波浪色带环铺满全画幅并持续向外扩散，中央略微倾斜的圆厚粗体短字包裹棕、米黄、橙三层厚描边并随节拍摆动。",
+ "fitLimit": "不适合对连续起伏动画敏感的观众群体，也不适合严肃资讯通报；持续外扩的高密度暖色波纹和夸张厚描边字体会削弱严谨度并引发视觉疲劳。",
+ "whyItWorks": "从画面中央源源不断向外膨胀的波浪环带来轻微吸入与律动感，但全暖色平涂避免刺眼冷冲突；文字借用同样的圆弧曲线和多层暖色描边，自然融入波浪而不是僵硬贴在上面。",
+ "generalPromptZh": "70 年代复古迷幻平涂印刷插画，背景由【暖色波浪色带组合】五种暖色调按序循环拼成六瓣圆滑起伏的宽厚波浪色带环，自【波浪环扩散中心】向外层层荡开铺满整幅画布边缘，色带呈横向略宽于纵向的有机波浪而非死板正圆。前景居中呈现【画面中央主视觉或短标题】，若是文字则采用圆厚特粗复古字体并略微倾斜，字面米白配从外到内深棕、米黄、橙三层厚实描边。全画面干净平涂可带极轻旧纸褪色质感，不要冷蓝霓虹色、不要正圆硬几何环、不要细瘦无描边字体。",
+ "generalMotionZh": "按 4.0 秒匀速律动循环设计：背景波浪色带环持续不停地自中心向外匀速扩张约五圈颜色，首尾颜色严格对齐实现无缝循环；中央两段主字或主体按反相正弦规律轻柔浮动约 4%、左右摇摆约 6 度并带 7% 宽高挤压回弹，全程节奏稳定不断拍。",
+ "generalPromptEn": "1970s psychedelic flat-print retro illustration featuring thick, smooth six-lobed wavy contour bands cycling through [WARM_WAVE_BAND_PALETTE] and radiating outward from [WAVE_ORIGIN_POINT] to fill the entire frame edge to edge, stretched slightly wider horizontally than vertically rather than rigid perfect circles. At center sits [CENTER_VISUAL_OR_SHORT_TITLE]; when typographic, use plump rounded retro extra-bold lettering slightly tilted in pale cream with three chunky concentric outlines (dark brown outer, butter cream middle, vivid orange inner). Keep clean flat printed fills with optional faint aged-paper fade. No cool blue neon tones, no stiff concentric circles, and no thin unoutlined type.",
+ "fitTasks": [
+  "音乐节预热、黑胶唱片宣传与复古派对",
+  "放克、灵魂乐演出循环视觉背景",
+  "复古咖啡馆、古着店与文创品牌短片",
+  "节奏轻快明朗的 2–4 字开场标题卡"
+ ],
+ "howToMake": [
+  "严格锁定 5 色纯暖循环盘：橙（#E8622C）、橘黄（#F4A53A）、米黄（#F7D98A）、棕（#8A4A24）、砖红（#C93F2F）。",
+  "绘制 15–17 圈横向略拉宽约 1.2 倍的六瓣波浪环形，保证起伏幅度柔和圆滑，不要做成生硬正圆或尖刺。",
+  "中央短标题控制在 2–3 字，选用圆润厚重的复古字体，由外到内叠加棕、米黄、橙三层粗描边，字面填米白。",
+  "动画让波浪环持续匀速向外扩展，文字或前景角色跟随节拍做左右交替的轻微高低起伏与弹性挤压，避免突然急刹。"
+ ],
+ "commonPitfalls": [
+  "随手掺入冷蓝色、亮紫或赛博荧光绿，破坏了 70 年代复古唱片封套的温厚暖调。改为全色板控制在橙黄米棕砖红内。",
+  "把背景色带画成标准的同心正圆环，显得像靶心或催眠图。改为加入六瓣柔和曲线起伏并横向略拉宽。",
+  "文字细瘦且没加多层厚描边，直接陷进五彩波浪底色里看不清。改为特粗圆体并裹上深棕外描边拉开边界。",
+  "动画播到一半突然停顿或跳回起点，打断连续律动。改为首尾帧颜色序号精准对齐的 4 秒无缝循环。"
+ ],
+ "coreTraits": [
+  {
+   "label": "纯暖五色循环",
+   "text": "整幅画面只用橙、橘黄、米黄、棕、砖红五种暖色平涂循环，绝不混入冷蓝或霓虹色。"
+  },
+  {
+   "label": "起伏波浪色带",
+   "text": "铺满全屏的色带带六瓣圆滑波浪弧度且横向微宽，自中心向外层层荡开。"
+  },
+  {
+   "label": "三层描边厚字",
+   "text": "居中复古圆厚大字略微倾斜，由外到内裹着棕、米黄、橙三层厚实描边清晰浮起。"
+  },
+  {
+   "label": "连续不息律动",
+   "text": "波纹持续匀速外扩，主体或文字随节拍交替浮动挤压，首尾对齐循环播放。"
+  }
+ ],
+ "sourceKey": "P-2a/S032",
+ "by": "ft-intake",
+ "at": "2026-12-27T11:50:00"
+}

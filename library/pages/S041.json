@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S041",
+ "definition": "在米白点阵笔记本页上，带白边与半透明胶带的倾斜照片、浅黄便签待办清单和粉绿橙小贴纸逐一轻弹贴上，手写标题逐字写出后，用一笔红线划掉清单第一项。",
+ "fitLimit": "不适合正式公文、严谨商务报告或海量数据表格展示；倾斜相纸、手写字体和装饰小贴纸会消解正式场合的克制严肃度。",
+ "whyItWorks": "待办清单上被红线划掉一项的小动作立刻暗示时间真实流动并完成了一件事；手写字、点阵纸与半透明胶带营造出私人日记本般的亲近感，而不是冰冷的商业设计稿。",
+ "generalPromptZh": "俯拍手账笔记本拼贴页面风格，底面为【点阵纸底与便签配色】的米白点阵纸，纸上均匀排列浅褐色小圆点。左侧略微倾斜贴放一张带白色宽边框与顶部粉色半透明胶带的拍立得风格照片，框内呈现【白边照片里的画面主题】。右上方反向倾斜贴着浅黄方形便签纸，用手写字体工整列出三条【待办清单短项】，第一项被一笔红色细线果断划掉。右下方散落点缀几枚小巧可爱的【角落贴纸元素】，页顶写有略大的深棕手写短标题。不要冰冷印刷黑体正文、不要堆满花哨贴纸挡住主照片、不要高饱和刺眼荧光色。",
+ "generalMotionZh": "按 3.5–4.5 秒逐件贴页节奏呈现：0.1–0.5 秒左侧白边照片带轻微回弹落定贴上；0.4–1.2 秒顶部手写标题从左到右逐字写出；0.7–1.1 秒右上浅黄便签贴上；1.2–2.0 秒角落几枚小贴纸每隔约 0.2 秒依次轻弹贴好；2.0–2.4 秒一笔红线利落划掉清单第一项；2.4–3.6 秒停稳供阅读后同步缩走。",
+ "generalPromptEn": "Overhead personal bullet-journal spread rendered in [DOT_GRID_AND_NOTE_PALETTE] on a warm cream dot-grid notebook sheet dotted evenly with tiny light-brown specks. On the left rests a slightly tilted wide-bordered instant photo taped at the top with translucent pink washi tape featuring [POLAROID_PHOTO_SCENE]. On the upper right sits an oppositely tilted pale-yellow sticky note displaying [CHECKLIST_SHORT_ITEMS] in neat dark-brown handwriting, with the first line briskly crossed out by a red ink stroke. Decorate the lower right corner with [SMALL_STICKER_ACCENTS], topped by a slightly larger handwritten page title. No sterile printed sans-serif body text, no oversized stickers burying the photo, and no harsh neon colors.",
+ "fitTasks": [
+  "生活记录 Vlog 与一周日常小结",
+  "旅行打卡、读书笔记与习惯养成追踪",
+  "个人成长账号片头与一天收尾页",
+  "亲子手工与轻盈温暖的课程封面"
+ ],
+ "howToMake": [
+  "纸底铺暖米白（#FBF6EA），按画面宽度约 4.5% 的等距点阵铺浅褐色小圆点，做出手账内页底纹。",
+  "左侧放一张带白框的主照片（逆时针微倾 3°–4°），顶部加一段半透明粉胶带；右上贴顺时针微倾的浅黄便签。",
+  "便签与标题统一选用温润深棕手写体，清单精简到 3 条以内，每条 2–4 字，保证画面清爽易读。",
+  "动画按“照片→标题写出→便签→小贴纸→红线划掉第一项”依次错开 0.2–0.6 秒出现，贴上带轻微过冲回弹。"
+ ],
+ "commonPitfalls": [
+  "标题和待办清单用了整齐死板的印刷黑体字，一下子失去了手账本的私人笔触。改为统一换用自然手写体。",
+  "角落塞了十几个大大小小的花哨贴纸，喧宾夺主看不清主照片。改为精简到 2–3 枚小贴纸补角。",
+  "所有纸片贴纸和划掉红线一起弹出，少了亲手一步步布置页面的治愈感。改为错开顺序依次贴上再最后划线。",
+  "配色用了高饱和大红大荧光绿，破坏了纸品淡雅温柔的气质。改为米白、浅黄配低饱和粉绿橙小点缀。"
+ ],
+ "coreTraits": [
+  {
+   "label": "点阵手账纸底",
+   "text": "暖米白纸面上均匀分布浅褐色小圆点，搭配轻投影与半透明和纸胶带。"
+  },
+  {
+   "label": "照片便签斜拼",
+   "text": "左侧大白边照片与右上浅黄待办便签反向轻微倾斜，层次干净有呼吸。"
+  },
+  {
+   "label": "统一手写笔触",
+   "text": "页顶短标题与便签待办项均使用温润深棕手写字体，像真实的私人日记页。"
+  },
+  {
+   "label": "划掉清单动作",
+   "text": "所有物件依次贴稳后，一笔红线划掉第一项待办，用小动作带出时间流逝。"
+  }
+ ],
+ "sourceKey": "P-2a/S041",
+ "by": "ft-intake",
+ "at": "2026-12-27T11:50:00"
+}

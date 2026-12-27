@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S033",
+ "definition": "在粗纹米白纸底上用两到三种低透明专色油墨分版叠加套印，重叠处按正片叠底自然混出更深颜色，边缘保留几像素的手工套色错位露白与由密变疏的圆网点颗粒。",
+ "fitLimit": "不适合展示高度写实的照片细节，也不适合要求严格遵循多色渐变规范的品牌视觉，限定的两三种专色和粗糙套印错位无法精准还原真实肤色或细腻过渡。",
+ "whyItWorks": "看着一层层油墨顺序盖在纸上的过程本身就像在现场看手工印版画；少量专色靠正片叠底叠出额外深色，再配轻微错位与圆网点，让画面既有克制秩序又带着朴素手作温度。",
+ "generalPromptZh": "手工丝网印刷专色套印海报风格，铺设【粗纹纸底色调】并带明显纸张纤维颗粒。整幅画仅使用【两到三种专色油墨组合】平涂分版套印（正片叠底混色，重叠区域自然变出更深混合色），用于呈现【拆层套印的主体图形】。背景或暗部以由密变疏的倾斜圆形半色调网点过渡明暗，各色版之间故意保留几像素的轻微套印错位与少许露白漏墨颗粒。留白角落可配与深色墨版同色的粗黑体【留白处的粗体短标题】。不要超过四种颜色、不要直接不透明死遮、不要发光边缘或立体投影。",
+ "generalMotionZh": "按 3.5–4.5 秒分版压印节奏展开：0.1–0.6 秒第一层主色块（如亮黄）从画外右侧快速先快后慢滑入到位；0.6–1.1 秒第二层图形色版滑入并与底色正片叠底实时混出深色；1.1–1.6 秒第三层深色网点与短标题滑入轻微错位落定；1.6–3.5 秒静止供观赏叠色细节；3.5–4.0 秒三层同步向右滑出清版。",
+ "generalPromptEn": "Hand-pulled screenprint poster style on a [TEXTURED_PAPER_BASE] backdrop rich with fibrous paper grain. Build [LAYERED_SUBJECT_SHAPES] strictly using [SPOT_INK_PALETTE] applied in separate multiply-blended flat ink layers so overlapping regions naturally mix into deeper secondary tones. Render shading transitions with tilted halftone dot matrices shifting from dense to sparse, deliberately keeping a few pixels of slight misregistration, thin white paper peeks, and subtle grainy ink dropouts along edges. Place a chunky sans-serif title in the quiet margin matching the darkest ink plate reading [SHORT_DISPLAY_TITLE]. No more than four total colors, no opaque hard masking without overprint blending, no outer glows, and no drop shadows.",
+ "fitTasks": [
+  "文创海报、独立书店与手作市集宣传",
+  "旅行、节气、植物与插画展览片头",
+  "杂志风专题封面与章节揭示动画",
+  "需要朴素印刷质感的品牌故事短片"
+ ],
+ "howToMake": [
+  "底纸用米白粗纹纸（如 #F3EAD6），全屏铺一层细腻纸颗粒；全图专色严格压在 2–3 色之内（如黄、玫红、深蓝）。",
+  "把图形拆分成 3 个独立图层，每层不透明度设 90%–95% 并开启“正片叠底”，让两色重叠处自然算出第三种深色。",
+  "暗面和天空过渡改用斜排圆网点阵列（点距均匀、圆点逐行变大变小），不要用平滑软件渐变。",
+  "把第二、三层分别故意偏移 3–5 px 做出手工套印微错位，动画让三层每隔 0.5 秒依次横向滑入到位停住。"
+ ],
+ "commonPitfalls": [
+  "各层直接用正常模式硬盖，重叠处完全看不出通透叠印混色。改为开启正片叠底并微降每层不透明度到约 93%。",
+  "贪心加了七八种颜色和渐变高光，丢掉了丝网版画的简练克制。改为把全画面控制在 3 个专色加纸底。",
+  "错位拉得太夸张，像是图片没对齐出错的半成品。改为只偏移 3–5 px 的克制手工感。",
+  "给图形加了发光边缘或柔和悬浮投影，破坏了油墨吃进纸面的平面感。改为删光所有投影和发光。"
+ ],
+ "coreTraits": [
+  {
+   "label": "限色叠印混色",
+   "text": "仅用 2–3 种专色油墨配米白纸底，色块彼此正片叠底并在重叠处自然混出更深颜色。"
+  },
+  {
+   "label": "轻微手工错位",
+   "text": "不同色版边缘故意错开几像素，偶现细窄露白与轻微漏墨，一眼看得出套印感。"
+  },
+  {
+   "label": "圆网点与颗粒",
+   "text": "渐变和阴影区域由大小变化的圆形网点排布，纸面与油墨带有均匀粗糙颗粒。"
+  },
+  {
+   "label": "分层滑入印制",
+   "text": "各色版按先浅后深顺序横向依次滑入压印到位，让观众看清画面逐层叠出的过程。"
+  }
+ ],
+ "sourceKey": "P-2a/S033",
+ "by": "ft-intake",
+ "at": "2026-12-27T11:50:00"
+}

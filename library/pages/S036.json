@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S036",
+ "definition": "在米白细颗粒纹理纸面上，完全只用铅笔灰单色由多遍错开细线叠画成形，先勾轮廓再斜向排线铺阴影，并保持低频轻微手绘抖动与四周宽阔留白。",
+ "fitLimit": "不适合展示多分类复杂数据或需要准确呈现产品光滑外观与真实颜色的商业图，单色铅笔排线会弱化色相差异与精确边界。",
+ "whyItWorks": "从轮廓到阴影逐笔叠出的顺序就像人在纸上现场构思，观众仿佛亲眼看着想法被想出来；每秒约八次的低频轻抖，让静止的素描画面带着安静的生命呼吸。",
+ "generalPromptZh": "米白细颗粒纹理纸面【纹理纸面底色】上的纯铅笔灰素描插画，主体为【单个主体静物或场景】，四周留出宽裕空白纸面。所有外轮廓均由两到三遍半透明细铅笔线略微错开叠成，保留自然收笔锋芒；明暗体积完全靠手绘平行与交叉排线刻画，重点落在【密集排线刻画的暗部区域】。全画仅用深浅不同的铅笔灰色调，不要任何彩色、不要粗黑马克笔描边、不要照片直接套滤镜的生硬灰块。",
+ "generalMotionZh": "按 4.0–6.0 秒构思成稿节奏推进：0.0–1.6 秒多遍细铅笔线先勾出主体基本外轮廓和关键结构线；1.6–2.8 秒一笔笔斜向排线填入暗面与底部投影；2.8–3.6 秒补充细微收尾特征（如柔和起伏的线条或细节纹理）后停稳；全过程线条每秒仅重绘抖动约 8 次，柔和不发麻。",
+ "generalPromptEn": "Pure graphite pencil sketch illustration on [TEXTURED_PAPER_TONE] fine-grain cream paper showcasing [SKETCH_MAIN_SUBJECT] surrounded by generous open blank margins. Build every contour from two to three slightly offset semi-transparent thin graphite strokes with natural tapered line endings. Develop volume and shading strictly through hand-drawn parallel and crosshatched pencil lines, concentrating depth across [CROSSHATCH_SHADOW_AREA]. Monochrome graphite grays only: no color washes, no heavy black marker outlines, and no sterile photo-to-sketch filter blobs.",
+ "fitTasks": [
+  "设计手稿、产品灵感由来与创意过程片",
+  "手作品牌、独立咖啡馆与文学向短片",
+  "个人回忆日记与从零开始的开场段落",
+  "书籍插画感转场与安静叙事章节页"
+ ],
+ "howToMake": [
+  "铺一张微暖米白纸底（#F7F5EF）并叠细颗粒纸纹，锁定单一深灰铅笔色，用约 60% 不透明度叠加出深浅。",
+  "绘制同一条轮廓时叠画 2–3 遍，每遍随机错开约 1.5 px，立刻出现草图反复找准线的手感。",
+  "严格拆开两步绘制：先画完整主体外框，再铺斜向或交叉排线阴影，留出大块纸白当亮面。",
+  "制作动态抖动时锁定每秒约 8 次低频重绘（每 3 帧左右换一次种子），不要逐帧剧烈乱跳。"
+ ],
+ "commonPitfalls": [
+  "线条画得又粗又黑死板均匀，看起来像马克笔简笔画。改为用半透明细线多遍叠画营造虚实变化。",
+  "每渲染一帧就随机抖一次线，画面高频闪动让人眼晕。改为压到约 8 fps 的低频手绘重绘频率。",
+  "轮廓线和排线阴影同时整块出现，丢掉了思考成稿的先后顺序。改为先勾外框再逐条排阴影。",
+  "偷懒拿真实照片直接套素描滤镜，没有起笔和纸纹层次。改为用清晰轮廓加真实排线节奏构建。"
+ ],
+ "coreTraits": [
+  {
+   "label": "多遍细线叠成",
+   "text": "轮廓并非单根死板直线，而是两三遍略微错开的半透明铅笔细线叠加而成。"
+  },
+  {
+   "label": "先轮廓后排线",
+   "text": "先勾出简洁外框结构，再用一条条平行或交叉斜排线慢慢铺出明暗阴影。"
+  },
+  {
+   "label": "低频轻柔抖动",
+   "text": "线条每秒仅重绘约 8 次，让静止的素描画面柔和呼吸而不显得高频发麻。"
+  },
+  {
+   "label": "纯灰纸面留白",
+   "text": "完全局限于米白纹理纸与深浅铅笔灰之间，主体周围保留宽裕干净空白。"
+  }
+ ],
+ "sourceKey": "P-2a/S036",
+ "by": "ft-intake",
+ "at": "2026-12-27T11:50:00"
+}

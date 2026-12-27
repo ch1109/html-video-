@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S038",
+ "definition": "白纸底上用多条半透明粗蜡笔线错开重叠画出稚拙不对称的人物与景物，涂色区域故意留有露白缝隙，各物独占红蓝绿黄紫棕明亮原色，并伴随每秒约 4 次的低频抖动。",
+ "fitLimit": "不适合需要专业严谨信赖感的金融、医疗或精密工业产品，稚拙歪斜的比例和漏涂白缝会让观众怀疑内容的专业准确度。",
+ "whyItWorks": "故意保留的不准确比例、重叠粗线和漏涂白缝透露出“这是小孩子亲手画的”天真视角，让观众自动放下挑剔；每秒约四次的低频轻抖配合轻快小跳，画面显得活泼可爱。",
+ "generalPromptZh": "纯净白纸底上的儿童蜡笔画插画，以【明亮原色蜡笔组合】各物一色涂绘【儿童视角的人物与景物】，角落点缀【简单天空元素】。每条轮廓与色块均由多条粗重半透明蜡笔笔触错开重叠而成，涂色区域故意保留粗糙不齐的露白缝隙，重叠处自然变深。人物与景物采用稚拙不对称的童真比例，线条歪歪扭扭但充满活力。不要光滑整齐矢量图标、不要高级灰低饱和莫兰迪色调、不要写实准确的人体比例。",
+ "generalMotionZh": "按 3.0–4.0 秒轻快循环推进：全画幅所有粗蜡笔线条以每秒约 4 次的低频节奏轻微重绘抖动；前景小角色原地轻快弹跳约画面高度的 5%（每秒一次），角落太阳或云朵缓缓左右微旋摆动，节奏活泼轻松。",
+ "generalPromptEn": "Childlike crayon drawing illustration on a clean off-white paper sheet, showing [CHILDLIKE_SCENE_ELEMENTS] alongside [SIMPLE_SKY_ELEMENT] in [PRIMARY_CRAYON_PALETTE] with one cheerful hue per object. Build every outline and filled patch from layered rough, chunky semi-transparent crayon strokes slightly offset so overlapping strokes darken and uneven white paper gaps peek clearly through the coloring. Keep naive asymmetrical kid-drawn proportions with wobbly energetic lines. No crisp clean vector icons, no muted dusty gray palettes, and no realistic accurate human proportions.",
+ "fitTasks": [
+  "儿童绘本动画、幼儿园与亲子品牌短片",
+  "环保公益、家庭温情与成长回忆内容",
+  "片中表现“童年记忆或想象力”的插段",
+  "轻松愉快的节日祝福卡片开场"
+ ],
+ "howToMake": [
+  "底色选极浅米白画纸（#FFFDF4）；配色大胆用高明度原色红、蓝、绿、黄、紫、棕，每件物品独占一色不要混灰。",
+  "绘制每条线时用 3 条粗蜡笔刷以约 60% 不透明度随机错开 4–5 px 叠画，涂色改用平行斜线排涂并刻意留出白缝。",
+  "打破规范比例：故意把人物画成大头短身、门窗画歪、草地用一根根斜线排成，保持不对称童真感。",
+  "抖动频率压到每秒 4 次左右（不要逐帧乱抖），再给前景人物加每秒一次的轻量小跳和太阳摆动。"
+ ],
+ "commonPitfalls": [
+  "线条画得干干净净平滑闭合，像普通扁平矢量简笔画。改为用粗颗粒笔刷多遍错开叠画并留出涂色白缝。",
+  "强行把颜色调成低饱和灰粉莫兰迪盘，失去了孩子直接抓起原色蜡笔涂鸦的鲜活劲儿。改为明亮干净原色。",
+  "人物比例画得太标准写实，像成人插画师刻意描线。改为适度放大圆头、简化五官与四肢。",
+  "每秒抖动二三十次导致线条发疯似乱闪。改为约每秒 4 次的舒服低频定格抖动。"
+ ],
+ "coreTraits": [
+  {
+   "label": "粗线叠涂留缝",
+   "text": "每笔由粗重半透明蜡笔线错开叠画，涂色区故意留着一条条不均匀的白纸缝隙。"
+  },
+  {
+   "label": "明亮原色分物",
+   "text": "白纸底上采用红、蓝、绿、黄、紫、棕等高明度原色，几乎每件物品独占一种颜色。"
+  },
+  {
+   "label": "稚拙童真比例",
+   "text": "刻意放弃严密透视与对称结构，房屋歪斜、角色圆头简肢，保留真实涂鸦感。"
+  },
+  {
+   "label": "四格低频轻抖",
+   "text": "所有粗糙线条每秒仅重绘约 4 次，配合角色小跳与太阳摇摆，活泼不晃眼。"
+  }
+ ],
+ "sourceKey": "P-2a/S038",
+ "by": "ft-intake",
+ "at": "2026-12-27T11:50:00"
+}

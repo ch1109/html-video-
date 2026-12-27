@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S025",
+ "definition": "在浅粉、浅紫、浅青柔和渐变天空与细腻扫描线下，把发光透视网格地面、古典石膏雕塑和老式电脑元素并置在一起，所有物件几乎静止，只让网格缓慢向前延展。",
+ "fitLimit": "不适合信息密集的知识讲解或强紧迫感促销，缓慢停滞的节奏和淡粉浅紫配色会分散读数注意力并削弱行动催促感。",
+ "whyItWorks": "古典石膏像和旧电脑窗口来自完全不同的年代，放在同一片粉色夕阳下自带错位怀旧情绪；几乎不动的构图配匀速缓进的地面网格，让人觉得时间被轻轻拉长停住了。",
+ "generalPromptZh": "蒸汽波复古插画构图，背景铺设【渐变天空与圆日色系】的柔和竖向渐变并覆盖极细水平扫描线，一轮淡黄过渡粉色的圆日悬于地平线右侧上方。地平线以下延展紫色到粉色的光滑平面，上面覆满发光白青色透视网格线并向画面中央灭点收拢。画面中景并置【古典雕塑主体】与【旧电脑或复古物件】，雕塑表面呈光滑浅白紫石膏质感并带紫调侧影。可配宽字距白色带粉色细描边的衬线【宽字距短标题】。不要暗黑夜店霓虹、不要拥挤杂物、不要现代无衬线粗字。",
+ "generalMotionZh": "按 4.0–8.0 秒平稳循环设计：地面透视网格沿纵深方向极慢匀速向前推进，首尾对齐循环；古典雕塑仅做小于 2 度的柔和正弦微摆，老式窗口与背景圆日几乎保持静止，整体无突兀重音与急促切镜。",
+ "generalPromptEn": "Vaporwave retro illustration scene featuring a soft vertical gradient sky in [PASTEL_SKY_AND_SUN_PALETTE] overlaid with delicate horizontal scanlines, and a large pale-yellow-to-pink sun resting above the right side of the horizon. Below the horizon stretches a glossy purple-to-pink ground covered by a glowing cyan-white perspective grid converging toward the center vanishing point. Juxtapose [CLASSICAL_SCULPTURE_SUBJECT] rendered in smooth pale lavender-white plaster with soft purple shadow alongside [RETRO_TECH_PROP] in the midground. Include wide-tracked white serif typography with a thin pink outline reading [WIDE_TRACKED_TITLE]. No dark nightclub neon, no cluttered foreground props, and no heavy modern sans-serif titles.",
+ "fitTasks": [
+  "歌单封面、Lo-fi 音乐视频与循环背景",
+  "怀旧情绪短片与夏日午后氛围片段",
+  "复古数码或亚文化主题片头",
+  "深夜独白与慢节奏播客配画面"
+ ],
+ "howToMake": [
+  "天空锁定浅粉、浅紫、浅青柔和三段渐变，地平线放在画面约 60% 高度，保持上半部大片天空留白。",
+  "下半部铺设透视网格，灭点对准地平线正中，网格线用半透明白或亮青细线。",
+  "在网格上方并置 1 件古典石膏半身像与 1 件老式窗口、显像管电视或软盘等旧科技物件，不要堆太满。",
+  "全屏叠一层轻薄扫描线，标题选用宽字距衬线白字配粉色细描边；动画只留网格缓进和雕塑小幅摇摆。"
+ ],
+ "commonPitfalls": [
+  "底色压得太黑、荧光对比太强，做成了夜店赛博霓虹风。改为提高天空和石膏像明度，保持粉紫浅青淡色调。",
+  "镜头晃得太快或频繁闪烁，破坏慵懒停滞的气氛。改为除网格匀速慢移外其余元素几乎静止。",
+  "画面塞满雕像、棕榈、汽车和弹窗，失去大面积天空呼吸感。改为保留 2–3 个核心元素和宽阔天空。",
+  "标题用了现代紧凑粗黑体，和雕塑旧窗口年代割裂。改为拉宽字距的衬线体配细描边。"
+ ],
+ "coreTraits": [
+  {
+   "label": "粉紫青淡渐变",
+   "text": "背景以浅粉、浅紫、浅青柔和过渡为主，带轻微扫描线，整体明亮不暗沉。"
+  },
+  {
+   "label": "新旧物件并置",
+   "text": "光滑石膏古典雕像与旧系统弹窗或老式显像管电视同框，制造年代错位感。"
+  },
+  {
+   "label": "透视网格延展",
+   "text": "地平线以下铺开向中心灭点收拢的白青色发光透视网格，拉开纵深。"
+  },
+  {
+   "label": "极慢停滞节奏",
+   "text": "只有网格缓慢匀速向前移动、雕塑极小幅度微摆，没有急促转场或重击动作。"
+  }
+ ],
+ "sourceKey": "P-2a/S025",
+ "by": "ft-intake",
+ "at": "2026-12-27T11:50:00"
+}

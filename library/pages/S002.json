@@ -5,6 +5,9 @@
  "definition": "所有文字、色块和数字严格贴齐同一套多栏网格，靠字号反差、留白和单一强调色建立秩序与阅读先后。",
  "fitLimit": "字数极多、需要大段抒情叙事或柔和手作氛围的片子。",
  "whyItWorks": "统一的栏线和左对齐让眼睛不用重新定位起点；极大与极小的字号反差替代装饰框，观众在半秒内就能分清主结论和补充信息。",
+ "generalPromptZh": "瑞士国际主义平面海报构图，纯白背景上铺开 12 栏细灰竖网格线与一条贯通左右的粗黑水平基线。基线上方靠右贴齐栏线排列一组等高纯黑立柱【等量基准图形列】，其中【异常变化项】垂直落到基线下方并改为唯一鲜红（#E30613）强调。基线下方左对齐排布超大特粗无衬线【主标题结论】，左上与左下角放置小号常规字重无衬线【辅助标签与说明】。全图严格左对齐贴栏、大面积留白、无圆角、无阴影、无斜体和多余装饰色。",
+ "generalMotionZh": "按 8.0 秒三段直线节奏展开：0.0–1.0 秒 12 栏灰细竖线自上而下依次显现，粗黑水平基线自左向右画满；0.9–2.1 秒一组黑色立柱从基线后方依次快出慢停升起并短暂停顿，方便看清总数；2.7–3.3 秒最右侧那一项沿垂直轴直落到基线下方并同步转为唯一鲜红，不旋转不弹跳；3.7–4.8 秒两行大标题自遮罩下沿先后顶出；5.0–5.5 秒底部说明展开，随后定格留足阅读时间。",
+ "generalPromptEn": "Swiss International grid poster layout on a pure white background divided by 12 thin light-gray vertical column lines and one full-width heavy black horizontal rule. Above the rule and right-aligned to the columns stands a row of equal-height solid black bars representing [EQUAL_BASE_COLUMNS], with [HIGHLIGHTED_OUTLIER] dropped straight below the rule and colored in a single vivid red accent (#E30613). Below the rule sits flush-left extra-bold sans-serif typography for [HEADLINE_TEXT], paired with small regular-weight sans-serif copy in the top-left and bottom-left corners for [META_LABEL_AND_CAPTION]. Strict grid alignment, generous white space, sharp square corners, zero drop shadows, no italics, and no extra decorative colors.",
  "fitTasks": [
   "数据报告与账单拆解",
   "展览海报与主题目录",
