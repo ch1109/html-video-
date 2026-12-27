@@ -1,7 +1,8 @@
 /* S173 塔防：俯看弯曲土路，紫色小怪一队队前进，四座炮塔自动转向开火，命中处炸出黄色星形。 */
 AVSLook.sample("S173", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
+    const headline = String(params.headline ?? "塔防").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
@@ -87,6 +88,37 @@ AVSLook.sample("S173", {
             ctx.restore();
           }
         });
+
+        if (headline) {
+          const pad = Math.round(Math.min(w, h) * 0.045);
+          const maxTextW = w * 0.42;
+          const fontFamily = '"Noto Sans SC", "PingFang SC", sans-serif';
+          let fontSize = Math.round(Math.max(18, 28 * u));
+          const minFont = Math.round(Math.max(12, 16 * u));
+          ctx.save();
+          ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          while (fontSize > minFont && ctx.measureText(headline).width > maxTextW) {
+            fontSize -= 1;
+            ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          }
+          const tw = Math.min(ctx.measureText(headline).width, maxTextW);
+          const padX = Math.round(18 * u), dotD = Math.round(7 * u), gap = Math.round(10 * u);
+          const bh = Math.round(fontSize * 1.72), bw = Math.round(padX + dotD + gap + tw + padX);
+          const bx = pad, by = pad;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(15, 35, 20, 0.64)";
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh * 0.5); ctx.fill();
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.36)";
+          ctx.lineWidth = Math.max(1, 1.5 * u);
+          ctx.stroke();
+          ctx.fillStyle = "#FACC15";
+          ctx.beginPath(); ctx.arc(bx + padX + dotD * 0.5, by + bh * 0.5, dotD * 0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#F8FAFC";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillText(headline, bx + padX + dotD + gap, by + bh * 0.5 + 0.5 * u, maxTextW);
+          ctx.restore();
+        }
       },
     };
   },

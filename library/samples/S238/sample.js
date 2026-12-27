@@ -1,7 +1,8 @@
 /* S238 节拍印章：每到一拍就落下一枚红叶或蓝色点阵印记，七拍后拼成八向花形，再缩进红色双环成为完整徽章。 */
 AVSLook.sample("S238", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
+    const headline = String(params.headline ?? "节拍印章").trim();
     const { ease, seg, lerp } = AVSLook;
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -77,6 +78,37 @@ AVSLook.sample("S238", {
           ctx.beginPath(); ctx.arc(cx, cy, baseR * 0.86, 0, Math.PI * 2); ctx.stroke();
           ctx.lineWidth = 3.5 * u;
           ctx.beginPath(); ctx.arc(cx, cy, baseR * 0.96, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        if (headline) {
+          const pad = Math.round(Math.min(w, h) * 0.045);
+          const maxTextW = w * 0.42;
+          const fontFamily = '"Noto Sans SC", "PingFang SC", sans-serif';
+          let fontSize = Math.round(Math.max(18, 28 * u));
+          const minFont = Math.round(Math.max(12, 16 * u));
+          ctx.save();
+          ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          while (fontSize > minFont && ctx.measureText(headline).width > maxTextW) {
+            fontSize -= 1;
+            ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          }
+          const tw = Math.min(ctx.measureText(headline).width, maxTextW);
+          const padX = Math.round(18 * u), barW = Math.round(3.5 * u), gap = Math.round(10 * u);
+          const bh = Math.round(fontSize * 1.72), bw = Math.round(padX + barW + gap + tw + padX);
+          const bx = pad, by = pad, barH = Math.round(fontSize * 0.78);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(251, 247, 240, 0.90)";
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh * 0.5); ctx.fill();
+          ctx.strokeStyle = "rgba(201, 42, 42, 0.30)";
+          ctx.lineWidth = Math.max(1, 1.5 * u);
+          ctx.stroke();
+          ctx.fillStyle = "#C92A2A";
+          ctx.beginPath(); ctx.roundRect(bx + padX, by + (bh - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+          ctx.fillStyle = "#2B1B17";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillText(headline, bx + padX + barW + gap, by + bh * 0.5 + 0.5 * u, maxTextW);
           ctx.restore();
         }
       },

@@ -1,7 +1,8 @@
 /* S166 花园种植：四粒种子落进土里，蓝水壶从左浇到右，绿茎跟着钻出来，依次开出红黄紫粉四朵花。 */
 AVSLook.sample("S166", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
+    const headline = String(params.headline ?? "花园种植").trim();
     const { ease, seg, lerp } = AVSLook;
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -76,6 +77,37 @@ AVSLook.sample("S166", {
             const dy = ((t * 360 + d * 45) % 240) * u;
             ctx.beginPath(); ctx.arc(cx + 82 * u + d * 6 * u, cy + 14 * u + dy, 4.5 * u, 0, Math.PI * 2); ctx.fill();
           }
+        }
+
+        if (headline) {
+          const pad = Math.round(Math.min(w, h) * 0.045);
+          const maxTextW = w * 0.42;
+          const fontFamily = '"Noto Sans SC", "PingFang SC", sans-serif';
+          let fontSize = Math.round(Math.max(18, 28 * u));
+          const minFont = Math.round(Math.max(12, 16 * u));
+          ctx.save();
+          ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          while (fontSize > minFont && ctx.measureText(headline).width > maxTextW) {
+            fontSize -= 1;
+            ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          }
+          const tw = Math.min(ctx.measureText(headline).width, maxTextW);
+          const padX = Math.round(18 * u), dotD = Math.round(7 * u), gap = Math.round(10 * u);
+          const bh = Math.round(fontSize * 1.72), bw = Math.round(padX + dotD + gap + tw + padX);
+          const bx = pad, by = pad;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.80)";
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh * 0.5); ctx.fill();
+          ctx.strokeStyle = "rgba(22, 163, 74, 0.28)";
+          ctx.lineWidth = Math.max(1, 1.5 * u);
+          ctx.stroke();
+          ctx.fillStyle = "#16A34A";
+          ctx.beginPath(); ctx.arc(bx + padX + dotD * 0.5, by + bh * 0.5, dotD * 0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#14532D";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillText(headline, bx + padX + dotD + gap, by + bh * 0.5 + 0.5 * u, maxTextW);
+          ctx.restore();
         }
       },
     };

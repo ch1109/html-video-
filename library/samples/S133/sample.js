@@ -1,7 +1,8 @@
 /* S133 星河泛舟：横跨夜空的紫色银河倒映在湖中，一人撑着挂灯小舟在中线附近轻轻漂荡。 */
 AVSLook.sample("S133", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
+    const headline = String(params.headline ?? "星河泛舟").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
@@ -92,6 +93,37 @@ AVSLook.sample("S133", {
         ctx.fillStyle = "#FFF7CC";
         ctx.beginPath(); ctx.arc(lx, ly, 9 * u, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
+
+        if (headline) {
+          const pad = Math.round(Math.min(w, h) * 0.045);
+          const maxTextW = w * 0.42;
+          const fontFamily = '"Noto Sans SC", "PingFang SC", sans-serif';
+          let fontSize = Math.round(Math.max(18, 28 * u));
+          const minFont = Math.round(Math.max(12, 16 * u));
+          ctx.save();
+          ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          while (fontSize > minFont && ctx.measureText(headline).width > maxTextW) {
+            fontSize -= 1;
+            ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          }
+          const tw = Math.min(ctx.measureText(headline).width, maxTextW);
+          const padX = Math.round(18 * u), dotD = Math.round(7 * u), gap = Math.round(10 * u);
+          const bh = Math.round(fontSize * 1.72), bw = Math.round(padX + dotD + gap + tw + padX);
+          const bx = pad, by = h - pad - bh;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(10, 9, 30, 0.56)";
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh * 0.5); ctx.fill();
+          ctx.strokeStyle = "rgba(192, 132, 252, 0.35)";
+          ctx.lineWidth = Math.max(1, 1.5 * u);
+          ctx.stroke();
+          ctx.fillStyle = "#FFE082";
+          ctx.beginPath(); ctx.arc(bx + padX + dotD * 0.5, by + bh * 0.5, dotD * 0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#F5F3FF";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillText(headline, bx + padX + dotD + gap, by + bh * 0.5 + 0.5 * u, maxTextW);
+          ctx.restore();
+        }
       },
     };
   },

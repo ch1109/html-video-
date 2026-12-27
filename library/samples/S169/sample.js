@@ -1,7 +1,8 @@
 /* S169 横版平台跳跃：像素小人向右奔跑，跳过岩浆、锯齿轮和断崖，金币旋转，远山和云以较慢速度移动。 */
 AVSLook.sample("S169", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
+    const headline = String(params.headline ?? "横版平台跳跃").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
@@ -80,6 +81,37 @@ AVSLook.sample("S169", {
         ctx.fillStyle = "#FDE6C4"; ctx.fillRect(hx - 14 * u, hy - 26 * u, 28 * u, 26 * u);
         ctx.fillStyle = "#1E293B"; ctx.fillRect(hx - 14 * u, hy + 36 * u, 12 * u, 20 * u);
         ctx.fillRect(hx + 4 * u, hy + 36 * u, 12 * u, 20 * u);
+
+        if (headline) {
+          const pad = Math.round(Math.min(w, h) * 0.045);
+          const maxTextW = w * 0.42;
+          const fontFamily = '"Noto Sans SC", "PingFang SC", sans-serif';
+          let fontSize = Math.round(Math.max(18, 28 * u));
+          const minFont = Math.round(Math.max(12, 16 * u));
+          ctx.save();
+          ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          while (fontSize > minFont && ctx.measureText(headline).width > maxTextW) {
+            fontSize -= 1;
+            ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          }
+          const tw = Math.min(ctx.measureText(headline).width, maxTextW);
+          const padX = Math.round(18 * u), dotD = Math.round(7 * u), gap = Math.round(10 * u);
+          const bh = Math.round(fontSize * 1.72), bw = Math.round(padX + dotD + gap + tw + padX);
+          const bx = pad, by = pad;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.84)";
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh * 0.5); ctx.fill();
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.16)";
+          ctx.lineWidth = Math.max(1, 1.5 * u);
+          ctx.stroke();
+          ctx.fillStyle = "#EF4444";
+          ctx.beginPath(); ctx.arc(bx + padX + dotD * 0.5, by + bh * 0.5, dotD * 0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0F172A";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillText(headline, bx + padX + dotD + gap, by + bh * 0.5 + 0.5 * u, maxTextW);
+          ctx.restore();
+        }
       },
     };
   },

@@ -1,7 +1,8 @@
 /* S226 表情播报间：蓝色演播间左下的卡通讲师先转眼、再转头，右侧柱状图随后弹出，橙色第四柱最突出。 */
 AVSLook.sample("S226", {
   duration: 7,
-  create({ root, w, h, wide }) {
+  create({ root, w, h, wide, params = {} }) {
+    const headline = String(params.headline ?? "表情播报间").trim();
     const { ease, seg, lerp } = AVSLook;
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -58,6 +59,37 @@ AVSLook.sample("S226", {
           ctx.fillStyle = i === 3 ? "#F97316" : "#60A5FA";
           ctx.beginPath(); ctx.roundRect(bx, by, gap * 0.6, bh, [10 * u, 10 * u, 0, 0]); ctx.fill();
         });
+
+        if (headline) {
+          const pad = Math.round(Math.min(w, h) * 0.045);
+          const maxTextW = w * 0.42;
+          const fontFamily = '"Noto Sans SC", "PingFang SC", sans-serif';
+          let fontSize = Math.round(Math.max(18, 28 * u));
+          const minFont = Math.round(Math.max(12, 16 * u));
+          ctx.save();
+          ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          while (fontSize > minFont && ctx.measureText(headline).width > maxTextW) {
+            fontSize -= 1;
+            ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          }
+          const tw = Math.min(ctx.measureText(headline).width, maxTextW);
+          const padX = Math.round(18 * u), barW = Math.round(3.5 * u), gapX = Math.round(10 * u);
+          const bh = Math.round(fontSize * 1.72), bw = Math.round(padX + barW + gapX + tw + padX);
+          const bx = pad, by = pad, barH = Math.round(fontSize * 0.78);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.62)";
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh * 0.5); ctx.fill();
+          ctx.strokeStyle = "rgba(96, 165, 250, 0.36)";
+          ctx.lineWidth = Math.max(1, 1.5 * u);
+          ctx.stroke();
+          ctx.fillStyle = "#F97316";
+          ctx.beginPath(); ctx.roundRect(bx + padX, by + (bh - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+          ctx.fillStyle = "#F8FAFC";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillText(headline, bx + padX + barW + gapX, by + bh * 0.5 + 0.5 * u, maxTextW);
+          ctx.restore();
+        }
       },
     };
   },
