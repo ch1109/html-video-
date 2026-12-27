@@ -1,55 +1,59 @@
 {
-  "v": 1,
-  "id": "N283",
-  "cases": [
-    {
-      "id": "early",
-      "media": "file:N283/cut-5cbb5cfd.mp4",
-      "title": "飞到一半就切",
-      "shortTitle": "飞到一半切",
-      "storyNote": "远景里球刚弹起、正往右飞，第 1.6 秒换成近景，球从同一刻接着飞。眼睛跟着球走，感觉不到剪开。",
-      "cut": {
-        "at": 1.6,
-        "sound": 1.6,
-        "note": "球还在飞，近景从同一刻接上"
-      },
-      "segments": [],
-      "traits": []
-    },
-    {
-      "id": "late",
-      "media": "file:N283/cut-47ae234a.mp4",
-      "title": "打完再切",
-      "shortTitle": "打完再切",
-      "storyNote": "等球打完，第 2.25 秒才切。近景又从球飞过来演起，同一下击球看了两遍、响了两次，动作断了。",
-      "cut": {
-        "at": 2.25,
-        "sound": 2.25,
-        "note": "近景倒回去重演，动作接不上"
-      },
-      "segments": [],
-      "traits": []
-    }
-  ],
-  "comparisons": [
-    {
-      "id": "when",
-      "title": "早切和晚切",
-      "subtitle": "同一颗球，只差切在哪",
-      "fixedNote": "同一次击球、同样两个机位、同样 4.5 秒，只有切的时刻不同。",
-      "commonPoint": "都是远景接近景，看的是同一颗球。",
-      "defaultA": "early",
-      "defaultB": "late",
-      "aligned": false,
-      "diffPoints": [
-        "早切：球在飞，眼睛跟着球过去，剪口看不见。",
-        "晚切：球倒回去又飞一次，击球声响了两次。"
-      ],
-      "candidatesB": [
-        "late"
-      ]
-    }
-  ],
-  "by": "claude",
-  "at": "2026-12-26T13:25:03"
+ "v": 1,
+ "id": "N283",
+ "cases": [
+  {
+   "id": "early",
+   "media": "file:N283/cut-5cbb5cfd.mp4",
+   "title": "飞到一半就切",
+   "shortTitle": "飞到一半切",
+   "storyNote": "远景里球刚弹起、正往右飞，第 1.6 秒换成近景，球从同一刻接着飞。眼睛跟着球走，感觉不到剪开。",
+   "cut": {
+    "kind": "single",
+    "at": 1.6,
+    "sound": 1.6,
+    "hasAudio": true,
+    "note": "球还在飞，近景从同一刻接上"
+   },
+   "segments": [],
+   "traits": []
+  },
+  {
+   "id": "late",
+   "media": "file:N283/cut-47ae234a.mp4",
+   "title": "打完再切",
+   "shortTitle": "打完再切",
+   "storyNote": "等球打完，第 2.25 秒才切。近景又从球飞过来演起，同一下击球看了两遍、响了两次，动作断了。",
+   "cut": {
+    "kind": "single",
+    "at": 2.25,
+    "sound": 2.25,
+    "hasAudio": true,
+    "note": "近景倒回去重演，动作接不上"
+   },
+   "segments": [],
+   "traits": []
+  }
+ ],
+ "comparisons": [
+  {
+   "id": "when",
+   "title": "早切和晚切",
+   "subtitle": "同一颗球，只差切在哪",
+   "fixedNote": "同一次击球、同样两个机位、同样 4.5 秒，只有切的时刻不同。",
+   "commonPoint": "都是远景接近景，看的是同一颗球。",
+   "defaultA": "early",
+   "defaultB": "late",
+   "aligned": false,
+   "diffPoints": [
+    "早切：球在飞，眼睛跟着球过去，剪口看不见。",
+    "晚切：球倒回去又飞一次，击球声响了两次。"
+   ],
+   "candidatesB": [
+    "late"
+   ]
+  }
+ ],
+ "by": "claude",
+ "at": "2026-12-26T13:25:03"
 }

@@ -100,5 +100,6 @@
  },
  "sourceKey": "T10-2/N082",
  "by": "ft-intake",
- "at": "2026-12-26T22:16:01"
+ "at": "2026-12-26T22:16:01",
+ "generalPromptEn": "Write a script around an everyday event that leaves an [END_TRACE] using the \"told backward\" structure. Open directly on [END_TRACE], then trace three to four causal steps backward, repeating the exact same [REWIND_CUE] (such as a fixed-direction wipe, clock-rewind sound, or same-frame flash) at every step back. Once reaching the earliest cause, finish by cutting back for a few seconds to the opening [END_TRACE] so viewers re-read it with full context."
 }

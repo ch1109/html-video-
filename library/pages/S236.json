@@ -109,5 +109,6 @@
  },
  "sourceKey": "T10-3/S236",
  "by": "ft-intake",
- "at": "2026-12-26T22:16:01"
+ "at": "2026-12-26T22:16:01",
+ "generalPromptEn": "Center the frame on [TEXT_LINE_TO_REVISE]: first display the full [OLD_PHRASE], then delete it character by character with a deliberate pause at the decision point. Next write in the [NEW_PHRASE] with varied pacing in a clean position, preventing any overlap between old and new text, and hold solely on the new line to close."
 }

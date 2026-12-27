@@ -81,5 +81,6 @@
  },
  "sourceKey": "T10-2/N086",
  "by": "ft-intake",
- "at": "2026-12-26T22:16:01"
+ "at": "2026-12-26T22:16:01",
+ "generalPromptEn": "Write a tutorial script for [PRACTICAL_STEPS] using the \"verify every step\" structure. Break every step into three beats: action, verification method, and right-versus-wrong comparison. Replace vague words like \"moderate\" or \"about right\" with observable or tactile [PHYSICAL_CHECK_CRITERIA]. In at least one critical step, intentionally demonstrate the common mistake followed immediately by a field-ready [RECOVERY_ACTION]."
 }
