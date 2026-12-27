@@ -1,0 +1,51 @@
+{
+  "id": "N346",
+  "title": "转描描摹原理样片",
+  "kind": "craft",
+  "effect": false,
+  "duration": 4.8,
+  "poster": 2.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "分屏/幕帘对照展示底层实拍比例跑步剪影底片与顶层 12fps 逐帧微抖手绘炭墨描摹线条（line boil）。",
+  "params": [
+    {
+      "key": "view",
+      "label": "对照视图",
+      "type": "choice",
+      "options": {
+        "wipe": "动态幕帘扫过",
+        "split": "固定左右分屏",
+        "overlay": "全叠加描摹"
+      },
+      "default": "wipe"
+    },
+    {
+      "key": "boil",
+      "label": "线条沸腾微抖",
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.5,
+      "default": 1.8
+    },
+    {
+      "key": "style",
+      "label": "描摹笔触",
+      "type": "choice",
+      "options": {
+        "ink": "白纸炭墨线",
+        "chalk": "黑板粉笔线"
+      },
+      "default": "ink"
+    }
+  ]
+}

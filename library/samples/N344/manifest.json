@@ -1,0 +1,51 @@
+{
+  "id": "N344",
+  "title": "沙画透光推演",
+  "kind": "craft",
+  "effect": false,
+  "duration": 4.8,
+  "poster": 1.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "暖金背光磨砂玻璃沙盘上的确定性细沙推抹演进，连续呈现远山弯月、弧形扫抹成湖与飞鸟掠月三种形态蜕变。",
+  "params": [
+    {
+      "key": "tone",
+      "label": "背光色温",
+      "type": "choice",
+      "options": {
+        "warm": "暖金灯箱",
+        "amber": "琥珀暮色",
+        "cool": "月白冷光"
+      },
+      "default": "warm"
+    },
+    {
+      "key": "grain",
+      "label": "沙粒粗细感",
+      "type": "number",
+      "min": 1,
+      "max": 3,
+      "step": 0.5,
+      "default": 2
+    },
+    {
+      "key": "sweep",
+      "label": "手势推抹轨迹",
+      "type": "choice",
+      "options": {
+        "on": "显示扫抹带",
+        "off": "隐藏扫抹带"
+      },
+      "default": "on"
+    }
+  ]
+}

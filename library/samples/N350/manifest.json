@@ -1,0 +1,52 @@
+{
+  "id": "N350",
+  "title": "延迟跟随与重叠",
+  "kind": "craft",
+  "effect": false,
+  "duration": 4.8,
+  "poster": 2.45,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "主体加速冲刺并急刹急停后，多节围巾飘带链条与头顶小绒球逐节错拍延迟甩尾、过冲折返并自然衰减。",
+  "params": [
+    {
+      "key": "stiffness",
+      "label": "飘带柔韧度",
+      "type": "choice",
+      "options": {
+        "soft": "丝绸柔垂",
+        "medium": "标准布带",
+        "crisp": "偏挺弹性"
+      },
+      "default": "medium"
+    },
+    {
+      "key": "guides",
+      "label": "延迟轨迹线",
+      "type": "choice",
+      "options": {
+        "on": "显示节点轨迹",
+        "off": "隐藏辅助线"
+      },
+      "default": "on"
+    },
+    {
+      "key": "palette",
+      "label": "画布配色",
+      "type": "choice",
+      "options": {
+        "studio": "深蓝工作室",
+        "paper": "暖白讲解台"
+      },
+      "default": "studio"
+    }
+  ]
+}

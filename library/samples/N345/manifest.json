@@ -1,0 +1,53 @@
+{
+  "id": "N345",
+  "title": "二维骨骼绑定原理样片",
+  "kind": "craft",
+  "effect": false,
+  "duration": 4.8,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "清晰展示父子层级骨骼链、两段式 IK 反向动力学关节解算与分层剪纸肢体的联动摆动。",
+  "params": [
+    {
+      "key": "mode",
+      "label": "绑定测试动作",
+      "type": "choice",
+      "options": {
+        "reach": "IK 追踪伸手",
+        "walk": "原地步态解算",
+        "squat": "重心下蹲测试"
+      },
+      "default": "reach"
+    },
+    {
+      "key": "rigOverlay",
+      "label": "显示层级",
+      "type": "choice",
+      "options": {
+        "both": "剪纸+骨骼叠加",
+        "bones": "仅显示骨骼链",
+        "cutout": "仅显示剪纸人"
+      },
+      "default": "both"
+    },
+    {
+      "key": "palette",
+      "label": "画布配色",
+      "type": "choice",
+      "options": {
+        "blueprint": "绑定蓝图",
+        "paper": "浅灰工坊"
+      },
+      "default": "blueprint"
+    }
+  ]
+}

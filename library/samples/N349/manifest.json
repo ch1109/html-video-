@@ -1,0 +1,50 @@
+{
+  "id": "N349",
+  "title": "挤压拉伸与落地缓冲",
+  "kind": "craft",
+  "effect": false,
+  "duration": 4.8,
+  "poster": 1.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "严格体积守恒（sx × sy = 1）的弹跳球抛物线下落拉伸、触地扁平挤压缓冲与反弹回弹演示，含刚性球对比与间距刻度。",
+  "params": [
+    {
+      "key": "squash",
+      "label": "形变弹性强度",
+      "type": "number",
+      "min": 1,
+      "max": 3,
+      "step": 0.5,
+      "default": 2
+    },
+    {
+      "key": "compare",
+      "label": "刚性无变形对比",
+      "type": "choice",
+      "options": {
+        "on": "显示对比虚影",
+        "off": "隐藏对比"
+      },
+      "default": "on"
+    },
+    {
+      "key": "arcs",
+      "label": "弧线与间距刻度",
+      "type": "choice",
+      "options": {
+        "on": "显示运动轨迹",
+        "off": "隐藏轨迹"
+      },
+      "default": "on"
+    }
+  ]
+}

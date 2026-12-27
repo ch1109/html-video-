@@ -1,0 +1,52 @@
+{
+  "id": "N343",
+  "title": "一拍二与一拍三节拍",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "同屏三轨并行对比 24fps 一拍一、12fps 一拍二与 8fps 一拍三摆球及滑行节拍，含保持帧计数器与残影间隔对比。",
+  "params": [
+    {
+      "key": "motion",
+      "label": "演示运动",
+      "type": "choice",
+      "options": {
+        "bounce": "弧线弹跳",
+        "slide": "往返滑行",
+        "pendulum": "钟摆摆动"
+      },
+      "default": "bounce"
+    },
+    {
+      "key": "trail",
+      "label": "采样残影",
+      "type": "choice",
+      "options": {
+        "on": "显示位置点",
+        "off": "隐藏残影"
+      },
+      "default": "on"
+    },
+    {
+      "key": "palette",
+      "label": "画面配色",
+      "type": "choice",
+      "options": {
+        "studio": "深炭分析台",
+        "paper": "浅灰图纸"
+      },
+      "default": "studio"
+    }
+  ]
+}

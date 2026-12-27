@@ -1,0 +1,70 @@
+{
+  "id": "N352",
+  "title": "地点时间条",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "专业新闻/纪录片风格左下角地点+实时推进时间码条与右上角呼吸红点 LIVE 状态角标，支持文字替换与安全区参考框。",
+  "params": [
+    {
+      "key": "location",
+      "label": "地点主文字",
+      "type": "text",
+      "max": 28,
+      "default": "北京 · 国贸三期"
+    },
+    {
+      "key": "subtitle",
+      "label": "补充说明行",
+      "type": "text",
+      "max": 40,
+      "default": "现场直击 · 晚高峰交通观察"
+    },
+    {
+      "key": "clockStart",
+      "label": "起始时间",
+      "type": "text",
+      "max": 12,
+      "default": "18:30"
+    },
+    {
+      "key": "badge",
+      "label": "右上状态角标",
+      "type": "choice",
+      "options": {
+        "live": "LIVE 直播",
+        "rec": "REC 录制",
+        "replay": "回放档案",
+        "off": "隐藏角标"
+      },
+      "default": "live"
+    },
+    {
+      "key": "safeArea",
+      "label": "安全区参考框",
+      "type": "choice",
+      "options": {
+        "off": "隐藏参考框",
+        "on": "显示 90%/95%"
+      },
+      "default": "off"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e63946"
+    }
+  ]
+}

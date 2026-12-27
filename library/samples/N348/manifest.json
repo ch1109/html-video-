@@ -1,0 +1,52 @@
+{
+  "id": "N348",
+  "title": "步行循环",
+  "kind": "craft",
+  "effect": false,
+  "duration": 4.8,
+  "poster": 1.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "标准 8 帧「接触→下压→经过→高点」经典步行循环，配合地面匀速刻度验证支撑脚不打滑与底部步态节拍尺。",
+  "params": [
+    {
+      "key": "style",
+      "label": "步态性格",
+      "type": "choice",
+      "options": {
+        "walk": "标准轻快步行",
+        "march": "昂首正步",
+        "sneak": "压低潜行"
+      },
+      "default": "walk"
+    },
+    {
+      "key": "guides",
+      "label": "参考辅助线",
+      "type": "choice",
+      "options": {
+        "on": "显示重心波浪线",
+        "off": "隐藏辅助线"
+      },
+      "default": "on"
+    },
+    {
+      "key": "palette",
+      "label": "画布配色",
+      "type": "choice",
+      "options": {
+        "paper": "暖纸教程风",
+        "dark": "深色棚拍"
+      },
+      "default": "paper"
+    }
+  ]
+}
