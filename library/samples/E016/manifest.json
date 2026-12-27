@@ -1,0 +1,65 @@
+{
+  "id": "E016",
+  "title": "窗口归栈",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E016"
+  ],
+  "duration": 4.0,
+  "poster": 1.65,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "grade": "applied",
+  "note": "前场窗口缩回底边自己的橙色标签，后场窗口同步从蓝色标签长大接住中央，同一枚文件胶囊始终留在最上层中央不离开。",
+  "fit": "多步骤工作流切换、同一文件跨应用交接转场",
+  "unfit": "无界面概念的纯风景长镜头衔接",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "fileName",
+      "label": "中心文件胶囊",
+      "type": "text",
+      "max": 12,
+      "role": "title",
+      "default": "提案.pdf"
+    },
+    {
+      "key": "fromTab",
+      "label": "前窗标签名",
+      "type": "text",
+      "max": 6,
+      "default": "草稿"
+    },
+    {
+      "key": "toTab",
+      "label": "后窗标签名",
+      "type": "text",
+      "max": 6,
+      "default": "成片"
+    }
+  ]
+}

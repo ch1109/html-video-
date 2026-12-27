@@ -1,48 +1,76 @@
 {
-  "v": 1,
-  "id": "S195",
-  "interactive": {
-    "kind": "hover-focus",
-    "title": "桌面编舞：多窗口前后交接",
-    "guide": "悬停或键盘切换任务窗口，观察前后景交替；点击切至前景，点击受限窗触发错误态，按 Esc 恢复总览。",
-    "states": [
-      "idle",
-      "dragging",
-      "hover",
-      "dropped",
-      "cancelled",
-      "error"
-    ],
-    "variant": "choreo",
-    "items": [
-      {
-        "id": "brief",
-        "label": "任务单窗口",
-        "tag": "起点",
-        "detail": "作为任务锚点始终露出标题条，其余窗口绕它前后错位。",
-        "disabled": false
-      },
-      {
-        "id": "draft",
-        "label": "文稿编辑窗",
-        "tag": "进行中",
-        "detail": "前移成为主舞台，参考素材窗同步退至半遮挡后排。",
-        "disabled": false
-      },
-      {
-        "id": "preview",
-        "label": "成片预览窗",
-        "tag": "核对",
-        "detail": "平滑滑入中央并略微放大，仍留出左上任务标题以防迷路。",
-        "disabled": false
-      },
-      {
-        "id": "archive",
-        "label": "归档保险箱",
-        "tag": "锁定",
-        "detail": "模拟只读归档窗口拦截编辑请求，按 Esc 可直接撤回。",
-        "disabled": true
-      }
-    ]
-  }
+ "v": 1,
+ "id": "S195",
+ "interactive": {
+  "kind": "hover-focus",
+  "title": "桌面编舞：多窗口前后交接",
+  "guide": "悬停或键盘切换任务窗口，观察前后景交替；点击切至前景，点击受限窗触发错误态，按 Esc 恢复总览。",
+  "states": [
+   "idle",
+   "dragging",
+   "hover",
+   "dropped",
+   "cancelled",
+   "error"
+  ],
+  "variant": "choreo",
+  "items": [
+   {
+    "id": "brief",
+    "label": "任务单窗口",
+    "tag": "起点",
+    "detail": "作为任务锚点始终露出标题条，其余窗口绕它前后错位。",
+    "disabled": false
+   },
+   {
+    "id": "draft",
+    "label": "文稿编辑窗",
+    "tag": "进行中",
+    "detail": "前移成为主舞台，参考素材窗同步退至半遮挡后排。",
+    "disabled": false
+   },
+   {
+    "id": "preview",
+    "label": "成片预览窗",
+    "tag": "核对",
+    "detail": "平滑滑入中央并略微放大，仍留出左上任务标题以防迷路。",
+    "disabled": false
+   },
+   {
+    "id": "archive",
+    "label": "归档保险箱",
+    "tag": "锁定",
+    "detail": "模拟只读归档窗口拦截编辑请求，按 Esc 可直接撤回。",
+    "disabled": true
+   }
+  ]
+ },
+ "templateMeta": {
+  "slots": [
+   {
+    "key": "fileName",
+    "label": "文件胶囊名",
+    "effect": "始终稳停在画面中央轴心的核心文件标签文字（最多 12 字）。",
+    "example": "提案.pdf"
+   },
+   {
+    "key": "paper",
+    "label": "桌面底色",
+    "effect": "整幅桌面背景底色（十六进制）。",
+    "example": "#EAEFF8"
+   }
+  ],
+  "locked": [
+   "固定 5.4 秒六态状态机（0.45s 切批注、2.0s 切交付、3.55s 字体缺失暂缓报错、4.35s 回退审阅）",
+   "三个应用窗口（审阅/批注/交付）的名称、配色、说明文案与底部标签位置固定",
+   "退场与进场重叠交接权重曲线以及中央文件胶囊锚定坐标不可改"
+  ],
+  "deps": [
+   "DOM 与 Canvas 2D 渲染，依赖库内 S195 六态状态机 effect",
+   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  ],
+  "outputNote": "固定 5.4 秒，共 2 个槽位已全部列出。文件胶囊名最多 12 字，三个窗口主题文案需改源码；适合展示同一文件跨应用交接，不适合超过三步的多窗口流程。"
+ },
+ "by": "ft-intake",
+ "at": "2026-12-27T12:46:25"
 }

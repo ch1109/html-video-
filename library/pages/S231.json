@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "id": "S231",
+ "templateMeta": {
+  "slots": [
+   {
+    "key": "from",
+    "label": "前一张画面",
+    "effect": "章标题卡出现前垫在底层的上一章画面，留空使用默认示例图。",
+    "example": "library/media/N169/example-b325e6ed.webp"
+   },
+   {
+    "key": "to",
+    "label": "后一张画面",
+    "effect": "色面门户开启后完整露出的下一章画面。",
+    "example": "library/media/N058/example-4ca65ea2.webp"
+   },
+   {
+    "key": "chapterNo",
+    "label": "章节序号",
+    "effect": "左侧标题卡与色面门户内显示的章节编号（最多 10 字）。",
+    "example": "第二章"
+   },
+   {
+    "key": "chapterTitle",
+    "label": "章节标题",
+    "effect": "章标题卡与全屏门户定格时显示的章名（最多 10 字）。",
+    "example": "海与光"
+   },
+   {
+    "key": "accentColor",
+    "label": "门户圆色",
+    "effect": "右侧呼吸小圆点与扩满全屏后门户底色（十六进制）。",
+    "example": "#C8503F"
+   },
+   {
+    "key": "seconds",
+    "label": "扩圆时长（秒）",
+    "effect": "圆点从静止呼吸扩张至盖满全屏的时长（0.5–2.0 秒，步长 0.05）。",
+    "example": "0.95"
+   }
+  ],
+  "locked": [
+   "固定 4.0 秒总时长与三段节奏（0.95s 开始扩圆、定格 0.52s 后门户开启露后场）",
+   "左侧文字、右侧圆点（水平 72%、垂直 50%）的章标题卡坐标与呼吸频率固定",
+   "纯平色面门户直接换章，不使用半透明叠化"
+  ],
+  "deps": [
+   "Canvas 2D 渲染，依赖库内 S231 时间轴 effect",
+   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  ],
+  "outputNote": "固定 4.0 秒，共 6 个槽位已全部列出。chapterNo 与 chapterTitle 各最多 10 字，门户圆色建议选与白字反差清晰的深暖或深冷色；适合多章节串联与分幕标题。"
+ },
+ "by": "ft-intake",
+ "at": "2026-12-27T12:46:25"
+}

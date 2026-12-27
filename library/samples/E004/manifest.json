@@ -1,0 +1,60 @@
+{
+  "id": "E004",
+  "title": "字腔穿越",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E004"
+  ],
+  "duration": 4.0,
+  "poster": 1.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "grade": "applied",
+  "note": "镜头对准特粗大字的空心字腔加速冲入，外层旧画面撑开出画，字腔内始终稳定透出不随字放大的新画面，穿出零残留。",
+  "fit": "强调单字关键词并直接从字腔切入空间实景的强冲击转场",
+  "unfit": "无封闭空腔的细笔草书或长句标题",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "glyph",
+      "label": "穿越汉字",
+      "type": "text",
+      "max": 2,
+      "role": "title",
+      "default": "口"
+    },
+    {
+      "key": "seconds",
+      "label": "穿越时长（秒）",
+      "type": "number",
+      "min": 0.8,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 1.5
+    }
+  ]
+}

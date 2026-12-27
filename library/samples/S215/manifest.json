@@ -1,0 +1,101 @@
+{
+  "id": "S215",
+  "title": "磨砂窥窗",
+  "kind": "style",
+  "effect": true,
+  "uses": [
+    "S215"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 4.0,
+  "poster": 1.65,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "整幅画面蒙上确定性柔焦磨砂雾，两枚线索圆窗先后轻开预览后场细节，下方主圆窗平滑跟随并在后段扩满全屏揭晓清晰新画面。",
+  "fit": "悬念引入、分线索揭示环境、从局部观察过渡到全景",
+  "unfit": "需要首帧就完整看清全部文字信息的快节奏信息流",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 1.2,
+      "max": 3.4,
+      "step": 0.05,
+      "default": 2.6
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "fogColor",
+      "label": "磨砂雾色",
+      "type": "color",
+      "default": "#FFF6EE"
+    },
+    {
+      "key": "fogAmount",
+      "label": "泛白浓度",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.65,
+      "step": 0.02,
+      "default": 0.32
+    },
+    {
+      "key": "blurRadius",
+      "label": "磨砂柔焦半径",
+      "type": "number",
+      "min": 0.005,
+      "max": 0.04,
+      "step": 0.002,
+      "default": 0.018
+    },
+    {
+      "key": "ringWidth",
+      "label": "圆窗白边粗细",
+      "type": "number",
+      "min": 0.002,
+      "max": 0.016,
+      "step": 0.001,
+      "default": 0.006
+    }
+  ]
+}

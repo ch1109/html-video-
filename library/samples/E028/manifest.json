@@ -1,0 +1,58 @@
+{
+  "id": "E028",
+  "title": "门框接景",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E028"
+  ],
+  "duration": 3.8,
+  "poster": 1.65,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "grade": "applied",
+  "note": "前场中央打开一扇占宽约 24% 的透视门洞并直接露出门后新景，镜头沿直线推进，门框四条边同步擦出画面四边完成无闪白穿门切换。",
+  "fit": "展馆分厅、空间递进、从上一间步入下一间的章节转场",
+  "unfit": "无明显空间纵深或两场色调剧烈闪烁的快剪",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "frameColor",
+      "label": "门框颜色",
+      "type": "color",
+      "default": "#EFEAE0"
+    },
+    {
+      "key": "seconds",
+      "label": "穿门时长（秒）",
+      "type": "number",
+      "min": 0.8,
+      "max": 2.4,
+      "step": 0.05,
+      "default": 1.45
+    }
+  ]
+}

@@ -434,6 +434,11 @@
       "state": "accepted",
       "kind": "story",
       "at": "2026-12-27T11:56:30"
+    },
+    "T12-meta-2": {
+      "state": "accepted",
+      "kind": "template_meta",
+      "at": "2026-12-27T12:46:25"
     }
   },
   "items": {
@@ -4671,6 +4676,104 @@
         }
       ],
       "at": "2026-12-27T11:56:30"
+    },
+    "T12-meta-2/S192": {
+      "task": "T12-meta-2",
+      "kind": "template_meta",
+      "id": "S192",
+      "digest": "f1a27164b265f5abe4870ebbd90a6ad6e61099f2f2c4c5deb13922aa31fdf0ec",
+      "files": [
+        {
+          "path": "library/pages/S192.json",
+          "sha": "4303c1ffa60395e53db65bfdd39be87f55a54cb7ac5e97ef3eae9d3b0ec1292b",
+          "before": "library/production/rolled-back/ft-T12-meta-2-20261227124625/library/pages/S192.json"
+        }
+      ],
+      "at": "2026-12-27T12:46:25"
+    },
+    "T12-meta-2/S194": {
+      "task": "T12-meta-2",
+      "kind": "template_meta",
+      "id": "S194",
+      "digest": "9e8a08a0177d22e4abefdb89295a62210023142a12f34d50d8f80a934fee7620",
+      "files": [
+        {
+          "path": "library/pages/S194.json",
+          "sha": "c036a3d5ca11b999a21b013a13ff341de3613428e0b8e8f8f3c54a6047bfbc5a",
+          "before": "library/production/rolled-back/ft-T12-meta-2-20261227124625/library/pages/S194.json"
+        }
+      ],
+      "at": "2026-12-27T12:46:25"
+    },
+    "T12-meta-2/S195": {
+      "task": "T12-meta-2",
+      "kind": "template_meta",
+      "id": "S195",
+      "digest": "0de5dcd9422f386a4a0a23b16a791f687ce5da251cf3315595df81ea376c4293",
+      "files": [
+        {
+          "path": "library/pages/S195.json",
+          "sha": "1b0b0a7af1e2e7d991988ad8b7064439ae8f24f52048d7d35173278a24f730fb",
+          "before": "library/production/rolled-back/ft-T12-meta-2-20261227124625/library/pages/S195.json"
+        }
+      ],
+      "at": "2026-12-27T12:46:25"
+    },
+    "T12-meta-2/S227": {
+      "task": "T12-meta-2",
+      "kind": "template_meta",
+      "id": "S227",
+      "digest": "74d4d05e21aa4321ed827a25de83027a5b82c53a7b7e3343cce57a1b2302d7e1",
+      "files": [
+        {
+          "path": "library/pages/S227.json",
+          "sha": "419f134637b2a3c692bf42b91c7b9f4d58f0ee1c4c549a2dc555157b3d5a1129",
+          "before": "library/production/rolled-back/ft-T12-meta-2-20261227124625/library/pages/S227.json"
+        }
+      ],
+      "at": "2026-12-27T12:46:25"
+    },
+    "T12-meta-2/S183": {
+      "task": "T12-meta-2",
+      "kind": "template_meta",
+      "id": "S183",
+      "digest": "0c81a564d9848d12fb49d13578e9fe3251124ebe81276634fd5188f0c50f4094",
+      "files": [
+        {
+          "path": "library/pages/S183.json",
+          "sha": "efed670f2946e54771b901657dc8ae2b2be12f8119cccdf02de865506101ec00",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T12:46:25"
+    },
+    "T12-meta-2/S215": {
+      "task": "T12-meta-2",
+      "kind": "template_meta",
+      "id": "S215",
+      "digest": "85e042f232a13e49c2ce708d640fdce35c14d0a663cbc572ad9f0f2b60ea659b",
+      "files": [
+        {
+          "path": "library/pages/S215.json",
+          "sha": "0766a0dbb7d617f8d9e2788cadc7bb95138e7fd888a8b9df0131aa1a4540318e",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T12:46:25"
+    },
+    "T12-meta-2/S231": {
+      "task": "T12-meta-2",
+      "kind": "template_meta",
+      "id": "S231",
+      "digest": "fea70ffb2b804a12d5e3cbd17a3de8496614cdc3245f17c3e518df156bc3628c",
+      "files": [
+        {
+          "path": "library/pages/S231.json",
+          "sha": "bf97de33f86dc038b3f7f066a21f5fd0d3967ac4d427de9d12e3dde70d87aa59",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T12:46:25"
     }
   }
 }

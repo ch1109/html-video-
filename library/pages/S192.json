@@ -1,48 +1,88 @@
 {
-  "v": 1,
-  "id": "S192",
-  "interactive": {
-    "kind": "hover-focus",
-    "title": "焦点工作台：仅高亮当前操作区",
-    "guide": "移动光标或按方向键切换区域；点击确认进入聚焦态，点击锁定区域触发错误提示，按 Esc 退回默认。",
-    "states": [
-      "idle",
-      "dragging",
-      "hover",
-      "dropped",
-      "cancelled",
-      "error"
-    ],
-    "variant": "focus",
-    "items": [
-      {
-        "id": "canvas",
-        "label": "中央主画布",
-        "tag": "编辑区",
-        "detail": "保持原色与锐利边缘，其余面板柔和降对比度退至背景。",
-        "disabled": false
-      },
-      {
-        "id": "layers",
-        "label": "左侧图层栏",
-        "tag": "结构",
-        "detail": "选中时单独恢复清晰度，方便核对层级顺序与显隐状态。",
-        "disabled": false
-      },
-      {
-        "id": "props",
-        "label": "右侧参数栏",
-        "tag": "调节",
-        "detail": "聚焦数值滑块与颜色项，减少旁边预览框的视觉干扰。",
-        "disabled": false
-      },
-      {
-        "id": "export",
-        "label": "导出锁定区",
-        "tag": "只读",
-        "detail": "演示未授权区域的禁用拦截，点击后切入错误提示并可回退。",
-        "disabled": true
-      }
-    ]
-  }
+ "v": 1,
+ "id": "S192",
+ "interactive": {
+  "kind": "hover-focus",
+  "title": "焦点工作台：仅高亮当前操作区",
+  "guide": "移动光标或按方向键切换区域；点击确认进入聚焦态，点击锁定区域触发错误提示，按 Esc 退回默认。",
+  "states": [
+   "idle",
+   "dragging",
+   "hover",
+   "dropped",
+   "cancelled",
+   "error"
+  ],
+  "variant": "focus",
+  "items": [
+   {
+    "id": "canvas",
+    "label": "中央主画布",
+    "tag": "编辑区",
+    "detail": "保持原色与锐利边缘，其余面板柔和降对比度退至背景。",
+    "disabled": false
+   },
+   {
+    "id": "layers",
+    "label": "左侧图层栏",
+    "tag": "结构",
+    "detail": "选中时单独恢复清晰度，方便核对层级顺序与显隐状态。",
+    "disabled": false
+   },
+   {
+    "id": "props",
+    "label": "右侧参数栏",
+    "tag": "调节",
+    "detail": "聚焦数值滑块与颜色项，减少旁边预览框的视觉干扰。",
+    "disabled": false
+   },
+   {
+    "id": "export",
+    "label": "导出锁定区",
+    "tag": "只读",
+    "detail": "演示未授权区域的禁用拦截，点击后切入错误提示并可回退。",
+    "disabled": true
+   }
+  ]
+ },
+ "templateMeta": {
+  "slots": [
+   {
+    "key": "targetTitle",
+    "label": "焦点卡片名",
+    "effect": "卡片网格中第 5 张被光标唤醒并弹出放大详卡的标题（最多 10 字）。",
+    "example": "导出"
+   },
+   {
+    "key": "paper",
+    "label": "底色",
+    "effect": "整幅画布背景底色（十六进制）。",
+    "example": "#EFECE6"
+   },
+   {
+    "key": "accent",
+    "label": "聚焦绿色",
+    "effect": "唤醒后的目标卡片强调色与聚焦标识色（十六进制）。",
+    "example": "#1F9D6D"
+   },
+   {
+    "key": "btnColor",
+    "label": "按钮蓝色",
+    "effect": "放大详卡内主操作按钮颜色（十六进制）。",
+    "example": "#2563EB"
+   }
+  ],
+  "locked": [
+   "固定 5.2 秒六态状态机（0.35s 悬停、1.05s 弹出、1.75s 讲解、2.95s 收回、3.65s 报错、4.55s 待命）",
+   "6 张工作台卡片清单（剪辑/调色/音频/字幕/目标卡/云同步锁定）与网格行列数固定",
+   "虚线连回原位的关系引导线与其余卡片褪成暖灰的处理逻辑不可改"
+  ],
+  "deps": [
+   "DOM 与 Canvas 2D 渲染，依赖库内 S192 六态状态机 effect",
+   "使用本地 Noto Sans SC 系统字体回退，零外链依赖；支持 16:9、9:16、1:1 三画幅"
+  ],
+  "outputNote": "固定 5.2 秒，共 4 个槽位已全部列出。焦点卡片名最多 10 字，其余 5 张卡片文案与云同步锁定项需改代码；适合单功能聚焦演示，不适合长列表多卡并列说明。"
+ },
+ "by": "ft-intake",
+ "at": "2026-12-27T12:46:25"
 }

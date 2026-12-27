@@ -1,0 +1,73 @@
+{
+  "id": "S231",
+  "title": "章节门户",
+  "kind": "style",
+  "effect": true,
+  "uses": [
+    "S231"
+  ],
+  "duration": 4.0,
+  "poster": 1.85,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "grade": "applied",
+  "note": "左文右点章标题卡上的小圆点原地轻呼吸后加速扩张盖满全屏，直接作为进入下一章新画面的纯平门户，不使用叠化。",
+  "fit": "多章节片头串联、纪录片分幕标题、色彩节奏明快的换章",
+  "unfit": "需要长时间保留前后两场叠影对照的叙事段落",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N169/example-b325e6ed.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N058/example-4ca65ea2.webp",
+      "default": ""
+    },
+    {
+      "key": "chapterNo",
+      "label": "章节序号",
+      "type": "text",
+      "max": 10,
+      "default": "第二章"
+    },
+    {
+      "key": "chapterTitle",
+      "label": "章节标题",
+      "type": "text",
+      "max": 10,
+      "role": "title",
+      "default": "海与光"
+    },
+    {
+      "key": "accentColor",
+      "label": "门户圆色",
+      "type": "color",
+      "default": "#C8503F"
+    },
+    {
+      "key": "seconds",
+      "label": "扩圆时长（秒）",
+      "type": "number",
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.05,
+      "default": 0.95
+    }
+  ]
+}
