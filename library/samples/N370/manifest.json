@@ -1,0 +1,72 @@
+{
+  "id": "N370",
+  "title": "多栏目通用结论卡片配方",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 3.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "grade": "applied",
+  "note": "锁定 12 栏安全区、字级比与 0.6 秒缓动入场节奏，支持切换亮暗双主题与替换 6 项栏目内容。",
+  "tests": [
+    "long",
+    "data"
+  ],
+  "params": [
+    {
+      "key": "eyebrow",
+      "label": "栏目标签",
+      "type": "text",
+      "max": 16,
+      "default": "本期核心结论"
+    },
+    {
+      "key": "headline",
+      "label": "主结论标题",
+      "type": "text",
+      "max": 28,
+      "role": "title",
+      "default": "把复杂过程拆成三步，观众十秒就能看懂"
+    },
+    {
+      "key": "metric",
+      "label": "核心数字",
+      "type": "text",
+      "max": 10,
+      "default": "3.2×"
+    },
+    {
+      "key": "caption",
+      "label": "底部说明",
+      "type": "text",
+      "max": 42,
+      "role": "sub",
+      "default": "基于近六个月 120 支样片的完播与复看实测对比，锁定 12 栏安全区与字级比"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#D9482B"
+    },
+    {
+      "key": "theme",
+      "label": "主题明暗",
+      "type": "choice",
+      "options": {
+        "亮色纸面": "亮色纸面",
+        "暗色演播": "暗色演播"
+      },
+      "default": "亮色纸面"
+    }
+  ]
+}

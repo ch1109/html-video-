@@ -1,0 +1,40 @@
+{
+  "id": "N372",
+  "title": "双人正反打过肩调度与 180° 轴线机位图",
+  "kind": "craft",
+  "effect": false,
+  "duration": 8.0,
+  "poster": 3.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "俯视 180° 轴线与工作半圆机位图联动 M/A/B 三镜正反打过肩取景框，全程严格保持甲左看右、乙右看左不越轴。",
+  "params": [
+    {
+      "key": "eyeline",
+      "label": "视线引导虚线",
+      "type": "choice",
+      "options": {
+        "on": "显示",
+        "off": "隐藏"
+      },
+      "default": "on"
+    },
+    {
+      "key": "palette",
+      "label": "画面配色",
+      "type": "choice",
+      "options": {
+        "blueprint": "深蓝分镜台",
+        "paper": "浅灰图纸"
+      },
+      "default": "blueprint"
+    }
+  ]
+}
