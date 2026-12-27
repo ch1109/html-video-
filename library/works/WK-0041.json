@@ -1,0 +1,110 @@
+{
+  "v": 1,
+  "id": "WK-0041",
+  "title": "Volume - 诗意型纪录片",
+  "author": "JackLing215",
+  "say": "西交利物浦大学影视制作专业创作的诗意型纪录片《卷》，通过伪装信号塔、风力发电机、河道工人、木船匠人与黄昏水影等意象片段自由联想成篇。",
+  "take": "放弃强冲突剧情线，仅凭相似的竖直几何线条、劳作姿态与日落光影秩序，把分散在不同地点的片段收束进统一心境。",
+  "limits": "官方雪碧图单格分辨率为 160x90，封面分辨率为 1728x1080；核验方式：通过 B 站免登公开 view 接口与官方 videoshot 雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "简介标注为高校影视课程作业（具体拍摄器材与后期软件未写）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jz4y1r7ec/",
+      "why": ""
+    }
+  ],
+  "published": "2020-12-16",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 681,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jz4y1r7ec/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 1901,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jz4y1r7ec/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 44,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jz4y1r7ec/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 58,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 134.0,
+      "to": 144.0,
+      "title": "蓝天风力发电机仰拍空镜",
+      "see": "干净浅蓝天空中纯白风机塔筒与斜向扇叶居中定格，画面留白充分。",
+      "why": "与前文铁塔和树木的竖直几何母题形成呼应，静止构图让扇叶转动自然成节奏。",
+      "how": "挑选极简纯色天空作底，保持固定机位多停留几秒留足呼吸感。",
+      "refs": [
+        "N388"
+      ],
+      "dims": [
+        "layout",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 403.0,
+      "to": 412.0,
+      "title": "造船作坊工匠侧景",
+      "see": "戴深色帽与白手套的工匠在木船旁俯身打理船板，画面左侧留出木纹层次。",
+      "why": "不加采访也能用人物与木料的比例、手势和色调延续整片的克制观察感。",
+      "how": "把人物放在三分线一侧，让劳作对象占据主要画面体量。",
+      "refs": [
+        "N388"
+      ],
+      "dims": [
+        "layout",
+        "material"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 528.0,
+      "to": 537.0,
+      "title": "日落高塔与屋顶剪影",
+      "see": "暖橙黄夕阳背光照亮天空，远处高塔、枯树与民居化作深暗剪影并映在水面。",
+      "why": "重新唤起开头的竖直高塔母题，用时间推移和暖光收住全片情绪。",
+      "how": "结尾回到与开头形状呼应但时段不同的母题画面，形成隐蔽的首尾闭环。",
+      "refs": [
+        "N388"
+      ],
+      "dims": [
+        "color",
+        "narrative"
+      ]
+    }
+  ],
+  "sourceKey": "S2W3-F15-5/03",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:20:37"
+}

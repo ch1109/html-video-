@@ -1,0 +1,111 @@
+{
+  "v": 1,
+  "id": "WK-0042",
+  "title": "创意拼贴视频|试试把素材组合起来！|复古拼贴",
+  "author": "乱拍社社长",
+  "say": "27 秒的跨题材动态拼贴短片，将冰川与红快艇、火星航天器与斑马、恐龙骨架与木乃伊及英文警示牌等不同来源的素材抠图叠贴重组。",
+  "take": "每组画面都抓住一个清晰的前景焦点（如放大镜圆框、机身主体或横向警示牌），把风马牛不相及的抠图元素组织出荒诞有趣的视觉反差。",
+  "limits": "全片仅 27 秒且无文字简介说明软件；核验方式：通过 B 站免登公开 view 接口与官方 480x270 videoshot 雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "简介未说明制作软件",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15V4y1w7pt/",
+      "why": ""
+    }
+  ],
+  "published": "2022-12-23",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 27,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15V4y1w7pt/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 399,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15V4y1w7pt/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 7,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15V4y1w7pt/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 7,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 5.0,
+      "title": "放大镜窥视跨场景拼贴",
+      "see": "一只手持黑色放大镜竖在冰川湖面前，镜圈内嵌套着红白快艇与手绘感蓝色水面色块。",
+      "why": "用放大镜圆框天然划出第二层空间，把实景照片与扁平插画色块顺理成章缝合。",
+      "how": "先选定镜框或窗洞做前景锚点，再把另一语境的抠图主体裁切置入洞口内部。",
+      "refs": [
+        "N389"
+      ],
+      "dims": [
+        "layout",
+        "material"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 10.0,
+      "to": 15.0,
+      "title": "航天器与斑马错位并置",
+      "see": "深色太空火星表面前倾斜摆着白色航天舱，机身两侧却探出一匹黑白条纹斑马头与后腿。",
+      "why": "冷硬科技主体与野生动物的荒诞穿插，一眼就能制造幽默反差记忆点。",
+      "how": "保留真实前后遮挡关系（斑马压在机身背后），哪怕题材荒诞也能显得贴合可信。",
+      "refs": [
+        "N389"
+      ],
+      "dims": [
+        "narrative",
+        "color"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 20.0,
+      "to": 25.0,
+      "title": "木乃伊与警示标牌叠贴",
+      "see": "横躺的木乃伊抠图前景飘落手绘蓝色水滴，上方并列挂着做旧「PRIVATE」「KEEP OUT」英文牌。",
+      "why": "实拍抠图、做旧印刷字牌与手绘涂鸦三种材质同屏碰撞，保持鲜明手作海报质感。",
+      "how": "把元素控制在 3 到 4 层以内，并统一用高反差黑底衬托浅色碎边。",
+      "refs": [
+        "N389"
+      ],
+      "dims": [
+        "material",
+        "type"
+      ]
+    }
+  ],
+  "sourceKey": "S2W3-F15-5/04",
+  "by": "ft-intake",
+  "at": "2026-12-27T14:20:38"
+}
