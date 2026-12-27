@@ -102,7 +102,7 @@ MEDIA_ROLE_ZH = {v: k for k, v in media.ROLES.items()} | {
 }
 PAIR_HINTS = ("处理前", "处理后", "before", "after", "前后", "对照", "调色前", "调色后", "原图")
 
-KINDS = ("research", "terms", "classify", "blind", "story", "cut_camera", "page", "asset", "layout_compare", "grade_notes", "template_meta", "works")
+KINDS = ("research", "terms", "classify", "blind", "story", "cut_camera", "page", "asset", "layout_compare", "grade_notes", "template_meta", "works", "sound_lab")
 
 
 # ---------------------------------------------------------------- 通用工具与安全检查
@@ -297,6 +297,8 @@ def infer_kind(folder: Path, task_hint: str = "") -> str:
         return "grade_notes"
     if th_low.startswith("t12-meta"):
         return "template_meta"
+    if th_low.startswith("t09-"):
+        return "sound_lab"
     if th_low.startswith("t08-"):
         return "works"
 
@@ -328,6 +330,8 @@ def infer_kind(folder: Path, task_hint: str = "") -> str:
                     return "grade_notes"
                 if "templateMeta" in r0:
                     return "template_meta"
+                if "soundLab" in r0:
+                    return "sound_lab"
                 if "文件" in r0 or "来源和许可" in r0 or "必须看得到" in r0:
                     return "asset"
     return ""
@@ -2904,6 +2908,95 @@ def import_works(root: Path, folder: Path, *, task_id: str = "") -> list[dict[st
     return results
 
 
+# ---------------------------------------------------------------- 6G. T09 声音试听台（soundLab）
+
+def scan_sound_lab(root: Path, folder: Path, *, task_id: str = "") -> dict[str, Any]:
+    """校验 T09-1 声音试听台（soundLab）：复用 look_pages._sound_lab 校验引用、音轨与动作点。"""
+    bad = _check_done_marker(folder)
+    warn: list[str] = []
+
+    d, err = _read_json_file(folder, "条目.json")
+    if err or d is None:
+        bad.append(err or "无法读取 条目.json")
+        return {"kind": "sound_lab", "task": task_id, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    tid = task_id or str(d.get("任务") or "").strip()
+    tb, tw = _check_text_safety(d)
+    bad += tb
+    warn += tw
+
+    rows = d.get("条目")
+    if not isinstance(rows, list) or not rows:
+        bad.append("条目.json 里缺少非空「条目」列表")
+        return {"kind": "sound_lab", "task": tid, "ok": False, "bad": bad, "warn": warn, "items": []}
+
+    all_ids = set(lib.all_ids(root))
+    parsed: list[dict[str, Any]] = []
+    for idx, row in enumerate(rows, 1):
+        ibad: list[str] = []
+        if not isinstance(row, dict):
+            bad.append(f"第 {idx} 条格式不对")
+            continue
+        aid = str(row.get("编号") or "").strip()
+        if not aid or aid not in all_ids:
+            ibad.append(f"编号不在仓库中：{aid or '空'}")
+        raw_sl = row.get("soundLab")
+        cleaned_sl = None
+        if not raw_sl:
+            ibad.append("缺少 soundLab 字段")
+        else:
+            try:
+                cleaned_sl = pages._sound_lab(root, raw_sl, owner_id=aid if aid in all_ids else "")
+                if aid in all_ids:
+                    cur = pages.load(root, aid)
+                    pages.clean(root, {**(cur or {"v": 1, "id": aid}), "soundLab": cleaned_sl})
+            except LookError as e:
+                ibad.append(f"soundLab 校验失败：{e.message}")
+        parsed.append({"id": aid, "bad": ibad, "soundLab": cleaned_sl})
+        if ibad:
+            bad.append(f"{aid or f'第{idx}条'}：{'；'.join(ibad)}")
+
+    return {"kind": "sound_lab", "task": tid, "ok": not bad, "bad": bad, "warn": warn, "items": parsed}
+
+
+def import_sound_lab(root: Path, folder: Path, *, task_id: str = "") -> list[dict[str, Any]]:
+    """幂等增量合并 soundLab 到 library/pages/<id>.json（保留既有字段，支持快照撤回）。"""
+    res = scan_sound_lab(root, folder, task_id=task_id)
+    if not res["ok"]:
+        raise LookError("NOT_READY", f"声音试听台校验未通过：{'；'.join(res['bad'])}")
+    tid = res["task"] or "T09"
+    led = load_ledger(root)
+    results: list[dict[str, Any]] = []
+    for item in res["items"]:
+        aid, sl = item["id"], item["soundLab"]
+        key = f"{tid}/{aid}"
+        digest = _digest({"soundLab": sl})
+        if old := led["items"].get(key):
+            if old.get("digest") == digest:
+                results.append({"id": aid, "key": key, "done": True, "same": True, "why": "与已导入内容一致，已跳过"})
+                continue
+            results.append({"id": aid, "key": key, "done": False, "same": False, "why": "已导入过不同版本，请先 rollback"})
+            continue
+
+        rel = f"library/pages/{aid}.json"
+
+        def _do() -> None:
+            cur = pages.load(root, aid)
+            merged = {**(cur or {"v": 1, "id": aid}), "soundLab": sl}
+            cleaned = pages.clean(root, merged)
+            cleaned["by"] = (cur or {}).get("by") or "ft-intake"
+            cleaned["at"] = lib.now()
+            _atomic_write_text(Path(root) / rel, json.dumps(cleaned, ensure_ascii=False, indent=1) + "\n")
+
+        with lib.lock(root):
+            _, files = _track_write(root, tid, [rel], _do)
+            led["items"][key] = {"task": tid, "kind": "sound_lab", "id": aid, "digest": digest, "files": files, "at": lib.now()}
+            led["tasks"][tid] = {"state": "accepted", "kind": "sound_lab", "at": lib.now()}
+            _save_ledger(root, led)
+        results.append({"id": aid, "key": key, "done": True, "same": False, "why": ""})
+    return results
+
+
 # ---------------------------------------------------------------- 统一入口与 CLI
 
 def scan(root: Path, work: Path, target: str, *, kind: str = "", field_id: str = "") -> dict[str, Any]:
@@ -2934,6 +3027,8 @@ def scan(root: Path, work: Path, target: str, *, kind: str = "", field_id: str =
         return scan_template_meta(root, folder, task_id=task_hint)
     if k == "works":
         return scan_works(root, folder, task_id=task_hint)
+    if k == "sound_lab":
+        return scan_sound_lab(root, folder, task_id=task_hint)
     return scan_asset(root, folder, task_id=task_hint)
 
 
@@ -2965,6 +3060,8 @@ def accept(root: Path, work: Path, target: str, *, kind: str = "", field_id: str
         return import_template_meta(root, folder, task_id=task_hint)
     if k == "works":
         return import_works(root, folder, task_id=task_hint)
+    if k == "sound_lab":
+        return import_sound_lab(root, folder, task_id=task_hint)
     return import_asset(root, folder, task_id=task_hint)
 
 

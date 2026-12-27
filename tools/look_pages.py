@@ -368,6 +368,42 @@ def _clean_anchors(raw: Any, cid: str, pic_a: dict[str, Any], pic_b: dict[str, A
     return out
 
 
+def _sound_lab(root: Path, lab: Any, *, owner_id: str = "") -> dict[str, Any]:
+    """校验试听台配置（scenes / tracks / hits），供 pages.clean 与 ft 入库复用。"""
+    if not isinstance(lab, dict):
+        raise _bad("soundLab 须为对象")
+    scenes = [str(x).strip() for x in (lab.get("scenes") or [])]
+    if not scenes:
+        raise _bad("soundLab.scenes 至少需要 1 个画面引用")
+    if lost := [x for x in scenes if not MEDIA.fullmatch(x) or not _media(root, x)]:
+        raise _bad(f"配声音的画面不存在：{lost[0]}")
+    raw_tracks = lab.get("tracks") or []
+    if not isinstance(raw_tracks, list) or not raw_tracks:
+        raise _bad("soundLab.tracks 至少需要 1 条音轨")
+    tracks: list[dict[str, str]] = []
+    seen_ids: set[str] = set()
+    for t in raw_tracks:
+        if not isinstance(t, dict):
+            raise _bad("soundLab.tracks 每项须为对象")
+        tid = lib.get(root, t.get("id"))["id"]
+        if tid in seen_ids:
+            raise _bad(f"soundLab.tracks 音轨 ID 重复：{tid}")
+        seen_ids.add(tid)
+        tracks.append({"id": tid, "note": _str(t.get("note"), "声音说明", 40)})
+    if owner_id and owner_id not in seen_ids:
+        raise _bad(f"soundLab.tracks 必须包含本条音轨自身：{owner_id}")
+    out: dict[str, Any] = {"scenes": scenes, "tracks": tracks}
+    if lab.get("hits") is not None:
+        if not isinstance(lab.get("hits"), dict):
+            raise _bad("soundLab.hits 须为对象")
+        hits = {str(k): v for k, v in lab["hits"].items()}
+        if hits:
+            if set(hits) - set(scenes) or not all(_finite_nonneg(v) for v in hits.values()):
+                raise _bad("动作点要写在配声音的画面上，用非负秒数")
+            out["hits"] = hits
+    return out
+
+
 def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
     a = lib.get(root, raw.get("id"))
     if odd := set(raw) - FIELDS:
@@ -410,13 +446,7 @@ def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
     if rows:
         out["comparisons"] = rows
     if lab := raw.get("soundLab"):
-        out["soundLab"] = {"scenes": [str(x) for x in lab.get("scenes") or []], "tracks": [{"id": lib.get(root, t.get("id"))["id"], "note": _str(t.get("note"), "声音说明", 40)} for t in lab.get("tracks") or []]}
-        if lost := [x for x in out["soundLab"]["scenes"] if not MEDIA.fullmatch(x) or not _media(root, x)]:
-            raise _bad(f"配声音的画面不存在：{lost[0]}")
-        if hits := {k: v for k, v in (lab.get("hits") or {}).items()}:
-            if set(hits) - set(out["soundLab"]["scenes"]) or not all(isinstance(v, (int, float)) and v >= 0 for v in hits.values()):
-                raise _bad("动作点要写在配声音的画面上，用秒数")
-            out["soundLab"]["hits"] = hits
+        out["soundLab"] = _sound_lab(root, lab)
     if x := raw.get("camera"):
         if x.get("kind") not in CAMERAS:
             raise _bad(f"机位只认：{'、'.join(CAMERAS)}")

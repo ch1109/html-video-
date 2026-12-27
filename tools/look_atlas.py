@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import re
 import sys
 from collections import Counter
@@ -161,21 +162,73 @@ def rule(root: Path, wid: str, rev: int | None = None) -> dict[str, Any]:
 
 # ---------------------------------------------------------------- 找
 
+# 纯通用中文口语停用短语与虚词（不含任何领域名词或题库专词），用于大白话检索去噪
+_STOP_PHRASES = (
+    "看起来", "看上去", "感觉像", "好像", "那种", "这种", "那样", "这样",
+    "怎么", "如何", "什么", "哪些", "为什么", "能不能", "会不会", "可以", "能够",
+    "不要", "不是", "没有", "不会", "有点", "比较", "非常", "特别", "像是", "就是",
+    "还是", "或者", "以及", "因为", "所以", "而且", "但是", "如果", "时候", "东西",
+    "地方", "才能", "让人", "愿意", "往下", "一直", "慢慢", "突然",
+    "一些", "一个", "一种", "一条", "一片", "一段", "一起", "一边", "整条", "整段",
+    "看见", "看到", "听到", "觉得", "显得", "变得", "用来", "做成", "想找",
+)
+_STOP_CHARS = set("的得地了着过呢吧啊呀嘛哦嗯么这那哪什谁怎很挺极太较更只就也还又才都把被让给从到向和与或及而并是上一在能会要我你他她它")
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+_PUNCT_RE = re.compile(r"[\s,，、。；：:！？!?（）()「」『』“”\"'·—…-]+")
+
+
+def _strip_stop(s: str) -> str:
+    """去掉通用口语功能短语、标点与语法虚词，保留连续实义字。"""
+    t = s
+    for ph in _STOP_PHRASES:
+        t = t.replace(ph, " ")
+    return "".join(ch for ch in _PUNCT_RE.sub("", t) if ch not in _STOP_CHARS)
+
+
 def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str, Any]]:
-    """按名称、英文名、别名、大白话说法、说明和特征找。别名指到本名，移走的不列。"""
+    """按名称、英文名、别名、大白话说法、说明和特征找。别名指到本名，移走的不列。
+
+    在精确词/别名/大白话匹配基础上，叠加纯通用中文口语停用词清洗、
+    去噪后的连续双字（q_core）匹配及基于当前候选词条集动态计算的字符 IDF 加权。
+    """
     from tools import look_recommend as rec
-    q = rec.norm(rec.NEGATION.sub(" ", str(q or "")).strip())
-    every, best = terms(root), {}
-    if not q:
+    q_norm = rec.norm(rec.NEGATION.sub(" ", str(q or "")).strip())
+    if not q_norm:
+        return []
+    every = terms(root)
+    pool = [t for t in every.values() if not field or t["field"] == field]
+    if not pool:
         return []
     pairs = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}  # noqa: E731
-    words = [w for w in re.split(r"[\s,，、。；]+", q) if w]
-    for t in every.values():
-        if field and t["field"] != field:
-            continue
+    words = [w for w in re.split(r"[\s,，、。；?!？！]+", q_norm) if w]
+
+    # 预处理候选词条并按当前词条集动态计算字符 DF/IDF（与具体领域无关）
+    df: Counter[str] = Counter()
+    prepared = []
+    for t in pool:
         names = [rec.norm(x) for x in (t["name"], t.get("en") or "", *(t.get("aliases") or [])) if x]
         plains = [rec.norm(x) for x in (t.get("plain") or []) if x]
-        body = rec.norm(" ".join([t.get("say") or "", *(t.get("signs") or []), *(t.get("plain") or []), t.get("from") or ""]))
+        raw_body = " ".join([t["name"], *(t.get("aliases") or []), t.get("say") or "", *(t.get("signs") or []), *(t.get("plain") or []), t.get("from") or ""])
+        body = rec.norm(raw_body)
+        body_clean = _PUNCT_RE.sub("", body)
+        body_core = _strip_stop(body)
+        cjk_set = set(_CJK_RE.findall(body_clean))
+        df.update(cjk_set)
+        prepared.append((t, names, plains, body, pairs(body_clean), pairs(body_core), cjk_set))
+
+    n_docs = len(pool)
+    idf_map = {c: math.log((n_docs + 1.0) / (cnt + 1.0)) + 1.0 for c, cnt in df.items()}
+    default_idf = math.log(n_docs + 1.0) + 1.0
+    idf = lambda c: idf_map.get(c, default_idf)  # noqa: E731
+
+    q_clean = _PUNCT_RE.sub("", q_norm)
+    q_core = _strip_stop(q_norm)
+    q_pairs = pairs(q_clean)
+    q_core_pairs = pairs(q_core)
+    q_core_cjk = set(_CJK_RE.findall(q_core))
+
+    best: dict[str, tuple[float, dict[str, Any], str]] = {}
+    for t, names, plains, body, b_pairs, bc_pairs, cjk_set in prepared:
         score = 0.0
         for w in words:
             score += (
@@ -187,9 +240,18 @@ def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str,
                 else 5 if len(w) > 1 and w in body
                 else 0
             )
-        if body:
-            score += 1.5 * len(pairs(q) & pairs(body))
-        if score < 4:
+        if b_pairs:
+            hit_bg = q_pairs & b_pairs
+            if hit_bg:
+                score += 1.5 * len(hit_bg) + 0.8 * sum((idf(bg[0]) + idf(bg[1])) * 0.5 for bg in hit_bg)
+            extra_bg = (q_core_pairs & bc_pairs) - hit_bg
+            if extra_bg:
+                score += 1.0 * sum((idf(bg[0]) + idf(bg[1])) * 0.5 for bg in extra_bg)
+        if q_core_cjk:
+            hit_cjk = q_core_cjk & cjk_set
+            if hit_cjk:
+                score += 0.4 * sum(idf(c) for c in hit_cjk)
+        if score < 2.5:
             continue
         to = every.get(t.get("to") or "") if t["state"] == "alias" else t
         if to and to["state"] in LIVE and score > best.get(to["id"], (0,))[0]:
