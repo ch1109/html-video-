@@ -1,6 +1,49 @@
 {
  "v": 1,
  "id": "S065",
+ "definition": "在干净浅底上将两到三种简洁平涂图表（如圆环占比、柱状对比、人形计数）按基线对齐横向并列，从左到右依次与数值同步生长，全画仅用一处高对比强调色突出核心结论。",
+ "fitLimit": "不适合展示未经核实的杜撰数据，也不适合把超过三组以上的复杂多维分析硬塞进同一屏，因为图表过于拥挤会让观众无法在短时间内抓住白话结论。",
+ "whyItWorks": "把同一项数据依次表达为“百分比占比—横向高低对比—具体人数换算”，认知门槛逐级降低越来越容易想象；按顺序分批长出且只给结论处一抹强调色，观众一次只需消化一张图。",
+ "generalPromptZh": "清爽干净的扁平信息图布局，背景为浅柔和【浅色底色】（推荐浅灰绿或浅灰白）。画布内按统一基线与均匀间距横向并列两到三组平涂圆角图表，呈现【数据对比主题】：左侧为圆环进度占比图配居中粗体数值，中间为整齐基线对齐的柱状比较图，右侧为规则阵列排布的计数图标阵列（如人形或物体简图）。全图使用【沉稳主色】与低饱和辅助色，仅在最关键的数据项与结论处使用唯一一处【高对比强调色】，并附一句简洁白话结论与数据来源标记。不要三维倾斜饼图、不要每根柱子涂不同彩虹色、不要杂乱装饰阴影。",
+ "generalMotionZh": "以 4.0 秒数据生长为例：0.2–1.3 秒左侧圆环从正上方顺时针平滑填充至目标比例，居中大数字同步滚升；0.7–1.8 秒中间柱状图从统一水平基线依次向上长高，每根延迟约 0.15 秒并带轻微过冲回稳，强调色柱体格外醒目；1.2–2.3 秒右侧计数小图标每隔约 0.06 秒逐个放大弹出；2.0–2.6 秒白话结论淡入；2.6–3.5 秒静止供观众读清；3.5–4.0 秒统一轻快收回。",
+ "generalPromptEn": "Clean flat infographic layout set against a soft pale [LIGHT_BACKGROUND_COLOR] (such as muted pale sage or off-white). Arrange two to three minimalist rounded-corner chart groups horizontally along a shared baseline with even spacing to visualize [DATA_STORY_TOPIC]: a donut proportion ring with a bold central figure on the left, a baseline-aligned vertical bar chart in the middle, and a neat grid of pictogram icons on the right. Use a cohesive [PRIMARY_CHART_COLOR] plus muted supporting tint, reserving a single [ACCENT_HIGHLIGHT_COLOR] exclusively for the focal value and key takeaway. Include a short plain-language conclusion and data-source label. No 3D tilted pie charts, no rainbow-colored bars, and no noisy decorative shadows.",
+ "fitTasks": [
+  "调研报告摘要、年度盘点与数据解读",
+  "公益倡导、健康科普与消费习惯统计",
+  "商业路演与产品发布会的关键证据页",
+  "新闻讲解视频中把枯燥数字转白话"
+ ],
+ "howToMake": [
+  "铺设清爽低干扰浅底（如 #F4F7F5），左上角清楚标注“示例数据”或真实数据来源，保持公信力。",
+  "最多挑选 3 种互补图表横向对齐摆放（如占比圆环 + 对比柱图 + 计数人形阵），锁定同一水平基线与均匀间距。",
+  "严格执行配色纪律：1 个沉稳主色（墨绿 #1D5C50）+ 1 个柔和辅助色（浅绿 #8CC9BA）+ 唯一 1 处强调色（橙 #FF8A4C）。",
+  "确保每一根柱高、弧长和图标个数都严格与所写数字精确对应，并在一侧给出简短白话结论。",
+  "排动画时从左到右错开启动，图形长度变化与数字滚动严格同步，全部就位后至少停住 1–1.5 秒供阅读。"
+ ],
+ "commonPitfalls": [
+  "大数字提前蹦出来而圆环和柱子慢吞吞才开始长，数字与图形完全对不上；改法是绑定同一进度曲线同步驱动。",
+  "为了看着“丰富”把每根柱子涂成红橙黄绿蓝彩虹色，重点瞬间丢失；改法是全部压回辅助色，只留 1 处强调色。",
+  "使用夸张倾斜的三维饼图或透视柱图，视觉面积严重误导数据比例；改法是坚持正视平面平涂图形。",
+  "人形计数图标亮起的个数和结论文字不一致，直接损伤可信度；改法是按真实分子分母严格校验。"
+ ],
+ "coreTraits": [
+  {
+   "label": "三种图表并列",
+   "text": "常见为圆环占比、柱状对比与计数图标三组横排，基线和间距严格对齐。"
+  },
+  {
+   "label": "数形长度同步",
+   "text": "数字滚动与弧长、柱高精确绑定，动画同时起步并同步到达终值。"
+  },
+  {
+   "label": "单一强调色焦点",
+   "text": "辅助数据保持统一素色，仅给最关键的一根柱或核心结论上对比色。"
+  },
+  {
+   "label": "自带白话与来源",
+   "text": "除纯数字外明确附带一句直白结论，并如实标注真实来源或示例字样。"
+  }
+ ],
  "layoutCompare": {
   "content": {
    "eyebrow": "数据解读 · 流程梳理",
@@ -91,5 +134,6 @@
   ]
  },
  "by": "ft-intake",
- "at": "2026-12-27T11:55:13"
+ "at": "2026-12-27T11:55:13",
+ "sourceKey": "P-2a/S065"
 }

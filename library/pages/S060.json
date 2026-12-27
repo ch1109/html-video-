@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S060",
+ "definition": "暖木桌面上摊开一本带硬皮封面的实体立体书，随着右页翻向左页，由厚卡纸剪成的至少三层场景从书页中缝与折线处依次绕底边立起，纸片有明确厚度与暖色投影。",
+ "fitLimit": "不适合严肃的数据报表分析或节奏极快的促销闪剪，因为翻页展开和纸片逐层立起需要留出至少 2 秒的动作铺垫与安静的桌面俯视空间。",
+ "whyItWorks": "“翻开一本书”是人人熟悉的开始信号，紧接着立体纸片从书页中折立起来，自带“故事从书里走出来”的仪式感；前上方俯视角度下，前后三到五层卡纸的距离差与厚度阴影非常清楚。",
+ "generalPromptZh": "温暖木质桌面上摊开一本厚重的硬皮立体书，采用前上方约 30 度俯视固定视角，受柔和的【环境光线色调】照亮。米白厚实书页从【硬皮封面色】中摊开，沿中缝折线与页底依次垂直立起前后至少三层厚卡纸剪切场景，层次依次表现【前中后景立体纸艺元素】（如前景人物小件、中景建筑树木、后景群山流云）。每片卡纸均采用简明纯色轮廓、边缘清晰可见纸板断面厚度，并在书页和相邻纸层上投下真实的暖色柔影。不要悬浮空中无连接、不要毫无厚度的纸片、不要杂乱现代桌面物品。",
+ "generalMotionZh": "以 4.0 秒翻页弹出为例：0.0–0.3 秒一本摊开的空白硬皮书静置暖木桌面；0.3–1.3 秒右页绕书脊中缝缓入缓出地向左翻过 180 度；0.8–2.2 秒翻页过半后，远山、近景、建筑与树木等 3–5 片卡纸按前后顺序每隔约 0.12 秒绕底边旋转 90 度立起，到位时带轻微弹性过冲再回稳；2.2–3.3 秒安静停住展示纵深层次；3.3–4.0 秒纸片倒下、书页轻快翻回。",
+ "generalPromptEn": "An open thick hardcover pop-up book resting on a warm wooden tabletop, viewed from a fixed elevated front angle of about 30 degrees under gentle [AMBIENT_LIGHTING_TONE]. Creamy thick pages spread open inside a [HARDCOVER_COLOR] binding, with at least three layered thick-cardstock cutouts rising vertically from the spine fold and page base to form [LAYERED_POPUP_SCENE] across foreground, midground, and background planes. Give every paper layer clean simplified silhouettes, visible cut-edge thickness, and soft warm cast shadows across adjacent layers and the page. No floating unattached parts, no razor-thin zero-thickness planes, and no cluttered modern desk objects.",
+ "fitTasks": [
+  "童话故事、绘本宣传与儿童品牌开篇",
+  "旅行游记、历史章节与节日贺卡动画",
+  "文创礼品、地产沙盘与园区导览开场",
+  "视频长片的章节切换与故事引子"
+ ],
+ "howToMake": [
+  "搭建暖木桌面（如 #B98354）与前上方约 30 度固定俯视机位，居中摆好摊开的深红褐硬皮书（#7A3B2E）和米白厚页（#FDF6E6）。",
+  "按远山、近景坡地、建筑/主体、前景小件拆出 3–5 层独立纸片，每片保持简明单色轮廓与厚卡纸断面厚度。",
+  "让每层纸片底边严格贴合书脊或页内折痕线，绝不悬空；开启暖色柔光为各层投出彼此交叠的浅影。",
+  "排动画时先让右页独自翻过一半，再触发各层纸片每隔 0.1–0.15 秒错开绕底边立起 90 度，末尾加轻微过冲弹性。",
+  "全部立定后停留 1.2–2.0 秒，让观众清楚看清前中后层叠空间。"
+ ],
+ "commonPitfalls": [
+  "跳过翻页动作让整个场景直接淡入或从天上掉下来，丢失立体书灵魂；改法是先翻页再让纸片绕底边折立。",
+  "所有纸片薄如像素且边缘无厚度、无层间投影，像平面贴画；改法是加出卡纸断面厚度与暖色投影。",
+  "翻页和所有纸片同一瞬间挤成一团弹起，过程混乱难辨；改法是翻页过半后再按由远及近错开立起。",
+  "书页周围堆满台灯、水杯和杂物分散视线；改法是保持四周暖木桌面干净留白。"
+ ],
+ "coreTraits": [
+  {
+   "label": "实体书翻页开场",
+   "text": "可见厚重硬皮封面、米白书页与书脊中缝，由真实的翻页动作触发场景。"
+  },
+  {
+   "label": "三层以上折立",
+   "text": "至少拆出前、中、后三层独立卡纸，每片严格绕页底折线垂直立起。"
+  },
+  {
+   "label": "可见卡纸厚度",
+   "text": "纸片边沿带有清晰的断面厚度与折痕感，并非零厚度的数码平面。"
+  },
+  {
+   "label": "暖木桌面柔影",
+   "text": "在暖木色俯视背景与柔光下，各层纸片在书页间彼此投出柔和阴影。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S060"
+}

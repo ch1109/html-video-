@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S058",
+ "definition": "将简洁的短字母、数字或图标挤出为等粗圆管截面与半球端头的饱满充气造型，覆盖清漆高光亮膜，在同色系糖果底上带长条白色反光并轻缓漂浮摆动。",
+ "fitLimit": "不适合排版长标题句子或严肃商务汇报场景，因为粗胀的圆管充气笔画一旦超过五六个字符就会拥挤难认，且糖果亮膜氛围过于轻快俏皮。",
+ "whyItWorks": "饱满圆润的等粗截面加上连续弯折的长条白光反射，让大脑瞬间把图形识别成“充满气的轻薄膜”；糖果色与同色系底色统一和谐，错拍漂浮进一步放大了轻盈飘逸的欢乐感。",
+ "generalPromptZh": "糖果色同色系渐变背景上的充气气球 3D 主视觉，背景为柔和的【糖果色背景渐变】（如浅粉到蜜桃粉）。画面中央悬浮着由【简洁短字符或圆润几何图标】挤出而成的饱满充气造型，所有笔画等粗鼓胀、端头浑圆无棱角，采用【糖果亮色组合】（如洋红、明黄、天蓝）并包裹光滑清漆亮膜，表面清晰映出柔和连贯的长条白色环境高光，间隙处点缀数枚浅色小圆气球衬托。不要哑光泥土表面、不要尖锐直角转折、不要杂乱花哨的图案背景。",
+ "generalMotionZh": "以 4.0 秒无停顿漂浮循环为例：0.0–2.0 秒各充气主体按彼此错开约六分之一周期的相位差，依次轻缓上浮约画面高 3% 并做最大约 20 度的小角度三轴摆动，表面长条高光随之滑移；空隙中的小圆气球同步缓慢浮动；2.0–4.0 秒各主体依次回落并转回起始姿态，顺畅接回下一轮。",
+ "generalPromptEn": "Playful inflated balloon 3D visual set against a smooth monochrome-family pastel backdrop with a [CANDY_BACKGROUND_GRADIENT]. Floating centered in the frame are plump, air-filled shapes forming [SHORT_CHARACTERS_OR_ICON], built from uniform tubular strokes with fully rounded hemispherical ends and zero sharp corners. Coat them in glossy high-clearcoat vinyl film using a [CANDY_COLOR_PALETTE] (such as hot pink, bright yellow, and sky blue) that reflects crisp, elongated soft white studio highlights. Tuck a few smaller matte-pastel round balloons around the gaps. No dry matte clay surfaces, no sharp square edges, and no busy patterned backgrounds.",
+ "fitTasks": [
+  "促销活动、大促倒数与派对海报动画",
+  "生日周年、甜品饮料与潮玩开场",
+  "短口号字母或数字的醒目片头循环",
+  "轻松欢快的社交媒体主题标题卡"
+ ],
+ "howToMake": [
+  "把待表现的字符控制在 2–5 个或改用简单轮廓图标，用等粗圆管沿曲线挤出并在端头封成饱满半球。",
+  "材质把粗糙度压低（约 8%）、加满清漆涂层，配置白到浅粉的简洁环境反射，打出标志性的长条白高光。",
+  "底色选同色系糖果渐变（如浅粉 #FFD1E3 到 #FF9FC4），主气球用洋红、明黄、天蓝等跳跃亮色，空隙补 3–4 个浅色小圆球。",
+  "绝对保持背景干净简洁，不要贴满碎纸片或重纹样去抢高光反光。",
+  "做动画时给每个字母分配不同相位差（错开约 1/6 周期），各自轻飘并小角度三轴摇摆，不要整齐划一地晃。"
+ ],
+ "commonPitfalls": [
+  "把材质做成哑光粗糙，瞬间从充气膜塌成黏土橡皮泥；改法是拉低粗糙度并开启清漆亮面高光。",
+  "文字笔画保留了硬直角切边，看不出充气鼓胀感；改法是全改成等粗圆管配半球圆端头。",
+  "所有气球同一时刻完全同步地上下摆动，像粘在铁棍上；改法是错开每个元素的运动相位。",
+  "往里塞进七八个字甚至一整句口号，圆管笔画彼此挤压成一团；改法是精简到 2–5 个短字符。"
+ ],
+ "coreTraits": [
+  {
+   "label": "圆管鼓胀端圆",
+   "text": "笔画等粗饱满且两端呈圆润半球收口，转折处充满张力无直角。"
+  },
+  {
+   "label": "亮膜长条高光",
+   "text": "清漆高光材质在曲面映出清楚的长条柔和白光，凸显薄而有弹性的充气膜。"
+  },
+  {
+   "label": "糖果色系搭配",
+   "text": "干净同色系柔渐变底衬托洋红、明黄、天蓝等明快糖果色主体。"
+  },
+  {
+   "label": "错拍轻缓漂浮",
+   "text": "各元素以不同节奏微幅升降与三轴摆动，营造失重轻盈感。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S058"
+}

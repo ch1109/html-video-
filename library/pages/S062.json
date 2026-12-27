@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "id": "S062",
+ "definition": "在粉、米、浅蓝柔和渐变的薄雾失重空间里，将门框、阶梯、钟表等日常熟悉物件摆在违背重力的不可能位置，全物呈哑光石膏质感配柔和浅影，常设有一处遥不可及的远方目标。",
+ "fitLimit": "不适合严谨的操作步骤讲解或需要写实可信生活环境的带货产品片，因为违背重力的错位空间和失重物件会让观众质疑信息的现实可信度。",
+ "whyItWorks": "熟悉的门和楼梯让人立刻认得出来，把它们放进失重粉蓝薄雾里又打破日常物理常识，“既熟悉又不合理”触发强烈好奇；始终抵达不了的远门或无尽阶梯则唤起安静绵长的追寻感。",
+ "generalPromptZh": "超现实梦境 3D 场景，空间笼罩在【柔和粉蓝薄雾渐变】（如浅粉、奶米、淡蓝）之中，远处自然消融在薄雾里。画面将熟悉的日常元素置入违背重力的不可能位置：核心视觉引导是一座【核心超现实建筑隐喻】（如通向高空的无尽弯曲阶梯或矗立在沙丘上的孤门），周围安静失重地漂浮着少量【失重几何或日常物件】。全部物体均呈细腻哑光石膏质感，光线绵软均匀，投影极淡柔和。不要塞满过密杂物、不要刺眼高饱和配色、不要方向互相矛盾的乱影。",
+ "generalMotionZh": "以 4.0 秒无尽循环为例：0.0–2.0 秒固定机位不动，核心无尽阶梯或引导路径匀速向前滑动一格，给人持续向上却永远到不了尽头的梦感；分布四角的圆环、球体或几何小件按各自不同周期极缓慢自转并做约画面高 5% 的正弦升降；2.0–4.0 秒继续滑动一格并平稳衔接回起始画面。",
+ "generalPromptEn": "Surreal dreamscape 3D scene set inside an airy, misty pastel atmosphere with a [SOFT_PASTEL_HAZE_GRADIENT] (pale blush pink, warm cream, and soft sky blue) dissolving distant edges into haze. Place familiar everyday forms in impossible gravity-defying positions: anchor the frame with a [CORE_SURREAL_METAPHOR] (such as an endless curving staircase leading skyward or a solitary doorway standing in open dunes), surrounded by a sparse scattering of weightless [FLOATING_OBJECTS]. Finish every surface in velvety matte plaster with diffuse gentle lighting and faint soft shadows. No overcrowded toy-box clutter, no harsh neon oversaturation, and no conflicting shadow directions.",
+ "fitTasks": [
+  "心理、记忆、梦境与哲思类概念短片",
+  "音乐 MV、独立动画与艺术展览背景",
+  "香氛、艺术家居与小众美学品牌片",
+  "表达内心独白或抽象追寻的过渡镜头"
+ ],
+ "howToMake": [
+  "先铺设柔和粉米蓝竖向天空渐变（#F7B7C8、#FFE2C4、#A9D4E6），叠一层浅粉雾（#F6D3CD）让地平线远景自然融化。",
+  "全场景只选 1 个核心空间隐喻（如通向远门的弯曲白阶梯）外加 3–4 个简明几何体或日常小物件，留足大面积空旷。",
+  "统一赋予所有物体细腻哑光石膏材质，去掉刺眼反光；严格锁死同一主光方向以防梦境显假。",
+  "采用“主体近、目标远”的强透视引导构图，让观众一眼顺着线条望向那个永远到不了的门或光口。",
+  "动画将阶梯做成匀速无限递补循环，漂浮物件按不同周期缓慢自转与小幅起伏，不要过快乱飘。"
+ ],
+ "commonPitfalls": [
+  "漂浮的小物件塞了二三十个挤满画布，瞬间变成杂乱玩具店；改法是精简到 1 个核心隐喻加 3–4 件失重物。",
+  "每个悬浮物体的光影方向各不一致，空间拼贴感极重；改法是统一全局柔和光源与雾色衰减。",
+  "色彩饱和度拉得过高且飘浮速度太快，失去绵长安静的梦感；改法是压回低饱和粉米蓝并放慢至 4 秒慢循环。",
+  "缺乏明确视觉焦点或远方目标，画面变成随机几何体漂浮壁纸；改法是加入一条引导视线望向远方的门或路。"
+ ],
+ "coreTraits": [
+  {
+   "label": "熟悉物错位失重",
+   "text": "门、楼梯、钟表等日常物件违背重力地悬浮或独自矗立在空旷处。"
+  },
+  {
+   "label": "粉米蓝柔雾调",
+   "text": "浅粉、米白与淡蓝低饱和渐变，远景自然溶入轻柔薄雾无硬边界。"
+  },
+  {
+   "label": "哑光石膏质感",
+   "text": "物体表面干爽细腻无刺眼高光，配方向统一的极柔浅阴影。"
+  },
+  {
+   "label": "留空与远方目标",
+   "text": "物件极少而空间开阔，常通过阶梯或门框指向一个遥远难及的焦点。"
+  }
+ ],
+ "by": "p2a-writer-2",
+ "at": "2026-12-27T11:46:00",
+ "sourceKey": "P-2a/S062"
+}
