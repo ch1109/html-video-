@@ -79,15 +79,27 @@ def test_d7_general_prompt_en_supported_for_craft_and_missing_en_spec():
     assert "Isometric Miniature" in s056 and "## Must hold" in s056 and "## Avoid" in s056
 
 
-def test_d7_en_whole_missing_spec_raises_prompt_not_ready():
-    # S037 已于 P-2a（528baacb）补齐 generalPromptEn，动态挑选仍缺英文提示词的风格条目继续验证拦截规则
-    all_pages = pages.load_all(REPO)
-    missing_id = next(
-        aid for aid, a in sorted(lib.load_all(REPO).items())
-        if aid.startswith("S") and not (a.get("spec") or {}).get("en") and not (all_pages.get(aid) or {}).get("generalPromptEn")
-    )
+def test_d7_en_whole_missing_spec_raises_prompt_not_ready(monkeypatch):
+    # 基于隔离夹具移除目标条目的 spec.en 与 generalPromptEn，确保全库 100% 补齐英文提示词后依然稳固验证 409 拦截规则
+    orig_subject = prompts.subject
+    orig_load = pages.load
+
+    def _subject_no_en(r, aid, revision=None):
+        s = dict(orig_subject(r, aid, revision))
+        if aid == "S037":
+            s["spec"] = {k: v for k, v in (s.get("spec") or {}).items() if k != "en"}
+        return s
+
+    def _page_no_en(r, aid):
+        p = dict(orig_load(r, aid) or {})
+        if aid == "S037":
+            p.pop("generalPromptEn", None)
+        return p
+
+    monkeypatch.setattr(prompts, "subject", _subject_no_en)
+    monkeypatch.setattr(pages, "load", _page_no_en)
     with pytest.raises(lib.LookError) as exc:
-        prompts.desk(REPO, {"id": missing_id, "lang": "en", "whole": True})
+        prompts.desk(REPO, {"id": "S037", "lang": "en", "whole": True})
     assert exc.value.code == "PROMPT_NOT_READY"
     assert exc.value.status == 409
     assert exc.value.message == "这一条还没有英文提示词，请切回中文"
