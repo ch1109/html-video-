@@ -389,6 +389,21 @@
       "state": "accepted",
       "kind": "research",
       "at": "2026-12-27T01:42:34"
+    },
+    "F16-2": {
+      "state": "accepted",
+      "kind": "terms",
+      "at": "2026-12-27T01:53:54"
+    },
+    "F16-3": {
+      "state": "accepted",
+      "kind": "classify",
+      "at": "2026-12-27T02:00:42"
+    },
+    "F16-5": {
+      "state": "accepted",
+      "kind": "blind",
+      "at": "2026-12-27T02:04:24"
     }
   },
   "items": {
@@ -3802,6 +3817,48 @@
         }
       ],
       "at": "2026-12-27T01:42:34"
+    },
+    "F16-2/16": {
+      "task": "F16-2",
+      "kind": "terms",
+      "field": "16",
+      "digest": "3485934651a6f195021e8c042ca68ff73be7d9d0d7322d65ba75b8b507c243f1",
+      "files": [
+        {
+          "path": "library/atlas/16.json",
+          "sha": "2c5c958f2d7bdbe420a1451756105704f3c3ede46ccb30cd5afd352586889550",
+          "before": "library/production/rolled-back/ft-F16-2-20261227015354/library/atlas/16.json"
+        }
+      ],
+      "at": "2026-12-27T01:53:54"
+    },
+    "F16-3/16": {
+      "task": "F16-3",
+      "kind": "classify",
+      "field": "16",
+      "digest": "2519b05398720713dc846865f16adc0ae1825d942e26c5f41f2689c2e8fa9f56",
+      "files": [
+        {
+          "path": "library/atlas/classify-16.json",
+          "sha": "7d917e6790894b279f2a8c336573ee56b0afc8c6b6f7dcefce38fdfed3d17400",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T02:00:42"
+    },
+    "F16-5/16": {
+      "task": "F16-5",
+      "kind": "blind",
+      "field": "16",
+      "digest": "973c3a2ddef76b27abc5ec807a64aefa0795fa0cb2a56dde152b11ee2a273b4d",
+      "files": [
+        {
+          "path": "library/atlas/blind-16.json",
+          "sha": "be2347aa7ee4567144ae695dccebe4ff2a6a5e56b3c36e09ad8259be5bd1bc47",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T02:04:24"
     }
   }
 }
