@@ -1,0 +1,14 @@
+{
+  "id": "E113",
+  "kind": "effect",
+  "revision": 4,
+  "base": 3,
+  "at": "2026-12-27T08:40:00",
+  "by": "agent",
+  "basis": "ai",
+  "note": "S2-migrate 跨库迁移：M03/创意 → D04/片头（倒计时与片名部件，归视频包装/片头）",
+  "patch": {
+    "lib": "D04",
+    "sub": "片头"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "N139",
+  "kind": "craft",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-27T08:40:00",
+  "by": "agent",
+  "basis": "ai",
+  "note": "S2-migrate 跨库迁移：M02/空间 → M03/空间（纵深穿过一扇扇门换景，归转场效果/空间）",
+  "patch": {
+    "lib": "M03",
+    "sub": "空间"
+  }
+}

@@ -98,12 +98,14 @@ def test_real_clips_lead_the_page_and_nothing_loads_early(root):
     assert p["slots"]["have"]["film"] == 1 and p["slots"]["state"]["watch"] == "part"
 
 
-def test_sound_gain_comes_from_measured_loudness():
+def test_sound_gain_comes_from_measured_loudness(root):
     lab = pages.build(REPO, "N008")["soundLab"]
     loud = {t["id"]: (t["lufs"], t["gain"]) for t in lab["tracks"]}
     heard = [lu + 20 * __import__("math").log10(g) for lu, g in loud.values()]
     assert max(heard) - min(heard) < 0.1 and max(g for _, g in loud.values()) == 1
-    assert pages.build(REPO, "N153")["soundLab"]["scenes"] == []  # 没人指定就不借画面
+    # T09-1 满血补齐全部 18 条声音 soundLab 后，在隔离副本移除 N153 页面以继续验证“没人指定就不借画面”
+    pages.remove(root, "N153")
+    assert pages.build(root, "N153")["soundLab"]["scenes"] == []  # 没人指定就不借画面
 
 
 # ---------------------------------------------------------------- 缺口

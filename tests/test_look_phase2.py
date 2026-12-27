@@ -67,8 +67,9 @@ def test_ledger_performance_and_t02_grading():
     assert t02 and all("layoutCompare" in r for r in t02)
     assert sum(1 for r in t02 if r["layoutCompare"]) >= 1
     assert any(r["id"] == "S002" and r["layoutCompare"] is True for r in t02)
+    # S2-migrate 按 classify-09 裁决迁出 M03 非转场条目后，T04 满血收敛至 60 条
     t04_full = sum(1 for r in rows if r["type"] == "T04" and r["state"] == "full")
-    assert t04_full >= 62
+    assert t04_full >= 60
 
 
 def test_similar_cache_returns_identical_copy_and_respects_count():
