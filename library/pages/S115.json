@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B2/S115"
+  "sourceKey": "Outsource-W2A/W2A-B2/S115",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "预设短标题，最多 16 字（已登记槽位，当前演示脚本暂未绑定读取，改动暂不影响实时画布）。",
+        "example": "生长之树"
+      }
+    ],
+    "locked": [
+      "暖米纸感渐变底（#FAF4EE→#EFE3D6）配椭圆土坡，地面线与主干高随 wide 自适应",
+      "确定性 6 层递归二叉分形树（maxDepth=6），按 depth*0.52s 错峰伸展并逐级变细变浅",
+      "自 3.55s 起枝头弹性绽放三色五瓣粉花，整体叠加轻柔微风摇曳"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 渲染，依赖 AVSLook.ease/seg/clamp，零外链资源",
+      "纯矢量分形枝干与花瓣绘制，无外部字体依赖"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅自适应枝高，时长固定 7 秒；适合成长累计与温润品牌寓意，不适合极速瞬时爆发或冷峻赛博电竞风格。"
+  }
 }
