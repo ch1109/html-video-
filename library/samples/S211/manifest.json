@@ -1,11 +1,11 @@
 {
   "id": "S211", "title": "液态印相", "kind": "style", "effect": false, "vendor": ["draw"], "duration": 8, "poster": 2.55,
   "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["WebGL"],
-  "note": "默认两张图由代码绘制，不是照片；换上自己的照片效果更好。两张图最好主体位置接近。",
+  "note": "默认两张图由代码绘制并导出（清晨与傍晚湖岸），不是照片；换上自己的照片效果更好。两张图最好主体位置接近。",
   "tests": [],
   "params": [
-    {"key": "imgA", "label": "第一张图", "type": "image", "default": ""},
-    {"key": "imgB", "label": "第二张图", "type": "image", "default": ""},
+    {"key": "from", "label": "前一张图", "type": "image", "role": "media", "file": "library/samples/S211/assets/from.jpg", "default": ""},
+    {"key": "to", "label": "后一张图", "type": "image", "role": "media", "file": "library/samples/S211/assets/to.jpg", "default": ""},
     {"key": "capA", "label": "第一张的文字", "type": "text", "max": 10, "role": "headline", "default": "清晨"},
     {"key": "capB", "label": "第二张的文字", "type": "text", "max": 10, "default": "傍晚"},
     {"key": "dir", "label": "水膜推进方向", "type": "choice", "options": {"right": "从左到右", "down": "从上到下", "out": "从中心向外"}, "default": "right"},

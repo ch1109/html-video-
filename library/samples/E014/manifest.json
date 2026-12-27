@@ -1,5 +1,9 @@
 {
-  "id": "E014", "title": "共享边界变形", "kind": "effect", "effect": true, "uses": ["E014"], "duration": 4, "poster": 1.65,
-  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["DOM"], "note": "中性底版，只演示动作本身。",
-  "params": [{"key": "title", "label": "标题", "type": "text", "max": 12, "role": "title", "default": "同一份文档"}]
+  "id": "E014", "title": "共享边界变形", "kind": "effect", "effect": true, "uses": ["E014"], "vendor": ["draw"], "duration": 4, "poster": 2.35,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["DOM", "Canvas 2D"], "note": "中性底版，只演示共享外壳在前后两段画面之间的连续变形动作。默认图片可替换预览。",
+  "params": [
+    {"key": "from", "label": "前一段画面", "type": "image", "role": "media", "file": "library/samples/E014-2/assets/artifact_clock.webp", "default": ""},
+    {"key": "to", "label": "后一段画面", "type": "image", "role": "media", "file": "library/samples/E014-2/assets/artifact_lamp.webp", "default": ""},
+    {"key": "title", "label": "标题", "type": "text", "max": 12, "role": "title", "default": "同一份文档"}
+  ]
 }
