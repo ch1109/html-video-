@@ -1,7 +1,8 @@
 /* S162 低多边形开放世界：采用低多边形切面建模与清晰三角阴影，以第三人称越肩跟拍视角穿行于明朗开阔的晴空山谷。 */
 AVSLook.sample("S162", {
   duration: 8,
-  create({ root, w, h }) {
+  create({ root, w, h, params = {} }) {
+    const headline = String(params.headline ?? "低多边形开放世界").trim();
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;";
@@ -68,6 +69,37 @@ AVSLook.sample("S162", {
         tri(px - 44 * u, py + 70 * u, px + 44 * u, py + 70 * u, px, py - 24 * u, "#DC2626");
         ctx.fillStyle = "#1E293B";
         ctx.beginPath(); ctx.arc(px, py - 44 * u, 24 * u, 0, Math.PI * 2); ctx.fill();
+
+        if (headline) {
+          const pad = Math.round(Math.min(w, h) * 0.045);
+          const maxTextW = w * 0.42;
+          const fontFamily = '"Noto Sans SC", "PingFang SC", sans-serif';
+          let fontSize = Math.round(Math.max(18, 28 * u));
+          const minFont = Math.round(Math.max(12, 16 * u));
+          ctx.save();
+          ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          while (fontSize > minFont && ctx.measureText(headline).width > maxTextW) {
+            fontSize -= 1;
+            ctx.font = `400 ${fontSize}px ${fontFamily}`;
+          }
+          const tw = Math.min(ctx.measureText(headline).width, maxTextW);
+          const padX = Math.round(18 * u), barW = Math.round(3.5 * u), gap = Math.round(10 * u);
+          const bh = Math.round(fontSize * 1.72), bw = Math.round(padX + barW + gap + tw + padX);
+          const bx = pad, by = pad, barH = Math.round(fontSize * 0.78);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.80)";
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh * 0.5); ctx.fill();
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.14)";
+          ctx.lineWidth = Math.max(1, 1.5 * u);
+          ctx.stroke();
+          ctx.fillStyle = "#15803D";
+          ctx.beginPath(); ctx.roundRect(bx + padX, by + (bh - barH) * 0.5, barW, barH, barW * 0.5); ctx.fill();
+          ctx.fillStyle = "#0F172A";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillText(headline, bx + padX + barW + gap, by + bh * 0.5 + 0.5 * u, maxTextW);
+          ctx.restore();
+        }
       },
     };
   },
