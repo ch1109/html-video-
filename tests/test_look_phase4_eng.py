@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 
 from tools import (
+    look_atlas as atlas,
+    look_jobs as jobs,
     look_resolve as look,
     look_t05_fx as t05fx,
     look_views as views,
@@ -203,3 +205,33 @@ def test_t05_fx_geometry_params_and_determinism(tmp_path: Path):
         t05fx.render_pair("e011_local_develop", src, tmp_path / "x_b.png", tmp_path / "x_a.png", rx=0.0)
     with pytest.raises(ValueError, match="几何中心"):
         t05fx.render_pair("e011_local_develop", src, tmp_path / "x_b.png", tmp_path / "x_a.png", cx=1.5)
+
+
+# ---------------------------------------------------------------- 8. look_jobs 跨域 own 词条（如 CB10 含 W0897）
+
+def test_look_jobs_picture_item_handles_cross_field_own_term(monkeypatch):
+    all_terms = atlas.terms(REPO)
+    assert all_terms["W0897"]["field"] == "05" and all_terms["W0897"]["state"] == "own"
+    f01_own = next(i for i, t in all_terms.items() if t.get("field") == "01" and t["state"] == "own" and t.get("signs"))
+    orig_combos = atlas.combos
+    fake_combo = {
+        "id": "CB99",
+        "name": "跨域组合回归测试",
+        "say": "测试领域 01 与领域 05 词条及 SEE 特征混合",
+        "parts": [f01_own, "W0897", "SEE-image-shape-ornate"],
+        "asset": "N001",
+        "role": "near",
+    }
+    monkeypatch.setattr(atlas, "combos", lambda r: [*orig_combos(r), fake_combo])
+
+    wants = jobs._picture_wants(REPO)
+    item = jobs._picture_item(REPO, {"combo": "CB99", "name": fake_combo["name"]})
+    assert item["combo"] == "CB99"
+    assert "阳极氧化磨砂金属" in item["files"][0]["prompt"]
+    assert all_terms[f01_own]["name"] in item["files"][0]["prompt"]
+    # 仅在 W0897 自身具备 signs 时才进入 wants
+    if all_terms["W0897"].get("signs"):
+        assert any(w.get("combo") == "CB99" for w in wants)
+    else:
+        assert not any(w.get("combo") == "CB99" for w in wants)
+
