@@ -1,6 +1,48 @@
 {
  "v": 1,
  "id": "S027",
+ "definition": "给画面蒙上一层褪色灰蓝与土橙的模拟磁带质感，边缘出现红左青右的横向色度重影，一条带雪花横向撕裂的噪声横带匀速自上而下扫过，角落标着发光等宽时间码。",
+ "fitLimit": "不适合需要清晰展示细节纹理的产品广告，也不适合会被误当作真实证据的严肃新闻报道；低画质色偏与时间码容易误导观众或掩盖产品卖点。",
+ "whyItWorks": "缺陷遵循老式磁头的物理规律，扫过的横带、扫描线和底边雪花碎线都指向同一台旧录像机；角落里平稳走动的时间码则暗示眼前是被人拍下保存的真实过往瞬间。",
+ "generalPromptZh": "模拟老式 VHS 家用录像带翻录质感，底层为【实拍或生活画面主体】，整体呈现【褪色色调范围】且清晰度偏低、细节略糊。全屏覆盖均匀细密的水平暗扫描线与明显模拟磁带颗粒，主体与垂直边缘出现轻微红右青左横向色度偏移重影。画面中设置一条高约画幅一成、呈现【噪声横带扫描强度】的横向雪花撕裂噪声带，并在画幅底边留出常驻白色碎线。左上或左下角叠加带微弱发光的白色等宽像素字体【角落播放标记与时间码】。不要高清锐利数码质感、不要无规律满屏乱闪、不要夸张到看不清主体的色散。",
+ "generalMotionZh": "以 4.0 秒周期扫描为例：0.0–1.4 秒水平噪声横带从画面顶边缘稳步下移扫过上方背景，带内像素条每秒刷新约 12 次小幅左右错移；1.4–2.8 秒噪声横带匀速掠过前景主体，让局部画面轻微横向撕开；2.8–4.0 秒横带向下移出底边常驻碎线处，角落时间码持续平稳走秒，底画面人物自然微动。",
+ "generalPromptEn": "Analog VHS home videotape transfer aesthetic applied to [FOOTAGE_MAIN_SUBJECT], graded in [FADED_TAPE_PALETTE] with softened low-resolution focus and slightly lifted grainy shadows. Overlay uniform fine horizontal dark scanlines, heavy magnetic tape grain, and subtle horizontal red-right cyan-left chromatic aberration fringing along vertical edges. Include a horizontal tracking noise band about ten percent frame height with [TRACKING_NOISE_BAND_LEVEL] across the frame, plus thin flickering white static lines anchored along the bottom edge. Display softly glowing white monospaced OSD characters in a corner for [CORNER_OSD_AND_TIMECODE]. No crisp modern digital sharpness, no chaotic full-screen strobing, and no extreme color separation hiding the subject.",
+ "fitTasks": [
+  "童年回忆、旧友重逢与家庭录像感段落",
+  "悬疑短片与都市传说中的录像证据插段",
+  "复古流行乐或独立乐队 MV 视觉包装",
+  "纪录片切换至历史过往时间线的转场画面"
+ ],
+ "howToMake": [
+  "先把底层画面饱和度压低并推向褪色灰蓝和土橙调，适当抬高暗部让纯黑微微发灰，并略微柔化边缘。",
+  "将红色通道向右偏移约 0.8%–0.9%、青色通道向左偏移约 0.8%，让人物和立柱边缘露出轻度重影。",
+  "叠加每隔 3 像素一条的暗色横向扫描线和明显动态颗粒，底边 5% 区域固定一条抖动的白色碎线。",
+  "做一条高度约 10% 的噪声横带，以 4 秒为周期从上往下匀速扫过，带内横向条纹小幅随机位移；角落加等宽白字时间码。"
+ ],
+ "commonPitfalls": [
+  "噪声横带每帧随机瞬移满屏跳，像信号崩了而不是磁头扫过。改为让横带沿垂直方向连续匀速从顶扫到底。",
+  "只加了两个字和时间码，底层画面却干净锐利得像手机直出。改为先做降锐、暗部抬灰和颗粒，再叠扫描线。",
+  "红青色差偏移拉得太大，人物五官完全分裂看不清。改为控制在画面宽度的 1% 以内。",
+  "时间码数字随意跳动或拼写错误，观众一眼出戏。改为按正常帧率顺序递增计数。"
+ ],
+ "coreTraits": [
+  {
+   "label": "红青横向错位",
+   "text": "人物轮廓、柱子与亮部边缘均出现红右青左的轻度水平色度重影。"
+  },
+  {
+   "label": "匀速噪声横带",
+   "text": "一条约一成画高的雪花撕裂横带缓慢从上向下扫过，底边常驻白色细碎线。"
+  },
+  {
+   "label": "扫描线与颗粒",
+   "text": "全画面覆盖均匀细密横扫描线与模拟磁带颗粒，黑场略微发灰，整体锐度偏低。"
+  },
+  {
+   "label": "等宽角标时间码",
+   "text": "角落排布带轻微发光的白色等宽播放标记与时间码，持续按秒走动。"
+  }
+ ],
  "gradeNotes": {
   "summary": "在保留人物与鼓组位置不变的前提下，叠加模拟磁带扫描线、色度横向微偏与颗粒，并略微抬高暗部反差。",
   "checks": [
@@ -24,6 +66,7 @@
    }
   ]
  },
+ "sourceKey": "P-2a/S027",
  "by": "ft-intake",
  "at": "2026-12-27T01:36:43"
 }

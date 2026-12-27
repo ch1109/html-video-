@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S035",
+ "definition": "墨绿黑板底上残留淡淡粉笔擦痕，颗粒断续的白色与黄蓝色粉笔依次画出示意图或曲线、核心公式与一句白话短解，最后用醒目的红色粉笔圈住关键结论。",
+ "fitLimit": "不适合要求小数点级精确读数的正式统计图，也不适合与教学无关的时尚轻奢内容，粉笔断续手绘感和黑板擦痕会弱化精致感与数值严谨度。",
+ "whyItWorks": "按照“先看形状图、再推公式、最后写一句大白话”的顺序一步步板书，让抽象概念落到直觉上；收尾那一笔红色粉笔圈注替观众划好了最该记住的重点。",
+ "generalPromptZh": "墨绿黑板粉笔板书教学画面，底色为深墨绿黑板（如 #23453A）并带淡淡白色粉笔擦痕椭圆与可选底部粉笔槽。所有线条与文字呈现粗糙颗粒感、略微不规则的断续粉笔边缘。画面左侧或主体区域用米白与浅黄粉笔绘出【示意图或曲线主题】；右侧上方用较大的米白手写粉笔体写出【核心公式或关键关系】，下方用浅蓝粉笔补一句【白话短解文字】；最关键的结论或局部【红圈标注的重点部位】用一圈略微随性的红色粉笔手绘圈出。不要平滑矢量光滑线、不要一次性堆满整块黑板、不要精确机印字体。",
+ "generalMotionZh": "按 4.0–6.0 秒逐步板书节奏呈现：0.1–1.4 秒先用白黄粉笔画出坐标轴、结构草图或走势曲线；1.4–2.4 秒在曲线旁从左到右写出较大的米白核心公式；2.4–3.0 秒下方用浅蓝粉笔写出简洁白话短解；3.0–3.5 秒用红色粉笔利落画出一个手绘圈圈住重点，伴一声长划粉笔音；随后停留 0.5–1.0 秒供阅读。",
+ "generalPromptEn": "Dark forest-green chalkboard educational diagram scene (#23453A) showing faint wiped chalk smudges and optional chalk tray along the bottom edge. Render every stroke and character with dusty grainy texture, uneven chalk density, and slightly irregular broken edges. Draw [CHALK_DIAGRAM_SUBJECT] on the left or main area using cream-white and soft yellow chalk; to the right write [KEY_FORMULA_OR_RELATION] in larger cream handwritten chalk above a brief plain explanation in light blue chalk reading [PLAIN_LANGUAGE_NOTE]. Highlight [RED_CIRCLED_FOCUS] with a single loose hand-drawn red chalk circle. No crisp smooth vector lines, no overcrowded wall of text, and no sterile computer-printed fonts.",
+ "fitTasks": [
+  "数学、物理、统计与经济学原理推导",
+  "科普视频中的结构流向与概念讲解",
+  "考题复盘与常见误区要点板书",
+  "线上课程的章节总结与公式记忆页"
+ ],
+ "howToMake": [
+  "背景铺深墨绿黑板色（#23453A），叠加几块 5% 不透明度白色椭圆擦痕模拟反复擦过的粉笔灰底。",
+  "严控四色分工：米白画主轴与公式，黄色画重点曲线或路径，浅蓝写白话短解，红色独占给最后的重点圈注。",
+  "排版采用左图右文结构：左侧放几何草图或变化曲线，右侧上大公式、下小白话，确保字号层次拉开。",
+  "所有线条做轻度手绘抖动和颗粒断续噪点处理；动画按“轴→曲线→公式→白话→红圈”的推导顺序逐步书写。"
+ ],
+ "commonPitfalls": [
+  "画出来的曲线走势和旁边的数学公式对不上号，专业内容瞬间失信。改为先核对真实函数形状再描粉笔质感。",
+  "直接用完全光滑的矢量笔刷配白色黑体字，看起来像绿底 PPT 而不是黑板。改为加粉笔颗粒蒙版与手写体。",
+  "还没开始讲就把整块黑板写得密不透风，观众完全不知道听哪一句。改为随讲解进度逐行板书。",
+  "下面的蓝字白话只是把公式念了一遍，没起到降低理解门槛的作用。改为写清物理意义或生活直觉变化。"
+ ],
+ "coreTraits": [
+  {
+   "label": "擦痕黑板粉质",
+   "text": "墨绿黑板带淡淡白色擦痕，所有线条与手写字均带粗糙颗粒与断续粉笔边。"
+  },
+  {
+   "label": "图公式白话序",
+   "text": "左图右文，依次呈现示意图或曲线、较大的米白公式与较小的浅蓝白话短解。"
+  },
+  {
+   "label": "四色清晰分工",
+   "text": "白写主干与公式，黄画曲线，蓝写解释，红色克制地留给最后一处重点。"
+  },
+  {
+   "label": "红笔手绘圈注",
+   "text": "在最核心的结论字句或关键节点外手绘一圈红色粉笔圈，收尾定住观看焦点。"
+  }
+ ],
+ "sourceKey": "P-2a/S035",
+ "by": "ft-intake",
+ "at": "2026-12-27T11:50:00"
+}

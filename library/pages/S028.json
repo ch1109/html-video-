@@ -1,6 +1,48 @@
 {
  "v": 1,
  "id": "S028",
+ "definition": "纯黑白略带暖调的银盐高反差画面配上重颗粒、四角深暗角与竖向细划痕，人物以约每秒 10–12 格的顿挫步态表演后，硬切至深黑底双线框衬线字幕卡交代台词。",
+ "fitLimit": "不适合展示依赖颜色区分的产品或包含大量数据的说明页，去掉色彩并把画面切分成无声动作与文字卡会大幅放慢信息传递效率。",
+ "whyItWorks": "没有声画同步对白，观众会主动顺着夸张动作先猜测剧情，再通过突然切出的字幕卡得到揭示和包袱；略显生硬的顿挫帧率与划痕闪动则强化了古早胶片的年代信服力。",
+ "generalPromptZh": "早期无声银盐胶片老电影风格，画面由两段硬切构成或以【黑白表演主体与场景】为主体，纯黑白灰略带微暖银盐色调，反差强烈且四角有显著深暗角。全画幅覆盖【旧胶片瑕疵强度】，包含明显粗颗粒、数条纵向半透明细白划痕、少量黑点灰尘与轻柔亮度闪动。配套深黑底字幕卡，四周绘有优雅的双层米白细矩形线框（外粗内细），正中排布常规衬线或楷体米白【字幕卡上的短句】。不要任何彩色或蓝青偏色、不要把现代无衬线字幕直接压在人物画面上、不要丝滑高帧率数字感。",
+ "generalMotionZh": "以每组 4.0–5.0 秒交替节奏呈现：0.0–2.0 秒动作镜头中人物以每秒约 10 格的微顿挫步态完成夸张肢体移动，全屏划痕与 5%–12% 柔和闪动持续刷新；第 2.0 秒无过渡硬切至深黑底双线框字幕卡；2.0–2.3 秒短句柔和淡入，2.3–3.8 秒停稳供阅读（期间胶片划痕与颗粒保持流动），末尾轻微淡出或切回下一动作。",
+ "generalPromptEn": "Early silent silver-gelatin film aesthetic featuring [MONOCHROME_ACTING_SCENE] in high-contrast warm-tinted monochrome black and white with deep darkened corner vignettes. Overlay [FILM_GRAIN_AND_SCRATCH_LEVEL] including coarse film grain, several vertical translucent fine white scratches, scattered dust specks, and gentle brightness flicker. Pair with a classic deep-black intertitle card framed by a double thin cream border (thicker outer line, thinner inner line) centering [INTERTITLE_SHORT_LINE] in classic cream serif or calligraphic type. No color tints or blue washes, no modern subtitles pasted directly over the live scene, and no silky high-frame-rate digital motion.",
+ "fitTasks": [
+  "办公室趣事、宠物日常等搞笑默剧短片",
+  "历史典故、文学故事与品牌趣味番外",
+  "铺垫悬念后抖包袱的章节过渡段落",
+  "怀旧致敬向开场与复古活动预热片"
+ ],
+ "howToMake": [
+  "去掉所有彩色并微调向暖银灰，拉高黑白反差，在四周加 70%–75% 暗角收紧中间舞台。",
+  "全片以每秒 10–12 格刷新动作制造旧手摇摄影机顿挫感，再叠 3 条左右纵向细划痕、少许黑点和 5%–12% 柔和亮度闪动。",
+  "单独设计字幕卡：纯深黑底，四周画外粗内细双层米白细框，正中排布 6–12 字的简短衬线或楷体台词。",
+  "剪辑上用干净利落的硬切让“2 秒夸张动作”与“2 秒字幕卡”轮流出场，配音只留纯钢琴伴奏。"
+ ],
+ "commonPitfalls": [
+  "把画面调成冷青蓝黑白或保留局部彩色，失去早期银盐胶片的温润质感。改为纯黑白灰略偏米暖。",
+  "省事把现代字幕直接压在动作画面底部，破坏了默片先看表演再看话的笑点节奏。改为硬切独立双线框字幕卡。",
+  "动作保持 30/60 帧丝滑流畅，看起来像给现代视频套了个黑白滤镜。改为把画面刷新降到 10–12 fps。",
+  "亮度闪动幅度过大、黑白交替太频，观看几秒就眼睛发酸。改为把闪动控制在 5%–12% 轻微起伏。"
+ ],
+ "coreTraits": [
+  {
+   "label": "暖调银盐黑白",
+   "text": "完全去色并略带暖灰，对比度高，四周压出深重暗角把目光收向画面中央。"
+  },
+  {
+   "label": "划痕颗粒闪动",
+   "text": "画面叠加粗颗粒、竖向细白划痕、黑点灰尘与克制的亮度轻微闪动。"
+  },
+  {
+   "label": "双线框字幕卡",
+   "text": "动作画面后硬切至深黑底字幕卡，带外粗内细米白双矩形框和居中衬线短句。"
+  },
+  {
+   "label": "顿挫低帧节奏",
+   "text": "人物移动和步态每秒更新约 10–12 次，与现代流畅视频拉开年代距离。"
+  }
+ ],
  "gradeNotes": {
   "summary": "去除全部彩色信息并拉高黑白反差，添加显著四角暗角与多条纵向细亮划痕，模拟早期银盐默片胶片。",
   "checks": [
@@ -24,6 +66,7 @@
    }
   ]
  },
+ "sourceKey": "P-2a/S028",
  "by": "ft-intake",
  "at": "2026-12-27T01:36:44"
 }
