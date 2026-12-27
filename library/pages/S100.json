@@ -5,9 +5,9 @@
  "definition": "柔焦桃粉光斑背景上居中放置律动红心与轻飘深浅花瓣，以洁白纤细楷体缓慢托出真挚短句，营造甜蜜轻盈的告白氛围。",
  "fitLimit": "严肃商业财报、硬核科技拆解或冷峻悬疑叙事，高比例桃粉与心形元素会带来过强的私人浪漫属性。",
  "whyItWorks": "大面积柔和失焦光斑把杂乱信息完全抹净，唯一高饱和红心稳锁中心视点，每两秒规律的轻跳模仿真实心动节拍，让简短告白词格外真挚耐看。",
- "generalPromptZh": "浪漫柔美告白视觉风格，浅桃粉到珊瑚粉平滑晕染的 {background} 上铺满大小错落的白色半透明柔焦圆形光斑，画幅正中安置造型圆润饱满、边缘带轻柔外发光的 {subject}（主色调取温暖鲜亮的 {accent_color}），深粉与浅白两色花瓣沿着柔和斜线在空中轻盈飘散，下方留白区域居中排布洁白优雅的纤细楷体或手写体 {headline_text}，带极轻软阴影保证可读性，整体甜蜜通透、温柔干净。",
+ "generalPromptZh": "浪漫柔美告白视觉风格，浅桃粉到珊瑚粉平滑晕染的 【背景】 上铺满大小错落的白色半透明柔焦圆形光斑，画幅正中安置造型圆润饱满、边缘带轻柔外发光的 【主体】（主色调取温暖鲜亮的 【强调色】），深粉与浅白两色花瓣沿着柔和斜线在空中轻盈飘散，下方留白区域居中排布洁白优雅的纤细楷体或手写体 【主标题文字】，带极轻软阴影保证可读性，整体甜蜜通透、温柔干净。",
  "generalMotionZh": "按 4.0 秒温柔心动循环运行：中央主体按每秒两次频率规律做轻微脉动放大（最大幅度约 9%）模拟轻快心跳；深浅花瓣自左向右柔和斜飘并持续补充；0.7–1.4 秒下方告白短句以缓入缓出柔和浮现，1.4–3.4 秒安心停留供阅读，3.4–4.0 秒轻柔淡出接回起点。",
- "generalPromptEn": "Romantic soft-focus confession visual style, smooth blush-pink and peach gradient {background} filled with softly blurred translucent white circular bokeh orbs of varying sizes, centered clean rounded {subject} rendered in warm vivid {accent_color} with a gentle diffused outer glow, delicate deep-pink and pale-white petals drifting diagonally across the frame, clean open lower margin displaying graceful slim white serif or calligraphic {headline_text} with a faint soft drop shadow for crisp legibility, dreamy luminous tender atmosphere, clean finish, no watermark.",
+ "generalPromptEn": "Romantic soft-focus confession visual style, smooth blush-pink and peach gradient [BACKGROUND] filled with softly blurred translucent white circular bokeh orbs of varying sizes, centered clean rounded [SUBJECT] rendered in warm vivid [ACCENT_COLOR] with a gentle diffused outer glow, delicate deep-pink and pale-white petals drifting diagonally across the frame, clean open lower margin displaying graceful slim white serif or calligraphic [HEADLINE_TEXT] with a faint soft drop shadow for crisp legibility, dreamy luminous tender atmosphere, clean finish, no watermark.",
  "fitTasks": [
   "情人节、七夕与纪念日告白贺卡",
   "婚礼开场暖场与求婚VCR片尾",

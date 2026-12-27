@@ -5,9 +5,9 @@
  "definition": "深蓝动态斜纹背景前，红蓝两块统一倾斜角的色带从两侧冲入夹住中央纯白斜切比分牌，比分跳动瞬间整牌放大震动并迸发短促黄色放射光。",
  "fitLimit": "强调合作共赢的和谐品牌宣言，以及节奏舒缓平静的冥想或教学视频。",
  "whyItWorks": "倾斜几何天然自带速度感和对抗火药味，红蓝左右夹击直指中央白牌比分；仅在得分那一瞬猛烈爆发随后立刻恢复，让更新后的比分显得更抓人。",
- "generalPromptZh": "体育竞技赛事对阵比分牌构图，深海军蓝动态斜条纹背景上横贯一条统一约 8°–12° 倾斜角的对抗主带：左侧高饱和正红斜切色带标出白色粗斜体 {TEAM_A_NAME}，右侧高饱和电光蓝斜切色带标出白色粗斜体 {TEAM_B_NAME}，正中嵌入一块倾斜度一致的纯白锐边比分主牌展示超大深藏青数字 {MATCH_SCORE}，主牌下方居中紧贴一条明黄斜切细横条写有深色 {MATCH_CLOCK_STATUS}。画面硬朗锐利、零圆角零柔和投影、充满赛场张力。",
+ "generalPromptZh": "体育竞技赛事对阵比分牌构图，深海军蓝动态斜条纹背景上横贯一条统一约 8°–12° 倾斜角的对抗主带：左侧高饱和正红斜切色带标出白色粗斜体 【甲队名称】，右侧高饱和电光蓝斜切色带标出白色粗斜体 【乙队名称】，正中嵌入一块倾斜度一致的纯白锐边比分主牌展示超大深藏青数字 【比赛比分】，主牌下方居中紧贴一条明黄斜切细横条写有深色 【比赛时间状态】。画面硬朗锐利、零圆角零柔和投影、充满赛场张力。",
  "generalMotionZh": "按 4.0 秒热血节奏展开：0.1–0.5 秒红蓝两侧色带从画外先快后慢高速对冲夹住中央白色比分牌；0.5–1.5 秒对阵信息稳稳定格展示原比分；1.5–1.62 秒得分瞬间数字猛地跳变为新比分，白牌放大约 14% 并做极短促震动，四周短暂迸出明黄锐利射线；1.62–1.95 秒迅速收稳散去射线；1.95–3.6 秒稳定展示新比分，末尾两侧干脆滑出。",
- "generalPromptEn": "Dynamic sports broadcast versus scoreboard graphic against a deep navy diagonal-striped arena backdrop. Two bold opposing skewed banners lock sharply around a central white angled scorecard: the vivid red left wing displays bold white slanted text reading {TEAM_A_NAME}, the bright royal-blue right wing displays {TEAM_B_NAME}, and the crisp pure-white center plate showcases oversized deep-navy digits reading {MATCH_SCORE}. Tucked cleanly beneath the center plate sits a slanted bright-yellow timing bar showing {MATCH_CLOCK_STATUS}. Sharp razor edges, unified italic slant angle, zero rounded corners, electrifying athletic energy.",
+ "generalPromptEn": "Dynamic sports broadcast versus scoreboard graphic against a deep navy diagonal-striped arena backdrop. Two bold opposing skewed banners lock sharply around a central white angled scorecard: the vivid red left wing displays bold white slanted text reading [TEAM_A_NAME], the bright royal-blue right wing displays [TEAM_B_NAME], and the crisp pure-white center plate showcases oversized deep-navy digits reading [MATCH_SCORE]. Tucked cleanly beneath the center plate sits a slanted bright-yellow timing bar showing [MATCH_CLOCK_STATUS]. Sharp razor edges, unified italic slant angle, zero rounded corners, electrifying athletic energy.",
  "fitTasks": [
   "球赛与电子竞技对阵预告",
   "实时比分播报与精彩进球卡点",

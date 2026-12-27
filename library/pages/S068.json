@@ -5,9 +5,9 @@
  "definition": "在深邃蓝黑网格画布上按时间顺序逐根绘出对比色蜡烛走势，待拐点显现后右上展开明黄结论底条并同步圈注末端区间。",
  "fitLimit": "缺乏真实数据依据的情绪喊单，或承诺固定收益的营销推广片。",
  "whyItWorks": "观众先完整看清先起后落再回升的走势过程，最后才跳出结论条与黄圈，逻辑上先给证据再下判断，显得客观紧凑且有说服力。",
- "generalPromptZh": "深蓝黑暗底（#0D131F）财经数据解说版式，铺设极淡水平参考网格线，画布中下部自左向右整齐排布红绿高对比 {CHART_SERIES} 呈现阶段性起伏与拐点；右上角留白区放置醒目明黄实心底条配粗黑无衬线大字 {CONCLUSION_HEADLINE}，走势图末端关键区间以一圈细明黄圆环精准圈出，左上角极小灰白字标注 {SOURCE_OR_DEMO_NOTE}。画面干脆利落、无多余花哨图标与背景噪点。",
+ "generalPromptZh": "深蓝黑暗底（#0D131F）财经数据解说版式，铺设极淡水平参考网格线，画布中下部自左向右整齐排布红绿高对比 【图表数据系列】 呈现阶段性起伏与拐点；右上角留白区放置醒目明黄实心底条配粗黑无衬线大字 【结论主标题】，走势图末端关键区间以一圈细明黄圆环精准圈出，左上角极小灰白字标注 【来源或示例说明】。画面干脆利落、无多余花哨图标与背景噪点。",
  "generalMotionZh": "按 4.0 秒紧凑节奏推进：0.1–2.2 秒网格保持静止，蜡烛柱或走势节点自左向右依时间轴逐根生长显现，先经历波动回调再拉升；2.0–2.4 秒右上明黄底条自左向右快速展开露出黑体结论；2.3–2.6 秒明黄细圆圈淡入精准套住末端拐点；2.6–3.5 秒全图静止供阅读；3.5–4.0 秒圆圈、高亮条与图表按反序干脆收回。",
- "generalPromptEn": "Dark navy-charcoal (#0D131F) financial chart explainer layout with faint horizontal gridlines across the background. Along the lower-middle frame, crisp contrasting red-and-green bars depicting {CHART_SERIES} step cleanly from left to right showing fluctuation and a turning point. In the upper-right negative space sits a bold solid yellow highlight bar with chunky black sans-serif text reading {CONCLUSION_HEADLINE}, echoed by a thin yellow circle highlighting the key terminal cluster of bars. Tiny muted gray text in the top-left displays {SOURCE_OR_DEMO_NOTE}. Clean, authoritative broadcast-data aesthetic, sharp vector shapes, zero clutter.",
+ "generalPromptEn": "Dark navy-charcoal (#0D131F) financial chart explainer layout with faint horizontal gridlines across the background. Along the lower-middle frame, crisp contrasting red-and-green bars showing [CHART_SERIES] step cleanly from left to right showing fluctuation and a turning point. In the upper-right negative space sits a bold solid yellow highlight bar with chunky black sans-serif text reading [CONCLUSION_HEADLINE], echoed by a thin yellow circle highlighting the key terminal cluster of bars. Tiny muted gray text in the top-left displays [SOURCE_OR_DEMO_NOTE]. Clean, authoritative broadcast-data aesthetic, sharp vector shapes, zero clutter.",
  "fitTasks": [
   "财经资讯与市场行情解说",
   "企业营收与销量周期复盘",

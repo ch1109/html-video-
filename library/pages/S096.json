@@ -96,9 +96,9 @@
  "definition": "用粗黑硬边框切出 2×2 四格等大漫画分镜，按从左到右、从上到下 Z 字顺序逐格交代起、承、转、合，靠格间留白制造停顿与反差笑点。",
  "fitLimit": "需要大场面史诗运镜、复杂多线宏大叙事或连续丝滑一镜到底的视觉片，四格结构强依赖短促单步笑点与明确反转。",
  "whyItWorks": "均匀硬框与白色沟槽把一段连续事件切分成四个独立停拍，观众一眼知道阅读方向，每格只承载一个动作或一句气泡台词，第四格的意外对比因此格外干脆好笑。",
- "generalPromptZh": "清爽明快的现代四格漫画分镜布局，在 {background} 上以均匀粗黑硬描边和干净白沟槽切分为 2×2 四等分漫画格，各格分别采用柔和区分的 {palette} 浅底色，格内以简洁圆润、表情夸张易懂的扁平卡通画风描绘 {subject} 的起承转合四个连续节拍（起势交代、状态承接、意外转折、反差反转），每格上方配简洁圆角白底黑边对话气泡承载短促 {caption_text}，留白整洁阅读顺序清晰。",
+ "generalPromptZh": "清爽明快的现代四格漫画分镜布局，在 【背景】 上以均匀粗黑硬描边和干净白沟槽切分为 2×2 四等分漫画格，各格分别采用柔和区分的 【配色方案】 浅底色，格内以简洁圆润、表情夸张易懂的扁平卡通画风描绘 【主体】 的起承转合四个连续节拍（起势交代、状态承接、意外转折、反差反转），每格上方配简洁圆角白底黑边对话气泡承载短促 【说明文案】，留白整洁阅读顺序清晰。",
  "generalMotionZh": "按 4.0 秒 Z 字顺序逐格弹入节奏：左上第一格率先弹出（0.25 秒微过冲弹稳），此后每隔约 0.75 秒依次弹出右上、左下与右下第四格；第三格出现惊讶表情时可叠加微幅快速抖动，第四格反转揭晓后全四格完整停留约 1.1 秒让观众看懂笑点，末尾同步收束退场。",
- "generalPromptEn": "Clean playful modern four-panel comic strip layout divided into a 2x2 grid of equal panels by bold uniform black borders and crisp white gutters on {background}, each panel tinted in a distinct soft shade from {palette}, simple rounded flat-cartoon illustration inside depicting {subject} across four sequential comedic beats (setup, continuation, sudden twist, punchline reveal) with exaggerated expressive faces, crisp rounded white speech bubbles with black outlines containing short {caption_text} where needed, uncluttered framing, instantly readable Z-order flow, no watermark.",
+ "generalPromptEn": "Clean playful modern four-panel comic strip layout divided into a 2x2 grid of equal panels by bold uniform black borders and crisp white gutters on [BACKGROUND], each panel tinted in a distinct soft shade from [PALETTE], simple rounded flat-cartoon illustration inside showing [SUBJECT] across four sequential comedic beats (setup, continuation, sudden twist, punchline reveal) with exaggerated expressive faces, crisp rounded white speech bubbles with black outlines containing short [CAPTION_TEXT] where needed, uncluttered framing, instantly readable Z-order flow, no watermark.",
  "fitTasks": [
   "职场吐槽与日常乌龙轻喜剧短片",
   "产品痛点对比与反转种草科普",

@@ -5,9 +5,9 @@
  "definition": "浅灰画布上连续推送版式统一的纯白幻灯片，左侧蓝色竖条锁定品牌脊梁，每页只讲一个焦点并通过居中放大或柱高变化引导目光。",
  "fitLimit": "追求强戏剧张力的情绪叙事短片，或单页必须塞下数百字条款的密集文档。",
  "whyItWorks": "统一不变的页面骨架让观众不需要重新适应排版，每次整页平移都意味着开启一个新论点，极低的心智成本非常适合工作与课程汇报。",
- "generalPromptZh": "现代简约商务演示幻灯片版式，柔和浅冷灰背景中央悬浮一张大面积纯白矩形幻灯片页面，左侧边缘竖贯一条亮钴蓝强调色条（#2563EB）；左上角排布带圈数字序号与简洁粗黑体主标题 {SLIDE_TITLE}，页面中心宽阔区域整齐陈列 {KEY_CONTENT_MODULES} 并以同一钴蓝实心填充唯一重点项，其余保持浅灰蓝退后；画布外底部正中放置一排微小圆点页码指示器 {PROGRESS_DOTS}。整体干净利落、大面积留白、扁平矢量无冗余阴影。",
+ "generalPromptZh": "现代简约商务演示幻灯片版式，柔和浅冷灰背景中央悬浮一张大面积纯白矩形幻灯片页面，左侧边缘竖贯一条亮钴蓝强调色条（#2563EB）；左上角排布带圈数字序号与简洁粗黑体主标题 【页面主标题】，页面中心宽阔区域整齐陈列 【核心内容模块】 并以同一钴蓝实心填充唯一重点项，其余保持浅灰蓝退后；画布外底部正中放置一排微小圆点页码指示器 【进度圆点】。整体干净利落、大面积留白、扁平矢量无冗余阴影。",
  "generalMotionZh": "按 5.0 秒三页推演节奏推进：0.0–0.45 秒第一页自右向左快速推入并停稳读题；1.6–2.1 秒第二页整页从右侧推进将第一页推走，页面停稳后中央焦点模块放大约 16% 随即柔和回位；3.3–3.8 秒第三页同样自右向左推入，内部简洁柱组依次抬高落位；底部进度圆点随翻页同步切换深蓝激活态。",
- "generalPromptEn": "Clean modern keynote slide deck presentation frame floating on a pale cool-gray backdrop. A crisp pure-white rectangular slide bears a vertical cobalt-blue accent bar (#2563EB) down its left edge. In the upper-left corner sits a circled step number next to a bold dark sans-serif heading reading {SLIDE_TITLE}. Centered inside the generous white canvas are {KEY_CONTENT_MODULES}, with a single focal element filled in solid cobalt blue while supporting items recede in soft ice-gray. Below the slide sits a tiny centered row of pagination dots representing {PROGRESS_DOTS}. Sharp flat corporate UI styling, disciplined spacing, uncluttered hierarchy.",
+ "generalPromptEn": "Clean modern keynote slide deck presentation frame floating on a pale cool-gray backdrop. A crisp pure-white rectangular slide bears a vertical cobalt-blue accent bar (#2563EB) down its left edge. In the upper-left corner sits a circled step number next to a bold dark sans-serif heading reading [SLIDE_TITLE]. Centered inside the generous white canvas are [KEY_CONTENT_MODULES], with a single focal element filled in solid cobalt blue while supporting items recede in soft ice-gray. Below the slide sits a tiny centered row of pagination dots representing [PROGRESS_DOTS]. Sharp flat corporate UI styling, disciplined spacing, uncluttered hierarchy.",
  "fitTasks": [
   "季度工作汇报与项目复盘",
   "在线培训与方法论分点拆解",

@@ -5,9 +5,9 @@
  "definition": "温润木桌衬托下的居中翻页硬壳跨页绘本，左右页通过中缝翻折实现昼夜、前后或场景切换，配以圆柔手写字与暖心色调。",
  "fitLimit": "高信息密度的实时数据看板或硬派金属赛博宣传，翻页书本结构更适合单线推进的故事章节。",
  "whyItWorks": "真实书页中缝投影与翻页物理动作把抽象剪辑变成“翻看一页童话”的熟悉体感，每次翻页自然完成一次场景、时间或情绪的对偶转换。",
- "generalPromptZh": "温馨童话绘本跨页展示构图，俯拍视角下深暖木质桌面 {background} 中央平放一本厚边圆角翻开的双跨页硬壳绘本，书页中间带有细腻自然的中缝折痕阴影，左右对开纸面以简洁柔和的扁平纸感插画描绘 {subject} 的静谧场景，配色取用温润柔和的 {palette}，页内留白充足并可在一侧点缀圆润手写感 {headline_text}，边缘干净柔和，整体宛如睡前阅读的实体精装童话书。",
+ "generalPromptZh": "温馨童话绘本跨页展示构图，俯拍视角下深暖木质桌面 【背景】 中央平放一本厚边圆角翻开的双跨页硬壳绘本，书页中间带有细腻自然的中缝折痕阴影，左右对开纸面以简洁柔和的扁平纸感插画描绘 【主体】 的静谧场景，配色取用温润柔和的 【配色方案】，页内留白充足并可在一侧点缀圆润手写感 【主标题文字】，边缘干净柔和，整体宛如睡前阅读的实体精装童话书。",
  "generalMotionZh": "按 4.0 秒翻页叙事节奏运行：0.0–1.2 秒展示左侧与右侧组成的起始跨页静景；1.2–2.2 秒右页围绕书本中缝以 1.0 秒缓入缓出平滑向左翻折，翻动过程中同步呈现背面阴影过渡并揭露出全新的对页场景与标题；2.2–3.5 秒新跨页安心定格供阅读；最后 0.5 秒快速翻回首帧以适配循环展示。",
- "generalPromptEn": "Cozy fairytale picture book open-spread composition, top-down view of a rounded hardcover book lying flat at the center of a warm matte wooden desk {background}, delicate realistic gutter shadow along the center spine crease, gentle flat paper-textured storybook illustration across both facing pages depicting {subject} in a calm charming scene using the harmonious palette of {palette}, generous clean margins with rounded gentle hand-lettered {headline_text} placed calmly on one page, soft storybook lighting, tangible printed-page warmth, no clutter, no watermark.",
+ "generalPromptEn": "Cozy fairytale picture book open-spread composition, top-down view of a rounded hardcover book lying flat at the center of a warm matte wooden desk [BACKGROUND], delicate realistic gutter shadow along the center spine crease, gentle flat paper-textured storybook illustration across both facing pages showing [SUBJECT] in a calm charming scene using the harmonious palette of [PALETTE], generous clean margins with rounded gentle hand-lettered [HEADLINE_TEXT] placed calmly on one page, soft storybook lighting, tangible printed-page warmth, no clutter, no watermark.",
  "fitTasks": [
   "睡前故事、儿童启蒙与绘本推介",
   "品牌故事书与“前世今生”翻页对照",

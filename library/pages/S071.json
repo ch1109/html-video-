@@ -5,9 +5,9 @@
  "definition": "暗角软木板上微倾钉着白边照片与时间便签，鲜红图钉作支点牵出红线依次连成闭合线索网，末尾一枚红印章由大压小重重盖下定音。",
  "fitLimit": "轻松明亮的日系商品促销，或影射真实无关人员的未经证实指控内容。",
  "whyItWorks": "每一根红线伸向下一个节点都在暗示因果关联，观众会不由自主沿着线自行推理；红印章的急速压落将发散的线索收束成一个极具冲击力的结论。",
- "generalPromptZh": "悬疑档案调查软木线索板俯拍构图，暖棕颗粒软木板背景叠加四周聚光暗角，板面带随意微倾角度错落钉着数张拍立得白边线索卡 {EVIDENCE_ITEMS} 与一张浅米黄方形便签纸 {KEY_NOTE_TEXT}；每张卡片顶部居中压着鲜红圆形图钉，一条醒目绷直的鲜红细线索依次串联各枚图钉形成闭合折线关系网，画面中央留出印章落点空间供 {STAMP_VERDICT} 红色方印压印。整体呈写实暗调侦查氛围、轻微纸片投影、克制悬疑感。",
+ "generalPromptZh": "悬疑档案调查软木线索板俯拍构图，暖棕颗粒软木板背景叠加四周聚光暗角，板面带随意微倾角度错落钉着数张拍立得白边线索卡 【证据条目列表】 与一张浅米黄方形便签纸 【重点注释】；每张卡片顶部居中压着鲜红圆形图钉，一条醒目绷直的鲜红细线索依次串联各枚图钉形成闭合折线关系网，画面中央留出印章落点空间供 【印章结论】 红色方印压印。整体呈写实暗调侦查氛围、轻微纸片投影、克制悬疑感。",
  "generalMotionZh": "按 4.8 秒悬疑节奏推进：0.0–0.25 秒暗角软木板上仅静置拍立得卡片与便签，建立疑问空间；0.25–2.9 秒鲜红细线从起点图钉出发，按每段约 0.45 秒的匀速逐段连接至所有线索节点并闭合；3.0–3.25 秒红线闭环瞬间，结论红印章从两倍大小急促砸落至板面原位；3.25–4.3 秒稳稳定格供凝视线索关系；4.3–4.8 秒印章淡出、红线按原路退回。",
- "generalPromptEn": "Top-down detective investigation corkboard composition with warm brown textured cork and soft moody edge vignetting. Slightly tilted Polaroid-style white-bordered evidence cards depicting {EVIDENCE_ITEMS} are pinned asymmetrically alongside a pale cream square sticky note reading {KEY_NOTE_TEXT}. Glossy red push pins anchor the top of each item, connected in sequence by a taut vivid red string forming a closed angular network. Open central cork space accommodates a bold red verdict stamp reading {STAMP_VERDICT}. Realistic paper shadows, restrained suspenseful tungsten lighting, tactile analog archive aesthetic.",
+ "generalPromptEn": "Top-down detective investigation corkboard composition with warm brown textured cork and soft moody edge vignetting. Slightly tilted Polaroid-style white-bordered evidence cards showing [EVIDENCE_ITEMS] are pinned asymmetrically alongside a pale cream square sticky note reading [KEY_NOTE_TEXT]. Glossy red push pins anchor the top of each item, connected in sequence by a taut vivid red string forming a closed angular network. Open central cork space accommodates a bold red verdict stamp reading [STAMP_VERDICT]. Realistic paper shadows, restrained suspenseful tungsten lighting, tactile analog archive aesthetic.",
  "fitTasks": [
   "深度人物与商业内幕梳理",
   "悬疑案件与历史谜案科普",

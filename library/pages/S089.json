@@ -5,9 +5,9 @@
  "definition": "在纯黑终端画布上以等宽网格排列的符号字符重构明暗与形体，靠字符笔画密度替代灰阶像素，形成复古命令行计算机视觉。",
  "fitLimit": "需要细腻肤质还原、复杂照片级景深或低龄卡通亲和力的题材，低分辨率字符网格会丢失微表情与渐变细节。",
  "whyItWorks": "人眼会自动把密集的 @、#、% 合并为亮面，把稀疏的 :、. 退为暗面，等宽单色网格自带强烈的早期终端记忆与程序生成秩序。",
- "generalPromptZh": "复古终端 ASCII 字符画风格，纯黑背景 {background} 上铺满严格对齐的等宽字符网格（约 80 列 × 30 行比例），用单一发光 {accent_color} 等宽字体拼出 {subject} 的立体轮廓与表面纹理，受光亮面使用 @、#、% 等高密度笔画字符，中间过渡区使用 *、+、=，背光暗部逐步稀疏为 :、-、.，四周零星点缀极少量微小标点作为环境衬托，边缘锐利发光克制，无额外图形贴图。",
- "generalMotionZh": "按 4.0 秒匀速无缝循环：等宽字符网格本身固定不动，仅通过更新每个格子的字符值表现变化；{subject} 匀速自转一圈（0.0–2.0 秒转过半圈，2.0–4.0 秒闭合回起点），同时虚拟光源方向随正弦曲线轻微左右摆动，带动高密度字符亮斑在表面平滑迁移。",
- "generalPromptEn": "Retro terminal ASCII art style, pure black {background} filled with a strictly aligned monospace character grid (roughly 80 columns by 30 rows ratio), rendering the 3D form and surface pattern of {subject} exclusively with glowing single-color {accent_color} monospace glyphs, using dense characters like @, #, % for highlights, *, +, = for midtones, and sparse :, -, . for shadows, accented with a few isolated micro punctuation marks in the surrounding void, crisp terminal legibility, no raster overlays, no watermark.",
+ "generalPromptZh": "复古终端 ASCII 字符画风格，纯黑背景 【背景】 上铺满严格对齐的等宽字符网格（约 80 列 × 30 行比例），用单一发光 【强调色】 等宽字体拼出 【主体】 的立体轮廓与表面纹理，受光亮面使用 @、#、% 等高密度笔画字符，中间过渡区使用 *、+、=，背光暗部逐步稀疏为 :、-、.，四周零星点缀极少量微小标点作为环境衬托，边缘锐利发光克制，无额外图形贴图。",
+ "generalMotionZh": "按 4.0 秒匀速无缝循环：等宽字符网格本身固定不动，仅通过更新每个格子的字符值表现变化；【主体】 匀速自转一圈（0.0–2.0 秒转过半圈，2.0–4.0 秒闭合回起点），同时虚拟光源方向随正弦曲线轻微左右摆动，带动高密度字符亮斑在表面平滑迁移。",
+ "generalPromptEn": "Retro terminal ASCII art style, pure black [BACKGROUND] filled with a strictly aligned monospace character grid (roughly 80 columns by 30 rows ratio), rendering the 3D form and surface pattern of [SUBJECT] exclusively with glowing single-color [ACCENT_COLOR] monospace glyphs, using dense characters like @, #, % for highlights, *, +, = for midtones, and sparse :, -, . for shadows, accented with a few isolated micro punctuation marks in the surrounding void, crisp terminal legibility, no raster overlays, no watermark.",
  "fitTasks": [
   "开发者工具与开源项目片头",
   "黑客终端、AI 命令行演示包装",

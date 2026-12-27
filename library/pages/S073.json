@@ -5,9 +5,9 @@
  "definition": "在干净极简的自制聊天界面里，让短句气泡左右错落逐条弹出，借关键句之前那三个跳动的输入中圆点拉长停顿、制造悬疑反转或幽默抖包袱。",
  "fitLimit": "需要庄重公信力的官方公告，或用虚构对话冒充真实聊天记录作为指控证据。",
  "whyItWorks": "聊天窗口是所有人每天面对的熟界面，观众会把“三个点一直在闪却没发出来”本能读作犹豫或隐瞒，极简的停顿就能生出很强的代入紧张感。",
- "generalPromptZh": "极简自制手机聊天叙事界面构图，柔和浅暖灰聊天底板上方设有一条简洁浅白顶栏并居中写有对象名称 {CONTACT_NAME}；画面左右两侧以高区分度的纯色圆形头像区分对话双方，左侧白底圆角气泡显示 {LEFT_MESSAGES}，右侧清新浅绿圆角气泡显示 {RIGHT_MESSAGE}；气泡间留出宽裕垂直呼吸感并采用大号清晰无衬线黑字，无任何真实社交软件标识、状态栏图标或花哨装饰背景。",
+ "generalPromptZh": "极简自制手机聊天叙事界面构图，柔和浅暖灰聊天底板上方设有一条简洁浅白顶栏并居中写有对象名称 【联系人姓名】；画面左右两侧以高区分度的纯色圆形头像区分对话双方，左侧白底圆角气泡显示 【左侧消息列表】，右侧清新浅绿圆角气泡显示 【右侧消息内容】；气泡间留出宽裕垂直呼吸感并采用大号清晰无衬线黑字，无任何真实社交软件标识、状态栏图标或花哨装饰背景。",
  "generalMotionZh": "按 5.5 秒情绪节奏展开：0.2–0.6 秒首条左侧白气泡从头像侧微过冲弹性弹出；1.2–1.6 秒右侧浅绿气泡紧接回复；1.6–2.3 秒左侧气泡位出现三个循环起伏的“输入中”圆点故意让人等待；2.3–2.7 秒反转短句气泡突然弹出改变气氛；3.3–3.9 秒整列对话上滚并出现短暂迟疑回复；4.1–5.1 秒对方再次输入却未发出，随后全屏轻柔淡出。",
- "generalPromptEn": "Minimalist custom messaging interface narrative layout over a soft warm off-white chat background. A clean pale header bar centers the contact label {CONTACT_NAME}. Two distinctly colored flat circular avatars anchor opposite sides of the screen, framing rounded white incoming speech bubbles showing {LEFT_MESSAGES} on the left and a soft pastel-green outgoing bubble displaying {RIGHT_MESSAGE} on the right. Crisp readable dark sans-serif typography, generous vertical spacing between messages, completely generic UI with zero real-world app logos, no status bar clutter, clean modern flat rendering.",
+ "generalPromptEn": "Minimalist custom messaging interface narrative layout over a soft warm off-white chat background. A clean pale header bar centers the contact label [CONTACT_NAME]. Two distinctly colored flat circular avatars anchor opposite sides of the screen, framing rounded white incoming speech bubbles showing [LEFT_MESSAGES] on the left and a soft pastel-green outgoing bubble displaying [RIGHT_MESSAGE] on the right. Crisp readable dark sans-serif typography, generous vertical spacing between messages, completely generic UI with zero real-world app logos, no status bar clutter, clean modern flat rendering.",
  "fitTasks": [
   "悬疑反转与惊悚短视频钩子",
   "都市情感与家庭群情景短剧",

@@ -5,9 +5,9 @@
  "definition": "高反差黑白墨线、网点纸肌理与密集放射状速度线叠加硬切分格，只留唯一鲜红作为视觉引爆点的燃系热血漫画风格。",
  "fitLimit": "需要舒缓平静的长镜头风景、柔美温情的日常治愈或全彩写实美食展示，强攻击性的黑线与速度线会造成压迫感。",
  "whyItWorks": "放射状速度线强行把所有视线聚焦到画面发力点，极简黑白灰让高光白芒和浓黑墨影极具爆炸张力，而全图唯一的鲜红元素会在零点一秒内锁死视觉焦点。",
- "generalPromptZh": "高反差热血黑白少年漫画风格，以锐利硬朗的钢笔墨线、浓密黑影排线与经典灰阶网点纸绘制 {subject} 处于 {background} 的爆发性瞬间，四周向焦点中心辐射密集的黑色速度线与尖锐白芒冲击波，整体严格控制为纯白纸底、纯黑墨线与灰阶网点，仅将画面中最关键的单一视觉重点赋予高饱和 {accent_color} 作为唯一点睛强调色，构图凌厉富有透视张力，可配倾斜手写爆炸框或硬朗分格。",
+ "generalPromptZh": "高反差热血黑白少年漫画风格，以锐利硬朗的钢笔墨线、浓密黑影排线与经典灰阶网点纸绘制 【主体】 处于 【背景】 的爆发性瞬间，四周向焦点中心辐射密集的黑色速度线与尖锐白芒冲击波，整体严格控制为纯白纸底、纯黑墨线与灰阶网点，仅将画面中最关键的单一视觉重点赋予高饱和 【强调色】 作为唯一点睛强调色，构图凌厉富有透视张力，可配倾斜手写爆炸框或硬朗分格。",
  "generalMotionZh": "按 3.6–4.0 秒强冲击硬切分镜推进：0.0–0.45 秒特写画面沿速度线强减速骤停，随后停住仅保留放射线微颤抖动；1.3 秒左右硬切至双格对比构图，剪影主体疾滑入格、大字由大急缩砸位；2.6 秒左右再硬切锯齿爆炸框，强调色大字重砸落定，全片秉持“急动—定格”的干脆停顿。",
- "generalPromptEn": "High-contrast black-and-white shonen action manga illustration style, crisp aggressive ink linework, dense cross-hatching shadows, and classic halftone screentone dots depicting {subject} at a dramatic peak moment within {background}, dense radial black speed lines and jagged white impact bursts converging fiercely toward the focal point, strictly limited to crisp white paper, deep black ink, and halftone grays with only one single key focal element highlighted in vivid {accent_color}, dynamic foreshortened framing, raw graphic energy, no muddiness, no watermark.",
+ "generalPromptEn": "High-contrast black-and-white shonen action manga illustration style, crisp aggressive ink linework, dense cross-hatching shadows, and classic halftone screentone dots showing [SUBJECT] at a dramatic peak moment within [BACKGROUND], dense radial black speed lines and jagged white impact bursts converging fiercely toward the focal point, strictly limited to crisp white paper, deep black ink, and halftone grays with only one single key focal element highlighted in vivid [ACCENT_COLOR], dynamic foreshortened framing, raw graphic energy, no muddiness, no watermark.",
  "fitTasks": [
   "运动竞技高光与突破瞬间剪辑",
   "硬核产品卖点爆发与“开燃”转场",

@@ -24,9 +24,9 @@
  "definition": "高饱和纯色背景按均匀节拍硬切，每屏只放一到三个字的巨大特粗标题，在整屏缩放、四行重复描边跳跃与左右半屏反色撞字三种版式间高频轮换。",
  "fitLimit": "需要解释复杂逻辑的教程段落，以及提示禁止强闪烁或对光敏观众不友好的播放场景。",
  "whyItWorks": "切换速度极快但版式规律恒定，大脑几拍就能摸清阅读套路；短词与反色突变不断刷新注意力，在最初几秒就能瞬间把人钉在屏幕前。",
- "generalPromptZh": "高能快闪大字排版海报构图，极简纯色强撞色背景采用左右 50% 均分对撞布局（左侧 {COLOR_A}、右侧 {COLOR_B}），正中横跨分界线排布极大特粗无衬线文字 {SHORT_WORD} 并严格执行反色切割（左半呈 {COLOR_B}、右半呈 {COLOR_A}）；无任何图片、渐变、阴影或装饰边框，只靠锐利边缘、饱满字重与极致色块反差制造炸裂冲击感。",
+ "generalPromptZh": "高能快闪大字排版海报构图，极简纯色强撞色背景采用左右 50% 均分对撞布局（左侧 【配色甲】、右侧 【配色乙】），正中横跨分界线排布极大特粗无衬线文字 【短词标题】 并严格执行反色切割（左半呈 【配色乙】、右半呈 【配色甲】）；无任何图片、渐变、阴影或装饰边框，只靠锐利边缘、饱满字重与极致色块反差制造炸裂冲击感。",
  "generalMotionZh": "按 4.0 秒等拍硬切节奏推进：每张卡片约 0.44 秒直接硬切切换、绝无淡入淡出。按三套固定版式循环轮换：第一拍整屏单字从 130% 瞬间压回 100%；第二拍同一词排成四行，仅一行实心、其余细描边且实心行逐拍下跳；第三拍左右 50% 撞色底与跨线文字反色硬切；末尾收口词稳定停留一拍压住节拍。",
- "generalPromptEn": "High-energy kinetic flash typography poster on a flat high-saturation split-color canvas divided vertically 50/50 between {COLOR_A} and {COLOR_B}. Spanning dead center across the dividing seam sits a massive extra-bold sans-serif word reading {SHORT_WORD} rendered in inverted split contrast ({COLOR_B} on the left half, {COLOR_A} on the right half). Razor-sharp solid vector shapes, ultra-clean edges, zero imagery, zero gradients, zero drop shadows, maximum punchy graphic contrast.",
+ "generalPromptEn": "High-energy kinetic flash typography poster on a flat high-saturation split-color canvas divided vertically 50/50 between [COLOR_A] and [COLOR_B]. Spanning dead center across the dividing seam sits a massive extra-bold sans-serif word reading [SHORT_WORD] rendered in inverted split contrast ([COLOR_B] on the left half, [COLOR_A] on the right half). Razor-sharp solid vector shapes, ultra-clean edges, zero imagery, zero gradients, zero drop shadows, maximum punchy graphic contrast.",
  "fitTasks": [
   "短视频前四秒抓眼开场钩子",
   "新品发布会与活动预热快闪",

@@ -5,9 +5,9 @@
  "definition": "宽银幕上下黑边锁住电影画幅，黑场短句与情绪空镜越切越快，最终以慢推放大落到质感片名与上映信息，靠加速剪辑拉满期待感。",
  "fitLimit": "需要稳态细读的图表课程、步骤教程或冗长产品参数页，高频硬切与黑场间隔会打断知识连贯理解。",
  "whyItWorks": "2.39:1 上下黑边瞬间唤醒院线观影仪式感；“黑场留白→远景起势→火光冲突→眼神爆点→片名定音”的渐进加速切法，把情绪精准推到最高峰后一举收住。",
- "generalPromptZh": "电影预告片宽银幕分镜构图，上下保留厚重纯黑遮幅黑边形成 2.39:1 宽银幕比例，暗调电影级 {background} 中居中聚焦具有强烈悬念张力的 {subject}，色彩采用高对比冷暖对撞的 {palette}，画面克制极简、主体占比明确，预留居中片名落点空间，配合细腻胶片颗粒与暗角聚焦，呈现大银幕高潮卡点前的屏息质感，可承接极简居中金属感或暖金色 {headline_text}。",
+ "generalPromptZh": "电影预告片宽银幕分镜构图，上下保留厚重纯黑遮幅黑边形成 2.39:1 宽银幕比例，暗调电影级 【背景】 中居中聚焦具有强烈悬念张力的 【主体】，色彩采用高对比冷暖对撞的 【配色方案】，画面克制极简、主体占比明确，预留居中片名落点空间，配合细腻胶片颗粒与暗角聚焦，呈现大银幕高潮卡点前的屏息质感，可承接极简居中金属感或暖金色 【主标题文字】。",
  "generalMotionZh": "按 4.0 秒渐加速预告片节奏推进：0.0–1.1 秒纯黑银幕淡入淡出悬念短句；1.1–1.9 秒硬切远景并缓推放大约 12%；1.9–2.4 秒硬切高反差暖色冲突画面；2.4–2.8 秒极短闪切眼神/细节特写并快速放大；2.8–3.92 秒砸出金色片名与副标，保持轻微缓推至末尾淡出。",
- "generalPromptEn": "Cinematic film trailer widescreen composition with bold solid black letterbox bars top and bottom creating a classic 2.39:1 scope frame, moody high-contrast dark {background} centering a dramatic evocative {subject}, stylized cinematic {palette} color contrast with strong focal isolation and generous negative space, subtle theatrical vignette and fine film grain evoking a suspenseful big-screen crescendo, leaving crisp room for centered warm-gold or metallic {headline_text} title card reveal, clean theatrical framing, no clutter, no watermark.",
+ "generalPromptEn": "Cinematic film trailer widescreen composition with bold solid black letterbox bars top and bottom creating a classic 2.39:1 scope frame, moody high-contrast dark [BACKGROUND] centering a dramatic evocative [SUBJECT], stylized cinematic [PALETTE] color contrast with strong focal isolation and generous negative space, subtle theatrical vignette and fine film grain evoking a suspenseful big-screen crescendo, leaving crisp room for centered warm-gold or metallic [HEADLINE_TEXT] title card reveal, clean theatrical framing, no clutter, no watermark.",
  "fitTasks": [
   "品牌年度大片与发布会倒计时先导片",
   "游戏大作/剧集上线悬念预告",

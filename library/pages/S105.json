@@ -5,9 +5,9 @@
  "definition": "深蓝静谧夜空上错落绽放升空、盛放与垂散不同阶段的金红烟火，底部剪影人群或屋脊承接璀璨倒影与暖金轮廓光，洋溢庆典欢腾。",
  "fitLimit": "清冷极简科技发布、严肃财经说明或需要大面积白底细排表的文档型视频，高对比夜空烟火会强烈分散阅读焦点。",
  "whyItWorks": "烟火从细长上升尾迹、球形初绽到下垂散落的阶段差异赋予静帧强烈时间感；下方低矮暗色天际线与水面反光稳住重心，倒计时与祝福语顺理成章爆发。",
- "generalPromptZh": "新年夜空烟火庆典视觉风格，深邃干净的藏蓝夜空 {background} 占据画面上方三分之二以上，空中高低错落绽放三至四朵处于不同阶段的烟火——细长金色升空尾迹、盛放放射状主烟火与缓缓垂落散开的星屑，主烟火以暖金色 {accent_color} 为主并点缀克制绯红或青蓝尾芒，画面下方三分之一安置低矮深暗的 {subject} 剪影与零星温暖小窗灯火，水面或屋脊边缘清晰映出上方烟火的碎金倒影与暖色轮廓光，空中略带淡淡烟雾层次，喜庆大气不杂乱。",
+ "generalPromptZh": "新年夜空烟火庆典视觉风格，深邃干净的藏蓝夜空 【背景】 占据画面上方三分之二以上，空中高低错落绽放三至四朵处于不同阶段的烟火——细长金色升空尾迹、盛放放射状主烟火与缓缓垂落散开的星屑，主烟火以暖金色 【强调色】 为主并点缀克制绯红或青蓝尾芒，画面下方三分之一安置低矮深暗的 【主体】 剪影与零星温暖小窗灯火，水面或屋脊边缘清晰映出上方烟火的碎金倒影与暖色轮廓光，空中略带淡淡烟雾层次，喜庆开阔舒展不杂乱。",
  "generalMotionZh": "按 4.0 秒跨年倒数爆发节奏展开：0.0–3.0 秒夜空中央依次切换空心描边倒计时数字“3→2→1”，伴随左、右、中三束烟火先后升空并错拍炸开；3.0–4.0 秒倒数归零，数字淡出并亮起暖金色节日祝福标题，中央主烟火同步向外大幅扩散散落，底部城市或屋脊灯火保持安稳亮起。",
- "generalPromptEn": "Festive New Year night fireworks visual style, deep clean midnight-blue sky {background} occupying the upper two-thirds of the frame, three to four multi-stage fireworks staggered at varied heights, showing a streaking rising launch trail, a grand full-bloom main burst, and gracefully cascading golden sparks, primarily rendered in luminous warm gold {accent_color} with restrained crimson or cyan accent sparks and subtle drifted night smoke, the lower third grounded by low dark silhouettes of {subject} with scattered cozy tiny warm window lights and crisp shimmering golden reflections or rim light tracing rooflines and water surfaces below, celebratory yet clean grand atmosphere, no watermark.",
+ "generalPromptEn": "Festive New Year night fireworks visual style, deep clean midnight-blue sky [BACKGROUND] occupying the upper two-thirds of the frame, three to four multi-stage fireworks staggered at varied heights, showing a streaking rising launch trail, a grand full-bloom main burst, and gracefully cascading golden sparks, primarily rendered in luminous warm gold [ACCENT_COLOR] with restrained crimson or cyan accent sparks and subtle drifted night smoke, the lower third grounded by low dark silhouettes of [SUBJECT] with scattered cozy tiny warm window lights and crisp shimmering golden reflections or rim light tracing rooflines and water surfaces below, celebratory yet clean grand atmosphere, no watermark.",
  "fitTasks": [
   "跨年晚会倒计时与新年祝福短片",
   "品牌周年庆与里程碑达成庆祝卡",

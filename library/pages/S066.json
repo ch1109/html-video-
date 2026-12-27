@@ -5,9 +5,9 @@
  "definition": "在深靛黑底色与固定灰细坐标系中，让图形按参数平滑变形并同步高亮右侧公式里的对应符号，用运动把抽象代数和几何曲线一一绑牢。",
  "fitLimit": "需要读出精确坐标数值的工程图纸，或完全没有公式与模型关系的抒情画面。",
  "whyItWorks": "坐标轴纹丝不动给了眼睛稳定参照，只有曲线和被高亮的符号同步变化，观众不用来回猜测到底是哪一个变量带动了图像形状。",
- "generalPromptZh": "深靛黑底（#0F1220）数学演示图解构图，左侧绘制固定不动的细灰直角坐标系（#5B6078）带均匀刻度，上方绘出一条柔和亮青蓝（#58C4DD）主曲线代表 {PRIMARY_CURVE}，一颗明亮金黄（#FFD95A）跟踪点贴附曲线运行；右侧留白居中排布经典衬线体公式 {FORMULA_EXPRESSION}，其中发生变化的符号用同色金黄突出并与 {PROPERTY_CAPTION} 灰白小字上下呼应。整幅画面克制冷静、无多余装饰框、高对比易读。",
+ "generalPromptZh": "深靛黑底（#0F1220）数学演示图解构图，左侧绘制固定不动的细灰直角坐标系（#5B6078）带均匀刻度，上方绘出一条柔和亮青蓝（#58C4DD）主曲线代表 【主曲线主题】，一颗明亮金黄（#FFD95A）跟踪点贴附曲线运行；右侧留白居中排布经典衬线体公式 【核心公式】，其中发生变化的符号用同色金黄突出并与 【属性说明】 灰白小字上下呼应。整幅画面克制冷静、无多余装饰框、高对比易读。",
  "generalMotionZh": "按 4.5 秒四段节奏推进：0.0–1.1 秒坐标轴静止，亮青蓝曲线停驻并让金黄跟踪点沿曲线匀速巡游；1.1–1.9 秒曲线按缓入缓出插值平滑变形为目标形态，右侧公式里的变化项同步切换并短暂亮起金黄提示框；1.9–3.2 秒新曲线稳定停留或轻缓平移，方便读懂新性质标签；3.2–4.4 秒再平滑还原至初始形态形成闭环。",
- "generalPromptEn": "Deep indigo-black (#0F1220) math visualization layout featuring a stationary thin slate-gray Cartesian coordinate grid (#5B6078) with evenly spaced tick marks on the left. A crisp cyan-blue curve (#58C4DD) depicts {PRIMARY_CURVE}, tracked by a solid golden-yellow moving dot (#FFD95A) sliding along the path. On the clean right side sits classic serif typography displaying {FORMULA_EXPRESSION}, with the changing symbol highlighted in matching yellow above a subtle cool-gray caption reading {PROPERTY_CAPTION}. Calm, precise educational aesthetic with generous negative space, crisp vector strokes, and no decorative clutter.",
+ "generalPromptEn": "Deep indigo-black (#0F1220) math visualization layout featuring a stationary thin slate-gray Cartesian coordinate grid (#5B6078) with evenly spaced tick marks on the left. A crisp cyan-blue curve (#58C4DD) shows [PRIMARY_CURVE], tracked by a solid golden-yellow moving dot (#FFD95A) sliding along the path. On the clean right side sits classic serif typography displaying [FORMULA_EXPRESSION], with the changing symbol highlighted in matching yellow above a subtle cool-gray caption reading [PROPERTY_CAPTION]. Calm, precise educational aesthetic with generous negative space, crisp vector strokes, and no decorative clutter.",
  "fitTasks": [
   "数学与物理函数原理推导",
   "信号处理与经济模型网课",

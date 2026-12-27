@@ -5,9 +5,9 @@
  "definition": "在严整深色网格里填入五六种克制明快色与有限基础几何模块，靠固定随机种子按斜线铺开，再让各格错峰旋转九十度不断拼出意外的新图案。",
  "fitLimit": "需要极强单一产品实物特写聚焦的带货画面，或大段细小密集文字叠加排布。",
  "whyItWorks": "单看每一格都极其简单好懂，组合起来却千变万化；局部突然旋转九十度时原本断开的弧线与色块瞬间接通成新图形，制造极具秩序感的好奇与惊喜。",
- "generalPromptZh": "包豪斯与现代生成艺术几何网格构图，满幅严整无留白的 12×7 方形网格阵列无缝拼接，每一格随机填入有限基础几何模块（四分之一圆、同心圆环、对角三角、平行细条纹与双弧转角），配色严格限定在 {PALETTE_COLORS} 等六七种高饱和明快复古撞色与深底色之间；相邻格子的圆弧与斜边在拼接边界形成 {VISUAL_MOTIF_PATTERN} 的奇妙视觉连结。平面纯粹无描边、无渐变、零文字杂物、极具秩序节奏与构成美感。",
+ "generalPromptZh": "包豪斯与现代生成艺术几何网格构图，满幅严整无留白的 12×7 方形网格阵列无缝拼接，每一格随机填入有限基础几何模块（四分之一圆、同心圆环、对角三角、平行细条纹与双弧转角），配色严格限定在 【主配色】 等六七种高饱和明快复古撞色与深底色之间；相邻格子的圆弧与斜边在拼接边界形成 【主视觉纹样】 的奇妙视觉连结。平面纯粹无描边、无渐变、零文字杂物、极具秩序节奏与构成美感。",
  "generalMotionZh": "按 4.0 秒算法循环推进：0.0–1.4 秒几何方块按左上至右下对角斜线波次依次长大铺满，相邻斜线延迟约 0.09 秒；0.9–1.8 秒各格错开起点陆续平滑旋转 90°，弧线与色条意外接合成新图形；1.8–2.9 秒短暂停顿并微调局部模块；2.9–3.8 秒再次错峰转回 90°；3.5–4.0 秒全网格轻巧同步缩小退出形成闭环。",
- "generalPromptEn": "Modern Bauhaus-inspired generative geometric grid composition filling the full frame edge to edge in a crisp 12-by-7 modular square matrix. Every tile contains one clean flat vector primitive (quarter-circle arcs, concentric rings, diagonal split triangles, parallel stripe bars, or curved corner connectors) rendered strictly within {PALETTE_COLORS} against deep dark neutral tiles. Adjacent arcs and diagonals accidentally align across cell seams to form rhythmic {VISUAL_MOTIF_PATTERN} patterns. Crisp razor-flat vector art, zero gradients, zero drop shadows, playful algorithmic precision.",
+ "generalPromptEn": "Modern Bauhaus-inspired generative geometric grid composition filling the full frame edge to edge in a crisp 12-by-7 modular square matrix. Every tile contains one clean flat vector primitive (quarter-circle arcs, concentric rings, diagonal split triangles, parallel stripe bars, or curved corner connectors) rendered strictly within [PALETTE_COLORS] against deep dark neutral tiles. Adjacent arcs and diagonals accidentally align across cell seams to form rhythmic [VISUAL_MOTIF_PATTERN] patterns. Crisp razor-flat vector art, zero gradients, zero drop shadows, playful algorithmic precision.",
  "fitTasks": [
   "设计峰会与艺术节主视觉背景",
   "展陈大屏等候画面与动态墙",

@@ -5,9 +5,9 @@
  "definition": "深蓝斜纹演播室背景下，用底部通栏白底标题条、红斜切角标与最底端滚动字幕构建权威资讯包装，借主窗左缩配合现场窗右滑实现连线分屏。",
  "fitLimit": "冒充真实电视台或媒体机构发布虚假新闻的内容，以及需要细腻留白的情绪叙事短片。",
  "whyItWorks": "固定的版面坐标让观众无需重新找字，红色角标立刻锚定事件状态，主窗让位给现场窗的物理位移把话语权从演播室自然交到事件现场。",
- "generalPromptZh": "新闻播报包装双窗连线构图，深海军蓝动态暗斜条纹背景上规整悬浮两个等高矩形视窗：左侧为 {PRIMARY_STUDIO_VIEW}，右侧为 {FIELD_SCENE_VIEW}，两窗之间留出清晰蓝底间距；视窗下方横贯一条干净纯白底色通栏标题条写有粗黑体 {HEADLINE_TEXT}，标题条左上角斜压一枚鲜红底白字状态角标 {STATUS_TAG}，画面最底端贯穿深蓝黑细栏排布白色连续滚动字幕 {TICKER_TEXT}。整体规整、醒目、零多余装饰。",
+ "generalPromptZh": "新闻播报包装双窗连线构图，深海军蓝动态暗斜条纹背景上规整悬浮两个等高矩形视窗：左侧为 【主演播画面】，右侧为 【现场画面】，两窗之间留出清晰蓝底间距；视窗下方横贯一条干净纯白底色通栏标题条写有粗黑体 【主标题文字】，标题条左上角斜压一枚鲜红底白字状态角标 【状态标签】，画面最底端贯穿深蓝黑细栏排布白色连续滚动字幕 【底部滚动资讯】。整体规整、醒目、零多余装饰。",
  "generalMotionZh": "按 5.0 秒演播室包装节奏推进：0.1–0.6 秒红色状态角标与纯白标题条率先从左侧先快后慢滑入到位；0.8–1.4 秒原本占满画面的主窗平滑向左收窄至半宽，同时右侧现场视窗顺势滑入对齐形成双窗；1.4–4.2 秒双窗稳稳停驻，底部滚动字幕保持匀速左移不中断；4.2–4.8 秒现场窗退回、主窗复原并滑走标题条。",
- "generalPromptEn": "Broadcast news split-screen packaging layout over a deep navy-blue diagonal-striped studio backdrop. Two crisp equal-height rectangular frames sit side by side with a clean gap: the left frame holds {PRIMARY_STUDIO_VIEW} and the right frame displays {FIELD_SCENE_VIEW}. Beneath them spans a full-width solid white lower-third headline bar with bold dark sans-serif text reading {HEADLINE_TEXT}, topped on the left by a slanted vivid red live-style status badge reading {STATUS_TAG}. Along the very bottom edge runs a dark navy ticker ribbon displaying scrolling white micro-copy {TICKER_TEXT}. Authoritative, clean television graphics aesthetic, flat crisp edges, stable readable text zones.",
+ "generalPromptEn": "Broadcast news split-screen packaging layout over a deep navy-blue diagonal-striped studio backdrop. Two crisp equal-height rectangular frames sit side by side with a clean gap: the left frame holds [PRIMARY_STUDIO_VIEW] and the right frame displays [FIELD_SCENE_VIEW]. Beneath them spans a full-width solid white lower-third headline bar with bold dark sans-serif text reading [HEADLINE_TEXT], topped on the left by a slanted vivid red live-style status badge reading [STATUS_TAG]. Along the very bottom edge runs a dark navy ticker ribbon displaying scrolling white micro-copy [TICKER_TEXT]. Authoritative, clean television graphics aesthetic, flat crisp edges, stable readable text zones.",
  "fitTasks": [
   "行业资讯周报与要闻汇总",
   "活动与发布会现场连线包装",

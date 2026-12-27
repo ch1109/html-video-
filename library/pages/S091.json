@@ -30,9 +30,9 @@
  "definition": "以暗蓝或近黑夜色为画布，用长曝光记录运动点光源在空中拖出的连续发光丝带与飞溅火花，并让真实暖色反光映亮周围环境表面。",
  "fitLimit": "明亮日光外景或要求极度平整干净的商务扁平信息图，光线轨迹一旦脱离暗环境反差就会发灰失效。",
  "whyItWorks": "真实夜景提供静止而冷暗的参照物，高亮度连续光轨把不可见的时间轨迹凝固成具象线条，环境地面同步接住暖光漫反射，可信度与奇幻感同时拉满。",
- "generalPromptZh": "长曝光夜景光绘摄影风格，{background} 保持深蓝冷暗夜色调与清晰低光轮廓，画面中 {subject} 保持静止并带有轻微暗影或半透明长曝光残影，前方半空中悬浮流畅连续的 {accent_color} 螺旋与环形光绘丝带，笔锋边缘伴随细密飞溅火星与自然衰减拖尾，发光轨迹真实照亮下方地面纹理与主体受光面并拉出温暖环境反射，空气通透安静，无生硬合成贴边感。",
+ "generalPromptZh": "长曝光夜景光绘摄影风格，【背景】 保持深蓝冷暗夜色调与清晰低光轮廓，画面中 【主体】 保持静止并带有轻微暗影或半透明长曝光残影，前方半空中悬浮流畅连续的 【强调色】 螺旋与环形光绘丝带，笔锋边缘伴随细密飞溅火星与自然衰减拖尾，发光轨迹真实照亮下方地面纹理与主体受光面并拉出温暖环境反射，空气通透安静，无生硬合成贴边感。",
  "generalMotionZh": "按 4.0 秒长曝光书写节奏展开：0.1–2.8 秒高亮笔头携飞溅火星按正弦缓入缓出轨迹从左向右连续挥洒出主光环与辅助波浪线，已走过的光带持续保留并同步照亮下方地面；2.8–3.4 秒完整光迹短暂定格展示全貌；3.4–3.95 秒光带由亮转暗柔和熄灭，收束回静谧夜色。",
- "generalPromptEn": "Long-exposure night light painting photography style, {background} rendered in deep cool indigo darkness with crisp low-light horizon and textures, {subject} held still with subtle ambient shadow or faint translucent long-exposure ghosting, continuous glowing ribbons and overlapping loops of {accent_color} suspended in midair ahead of the subject, accompanied by crisp flying spark trails and naturally tapering light tips, realistic warm light spill and reflections illuminating the ground surface and nearby object planes, clean photographic realism, no hard composited edges, no watermark.",
+ "generalPromptEn": "Long-exposure night light painting photography style, [BACKGROUND] rendered in deep cool indigo darkness with crisp low-light horizon and textures, [SUBJECT] held still with subtle ambient shadow or faint translucent long-exposure ghosting, continuous glowing ribbons and overlapping loops of [ACCENT_COLOR] suspended in midair ahead of the subject, accompanied by crisp flying spark trails and naturally tapering light tips, realistic warm light spill and reflections illuminating the ground surface and nearby object planes, clean photographic realism, no hard composited edges, no watermark.",
  "fitTasks": [
   "品牌周年庆与能量轨迹开篇片",
   "夜间户外运动与音乐MV氛围镜头",
