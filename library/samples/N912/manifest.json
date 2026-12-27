@@ -1,0 +1,46 @@
+{
+  "id": "N912",
+  "title": "抓握交接示例",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 2.15,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "近景连贯演示双手交接复古钥匙的完整四拍：靠近递出→同时抓握受力接触→重心交接→前手松开撤离，绝无穿帮漂浮。",
+  "params": [
+    {
+      "key": "showGuide",
+      "label": "接触标注",
+      "type": "choice",
+      "options": {
+        "on": "显示阶段条",
+        "off": "纯净画面"
+      },
+      "default": "on"
+    },
+    {
+      "key": "keyMetal",
+      "label": "钥匙材质",
+      "type": "choice",
+      "options": {
+        "brass": "复古黄铜",
+        "steel": "银钢密钥"
+      },
+      "default": "brass"
+    },
+    {
+      "key": "speed",
+      "label": "交接节奏",
+      "type": "choice",
+      "options": {
+        "normal": "标准演示",
+        "slow": "加长受力期"
+      },
+      "default": "normal"
+    }
+  ]
+}

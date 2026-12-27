@@ -1,0 +1,46 @@
+{
+  "id": "N835",
+  "title": "动作剪影清晰定姿",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 2.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "浅暖灰双联教学画板同步对照洁净线稿与纯黑实心剪影，在预备、腾跃挥伞与收势三关键姿停顿检验负空间可读性。",
+  "params": [
+    {
+      "key": "showArc",
+      "label": "动作弧线",
+      "type": "choice",
+      "options": {
+        "on": "显示引导线",
+        "off": "隐藏引导线"
+      },
+      "default": "on"
+    },
+    {
+      "key": "layout",
+      "label": "画面对照",
+      "type": "choice",
+      "options": {
+        "split": "双联对照",
+        "silhouette": "纯黑剪影"
+      },
+      "default": "split"
+    },
+    {
+      "key": "paperTone",
+      "label": "画纸底色",
+      "type": "choice",
+      "options": {
+        "warm": "浅暖灰",
+        "ivory": "亮宣纸"
+      },
+      "default": "warm"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "N836",
+  "title": "夸张发力与极值帧",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 4.8,
+  "poster": 1.88,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "清晰演示蓄力压缩→高速涂抹极值拉伸冲刺（多重残影与速度弧）→回弹缓冲三拍节奏，直观展示 Smear Frame 爆发力。",
+  "params": [
+    {
+      "key": "ghostCount",
+      "label": "残影数量",
+      "type": "choice",
+      "options": {
+        "3": "3 道残影",
+        "1": "1 道拖影",
+        "5": "5 道强残影"
+      },
+      "default": "3"
+    },
+    {
+      "key": "showBeats",
+      "label": "三拍提示",
+      "type": "choice",
+      "options": {
+        "on": "显示节拍条",
+        "off": "隐藏节拍条"
+      },
+      "default": "on"
+    },
+    {
+      "key": "slowMo",
+      "label": "审帧速度",
+      "type": "choice",
+      "options": {
+        "normal": "爆发常速",
+        "slow": "慢放看极值"
+      },
+      "default": "normal"
+    }
+  ]
+}
