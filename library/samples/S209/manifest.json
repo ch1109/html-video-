@@ -1,0 +1,29 @@
+{
+  "id": "S209",
+  "title": "尺度旅行",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "对准中心同心圆持续垂直推进缩放，套嵌圆窗与右下比例尺同步跳变。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "尺度旅行"
+    }
+  ]
+}

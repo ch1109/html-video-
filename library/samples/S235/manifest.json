@@ -1,0 +1,29 @@
+{
+  "id": "S235",
+  "title": "数值仪表纸",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "米纸仪表上数字轮从 96.4 滚到 103.7，正号、小数点与 kPa 固定原位，下方红三角指向刻度。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "数值仪表纸"
+    }
+  ]
+}

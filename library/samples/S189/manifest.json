@@ -1,0 +1,29 @@
+{
+  "id": "S189",
+  "title": "声先画后",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "黑幕先以弧形声波纹、括号声音提示与底部波形建声场，再横向撕开亮缝展开晨景。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "声先画后"
+    }
+  ]
+}

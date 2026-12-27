@@ -1,0 +1,29 @@
+{
+  "id": "S172",
+  "title": "赛博都市跑酷",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "深紫夜色天际线叠加品红青蓝霓虹光边与横向速度线，侧视跟拍疾速跃迁。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "赛博都市跑酷"
+    }
+  ]
+}

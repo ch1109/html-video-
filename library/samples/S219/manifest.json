@@ -1,0 +1,29 @@
+{
+  "id": "S219",
+  "title": "圆头玩具厂",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "蓝红圆杆支架挂三枚依次翻面挂牌，前方两只圆轮由红连杆同步驱动旋转。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "圆头玩具厂"
+    }
+  ]
+}

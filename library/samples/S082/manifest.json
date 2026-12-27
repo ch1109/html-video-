@@ -1,0 +1,29 @@
+{
+  "id": "S082",
+  "title": "体育竞技",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 3.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "深蓝斜纹背景，红蓝斜带冲入夹住纯白斜切比分牌，跳分瞬间震动迸发黄光。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "体育竞技"
+    }
+  ]
+}

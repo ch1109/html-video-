@@ -1,0 +1,29 @@
+{
+  "id": "S216",
+  "title": "曲线制图台",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 3.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "冷白方格纸上，橙色贝塞尔控制柄将深蓝直线拉成曲线后收起。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "曲线制图台"
+    }
+  ]
+}

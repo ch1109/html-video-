@@ -1,0 +1,29 @@
+{
+  "id": "S115",
+  "title": "生长之树",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "分形树枝与花朵数量由固定种子生成，保证逐帧可复现。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "生长之树"
+    }
+  ]
+}

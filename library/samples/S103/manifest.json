@@ -1,0 +1,29 @@
+{
+  "id": "S103",
+  "title": "回忆相册",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "示例照片与日期文案仅作演示，可替换为自定义回忆章节。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "首张标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "2022 · 初夏海边"
+    }
+  ]
+}

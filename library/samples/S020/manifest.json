@@ -1,0 +1,27 @@
+{
+  "id": "S020",
+  "title": "粒子科技",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 6,
+  "poster": 3.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "纯深蓝黑背景上由确定性发光点阵从立方体打散成星云再聚拢成球体，支持横竖双画幅自适应。",
+  "params": [
+    {
+      "key": "accent",
+      "label": "粒子高光色",
+      "type": "color",
+      "default": "#38e8ff"
+    }
+  ]
+}

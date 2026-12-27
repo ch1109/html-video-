@@ -1,0 +1,29 @@
+{
+  "id": "S097",
+  "title": "童话绘本",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "温润木桌上的硬壳跨页绘本，中缝翻页实现昼夜场景切换。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "绘本短句",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "星光落进森林屋"
+    }
+  ]
+}

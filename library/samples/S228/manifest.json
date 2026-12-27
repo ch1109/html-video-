@@ -1,0 +1,29 @@
+{
+  "id": "S228",
+  "title": "固定舞台长文案",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 9,
+  "poster": 6.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "左侧固定花盆从泥土抽芽长叶到开花，右侧三段文案依次翻页且背景随章节换色。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "固定舞台长文案"
+    }
+  ]
+}

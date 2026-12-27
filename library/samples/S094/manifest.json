@@ -1,0 +1,29 @@
+{
+  "id": "S094",
+  "title": "治愈系",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "低对比暖奶油与浅米沙配色，配以呼吸微动与飘落花瓣。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "短句",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "慢慢来，今天也很好"
+    }
+  ]
+}

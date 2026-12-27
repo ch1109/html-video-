@@ -1,0 +1,29 @@
+{
+  "id": "S234",
+  "title": "语气字幕谱",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "深蓝底三段短句阶梯落下，关键两字被橙色块压过后收成下划线，中段留白停顿。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "语气字幕谱"
+    }
+  ]
+}

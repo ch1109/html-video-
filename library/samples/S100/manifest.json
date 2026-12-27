@@ -1,0 +1,29 @@
+{
+  "id": "S100",
+  "title": "浪漫告白",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "柔焦桃粉光斑背景、居中律动红心与轻飘花瓣，缓慢托出短句。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "告白短句",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "与你有关的每一天都发光"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "S226",
+  "title": "表情播报间",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "蓝色演播间左下卡通讲师先转眼再转头，右侧柱状图弹出且橙色第四柱最突出。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "表情播报间"
+    }
+  ]
+}

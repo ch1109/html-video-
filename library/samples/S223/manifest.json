@@ -1,0 +1,29 @@
+{
+  "id": "S223",
+  "title": "悬挂牌戏",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "黄球撞击首张红背挂牌后依次连锁摆动翻面，露出五个汉字。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "五字文案",
+      "type": "text",
+      "max": 5,
+      "role": "headline",
+      "default": "万事开头难"
+    }
+  ]
+}

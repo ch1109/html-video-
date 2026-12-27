@@ -1,0 +1,29 @@
+{
+  "id": "S111",
+  "title": "流场丝线",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "四百余条细短线沿确定性曲流前进，暖金与珊瑚丝线汇向右上。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "流场丝线"
+    }
+  ]
+}

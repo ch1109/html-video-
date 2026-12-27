@@ -1,0 +1,29 @@
+{
+  "id": "S120",
+  "title": "沙画流沙",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "六色彩沙按时间依次落下并堆叠成层状波丘。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "沙画流沙"
+    }
+  ]
+}

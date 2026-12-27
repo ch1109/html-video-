@@ -1,0 +1,29 @@
+{
+  "id": "S239",
+  "title": "图解代码剧场",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "左侧代码逐行执行，橙线牵到右侧花朵结果，六瓣由灰变红黄，最终外环亮起。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "图解代码剧场"
+    }
+  ]
+}

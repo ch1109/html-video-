@@ -1,0 +1,37 @@
+{
+  "id": "S236",
+  "title": "改稿现场",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "写作页上逐字回删旧短语、红光标停顿一拍后再打出修订句。",
+  "params": [
+    {
+      "key": "oldText",
+      "label": "原句",
+      "type": "text",
+      "max": 12,
+      "role": "oldText",
+      "default": "很厉害的工具"
+    },
+    {
+      "key": "newText",
+      "label": "改后",
+      "type": "text",
+      "max": 12,
+      "role": "newText",
+      "default": "你会再打开的工具"
+    }
+  ]
+}

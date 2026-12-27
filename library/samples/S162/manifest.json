@@ -1,0 +1,29 @@
+{
+  "id": "S162",
+  "title": "低多边形开放世界",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "低多边形切面山谷与清晰三角阴影，越肩跟拍视角穿行于明朗晴空草地。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "低多边形开放世界"
+    }
+  ]
+}

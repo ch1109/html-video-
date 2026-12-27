@@ -1,0 +1,29 @@
+{
+  "id": "S206",
+  "title": "街区年轮",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "等距街区由中心向外逐栋长起楼房，颜色越新越深，左上年份同步推进至 2020。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "街区年轮"
+    }
+  ]
+}

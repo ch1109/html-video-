@@ -1,0 +1,29 @@
+{
+  "id": "S232",
+  "title": "折页说明书",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "五折说明纸由细条展开，步骤图标依次可读，随后四折翻色突出通电与完成重点。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "折页说明书"
+    }
+  ]
+}

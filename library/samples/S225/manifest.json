@@ -1,0 +1,29 @@
+{
+  "id": "S225",
+  "title": "桌面机械偶",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "纸板小人转头看向右侧照片并抬起带金属铆钉的手臂指向“目的地”，照片亮起红框。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "桌面机械偶"
+    }
+  ]
+}

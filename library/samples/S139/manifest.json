@@ -1,0 +1,29 @@
+{
+  "id": "S139",
+  "title": "四季列车",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "红色列车匀速前行，窗外树景随秒切换春夏秋冬并同步更新左上角字标。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "四季列车"
+    }
+  ]
+}

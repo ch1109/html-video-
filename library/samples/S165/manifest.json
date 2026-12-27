@@ -1,0 +1,29 @@
+{
+  "id": "S165",
+  "title": "钓鱼休闲",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "黄昏湖边安静垂钓，浮标下沉、黄色感叹号跳出，大鱼被提离水面。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "钓鱼休闲"
+    }
+  ]
+}

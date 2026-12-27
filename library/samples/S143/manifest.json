@@ -1,0 +1,29 @@
+{
+  "id": "S143",
+  "title": "音乐粒子山脉",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "四拍律动驱动多层粉紫金粒子山脊与顶部频谱小条起伏。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "音乐粒子山脉"
+    }
+  ]
+}

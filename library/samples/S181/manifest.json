@@ -1,0 +1,29 @@
+{
+  "id": "S181",
+  "title": "活字印房",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "铅灰反字铺满字盘，中间行亮面活字横移让位，红“面”字落入拼成“见字如面旧”。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "活字印房"
+    }
+  ]
+}

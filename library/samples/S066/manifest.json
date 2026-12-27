@@ -1,0 +1,37 @@
+{
+  "id": "S066",
+  "title": "数学演示",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "示例函数与参数用于演示几何与公式联动，可替换为任意解析式。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "参数方程联动"
+    },
+    {
+      "key": "sub",
+      "label": "副标题",
+      "type": "text",
+      "max": 28,
+      "role": "sub",
+      "default": "曲线随 ω 与 φ 平滑变形并同步高亮公式项"
+    }
+  ]
+}

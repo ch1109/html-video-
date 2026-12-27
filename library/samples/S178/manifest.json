@@ -1,0 +1,29 @@
+{
+  "id": "S178",
+  "title": "视觉小说",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "夕阳教室背景、紫发少女立绘发言、左侧弹出两条粉白选项并高亮首项。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "角色对白",
+      "type": "text",
+      "max": 22,
+      "role": "headline",
+      "default": "放学后的天台风很舒服，要一起去吗？"
+    }
+  ]
+}

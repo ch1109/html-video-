@@ -1,0 +1,29 @@
+{
+  "id": "S167",
+  "title": "滑雪滑翔漫游",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "极简矢量雪坡高速下坡跟拍，雪地滚转倾斜与远近松树飞掠传递滑行速度感。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "滑雪滑翔漫游"
+    }
+  ]
+}

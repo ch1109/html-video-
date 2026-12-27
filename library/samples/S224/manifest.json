@@ -1,0 +1,29 @@
+{
+  "id": "S224",
+  "title": "滚珠分拣厂",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "红蓝黄小球从透明漏斗落下，经转向拨片沿轨道分别落入甲、乙、丙三槽。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "滚珠分拣厂"
+    }
+  ]
+}

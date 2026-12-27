@@ -1,0 +1,29 @@
+{
+  "id": "S169",
+  "title": "横版平台跳跃",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "像素小人向右奔跑跳过岩浆、锯齿轮与断崖，旋转金币配合远山云朵视差移动。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "横版平台跳跃"
+    }
+  ]
+}

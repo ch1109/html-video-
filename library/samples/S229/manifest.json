@@ -1,0 +1,29 @@
+{
+  "id": "S229",
+  "title": "景片剧场",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "四层扁平剪影景片以不同速率横向滑移，呈现皮影与立体纸剧场视差。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "景片剧场"
+    }
+  ]
+}

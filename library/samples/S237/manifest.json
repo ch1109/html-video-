@@ -1,0 +1,29 @@
+{
+  "id": "S237",
+  "title": "环形声纹盘",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "黑底圆盘三层声纹短线分色呈现低中高频，白扫描针绕中央数字旋转。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "环形声纹盘"
+    }
+  ]
+}

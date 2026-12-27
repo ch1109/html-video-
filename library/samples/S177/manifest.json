@@ -1,0 +1,29 @@
+{
+  "id": "S177",
+  "title": "卡牌对战",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 4.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "红菱形牌飞入翻面撞向对手蓝牌，碰撞瞬间弹出黄爆裂与“-3”。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "卡牌对战"
+    }
+  ]
+}

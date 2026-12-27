@@ -1,0 +1,29 @@
+{
+  "id": "S160",
+  "title": "机械爆炸拆解",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "装配体沿中心斜轴按序匀速拉开露出内部嵌套，再按原路反向收回闭合。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "机械爆炸拆解"
+    }
+  ]
+}

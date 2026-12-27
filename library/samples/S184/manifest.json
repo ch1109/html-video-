@@ -1,0 +1,29 @@
+{
+  "id": "S184",
+  "title": "窄栏校样",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "暖米白双栏底稿上朱红批注插入符引出修改词，原文撑开槽位后落位成实黑大字。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "窄栏校样"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "S074",
+  "title": "快闪",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 6,
+  "poster": 2.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "高饱和纯色按均匀节拍硬切，三种特粗大字版式高频轮换。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "快闪"
+    }
+  ]
+}

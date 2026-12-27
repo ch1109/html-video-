@@ -1,0 +1,29 @@
+{
+  "id": "S188",
+  "title": "长镜批注",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "人物走过旧店铺，细线注释钉在路灯与盆栽上，前景柱子经过遮挡时收起再展开。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "长镜批注"
+    }
+  ]
+}

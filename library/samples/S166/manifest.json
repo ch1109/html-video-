@@ -1,0 +1,29 @@
+{
+  "id": "S166",
+  "title": "花园种植",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "四粒种子落土、蓝水壶自左向右浇水，绿茎钻出并依次绽放红黄紫粉四朵花。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "花园种植"
+    }
+  ]
+}

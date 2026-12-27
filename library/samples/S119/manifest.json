@@ -1,0 +1,29 @@
+{
+  "id": "S119",
+  "title": "曼陀罗绽放",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 5.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "五层几何花瓣由内向外依次展开，颜色依次为金、橙、玫红、紫、青。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "曼陀罗绽放"
+    }
+  ]
+}

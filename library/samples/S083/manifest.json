@@ -1,0 +1,29 @@
+{
+  "id": "S083",
+  "title": "生成艺术",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "深色网格固定种子填入几何模块，按斜线铺开并错峰旋转 90 度拼出新图案。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "生成艺术"
+    }
+  ]
+}

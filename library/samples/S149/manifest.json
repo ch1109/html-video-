@@ -1,0 +1,29 @@
+{
+  "id": "S149",
+  "title": "多米诺连锁",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "一百多块渐变骨牌沿阿基米德螺旋从外圈倒向中心并撞亮白球。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "多米诺连锁"
+    }
+  ]
+}

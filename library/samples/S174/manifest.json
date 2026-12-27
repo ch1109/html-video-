@@ -1,0 +1,29 @@
+{
+  "id": "S174",
+  "title": "类幸存者割草",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "中央主角被像素怪包围，三把蓝白飞刃环绕切割并触发黄色冲击圈与跳字。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "类幸存者割草"
+    }
+  ]
+}

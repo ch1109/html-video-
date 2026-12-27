@@ -1,0 +1,27 @@
+{
+  "id": "S072",
+  "title": "PPT 发布",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 6,
+  "poster": 4.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "浅灰画布上连续推送带左侧蓝色脊梁线的纯白幻灯片，依次呈现封面、居中卡片放大与柱状图长高。",
+  "params": [
+    {
+      "key": "brandColor",
+      "label": "品牌脊梁色",
+      "type": "color",
+      "default": "#2563eb"
+    }
+  ]
+}

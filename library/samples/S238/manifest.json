@@ -1,0 +1,29 @@
+{
+  "id": "S238",
+  "title": "节拍印章",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 7.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "七拍依次落下红叶与蓝色点阵印记拼成八向花形，随后缩进红色双环徽章。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "节拍印章"
+    }
+  ]
+}

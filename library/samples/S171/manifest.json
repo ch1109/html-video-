@@ -1,0 +1,29 @@
+{
+  "id": "S171",
+  "title": "暗黑奇幻动作",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 7,
+  "poster": 4.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "血红圆月下骑士三段蓝白弧光斩击角兽，伤害跳字与顶部血条联动下降。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "暗黑奇幻动作"
+    }
+  ]
+}

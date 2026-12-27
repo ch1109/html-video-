@@ -1,0 +1,29 @@
+{
+  "id": "S070",
+  "title": "新闻播报包装",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 6,
+  "poster": 3.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "深蓝斜纹演播室背景下呈现底部通栏白底标题条、红斜切角标、底部滚动字幕及主窗左缩配合现场窗右滑连线分屏。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "主标题",
+      "type": "text",
+      "max": 18,
+      "role": "headline",
+      "default": "城市轨道新线今日全线贯通试运行"
+    }
+  ]
+}

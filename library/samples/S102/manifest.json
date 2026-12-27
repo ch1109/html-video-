@@ -1,0 +1,29 @@
+{
+  "id": "S102",
+  "title": "游戏任务",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 5.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "深色俯视关卡地图、高亮定位标推进、经验条增长与底部金框向导对话框。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "任务提示",
+      "type": "text",
+      "max": 20,
+      "role": "headline",
+      "default": "已抵达第 4 站：解锁星穹工坊"
+    }
+  ]
+}

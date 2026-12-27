@@ -1,0 +1,29 @@
+{
+  "id": "S164",
+  "title": "便利店或咖啡馆",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "斜视咖啡馆内店员制作饮品，两位顾客轮流进门点单、取杯并从另一侧离开。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "便利店或咖啡馆"
+    }
+  ]
+}

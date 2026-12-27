@@ -1,0 +1,29 @@
+{
+  "id": "S081",
+  "title": "竖屏种草",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 2.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "浅米粉底三张纯白圆角推荐卡，主卡放大按图、名、五星逐亮、标签与红心顺序展示后滑出换件。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "竖屏种草"
+    }
+  ]
+}

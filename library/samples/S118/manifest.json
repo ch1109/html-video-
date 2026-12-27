@@ -1,0 +1,29 @@
+{
+  "id": "S118",
+  "title": "呼吸圆环",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 2.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "四秒一周期由冷蓝胀成暖橙再缩回，文字随相位切换吸气与呼气。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "呼吸圆环"
+    }
+  ]
+}

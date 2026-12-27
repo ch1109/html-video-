@@ -1,0 +1,29 @@
+{
+  "id": "S197",
+  "title": "任务回执带",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "暖浅底横向阶段站点依次填实打勾并连线着色，下方槽口垂出锯齿纸质小回执。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "任务回执带"
+    }
+  ]
+}

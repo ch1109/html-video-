@@ -1,0 +1,29 @@
+{
+  "id": "S107",
+  "title": "万圣节搞怪",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 4.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "深紫焦橙渐变夜空、发光蹦跳南瓜灯、掠月蝙蝠与粗边搞怪字。",
+  "params": [
+    {
+      "key": "headline",
+      "label": "节日字样",
+      "type": "text",
+      "max": 12,
+      "role": "headline",
+      "default": "不给糖就捣蛋"
+    }
+  ]
+}
