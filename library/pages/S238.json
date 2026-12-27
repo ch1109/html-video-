@@ -61,5 +61,25 @@
   ],
   "by": "measure_cuts",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B1/S238"
+  "sourceKey": "Outsource-W2A/W2A-B1/S238",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布。",
+        "example": "节拍印章"
+      }
+    ],
+    "locked": [
+      "浅米纸底（#FBF7F0）居中按 0.68s 拍点依次落下 4 枚红叶（#D63638）与 4 组蓝点阵（#2563EB）",
+      "前 7 拍拼成八向对称花形，第 7 拍附加 0.16s 补齐末瓣形成完整印记",
+      "5.2–6.6s 整体缩放至 0.72 倍并淡入红色双环徽章外框（#C92A2A）"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg/lerp 工具，无音轨依赖",
+      "纯几何矢量路径渲染，无文字或外部图片请求"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 8 秒（海报帧 7.0 秒）；适合强节拍片头落版徽章动画，不适合无鼓点的舒缓旁白或纯信息卡。"
+  }
 }

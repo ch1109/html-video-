@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S239"
+  "sourceKey": "Outsource-W2A/W2A-B4/S239",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，左侧代码与花瓣结果内置。",
+        "example": "图解代码剧场"
+      }
+    ],
+    "locked": [
+      "深蓝灰底（#0F172A）分屏呈现 5 行内置中文伪代码卡片与右侧/下方 6 瓣花结果舞台",
+      "橙色牵引线（#F97316）随当前激活行（0..4）动态追踪连向花朵，依次染红 3 瓣、染黄 3 瓣与暖白花芯",
+      "5.7–6.8s 第 5 行执行时向外展开黄色亮环（#FACC15）；wide 自动切换左右/上下分屏"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg 工具",
+      "代码行采用系统等宽字体（ui-monospace, SF Mono, monospace），零外链依赖"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅（含 wide 左右/上下自动分屏），固定时长 8 秒（海报帧 6.8 秒）；适合 5–8 行短指令编程教学，不适合数百行工程源码。"
+  }
 }

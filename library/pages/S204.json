@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S204"
+  "sourceKey": "Outsource-W2A/W2A-B4/S204",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，起终点固定为甲港与乙港。",
+        "example": "航路沙盘"
+      }
+    ],
+    "locked": [
+      "深空底（#061124）绘制径向渐变蓝地球与经纬椭圆网，裁剪在球体圆内",
+      "0.5–5.8s 暖黄二次贝塞尔航线（#FBBF24）沿球面画向乙港，白色船点同步领航",
+      "3.8–6.5s 球体半径放大 1.38 倍并微移构图，5.7–6.7s 淡入“乙港 · 抵达”标注"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 伪 3D 球面绘制，无需 WebGL 或地图瓦片请求",
+      "港口标注采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 8 秒（海报帧 6.8 秒）；适合跨海/跨国宏观路线演示，不适合街道门牌级室内外导航。"
+  }
 }

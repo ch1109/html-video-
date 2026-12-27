@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B3/S178"
+  "sourceKey": "Outsource-W2A/W2A-B3/S178",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "角色对白",
+        "effect": "真实绑定底部半透明对话框正文（最多 22 字），在 0.4–2.3 秒按逐字打字机速度显现。",
+        "example": "下课去操场看云好吗，风刚好吹过来？"
+      }
+    ],
+    "locked": [
+      "紫→橙→浅橙夕阳渐变背景（#7C3AED→#F97316→#FDBA74）配 3 条教室窗光柱",
+      "紫发少女立绘固定偏右站位（wide 为 w*0.68），两条选项文案固定且 4.8s 高亮首项",
+      "选项 2.6s 起带 back 缓动自左侧滑入，与底部对话框“星野 · 教室”固定布局分层"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg/lerp 工具",
+      "中文对白与选项采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅（含 wide 立绘与选项宽重排），固定时长 8 秒（海报帧 5.6 秒）；适合二次元对话与双选剧情，不适合严肃新闻或纯几何片。"
+  }
 }

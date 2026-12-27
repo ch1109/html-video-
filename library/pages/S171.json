@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B3/S171"
+  "sourceKey": "Outsource-W2A/W2A-B3/S171",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布。",
+        "example": "暗黑奇幻动作"
+      }
+    ],
+    "locked": [
+      "深紫暗夜渐变背景（#120714→#2A0D1C）叠加居中血红圆月（#B91C1C）与暗色剪影",
+      "固定在 1.0/2.9/4.8 秒触发三段蓝白弧光斩击、骑士冲刺与角兽后撤",
+      "顶部 BOSS 血条与 -320/-480/-760! 跳字联动递减，节奏与数值写死在脚本内"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧渲染，使用 AVSLook 的 ease/seg/lerp 缓动工具",
+      "跳字采用系统无衬线字体（-apple-system, sans-serif），无外链与网络请求"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 7 秒（海报帧 4.2 秒）；适合暗黑动作战斗演出示意，不适合亲子早教、护肤或居家治愈题材。"
+  }
 }

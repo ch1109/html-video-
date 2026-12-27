@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S188"
+  "sourceKey": "Outsource-W2A/W2A-B4/S188",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，两枚批注固定为路灯与盆栽。",
+        "example": "长镜批注"
+      }
+    ],
+    "locked": [
+      "暖灰纸面（#E6DDD0）上 4 间旧店铺立面随 t 平移 0.42w，行走剪影反向横穿画面",
+      "细线折角批注分别锚定路灯（1984）与盆栽，依与前景柱的像素间距动态展开/收起",
+      "前景深棕大柱（#2A2420，宽 92u）按 1.18w 更快速度横扫制造遮挡视差"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，仅使用 AVSLook.clamp 工具",
+      "注释文字采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 8 秒（海报帧 4.2 秒）；适合空间跟拍与遮挡追踪标注示意，不适合静态纯口播或快切混剪。"
+  }
 }

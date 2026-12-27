@@ -46,5 +46,25 @@
   ],
   "by": "ft-intake",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "P-1/S197"
+  "sourceKey": "P-1/S197",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，四站固定为立项/排期/交付/归档。",
+        "example": "任务回执带"
+      }
+    ],
+    "locked": [
+      "暖浅底（#F7F3EB）横向排布 4 个等距站点，墨绿（#1E7F5C）进度线在 0.4–5.8s 贯通",
+      "各站点间隔 1.65s 填实打勾，并自槽口向下吐出 6 齿锯齿纸质小回执（#FFFDF9）",
+      "回执高度随 slipK（out5 缓动）展开，超过 0.55 时显露绿色结果短词"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 ease/seg 工具",
+      "站点与回执文案采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 8 秒（海报帧 6.6 秒）；适合 3–5 步线性任务验收回执展示，不适合复杂分支与并行流程图。"
+  }
 }

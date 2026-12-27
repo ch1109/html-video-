@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S224"
+  "sourceKey": "Outsource-W2A/W2A-B4/S224",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布，槽位固定为甲/乙/丙。",
+        "example": "滚珠分拣厂"
+      }
+    ],
+    "locked": [
+      "深炭底（#181C24）纵置透明漏斗、左右斜轨（#475569）与底部甲/乙/丙三座方槽",
+      "5 颗红/蓝/黄小球按 1.3s 间隔依次下落，经橙色拨片（#F97316）±0.55 rad 转向导流",
+      "每球前 0.7s 垂直落至拨片，后 1.1s 线性斜滑落入对应分类槽"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook 的 lerp/clamp 工具",
+      "槽位汉字采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 8 秒（海报帧 5.2 秒）；适合三元规则分拣与理性归类讲解，不适合发散创意或抒情风景片。"
+  }
 }

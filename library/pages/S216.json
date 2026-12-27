@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B4/S216"
+  "sourceKey": "Outsource-W2A/W2A-B4/S216",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布。",
+        "example": "曲线制图台"
+      }
+    ],
+    "locked": [
+      "冷白方格制图纸底（#F5F8FC，网格距 44u、线色 #E1E9F4）",
+      "深蓝（#163A70）三次贝塞尔曲线在 0.8–3.6s 由直线被对称拉起成 S 形",
+      "两枚橙色虚线控制柄（#F97316）与锚点在 4.6–5.8s 淡出，仅保留纯净曲线"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 贝塞尔路径绘制，使用 AVSLook 的 ease/seg/lerp 工具",
+      "无文字绘制与外部素材依赖，完全离线运行"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅，固定时长 7 秒（海报帧 3.6 秒）；适合矢量设计原理与缓动曲线示意，不适合粗糙涂鸦或热烈节庆风。"
+  }
 }

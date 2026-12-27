@@ -44,5 +44,25 @@
   ],
   "by": "agent",
   "at": "2026-12-27T18:53:19",
-  "sourceKey": "Outsource-W2A/W2A-B3/S176"
+  "sourceKey": "Outsource-W2A/W2A-B3/S176",
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "headline",
+        "label": "标题",
+        "effect": "manifest 登记的标题槽位（上限 16 字），用于作品元数据标注；当前 sample.js 未将该字段绘入画布。",
+        "example": "节奏音游"
+      }
+    ],
+    "locked": [
+      "深紫渐变背景（#140924→#261142）与 4 条透视梯形轨道，wide 模式自动收窄顶底宽度",
+      "预置 24 个音符按 0.30s 间隔依次下落，四轨色值固定为粉/青/黄/绿",
+      "音符过判定线即时累加顶部 COMBO 数字并触发对应轨按键闪光与椭圆涟漪"
+    ],
+    "deps": [
+      "纯离线 Canvas 2D 逐帧绘制，使用 AVSLook.clamp 工具，无音频文件依赖",
+      "顶部计数采用系统无衬线字体（-apple-system, PingFang SC, sans-serif）"
+    ],
+    "outputNote": "支持 16:9 与 9:16 双画幅（含 wide 分支重排），固定时长 8 秒（海报帧 5.2 秒）；适合高能节拍下落演出，不适合静谧助眠或书评朗诵。"
+  }
 }
