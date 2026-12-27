@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N351",
   "whyItWorks": "用具体音素嘴形（闭、宽、圆、扁、齿）替代呆板的音量张合，贴合人眼读唇的视觉习惯；专业提前两帧出嘴形顺应了大脑处理视觉慢于听觉的生理微差，再配眨眼抬眉，表演立刻真实可信。",
+  "generalPromptZh": "基于语音音素分类与同步音频波形（成片须导入真实干声校对），为【动画角色面部】制作专业音素驱动口型同步表演，并开放“口型提前2帧补偿”机制与底部音素块、双播放头可视化对照。阶段一：按真实发音音素将嘴形明确映射为闭口（M/B/P）、宽开（A）、圆唇（O/U）、扁笑（E/I）、齿唇（F/V）与轻合等标准口型，绝不靠单一音量大小盲目张合；阶段二：启用比声音波形峰值提前1至2帧呈现嘴形的专业视听补偿，同步联动自然的眉眼抬升、眨眼与颈部微动融入整体表演；阶段三：收音归回自然闭合。禁止机械按振幅瞎张嘴、口型滞后于声音或孤立动嘴而面部僵死。",
+  "generalPromptEn": "Animate phoneme-driven lip-sync for [CHARACTER_FACE] aligned to an audio waveform (verifying against real dry dialogue in final production), featuring a 2-frame visual lead offset and bottom phoneme blocks with dual playheads. Phase 1: map spoken sounds accurately to distinct shapes—closed (M/B/P), wide open (A), rounded (O/U), stretched (E/I), labiodental (F/V)—rather than flapping blindly to raw volume. Phase 2: display mouth shapes 1 to 2 frames ahead of acoustic peaks for natural human perception, integrating matching eyebrow lifts, blinks, and subtle neck motion. Phase 3: settle smoothly into a relaxed closed mouth. Avoid volume-only flapping, lagging mouths, or frozen upper faces.",
+  "coreTraits": [
+    {
+      "label": "音素塑形",
+      "text": "按闭口、宽开、圆唇、扁笑、齿唇真实音素驱动，非按音量瞎张。"
+    },
+    {
+      "label": "提前两帧",
+      "text": "支持嘴形比声音波形提前一至两帧出现，贴合人眼听感习惯。"
+    },
+    {
+      "label": "全脸协同",
+      "text": "同步联动眉眼起伏、自然眨眼与情绪张力，告别孤立动嘴。"
+    },
+    {
+      "label": "双头透明",
+      "text": "底部音素色块与双播放头清晰展示超前补偿的同步机制。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N351"
 }

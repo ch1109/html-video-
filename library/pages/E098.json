@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E098",
   "whyItWorks": "一颗颗映着新画面的液态水银珠凭表面张力互相吸引粘连并汇成整片，既有未来科幻金属的高反差美学，又靠从小珠聚合到全屏的完形过程牢牢锁住眼球。",
+  "generalPromptZh": "在冷调、金属或未来工业质感的【前场画面A】与【后场画面B】之间制作液态水银珠聚拢转场（前后片段各留转场余量）。阶段一：【前场画面A】清晰停留；阶段二：多颗大小不一、镜面高反光的液态水银珠自画面各处冒出（绝不排成整齐等大的波点），每颗水银珠表面均真实倒映出【后场画面B】的局部曲面影像，相邻珠子靠近时产生物理粘连拉丝并融合成更大液团；阶段三：水银汇成一整片铺满全屏后平滑展平，清晰定格【后场画面B】。禁止用于温暖朴素的生活题材显得过冷，或水银珠等大孤立缺乏粘连融合感。",
+  "generalPromptEn": "Animate a liquid-mercury coalesce transition between cool, metallic [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: hold [SCENE_A] cleanly. Phase 2: emerge variably sized, mirror-reflective mercury droplets across the frame—never uniform polka dots—each visibly reflecting distorted slices of [SCENE_B] while pulling together with realistic surface-tension bridging as droplets merge. Phase 3: fuse into one full-screen metallic sheet that flattens cleanly into [SCENE_B]. Avoid warm rustic subjects where mercury feels too cold, or equal-sized disconnected dots that fail to coalesce.",
+  "coreTraits": [
+    {
+      "label": "大小粘连",
+      "text": "水银珠尺寸有大有小，靠近时产生表面张力粘连融合。"
+    },
+    {
+      "label": "珠映新景",
+      "text": "每颗液态水银珠表面均真实反射下一场景的曲面影像。"
+    },
+    {
+      "label": "冷调契合",
+      "text": "适合冷冽金属与先锋工业风格，温暖朴素题材慎用。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E098"
 }

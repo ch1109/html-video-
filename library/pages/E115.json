@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E115",
   "whyItWorks": "横向滚动的雪花噪带撕裂画面并拉出偏色拖尾，精准复刻家用录像带磁头寻迹故障，既自然掩盖切换跳帧，又瞬间把观众拽回 90 年代私密影像氛围。",
+  "generalPromptZh": "在复古千禧、监控回放或刻意做旧氛围的【前场画面A】与【后场画面B】之间制作VHS录像带磁头跟踪干扰转场（前后片段各留余量）。阶段一：【前场画面A】清晰停留；阶段二：数条横向雪花噪带自上而下滚动扫过并伴随局部横向撕裂错位，同时画面色彩向一侧拖出克制的模拟色度偏移尾巴，始终保留底图可辨轮廓（绝不整屏糊满雪花），在噪带最密滚过处切入【后场画面B】；阶段三：跟踪噪带滚出画底，信号恢复稳定清晰的【后场画面B】。禁止强塞进洁净现代品牌宣传片显得像视频损坏，或全屏铺满雪花看不见内容。",
+  "generalPromptEn": "Create a VHS tape-tracking interference transition between retro, archival, or surveillance-styled [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] clearly. Phase 2: roll distinct horizontal static noise bands downward with localized scanline tearing and subtle one-sided chroma trailing—keeping image contours readable rather than filling the whole screen with snow—swapping to [SCENE_B] as the heaviest band scrolls past. Phase 3: clear tracking bands off the bottom to lock cleanly onto [SCENE_B]. Avoid clean modern brand films where glitches look broken, or total full-screen static.",
+  "coreTraits": [
+    {
+      "label": "成条下滚",
+      "text": "雪花噪带呈清晰横条自上而下滚过撕裂画面，不全屏糊死。"
+    },
+    {
+      "label": "单侧拖色",
+      "text": "模拟信号色度向一侧拉出短尾，还原真实磁带跟踪故障感。"
+    },
+    {
+      "label": "做旧契合",
+      "text": "适配复古回放与监控语境，洁净现代品牌大片切忌误用。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E115"
 }

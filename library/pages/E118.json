@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E118",
   "whyItWorks": "镜头退后把全屏画面收成展厅墙上带倒影的一幅画，横移至相邻画框再推入全屏，借真实美术馆看展动线串联不同主题，让多段独立内容拥有统一策展秩序。",
+  "generalPromptZh": "在主题并列、独立作品展示的【前场画面A】与【后场画面B】之间制作三维展厅画廊移步转场（节奏从容确保看清展厅空间，前后留余量）。阶段一：【前场画面A】全屏清晰停留；阶段二：镜头先稳步后退，显出【前场画面A】作为装裱画作挂在美术馆展墙上且光洁地面映出清晰倒影，随后镜头平稳横向移步至相邻的下一幅画作【后场画面B】正前；阶段三：镜头正向推近至【后场画面B】铺满全屏并停稳。禁止用于同一动作的连续镜头（退出来会打断动作连贯性），或横向移步过快看不出展厅空间。",
+  "generalPromptEn": "Create a 3D gallery-walk transition between independent, parallel-themed [SCENE_A] and [SCENE_B] at a calm, readable pace (with clip handles). Phase 1: hold [SCENE_A] full-screen. Phase 2: pull the camera back cleanly to reveal [SCENE_A] framed on an exhibition wall above a softly reflective floor, then track sideways smoothly to center on the neighboring framed [SCENE_B]. Phase 3: push cleanly forward into [SCENE_B] until full-screen and settle. Avoid breaking continuous single-action shots, or panning so fast the gallery architecture cannot register.",
+  "coreTraits": [
+    {
+      "label": "退移进三步",
+      "text": "退远显框、横向移步、推入全屏三段运镜完整从容。"
+    },
+    {
+      "label": "地面倒影",
+      "text": "展厅光洁地面映出墙面画框微弱倒影，夯实空间真实感。"
+    },
+    {
+      "label": "并列展陈",
+      "text": "专用于独立作品或章节并列展示，连续动作镜头禁用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E118"
 }

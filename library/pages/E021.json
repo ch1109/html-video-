@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E021",
+  "generalPromptZh": "将【总量指标】制作成流量守恒的横向分流图，背景为【背景色】，核心支流用【强调色】标示。阶段一：左侧先静止展示总量条带与【总量数值】；阶段二：总量条带在2秒内缓入缓出自左向右裁切展开，行至分岔节点按各【分项数据】真实比例裂成多条支流，节点前后所有支流宽度之和严格等于原总量宽度（最窄支流不低于约1%画高，极小项合并为“其他”并注明）；阶段三：条带抵达末端后自上而下依次显示各支流名称、数值与占比，并停住核对总和（若有差额须单独列支）。禁止把各支流画成等宽、合计不等于总额、途中无故变宽或只写比例不写总额。",
+  "generalPromptEn": "Create a conserved-flow horizontal split chart for [TOTAL_METRIC] on [BACKGROUND_COLOR] with key branches highlighted in [ACCENT_COLOR]. Phase 1: display the total band and [TOTAL_VALUE] on the left. Phase 2: reveal the flow left-to-right over 2.0s (ease-in-out), splitting at the junction into branches whose widths are strictly proportional to [BREAKDOWN_VALUES] and sum exactly to the trunk width (keeping the thinnest band >=1% frame height and grouping tiny shares into a labeled Other). Phase 3: reveal branch labels, values, and shares top-to-bottom after bands reach their ends, holding to verify the sum (showing any remainder separately). Avoid equal-width decorative bands, mismatched totals, arbitrary mid-path swelling, or percentages without totals.",
+  "coreTraits": [
+    {
+      "label": "宽数守恒",
+      "text": "各支流宽度严格按数值计算，分岔前后总宽度分毫不差。"
+    },
+    {
+      "label": "2秒展开",
+      "text": "主带2秒缓动向右裁切分岔，标签待条带抵达末端再出现。"
+    },
+    {
+      "label": "细项合并",
+      "text": "最窄条带不低于约1%画高，过小项归入其他并写明差额。"
+    },
+    {
+      "label": "总额核对",
+      "text": "同步呈现总量与分项实值，禁止只给比例不给基数。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E099",
   "whyItWorks": "带明暗体积层次的浓烟从一侧翻涌遮蔽全屏，趁最浓密一刻悄然换景再随风散开，用真实大气遮挡替代生硬切镜，为出场人物或悬疑场景拉满神秘仪式感。",
+  "generalPromptZh": "在暗调、悬疑或戏剧化转场的【前场画面A】与【后场画面B】之间制作体积烟雾遮蔽散开转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：带清晰受光面与暗部层次的浓烟自画面一侧翻涌漫入，在烟雾最浓厚完全遮盖底图的极短瞬间隐蔽切换至【后场画面B】；阶段三：浓烟绝不长时间滞留，立即顺势向另一侧消散退场，清晰露出【后场画面B】并停稳。禁止强塞进明亮洁净的商业广告显得画面发脏，或浓烟滞留过久让观众误以为黑屏断片。",
+  "generalPromptEn": "Build a volumetric smoke-roll transition between moody, atmospheric [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] clearly. Phase 2: roll richly shaded smoke—showing distinct lit crests and dark shadows—in from one side, swapping cleanly to [SCENE_B] at peak opacity. Phase 3: clear and dissipate the smoke promptly without lingering, settling cleanly on [SCENE_B]. Avoid bright crisp commercial scenes where smoke reads as dirty, or holding dense smoke too long so viewers think the screen went blank.",
+  "coreTraits": [
+    {
+      "label": "烟有明暗",
+      "text": "烟雾呈现立体的受光层次与暗部起伏，避免平灰贴图。"
+    },
+    {
+      "label": "最浓换幕",
+      "text": "两场切换精准藏在烟雾最浓瞬间，随即干脆散开不拖延。"
+    },
+    {
+      "label": "暗调适配",
+      "text": "契合悬疑、舞台与深色叙事，洁净亮调商业片慎用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E099"
 }

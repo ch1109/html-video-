@@ -1,0 +1,35 @@
+{
+  "id": "N1023",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "对白闪避（处理后）",
+      "alt": "中文旁白（Aoede）叠加 112 BPM 电子和弦鼓组配乐：before 恒定直混抢戏；after 由真实 10ms 帧级 RMS 人声包络驱动（35ms 启动 / 450ms 释放，语音期压低配乐约 10 dB）；双轨等响校准至 -15.9 LUFS（差 0.0 LU）。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1184/after",
+      "file": "audio-0d7aa091.m4a",
+      "type": "audio",
+      "seconds": 11.48,
+      "sha": "47e72810874aefffbdfc99f232cab5e5f33014b72bddda181ec8fac87f87e51b",
+      "at": "2026-12-27T22:01:44",
+      "lufs": -15.9
+    },
+    {
+      "role": "before",
+      "subject": "对白闪避（处理前）",
+      "alt": "对白闪避对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1184/before",
+      "file": "before-a2b417ec.m4a",
+      "type": "audio",
+      "seconds": 11.48,
+      "sha": "4722414f823ddf3b6142de6f3038ca4e440d7406ed4500cebf839f2eb5b0ba62",
+      "at": "2026-12-27T22:01:44",
+      "lufs": -15.9
+    }
+  ]
+}

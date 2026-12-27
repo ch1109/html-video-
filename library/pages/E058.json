@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E058",
+  "generalPromptZh": "将离线分析得到的真实【音频频谱数据】映射为极坐标径向频谱时间圆环（若作示意须在画面标明“模拟”），主色采用【频谱高亮色】。圆环角度匀速映射整段素材时间（指针自正上方出发匀速转满一圈即走完素材时长），半径由内向外严格排布低频至高频频带，各射线长度映射归一化能量并设置明确峰值上限防冲出画框；指针扫过处射线同步点亮，随后按衰减规律缓缓变暗，形成首尾相连的时间环。禁止无音频随机画线、低高内外放反、单根射线爆框或指针转速忽快忽慢。",
+  "generalPromptEn": "Map offline-analyzed [AUDIO_SPECTRUM_DATA] onto a polar radial spectrum ring in [SPECTRUM_COLOR] (explicitly labeled Simulated if illustrative). Map angle linearly to clip time with a steady clockwise hand starting at 12 o'clock for one full revolution, map radius from bass on the inner ring to treble on the outer ring, and scale bar lengths by normalized energy with a strict peak cap so nothing clips out of frame. Brighten bars as the hand sweeps past and decay them smoothly behind it. Avoid drawing random lines without audio, inverting bass/treble rings, letting spikes escape the frame, or uneven hand speed.",
+  "coreTraits": [
+    {
+      "label": "角时径频",
+      "text": "角度匀速对应时间，内圈低频、外圈高频，方向严禁放反。"
+    },
+    {
+      "label": "指针扫亮",
+      "text": "指针自正上方匀速转满一圈，经过处点亮并渐暗形成尾迹。"
+    },
+    {
+      "label": "峰值封顶",
+      "text": "归一化能量设定明确上限，防止极端频点冲出画框。"
+    },
+    {
+      "label": "离线实算",
+      "text": "严格基于真实音频离线分析，无音频示意须标明模拟。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

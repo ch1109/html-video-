@@ -1,0 +1,20 @@
+{
+  "id": "N1017",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "语速情绪递进",
+      "alt": "情绪递进中文旁白干声（Fenrir），叠加前 78% 渐进声压爬坡包络（0.78×→1.12×）与顶点稳落控制、90 Hz 高通与 6% 短混响，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D53/W1251/audio",
+      "file": "audio-79dcbdf8.m4a",
+      "type": "audio",
+      "seconds": 16.91,
+      "sha": "b0a721fe2a538b9c91396d915c9eba2dedf3c53f5f76c5d5bf1471e4b2f30157",
+      "at": "2026-12-27T22:01:39",
+      "lufs": -15.9
+    }
+  ]
+}

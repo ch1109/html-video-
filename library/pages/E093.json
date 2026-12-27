@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E093",
   "whyItWorks": "连续流动的液态玻璃弯曲画面并带出极淡棱镜虹彩，随后迅速恢复平静清晰，用柔软的光学扭曲掩盖切点，既梦幻优雅又不失现代精致科技感。",
+  "generalPromptZh": "在不含精密表格或笔直建筑标线的【前场画面A】与【后场画面B】之间制作液态玻璃流动折射转场（前后片段各留余量）。阶段一：【前场画面A】平整清晰停留；阶段二：画面仿佛隔着一层连续流动的透明液态玻璃产生柔和波状弯曲，弯曲幅度克制以保证主体轮廓始终可辨，边缘仅附带极淡的色散彩虹边，并在流动最盛处平滑融换为【后场画面B】；阶段三：液态波动逐渐平复归零，清晰定格【后场画面B】。禁止用在含密集直线表格的界面显得像排版出错，或扭曲过猛导致主体面目全非。",
+  "generalPromptEn": "Create a liquid-glass refraction transition between organic [SCENE_A] and [SCENE_B] free of strict grids or spreadsheets (with clip handles). Phase 1: hold [SCENE_A] completely flat. Phase 2: ripple the frame as if viewed through continuously flowing liquid glass with restrained distortion so subjects remain recognizable, accented by faint chromatic edge fringes, smoothly blending into [SCENE_B] at peak flow. Phase 3: calm the surface back to zero distortion to hold [SCENE_B]. Avoid scenes with strict tables or straight UI lines that look broken when warped, or extreme distortion that destroys subject identity.",
+  "coreTraits": [
+    {
+      "label": "连续流动",
+      "text": "折射弯曲呈柔和连续液态流动，绝不生硬抖动或断层。"
+    },
+    {
+      "label": "淡彩微边",
+      "text": "边缘仅带极克制的浅淡色散，振幅适中确保主体始终可认。"
+    },
+    {
+      "label": "避开表格",
+      "text": "含精密直线或数据表格的画面慎用，防止弯曲像渲染出错。"
+    },
+    {
+      "label": "平静收尾",
+      "text": "换图后波面彻底归零定格，视频剪辑前后各留转场余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E093"
 }

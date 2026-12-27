@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E088",
   "whyItWorks": "几记带粗粝刷毛飞白的宽大笔刷来回刷过即涂出新画面，把剪辑师变成手握排笔的画师，爽快的运笔节奏既提振能量，又赋予画面鲜明的手工涂鸦态度。",
+  "generalPromptZh": "在不含密集小字的【前场画面A】与【后场画面B】之间制作多笔宽刷涂抹转场（视频剪辑前后各留余量）。阶段一：【前场画面A】完整停留；阶段二：宽幅实体画刷按来回交错的3至5笔清晰节奏依次刷过画幅，每笔边缘保留真实的刷毛分叉飞白痕迹，刷毛所过之处立即同步揭开【后场画面B】；阶段三：最后一笔补齐画角彻底离画，完整定格【后场画面B】。禁止用于包含大量细小文字的画面导致刷一半难以辨读，或偷懒一笔平推刷完失去手工涂抹的节奏感。",
+  "generalPromptEn": "Create a multi-stroke wide-brush wipe transition between [SCENE_A] and [SCENE_B] without dense small text (preserving clip handles). Phase 1: hold [SCENE_A] cleanly. Phase 2: sweep a wide bristle brush back and forth across 3 to 5 distinct overlapping passes with authentic frayed bristle edges, revealing [SCENE_B] immediately wherever each stroke lands. Phase 3: finish covering the corners and clear the brush to hold [SCENE_B]. Avoid frames packed with small text that becomes unreadable mid-wipe, or a single flat wipe that loses tactile brushwork energy.",
+  "coreTraits": [
+    {
+      "label": "多笔来回",
+      "text": "分三至五笔来回交错刷满画幅，建立鲜明手工涂抹节奏。"
+    },
+    {
+      "label": "刷毛飞白",
+      "text": "笔触边缘带真实刷毛分叉与飞白细节，刷到即现新画面。"
+    },
+    {
+      "label": "避开小字",
+      "text": "密集小字画面慎用，防止刷到一半文字残缺影响阅读。"
+    },
+    {
+      "label": "余量留足",
+      "text": "接两段视频时前段尾与后段头须各留足完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E088"
 }

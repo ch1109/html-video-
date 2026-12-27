@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E117",
   "whyItWorks": "环境灯先暗下清场，投影光束打上墙面由虚焦逐渐拧实并放大至满屏，完整模拟放映会开场仪式，让观众自然进入专注欣赏正片的心理状态。",
+  "generalPromptZh": "在演讲发布、作品展映或节奏沉稳的【前场画面A】与【后场画面B】之间制作暗场投影亮起转场（前后片段各留余量）。阶段一：【前场画面A】退去，空间灯光暗下进入清晰可辨的暗场环境（绝不可省去暗场否则不像投影）；阶段二：一道带微弱梯形光束感的投影画面自虚焦朦胧打在墙面上，光影由暗转亮、焦点由虚变实，同时画面平稳微调对准并放大铺满视野；阶段三：彻底合焦并定格为清晰全屏的【后场画面B】。禁止硬塞入极速快剪段落打断呼吸，或无暗场铺垫直接淡入失去投影质感。",
+  "generalPromptEn": "Animate a projector-on reveal transition between measured, presentation-style [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: fade [SCENE_A] down into a distinct darkened room state so the projection reads unmistakably. Phase 2: cast [SCENE_B] onto the wall as a soft, out-of-focus projection beam that brightens, sharpens into crisp focus, and aligns smoothly outward to fill the frame. Phase 3: lock full-screen sharpness on [SCENE_B]. Avoid rapid-fire cuts where the dark beat breaks flow, or skipping the dark phase so it looks like a plain blur dissolve.",
+  "coreTraits": [
+    {
+      "label": "先入暗场",
+      "text": "刻意留出室内熄灯暗场拍，确立真实投影仪启亮语境。"
+    },
+    {
+      "label": "由虚转实",
+      "text": "投影光打上墙后伴随亮度提升、焦距合实与对准放大。"
+    },
+    {
+      "label": "沉稳适配",
+      "text": "契合发布会、展映与章节启幕，高密度快剪中慎用。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E117"
 }

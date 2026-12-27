@@ -1,0 +1,35 @@
+{
+  "id": "N1030",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "画音唇形同步校准（处理后）",
+      "alt": "中文场记倒数干声（Puck）叠加四声精确时间轴参考拍点：before 将人声整体滞后 +155 ms 呈现明显错位双响；after 精准回调至 0 ms 锁死拍点；双轨等响校准，差 0.1 LU。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1262/after",
+      "file": "audio-4d609828.m4a",
+      "type": "audio",
+      "seconds": 7.75,
+      "sha": "3364cacb79492a89d17dd7e5ebee27c39b4e93cac37db8c1f13e303cb6e20af2",
+      "at": "2026-12-27T22:01:51",
+      "lufs": -16.2
+    },
+    {
+      "role": "before",
+      "subject": "画音唇形同步校准（处理前）",
+      "alt": "画音唇形同步校准对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1262/before",
+      "file": "before-98595ac6.m4a",
+      "type": "audio",
+      "seconds": 7.75,
+      "sha": "a97124193c9d36281b6d1132386f1875dc09791aeda42913b04f7b5ee71273ff",
+      "at": "2026-12-27T22:01:52",
+      "lufs": -16.1
+    }
+  ]
+}

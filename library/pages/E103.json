@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E103",
   "whyItWorks": "多片半透明彩色赛璐璐片以不同速度交错滑过并叠加出正片叠底混色，短暂打破单调色彩平衡，用轻盈通透的光学叠加丝滑引出下一段明快画面。",
+  "generalPromptZh": "在时尚、艺术或允许偏色氛围的【前场画面A】与【后场画面B】之间制作半透明彩色滤光片交错滑过转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：多片透明度克制（全程透出底图轮廓不遮死）的【透明色片组】以不同速度交错滑过画面，两片重叠区域按真实光学混色规律产生新的叠色，并趁色片交叠最盛时平滑换为【后场画面B】；阶段三：全部色片先后滑离画框，还原【后场画面B】真实原色并停稳。禁止用于对商品色彩还原有严格精准要求的场景，或色片过浓不透明盖死画面。",
+  "generalPromptEn": "Create an overlapping translucent color-gel slide transition between stylish or editorial [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] clearly. Phase 2: glide multiple lightly tinted [COLOR_GELS] at staggered speeds across the frame—keeping opacity airy enough to read imagery underneath—blending genuine mixed hues where gels overlap while swapping smoothly to [SCENE_B]. Phase 3: clear all gels off-screen so [SCENE_B] rests in true color. Avoid color-critical product showcases or heavy opaque sheets that obscure the image.",
+  "coreTraits": [
+    {
+      "label": "重叠混色",
+      "text": "透明色片交叠区域实时产生真实叠加混色，层次通透。"
+    },
+    {
+      "label": "错速交错",
+      "text": "各色片以不同速度滑过，透明度克制始终透见底层画面。"
+    },
+    {
+      "label": "避准色品",
+      "text": "商品颜色须精准保真时禁用，片出画后彻底还原原色。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E103"
 }

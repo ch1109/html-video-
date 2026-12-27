@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E019",
+  "generalPromptZh": "用100至300个等大圆点组成的【单位点阵】（每个点代表明确数量的对象）展示分类分群过程，背景为【背景色】，常规点为【基础色】，目标类为【强调色】。阶段一：先静止呈现完整方阵建立总数基准；阶段二：属于【目标类别】的点在原位先切换为【强调色】，位置不动；阶段三：全部圆点各自沿独立短弧在0.7秒内分流为两组（各点错峰启动差不超过0.35秒），保证每个点起点与终点唯一对应且总数全程零增减；阶段四：所有点停稳后再浮现各组精确数字与占比（若取整须注明）。禁止途中增减点数、淡出重绘、所有点挤成一团或数字提前出现。",
+  "generalPromptEn": "Animate a dot-regrouping unit chart of 100 to 300 equal dots representing [DATASET_ITEMS] on [BACKGROUND_COLOR], using [BASE_COLOR] and [ACCENT_COLOR]. Phase 1: hold the complete grid so viewers grasp the total count. Phase 2: recolor dots belonging to [TARGET_GROUP] to [ACCENT_COLOR] in place before any motion begins. Phase 3: move every dot along a short individual arc into two separated clusters over 0.7s (staggered within 0.35s), maintaining one-to-one object constancy with zero added or dropped dots. Phase 4: reveal exact group counts and shares only after all dots settle (noting any rounding). Avoid changing dot count, crossfading into a new chart, funneling dots through one bottleneck, or showing numbers early.",
+  "coreTraits": [
+    {
+      "label": "对象守恒",
+      "text": "每个点起止唯一对应，分群全程点数零增减、不淡出重画。"
+    },
+    {
+      "label": "先色后移",
+      "text": "目标点先原位变色建立分类，再全员沿短弧0.7秒错峰分组。"
+    },
+    {
+      "label": "停稳出数",
+      "text": "统计数字与比例在所有点落位停稳后才浮现，取整须明示。"
+    },
+    {
+      "label": "密度适配",
+      "text": "百至三百点读数最清晰，更大基数需标明单点代表的量级。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

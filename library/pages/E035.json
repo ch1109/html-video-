@@ -1,29 +1,49 @@
 {
- "v": 1,
- "id": "E035",
- "gradeNotes": {
-  "summary": "同一位置单点光头与开启 12 帧离散时间窗切片对比，直观区分快处稀疏、慢处密集与连续长曝轨迹的差异。",
-  "checks": [
-   {
-    "zone": "highlight",
-    "label": "当前清晰光头层",
-    "before": "右上角一颗暖白光点居中清晰。",
-    "after": "清晰光点原位叠在切片最上层，没有被残影冲糊。"
-   },
-   {
-    "zone": "accent",
-    "label": "12 帧离散切片",
-    "before": "光头身后一片全黑。",
-    "after": "按时间先后排开 12 颗独立柔光切片：最旧淡紫稀疏，近处橙亮密集。"
-   },
-   {
-    "zone": "shadow",
-    "label": "背景黑位",
-    "before": "近黑底带极暗网格。",
-    "after": "切片外区域仍维持纯净近黑。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T08:36:46"
+  "v": 1,
+  "id": "E035",
+  "generalPromptZh": "对持续运动的【移动主体】制作固定时间窗的连续帧时间切片动效（需缓存连续帧并支持任意时间点精确重算）。保留最近约12帧的真实窄列或位置切片，按帧龄由新到旧平滑衰减亮度与切片宽度；【移动主体】当前位置另存为独立清晰顶层，始终锐利叠于切片之上。主体直线穿行时切片均匀尾随，转弯减速处切片自动变密变亮，转向后尾部随之改道。禁止用普通运动模糊冒充切片、让全部残影同等亮度、主体自身变糊或时间窗长度忽长忽短。",
+  "generalPromptEn": "Create a fixed-window time-slice trail behind a moving [SUBJECT] (caching real sequential frames deterministically for any timestamp). Retain narrow spatial or strip slices from roughly the last 12 consecutive frames, tapering each slice's brightness and width smoothly by age, while compositing the current sharp [SUBJECT] on a dedicated top layer. As [SUBJECT] crosses the frame, slices trail evenly, pack tighter and brighter through slower turns, and pivot direction cleanly after reversals. Avoid substituting motion blur for discrete slices, giving all echoes equal brightness, blurring the active subject, or fluctuating window length.",
+  "coreTraits": [
+    {
+      "label": "真实12帧",
+      "text": "切片取自最近约12帧真实连续画面，时间窗长度全程固定。"
+    },
+    {
+      "label": "按龄衰减",
+      "text": "越旧的切片越窄越暗，转弯减速时自动变密变亮体现节奏。"
+    },
+    {
+      "label": "主体顶层",
+      "text": "当前主体独立置于顶层保持锐利，严禁用模糊冒充时间切片。"
+    },
+    {
+      "label": "确定重算",
+      "text": "支持跳至任意时间点精确还原同一切片状态，保证可复现。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "同一位置单点光头与开启 12 帧离散时间窗切片对比，直观区分快处稀疏、慢处密集与连续长曝轨迹的差异。",
+    "checks": [
+      {
+        "zone": "highlight",
+        "label": "当前清晰光头层",
+        "before": "右上角一颗暖白光点居中清晰。",
+        "after": "清晰光点原位叠在切片最上层，没有被残影冲糊。"
+      },
+      {
+        "zone": "accent",
+        "label": "12 帧离散切片",
+        "before": "光头身后一片全黑。",
+        "after": "按时间先后排开 12 颗独立柔光切片：最旧淡紫稀疏，近处橙亮密集。"
+      },
+      {
+        "zone": "shadow",
+        "label": "背景黑位",
+        "before": "近黑底带极暗网格。",
+        "after": "切片外区域仍维持纯净近黑。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T22:01:54"
 }

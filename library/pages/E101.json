@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E101",
   "whyItWorks": "几道斜角一致的品牌色块以极短错拍依次横扫全屏，借高频方向惯性把观众目光干脆带向下一幕，同时在不经意间强化品牌主视觉配色记忆。",
+  "generalPromptZh": "以定制的【品牌主色与辅助色板】（绝不使用默认模板配色）在【前场画面A】与【后场画面B】之间制作斜边色板横扫转场（前后片段各留余量）。阶段一：【前场画面A】清晰停留；阶段二：两至三块斜边倾角完全一致的纯色板以极短错峰间隔自一侧高速连续扫过画幅，前块刚盖满画幅瞬间立即切换至【后场画面B】并由尾块干脆扫出，绝不中途停顿造成空屏；阶段三：色板全部离画，清晰定格【后场画面B】。禁止套用默认无关色块、斜边角度杂乱或色板停留过久拖慢节奏。",
+  "generalPromptEn": "Animate a diagonal brand-swatch wipe between [SCENE_A] and [SCENE_B] using custom [BRAND_COLORS] rather than generic defaults (keeping clip handles). Phase 1: hold [SCENE_A] cleanly. Phase 2: sweep 2 to 3 solid panels with identical slanted edges swiftly across the screen at tight staggered offsets—swapping to [SCENE_B] under brief full coverage with zero stall so the screen never sits empty. Phase 3: exit all panels cleanly to settle on [SCENE_B]. Avoid leaving default template colors, inconsistent slant angles, or lingering panels that create dead air.",
+  "coreTraits": [
+    {
+      "label": "定制品牌色",
+      "text": "色板必须替换为目标项目专属品牌色，禁用默认模板色。"
+    },
+    {
+      "label": "等斜紧凑",
+      "text": "多块色板斜边角度完全一致，前后错峰极短干脆扫过。"
+    },
+    {
+      "label": "不停空屏",
+      "text": "盖满即切、顺势扫离，杜绝纯色块停留过久变成空屏。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E101"
 }

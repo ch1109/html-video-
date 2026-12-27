@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E006",
+  "generalPromptZh": "在单行【主文案】（建议4至12个字，预留水平字宽余量、固定行高）上制作单一移动波峰的字重波动效，常规状态为细体【基础文字色】，峰值呈现粗体与【强调色】。阶段一：整行先以细体静止起势；阶段二：单一峰值中心在约3.2秒内匀速自左向右扫过每个字符（每字约0.5秒），按字符与波峰的距离平滑计算字重、字号与色彩衰减，确保任一时刻仅有一处最高峰且两侧邻字自然过渡；阶段三：波峰移出后全行恢复细体并留一拍停顿。禁止用描边或阴影假冒变粗、随机乱跳或变宽时挤压碰撞邻字。",
+  "generalPromptEn": "Animate a traveling font-weight wave across a single line [HEADLINE] (4 to 12 characters, fixed line height, pre-spaced for width growth) shifting from light [BASE_TEXT_COLOR] to bold [ACCENT_COLOR]. Phase 1: open briefly in uniform light weight. Phase 2: sweep one peak center linearly from left to right over roughly 3.2s (~0.5s per character), interpolating each character's weight, scale, and color smoothly by distance so only one peak exists at any moment and neighbors taper off gradually. Phase 3: return the full line to light weight with a brief hold. Avoid faking weight with shadows, random per-letter jumping, or colliding characters.",
+  "coreTraits": [
+    {
+      "label": "单峰行进",
+      "text": "任一时刻全行只有一处最高峰，约每字0.5秒匀速从左扫到右。"
+    },
+    {
+      "label": "距离衰减",
+      "text": "字重、字号与颜色按距波峰远近连续插值，邻字平滑过渡。"
+    },
+    {
+      "label": "预留字宽",
+      "text": "提前预留横向余量并锁定行高，防止变粗变宽时撞击邻字。"
+    },
+    {
+      "label": "真重变化",
+      "text": "驱动真实可变字重，禁用阴影描边假装加粗或乱序跳动。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E046",
+  "generalPromptZh": "为已分层绑定的【讲解角色】制作符合人体工学的分级关节指向动作，每次仅指向一处【目标标注区】。阶段一：角色保持自然站姿起势；阶段二：头部与视线先于手臂约0.4秒转向【目标标注区】；阶段三：手臂按肩先抬、肘随后伸开、腕与手指最后到位的层级顺序在0.6秒内展开并带轻微过冲，所有关节严控在自然解剖角度内，指尖精准停在【目标标注区】外侧留白处；阶段四：随即弹出【重点框】并停住讲解（手部可带极微呼吸），讲完按相反次序收回。禁止整根手臂僵硬同甩、手指压盖重点内容、肘部反折或眼神看偏。",
+  "generalPromptEn": "Animate a rigged [PRESENTER_CHARACTER] performing an anatomical jointed pointing gesture toward one [TARGET_CALLOUT] at a time. Phase 1: start from a calm neutral stance. Phase 2: turn the head and gaze toward [TARGET_CALLOUT] roughly 0.4s before the arm moves. Phase 3: extend the arm hierarchically—shoulder lift, elbow extension, then wrist and finger—over 0.6s with slight overshoot within natural joint limits, stopping the fingertip just outside [TARGET_CALLOUT]. Phase 4: pop in the highlight frame and hold with subtle breathing, retracting in reverse order afterward. Avoid swinging the arm as one rigid stick, covering the target with fingers, hyperextending elbows, or misaligned gaze.",
+  "coreTraits": [
+    {
+      "label": "眼先手后",
+      "text": "头部与视线提前约0.4秒转向目标，建立自然指向预告。"
+    },
+    {
+      "label": "三级传递",
+      "text": "肩、肘、腕指按解剖层级0.6秒依次展开并带轻微过冲。"
+    },
+    {
+      "label": "指停框外",
+      "text": "指尖稳停于目标外侧不遮字，单次聚焦一处且逆序收回。"
+    },
+    {
+      "label": "角度合情",
+      "text": "各关节限定在合理生理转角内，杜绝僵硬同甩或反折。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

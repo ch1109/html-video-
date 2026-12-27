@@ -1,0 +1,20 @@
+{
+  "id": "N987",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "低保真节拍",
+      "alt": "82 BPM 离线合成：Dm7-G7-Cmaj7-Am7 电钢和弦（2.8 kHz 低通）+ 圆润低频底鼓/柔化二四拍军鼓/56% 摇摆踩镲 + 低于主乐 26 dB 的黑胶颗粒纹理，经 ffmpeg ebur128 双遍校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D48/W1168/audio",
+      "file": "audio-1b6b586e.m4a",
+      "type": "audio",
+      "seconds": 12.0,
+      "sha": "3e2724f45227929adf303d7ce46d9e52464e129b206207eb1b49b1757d216954",
+      "at": "2026-12-27T22:01:19",
+      "lufs": -15.8
+    }
+  ]
+}

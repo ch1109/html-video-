@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E047",
+  "generalPromptZh": "用绑定角色（或已拍出真实眼神转折的真人素材）的【人物面部】引导【目标图表/信息卡】的视线预告揭示。阶段一：人物先正视镜头与观众建立连接；阶段二：眼球率先提前约4帧转向【图表落点方向】；阶段三：头部紧随眼球用约0.4秒平滑转向同一落点并停稳；阶段四：待视线完全锁定后，【目标图表/信息卡】恰好在视线落点处显现，讲解期间自然眨眼一次；阶段五：讲解结束收起图表，眼球与头部先后转回正视镜头。禁止眼头同步像机器、图表先出人才转头、眼神方向与图表位置偏差或讲完不看回观众。",
+  "generalPromptEn": "Use a rigged character's [CHARACTER_FACE] (or live footage with genuine eye turns) to drive a gaze lead-in reveal for [TARGET_CHART]. Phase 1: open looking directly at the viewer. Phase 2: shift the eyes first roughly 4 frames ahead toward [CHART_POSITION]. Phase 3: follow with a 0.4s head turn to the exact same target and settle. Phase 4: only after the gaze locks, reveal [TARGET_CHART] right at the gaze landing point and hold for explanation with one natural blink. Phase 5: dismiss the chart and return eyes and head to camera. Avoid robotic simultaneous eye-head turns, revealing the chart before the look, mismatched gaze vectors, or never looking back.",
+  "coreTraits": [
+    {
+      "label": "眼先4帧",
+      "text": "眼球提前约4帧转向目标，头部随后0.4秒平滑跟随。"
+    },
+    {
+      "label": "视落图出",
+      "text": "头部停稳锁定落点后图表才现身，位置与视线严丝合缝。"
+    },
+    {
+      "label": "自然眨眼",
+      "text": "停留讲解期间加入一次自然眨眼，消除机械僵硬感。"
+    },
+    {
+      "label": "回视收束",
+      "text": "讲完收起信息后眼头回正看镜头，完成交流闭环。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

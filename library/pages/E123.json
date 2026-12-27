@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E123",
+  "generalPromptZh": "在【页面/图表底图】上执行最多三处手写圈注批改（每条手写短评不超过10字），严格按“先划、再圈、后写”单步推进、一次只做一件事。阶段一：独立图层的荧光笔以正片叠底模式（绝不遮盖底字）沿【重点文本行】平顺划过；阶段二：采用【圈注红/强调色】画出起笔细、中段粗、收笔细的变宽手绘墨带（3套微差笔形以约7Hz轮换营造真实手绘微抖），精准绕开不压盖【关键数字】完整画圈；阶段三：从圆圈拉出指示箭头指向空位，待箭头落稳后再写出【手写短评】并停稳阅读。禁止满屏乱圈失焦、画圈歪斜压住数字或文字早于箭头先冒出。",
+  "generalPromptEn": "Add up to three sequential hand-drawn callouts (notes <=10 words each) over [BASE_DOCUMENT], strictly one action at a time in highlight-circle-write order. Phase 1: sweep a Multiply-blended highlighter on its own layer across [KEY_LINE] so underlying text stays crisp. Phase 2: draw a tapered [ANNOTATION_COLOR] ink loop—thin start, thick middle, thin tail, cycling 3 subtle stroke variants at ~7Hz for authentic hand jitter—cleanly around [KEY_NUMBER] without touching digits. Phase 3: pull an arrow into open whitespace, then write [HANDWRITTEN_NOTE] only after the arrow lands, and hold. Avoid circling the whole screen, cutting across numbers, or showing text before the arrow.",
+  "coreTraits": [
+    {
+      "label": "划圈写三序",
+      "text": "严格按先荧光划行、再红笔圈数、后拉箭写字逐一推进。"
+    },
+    {
+      "label": "叠底不遮字",
+      "text": "荧光笔独立图层正片叠底，红圈精准避开不压盖关键数字。"
+    },
+    {
+      "label": "变宽微抖",
+      "text": "起收细中段粗的变宽墨带配合约7Hz三笔形轮换，手感真。"
+    },
+    {
+      "label": "三处十字限",
+      "text": "单屏最多三处批注、手写短句限十字内，箭落才出字。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

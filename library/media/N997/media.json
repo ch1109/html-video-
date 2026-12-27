@@ -1,0 +1,20 @@
+{
+  "id": "N997",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "品牌声音标识",
+      "alt": "3.0 秒离线合成：C5-E5-G5-C6 四音上行钟琴/马林巴混合泛音（6ms 柔和起音）+ 末音温暖三和弦垫底与 1.2s 轻混响，单声道兼容，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D49/W1238/audio",
+      "file": "audio-682243df.m4a",
+      "type": "audio",
+      "seconds": 3.0,
+      "sha": "597607af5993f8d7f56ef7b682d8210849f2bb17103126d001021f80d71fe938",
+      "at": "2026-12-27T22:01:26",
+      "lufs": -16.0
+    }
+  ]
+}

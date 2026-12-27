@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E106",
   "whyItWorks": "四周向中心尖锐聚拢的漫画速度线会在视网膜上制造极强前冲压迫感，留出中央主体后猛然冲入下一格，瞬间把平静叙事推入高燃冲突或喜剧夸张。",
+  "generalPromptZh": "在主体明确居中且情绪高昂的【前场画面A】与【后场画面B】之间制作漫画速度线冲锋转场（前后片段各留余量）。阶段一：【前场画面A】确立中央主体；阶段二：密集锐利的漫画放射速度线自画面四周边缘向中央尖锐收束刺入，严格在画心留出清晰无遮挡的空白圆域护住主体，线群高速冲刷瞬间切入【后场画面B】；阶段三：速度线向四周迅速退散收净，完整定格【后场画面B】。禁止用于主体偏离中心导致被速度线挡脸，或突兀插进安静舒缓内容显得过于吵闹。",
+  "generalPromptEn": "Create a manga speed-line rush transition between high-energy, center-framed [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: anchor the central subject in [SCENE_A]. Phase 2: fire crisp tapered manga action lines inward from all four borders toward center—keeping a clean central clear zone so the subject is never obscured—and snap cleanly to [SCENE_B] at peak visual rush. Phase 3: retract speed lines swiftly to hold [SCENE_B]. Avoid off-center subjects that get covered by lines, or jarring placement inside quiet calm scenes.",
+  "coreTraits": [
+    {
+      "label": "外粗内尖",
+      "text": "密集漫画速度线从四边向中心锐利收束，冲势凌厉。"
+    },
+    {
+      "label": "中留主体",
+      "text": "画心预留清晰保护区绝不挡住中央主体，冲过即换新格。"
+    },
+    {
+      "label": "高能适配",
+      "text": "契合热血、反转与快节奏场景，安静舒缓段落切忌乱插。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E106"
 }

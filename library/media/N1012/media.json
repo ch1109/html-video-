@@ -1,0 +1,20 @@
+{
+  "id": "N1012",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "自然叙述语调",
+      "alt": "自然中文对话式人声干声（Aoede），施加 85 Hz 高通、220 Hz +1.6 dB 温暖微调、5% 短室内混响与轻微空气底噪，经 ffmpeg ebur128 校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D52/W1179/audio",
+      "file": "audio-158b02b6.m4a",
+      "type": "audio",
+      "seconds": 14.84,
+      "sha": "ed873d47289816d148f5672f397862844b4ffc3ac07d089b94396aaaf2db480c",
+      "at": "2026-12-27T22:01:36",
+      "lufs": -16.0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E033",
+  "generalPromptZh": "依据预先计算好的【音频分频包络】驱动等值线色块（配色【主色系】）的频段染色动效，并明确标注为艺术化视觉表现而非真实温度或频谱读数。阶段一：低频包络升高时，驱动大块色带等值线向外扩张；阶段二：低频回落时，轮廓同步收紧留出呼吸感（绝不持续维持最大面积）；阶段三：高频包络独立映射至色带边缘的细碎颗粒噪声幅度，高频起势时仅边缘颗粒增多，与低频大形变严格分层互不污染；阶段四：收紧归位衔接循环。禁止高低频混控面积、无音频数据伪造同步或每拍全屏闪白。",
+  "generalPromptEn": "Drive a band-driven contour color animation across [COLOR_BANDS] using precomputed [AUDIO_BAND_ENVELOPES], clearly labeled as stylized visualization rather than real temperature or spectrum readings. Phase 1: as the low-frequency envelope rises, expand the main contour thresholds outward. Phase 2: as bass drops, tighten the contours cleanly so the shape breathes rather than staying maxed out. Phase 3: map the high-frequency envelope strictly to fine edge-grain amplitude without altering overall shape, keeping bass and treble layers decoupled. Phase 4: retract to starting size for looping. Avoid letting both bands drive scale, faking audio sync without real data, or flashing the screen white on every beat.",
+  "coreTraits": [
+    {
+      "label": "低频控形",
+      "text": "预计算的低频包络专管等值线大轮廓胀大与收紧，张弛有度。"
+    },
+    {
+      "label": "高频控边",
+      "text": "高频包络仅调节边缘细碎颗粒幅度，与低频形变互不污染。"
+    },
+    {
+      "label": "数据先行",
+      "text": "所有起伏严格来自预先算好的音频包络，严禁无数据硬演。"
+    },
+    {
+      "label": "艺术声明",
+      "text": "画面明示为艺术化音频驱动效果，不冒充真实频谱或温度。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

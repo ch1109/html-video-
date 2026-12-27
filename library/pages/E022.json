@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E022",
+  "generalPromptZh": "为最多8至10条【排名对象】制作连续数值驱动的横向条形图越位换道动效，横轴严格从零刻度起算，领先者以【强调色】标识。阶段一：起始数值与零基准刻度就位；阶段二：所有条目在统一时间进度下连续插值更新条长与数值，仅在后方条目实时数值真正超过前方条目的瞬间，触发两者以约0.5秒缓动上下互换跑道，上升者置于上层，且名称、数值与色条整体联动（同值排序规则固定，数据缺失则暂停并注明）；阶段三：终态停稳并标出最终领先者。禁止按终局提前排座、文字与色条分离、截断零点夸大差距或换位过快看不清。",
+  "generalPromptEn": "Animate a continuous rank-lane-change bar race for up to 8 to 10 [RANKED_ENTITIES] on a strictly zero-based axis, highlighting the leader in [ACCENT_COLOR]. Phase 1: establish starting values and axis ticks. Phase 2: interpolate all bar lengths and numbers along one shared timeline, swapping vertical lanes over ~0.5s easing at the exact moment a trailing bar overtakes a higher one—placing the rising bar on top and moving name, bar, and readout as one unit (using a fixed tie-breaker and pausing with a note if data is missing). Phase 3: hold the final order and mark the leader. Avoid pre-sorting by final rank, detaching labels from bars, truncating zero, or snapping swaps too fast to track.",
+  "coreTraits": [
+    {
+      "label": "交叉换道",
+      "text": "仅在实时数值相交越位瞬间，以约0.5秒缓动上下互换跑道。"
+    },
+    {
+      "label": "整体联动",
+      "text": "名称、色条与实时数字绑定同移，上升条目位于视觉上层。"
+    },
+    {
+      "label": "零轴基准",
+      "text": "条长严格从零刻度按比例计算，同值规则固定不随机跳动。"
+    },
+    {
+      "label": "条目上限",
+      "text": "单屏控制在8至10条以内，遇数据缺失须停住并明确标注。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N185",
+  "generalPromptZh": "利用数量与屏幕坐标完全重合的点状光源，在【前场光源场景A】与【后场光源场景B】之间制作光斑牵线换场。阶段一：【前场光源场景A】清晰静止停留，显出成组点状光源；阶段二：约1.4秒内无关背景剪影彻底淡出隐去，各点光源原地平滑胀大为柔和圆形大光斑；阶段三：在最虚阶段仅留大光斑静停约0.6秒，底色悄悄切换为【后场环境基调】且绝不露出旧景边缘；阶段四：约1.4秒内光斑在原坐标收缩合焦化为【后场新光源】，同时浮现清晰完整的【后场光源场景B】并停稳。禁止前后光源数量位置错位，或最虚阶段旧背景未隐干净露边。",
+  "generalPromptEn": "Connect [SCENE_A] and [SCENE_B] via matching point light sources aligned to identical counts and screen coordinates through a bokeh defocus bridge. Phase 1: hold sharp [SCENE_A] showing its distinct light points. Phase 2: over ~1.4s, fade out all unrelated background silhouettes completely while expanding each light point in place into a large soft circular bokeh disc. Phase 3: hold only the glowing discs for ~0.6s as the backdrop tone shifts cleanly to [SCENE_B]'s mood with zero leftover edges. Phase 4: contract the discs over ~1.4s back into sharp [NEW_LIGHT_SOURCES] as [SCENE_B] resolves and holds. Avoid mismatched light counts/positions or leaking old background edges.",
+  "coreTraits": [
+    {
+      "label": "光点重合",
+      "text": "前后两场点状光源的数量与屏幕坐标严格逐一对齐。"
+    },
+    {
+      "label": "隐底留斑",
+      "text": "失焦阶段无关旧景彻底淡隐，最虚处只留纯净大光斑停顿。"
+    },
+    {
+      "label": "胀停缩实",
+      "text": "光斑先1.4秒变大、停顿0.6秒换底色、再1.4秒缩回变实。"
+    },
+    {
+      "label": "意象牵线",
+      "text": "借同位光斑自然联结两个场景，消除生硬切镜的突兀感。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

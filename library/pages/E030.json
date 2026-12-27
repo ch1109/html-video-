@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E030",
+  "generalPromptZh": "以共享中央【同心圆形/几何锚点】串联多级尺度画面（如由【宏观尺度层】跨至【微观尺度层】），并在画角放置实时【比例尺标尺】，明确标注非连续实拍。阶段一：先静止停留认出【宏观主体】与当前比例尺；阶段二：中央同心圆在约0.87秒内加速放大直至圆边完全越过画框，同时以完全相同的圆形坐标接入下一尺度主体，并在圆边离框瞬间立即切换【比例尺单位】；阶段三：新尺度层停稳供阅读，再按同样同形锚点进入更深一层。禁止无共同几何形状硬切、跨层不更新比例尺、停留过短或把示意图说成连续显微实拍。",
+  "generalPromptEn": "Link nested scale levels from [MACRO_LAYER] down to [MICRO_LAYER] through a shared central [CIRCULAR_ANCHOR] paired with a live [SCALE_BAR] and a clear non-continuous-capture note. Phase 1: hold on [MACRO_SUBJECT] and its current scale unit. Phase 2: accelerate zoom on the central circular form over ~0.87s until its rim clears the frame, bringing in the next scale level aligned to the exact same circular coordinates and updating [SCALE_UNIT] the instant the rim exits. Phase 3: hold the new scale cleanly before repeating for deeper levels. Avoid jumping without a shared shape anchor, leaving the scale bar unchanged, rushing holds, or passing schematics off as continuous microscopy.",
+  "coreTraits": [
+    {
+      "label": "同心锚点",
+      "text": "相邻尺度共用同一中心圆形轮廓，约0.87秒加速离框接续。"
+    },
+    {
+      "label": "过界换尺",
+      "text": "圆形边界越过画框瞬间立即更新比例尺单位，严禁滞后。"
+    },
+    {
+      "label": "每层停读",
+      "text": "每个尺度层均预留清晰停留拍，确保观众认出结构与量级。"
+    },
+    {
+      "label": "如实标注",
+      "text": "比例尺按实际尺寸换算，并写明非一次连续拍摄或实拍显微。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

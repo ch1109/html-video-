@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E020",
+  "generalPromptZh": "为【对比项目组】制作斜率图端点牵引变化动效，统一纵轴量程与【计量单位】，重点条目用【强调色】突出。阶段一：左右两端先处于同一【基期数值】，静置供读清项目名与基准；阶段二：左侧旧值端点全程钉死不动，右侧端点携对应数值标签以同一进度在1.1秒内缓入缓出移至【终期数值】，连线随之实时倾斜；阶段三：右端完全停稳后，延后弹出各项目的精确差值标签并停住比较（数值接近时标签错开并用细线连回端点）。禁止两端同滑、纵轴前后偷换范围、差值提前出现或所有线条同粗同色无主次。",
+  "generalPromptEn": "Animate an endpoint-pull slope chart for [COMPARISON_ITEMS] sharing one fixed y-axis scale and [UNIT], highlighting key series in [ACCENT_COLOR]. Phase 1: start with left and right endpoints aligned at [BASELINE_VALUE] so item labels read cleanly. Phase 2: keep left endpoints permanently fixed while right endpoints and their numeric readouts interpolate together over 1.1s (ease-in-out) to [FINAL_VALUE], tilting each connecting line live. Phase 3: only after right endpoints settle, pop in exact delta callouts and hold for comparison (offsetting tight labels with thin leader lines). Avoid sliding both ends, rescaling the axis mid-motion, revealing deltas early, or giving every line identical visual weight.",
+  "coreTraits": [
+    {
+      "label": "左锚右拉",
+      "text": "左端基期坐标全程固定，仅右端携连线1.1秒缓动至新值。"
+    },
+    {
+      "label": "数位同步",
+      "text": "右端数值随空间位置共用同一插值进度，纵轴量程恒定。"
+    },
+    {
+      "label": "稳后亮差",
+      "text": "差值标签在端点停稳后延后弹出，强化变化结论记忆。"
+    },
+    {
+      "label": "主次避撞",
+      "text": "重点线用强调色区分，临近数值标签错开并以细线回连。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

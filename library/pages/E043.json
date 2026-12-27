@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E043",
+  "generalPromptZh": "为【目标短句/字块组】（总数建议不超过40块，基于固定步长刚体物理预先解算轨迹以确保每次播放结果一致）制作刚体落字与终态吸附动效，背景为【背景色】，字块为【字块色】。阶段一：第一批字块受重力加速落下撞击地面并产生约0.24低反弹系数的小幅弹跳；阶段二：第二批字块紧随落下，与已落字块真实碰撞、歪倒并摩擦减速至完全静止；阶段三：全部停稳后，所有字块在0.7秒内缓入缓出转正并平滑吸附至无重叠的水平阅读网格；阶段四：停住清晰阅读。禁止每次播放随机异果、未停稳提前归位、归位时长时间互穿或终态字符重叠。",
+  "generalPromptEn": "Animate rigid-body falling letter blocks for [HEADLINE_BLOCKS] (up to 40 blocks, pre-baked with fixed-timestep physics for deterministic playback) in [BLOCK_COLOR] on [BACKGROUND_COLOR]. Phase 1: drop the first batch under gravity to hit the floor with a low ~0.24 restitution bounce. Phase 2: drop the second batch to collide genuinely with earlier blocks, tumble, and decelerate to full rest. Phase 3: only after all blocks settle, interpolate them over 0.7s (ease-in-out) upright into a clean, non-overlapping reading grid. Phase 4: hold for reading. Avoid non-deterministic runs, snapping before rest, prolonged interpenetration during alignment, or overlapping letters.",
+  "coreTraits": [
+    {
+      "label": "预算复现",
+      "text": "固定步长预先算好刚体轨迹，保证每次播放落点完全一致。"
+    },
+    {
+      "label": "分批真撞",
+      "text": "字块分批落下发生真实碰撞与0.24低弹跳，摩擦减速至停。"
+    },
+    {
+      "label": "停后归格",
+      "text": "全部静止后再用0.7秒缓动转正吸附至无重叠阅读网格。"
+    },
+    {
+      "label": "数量可控",
+      "text": "同时参与运算的字块控制在40块以内，防止物理卡顿。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

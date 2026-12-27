@@ -1,0 +1,35 @@
+{
+  "id": "N1022",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "混响控制与收干（处理后）",
+      "alt": "同一中文干声（Kore）双轨等响对照：before 施加 58% 湿比 1.75s 强墙面反射混响；after 收干至 8% 湿比 0.35s 短尾并微提 2.6 kHz +1.5 dB；双轨经 ffmpeg ebur128 校准，响度差 ≤ 0.2 LU。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1183/after",
+      "file": "audio-1b411977.m4a",
+      "type": "audio",
+      "seconds": 9.37,
+      "sha": "56b62792b710b3c0e6bf661044d62488aff0cbe5e783ab4aa4c69d21180f3546",
+      "at": "2026-12-27T22:01:43",
+      "lufs": -14.6
+    },
+    {
+      "role": "before",
+      "subject": "混响控制与收干（处理前）",
+      "alt": "混响控制与收干对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1183/before",
+      "file": "before-5796bd18.m4a",
+      "type": "audio",
+      "seconds": 9.37,
+      "sha": "181c5e72edcc43f30bee015d5cd5026c1b242056344771a615d93f164bfdc1a9",
+      "at": "2026-12-27T22:01:43",
+      "lufs": -14.4
+    }
+  ]
+}

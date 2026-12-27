@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E024",
+  "generalPromptZh": "在【文献/原文版面】中对【目标原句】制作可追溯引用牵出动效，荧光标记采用【荧光高亮色】。阶段一：先静止展示【文献/原文版面】确立出处；阶段二：荧光笔在0.8秒内沿【目标原句】逐行划过，随即在原文原位保留一道细定位框；阶段三：直接复制原文逐字节点（绝不改字、改数字或改标点），按来源行与落点行拆成短语纸条，每条用0.95秒缓入缓出（中段上抬约2.4%画高）依次飞至右侧放大排齐，途中保持整条可读且不停留在其他重点字上；阶段四：纸条底色退去，左侧原句定位框与右侧放大引用同时清晰可读。禁止篡改原文、逐字乱飞或移出后原文消失。",
+  "generalPromptEn": "Create a traceable quote pull-out from [SOURCE_DOCUMENT] highlighting [TARGET_QUOTE] in [HIGHLIGHT_COLOR]. Phase 1: hold [SOURCE_DOCUMENT] briefly to establish provenance. Phase 2: sweep a highlighter line-by-line across [TARGET_QUOTE] over 0.8s, leaving a fine locator frame around the original passage. Phase 3: clone exact verbatim text nodes (changing zero characters, digits, or punctuation) as phrase strips and glide them sequentially to the right over 0.95s each (ease-in-out with ~2.4% frame-height mid-arc lift), enlarging them cleanly while keeping every phrase legible mid-flight. Phase 4: fade strip backing so both framed source and enlarged quote read side by side. Avoid altering text, scattering single letters, or erasing the original passage.",
+  "coreTraits": [
+    {
+      "label": "先划留框",
+      "text": "0.8秒逐行荧光划出原句并在原位留细框，原文全程保留。"
+    },
+    {
+      "label": "逐字保真",
+      "text": "牵出层直接复制原文节点，严禁改动字词、数字或标点。"
+    },
+    {
+      "label": "短语弧移",
+      "text": "按短语整条以0.95秒微弧移至右侧放大，途中保持可读。"
+    },
+    {
+      "label": "双处对照",
+      "text": "终态左右原句与放大引用同时清晰呈现，过长句拆两次。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

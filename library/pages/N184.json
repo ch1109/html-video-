@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N184",
+  "generalPromptZh": "保持固定机位与主结构坐标分毫不差，在存在鲜明时间差（如季节、昼夜或物品变化）的【早期场景A】与【后期场景B】之间制作约2秒慢叠化。阶段一：【早期场景A】先静止停留约2.5秒让观众记住环境与道具状态；阶段二：底层【早期场景A】保持满不透明度托底（确保过渡中段整体亮度绝不塌陷发灰），上层【后期场景B】在约2秒内平滑渐显叠加，中段两层画面同时清晰可见、直观看见景物随时间演替；阶段三：完全过渡至【后期场景B】并静止留足观察拍。禁止机位微移导致重影、双层同调透明发灰或前后停留过短看不清细节变化。",
+  "generalPromptEn": "Show a clear passage of time between locked-camera [EARLIER_SCENE_A] and [LATER_SCENE_B]—differing distinctly in season, lighting, or props—via a ~2.0s steady dissolve. Phase 1: hold [EARLIER_SCENE_A] for ~2.5s so viewers register every object. Phase 2: keep [EARLIER_SCENE_A] at 100% opacity underneath (preventing mid-dissolve brightness dip or grayness) while fading [LATER_SCENE_B] smoothly in over ~2.0s so both states overlap legibly mid-transition. Phase 3: hold cleanly on [LATER_SCENE_B]. Avoid camera drift causing ghosting, dipping both layers into muddiness, or rushing holds before details register.",
+  "coreTraits": [
+    {
+      "label": "机位锁死",
+      "text": "前后两场固定结构像素级重合，确保观众认出是同一空间。"
+    },
+    {
+      "label": "满底不灰",
+      "text": "底层保持满不透明、上层缓叠显现，中段亮度不塌陷发灰。"
+    },
+    {
+      "label": "两秒慢叠",
+      "text": "约2秒平滑叠化让两层同时可见，无字幕也能看懂时光流逝。"
+    },
+    {
+      "label": "首尾留读",
+      "text": "前后各留充足静止拍，清晰对照光线与道具的时间差。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

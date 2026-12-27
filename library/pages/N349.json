@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N349",
   "whyItWorks": "严守宽乘高等于 100% 的体积守恒，让弹跳球在沿切线拉长与触地压扁时始终像同一块真实弹性体，避免“忽大忽小”的违和感；底面死死钉住地面吸能再反弹，把冲击力与弹性写进每一帧。",
+  "generalPromptZh": "以【弹跳球/弹性物体】演示严格遵循面积体积守恒（scaleX × scaleY 恒等于100%）的挤压拉伸与落地缓冲规律，底部辅以恒定100%面积锁定条与等时间间距轨迹点阵。阶段一：物体自高点下落加速，等时点阵由密变疏揭示重力加速，形变轴严格贴合瞬时运动轨迹切线拉长变细；阶段二：砸中地面瞬间底面牢牢钉死地面（绝不悬空压扁或穿地），按材质软硬适度横向压宽变扁吸能；阶段三：离地弹起瞬间再次沿切线拉长，越近顶点点阵越密并复原正圆。禁止破坏体积守恒显得忽大忽小、硬垂直拉扯不贴切线或过猛拉细断裂。",
+  "generalPromptEn": "Demonstrate volume-conserving squash and stretch (strictly maintaining scaleX × scaleY = 100%) on a [BOUNCING_OBJECT], paired with a locked 100% area meter and equal-time spacing dots. Phase 1: accelerate downward from the apex—showing dots spreading apart under gravity—stretching along the exact instantaneous motion tangent. Phase 2: on impact, lock the bottom contact point flat on the ground (zero floating or floor clipping) and squash horizontally proportionally to material softness. Phase 3: rebound along the tangent and restore to a true circle as spacing tightens at the apex. Avoid violating volume constancy, rigid vertical-only stretch, or extreme noodle distortion.",
+  "coreTraits": [
+    {
+      "label": "体积守恒",
+      "text": "严格执行宽乘高恒等于100%，拉长必变窄绝不忽大忽小。"
+    },
+    {
+      "label": "切线拉伸",
+      "text": "拉伸主轴实时贴合瞬时轨迹切线，告别僵硬垂直拉扯。"
+    },
+    {
+      "label": "钉地缓冲",
+      "text": "触地挤压底面牢牢贴合地面不悬空穿模，软硬依材质收敛。"
+    },
+    {
+      "label": "点阵显律",
+      "text": "等时轨迹点阵直观展示顶点密、下落疏的重力加减速规律。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N349"
 }

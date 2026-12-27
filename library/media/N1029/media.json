@@ -1,0 +1,35 @@
+{
+  "id": "N1029",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "综合响度达标校准（处理后）",
+      "alt": "中文旁白干声（Charon）：before 构造前半句压低 -9 dB、叠加两处孤立拍手尖峰与后半句骤升的未校准动态失衡；after 施以平稳动态控制与 -1.5 dBTP 真峰值限幅校准至 -16 LUFS；为满足等响对照规范将双轨综合响度校准对齐。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1261/after",
+      "file": "audio-a3fff9b6.m4a",
+      "type": "audio",
+      "seconds": 10.44,
+      "sha": "1599f4de0c1ef81718d9bd488168572ca6f4cbbd73f10a7ddef371bd9374c937",
+      "at": "2026-12-27T22:01:50",
+      "lufs": -15.9
+    },
+    {
+      "role": "before",
+      "subject": "综合响度达标校准（处理前）",
+      "alt": "综合响度达标校准对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1261/before",
+      "file": "before-c977ab76.m4a",
+      "type": "audio",
+      "seconds": 10.45,
+      "sha": "03682f3e50c0fed3752036ffc22375dfb3c0451d4ac7ae28d3321d0352eb2d62",
+      "at": "2026-12-27T22:01:51",
+      "lufs": -16.0
+    }
+  ]
+}

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E077",
   "whyItWorks": "将整幅影像折成带明暗折痕的实体信纸再对折飞出，把抽象的“翻篇结束”变成人人熟悉的寄信仪式，既交代了段落收束，又给下一幕留出温情留白。",
+  "generalPromptZh": "在不含待读重要文字的【前场画面A】与【后场画面B】之间制作物理折信飞离转场（前后片段各留转场余量）。阶段一：【前场画面A】完整停留；阶段二：画面转化为信纸质感，以清晰可辨的节奏依次对折再对折，每道折痕随折叠角度实时呈现明暗光影变化；阶段三：待信纸彻底折好成形后，再轻快飞离画框露出底层的【后场画面B】并停稳。禁止节奏过快看不清折了几次、尚未折完就提前飞走、折痕平淡无明暗变化或用在包含关键文字的前场画面上。",
+  "generalPromptEn": "Create a letter-fold departure transition between text-light [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: hold [SCENE_A] flat. Phase 2: turn [SCENE_A] into paper stock and execute distinct, readable sequential folds (fold once, then fold again), rendering angle-accurate shading along every crease. Phase 3: only after the last fold completes, send the folded letter flying off-screen to reveal and hold [SCENE_B] underneath. Avoid rushing so fold counts blur, flying away mid-fold, flat unshaded creases, or folding frames with vital text.",
+  "coreTraits": [
+    {
+      "label": "分次对折",
+      "text": "放慢节奏让观众看清对折再对折的完整工序，不糊成一团。"
+    },
+    {
+      "label": "折痕明暗",
+      "text": "每道折线随翻折角度实时产生真实明暗对比与立体感。"
+    },
+    {
+      "label": "折毕才飞",
+      "text": "彻底折叠成信后才飞出画外揭开下场，次序井然不抢拍。"
+    },
+    {
+      "label": "避重文字",
+      "text": "前场有关键文字时慎用，视频剪辑前后须各留转场余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E077"
 }

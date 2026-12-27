@@ -1,0 +1,20 @@
+{
+  "id": "N1014",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "克制新闻播报腔",
+      "alt": "客观中性中文播报干声（Charon），施以 100 Hz 高通、2.8 kHz +2.6 dB 清晰度提升与紧致动态软限幅，经 ffmpeg ebur128 校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D52/W1248/audio",
+      "file": "audio-a43a41ff.m4a",
+      "type": "audio",
+      "seconds": 14.02,
+      "sha": "bcf5bb8e3ea015dd4a36e4b8840434c241b3198b3a18293517cb392e33be241f",
+      "at": "2026-12-27T22:01:37",
+      "lufs": -15.8
+    }
+  ]
+}

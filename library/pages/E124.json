@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "E124",
+  "generalPromptZh": "为高记忆点单句核心金句【主标题文案】（最多28字，超过两行时改整句同落防遮挡，不可每句滥用）制作底边锚定文字弹性入场动效。阶段一：文字在0.3秒内按时间平方规律加速竖直坠落，砸中基准底边瞬间沿底边锚点压至最扁（字底严禁离开地面）；阶段二：触底后按正弦绝对值乘以剩余时间平方的阻尼规律，从画面中线向左右两侧依次错峰回弹，严格只弹两下且第二下幅度明显小于第一下，压扁量同步衰减归零；阶段三：整句恢复标准字形彻底停稳供阅读。禁止绕文字中心缩放导致字底悬空、连弹三四下停不稳或每句话都套用引起审美疲劳。",
+  "generalPromptEn": "Animate a bottom-anchored elastic drop entrance for one standout [KEY_HEADLINE] (max 28 chars; drop whole lines if exceeding two rows; use sparingly). Phase 1: drop text vertically over 0.3s with quadratic gravity acceleration, squashing maximally at bottom contact with the scale anchor locked strictly to the baseline so letters never lift off the floor. Phase 2: rebound outward from the horizontal center line in a staggered wave, bouncing strictly twice with decaying squash and a visibly smaller second bounce via damped sine-squared decay. Phase 3: settle flat at 100% shape for reading. Avoid center-anchored squashing, bouncing 3–4 times endlessly, or repeating on every sentence.",
+  "coreTraits": [
+    {
+      "label": "底边锚压",
+      "text": "0.3秒加速砸地且缩放基准锁死底边，最扁瞬间字底不离地。"
+    },
+    {
+      "label": "中向两侧",
+      "text": "按距画面中线远近由中间向两边依次弹回，拒绝整句齐晃。"
+    },
+    {
+      "label": "两弹即稳",
+      "text": "严格只弹两下且逐次衰减归零，绝不连弹三四下妨碍读字。"
+    },
+    {
+      "label": "克制上限",
+      "text": "全句限28字、超两行改整句落，仅给核心金句不滥用。"
+    }
+  ],
   "views": {
     "T03": {
       "case": "",
@@ -8,5 +28,5 @@
     }
   },
   "by": "claude",
-  "at": "2026-12-26T13:27:38"
+  "at": "2026-12-27T22:01:57"
 }

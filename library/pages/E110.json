@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E110",
   "whyItWorks": "画面从一侧崩解为取自原图色彩的细沙并顺同一风向飘散，把硬朗影像化为不可逆的时间尘埃，天然唤起告别、消逝与沧桑变迁的深沉诗意。",
+  "generalPromptZh": "在沧桑流逝、告别或历史消散语境的【前场画面A】与【后场画面B】之间制作细沙风化消散转场（前后片段各留余量）。阶段一：【前场画面A】完整停留；阶段二：画面自一侧边缘逐步瓦解为极细腻的砂砾颗粒（颗粒直径微细绝不像粗糙像素块），每粒细沙均精确采样自画面原位真实像素颜色，并顺着同一统一风向由缓到急飘散出画；阶段三：随旧画化沙散尽，清晰露出底层的【后场画面B】并停稳。禁止强塞进热闹欢快内容显得丧气低落，或颗粒画得过大像粗劣马赛克。",
+  "generalPromptEn": "Create a sand-erosion wind-dissolve transition between elegiac, passage-of-time [SCENE_A] and [SCENE_B] (keeping clip handles). Phase 1: hold [SCENE_A] solid. Phase 2: crumble [SCENE_A] progressively from one edge into fine sand grains—never chunky pixel blocks—sampling each grain's exact original color from the source pixel and sweeping all grains steadily in one unified wind direction. Phase 3: clear the drifting dust off-frame to leave [SCENE_B] sharp beneath. Avoid upbeat celebratory scenes where erosion feels bleak, or oversized boxy particles.",
+  "coreTraits": [
+    {
+      "label": "原色细沙",
+      "text": "颗粒极细且逐点取自原画面真实色彩，绝不像粗像素块。"
+    },
+    {
+      "label": "统一风向",
+      "text": "自一侧渐次风化，所有细沙顺同一风向流散离画。"
+    },
+    {
+      "label": "沧桑语境",
+      "text": "契合时间流逝与告别情绪，欢快热闹题材切忌误用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E110"
 }

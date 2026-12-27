@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E072",
   "whyItWorks": "体积光从画面真实亮部由内向外喷薄膨胀，先用高光溢满制造情绪升华，再以比放出更慢的节奏柔缓退去露出新场景，天然赋予换场神圣与希望感。",
+  "generalPromptZh": "在具备明确高亮光源区域（如窗口、缝隙或天光）的【前场画面A】与【后场画面B】之间制作体积光束穿透转场（前后片段各留转场余量）。阶段一：【前场画面A】清晰停留并显出真实亮处；阶段二：带清晰方向感与层次的一束束体积光从画面真实亮部向外穿透扩散，逐步铺满画幅并留出光束纹理（绝不漂成死白一片）；阶段三：在光束最满处切入【后场画面B】，随后以明显慢于放出的舒缓节奏缓缓收光退散，清晰露出【后场画面B】。禁止在全暗画面硬贴光束、光过白看不出射向或收光比放光急促。",
+  "generalPromptEn": "Animate a volumetric light-ray breakthrough transition between [SCENE_A] and [SCENE_B] anchored to a real bright area (with clip handles). Phase 1: hold [SCENE_A] clearly showing its bright window or sky source. Phase 2: project directional volumetric rays outward from that exact bright source, expanding across the frame while preserving distinct beam direction rather than clipping to flat white. Phase 3: swap to [SCENE_B] at full coverage, then retract the rays noticeably slower than they expanded to settle on [SCENE_B]. Avoid pasting rays onto dark sourceless scenes, blowing out beam direction, or retracting too abruptly.",
+  "coreTraits": [
+    {
+      "label": "真亮发束",
+      "text": "体积光束必须从画面真实亮部射出，杜绝暗场硬贴素材。"
+    },
+    {
+      "label": "有向不死白",
+      "text": "光束铺满过程保留清晰方向感与层次，不漂成一片死白。"
+    },
+    {
+      "label": "快放慢收",
+      "text": "换景后光束收回速度明显慢于放出，留出舒缓余韵。"
+    },
+    {
+      "label": "余量留足",
+      "text": "适配两段视频衔接时，前尾与后头各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E072"
 }

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N109",
+  "generalPromptZh": "在底色或光线反差鲜明的【前场画面A】与【后场画面B】（可保持核心构图坐标一致强化状态对比）之间制作零缝隙整页推挤换页转场。阶段一：【前场画面A】静止停留建立基准状态；阶段二：在约0.8秒内，【后场画面B】紧贴【前场画面A】右边缘（或约定单侧）沿同一水平方向进场，并将【前场画面A】平稳推离画外——两张画面的平移量绑定同一条先慢后快再慢的进度曲线且像素对齐，确保两画间距恒等于画幅宽度、边界严丝合缝零缝隙；阶段三：推至整屏到位直接停稳（绝不回弹过头）并静止展示【后场画面B】。禁止出现黑缝、两画速度脱节或到位回弹。",
+  "generalPromptEn": "Execute a zero-gap full-frame push transition between contrasting [SCENE_A] and [SCENE_B] (optionally matching key composition coordinates to highlight state change). Phase 1: hold [SCENE_A] steady. Phase 2: over ~0.8s, slide [SCENE_B] flush against [SCENE_A]'s edge along one shared horizontal axis, pushing [SCENE_A] cleanly off-screen—binding both translations to one pixel-aligned ease-in-out progress curve so zero gap ever appears. Phase 3: land squarely full-frame with zero overshoot or bounce and hold [SCENE_B]. Avoid black seams between frames, desynced velocities, or elastic rebound at rest.",
+  "coreTraits": [
+    {
+      "label": "紧贴零缝",
+      "text": "两张整屏画面像素对齐且间距恒等于画宽，边界绝无黑缝。"
+    },
+    {
+      "label": "同曲同步",
+      "text": "进出方向完全一致，共用同一条先慢后快再慢缓动曲线。"
+    },
+    {
+      "label": "到位即停",
+      "text": "约0.8秒推满全屏后干脆落稳，绝不出现过头或弹性回弹。"
+    },
+    {
+      "label": "色差醒目",
+      "text": "前后两场拉开底色或明暗反差，让推挤分界线一眼分明。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

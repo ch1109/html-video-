@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E042",
+  "generalPromptZh": "通过真实布尔减法从实心【基础几何块】（配色【主体色】）中切出负形【目标标志/图形】（涉及品牌标志须先获授权并核对官方终稿）。阶段一：先静止展示完整实心【基础几何块】；阶段二：具备清晰运动轨迹的【切割形状】在1.2秒内缓入缓出移入目标坐标，与实心主体实时执行布尔求差，真实挖出干净透明负形空白；阶段三：切割定格后整体轮廓轻微缩放回弹一次确认成形，随后再淡入【图形名称】并停稳记忆轮廓。禁止用同背景色块覆盖冒充挖空、实心与空洞反转、切割边缘掉碎渣或名称早于图形出现。",
+  "generalPromptEn": "Carve a negative-space [TARGET_MARK] out of a solid [BASE_FORM] in [PRIMARY_COLOR] via real boolean subtraction (verify official brand assets and permissions before adapting logos). Phase 1: hold the intact solid [BASE_FORM]. Phase 2: glide [CUTTER_SHAPES] along clear paths over 1.2s (ease-in-out) into position, computing live boolean differences to punch crisp true cutouts. Phase 3: once settled, give the finished silhouette one subtle scale pulse to confirm completion, then fade in [MARK_NAME] and hold. Avoid covering with background-colored patches, inverting solid and void, leaving jagged boolean artifacts, or revealing the name before the mark forms.",
+  "coreTraits": [
+    {
+      "label": "真实求差",
+      "text": "1.2秒轨迹移入并实时布尔减法挖空，禁用底色块假盖。"
+    },
+    {
+      "label": "轮廓轻鼓",
+      "text": "切割定格后轮廓微缩放一次确认完成，再淡入名称。"
+    },
+    {
+      "label": "边缘洁净",
+      "text": "切割全程与终态无碎片毛刺，空白比例精准锁定。"
+    },
+    {
+      "label": "授权核验",
+      "text": "涉及商业品牌标志时须获许可并严格核对官方终图。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

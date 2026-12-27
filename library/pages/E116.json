@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E116",
   "whyItWorks": "一条细扫描线匀速推进，把旧画面真实像素拉成绵长水平彩条再收拢为新画面，借前后色带的色彩连续过渡消除突兀感，充满先锋数字艺术实验气息。",
+  "generalPromptZh": "在色彩层次丰富且具现代数字语境的【前场画面A】与【后场画面B】之间制作扫描线像素拖曳转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：一条垂直扫描线持续稳定地自一侧向前推进绝不折返，线前采样【前场画面A】当前列的真实像素色值并向后拉出细长斑斓的横向色纹，同时扫描线后方顺势揭开或收束为【后场画面B】；阶段三：扫描线走出画边，横纹收净定格于【后场画面B】。禁止强用于传统古风或纯单色乏味画面（单色拉不出色彩层次）。",
+  "generalPromptEn": "Build a pixel-stretch scanline transition between richly colored, digital-toned [SCENE_A] and [SCENE_B] (retaining clip handles). Phase 1: hold [SCENE_A] crisply. Phase 2: advance a single vertical scanline continuously forward across the frame without stalling, sampling real column pixel colors from [SCENE_A] into long horizontal color streaks while uncovering [SCENE_B] smoothly in its wake. Phase 3: clear the scanline off-frame to settle cleanly on [SCENE_B]. Avoid traditional period topics where digital streaks clash, or monochrome flat images that lack streak variety.",
+  "coreTraits": [
+    {
+      "label": "真色拉纹",
+      "text": "横向长纹实时采样自画面原像素真实色彩，层次分明。"
+    },
+    {
+      "label": "单向推进",
+      "text": "扫描线始终稳定向前走到底，拉纹与揭新画一气呵成。"
+    },
+    {
+      "label": "多彩数字",
+      "text": "适合色彩丰富的现代数字题材，传统或纯单色画面慎用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E116"
 }

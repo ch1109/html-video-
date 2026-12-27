@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E122",
+  "generalPromptZh": "为最多8条【竞争主体】（每条名称不超过6字）制作时间序列动态排名赛跑条形图，右上/角部全程常显【当前年份/时间】，同一时刻仅当前第一名标为【领跑强调色】、其余保持统一中性色。阶段一：初始年份与按1、2、5倍数动态定标的横轴就位；阶段二：各时段内数值线性插值增长，按每十分之一段刷新一次实时名次，横轴刻度随当前最大值平滑缩放，仅在后条数值真正相交超越前条的瞬间触发平滑步进换位（节奏从容看清超车过程）；阶段三：抵达终年停稳展示最终格局。禁止名次提前或滞后交换与数值打架、每条乱配彩虹色无主次或推进过快看不清超车。",
+  "generalPromptEn": "Animate a time-series bar-chart race for up to 8 [COMPETING_ENTITIES] (labels <=6 characters) with [CURRENT_YEAR] continuously visible and only the active leader highlighted in [LEADER_ACCENT_COLOR] while all other bars stay neutral. Phase 1: establish starting values and a 1-2-5 dynamic horizontal scale. Phase 2: linearly interpolate values per period, recalculating ranks every tenth of a period with smooth step swaps strictly at the exact moment values cross, while scaling the x-axis smoothly to the live maximum at a readable pace. Phase 3: hold the final year clearly. Avoid early or late rank swaps, assigning a different loud color to every bar, or racing too fast to track overtakes.",
+  "coreTraits": [
+    {
+      "label": "相交才换",
+      "text": "数值线性插值且仅在实时相交瞬间平滑换位，数位严合。"
+    },
+    {
+      "label": "单色领跑",
+      "text": "同一时刻仅第一名亮起强调色，其余统一中性色不花乱。"
+    },
+    {
+      "label": "动态标尺",
+      "text": "横轴按1、2、5倍数随当前最大值平滑伸缩，年份常显。"
+    },
+    {
+      "label": "精控八条",
+      "text": "单屏最多八条、名称限六字内，节奏从容看清每次超车。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

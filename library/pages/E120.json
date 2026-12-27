@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E120",
   "whyItWorks": "两片带真实垂坠褶皱的幕布从中缝向两侧上方优雅提起，直接唤醒剧场好戏登台的集体记忆，天然给新场景赋予隆重揭幕的正式仪式感。",
+  "generalPromptZh": "仅用于开篇揭幕或重要压轴节点（切忌在片中反复拉幕），在【前场幕面/画面A】与【后场画面B】之间制作舞台大幕对开提起转场（前后留余量）。阶段一：【前场幕面/画面A】呈现带清晰竖向布料褶皱与立体光影的垂坠幕布质感；阶段二：幕布从正中竖缝向左右两侧同时朝外上方优雅提起拉开，布料褶皱随拉扯实时聚拢变形并投下自然阴影，完整揭开后方的【后场画面B】；阶段三：两片幕布完全退出画面两侧上角，干净定格【后场画面B】。禁止省去布料褶皱沦为僵硬平面左右对开，或在片子中段频繁滥用。",
+  "generalPromptEn": "Create a theatrical stage-curtain draw transition—reserved for key openings or major reveals rather than mid-video repetition—from [CURTAIN_FACE_A] to [SCENE_B] (retaining clip handles). Phase 1: render [CURTAIN_FACE_A] with rich vertical fabric pleats and soft drape shading. Phase 2: part the center seam cleanly, lifting and gathering both halves outward and upward with live fold compression and shadows to unveil [SCENE_B] behind. Phase 3: clear both curtains past the upper corners to hold [SCENE_B]. Avoid flat unpleated sliding doors or repeating curtain draws mid-piece.",
+  "coreTraits": [
+    {
+      "label": "真实布褶",
+      "text": "幕布表面具立体垂坠褶皱与光影，随拉开实时聚拢变形。"
+    },
+    {
+      "label": "中缝上提",
+      "text": "自正中缝线向左右上方同步提起揭幕，绝非僵硬平推。"
+    },
+    {
+      "label": "节点稀缺",
+      "text": "专用于开场揭幕或重磅亮相，片子中段切忌反复拉幕。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E120"
 }

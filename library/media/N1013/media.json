@@ -1,0 +1,20 @@
+{
+  "id": "N1013",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "近麦亲密独白",
+      "alt": "低声压轻缓中文人声干声（Leda），模拟近讲效应：80 Hz 高通防轰耳 + 180 Hz +4.2 dB 温暖胸腔厚度 + 5.5 kHz 高频柔化 -2.5 dB + 极干近场空气，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D52/W1247/audio",
+      "file": "audio-dbd44069.m4a",
+      "type": "audio",
+      "seconds": 16.65,
+      "sha": "5073f8321804528920b9a925685acc5504afa5a5c76f5606dbd3963428315e1d",
+      "at": "2026-12-27T22:01:36",
+      "lufs": -15.9
+    }
+  ]
+}

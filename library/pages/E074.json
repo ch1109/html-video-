@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E074",
   "whyItWorks": "从画面原本的高光区开始缓慢溢出直至短暂全白，模拟了眼睛在强光中短暂致盲再重新适应的生理过程，极适合表现回忆闪回、梦境苏醒或时间跨越。",
+  "generalPromptZh": "在拥有明确高光亮部的【前场画面A】与【后场画面B】之间制作自然过曝化入转场（前后片段各留转场余量）。阶段一：【前场画面A】正常曝光停留；阶段二：过曝从画面原有的高亮区域率先溢出并向暗部柔和扩散，逐步晕染至中间某一刻几乎全白的高光峰值；阶段三：在近乎全白的高光峰值过渡至【后场画面B】，柔光再由暗部到亮部平稳退去，清晰定格【后场画面B】。禁止全屏像素同步生硬变白沦为普通闪白，或用在毫无亮部的纯暗调画面上。",
+  "generalPromptEn": "Build an overexposure bloom dissolve between [SCENE_A] and [SCENE_B] that contain clear highlight regions (retaining clip handles). Phase 1: hold [SCENE_A] at normal exposure. Phase 2: let luminance bloom outward organically from existing highlights first, softening into midtones until the frame reaches a brief near-white peak. Phase 3: transition into [SCENE_B] across that bright crest and ease exposure smoothly back down to hold [SCENE_B]. Avoid uniform full-frame white flashes or applying it to dark low-key scenes lacking highlights to bloom.",
+  "coreTraits": [
+    {
+      "label": "亮部先溢",
+      "text": "高光从画面既有亮区率先晕开扩散，绝非全屏同步闪白。"
+    },
+    {
+      "label": "近白峰值",
+      "text": "中段柔和过渡到几乎全白的峰值区间，顺势完成换景。"
+    },
+    {
+      "label": "柔光退场",
+      "text": "换入新场景后过曝平缓回落，适合时间跳转或回忆过渡。"
+    },
+    {
+      "label": "避开纯暗",
+      "text": "前场需有可晕开的亮部细节，剪辑前后各留转场余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E074"
 }

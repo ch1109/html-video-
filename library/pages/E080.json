@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E080",
   "whyItWorks": "把旧画面干脆揉成带深浅折皱的废纸团随手抛离，直接借用“推翻重来、干掉烂方案”的肢体幽默隐喻，瞬间制造轻快反转并清空情绪迎接新点子。",
+  "generalPromptZh": "在轻松幽默、推翻草稿或自嘲否定的【前场画面A】与【后场画面B】之间制作揉成纸团抛弃转场（视频剪辑前后各留余量）。阶段一：【前场画面A】平整停留；阶段二：整幅画面被迅速揉捏挤压成一团带立体折痕与清晰明暗起伏的废纸球，底部随之露出【后场画面B】；阶段三：揉紧成团后干脆利落地顺势抛出画外，完整定格【后场画面B】。禁止用于庄重严肃题材显得轻慢、纸团缺乏折痕明暗，或在揉到一半时偷懒淡出而少了最后抛出的痛快感。",
+  "generalPromptEn": "Create a crumple-and-toss paper ball transition between lighthearted, draft-rejection, or playful [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] flat. Phase 2: crush [SCENE_A] briskly into a crumpled paper wad with sharp creases and realistic fold shading, uncovering [SCENE_B] behind it. Phase 3: toss the crumpled ball decisively off-screen to leave [SCENE_B] clean and steady. Avoid using it on solemn or serious topics, flat unshaded crumpling, or fading out halfway instead of completing the throw.",
+  "coreTraits": [
+    {
+      "label": "折皱明暗",
+      "text": "纸团挤压过程刻画立体折痕与清晰明暗，还原真实废纸感。"
+    },
+    {
+      "label": "揉毕抛出",
+      "text": "必须完成最后干脆抛出画外的动作，绝不揉到一半就淡出。"
+    },
+    {
+      "label": "语气匹配",
+      "text": "专用于推翻旧稿、自嘲或轻松转折，严肃庄重题材禁用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "衔接视频素材时，前尾与后头各须预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E080"
 }

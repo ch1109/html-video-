@@ -1,0 +1,35 @@
+{
+  "id": "N1026",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "房间底噪剪口补缝（处理后）",
+      "alt": "三句中文口播干声（Kore）叠加 -24 dB 稳定室内底噪：自动检出两处句间真实停顿，before 硬切归零制造明显底噪断层；after 用同源房间底噪连续补缝；双轨等响校准至 -14.5 LUFS（差 0.0 LU）。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1257/after",
+      "file": "audio-1f0b73cd.m4a",
+      "type": "audio",
+      "seconds": 12.42,
+      "sha": "c2835092c8ae64e45aba41214857b23be13405148bf32ca83cc8acfd69e9f159",
+      "at": "2026-12-27T22:01:47",
+      "lufs": -16.1
+    },
+    {
+      "role": "before",
+      "subject": "房间底噪剪口补缝（处理前）",
+      "alt": "房间底噪剪口补缝对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1257/before",
+      "file": "before-eaebe5b3.m4a",
+      "type": "audio",
+      "seconds": 12.42,
+      "sha": "fc70a794b7babecab0d75d5d354e8f4da0f63f3c9b474cd93b9cef513539927f",
+      "at": "2026-12-27T22:01:47",
+      "lufs": -16.1
+    }
+  ]
+}

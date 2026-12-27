@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E049",
+  "generalPromptZh": "采用左右分栏布局：左侧【核心物件】钉死在固定坐标不动，右侧【多章文案】（每章建议不超过40字）自下而上依次滚动经过画面中线。阶段一：第一章文案停留在视觉中心，左侧【核心物件】呈初始状态供阅读；阶段二：右侧滚动推进，仅当下一章文案中心真正越过画面中线瞬间，左侧【核心物件】才同步切换至对应新状态，且每章均按字数预留充足静止阅读拍；阶段三：末章阅读完毕后，左侧物件与末章文案一起上移离场。禁止物件随文字漂移、文字刚露头即抢先换态、全程匀速滚不停或结尾物件突然凭空消失。",
+  "generalPromptEn": "Build a split-screen pinned-chapters layout with [PINNED_OBJECT] locked on the left while [CHAPTER_TEXTS] (<=40 words per chapter) scroll vertically on the right. Phase 1: hold Chapter 1 centered as [PINNED_OBJECT] displays its initial state. Phase 2: advance chapters upward and trigger [PINNED_OBJECT]'s state change exclusively when each chapter's midpoint crosses the screen center line, inserting word-count-calibrated reading holds at every chapter. Phase 3: after the final chapter's hold, move [PINNED_OBJECT] and the last chapter off-screen upward together. Avoid drifting the pinned object, triggering changes as text barely enters, nonstop scrolling without pauses, or abruptly vanishing the object at the end.",
+  "coreTraits": [
+    {
+      "label": "中线触发",
+      "text": "右侧章节文案中心越过画面中线时，左侧物件才精准换态。"
+    },
+    {
+      "label": "钉死不漂",
+      "text": "讲解全程左侧物件坐标锁死，成为稳定的空间参照物。"
+    },
+    {
+      "label": "按字停读",
+      "text": "每章限40字内并按字数留足停顿，拒绝匀速狂滚不给读。"
+    },
+    {
+      "label": "同出收尾",
+      "text": "末章读完后物件随最后一章一同上移离场，绝不突兀消失。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N330",
   "whyItWorks": "离散方格的清晰边界让每个单元的状态一目了然，极简的八邻居同步规则却持续涌现滑翔、脉冲等复杂花纹；这种“极简规则生出无穷秩序”的视觉反差，对人脑的模式识别系统有天然吸引力。",
+  "generalPromptZh": "在单格大小肉眼清晰可辨的离散方格网格上（单屏演示建议4至8秒，网格密度与初始稀疏度适中，防止迅速拥挤混沌或瞬间死寂），以固定初始种子演示元胞自动机演化。阶段一：呈现几组简洁对称的初始亮格种子；阶段二：每一离散代严格同步读取上一代所有格子的八邻居状态，按极简局部生死规则写入新缓冲完成全盘更新，在零全局指挥下自然涌现出爬行滑翔、交替脉冲与对称扩散花纹；阶段三：确保相同初始种子与参数在任意时间点跳转重算均100%精确复现。禁止串行逐格覆盖破坏同步代际、网格密到糊成噪点或演化不可复现。",
+  "generalPromptEn": "Animate a deterministic cellular automaton on a crisp discrete grid (4–8s demo with legible cell size and balanced initial sparsity to avoid instant chaos or extinction) driven by a fixed seed. Phase 1: display clean symmetric starting seed clusters. Phase 2: on every discrete generation, read all eight neighbors from the previous buffer strictly in sync and write to a fresh buffer via simple local rules, letting gliders, oscillators, and expanding symmetric patterns emerge with zero central control. Phase 3: guarantee bit-exact reproducibility when seeking to any timestamp. Avoid in-place asynchronous updates, microscopic unreadable grids, or non-deterministic randomness.",
+  "coreTraits": [
+    {
+      "label": "双缓冲同步",
+      "text": "每代严格同步读取上一代八邻居状态写入新缓冲，边界清晰。"
+    },
+    {
+      "label": "局部涌现",
+      "text": "无全局指挥，仅靠极简局部规则长出滑翔、脉冲与扩散花纹。"
+    },
+    {
+      "label": "确定复现",
+      "text": "固定初始种子与规则，跳转任意时间点均精确重算同一帧。"
+    },
+    {
+      "label": "密度适中",
+      "text": "4至8秒配合肉眼可辨的网格密度与初始稀疏度，防死寂混乱。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N330"
 }

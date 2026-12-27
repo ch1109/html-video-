@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E003",
+  "generalPromptZh": "为【原文短句】与对应【译文短句】制作双语接棒动效，文字采用【主文字色】，引导线使用【强调色】，两侧保持固定左对齐。阶段一：【原文短句】在0.65秒内自左向右匀速擦出，读完后句下【强调色】横线画满；阶段二：该横线在0.25秒内缩短至约画宽3%并下移至译文行首，化作引导短杠；阶段三：字号明显小于原文的【译文短句】在短杠右侧淡入并停稳供对照；多句时逐句重复。禁止双语同时出现、删线重画或译文与原文同字号。",
+  "generalPromptEn": "Animate a bilingual translation hand-off between [SOURCE_LINE] and [TRANSLATED_LINE] in [TEXT_COLOR] with a fixed left margin and an [ACCENT_COLOR] rule. Phase 1: wipe [SOURCE_LINE] left-to-right linearly over 0.65s, then draw the full-width [ACCENT_COLOR] underline beneath it. Phase 2: over 0.25s, shorten that same underline to about 3% frame width and shift it downward to become the leading dash for the translation row. Phase 3: fade in [TRANSLATED_LINE] at a noticeably smaller font size to the right of the dash and hold; repeat one sentence at a time. Avoid simultaneous reveal, replacing the line with a separate dash, or equal font sizes.",
+  "coreTraits": [
+    {
+      "label": "先原后译",
+      "text": "原文0.65秒擦出并画满下划线后，才启动译文接棒流程。"
+    },
+    {
+      "label": "一线两用",
+      "text": "同一条下划线在0.25秒内缩至3%画宽并下移，化作引导短杠。"
+    },
+    {
+      "label": "层级分明",
+      "text": "译文字号明显小于原文，双语保持固定左对齐关系。"
+    },
+    {
+      "label": "逐句推进",
+      "text": "每次仅翻一句，避免双语同时出现干扰阅读视线。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "N1008",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "分距多层声景",
+      "alt": "10.0 秒离线三层合成：远层（70–950 Hz 风床 + 50% 2.0s 混响）+ 中层（左右 ±68% 600–3600 Hz 树影街声 + 25% 混响）+ 近层（干声左鸟鸣、4.1s 右单车铃），校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D51/W1243/audio",
+      "file": "audio-b108bde2.m4a",
+      "type": "audio",
+      "seconds": 10.0,
+      "sha": "2b6ec5719000cb2ddb6c27e6729c47bcd953b31eaa912d34c181c862a35fa007",
+      "at": "2026-12-27T22:01:32",
+      "lufs": -16.1
+    }
+  ]
+}

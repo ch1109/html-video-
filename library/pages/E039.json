@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E039",
+  "generalPromptZh": "为【目标图形轮廓】制作手绘铅笔质感的闭合轮廓排线填面动效，线条采用【笔触色】，纸底为【背景色】。阶段一：各段外轮廓线匀速微重叠描出并彻底闭合，形成严格裁切边界；阶段二：轮廓闭合后，以固定倾斜角度与恒定线距（缩至手机端不小于约3像素防闪烁）自左向右依次绘制平行短斜线填满内部，笔触抖动使用固定随机种子确保逐帧稳定不沸腾，且所有排线严禁越出外轮廓；阶段三：填充完成后淡入【说明标注】并停稳讲解。禁止轮廓与排线混画、斜线冲出边界、用渐变色块替代排线或每帧随机重算造成抖动沸腾。",
+  "generalPromptEn": "Animate a pencil-style hatch fill inside [TARGET_OUTLINE] using [STROKE_COLOR] on [BACKGROUND_COLOR]. Phase 1: draw the outer contour with steady, slightly overlapping strokes until fully closed to form a strict clipping mask. Phase 2: only after the outline closes, draw parallel diagonal hatch strokes left-to-right at one fixed angle and uniform spacing (keeping >=3px spacing at mobile scale to prevent moiré), using a fixed random seed for subtle stroke jitter so frames never boil and zero lines escape the border. Phase 3: fade in [ANNOTATION_LABEL] and hold. Avoid drawing outline and hatching simultaneously, overshooting boundaries, replacing lines with gradients, or per-frame random boiling.",
+  "coreTraits": [
+    {
+      "label": "先闭后填",
+      "text": "外轮廓完全闭合作裁切区后，再从左到右匀速排线填满。"
+    },
+    {
+      "label": "定角定距",
+      "text": "排线角度与间距一致，严禁冲出边界或用渐变块冒充。"
+    },
+    {
+      "label": "固定种子",
+      "text": "手绘抖动绑定固定随机种子，逐帧稳定绝不出现画面沸腾。"
+    },
+    {
+      "label": "小屏防闪",
+      "text": "缩放至手机尺寸时线距不小于约3像素，避免细密排线闪烁。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

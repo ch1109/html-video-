@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N187",
+  "generalPromptZh": "将前景持续行走的【核心人物】与背景层严格抠像或分层分离，利用比画面更宽且高过景物的中景【横向遮挡物（如墙体）】在人物身后扫过完成换景。阶段一：【核心人物】稳居画中按固定步频持续向前行走，背后是带近远速度分层流动的【背景场景A】；阶段二：宽于整幅画面的【横向遮挡物】从人物背后（绝不挡住人物本身）匀速横扫而过，当遮挡物彻底盖满整张画幅的瞬间将最底层背景切换为【背景场景B】；阶段三：遮挡物扫离画外，人物脚步丝毫未断，背后已变为流动的【背景场景B】。禁止遮挡物挡住前景人物、宽度小于画幅露边或人物节奏中断。",
+  "generalPromptEn": "Swap [BACKGROUND_A] to [BACKGROUND_B] behind a continuously walking foreground [HERO_CHARACTER] using a midground [WIDE_OCCLUDER] broader and taller than the frame. Phase 1: keep [HERO_CHARACTER] centered at a steady uninterrupted walk cycle over parallax-scrolling [BACKGROUND_A]. Phase 2: sweep [WIDE_OCCLUDER] cleanly behind [HERO_CHARACTER] (never covering them) across the frame, swapping the rear layer to [BACKGROUND_B] the instant [WIDE_OCCLUDER] fills 100% of the background. Phase 3: clear [WIDE_OCCLUDER] off-screen while [HERO_CHARACTER] keeps walking seamlessly past [BACKGROUND_B]. Avoid occluding the character, using a narrow wall that leaks edges, or breaking walk cadence.",
+  "coreTraits": [
+    {
+      "label": "前景不断",
+      "text": "人物居于独立顶层，屏幕位置与稳定步行节拍全程不中断。"
+    },
+    {
+      "label": "背后横扫",
+      "text": "遮挡物从人物身后层扫过绝不挡人，体现清晰前后分层。"
+    },
+    {
+      "label": "超宽全遮",
+      "text": "遮挡物宽度大于画宽且高过景物，完全盖满时才切换背景。"
+    },
+    {
+      "label": "视差流动",
+      "text": "前后景物分层控速移动，省去漫长转场又保持自然行进感。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

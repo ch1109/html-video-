@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E017",
+  "generalPromptZh": "在多行【候选词条列表】中执行以命中字符为锚的筛选重排。阶段一：顶部输入【检索关键字】；阶段二：所有含【检索关键字】的词条内命中字符立刻亮起【强调色】，其余字符与未命中行同步变淡；阶段三：未命中行先下沉退场，随后保留的命中行保持原有上下次序不变，每行用0.65秒缓入缓出（依次延迟0.09秒）平移重排，使所有行的【检索关键字】严格对齐到同一垂直纵轴，且高亮全程不丢失；阶段四：逐条留出阅读时间，末段缩回整列并标出命中总数。禁止打乱原序、移动中丢高亮、未命中行闪没或仅做普通左对齐。",
+  "generalPromptEn": "Perform a match-anchored filter and reflow across [CANDIDATE_LIST]. Phase 1: enter [SEARCH_KEYWORD] in the query field. Phase 2: highlight every matching [SEARCH_KEYWORD] in [ACCENT_COLOR] while dimming non-matching characters and rows. Phase 3: drop and fade out non-matching rows first; then keep matching rows in their original vertical order and translate each over 0.65s (ease-in-out, staggered 0.09s) so every [SEARCH_KEYWORD] aligns strictly along one shared vertical axis with its highlight intact throughout. Phase 4: allow sequential reading, then zoom out to display the full aligned list and match count. Avoid reordering rows, dropping highlights mid-motion, snapping out misses, or using plain left alignment.",
+  "coreTraits": [
+    {
+      "label": "同字成轴",
+      "text": "留下的词条按命中字符偏移对齐至同一纵轴，而非简单左对齐。"
+    },
+    {
+      "label": "高亮不丢",
+      "text": "命中字符从检出到重排终态全程保持强调色高亮。"
+    },
+    {
+      "label": "先退后排",
+      "text": "未命中行先下沉淡出，命中行保持原序以0.09秒错峰重排。"
+    },
+    {
+      "label": "行长可控",
+      "text": "词条过长时提前缩短或换行，避免越过纵轴两侧画框。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

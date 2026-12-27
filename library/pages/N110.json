@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N110",
+  "generalPromptZh": "预先将完整【后场画面B】铺设在最底层，再将【前场画面A】精确均分为可整除画高的等高无缝横条（如9条×120像素）执行单双反向错峰抽走转场。阶段一：【前场画面A】完整静止停留；阶段二：自上而下按每条固定极短时差（约0.06秒）依次启动，单数条向左、双数条向右各用约0.6秒平稳滑出画外，随横条逐条抽空即时露出底层完整【后场画面B】；阶段三：全部横条清空后【后场画面B】完整静止定格。禁止横条高度不能整除画高产生接缝白线、所有横条同时齐滑或底层后场未预先铺全。",
+  "generalPromptEn": "Reveal a pre-rendered underlying [SCENE_B] by slicing [SCENE_A] into seamless equal-height horizontal strips (dividing frame height evenly, e.g., 9 × 120px) that slide out alternately. Phase 1: hold [SCENE_A] intact. Phase 2: trigger strips sequentially top-to-bottom at a tight ~0.06s stagger, sliding odd strips left and even strips right over ~0.6s each to uncover [SCENE_B] underneath strip by strip. Phase 3: once all strips clear the edges, hold full [SCENE_B] cleanly. Avoid non-integer strip heights that create hairline cracks, simultaneous non-staggered exits, or unpopulated background layers.",
+  "coreTraits": [
+    {
+      "label": "整除无缝",
+      "text": "横条高度严格整除画幅总高，切片之间严丝合缝无白线。"
+    },
+    {
+      "label": "奇偶反向",
+      "text": "单数条向左、双数条向右各用约0.6秒交错滑离画框。"
+    },
+    {
+      "label": "顶下错峰",
+      "text": "自上而下按约0.06秒固定极短时差依次触发，韵律利落。"
+    },
+    {
+      "label": "底层预铺",
+      "text": "后场预先完整绘制在底层，前场横条抽走瞬间即刻显现。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

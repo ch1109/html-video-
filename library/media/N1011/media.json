@@ -1,0 +1,20 @@
+{
+  "id": "N1011",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "阻隔滤波听感",
+      "alt": "9.0 秒离线合成三态对照：0–3.0s 480 Hz 低通隔墙闷声，3.0–3.7s STFT 时变低通扫开至 14 kHz，3.7–6.2s 全频清晰态，6.2–9.0s 360–2900 Hz 电话带通，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D52/W1246/audio",
+      "file": "audio-6c9ecbb7.m4a",
+      "type": "audio",
+      "seconds": 9.0,
+      "sha": "b8007f9b292ac85e08d15c3db052f8a9e59bfa1e6344acd0d43ff2c0b06c38ce",
+      "at": "2026-12-27T22:01:35",
+      "lufs": -14.6
+    }
+  ]
+}

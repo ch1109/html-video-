@@ -1,0 +1,35 @@
+{
+  "id": "N1028",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "多段录音音色匹配（处理后）",
+      "alt": "两句连贯中文干声（Orus）：自动定位句间停顿，before 对第二句施加领夹遮挡发闷畸变（280 Hz +7 dB，2.2 kHz 高架 -9.5 dB）；after 用平滑宽带均衡拉齐两句频响；双轨等响校准，差 0.1 LU。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1260/after",
+      "file": "audio-9fe337e1.m4a",
+      "type": "audio",
+      "seconds": 11.69,
+      "sha": "2291f053c9dc70e2fb85361640c54b6c2748b4e7479639f9449ee56e6e411ac8",
+      "at": "2026-12-27T22:01:49",
+      "lufs": -16.1
+    },
+    {
+      "role": "before",
+      "subject": "多段录音音色匹配（处理前）",
+      "alt": "多段录音音色匹配对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1260/before",
+      "file": "before-c19fcdf3.m4a",
+      "type": "audio",
+      "seconds": 11.69,
+      "sha": "50fd59d6ae8823e724439c28fc00853703b087b9b6aa4f85f150667a206ba2ec",
+      "at": "2026-12-27T22:01:50",
+      "lufs": -16.0
+    }
+  ]
+}

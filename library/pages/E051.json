@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "E051",
+  "generalPromptZh": "围绕一条持续可见的【横向轨道】与最多6个等距【信息站点】制作轴向转换镜头路径动效。阶段一：镜头先沿竖向路径先快后慢向下切入画面；阶段二：纵向减速收尾段与横向起步段重叠约25%时长，借同一股动量圆润转入横向巡航并抵达首站；阶段三：站与站间以约0.86秒缓入缓出平稳推进，每抵达一站才露出该站【站点短句】，停留时长按字数动态分配且下限不低于0.7秒，最终停稳于末站。禁止到底停死再起横移、每站停留时长一刀切、行进途中提前露完文字或站点间距忽宽忽窄。",
+  "generalPromptEn": "Animate a down-then-across camera path along a continuously visible [HORIZONTAL_TRACK] visiting up to 6 evenly spaced [INFO_STATIONS]. Phase 1: enter vertically downward with ease-out deceleration. Phase 2: overlap the final ~25% of vertical motion with horizontal acceleration so momentum turns sideways continuously into Station 1. Phase 3: travel between stations over ~0.86s (ease-in-out), revealing each [STATION_COPY] only upon arrival and calibrating hold duration by word count (minimum 0.7s), resting cleanly on the final station. Avoid dead-stopping at the corner, uniform holds regardless of text length, revealing copy mid-transit, or uneven station spacing.",
+  "coreTraits": [
+    {
+      "label": "动量拐弯",
+      "text": "纵收与横启重叠约四分之一，转角不断速绝不停死重起。"
+    },
+    {
+      "label": "按字驻站",
+      "text": "站间约0.86秒缓移，到站才出字，停留按字数算且不少于0.7秒。"
+    },
+    {
+      "label": "轨道常显",
+      "text": "横向轨道全程清晰可见且站点等距排布，建立方向预期。"
+    },
+    {
+      "label": "站数精控",
+      "text": "站点超过六个时先做归类合并，防止横向节奏冗长失焦。"
+    }
+  ],
   "camera": {
     "kind": "truck",
     "note": "0.0–0.2秒静止；0.2–1.85秒先纵向入画再转横向滑至第一站停靠，1.85–2.63秒停留；2.63–3.5秒右移至第二站，3.5–4.67秒停留；4.67–5.5秒移至终点停稳至7.0秒。",
@@ -55,6 +75,6 @@
     "subject": "时间线站点"
   },
   "by": "ft-intake",
-  "at": "2026-12-26T23:56:35",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "T06-2/E051"
 }

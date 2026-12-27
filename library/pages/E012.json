@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "E012",
+  "generalPromptZh": "从同一张完整【横版原片】裁切出中央30%宽度的竖幅视图，锁定中央【主体人物/物件】屏幕坐标不变。阶段一：在占总时长约37%的起势段内，仅展示窄竖幅画面让观众先认识【主体人物/物件】；阶段二：裁切窗在0.9秒内缓入缓出向左右两侧同步展宽至100%横幅，画面内容严禁缩放或拉伸，只揭露原片左右两侧的【周边环境与人物】；阶段三：停住看清完整空间关系。禁止直接拉伸竖图、推走中央主体、拼接他场素材或展开后字幕仍遮挡主体。",
+  "generalPromptEn": "Reveal a full [WIDE_SOURCE_IMAGE] starting from a 30%-width vertical crop anchored squarely on [CENTER_SUBJECT]. Phase 1: hold the narrow portrait frame for roughly 37% of the duration so viewers register [CENTER_SUBJECT]. Phase 2: expand the horizontal crop window outward to 100% width over 0.9s (ease-in-out) with zero scaling or stretching, keeping [CENTER_SUBJECT]'s screen position locked while uncovering [SURROUNDING_CONTEXT] from the same original plate. Phase 3: hold the full panoramic view. Avoid stretching portrait frames, shifting the subject off-center, compositing unrelated side imagery, or leaving titles over the subject.",
+  "coreTraits": [
+    {
+      "label": "中央锚定",
+      "text": "主体屏幕坐标全程固定，裁切窗从30%宽度向两侧展至100%。"
+    },
+    {
+      "label": "同片零拉",
+      "text": "左右新内容必须来自同一张横版原片，严禁缩放或横向拉伸。"
+    },
+    {
+      "label": "先窄后宽",
+      "text": "先留足窄画幅读主体时间，再0.9秒缓动展开并停留看全貌。"
+    },
+    {
+      "label": "拒绝伪造",
+      "text": "无真实左右原片时不以生成画面冒充同场全景。"
+    }
+  ],
   "layoutCompare": {
     "content": {
       "eyebrow": "画幅揭示转场 · 竖幅展宽",
@@ -85,6 +105,6 @@
     ]
   },
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:53",
   "sourceKey": "Outsource-W3/W3-B1/E012"
 }

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E063",
   "whyItWorks": "纸张从中间裂开的毛边纹理与物理揭露动作，把抽象的画面切换转译成触手可及的撕纸体验，观众注意力会被裂口向两侧退让的边界牵引，自然把视线交接给下方露出的新画面。",
+  "generalPromptZh": "在存在明确语义转折、反差或章节切换的【前场画面A】与【后场画面B】之间制作物理撕纸转场（接驳视频时前后各留转场余量）。阶段一：【前场画面A】完整静止呈现；阶段二：画面像厚纸从中央沿不规则锯齿路径被撕成两半，撕裂边缘呈现清晰白色纸芯纤维与毛边，两半纸页向两侧分离掀开时在底层的【后场画面B】上投下立体阴影；阶段三：两半纸页完全退至画外，完整露出【后场画面B】并停稳。禁止撕口笔直整齐像剪刀裁切、缺少白纸芯与阴影，或误用于顺承平叙的相邻两句。",
+  "generalPromptEn": "Create a tactile paper-tear transition between contrasting or chapter-breaking [SCENE_A] and [SCENE_B] (retaining clip handles for video). Phase 1: hold [SCENE_A] flat and intact. Phase 2: rip [SCENE_A] down the center along an irregular jagged path revealing white fibrous paper-core edges, pulling both halves apart with realistic drop shadows cast onto the underlying [SCENE_B]. Phase 3: clear both torn halves completely off-screen to settle on [SCENE_B]. Avoid straight scissor-like cuts, flat edges without white paper core or shadows, or using it between smooth continuous sentences.",
+  "coreTraits": [
+    {
+      "label": "毛边白芯",
+      "text": "撕裂口须呈不规则锯齿毛边，清晰露出白色纸芯纤维。"
+    },
+    {
+      "label": "双半投影",
+      "text": "裂开的两半纸页向两侧退场时，须在底层新画面上投下阴影。"
+    },
+    {
+      "label": "转折适配",
+      "text": "专用于语气反转、否定或强换章，不接顺承陈述的两句。"
+    },
+    {
+      "label": "余量留足",
+      "text": "两段视频衔接时，前段末尾与后段开头须各留足转场帧。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-P0/E063"
 }

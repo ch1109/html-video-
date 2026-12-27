@@ -1,0 +1,35 @@
+{
+  "id": "N1025",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "风噪与喷麦低切（处理后）",
+      "alt": "中文爆破音例句干声（Charon）：before 叠入 20–82 Hz 调制户外风噪与 4 处低频喷麦噗声；after 施以 95 Hz 四阶（24 dB/oct）高通滤净超低频并保全人声基频；双轨等响校准，差 0.1 LU。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1256/after",
+      "file": "audio-cc70da30.m4a",
+      "type": "audio",
+      "seconds": 6.67,
+      "sha": "ba539d244a4ad5aa3e7fe97ffae3d109002f208fb38d0210a42f94bac18a1a08",
+      "at": "2026-12-27T22:01:46",
+      "lufs": -16.0
+    },
+    {
+      "role": "before",
+      "subject": "风噪与喷麦低切（处理前）",
+      "alt": "风噪与喷麦低切对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1256/before",
+      "file": "before-6dc26c18.m4a",
+      "type": "audio",
+      "seconds": 6.67,
+      "sha": "1cd53abb51ee614f7c95d0e3051465617103cb8031d99f1dc4a7d007dc5b7308",
+      "at": "2026-12-27T22:01:46",
+      "lufs": -16.1
+    }
+  ]
+}

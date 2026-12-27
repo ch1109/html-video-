@@ -1,0 +1,20 @@
+{
+  "id": "N1004",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "界面提示音",
+      "alt": "4.0 秒离线合成三组抽象 UI 提示音（0.3s 确认 C5→G5、1.55s 提醒 E5→B5、2.85s 报错 E5→C5 柔暗低通），8ms 圆润起音，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D51/W1175/audio",
+      "file": "audio-92cfa6a2.m4a",
+      "type": "audio",
+      "seconds": 4.0,
+      "sha": "3a9c963534320858320ebae2e1a408ba682140551f8117d19ea0e7be594083b1",
+      "at": "2026-12-27T22:01:30",
+      "lufs": -15.8
+    }
+  ]
+}

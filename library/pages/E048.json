@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E048",
+  "generalPromptZh": "为统一【等待加载圆环】制作状态机事件分支动效（演示片中须注明事件触发点为预设），成功态用【成功色】、异常态用【异常色】。阶段一：等待态圆环匀速循环旋转，且支持在任意相位无缝切入下游分支而不跳位；阶段二：收到结果后在0.4秒内分别演进——若为成功，圆环闭合描边并顺势画勾；若为异常，圆环产生短促阻尼横向抖动并变形为重试图标，绝不只靠红绿变色区分；阶段三：末态彻底静止并同步更新【状态文案】。禁止切入时圆环突跳、仅换颜色无形态差异、未收结果提前画勾或异常态持续抖动不止。",
+  "generalPromptEn": "Create a state-machine event-branch icon from one continuously spinning [LOADING_RING] (noting preset trigger timing in demo videos), using [SUCCESS_COLOR] and [ERROR_COLOR]. Phase 1: rotate [LOADING_RING] smoothly so either branch can trigger at any phase angle without position jumps. Phase 2: upon result arrival, transition over 0.4s—on success, close the ring stroke and draw a checkmark; on failure, execute a damped horizontal shake and morph into a retry symbol, ensuring distinct motion and shape beyond color alone. Phase 3: rest completely static with updated [STATUS_LABEL]. Avoid phase-jump glitches, color-only feedback, premature ticks, or endless error shaking.",
+  "coreTraits": [
+    {
+      "label": "任意相位",
+      "text": "等待循环可在任意旋转角度平滑切入分支，绝不跳位。"
+    },
+    {
+      "label": "形动双分",
+      "text": "0.4秒内成功闭环画勾、异常阻尼抖动变重试，不只靠变色。"
+    },
+    {
+      "label": "终态静止",
+      "text": "进入终态后停止抖动并更新状态文案，清晰反馈结果。"
+    },
+    {
+      "label": "触发透明",
+      "text": "结果抵达才切换状态，演示样例须注明事件时间为预设。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

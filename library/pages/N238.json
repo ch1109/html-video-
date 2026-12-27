@@ -1,34 +1,54 @@
 {
- "v": 1,
- "id": "N238",
- "interactive": {
-  "kind": "toggle-switch",
-  "title": "拨一下就到晚上",
-  "guide": "悬停右上角开关看预告，点击或按 Space 扩散切到夜间，点击「极夜模式」演示禁用报错，按 Esc 拨回白天。",
-  "states": [
-   "idle",
-   "dragging",
-   "hover",
-   "dropped",
-   "cancelled",
-   "error"
+  "v": 1,
+  "id": "N238",
+  "generalPromptZh": "为拥有像素级完全重合坐标的日夜双主题【网页/界面】（提前配好高对比度浅色与深底浅字色板）制作以主题开关为圆心的圆形裁切暗夜切换动效。阶段一：白天浅色态静止停留，右上角切换开关位于太阳侧；阶段二：光标点击开关，圆钮在0.3秒内滑至月亮侧；阶段三：在约1.5秒内，暗夜版界面直接以开关中心为圆心画圆先快后慢铺满全屏，圆弧扫过处天空与卡片瞬切深底浅字而所有建筑、卡片与文字坐标分毫不动，且【场景发光点（如窗户）】在圆弧扫过约0.1秒后依次亮起暖光；阶段四：夜景停留后再次点击，白天态自同一开关圆心平滑铺回。禁止两版元素像素错位、深底文字低对比或直接全屏生硬闪黑。",
+  "generalPromptEn": "Animate a radial-clip light-to-dark theme toggle centered on the switch button across pixel-identical daytime and nighttime versions of [WEB_INTERFACE] (paired with high-contrast palettes). Phase 1: hold the bright daytime interface with the toggle on sun. Phase 2: click the switch so the knob slides to moon over 0.3s. Phase 3: expand a circular clip mask outward from the switch center over ~1.5s (ease-out) to cover the screen, flipping backgrounds and cards to dark mode while every layout element stays pixel-locked and [ACCENT_LIGHTS] illuminate warmly ~0.1s after the wave passes. Phase 4: hold night mode, then click again to sweep daytime back from the same origin. Avoid pixel misalignment, low-contrast dark text, or harsh full-screen flashes.",
+  "coreTraits": [
+    {
+      "label": "开关圆心",
+      "text": "深浅两版严格以开关按钮中心为圆心做先快后慢圆形裁切。"
+    },
+    {
+      "label": "像素重合",
+      "text": "日夜两版所有图形、卡片与文字的坐标宽高字号分毫不差。"
+    },
+    {
+      "label": "扫后亮灯",
+      "text": "高对比深底浅字保可读，场景暖光在圆弧扫过0.1秒后接力点亮。"
+    },
+    {
+      "label": "同心可逆",
+      "text": "再次点击可从同一开关圆心平滑铺回白天，逻辑闭环清晰。"
+    }
   ],
-  "modes": [
-   {
-    "id": "day",
-    "label": "白天",
-    "theme": "light",
-    "summary": "晴朗浅蓝天空与亮色天气卡片"
-   },
-   {
-    "id": "night",
-    "label": "夜间",
-    "theme": "dark",
-    "summary": "深蓝星空背景与暖黄亮窗小镇"
-   }
-  ],
-  "lockedOption": "极夜模式"
- },
- "by": "ft-intake",
- "at": "2026-12-26T23:56:35"
+  "interactive": {
+    "kind": "toggle-switch",
+    "title": "拨一下就到晚上",
+    "guide": "悬停右上角开关看预告，点击或按 Space 扩散切到夜间，点击「极夜模式」演示禁用报错，按 Esc 拨回白天。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "modes": [
+      {
+        "id": "day",
+        "label": "白天",
+        "theme": "light",
+        "summary": "晴朗浅蓝天空与亮色天气卡片"
+      },
+      {
+        "id": "night",
+        "label": "夜间",
+        "theme": "dark",
+        "summary": "深蓝星空背景与暖黄亮窗小镇"
+      }
+    ],
+    "lockedOption": "极夜模式"
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T22:01:58"
 }

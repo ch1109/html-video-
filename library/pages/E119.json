@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E119",
   "whyItWorks": "镜头猛然拉远揭示当前画面只是整面倾斜照片墙中的沧海一粟，再高速掠过万千影像精准扎入另一张，瞬间拉升宏大叙事格局与信息丰度感。",
+  "generalPromptZh": "以【前场画面A】、【后场画面B】及充足多样化的【背景辅助图库】（切忌仅拿两张图反复平铺）制作倾斜三维照片墙掠过转场（前后片段各留余量）。阶段一：【前场画面A】全屏清晰停留；阶段二：镜头迅速拉远并带出倾斜三维透视视角，露出铺满整个视野的密集照片墙，随即镜头以利落节奏高速掠过中间诸多不同照片（避免过慢暴露材质细节），精准刹停并锁定目标【后场画面B】；阶段三：镜头推近回正，将【后场画面B】铺满全屏并停稳。禁止墙面只有两张素材反复重复穿帮，或掠过速度过慢显得拖沓。",
+  "generalPromptEn": "Animate a 3D tilted photo-wall flyover transition using [SCENE_A], [SCENE_B], and a rich pool of varied [SUPPORTING_PHOTOS] (never tiling just two images, with clip handles). Phase 1: hold [SCENE_A] full-screen. Phase 2: pull back quickly into an angled perspective revealing an expansive wall of photos filling the entire viewport, glide briskly across diverse tiles without dragging, and brake squarely onto [SCENE_B]. Phase 3: push in and level out cleanly onto full-frame [SCENE_B]. Avoid repeating only two source frames visibly across the wall, or cruising too slowly.",
+  "coreTraits": [
+    {
+      "label": "斜透满墙",
+      "text": "拉远后展现带倾斜透视的密集照片墙，铺满整个视野。"
+    },
+    {
+      "label": "丰富底库",
+      "text": "墙面须填充充足多样的辅助图片，严禁仅靠两张反复铺。"
+    },
+    {
+      "label": "快掠稳落",
+      "text": "镜头掠过中段节奏干脆不拖沓，精准定位推入新画面。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E119"
 }

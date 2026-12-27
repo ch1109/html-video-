@@ -1,15 +1,35 @@
 {
- "v": 1,
- "id": "E025",
- "camera": {
-  "kind": "push",
-  "note": "0.0–0.71秒静止看地球与甲港；0.75–3.0秒随橙黄弧线飞向乙港同步转动并推近，2.3–2.95秒大幅放大至球边出画；3.0–3.3秒停留，3.3–4.0秒为循环拉回全景。",
-  "moving": [
-   0.75,
-   3.0
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-26T23:56:35",
- "sourceKey": "T06-2/E025"
+  "v": 1,
+  "id": "E025",
+  "generalPromptZh": "在三维地球上展示从【出发地】飞向【目的地】的大圆弧示意路径（路径弧高约为球半径30%，线条采用【强调色】），并明确标注“示意路线”。阶段一：全景展示地球与【出发地】名称，先让观众确立起点与大致方向；阶段二：弧线沿球面外侧用2.2秒缓入缓出向【目的地】生长，镜头保持线头领先、视角随后跟随，前段轻推、末段明显推近并降落至目的地；阶段三：弧线将至时浮现【目的地】名称，抵达后稳定停留。禁止地球无序乱转丢失方向、路线穿透球体内部、缺少起终点名称或将示意弧线说成真实航线与航程。",
+  "generalPromptEn": "Animate a great-circle schematic arc from [ORIGIN_CITY] to [DESTINATION_CITY] over a 3D globe (arc apex at ~30% globe radius in [ACCENT_COLOR]), clearly labeled as a schematic route. Phase 1: show the full globe and [ORIGIN_CITY] so origin and heading are clear. Phase 2: grow the arc outside the sphere over 2.2s (ease-in-out) toward [DESTINATION_CITY], with the arc tip leading and the camera tracking smoothly—pushing in gently at first, then descending noticeably into the destination at the end. Phase 3: reveal [DESTINATION_CITY] near arrival and hold. Avoid disorienting globe spins, paths clipping through the sphere, missing city labels, or claiming the arc represents actual flight distance or time.",
+  "coreTraits": [
+    {
+      "label": "全览启程",
+      "text": "开场先看清地球全貌与出发地，确立空间方位与去向。"
+    },
+    {
+      "label": "线领镜随",
+      "text": "弧高约球半径30%，2.2秒生长中线头领先、末段推近降落。"
+    },
+    {
+      "label": "外贴球面",
+      "text": "起终点名称清楚标注，大圆弧严禁穿入球体内部。"
+    },
+    {
+      "label": "示意声明",
+      "text": "明确标注为示意方向路线，不作为真实航程或时长依据。"
+    }
+  ],
+  "camera": {
+    "kind": "push",
+    "note": "0.0–0.71秒静止看地球与甲港；0.75–3.0秒随橙黄弧线飞向乙港同步转动并推近，2.3–2.95秒大幅放大至球边出画；3.0–3.3秒停留，3.3–4.0秒为循环拉回全景。",
+    "moving": [
+      0.75,
+      3.0
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T22:01:54",
+  "sourceKey": "T06-2/E025"
 }

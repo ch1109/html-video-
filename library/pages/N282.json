@@ -2,6 +2,26 @@
   "v": 1,
   "id": "N282",
   "whyItWorks": "先亮件数停顿一下，让观众顺着直觉做出初步排序，再补总数算出比例展示排名反转，制造强烈的“直觉被修正”认知震撼；两图独立设零点与单位且缺数明示，守住统计严谨性。",
+  "generalPromptZh": "以两张各自从零刻度起算、单位独立的对照图表揭示【对比对象组】“绝对件数”与“相对比例”排名反转的逻辑（每项均须具备真实总数，缺总数则明示缺项绝不强算比例；总数超240或非整数时只写数字不画点阵格），同一对象全程锁定同一【身份识别色】。阶段一：先单独展示各对象的【绝对件数】条形对比并停顿一拍，让观众形成初步排名印象；阶段二：补出各自【真实总数】基数并实时除以总数换算为【百分比比例】；阶段三：在比例图上触发清晰换位重排，凭借锁定同色一眼看清排名为何反转并停稳总结。禁止共用混乱纵轴、不给停顿直接甩比例或缺失总数却臆造百分比。",
+  "generalPromptEn": "Expose rank reversal between raw counts and rates across [COMPARED_ENTITIES] using two separate zero-based charts with independent units, binding each entity to one fixed [IDENTITY_COLOR] (showing missing-total notes rather than fake percentages if any denominator is absent, and omitting unit grids when totals exceed 240 or are non-integers). Phase 1: present [RAW_COUNTS] first and pause so viewers register the initial ranking. Phase 2: introduce each entity's true [TOTAL_DENOMINATOR] and compute [RATE_PERCENTAGES]. Phase 3: animate the clear rank swap on the rate chart so the color-coded flip reads immediately. Avoid sharing one distorted axis, skipping the count hold, or fabricating missing denominators.",
+  "coreTraits": [
+    {
+      "label": "双图双零",
+      "text": "绝对件数与相对比例分图绘制，各自从零起算且单位独立。"
+    },
+    {
+      "label": "先停后补",
+      "text": "先看件数排名停顿一拍，再补出真实总数算出比例揭示反转。"
+    },
+    {
+      "label": "同色跟走",
+      "text": "同一对象全程锁定专属识别色，名次互换瞬间一目了然。"
+    },
+    {
+      "label": "严谨兜底",
+      "text": "缺总数明示缺项不硬给比例，总数超240或非整数只写数字。"
+    }
+  ],
   "layoutCompare": {
     "content": {
       "eyebrow": "数据叙事 · 件数与比例反转",
@@ -86,6 +106,6 @@
     ]
   },
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N282"
 }

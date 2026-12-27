@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "N371",
+  "generalPromptZh": "以固定4.6秒单镜头预设、锁定入场拍点与2.2秒1.0x安全读秒窗口，生成标准化的【科普章节导视过场卡】（不含配乐，剪辑轨另配章节提示音）。开放6项一键替换参数：【章节号】、【章节标题】（最多20字）、【一句话预告】（最多36字）、【全片进度百分比】（10%–100%）、【强调色】与三套预设背景色调。阶段一：按锁死拍点利落入场，顶部10等分条形进度尺与右侧环形进度同步推进至目标【全片进度百分比】；阶段二：完整进入固定2.2秒稳态安全读秒窗口，16:9与9:16双画幅自适应安全折行确保观众不漏读；阶段三：干脆收束衔接正文。禁止压缩安全读秒、塞入超限长句或让条形与环形进度不同步。",
+  "generalPromptEn": "Build a standardized 4.6s single-shot [CHAPTER_INTERSTITIAL] locking entrance beats and a guaranteed 2.2s reading-hold window (silent visual preset; add chapter chime in edit). Expose 6 swappable parameters: [CHAPTER_NUMBER], [CHAPTER_TITLE] (<=20 chars), [ONE_LINE_TEASER] (<=36 chars), [PROGRESS_PERCENT] (10%–100%), [ACCENT_COLOR], and three preset background tones. Phase 1: enter cleanly on locked beats while the top 10-segment progress bar and right-hand ring animate strictly in sync to [PROGRESS_PERCENT]. Phase 2: hold steadily for 2.2s with safe wrapping across 16:9 and 9:16 frames. Phase 3: exit cleanly into the next chapter. Avoid shrinking the reading hold, overflowing word caps, or desyncing dual progress indicators.",
+  "coreTraits": [
+    {
+      "label": "六参直出",
+      "text": "章节号、标题、预告、进度、强调色与三套色调一键替换。"
+    },
+    {
+      "label": "双进度同步",
+      "text": "顶部十等分条形尺与右侧环形进度严格同步至目标百分比。"
+    },
+    {
+      "label": "2.2秒稳读",
+      "text": "固定4.6秒总长内锁定2.2秒1.0x安全读秒，保障观众不漏读。"
+    },
+    {
+      "label": "双幅防溢",
+      "text": "标题限20字、预告限36字，横竖双画幅离线自适应折行。"
+    }
+  ],
   "cases": [
     {
       "id": "chapter-bumper",
@@ -81,6 +101,6 @@
     "outputNote": "输出固定 4.6 秒、无音轨、支持 16:9（1920×1080）与 9:16（1080×1920）双画幅确定性过场；6 个槽位已全部列出，建议配剪辑轨章节提示音使用。"
   },
   "by": "agent",
-  "at": "2026-12-27T14:01:13",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Wave3-T12-1/X03-02"
 }

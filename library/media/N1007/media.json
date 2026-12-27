@@ -1,0 +1,20 @@
+{
+  "id": "N1007",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "空间声桥叠化",
+      "alt": "10.0 秒离线合成：前场室内底噪+左偏轻钟声（0–6.4s 淡出）与后场户外微风+清晨鸟鸣（3.0–10.0s 淡入，STFT 时变低通 420→9000 Hz 平滑展开），校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D51/W1242/audio",
+      "file": "audio-bcbd089a.m4a",
+      "type": "audio",
+      "seconds": 10.0,
+      "sha": "ea25b770ede25982a3747abddb312d1903c555be3a91540e4cda59243a862a16",
+      "at": "2026-12-27T22:01:32",
+      "lufs": -16.4
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "N989",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "器乐留白音床",
+      "alt": "Karplus-Strong 物理建模古琴音色，自由散板演奏 D3-A3-E4-D3 四音（间距 2.8–3.0s），280 Hz 腔体共鸣增强 + 24% 短厅堂混响，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D48/W1223/audio",
+      "file": "audio-9e349c98.m4a",
+      "type": "audio",
+      "seconds": 12.0,
+      "sha": "8e71b93518ff4a579036eccfa90396024036cee8444d8acbb377f75131932ebd",
+      "at": "2026-12-27T22:01:20",
+      "lufs": -16.0
+    }
+  ]
+}

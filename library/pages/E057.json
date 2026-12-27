@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E057",
+  "generalPromptZh": "在静态【原句文案】中仅对不满意的【待改短语】执行局部回删重写（按字素簇切分以防表情或复合字符被劈开，提前检查新旧长度差避免意外换行）。阶段一：先打出完整原句并短暂高亮选区标出【待改短语】；阶段二：光标以约每字0.08秒逐字回删【待改短语】，期间后方保留文字实时左移靠拢不留空洞；阶段三：删毕停顿约0.3秒并闪烁光标；阶段四：以约每字0.1秒（带自然微节奏差）打入【替换新词】，后方文字实时右移让开，其余正文全程不动，最终停稳读新句。禁止整句删光重打、后文不动留大洞或删打速度机械雷同。",
+  "generalPromptEn": "Perform an in-place partial rewrite inside [BASE_SENTENCE], editing only [OLD_PHRASE] (splitting by grapheme clusters so emoji never break, and checking line-wrap fit beforehand). Phase 1: type out [BASE_SENTENCE] and highlight [OLD_PHRASE] briefly. Phase 2: backspace [OLD_PHRASE] character-by-character at ~0.08s per char while trailing text reflows leftward smoothly with no gap. Phase 3: pause ~0.3s with a blinking caret. Phase 4: type [NEW_PHRASE] at ~0.1s per char with slight natural cadence variation as trailing text yields rightward, holding the revised sentence cleanly. Avoid deleting the whole line, leaving a static gap, splitting emoji, or identical delete/type speeds.",
+  "coreTraits": [
+    {
+      "label": "只改局部",
+      "text": "先亮选区标出目标短语，其余正文不动，拒绝整句重写。"
+    },
+    {
+      "label": "实时重排",
+      "text": "回删与打字时后方文字同步靠拢和让开，绝不留大空洞。"
+    },
+    {
+      "label": "节奏有别",
+      "text": "每字0.08秒回删、停顿0.3秒、0.1秒带微差打入新词。"
+    },
+    {
+      "label": "字素防劈",
+      "text": "按字素簇切分保护表情符号，提前核对长度防意外换行。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

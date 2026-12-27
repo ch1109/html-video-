@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E067",
   "whyItWorks": "星光从中心向四周拉成放射光线的瞬间会触发前庭加速错觉，大脑在极高亮度峰值处短暂丢失原景锚点，顺势把观众直接“弹射”进全新时空。",
+  "generalPromptZh": "在具备大跨度时空切换语境的【前场画面A】与【后场画面B】之间制作超光速跃迁加速转场（前后片段各留转场时长）。阶段一：【前场画面A】短暂停稳；阶段二：画面中心唯一汇聚点迸发高密度星光线束，所有光线严格自同一点向外极速拉伸成长线并不断提亮，直至高密强光完全铺满画面盖住底图；阶段三：在亮度最高峰的一帧切换至【后场画面B】，星光线束迅速收缩归零并清晰定格新场景。禁止滥用于日常平实生活片段、光线过于稀疏导致两图重叠露馅或射线发散点杂乱不统一。",
+  "generalPromptEn": "Build a hyperspace warp-jump transition between [SCENE_A] and [SCENE_B] suited for bold space-time leaps (preserving clip handles). Phase 1: hold [SCENE_A] briefly. Phase 2: stretch dense starlight streaks radially outward from one exact central vanishing point, accelerating and brightening until luminous streaks saturate the frame. Phase 3: swap to [SCENE_B] at peak brightness, then snap streaks back to zero to settle cleanly on the new scene. Avoid using it in mundane everyday scenes, sparse streaks that expose overlapping frames, or multiple conflicting radial origins.",
+  "coreTraits": [
+    {
+      "label": "单点放射",
+      "text": "所有拉长星光线束严格自画面同一中心点向外射出。"
+    },
+    {
+      "label": "高密亮切",
+      "text": "光线密度足够盖住底图，在最亮峰值瞬间完成换景。"
+    },
+    {
+      "label": "语境匹配",
+      "text": "适用于大跨度时空或高速主题，避免突兀接入日常片段。"
+    },
+    {
+      "label": "收束利落",
+      "text": "换景后光束快速收回定格，视频接驳前后须各留余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E067"
 }

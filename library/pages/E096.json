@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E096",
   "whyItWorks": "水滴落点激起一圈圈带光学弯折的圆形涟漪向外推开，新画面随波纹由圆心扩至全屏，把一次平静切换变成触手可及的微观物理扰动，灵动而治愈。",
+  "generalPromptZh": "在舒缓宁静节奏的【前场画面A】与【后场画面B】之间制作水滴涟漪扩散转场（视频剪辑前后各留余量）。阶段一：【前场画面A】平静停留；阶段二：一滴水落入画心激发一圈圈同心涟漪由小到大持续推向画面四边，波纹环形边缘处真实产生液面光学弯折折射（绝非无弯折的普通圆形遮罩），涟漪圈内同步展开清晰的【后场画面B】；阶段三：最外圈波纹完全推出画角，水面平复定格【后场画面B】。禁止塞入高能快节奏剪辑显得拖沓，或省去波纹光学弯折沦为廉价圆擦除。",
+  "generalPromptEn": "Create a water-drop ripple transition between calm, unhurried [SCENE_A] and [SCENE_B] (retaining clip handles). Phase 1: hold [SCENE_A] peacefully. Phase 2: drop a single bead into the frame to send concentric ripples expanding steadily from center all the way to the corners, rendering authentic optical refraction along every wave crest while revealing [SCENE_B] inside the spreading rings. Phase 3: clear the outermost ripple past the edges to settle flat on [SCENE_B]. Avoid fast-paced edits where ripples drag, or flat unrefracted circles that read like basic circular wipes.",
+  "coreTraits": [
+    {
+      "label": "波纹折射",
+      "text": "同心涟漪波峰处带有真实光学弯折，绝非普通圆形遮罩。"
+    },
+    {
+      "label": "推至全边",
+      "text": "水波由中心滴落处从小到大一直推出四角，不半途消失。"
+    },
+    {
+      "label": "宁静适配",
+      "text": "适配舒缓疗愈与平和叙事，高密度快节奏剪辑中慎用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E096"
 }

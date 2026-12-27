@@ -1,0 +1,20 @@
+{
+  "id": "N1010",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "声像左右定位",
+      "alt": "8.0 秒离线合成：0.25s 左偏 -82% 拨弦动机、2.55s 右偏 +82% 对比动机、4.95s 脉冲音色按 -90%→+90%→0% 等功率平滑扫移，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D52/W1245/audio",
+      "file": "audio-5be9337b.m4a",
+      "type": "audio",
+      "seconds": 8.0,
+      "sha": "282ba341931a789eb694f890d5a4355c9b32147db86542d1495b45db7d5a7120",
+      "at": "2026-12-27T22:01:34",
+      "lufs": -14.5
+    }
+  ]
+}

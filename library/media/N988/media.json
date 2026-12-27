@@ -1,0 +1,20 @@
+{
+  "id": "N988",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "轻柔氛围电子音床",
+      "alt": "离线合成：Fmaj7 至 Cmaj9 失谐立体声暖垫音（2.2 kHz 低通，1.6 kHz 衰减 3 dB 让位人声）+ 左右交替柔化电子点音（低 8 dB）+ 1.8s 卷积混响，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D48/W1222/audio",
+      "file": "audio-28790869.m4a",
+      "type": "audio",
+      "seconds": 12.0,
+      "sha": "b254b4388c2ace84886f20658fb2c6f8aa00614f853370501ef6a024299ffcd8",
+      "at": "2026-12-27T22:01:20",
+      "lufs": -15.9
+    }
+  ]
+}

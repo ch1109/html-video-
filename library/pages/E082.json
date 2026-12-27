@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E082",
   "whyItWorks": "旧画面先解构为随明暗缩放的印刷圆点阵列，再借圆点大小与色彩重组长出新图，把两张原本无关的画面放进同一套印刷基因里，过渡丝滑又复古。",
+  "generalPromptZh": "在构图明朗、块面分明的【前场画面A】与【后场画面B】之间制作印刷半调网点变换转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：画面先均匀分解为尺寸清晰可辨的圆形印刷网点，各圆点大小严格随原图局部明暗变化；阶段三：在网点形态下平滑插值圆点直径并同步过渡至新图色值，再由网点无缝长回完整的【后场画面B】并停稳。禁止用于细节繁碎的写实照片导致中段像低质马赛克、圆点过小看不出印刷网点特征，或未先成点就提前换色。",
+  "generalPromptEn": "Animate a halftone-dot morph transition between bold, clear-shaped [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] sharply. Phase 2: break [SCENE_A] into clearly legible circular print halftone dots whose diameters map directly to local luminance. Phase 3: smoothly morph dot radii first and shift dot colors into [SCENE_B]'s palette, then resolve the dot grid cleanly into the solid [SCENE_B]. Avoid dense realistic photos that look like noisy mosaics mid-transition, microscopic dots that lose the halftone look, or swapping colors before forming dots.",
+  "coreTraits": [
+    {
+      "label": "明暗控径",
+      "text": "印刷圆点大小严格随画面局部明暗动态计算，颗粒可辨。"
+    },
+    {
+      "label": "先点后色",
+      "text": "先碎成清晰圆网点再平滑换色生长为新图，层次分明。"
+    },
+    {
+      "label": "适配块面",
+      "text": "适合明暗对比清晰的图形或画面，避免极繁写实图变马赛克。"
+    },
+    {
+      "label": "点径适中",
+      "text": "圆点尺寸大到一眼认出半调印刷感，视频前后留足余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E082"
 }

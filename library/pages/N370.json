@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "N370",
+  "generalPromptZh": "基于锁定的12栏安全区网格、固定字级比、0.6秒三次方缓出动效曲线与5.0秒全离线确定性渲染，生成跨集统一的【系列栏目结论卡片】。开放6项高频内容即换参数：【栏目标签】、【主结论标题】（最多28字）、【核心数字】（最多10字）、【底部说明】（最多42字）、【强调色】与亮暗双主题。阶段一：按锁死节奏以0.6秒三次方缓出依次落位栏目标签、主结论、核心大数字与底部说明；阶段二：在16:9横屏与9:16竖屏下自动按对应栅格重排，长文本稳妥自适应折行绝不溢出画框；阶段三：保持清晰稳态阅读直至5.0秒收束。禁止随意改动字级比与安全区、塞入超限字数或引入外链随机要素。",
+  "generalPromptEn": "Generate a series-consistent [CONCLUSION_CARD] locked to a 12-column safe grid, fixed typographic scale, 0.6s cubic-ease-out cadence, and 5.0s deterministic offline rendering. Expose exactly 6 swappable fields: [SERIES_TAG], [CONCLUSION_HEADLINE] (<=28 chars), [HERO_NUMBER] (<=10 chars), [FOOTNOTE] (<=42 chars), [ACCENT_COLOR], and light/dark theme. Phase 1: animate tag, headline, bold metric, and note into place with locked 0.6s ease-out choreography. Phase 2: reflow cleanly across 16:9 and 9:16 grids with safe multi-line wrapping and zero overflow. Phase 3: hold cleanly through 5.0s for effortless reading. Avoid breaking grid ratios, exceeding character limits, or relying on external assets.",
+  "coreTraits": [
+    {
+      "label": "六项即换",
+      "text": "开放标签、标题、数字、说明、强调色与亮暗主题实时替换。"
+    },
+    {
+      "label": "锁格定比",
+      "text": "锁定12栏安全区、字级比与0.6秒缓出曲线，保障系列统一。"
+    },
+    {
+      "label": "双幅折行",
+      "text": "16:9与9:16自动重排且长文案稳妥折行，严控28/10/42字上限。"
+    },
+    {
+      "label": "离线确定",
+      "text": "5.0秒纯离线确定性渲染，零外部链接零随机抖动。"
+    }
+  ],
   "cases": [
     {
       "id": "summary-card",
@@ -81,6 +101,6 @@
     "outputNote": "输出固定 5.0 秒、无音轨、支持 16:9（1920×1080）与 9:16（1080×1920）双画幅确定性视频或帧序列；6 个槽位已全部列出，不支持在面板内增减卡片数量。"
   },
   "by": "agent",
-  "at": "2026-12-27T14:01:13",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Wave3-T12-1/X03-01"
 }

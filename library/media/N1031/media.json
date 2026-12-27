@@ -1,0 +1,35 @@
+{
+  "id": "N1031",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "双麦相位时间对齐（处理后）",
+      "alt": "温暖男中音中文干声（Orus）：before 将主麦与延迟 3.2ms（对应约 1.1m 麦距）且极性反转的副麦叠加，呈现典型梳状滤波空洞与低频抵消；after 恢复极性并 0ms 对齐波峰；双轨等响校准，差 0.2 LU。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1263/after",
+      "file": "audio-a28fa6d7.m4a",
+      "type": "audio",
+      "seconds": 9.99,
+      "sha": "4083c5f48896a5dce315febaf114976e9141be42dc57dc9055e6e72019a23c91",
+      "at": "2026-12-27T22:01:52",
+      "lufs": -15.9
+    },
+    {
+      "role": "before",
+      "subject": "双麦相位时间对齐（处理前）",
+      "alt": "双麦相位时间对齐对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1263/before",
+      "file": "before-b6575c27.m4a",
+      "type": "audio",
+      "seconds": 9.99,
+      "sha": "2333d5fd97fb66a14831d2e9dfce491daee96aeddae271d2bab3679a9477b331",
+      "at": "2026-12-27T22:01:53",
+      "lufs": -16.0
+    }
+  ]
+}

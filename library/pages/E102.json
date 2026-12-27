@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E102",
   "whyItWorks": "装着新画面局部的圆、三角与方块带着彩边从四周飞入并严丝合缝拼合，借大脑钟爱的“碎片归位完形”心理快感，让转场自带俏皮的现代平面设计活力。",
+  "generalPromptZh": "在创意包装、平面设计或活力主题的【前场画面A】与【后场画面B】之间制作几何拼贴合拢转场（前后片段各留余量）。阶段一：【前场画面A】短暂停稳；阶段二：尺寸清晰大方的圆形、三角形与方块携【点缀色】边框自四周飞入画内，每个几何图形内部实时裁切装载着【后场画面B】对应区域的真实影像（绝非纯色装饰块）；阶段三：所有几何块严丝合缝拼接成完整无接缝的【后场画面B】并停稳。禁止用在严肃纪实内容显得过于花哨，或几何图形切得过细碎像满屏杂乱碎片。",
+  "generalPromptEn": "Build a geometric collage assembly transition between playful or design-led [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: hold [SCENE_A] briefly. Phase 2: bring generously sized circles, triangles, and squares—accented with [ACCENT_COLORS]—into the frame, each carrying live masked portions of [SCENE_B] itself rather than empty solid fills. Phase 3: lock every shape together with zero seams to form the complete [SCENE_B] cleanly. Avoid using it in solemn documentary pieces or shrinking shapes into tiny cluttered confetti.",
+  "coreTraits": [
+    {
+      "label": "形内藏画",
+      "text": "圆、三角、方块内部装载真实新画面局部，非纯色块。"
+    },
+    {
+      "label": "严丝合缝",
+      "text": "飞入合拢后所有几何边界无缝拼成完整新景并停稳。"
+    },
+    {
+      "label": "尺寸大方",
+      "text": "图形块面足够大以防变碎片，严肃纪实题材切忌滥用。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E102"
 }

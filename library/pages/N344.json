@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N344",
   "whyItWorks": "背光沙盘用厚沙深暗与无沙纯亮拉出极高明暗对比，所有场景都由同一捧细沙推抹重排蜕变而来，摒弃硬切；弧形扫抹高光带交代了手势因果，让观者在连续流变中感受到强烈的现场表演魔力。",
+  "generalPromptZh": "在四周沙槽压暗收边、底部暖金透光的磨砂玻璃沙盘上，以同一盘细沙连续推抹重排完成【意象A】向【意象B】及【意象C】的无缝蜕变（每幕聚焦简洁剪影，同一画面不超过三个核心元素防失辨识度）。阶段一：借背光透射明暗差立住【意象A】——厚沙挡光成深黑剪影、薄沙透出暖金过渡、扫净无沙处纯亮发光；阶段二：绝不用普通淡入淡出硬切，而是划过一道柔和弧形扫抹高光带交代“手势推沙”的媒介因果，将原沙聚散流淌重塑为【意象B】；阶段三：再一聚一扬化作【意象C】并停稳呼吸。禁止硬塞繁琐五官微表情、堆砌过多细碎元素或用普通叠化冒充推沙。",
+  "generalPromptEn": "Animate a backlit sand-art metamorphosis on a warm golden frosted-glass lightbox bordered by a darkened sand tray, reshaping one continuous layer of sand from [MOTIF_A] into [MOTIF_B] and [MOTIF_C] (keeping <=3 bold silhouettes per scene). Phase 1: sculpt [MOTIF_A] purely through backlit density—thick sand in deep black silhouette, thin sand glowing warm gold, bare glass shining bright. Phase 2: instead of plain crossfades, sweep a soft curved wipe-highlight across the sand to convey physical hand motion as grains redistribute into [MOTIF_B]. Phase 3: gather and sweep again into [MOTIF_C] and hold calmly. Avoid intricate facial details, cluttered frames, or flat dissolves.",
+  "coreTraits": [
+    {
+      "label": "背光塑形",
+      "text": "靠厚沙深黑、薄沙暖金、无沙纯亮的透光梯度勾勒剪影。"
+    },
+    {
+      "label": "同沙重排",
+      "text": "前后意象共用同一盘细沙聚散蜕变，禁用普通淡入淡出。"
+    },
+    {
+      "label": "扫抹因果",
+      "text": "柔和弧形高光带交代手势推沙轨迹，四周沙槽压暗聚焦。"
+    },
+    {
+      "label": "元素精简",
+      "text": "擅长大块剪影与情绪流动，单幕不超过三个主体保清晰。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N344"
 }

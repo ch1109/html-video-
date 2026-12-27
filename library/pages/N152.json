@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N152",
+  "generalPromptZh": "沿同一组固定不规则折线坐标点阵列，将【旧场景A】从顶到底撕开揭露同一构图坐标的【新场景B】。阶段一：【旧场景A】静止停留建立构图；阶段二：自顶部向底部沿正中偏摆的不规则锯齿折线撕开，左右两半旧画面严格引用同一份折线数组确保开撕前无缝错位，撕裂边缘清晰露出不规则白色纸芯并向底层投下柔和投影；阶段三：左右两半边微微外转约6度边向画外滑出直至彻底清空零残影，完整露出轮廓坐标呼应的【新场景B】并停稳。禁止左右遮罩点位不一致露中缝、缺少白纸芯与阴影或结束时画边留残片。",
+  "generalPromptEn": "Tear [OLD_SCENE_A] from top to bottom along one shared irregular jagged polyline array to reveal [NEW_SCENE_B] aligned to the same key layout coordinates. Phase 1: hold [OLD_SCENE_A] steady. Phase 2: rip downward along a slightly meandering vertical zig-zag—referencing the exact same vertex list for left and right masks so zero center seam appears beforehand—exposing fibrous white paper edges and soft drop shadows over [NEW_SCENE_B]. Phase 3: rotate both halves outward ~6 degrees as they slide completely off-screen with zero leftovers, settling cleanly on [NEW_SCENE_B]. Avoid mismatched mask vertices, flat unshaded edges, or lingering edge fragments.",
+  "coreTraits": [
+    {
+      "label": "同组折线",
+      "text": "左右两半遮罩引用同一份固定坐标点数组，杜绝中缝错位。"
+    },
+    {
+      "label": "顶下撕裂",
+      "text": "不规则折线自上而下撕开，边缘带白纸芯与柔和底层投影。"
+    },
+    {
+      "label": "微转清空",
+      "text": "两半纸片外转约6度彻底移出画布边界，绝不残留边角。"
+    },
+    {
+      "label": "轮廓呼应",
+      "text": "前后场景核心主体坐标重合，强化旧貌换新颜的直观对比。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

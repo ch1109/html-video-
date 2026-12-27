@@ -1,0 +1,20 @@
+{
+  "id": "N1005",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "拟物界面音效",
+      "alt": "4.5 秒离线合成三组纯干声拟物界面瞬态：0.35s 相机双快门、1.55s 0.38s 精炼揉纸脆响、2.95s 机械锁止咔哒，零房间泥泞，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D51/W1240/audio",
+      "file": "audio-0954f148.m4a",
+      "type": "audio",
+      "seconds": 4.5,
+      "sha": "fe1ea0ab68d41253e3a3d797f7ca88a30faea190948736173cc095c3dc92a3c2",
+      "at": "2026-12-27T22:01:30",
+      "lufs": -16.3
+    }
+  ]
+}

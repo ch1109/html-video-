@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E037",
+  "generalPromptZh": "以3至4个锚点组成的矢量路径演示【目标曲线/轮廓】的贝塞尔控制柄驱动成形过程，曲线为等粗【主线色】，辅助控制柄为细【辅助色】。阶段一：路径先呈直线静止，看清各锚点位置；阶段二：控制柄在1.2秒内缓入缓出率先拉开，每个锚点两侧的控制柄严格保持共线以确保相邻段切线平滑无尖角；阶段三：曲线比控制柄滞后约0.15秒跟随弯曲成形，粗细全程一致；阶段四：曲线定型后控制柄与辅助线平滑淡出，仅留干净曲线静止展示。禁止曲线先弯而柄后出、接头折出尖角、辅助线常驻抢戏或柄线脱节。",
+  "generalPromptEn": "Demonstrate Bézier curve shaping for [TARGET_CURVE] across 3 to 4 anchor points, rendering the curve in uniform-stroke [STROKE_COLOR] and handles in subtle [GUIDE_COLOR]. Phase 1: hold the path as a straight line so anchor positions read clearly. Phase 2: pull out control handles over 1.2s (ease-in-out), keeping paired handles strictly collinear through each anchor for smooth tangent continuity. Phase 3: lag the curve's bend roughly 0.15s behind the handles while maintaining constant stroke width. Phase 4: fade out handles and guides once formed, holding only the clean curve. Avoid bending the curve before handles move, creating sharp kinks, leaving guides onscreen, or desyncing handles from the path.",
+  "coreTraits": [
+    {
+      "label": "柄先线后",
+      "text": "控制柄先以1.2秒拉开，曲线滞后约0.15秒跟随弯曲成形。"
+    },
+    {
+      "label": "共线顺滑",
+      "text": "锚点两侧控制柄严格共线，保证接头切线连续不生尖角。"
+    },
+    {
+      "label": "成后收柄",
+      "text": "曲线定型后淡出辅助线，仅留等粗纯净曲线静止展示。"
+    },
+    {
+      "label": "锚点精简",
+      "text": "单次演示控制在三至四个锚点以内，避免结构过密。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

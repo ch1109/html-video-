@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E105",
   "whyItWorks": "精准踩在重音处的 2–4 帧黑白与纯红极端闪烁，会瞬间触发人眼的惊吓反射与高唤醒度，把普通换镜炸成热血动漫般的决定性一击。",
+  "generalPromptZh": "在全片稀缺的高潮重击节点（严禁高频重复，面向光敏观众时禁用），配合强烈【重音命中音效】在【前场画面A】与【后场画面B】间制作极短冲击帧转场（视频剪辑前后留余量）。阶段一：【前场画面A】运行至发力顶点；阶段二：严格踩准重音落点，在短短数帧内极速闪过极高反差黑白反相帧，紧接一至两帧强冲击【高饱和红/强调色】闪帧；阶段三：瞬间炸出并定格于【后场画面B】，形成凌厉一击命中感。禁止一分钟内反复滥用导致失效、偏离重音节拍或拉长闪烁帧数造成眼部不适。",
+  "generalPromptEn": "Execute an ultra-brief anime-style impact-frame cut between [SCENE_A] and [SCENE_B] locked to a single climactic [IMPACT_HIT] (use sparingly; omit for photosensitive audiences; retain clip handles). Phase 1: build [SCENE_A] to the exact strike moment. Phase 2: on the precise audio transient, flash only a few frames of stark high-contrast monochrome followed immediately by 1 to 2 frames of bold [ACCENT_RED]. Phase 3: snap decisively into [SCENE_B] with sharp punch. Avoid repeating it multiple times per minute, drifting off the audio beat, or stretching flash duration.",
+  "coreTraits": [
+    {
+      "label": "极短数帧",
+      "text": "黑白反相接红闪严格压缩在短短数帧内，干脆利落不拖沓。"
+    },
+    {
+      "label": "严踩重音",
+      "text": "冲击闪帧精准绑定音效最强命中拍，放大瞬间爆发力。"
+    },
+    {
+      "label": "稀缺克制",
+      "text": "全片仅在高潮节点偶用一次，高频滥用立刻失去效力。"
+    },
+    {
+      "label": "光敏警示",
+      "text": "存在强明暗闪烁，面向光敏人群内容禁用，剪辑留足余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E105"
 }

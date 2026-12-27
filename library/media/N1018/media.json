@@ -1,0 +1,20 @@
+{
+  "id": "N1018",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "气声弱读收尾",
+      "alt": "柔和收束中文旁白干声（Aoede），后 38% 施加平滑 -4.5 dB 线性衰减包络与 8% 柔暖混响（0.6s）及 85 Hz 高通，保留末字清晰辅音，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D53/W1252/audio",
+      "file": "audio-dc812c85.m4a",
+      "type": "audio",
+      "seconds": 11.87,
+      "sha": "497f1641acab5a3fcd17268d4e3c0d92b7f37cb4b1f2083f1f275b2b17e966cb",
+      "at": "2026-12-27T22:01:40",
+      "lufs": -16.1
+    }
+  ]
+}

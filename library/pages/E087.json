@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E087",
   "whyItWorks": "颜料带着深色水渍边缘在湿纸上有机洇开并短暂透出纸白，用柔和不规则的流体渗透取代机械直线擦除，让场景切换自带抒情诗意与画卷晕染感。",
+  "generalPromptZh": "在温润文艺、留白呼吸感强的【前场画面A】与【后场画面B】之间制作湿纸水彩晕开转场（视频剪辑前后各留余量）。阶段一：【前场画面A】柔和褪色并显露纸纹留白；阶段二：水彩颜料在湿润纹理纸面上由多处落笔向外自然洇染化开，每一处晕开前沿均带细腻的水渍边界，中段刻意保留可见的纸白间隙；阶段三：各块水彩逐渐汇合清晰，完整显现【后场画面B】并停稳。禁止强配硬朗锐利的商业硬广画面显得软弱违和，或画面塞得过满毫无纸白露白层次。",
+  "generalPromptEn": "Animate a wet-on-wet watercolor bleed transition between gentle, airy [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: soften [SCENE_A] to reveal textured watercolor paper white. Phase 2: bloom pigment blotches outward across the wet paper with delicate tide-line water edges, deliberately preserving visible patches of bare white paper mid-transition. Phase 3: merge the washes cleanly into the crisp, complete [SCENE_B]. Avoid pairing it with stark hard-edged corporate scenes where it feels fragile, or saturating every pixel with zero paper-white breathing room.",
+  "coreTraits": [
+    {
+      "label": "水痕晕边",
+      "text": "颜料在湿纸纹理上有机化开，前沿带清晰真实的水渍痕迹。"
+    },
+    {
+      "label": "中段露白",
+      "text": "晕染过渡中刻意留出纸白呼吸间隙，拒绝铺满死板盖层。"
+    },
+    {
+      "label": "温润适配",
+      "text": "契合艺术、生活与温情题材，硬朗锐利商业片慎用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "衔接两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E087"
 }

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N151",
+  "generalPromptZh": "复用完全一致的坐标与尺寸绘制【核心容器道具（如行李箱及内部物件）】，利用其合盖推满全屏在【前场环境A】与【后场环境B】间暗换场景。阶段一：在【前场环境A】中静止展示打开的【核心容器道具】及内部物件；阶段二：约1.0秒内镜头向容器中心推近且盖子同步合上，推近最大倍率确保容器盖面完全铺满画面四边零露缝，并满屏静止停顿约0.6秒；阶段三：趁满屏遮挡停顿期暗中将背景换为【后场环境B】；阶段四：镜头拉远且盖子重新打开，容器位置、尺寸与内部物件分毫不差，身后已彻底换为【后场环境B】并停稳。禁止推近不足四边露旧景，或开盖后容器与内部物品坐标偏移。",
+  "generalPromptEn": "Conceal a scene swap between [SETTING_A] and [SETTING_B] by closing and zooming into one shared [CONTAINER_PROP] (reusing identical prop and interior coordinates across both scenes). Phase 1: hold the open [CONTAINER_PROP] and its contents inside [SETTING_A]. Phase 2: over ~1.0s, close the lid while pushing into center until the lid surface covers all four edges with zero gaps, holding full-frame coverage for ~0.6s. Phase 3: swap the background silently to [SETTING_B] during that hold. Phase 4: pull back and reopen the lid to reveal the exact same prop and contents now situated in [SETTING_B]. Avoid under-zooming that leaks borders, or shifting prop coordinates after reopening.",
+  "coreTraits": [
+    {
+      "label": "道具同位",
+      "text": "前后两场严格复用同一容器与内部物品的坐标和尺寸。"
+    },
+    {
+      "label": "满屏无露",
+      "text": "推近合盖倍率足以彻底覆盖四边，留约0.6秒满屏遮挡拍。"
+    },
+    {
+      "label": "暗换背景",
+      "text": "背景切换隐藏在全屏遮挡停顿期，拉开即见全新时空。"
+    },
+    {
+      "label": "开盖一致",
+      "text": "拉远开盖后箱内物品分毫不差，强化空间瞬移的趣味反差。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

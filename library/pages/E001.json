@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E001",
+  "generalPromptZh": "为单行标题【主文案】（建议不超过8个字）制作字义挤压动效，背景保持纯净【背景色】、文字为【主文字色】。阶段一：左右两侧字组在0.42秒内对向加速冲入并产生最大7度向内倾斜；阶段二：两侧字组触及中央【关键词】边缘时，触发【关键词】横向缩放至75%宽度（高度与字重不变），两侧紧贴其边缘并静止顶住0.3秒；阶段三：三部分同步在0.43秒内伴随一次轻微回摆松开，所有字符恢复100%标准字宽并静止供阅读。禁止字宽压至75%以下、上下压扁或停稳后残留形变。",
+  "generalPromptEn": "Create a word-squeeze typography motion for a single-line title [HEADLINE] (up to 8 characters) on a clean [BACKGROUND_COLOR] canvas in [TEXT_COLOR]. Phase 1: left and right character groups accelerate inward over 0.42s with up to 7 degrees of inward shear. Phase 2: on contact with the central [KEYWORD], compress [KEYWORD] horizontally to 75% width (keeping height and stroke weight unchanged) while flanking groups stay flush against its edges, holding for 0.3s. Phase 3: release all three parts together over 0.43s with one subtle rebound so every character returns to 100% standard width and holds for reading. Avoid compressing below 75% width, squashing vertically, or leaving residual distortion at rest.",
+  "coreTraits": [
+    {
+      "label": "接触触发",
+      "text": "两侧字组先以0.42秒加速入场，触边后才触发中央关键词压窄。"
+    },
+    {
+      "label": "横向限幅",
+      "text": "关键词仅做横向缩放且下限为75%字宽，垂直高度保持不变。"
+    },
+    {
+      "label": "顶住回弹",
+      "text": "压紧状态保持0.3秒，随后在0.43秒内带一次轻微回摆复原。"
+    },
+    {
+      "label": "单行约束",
+      "text": "整句排布在同一基线单行内，建议不超过8字且终态完全复原。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

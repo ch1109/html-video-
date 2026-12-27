@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E121",
+  "generalPromptZh": "为【目标短句/时刻信息】（横版每行不超过14字、竖版不超过11字，最多5行）制作机械翻牌屏逐格翻字动效，底板采用【翻牌深底色】、文字为【翻牌亮字色】。每格拆分为上下静止面与一片下落叶片：阶段一：所有字格先静止呈现【旧文案】；阶段二：自左向右依次错峰起步，每格逐个字符向前翻动（绝不直接跳字），下落叶片转角按进度的平方加速至180度落到底不减速——前半程露旧字上半、后半程露新字下半，完整落定为【新文案】；阶段三：整屏停稳留足阅读时间后再触发下一次更新。禁止所有格子同时齐翻乱闪、下落先快后慢像轻飘羽毛，或未停稳就切走。",
+  "generalPromptEn": "Animate a mechanical split-flap board updating [OLD_TEXT] to [NEW_TEXT] (max 14 chars per line landscape, 11 portrait, up to 5 rows) on [BOARD_COLOR] tiles with [CHAR_COLOR] type. Build each tile from static top/bottom halves plus a hinged falling flap: Phase 1: hold [OLD_TEXT] cleanly. Phase 2: stagger start times left-to-right, flipping sequentially through intermediate characters—never jumping straight—accelerating each flap quadratically to 180 degrees with crisp bottom snap (showing old upper half first, new lower half after 90 degrees). Phase 3: settle and hold [NEW_TEXT] long enough to read clearly. Avoid flipping all tiles simultaneously, feather-slow ease-out drops, or cutting away before rest.",
+  "coreTraits": [
+    {
+      "label": "逐格翻进",
+      "text": "机械字牌一格一格往前翻动过渡，严禁跨级直接跳字。"
+    },
+    {
+      "label": "平方加速",
+      "text": "叶片转角按进度平方越落越快到底即停，绝不轻飘减速。"
+    },
+    {
+      "label": "左起错峰",
+      "text": "自左向右依次错开起步翻牌，杜绝全屏同翻一片乱闪。"
+    },
+    {
+      "label": "字数限行",
+      "text": "横版单行限14字、竖版11字且最多五行，落定留足读时。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

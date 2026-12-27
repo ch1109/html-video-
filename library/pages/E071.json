@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E071",
   "whyItWorks": "一道横向蓝色光学眩光带伴随串状光斑掠过画面，在最强刺目峰值刹那让视网膜短暂过载，趁机完成换景后光斑退去，科幻与电影摄影质感瞬间拉满。",
+  "generalPromptZh": "在画面内具备合理强光源（如车灯、日光或舞台灯）的【前场画面A】与【后场画面B】之间制作横向镜头眩光转场（视频剪辑前后各留余量）。阶段一：【前场画面A】停留并显现光源线索；阶段二：一道【主色调（如冷蓝）】横向长眩光携一串随轴联动的小光圈斑快速扫过镜头，持续推进绝不在中途停滞；阶段三：在眩光扫至最亮峰值的一刻完成【前场画面A】到【后场画面B】的换景，随后长光与光圈斑继续滑出画外，停稳展示【后场画面B】。禁止画面毫无光源凭空生光、缺少联动小光圈或眩光卡在画面中央不走。",
+  "generalPromptEn": "Create an anamorphic lens-flare sweep transition between [SCENE_A] and [SCENE_B] containing a plausible light source (with clip handles). Phase 1: hold [SCENE_A] showing the motivating light cue. Phase 2: sweep a bright horizontal [FLARE_COLOR] streak accompanied by a linked chain of small aperture bokeh rings continuously across the lens without stalling. Phase 3: swap to [SCENE_B] at peak brightness as the flare and rings glide cleanly off-frame to settle on [SCENE_B]. Avoid unmotivated flares in lightless scenes, missing secondary aperture rings, or flares pausing mid-screen.",
+  "coreTraits": [
+    {
+      "label": "长光伴圈",
+      "text": "横向长眩光须携带一串小光圈联动横扫，还原真实光学。"
+    },
+    {
+      "label": "最亮换景",
+      "text": "严格在眩光扫过画面最亮峰值瞬间完成两场画面切换。"
+    },
+    {
+      "label": "光源有据",
+      "text": "画面需存在合理强光源作为起因，绝不无故凭空生光。"
+    },
+    {
+      "label": "一扫而过",
+      "text": "光束匀速流畅穿出画框不滞留中央，视频前后留足余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E071"
 }

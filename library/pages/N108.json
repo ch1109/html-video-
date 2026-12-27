@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N108",
+  "generalPromptZh": "以【前场画面A】中已存在的【圆形物件】为精确圆心与起始半径，展开锐利圆形遮罩揭开【后场画面B】。阶段一：【前场画面A】静止停留建立主体与【圆形物件】位置；阶段二：自【圆形物件】圆心原地长出带【强调色】细边的清晰无羽化圆孔（起始半径与物件严密贴合），在约0.9秒内先慢后快再慢扩至完全覆盖四角；圆孔内部直接显示1:1原比例且独立静止或正常播放的【后场画面B】（绝不随遮罩同步缩放），细描边在铺满前干净消失零残留；阶段三：【后场画面B】全屏停稳展示。禁止起跳半径错位、圆边发虚羽化或后场跟着放大。",
+  "generalPromptEn": "Reveal [SCENE_B] through a crisp circular iris mask expanding directly out of an existing [CIRCULAR_OBJECT] in [SCENE_A]. Phase 1: hold [SCENE_A] so viewers locate [CIRCULAR_OBJECT]. Phase 2: grow a sharp, unfeathered circle bordered by a thin [ACCENT_COLOR] ring from [CIRCULAR_OBJECT]'s exact center and matching starting radius, easing in-out over ~0.9s past all four corners; display [SCENE_B] at locked 1:1 scale inside—never scaling with the mask—and cleanly drop the ring stroke before full coverage. Phase 3: hold full-frame [SCENE_B]. Avoid mismatched starting radii, soft feathered edges, or zooming the incoming scene.",
+  "coreTraits": [
+    {
+      "label": "严合起圆",
+      "text": "圆孔圆心与起始半径严密贴合前场圆形物件，起跳不露馅。"
+    },
+    {
+      "label": "锐边零羽",
+      "text": "圆孔边缘清晰锐利无发虚羽化，铺满全屏前细描边归零。"
+    },
+    {
+      "label": "后场独立",
+      "text": "圆内后场保持1:1原比例与独立运动，绝不随圆孔同步放大。"
+    },
+    {
+      "label": "缓动铺满",
+      "text": "约0.9秒先慢后快再慢扩至四角之外，停稳清晰展示新场。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

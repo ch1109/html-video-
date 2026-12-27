@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E061",
   "whyItWorks": "人眼在极速横向动态模糊中会短暂丧失对边缘和主体的锁定能力，剪辑点藏在最糊的峰值帧里，等视线重新抓稳焦点时场景已完成置换，大脑会误以为是同一支镜头连续扫过的自然结果。",
+  "generalPromptZh": "在【前场画面A】与亮度基调接近的【后场画面B】之间制作水平甩镜横扫转场（接驳视频时前段尾与后段头须预留转场余量）。阶段一：【前场画面A】先保持稳定停顿，确立空间位置；阶段二：镜头沿单一水平方向猛烈加速横甩，叠加与甩镜方向严格一致的强横向动态模糊，在整段运动最模糊的峰值帧瞬间完成【前场画面A】向【后场画面B】的隐藏切换；阶段三：镜头沿同一方向迅速减速刹停，清晰定格于【后场画面B】。禁止起甩前无停顿像卡顿、模糊方向与运动不符、或前后画面亮度反差过大导致换图露馅。",
+  "generalPromptEn": "Create a horizontal whip-pan transition between [SCENE_A] and exposure-matched [SCENE_B] (leaving handle frames at outgoing tail and incoming head for video clips). Phase 1: hold [SCENE_A] briefly so the starting frame settles. Phase 2: whip rapidly along one horizontal vector with strong directional motion blur aligned strictly to pan direction, hiding the cut from [SCENE_A] to [SCENE_B] on the single peak-blur frame. Phase 3: decelerate sharply along the same axis to settle cleanly on [SCENE_B]. Avoid starting without a settle hold, mismatched blur angles, or jarring brightness jumps that expose the cut.",
+  "coreTraits": [
+    {
+      "label": "同向模糊",
+      "text": "横向动态模糊方向与甩镜矢量严格一致，绝不混入杂乱模糊。"
+    },
+    {
+      "label": "峰糊换图",
+      "text": "画面切换精准藏在全段最糊的一帧，消除硬切割裂感。"
+    },
+    {
+      "label": "先停后甩",
+      "text": "起甩前留稳定停顿防像卡顿，前后画面亮度需提前匹配。"
+    },
+    {
+      "label": "预留余量",
+      "text": "用于两段视频接驳时，前尾与后头须各留足转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-P0/E061"
 }

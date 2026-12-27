@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E064",
   "whyItWorks": "高速上抬制造强烈的视觉抛举惯性，边缘轻微色散强化光学速度感，顺应人眼『抬头看更高更远』的空间直觉，在半秒内完成从小场景到宏大视角的视野拔高而不断开情绪连贯。",
+  "generalPromptZh": "在低位起势的【前场画面A】与更高、更远视角的【后场画面B】之间制作竖向甩镜上抬转场（前后片段需留足转场时长）。阶段一：【前场画面A】短暂定格确立低位起点；阶段二：镜头快速垂直上抬，仅施加纯净竖向动态模糊并在画面边缘附带克制的微弱RGB色散，于模糊峰值瞬间隐藏切入【后场画面B】；阶段三：镜头上抬减速停稳，清晰落定在更高更远的【后场画面B】视角。禁止前后均为平视画面导致抬头无空间逻辑、混入横向模糊或色散拉得过宽像信号故障。",
+  "generalPromptEn": "Execute a vertical tilt-up whip transition from a lower [SCENE_A] to a higher, wider [SCENE_B] (preserving clip handles at both ends). Phase 1: hold [SCENE_A] briefly to ground the lower vantage point. Phase 2: whip rapidly straight upward with strictly vertical motion blur and subtle edge chromatic aberration, hiding the cut to [SCENE_B] at peak vertical blur. Phase 3: decelerate smoothly to settle on the elevated [SCENE_B]. Avoid pairing two flat eye-level shots with no elevation shift, adding horizontal blur, or exaggerating chromatic aberration into a glitch.",
+  "coreTraits": [
+    {
+      "label": "纯竖模糊",
+      "text": "仅施加垂直方向动态模糊，边缘仅带克制的微弱色散。"
+    },
+    {
+      "label": "低向高落",
+      "text": "落点视角必须高于或远于起点，赋予抬头动作真实空间意义。"
+    },
+    {
+      "label": "峰糊暗切",
+      "text": "换图藏在竖向甩动最糊峰值帧，减速刹停后画面完全清晰。"
+    },
+    {
+      "label": "拒绝故障",
+      "text": "色散幅度点到为止不喧宾夺主，视频接驳前后各留余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-P0/E064"
 }

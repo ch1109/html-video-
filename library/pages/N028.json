@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N028",
+  "generalPromptZh": "利用近景深色遮挡物在【前场画面A】与明暗或时空反差鲜明的【后场画面B】之间完成隐藏换场。阶段一：【前场画面A】静止停留建立环境；阶段二：一个高于画幅的近景深色【前景遮挡物（如人形剪影）】紧贴镜头自一侧匀速横扫而过，在中段约0.2秒内彻底铺满全屏高度与宽度；阶段三：严格在全屏完全被遮黑的瞬间将背景切换为【后场画面B】，遮挡物沿完全一致的扫动方向与速度从另一侧滑出画外，清晰露出【后场画面B】并停稳。禁止遮挡物距镜头过远盖不住全高、前后扫动方向反转或未完全盖满即抢先换景。",
+  "generalPromptEn": "Execute a foreground-wipe occlusion transition between [SCENE_A] and a distinctly contrasting [SCENE_B]. Phase 1: hold [SCENE_A] steady to establish time and place. Phase 2: sweep a dark, close-to-lens [FOREGROUND_OCCLUDER] taller than the frame steadily across from one side until it fills 100% of the screen width and height for roughly 0.2s. Phase 3: swap the background cleanly to [SCENE_B] at the exact full-coverage instant while the occluder exits off the opposite side at the same constant speed and direction, settling cleanly on [SCENE_B]. Avoid distant occluders that fail to cover full height, reversing sweep direction, or swapping before total blackout.",
+  "coreTraits": [
+    {
+      "label": "近景满盖",
+      "text": "深色前景遮挡物紧贴镜头，确保存在完全铺满全屏的瞬间。"
+    },
+    {
+      "label": "全黑暗切",
+      "text": "背景切换严格发生在遮挡物完整盖住画幅的那一刹那。"
+    },
+    {
+      "label": "同向匀速",
+      "text": "遮挡物进出方向与速度完全一致，避免减速或折返穿帮。"
+    },
+    {
+      "label": "时空反差",
+      "text": "前后两场拉开明暗、时间或地点反差，放大遮挡换场效果。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

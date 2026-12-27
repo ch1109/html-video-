@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N347",
   "whyItWorks": "动作爆发前先反向压低并短暂定格，契合人体发力的物理常识，提前给观众眼睛发出“即将出击”的方向预警；与无蓄力对比体同屏并排，把原本抽象的“力量感”直接量化成一眼可见的反差。",
+  "generalPromptZh": "通过同屏并排对照（左侧带完整预备蓄力的【主角角色】vs 右侧直接起跳的半透明无蓄力虚影）及底部实时高度/时间曲线，演示预备蓄力动作的爆发力增益。阶段一：在向上弹射或向前冲刺主动作发生前，【主角角色】先朝严格相反方向压低收缩、神态紧绷，并在蓄力最低点短暂停格（Hold，时长依力量等级克制不拖沓）；阶段二：定格瞬间释放，角色以夸张拉伸极值帧高速弹射而出，底部曲线清晰画出先下凹蓄力、再陡峭跃升的轨迹，与右侧平淡直跳形成鲜明力量反差；阶段三：落回地面收稳。禁止蓄力定格过长拖慢节奏，或在日常轻走点头中过度蓄力显得浮夸。",
+  "generalPromptEn": "Demonstrate anticipation force by pairing a full-anticipation [HERO_CHARACTER] side-by-side against a translucent no-anticipation ghost and a live height-over-time graph below. Phase 1: prior to launching upward or forward, compress [HERO_CHARACTER] firmly in the opposite direction with tense posture and a crisp calibrated hold at the lowest point. Phase 2: explode out of the hold into an elongated stretch frame, plotting the clear dip-before-spike anticipation trough on the graph to contrast sharply against the flat direct jump beside it. Phase 3: land and settle cleanly. Avoid overlong holds that drag pacing, or exaggerated wind-ups on subtle everyday moves.",
+  "coreTraits": [
+    {
+      "label": "反向压蓄",
+      "text": "主动作发射前先做明确反方向压缩或后撤，清晰交代意图。"
+    },
+    {
+      "label": "低点定格",
+      "text": "蓄力极值处短暂屏息停格，随后拉伸爆发放大力量反差。"
+    },
+    {
+      "label": "虚影对照",
+      "text": "与无蓄力对比体同屏同步演出，搭配高度曲线显化凹槽。"
+    },
+    {
+      "label": "量级克制",
+      "text": "停顿比例匹配力量等级，日常轻微动作切忌浮夸蓄力。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N347"
 }

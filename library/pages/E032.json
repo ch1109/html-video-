@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E032",
+  "generalPromptZh": "在两张高分辨率【画面A】与【画面B】之间制作噪声前沿驱动的水膜折射换片动效（需逐像素着色器支持）。阶段一：【画面A】完全清晰静止停留；阶段二：一道边界连续且不规则的水膜在2.4秒内按正弦缓入缓出自左向右推过画面，仅水膜内部依据膜厚坡度产生弯曲折射，【画面A】与【画面B】在前沿后方约3%至9%画宽的变形最强带内完成交接，膜外区域全程保持零偏移；阶段三：水膜移出后【画面B】与同步更新的【画面文案】完全清晰静止。禁止整屏抖动、直线生硬切割、普通叠化冒充折射或终态残留扭曲。",
+  "generalPromptEn": "Create a noise-front water-film refraction transition between two high-resolution plates, [IMAGE_A] and [IMAGE_B] (via per-pixel shader processing). Phase 1: hold [IMAGE_A] completely sharp and distortion-free. Phase 2: push a continuous, irregular water film from left to right over 2.4s (sinusoidal ease-in-out), bending pixels solely inside the film by thickness slope while swapping [IMAGE_A] to [IMAGE_B] within the peak-distortion band 3% to 9% frame width behind the front, leaving outside regions at zero offset. Phase 3: hold [IMAGE_B] and its updated [CAPTION_TEXT] completely sharp. Avoid full-frame jitter, straight-line fronts, plain crossfades under ripples, or leftover end distortion.",
+  "coreTraits": [
+    {
+      "label": "不规则前沿",
+      "text": "噪声驱动连续有机边界，2.4秒正弦缓动推过画幅。"
+    },
+    {
+      "label": "膜内变形",
+      "text": "仅水膜内部按膜厚坡度折射，膜外区域严格保持零偏移。"
+    },
+    {
+      "label": "峰带换图",
+      "text": "两图交接藏在前沿后约3%至9%画宽的折射最强带内。"
+    },
+    {
+      "label": "首尾全清",
+      "text": "起止画面完全锐利无残影，严禁用普通叠化叠波纹冒充。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

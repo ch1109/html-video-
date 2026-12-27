@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E092",
   "whyItWorks": "冷玻璃先起浓雾遮蔽旧景、再凝出倒映画面的下滑水珠并被擦清露出新景，完整调用冬日哈气擦窗的生活触觉记忆，给情绪转折披上一层细腻诗意。",
+  "generalPromptZh": "在雨天、冷暖温差或室内窗景语境的【前场画面A】与【后场画面B】之间制作玻璃水雾凝结擦除转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：冷玻璃表面先渐次蒙上一层由淡转浓的湿润水汽雾面，大小形态不一的真实水珠沿重力向下淌落，较大水珠内部隐约折射出倒置微缩影像；阶段三：水雾在最浓处完成向【后场画面B】的切换，随后雾气自一侧被清晰擦开散去，完整定格【后场画面B】。禁止强塞进酷热干燥的夏日户外题材显得违和，或水珠尺寸整齐划一像廉价贴图。",
+  "generalPromptEn": "Animate a cold-glass condensation and wipe-clear transition between rain, winter, or window-framed [SCENE_A] and [SCENE_B] (keeping clip handles). Phase 1: hold [SCENE_A] clear. Phase 2: fog the glass progressively from light haze to dense mist as variably sized droplets trickle downward under gravity, refracting tiny inverted imagery inside larger beads. Phase 3: swap to [SCENE_B] at peak fog density, then wipe and clear the condensation cleanly to reveal [SCENE_B]. Avoid arid summer outdoor topics where fog makes no sense, or uniform stamped droplets that look artificial.",
+  "coreTraits": [
+    {
+      "label": "先浓后散",
+      "text": "冷玻璃水汽由淡转浓盖住切点，随后擦开散去显出新景。"
+    },
+    {
+      "label": "水珠倒影",
+      "text": "水珠大小不均自然下淌，晶莹珠内隐约折射倒置影像。"
+    },
+    {
+      "label": "气候合理",
+      "text": "贴合雨雪、冷暖温差或室内窗景，酷暑户外题材慎用。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接视频素材时前段尾与后段头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E092"
 }

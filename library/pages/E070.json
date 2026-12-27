@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E070",
   "whyItWorks": "不均匀的暖橙红漏光从画框边缘漫入并短暂盖满视野，既唤起老胶片过曝的怀旧温度，又用柔和的高亮遮蔽平滑洗掉旧画面，让新场景自然接棒。",
+  "generalPromptZh": "在暖调或胶片叙事语境的【前场画面A】与【后场画面B】之间制作自然胶片漏光转场（前后片段各留转场余量）。阶段一：【前场画面A】清晰停留；阶段二：呈不均匀有机形态的橙红色暖调漏光自画面边缘烧入蔓延，亮部以真实相加曝光质感逐步盖过底图；阶段三：在暖光亮部彻底覆盖画面的峰值区间平滑切换为【后场画面B】，随后漏光自另一侧自然退散，清晰露出【后场画面B】。禁止全屏均匀染橙像廉价滤镜、突兀插入冷色调硬朗影片或漏光偏暗盖不住切换接缝。",
+  "generalPromptEn": "Build an organic film light-leak burn transition between warm-toned [SCENE_A] and [SCENE_B] (keeping clip handles). Phase 1: hold [SCENE_A] cleanly. Phase 2: bleed uneven, organic orange-red warm light from the frame edges inward with additive exposure intensity until bright flare blooms fully cover the image. Phase 3: swap to [SCENE_B] under peak coverage and let the warm burn recede naturally off-frame to reveal [SCENE_B]. Avoid uniform full-screen orange tinting, jarring placement inside stark cold-toned footage, or dim leaks that fail to hide the cut.",
+  "coreTraits": [
+    {
+      "label": "暖色不均",
+      "text": "橙红暖光自边缘呈不规则有机形态烧入，禁用全屏均匀染色。"
+    },
+    {
+      "label": "实亮盖底",
+      "text": "峰值亮部真正过曝覆盖原画面，稳妥隐藏两场换图。"
+    },
+    {
+      "label": "色调契合",
+      "text": "适配暖调与回忆叙事，避免在冷硬色调片中突兀跳出。"
+    },
+    {
+      "label": "自然退光",
+      "text": "换图后漏光柔和退散留清场，接驳视频前后须留余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E070"
 }

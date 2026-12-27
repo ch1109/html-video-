@@ -1,0 +1,20 @@
+{
+  "id": "N1019",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "角色声线动机区分",
+      "alt": "双角色自然中文对话干声（沉稳分析师 Charon + 好奇搭档 Puck 四轮交替），施加 85 Hz 高通与 5% 统一室内短混响对齐空间感，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D53/W1253/audio",
+      "file": "audio-edabce4f.m4a",
+      "type": "audio",
+      "seconds": 21.14,
+      "sha": "9c0bfd507b4aad822069fd9e26c3033096883c98f2d1225cd92fc3a5b8938bc4",
+      "at": "2026-12-27T22:01:41",
+      "lufs": -16.0
+    }
+  ]
+}

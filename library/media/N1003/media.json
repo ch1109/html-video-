@@ -1,0 +1,20 @@
+{
+  "id": "N1003",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "倒放吸入过场声",
+      "alt": "3.2 秒离线合成：生成 1.9s 开放镲片与高频和声 45% 混响衰减轨并时间反转，末端加 12ms 微淡出防爆音，2.16s 衔接落地和弦，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D50/W1237/audio",
+      "file": "audio-68206381.m4a",
+      "type": "audio",
+      "seconds": 3.2,
+      "sha": "17c49b5bc7d39bc7ed5ef60d1d30daaa01ab2b792c32f773ebd5d1db9ef6b849",
+      "at": "2026-12-27T22:01:29",
+      "lufs": -16.0
+    }
+  ]
+}

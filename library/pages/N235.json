@@ -1,49 +1,69 @@
 {
- "v": 1,
- "id": "N235",
- "interactive": {
-  "kind": "card-expand",
-  "title": "一张卡片长成整页",
-  "guide": "移到卡片上（或按 Tab 聚焦）看抬起预告，点击或按 Enter 展开详情，点击锁定卡触发出错提示，按 Esc 返回。",
-  "states": [
-   "idle",
-   "dragging",
-   "hover",
-   "dropped",
-   "cancelled",
-   "error"
+  "v": 1,
+  "id": "N235",
+  "generalPromptZh": "在横向排列的多张圆角【列表卡片组】与【详情整页】之间制作共享元素连续展开与原路缩回动效（选用兼容方形卡片与宽幅头图的高清配图且主体居中，卡片标题与详情主标题文案完全一致）。阶段一：光标移至目标卡片点击，卡片轻缩回弹确认触发；阶段二：约0.9秒内目标卡片从原位连续长成整屏详情页——外框圆角渐变为直角、同一张【主体配图】以铺满裁切自然展成宽幅头图且主体不变形、【共享标题】平滑放大移至页眉，同时其余卡片向两侧退开淡出；阶段三：下方依次呈现详情内容，返回时沿同一条动效曲线原路缩回列表原位。禁止切屏闪换、拉伸变形图片或更换标题文案。",
+  "generalPromptEn": "Animate a shared-element card-to-page expansion and reversible return between a row of rounded [LIST_CARDS] and a full [DETAIL_PAGE] (using high-res centered artwork compatible with both square and wide crops, plus identical title copy). Phase 1: click the target card with a tactile press-and-rebound beat. Phase 2: over ~0.9s, expand the card continuously from its exact slot to full screen—morphing corner radius to sharp edges, revealing [HERO_IMAGE] via cover-crop without distorting proportions, scaling [SHARED_TITLE] smoothly into the header, and sliding sibling cards outward to fade. Phase 3: reveal body details below, reversing along the exact same curve on back. Avoid hard cuts, stretched imagery, or mismatched titles.",
+  "coreTraits": [
+    {
+      "label": "连续变形",
+      "text": "卡片外框、圆角、配图与标题0.9秒连续长成整页，绝不闪切。"
+    },
+    {
+      "label": "裁切保比",
+      "text": "配图全程铺满裁切展开为宽幅头图，主体比例丝毫不变形。"
+    },
+    {
+      "label": "邻卡退让",
+      "text": "其余卡片向左右退开淡出腾出空间，视觉焦点干净集中。"
+    },
+    {
+      "label": "原路可逆",
+      "text": "返回时沿同一条动效曲线缩回原列表槽位，建立空间记忆。"
+    }
   ],
-  "cards": [
-   {
-    "id": "snow",
-    "title": "雪山",
-    "summary": "冰川谷与木屋栈道，清晨云海翻涌。",
-    "tag": "高原徒步 · 3日",
-    "locked": false
-   },
-   {
-    "id": "island",
-    "title": "海岛",
-    "summary": "浅滩礁石与椰影，听潮水退去。",
-    "tag": "海岸慢旅 · 2日",
-    "locked": false
-   },
-   {
-    "id": "bamboo",
-    "title": "竹林",
-    "summary": "青石台阶与细雨竹影，隔绝喧嚣。",
-    "tag": "山野古道 · 1日",
-    "locked": false
-   },
-   {
-    "id": "desert",
-    "title": "沙海",
-    "summary": "沙丘脊线与星空营地，当前暂停预约。",
-    "tag": "季末维护中",
-    "locked": true
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-26T23:56:35"
+  "interactive": {
+    "kind": "card-expand",
+    "title": "一张卡片长成整页",
+    "guide": "移到卡片上（或按 Tab 聚焦）看抬起预告，点击或按 Enter 展开详情，点击锁定卡触发出错提示，按 Esc 返回。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "cards": [
+      {
+        "id": "snow",
+        "title": "雪山",
+        "summary": "冰川谷与木屋栈道，清晨云海翻涌。",
+        "tag": "高原徒步 · 3日",
+        "locked": false
+      },
+      {
+        "id": "island",
+        "title": "海岛",
+        "summary": "浅滩礁石与椰影，听潮水退去。",
+        "tag": "海岸慢旅 · 2日",
+        "locked": false
+      },
+      {
+        "id": "bamboo",
+        "title": "竹林",
+        "summary": "青石台阶与细雨竹影，隔绝喧嚣。",
+        "tag": "山野古道 · 1日",
+        "locked": false
+      },
+      {
+        "id": "desert",
+        "title": "沙海",
+        "summary": "沙丘脊线与星空营地，当前暂停预约。",
+        "tag": "季末维护中",
+        "locked": true
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T22:01:58"
 }

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N350",
   "whyItWorks": "主体急刹停稳而多节飘带按关节顺序延迟甩尾、过冲折返再衰减落稳，真实模拟了不同质量的惯性相位差；这种主次错拍打破了“全图同时僵停”的塑料感，让动作瞬间多出空气阻力与灵动余韵。",
+  "generalPromptZh": "使用固定步长预计算的Verlet物理链条约束（确保任意时间点跳转完全一致），演示【运动主体】急加速与急刹停稳后多节【附属柔性飘带/围巾】的延迟跟随与重叠惯性，附带末梢轨迹虚线与分节速度错拍柱图。阶段一：【运动主体】率先启动加速冲刺，附属链条按距挂点由近到远的关节顺序依次滞后被拖起；阶段二：主体抵达终点骤然急刹锁死，而附属链条凭惯性继续向前明显甩尾过冲（窄竖屏内预留前方安全摆幅防裁切）；阶段三：过冲至极值后折返摆动，各节按顺序阻尼衰减直至彻底落稳。禁止附属物与主体同帧齐停、物理链条失控抽搐或任意跳转复现结果不一。",
+  "generalPromptEn": "Illustrate follow-through and overlapping action on a multi-segment [FLEXIBLE_APPENDAGE] attached to a sprinting [HERO_SUBJECT], pre-baked with fixed-timestep Verlet constraints for exact seek determinism alongside tip-path arcs and phase-lag velocity bars. Phase 1: accelerate [HERO_SUBJECT] first while chain segments lag sequentially from root to tip. Phase 2: brake [HERO_SUBJECT] abruptly to a dead stop while the appendage whips forward into clear inertial overshoot (preserving forward margin against screen cropping). Phase 3: swing back and settle sequentially through damped oscillations. Avoid freezing appendages on the same frame as the body, erratic jitter, or non-deterministic playback.",
+  "coreTraits": [
+    {
+      "label": "主体先行",
+      "text": "主体先动先停，附属柔性链按关节层级由近及远错拍跟随。"
+    },
+    {
+      "label": "急刹过冲",
+      "text": "主体刹稳后末梢凭惯性继续前甩过冲并折返，阻尼落稳。"
+    },
+    {
+      "label": "错拍显化",
+      "text": "末梢虚线轨迹与分节速度柱图直观揭示逐节相位延迟差。"
+    },
+    {
+      "label": "预算稳帧",
+      "text": "固定步长预解算物理约束，任意跳转一致且预留前摆余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N350"
 }

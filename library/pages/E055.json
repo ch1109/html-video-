@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E055",
+  "generalPromptZh": "依据人工校对准确的词级时间码，为【字幕台词】中的单一语义【重音关键词】制作重音托底标记（底色采用与文字高对比的【托底强调色】，每句至多标记一处）。阶段一：常规句子平稳呈现，不加多余色块；阶段二：当口播念及【重音关键词】首音节起点的瞬间，【托底强调色】色块在约0.12秒内自左向右铺满该词下方；阶段三：词音结束时，色块在约0.15秒内向底部收束为一条干净细线并停稳，全程确保文字清晰可读。禁止逐字乱弹、色块滞后于声音、整句全铺底色或底色吞没字色。",
+  "generalPromptEn": "Drive a word-level stress underlay on a single semantic [STRESS_KEYWORD] per sentence in [SUBTITLE_LINE] using human-verified word timestamps and a high-contrast [UNDERLAY_COLOR]. Phase 1: display non-stressed sentences cleanly with no highlight blocks. Phase 2: right at the onset of [STRESS_KEYWORD]'s first syllable, wipe [UNDERLAY_COLOR] beneath the word over ~0.12s. Phase 3: as the spoken word finishes, retract the block over ~0.15s into a crisp thin underline and hold, keeping text fully legible throughout. Avoid bouncing every word, lagging behind voice, highlighting whole sentences, or using low-contrast fills.",
+  "coreTraits": [
+    {
+      "label": "音起铺底",
+      "text": "紧贴词首音节约0.12秒铺满底色，绝不滞后于口播声音。"
+    },
+    {
+      "label": "词完收线",
+      "text": "重音词念完后0.15秒退为细底线，留痕克制不抢后续视线。"
+    },
+    {
+      "label": "单句一处",
+      "text": "每句仅标一处核心语义重音，文字与底色保持高对比可读。"
+    },
+    {
+      "label": "词码校对",
+      "text": "绑定准确词级时间码，自动语音识别结果须经人工核对。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E053",
+  "generalPromptZh": "对多格相连的【折页模块】（每格文字不超过6个字，翻动过程不要求阅读）制作共折线铰接翻转动画。阶段一：折页在0.9秒内缓入缓出整体展开并短暂停看各格【正面内容】；阶段二：相邻两格绕它们共享的同一条折缝在0.7秒内以等角反向旋转，折缝全程紧连不裂开，并随角度实时叠加折缝明暗阴影；面角转过90度边沿瞬间隐藏正面文字并切出正向排版的【背面内容】；阶段三：后续相邻格依同样方式翻面，终态停稳展示。禁止两页间裂开空隙、背面文字反像、整页绕中心自转或缺少随角变化的折缝阴影。",
+  "generalPromptEn": "Animate a shared-crease hinged flip across linked [FOLD_PANELS] (<=6 characters per panel, no reading required mid-flip). Phase 1: unfold the strip over 0.9s (ease-in-out) and hold briefly on [FRONT_PANELS]. Phase 2: rotate neighboring pairs in opposite directions at equal angles around their shared crease over 0.7s, keeping the seam continuously joined with angle-driven crease shading; swap front text to properly oriented [BACK_PANELS] at the exact 90-degree edge-on moment. Phase 3: repeat on the next pair and hold finished state. Avoid splitting the seam, mirroring back text, spinning pages around centers, or flat lighting without fold shadows.",
+  "coreTraits": [
+    {
+      "label": "共缝反旋",
+      "text": "相邻两格绕同一折缝等角反向0.7秒翻转，折缝全程相连。"
+    },
+    {
+      "label": "过九换背",
+      "text": "面角越过90度瞬间切换背面且字形正向，严禁反字穿帮。"
+    },
+    {
+      "label": "随角光影",
+      "text": "折缝处叠加随翻角变化的明暗阴影，建立真实立体折痕。"
+    },
+    {
+      "label": "精简字数",
+      "text": "单格限六字以内，翻动不求读字，翻定后再留停留拍。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

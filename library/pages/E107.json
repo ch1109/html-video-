@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E107",
   "whyItWorks": "倾斜切割的漫画分格按从左到右、从上到下的自然阅读顺序逐格换图，既自带二次元动感斜势，又顺着观众习惯的视线路径流畅交代多镜头推进。",
+  "generalPromptZh": "在轻快叙事、二次元或趣味科普的【前场画面A】与【后场画面B】之间制作倾斜漫画分格转场（格子控制在3至5格防看花眼，前后留余量）。阶段一：【前场画面A】清晰停留；阶段二：粗黑或白边倾斜斜线将画面利落切分为数个动感漫画格，严格遵循自然阅读顺序（自左上至右下）一格接一格依次切换为【后场画面B】的对应切片；阶段三：最后一格换定后分格斜线干脆退场，合为完整【后场画面B】并停稳。禁止用于庄重严肃政务或正式商务片，或切出过多细碎格子让观众来不及看清。",
+  "generalPromptEn": "Animate a diagonal comic-panel wipe between lively, playful [SCENE_A] and [SCENE_B] (limiting to 3–5 panels so viewers read easily, with clip handles). Phase 1: hold [SCENE_A] cleanly. Phase 2: slice the frame with dynamic slanted comic gutters and swap panels sequentially in natural reading order (top-left to bottom-right) into [SCENE_B]. Phase 3: clear the slanted borders once the final panel lands to hold [SCENE_B] whole. Avoid using it on formal or solemn topics, or subdividing into too many rushed panels.",
+  "coreTraits": [
+    {
+      "label": "斜线分格",
+      "text": "采用倾斜漫画分格线破除呆板横竖网格，增强动感张力。"
+    },
+    {
+      "label": "顺读逐换",
+      "text": "严格按自然阅读顺序一格格依次翻换，清晰引导视线。"
+    },
+    {
+      "label": "格数精控",
+      "text": "单次控制在三至五格以内，避免格数过多来不及辨认。"
+    },
+    {
+      "label": "轻松契合",
+      "text": "适合趣味叙事与二次元语境，正式庄重内容切忌套用。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E107"
 }

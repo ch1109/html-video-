@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E005",
+  "generalPromptZh": "在可重排的【正文段落】旁设置【批注内容】便签，采用两段式编排完成批注入文。阶段一：旁侧便签先出现，随即在正文目标行间标出插入符并画出指向该行的引线；阶段二：正文目标行距在0.5秒内缓入缓出平滑拉开，完整让出一行空白；阶段三：空白彻底打开后，【批注内容】沿引线在0.5秒内飞入空行，路径末段其底色、字色与字号同步过渡为与【正文段落】一致的正式正文样式；阶段四：停住供阅读对照。禁止便签遮盖正文、正文瞬间跳开或未标插入点直接插入。",
+  "generalPromptEn": "Orchestrate a two-stage margin-note insertion placing [NOTE_TEXT] into a reflowable [BODY_PARAGRAPH]. Phase 1: reveal the margin note, then display an insertion caret at the target gap and draw a leader line to that exact row. Phase 2: smoothly open a full blank line in [BODY_PARAGRAPH] over 0.5s (ease-in-out). Phase 3: only after the space is fully open, move [NOTE_TEXT] along the leader into the gap over 0.5s, transitioning its fill, color, and font size at the end of the path into standard body typography. Phase 4: hold for reading comparison. Avoid overlapping body lines, snapping text open abruptly, or inserting without a visible caret.",
+  "coreTraits": [
+    {
+      "label": "标点引线",
+      "text": "先呈现便签、插入符与引线，明确建立批注与目标行的对应。"
+    },
+    {
+      "label": "先让后入",
+      "text": "正文用0.5秒缓动让出完整空行后，批注才启动位移。"
+    },
+    {
+      "label": "样式归正",
+      "text": "批注在路径末段0.5秒内褪去便签外观，过渡为正式正文样式。"
+    },
+    {
+      "label": "不遮原文",
+      "text": "全程避免便签盖字或正文跳变，保留原文与修改可追溯性。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

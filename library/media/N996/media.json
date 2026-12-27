@@ -1,0 +1,20 @@
+{
+  "id": "N996",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "留白静默",
+      "alt": "8.0 秒离线合成：0–3.5s 连续 124 BPM 电子节拍铺垫，3.50–5.10s 经 20ms 平滑撤声跌至 -48 dBFS 室内空气底噪，5.10s 干净重入；保留真实动态反差未强拉静默段电平。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D49/W1174/audio",
+      "file": "audio-d44964d2.m4a",
+      "type": "audio",
+      "seconds": 8.0,
+      "sha": "e3122c83581161fc5dd3a3677c512d493ba9661309c54f763fdedf8dad0382f1",
+      "at": "2026-12-27T22:01:25",
+      "lufs": -14.4
+    }
+  ]
+}

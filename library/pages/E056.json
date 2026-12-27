@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E056",
+  "generalPromptZh": "使用等宽数字字体为【核心指标数值】制作机械里程表式进位滚轮动效，货币符号、小数点与【计量单位】全程固定不动。阶段一：先静止看清【初始数值】；阶段二：各位显示值由同一连续数值在2.5秒内两端慢、中间快地插值驱动，仅当低位数字转过9归0时同步联动高位进位滚动（跨度极大时可加快高位并适当淡化低位防糊成一片）；阶段三：末帧所有数位严格对齐整格，精准停在【目标终值】并停留供读数。禁止各位无序乱滚、停在两数夹缝间、位数增加导致整行横跳或负数滚反方向。",
+  "generalPromptEn": "Animate a mechanical carry odometer for [METRIC_VALUE] using tabular monospace digits while keeping signs, decimal points, and [UNIT] permanently fixed. Phase 1: hold briefly on [START_VALUE]. Phase 2: drive all digit wheels from one continuous value over 2.5s (ease-in-out), advancing a higher place strictly when the lower place rolls from 9 to 0 (if spanning huge ranges, speed up higher places and soften lower places to avoid blur). Phase 3: snap every digit cleanly into its slot on the final frame at exact [END_VALUE] and hold. Avoid random spinning digits, stopping between numbers, horizontal jitter on digit growth, or inverted negative roll.",
+  "coreTraits": [
+    {
+      "label": "逢九进位",
+      "text": "各位同源插值，低位转过九才联动高位，杜绝随机乱滚。"
+    },
+    {
+      "label": "等宽定符",
+      "text": "采用等宽数字字形，符号、小数点与单位锁死不抖动。"
+    },
+    {
+      "label": "整格停稳",
+      "text": "2.5秒两端慢中间快滚动，末帧严格对齐整格显示准数。"
+    },
+    {
+      "label": "大跨度控",
+      "text": "数值跨度过大时提速高位、淡化低位，负数方向须正确。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

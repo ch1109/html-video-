@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E016",
+  "generalPromptZh": "围绕位置全程固定的中央【核心文件/工作区】，在最多三组【前景窗口】与底部对应【停靠标签】间执行重叠交接。阶段一：当前前景窗口短暂停留展示；阶段二：离场窗口在约0.5秒内缓入缓出缩回底部对应自身颜色的【停靠标签】；阶段三：晚约0.16秒启动，下一【停靠标签】从自身坐标处用约0.6秒先快后慢长成新前景窗口，同时层级在交接中明确置顶；整个切换中中央【核心文件/工作区】保持尺寸与位置不动。禁止窗口原地消失、多窗从同一点冒出、新旧窗同时抢前或核心文件跟着缩小。",
+  "generalPromptEn": "Orchestrate overlapping window-to-dock hand-offs among up to three [APP_WINDOWS] and their matching bottom [DOCK_TABS] around a stationary central [SHARED_DOCUMENT]. Phase 1: briefly hold the active front window. Phase 2: shrink the outgoing window into its own matching [DOCK_TAB] over ~0.5s (ease-in-out). Phase 3: staggered ~0.16s later, expand the next [DOCK_TAB] from its exact dock position into the active window over ~0.6s (ease-out) with a clean z-order hand-off, while [SHARED_DOCUMENT] stays fixed in place and scale. Avoid vanishing windows in place, spawning from one shared point, z-fighting between windows, or shrinking the shared document.",
+  "coreTraits": [
+    {
+      "label": "各归其位",
+      "text": "离场窗0.5秒缩回自身标签，入场窗从对应标签0.6秒长出。"
+    },
+    {
+      "label": "交错0.16秒",
+      "text": "入场比离场晚约0.16秒启动，层级切换清晰无两窗抢前。"
+    },
+    {
+      "label": "文件不动",
+      "text": "中央共享文件全程保持原位原尺寸，成为视觉稳定锚点。"
+    },
+    {
+      "label": "层数节制",
+      "text": "前景窗口控制在三至四个以内，过多则分组防记忆超载。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

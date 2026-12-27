@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E029",
+  "generalPromptZh": "在固定正交视角下对【目标建筑/设备模型】执行分层剖面揭盖动效，内部所有结构坐标全程锁定不动。阶段一：先静止展示完整外壳建立整体认知；阶段二：顶盖/屋顶沿法线方向在0.7秒内缓入缓出垂直升起并淡出；阶段三：随后侧墙在0.6秒内水平滑离画外，彻底敞开内部空间；阶段四：内部敞开后，各【内部功能区】按约每0.38秒一项的节奏依次以【强调色】高亮并弹出名称标签，最后停稳对照（尺寸未考证时标为示意图）。禁止屋顶墙体与内部乱飞、揭盖中改变透视角度、内外位置错位或标签早于开盖弹出。",
+  "generalPromptEn": "Animate a fixed-orthographic layered section lift on [TARGET_STRUCTURE] while locking all interior coordinates permanently. Phase 1: hold the intact exterior to establish form. Phase 2: lift the roof or top shell vertically along its normal over 0.7s (ease-in-out) while fading it out. Phase 3: slide side walls horizontally out of frame over the next 0.6s to expose the interior. Phase 4: once open, highlight each [INTERIOR_ZONE] sequentially in [ACCENT_COLOR] with name callouts every ~0.38s and hold (labeling as schematic if dimensions are approximate). Avoid flying all parts together, shifting camera angle mid-lift, misaligning interior and shell, or showing labels before opening.",
+  "coreTraits": [
+    {
+      "label": "按序揭壳",
+      "text": "先0.7秒垂直升走顶盖，再0.6秒水平滑开侧墙，次序清晰。"
+    },
+    {
+      "label": "内构锁死",
+      "text": "全程保持固定正交视角，内部房间或部件坐标丝毫不变。"
+    },
+    {
+      "label": "开后标名",
+      "text": "内部彻底敞开后才以约0.38秒间隔逐一高亮并亮出标签。"
+    },
+    {
+      "label": "比例透明",
+      "text": "部件层级须有依据，缺乏精确尺寸数据时明确标为示意图。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

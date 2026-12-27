@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "E010",
+  "generalPromptZh": "在【前场画面】切换至【新地点场景】时构建J形声桥转场，前置接入具有明确空间辨识度的【新地点环境声】（不可与前场人声重叠）。阶段一：在【前场画面】仍保留时，提前0.35至0.8秒淡入【新地点环境声】（必要时配极简声纹提示）；阶段二：在首个可辨声音节点后，画面先开出一道细缝，再分步扩大窗口直至完全展开为【新地点场景】，画面内容直接印证先听到的声音；阶段三：新场景与环境声同步清晰停留。禁止声画同时硬换、先放无指向性的低噪、两段人声打架或画面打开后声音突断。",
+  "generalPromptEn": "Build a J-cut sound bridge transitioning from [OUTGOING_SHOT] to [NEW_LOCATION_SCENE] using a recognizable [NEW_AMBIENT_SOUND] that never clashes with outgoing dialogue. Phase 1: introduce [NEW_AMBIENT_SOUND] 0.35s to 0.8s before the visual change while [OUTGOING_SHOT] remains onscreen. Phase 2: after the first identifiable sound cue, open a narrow slit that expands in steps into the full [NEW_LOCATION_SCENE], visually confirming what was heard. Phase 3: hold the new scene and audio in sync. Avoid simultaneous audio-visual cuts, generic rumble with no location cue, overlapping voices, or abrupt audio dropouts.",
+  "coreTraits": [
+    {
+      "label": "声先画后",
+      "text": "下一场环境声提前0.35至0.8秒进入，前场视觉短暂保留。"
+    },
+    {
+      "label": "地点可辨",
+      "text": "前置声音必须自带可识别的空间特征，且不与人声打架。"
+    },
+    {
+      "label": "窗开印证",
+      "text": "首个可辨声节点后窗口逐级展开，画面印证声音来源。"
+    },
+    {
+      "label": "真实混音",
+      "text": "成片需接入真实环境声并平滑混音，开画后声音不断档。"
+    }
+  ],
   "cases": [
     {
       "id": "demo",
@@ -19,5 +39,5 @@
     }
   ],
   "by": "measure_cuts",
-  "at": "2026-12-26T16:21:19"
+  "at": "2026-12-27T22:01:53"
 }

@@ -2,6 +2,26 @@
   "v": 1,
   "id": "N372",
   "whyItWorks": "把抽象的 180° 轴线规则做成俯视机位图与 M/A/B 三镜过肩画面实时分栏联动，直观建立“机位在哪—画面朝向怎么变”的因果映射；红线禁区与向量朝向让初学者一眼看穿为何不越轴才不晕向。",
+  "generalPromptZh": "采用分栏实时联动布局呈现【人物甲】与【人物乙】双人固定座位对话的180°轴线法则：一栏为俯视机位调度图，以清晰连线标出180°视线轴线，用绿色安全半圆框定合法机位区、红色虚线与禁区叉号标明越轴禁区；另一栏实时同步呈现M主镜、A过肩镜与B反打过肩镜的实际取景画面。阶段一：主镜M立于安全半圆正中，确立甲居左向右看、乙居右向左看的空间关系；阶段二：切至A机位贴乙肩拍甲，甲仍稳居左向右看；阶段三：反打切至B机位贴甲肩拍乙，乙仍稳居右向左看，前景肩部遮挡与朝向严格满足几何关系零越轴（角色起身或第三人入画须借中性镜重立新轴）。画面极简克制，仅保留M/A/B与180°核心符号。禁止任何机位跨过红线导致两人视线同向穿帮。",
+  "generalPromptEn": "Visualize the 180-degree dialogue rule between seated [CHARACTER_A] and [CHARACTER_B] via a synchronized split view pairing an overhead blocking diagram with live M/A/B camera outputs. Draw the 180-degree sightline axis clearly on the overhead map, marking the legal camera semicircle and a red dashed forbidden zone with crosses. Phase 1: Master camera M establishes [CHARACTER_A] on frame-left looking right and [CHARACTER_B] on frame-right looking left. Phase 2: Over-the-shoulder camera A keeps [CHARACTER_A] on the left looking right. Phase 3: Reverse OTS camera B keeps [CHARACTER_B] on the right looking left with geometrically accurate foreground shoulders and zero axis crossing (noting new axes require neutral shots or camera moves). Keep labels minimal (M, A, B, 180°). Avoid crossing the red line and breaking eyeline continuity.",
+  "coreTraits": [
+    {
+      "label": "图画联动",
+      "text": "俯视180°机位调度图与M/A/B实际取景实时同步，因果直观。"
+    },
+    {
+      "label": "严守半圆",
+      "text": "三台机位全落同侧安全半圆，红虚线与叉号明确标出禁区。"
+    },
+    {
+      "label": "视线不翻",
+      "text": "正反打全程保持甲左看右、乙右看左，前景肩位严合几何。"
+    },
+    {
+      "label": "符号极简",
+      "text": "仅留M/A/B与180°核心符号，角色换位或加人须借中性镜转轴。"
+    }
+  ],
   "cases": [
     {
       "id": "axis-180-ots",
@@ -41,6 +61,6 @@
     "note": "0.0-2.4s主镜M建立甲左乙右；2.4-5.0s机位A过肩拍甲向右看乙；5.0-7.6s机位B反打乙向左看甲；7.6-8.0s回主镜M。三机位严守180度轴线同侧不越轴。"
   },
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Wave3-C06-1/C06-01"
 }

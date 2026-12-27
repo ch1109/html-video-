@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E026",
+  "generalPromptZh": "基于真实【高程等高线数据】（建议6至12层），制作分层抬升与剖面展示动效，配色按高程渐变至【高程强调色】。阶段一：俯视静止展示平面等高线；阶段二：从最低高程层起逐层垂直挤出抬升，每层用0.45秒并带轻微过冲，各层高度严格对应真实高程；阶段三：全部抬升完毕后，在0.7秒内缓入缓出沿剖面切开并切换为侧视角；阶段四：侧视停稳，同时显示高程标尺并明确标注垂直夸张倍率。禁止所有层同时弹起、用虚构美观山形替代真实地形、高度脱离数据或隐瞒垂直放大倍率。",
+  "generalPromptEn": "Create a layered contour-rise and cross-section animation from real [ELEVATION_CONTOUR_DATA] (6 to 12 layers) graded toward [ELEVATION_ACCENT]. Phase 1: open with a flat top-down contour map. Phase 2: extrude layers sequentially from lowest to highest, each rising over 0.45s with slight overshoot to heights calculated strictly from true elevation. Phase 3: once stacked, slice open a cross-section and pivot into side view over 0.7s (ease-in-out). Phase 4: hold in profile alongside an elevation scale bar and an explicit vertical exaggeration factor. Avoid popping all layers at once, inventing stylized peaks, decoupling height from data, or hiding vertical exaggeration.",
+  "coreTraits": [
+    {
+      "label": "由低逐抬",
+      "text": "6至12层从最低高程依次抬升，每层0.45秒带轻微过冲。"
+    },
+    {
+      "label": "高程实算",
+      "text": "每层高度严格绑定真实数据，数据粗糙时不凭空添细节。"
+    },
+    {
+      "label": "剖切侧视",
+      "text": "0.7秒缓动切开并转入侧视，直观看清坡度与高差结构。"
+    },
+    {
+      "label": "标尺倍率",
+      "text": "剖开后同步亮出高程标尺，并写明垂直夸张倍率。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

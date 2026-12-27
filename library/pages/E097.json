@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E097",
   "whyItWorks": "镜头扎进层次分明的立体云团，借助云层扑面掠过产生的短暂全白包裹完美隐藏剪辑点，穿云而出刹那视野豁然开朗，天然带来跨地域与高空俯瞰的宏大爽感。",
+  "generalPromptZh": "在航拍、高空或远途空间跨度语境的【前场画面A】与【后场画面B】之间制作穿云而下转场（视频剪辑前后各留转场余量）。阶段一：【前场画面A】稳定停留建立高空视角；阶段二：镜头向下扎入具备清晰远近透视层次的厚实云层，前中后云团从画幅两侧掠过并迅速增厚，直至中间出现短暂完全纯白的云雾全遮时刻（云层不可过薄以免两图重叠露馅）；阶段三：在全白瞬间切换至【后场画面B】，镜头穿出云底豁然开朗并清晰定格新地貌。禁止强接在毫无高空铺垫的封闭室内场景，或云量过稀导致两张画面隐约重影。",
+  "generalPromptEn": "Create a cloud-dive spatial transition between aerial or long-distance [SCENE_A] and [SCENE_B] (retaining clip handles for video). Phase 1: hold [SCENE_A] briefly to ground the elevated vantage point. Phase 2: plunge downward into dense, multi-layered clouds with distinct near-and-far depth parallax sweeping past both sides until thick vapor briefly fills the frame in pure white. Phase 3: swap to [SCENE_B] during full white coverage and emerge smoothly below the cloud deck to settle on the new landscape. Avoid pairing with unmotivated indoor rooms or thin wispy clouds that expose overlapping images.",
+  "coreTraits": [
+    {
+      "label": "远近云层",
+      "text": "云团分前中后多层掠过画侧，建立真实穿行立体纵深。"
+    },
+    {
+      "label": "全白隐切",
+      "text": "云厚足以在中段形成短暂全白遮挡，稳妥藏住换景切点。"
+    },
+    {
+      "label": "高空语境",
+      "text": "契合航拍与跨地域跳跃，封闭室内场景无故接入显突兀。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E097"
 }

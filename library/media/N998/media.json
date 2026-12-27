@@ -1,0 +1,20 @@
+{
+  "id": "N998",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "多普勒掠过声",
+      "alt": "3.2 秒离线合成两段反向多普勒掠过（0.15s 左→右轻快，1.50s 右→左沉厚）：STFT 时变低通气流 + 双曲正切多普勒音高骤降 + 全幅声像横扫，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D50/W1173/audio",
+      "file": "audio-829bf897.m4a",
+      "type": "audio",
+      "seconds": 3.2,
+      "sha": "10f0b8d37697fd99d541b7b4c19a4f2b1c3a31f9ac2b1a2064e028cc2b02c30c",
+      "at": "2026-12-27T22:01:26",
+      "lufs": -16.1
+    }
+  ]
+}

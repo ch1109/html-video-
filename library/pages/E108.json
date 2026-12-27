@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E108",
   "whyItWorks": "一道凌厉刀光斜劈画面后故意微顿半拍，再令两半沿相反方向错开滑走露出底层新景，利用“先斩断、停一瞬、再裂开”的武侠剑意节奏制造极强爽感。",
+  "generalPromptZh": "在锋利决断、动作对决或强烈反差的【前场画面A】与【后场画面B】之间制作斜向刀光切开转场（视频剪辑前后各留余量）。阶段一：【前场画面A】静止蓄势；阶段二：一道锐利斜向刀光疾速劈过画面，紧接刻意留出约0.1至0.2秒的极短定格停顿以蓄足切割力道；阶段三：停顿之后画面沿切口分成两半，朝完全相反的两个方向干脆错开滑离画外，彻底露出底层【后场画面B】并停稳。禁止用于温和治愈内容显得过于凶悍，或省去刀光后的蓄力停顿导致劈斩与分离糊在一起毫无力道。",
+  "generalPromptEn": "Create a diagonal sword-slash split transition between high-contrast or action-driven [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: hold [SCENE_A] briefly. Phase 2: fire one sharp diagonal slash streak across the frame, then insert a deliberate 0.1s–0.2s tension beat while the frame holds intact along the cut line. Phase 3: slide the two severed halves apart in strictly opposite directions off-screen to reveal and hold [SCENE_B] underneath. Avoid using it in gentle warm content, or omitting the post-slash beat so the cut loses weight.",
+  "coreTraits": [
+    {
+      "label": "刀后一停",
+      "text": "斜向刀光划过后刻意留极短停顿蓄力，让劈斩更具分量。"
+    },
+    {
+      "label": "双向错滑",
+      "text": "停顿后上下两半沿切口朝相反方向干脆错开滑离画框。"
+    },
+    {
+      "label": "锋利语境",
+      "text": "专用于强反差、动作或果断切题，温和抒情段落慎用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E108"
 }

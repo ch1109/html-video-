@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N111",
+  "generalPromptZh": "锁定前后两场共有的同一个【固定十六进制纯色】圆形锚点，在【前场画面A】与【后场画面B】之间完成中转式同色接续转场。阶段一：【前场画面A】完整停留，显出带有该纯色特征的【前场物件】；阶段二：旧背景与物件纹理细节率先淡出退为中性浅底，画面中央仅留一颗色值分毫不差的纯色几何圆；阶段三：在约1.0秒内，这颗同色纯圆沿柔和曲线平滑移位并缩放至【后场锚点坐标与尺寸】（全程锁死同一色号绝不中途调色）；阶段四：待纯圆落定后，【后场画面B】环境与细节在周围渐次浮现并停稳。禁止中途漂移色号或新旧环境同时重叠混杂。",
+  "generalPromptEn": "Bridge [SCENE_A] and [SCENE_B] through a shared circular anchor locked to one exact [HEX_COLOR] across both scenes. Phase 1: hold [SCENE_A] showing [OBJECT_A] carrying that color. Phase 2: fade out [SCENE_A]'s background and surface details onto a clean neutral ground, leaving solely one flat solid circle in exact [HEX_COLOR]. Phase 3: glide and resize that solid circle smoothly along a gentle arc over ~1.0s to [TARGET_POSITION_AND_SIZE] with zero color shift. Phase 4: once settled, fade in [SCENE_B]'s surroundings and details around the anchor and hold. Avoid shifting the hex color mid-move or overlapping old and new backgrounds.",
+  "coreTraits": [
+    {
+      "label": "锁死同色",
+      "text": "前后两场及过渡全程锁定同一十六进制纯色，绝不中途调色。"
+    },
+    {
+      "label": "先褪后移",
+      "text": "旧景与物件细节先褪成中性底纯圆，干净隔离新旧环境。"
+    },
+    {
+      "label": "曲线移缩",
+      "text": "纯色锚点全程留在画内约1秒平滑移位缩放至新落点。"
+    },
+    {
+      "label": "落位显新",
+      "text": "锚点就位后新场景环境再于周围渐现，视觉过渡丝滑明确。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

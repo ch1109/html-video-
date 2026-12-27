@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N342",
   "whyItWorks": "透光灯台上的红蓝洋葱皮直接把时间维度的位移弧线摊在平面上，让观众一眼看懂前后帧的间距与节奏关系；逐张重绘的微抖线条保留了手绘呼吸感，使原理演示既直观又具手工魅力。",
+  "generalPromptZh": "在透光灯台与定位尺参照环境下，以常规12fps（一拍二）演示【核心手绘角色】的传统二维逐帧重绘原理，搭配底部同步帧表。阶段一：在透光纸面按时间顺序逐张重新勾画角色姿势与轮廓（绝非机械平移单张静态图），下方垫出淡红前帧与淡蓝后帧洋葱皮清楚标明动作步幅与弧线走向；阶段二：连播时轮廓线自然携带克制且确定性的手绘微抖（控制在轮廓稳固可辨范围内，避免视觉疲劳）；阶段三：随帧表指针推进，直观建立帧号、洋葱皮间距与角色动作分量的一一对应关系。禁止用刚性位移冒充逐帧重绘，或线条抖动失控令人眼花。",
+  "generalPromptEn": "Demonstrate traditional 2D frame-by-frame hand-drawn animation for [HAND_DRAWN_CHARACTER] at 12fps (on twos) over a backlit light-table with peg bar and synced exposure sheet. Phase 1: redraw the character's pose and silhouette freshly on each sequential drawing—never sliding one static sprite—while displaying red previous-frame and blue next-frame onion skins to show spacing and arcs clearly. Phase 2: play continuously with restrained, deterministic line-boil jitter that stays crisp and readable without eye fatigue. Phase 3: track the live frame-table cursor to link frame numbers directly to weight and timing. Avoid faking redraws via rigid translation or excessive noisy line boil.",
+  "coreTraits": [
+    {
+      "label": "逐张重绘",
+      "text": "按时间顺序逐帧重画角色外形动态，绝非平移单张静态图。"
+    },
+    {
+      "label": "红蓝洋葱皮",
+      "text": "前后帧红蓝洋葱皮清晰揭示步幅间距与弧线运动轨迹。"
+    },
+    {
+      "label": "克制微抖",
+      "text": "常规12fps配合确定性轻微线条沸腾，保手绘感又不累眼。"
+    },
+    {
+      "label": "帧表对照",
+      "text": "搭配定位尺与同步帧表，直观建立帧号与动作的对应关系。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N342"
 }

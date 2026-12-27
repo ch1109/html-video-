@@ -1,29 +1,49 @@
 {
- "v": 1,
- "id": "E034",
- "gradeNotes": {
-  "summary": "借关联样片 S213 固定绳结角度与文字位置，仅将薄膜虹彩强度由 0 调至 1.0，验证颜色只随掠角出现在边缘而不染亮正面与文字区。",
-  "checks": [
-   {
-    "zone": "shadow",
-    "label": "绳结正对镜头面",
-    "before": "正面近黑，仅有一道白色柔光箱反光。",
-    "after": "正面依然维持近黑与原有白反光，没有被彩色覆盖。"
-   },
-   {
-    "zone": "accent",
-    "label": "掠角轮廓色带",
-    "before": "边缘与暗底几乎融在一起，仅靠暗反光分辨体积。",
-    "after": "轮廓外沿依次出现紫、青、金黄与玫瑰粉连续色带。"
-   },
-   {
-    "zone": "highlight",
-    "label": "右侧标题文字区",
-    "before": "深暗底上白字与灰副标题清晰。",
-    "after": "文字与背景亮度色温完全未变，无溢光串色。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T08:36:45"
+  "v": 1,
+  "id": "E034",
+  "generalPromptZh": "为三维旋转【主体物件】制作基于视角法线夹角的薄膜掠角变色效果，置于纯净暗色【背景色】（绝不在背景叠加彩光），实物非真色时标注“示意”。物件以约8秒一圈的匀速缓慢转动：正对镜头的表面保持近黑色与极小面积高光；仅在法线与视线夹角接近掠角的轮廓边缘，按固定色序依次浮出紫、青、金、玫瑰等【虹彩色阶】，并随表面转动连续滑移，转至正面的区域自动退回近黑。禁止整个物体涂满彩虹、脱离旋转角度按时间自循环变色或转速过快看不清边缘色滑移。",
+  "generalPromptEn": "Apply a view-dependent thin-film grazing-angle shader to a rotating 3D [HERO_OBJECT] against a clean dark [BACKGROUND_COLOR] (with zero colored background lights; label as schematic if non-physical). Rotate [HERO_OBJECT] steadily at roughly 8s per revolution: surfaces facing the camera stay near-black with tight specular highlights, while shallow grazing edges reveal a fixed-order [IRIDESCENT_PALETTE] (such as violet, teal, gold, and rose) driven by one minus the dot product of surface normal and view vector, gliding continuously across contours as faces turn. Avoid coating the entire object in rainbow hues, cycling colors by time independent of angle, or spinning too fast to read the edge glide.",
+  "coreTraits": [
+    {
+      "label": "正黑边彩",
+      "text": "正对镜头的面保持近黑与小高光，仅在掠角边缘叠加薄膜色。"
+    },
+    {
+      "label": "色序固定",
+      "text": "按视角夹角余弦映射紫青金玫瑰固定色阶，随转动滑过表面。"
+    },
+    {
+      "label": "匀速8秒",
+      "text": "约8秒一圈匀速缓转，看清同一区域转到正面即退回近黑。"
+    },
+    {
+      "label": "纯净背景",
+      "text": "背景严禁叠加彩光抢戏，非实物光学色须注明为示意。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "借关联样片 S213 固定绳结角度与文字位置，仅将薄膜虹彩强度由 0 调至 1.0，验证颜色只随掠角出现在边缘而不染亮正面与文字区。",
+    "checks": [
+      {
+        "zone": "shadow",
+        "label": "绳结正对镜头面",
+        "before": "正面近黑，仅有一道白色柔光箱反光。",
+        "after": "正面依然维持近黑与原有白反光，没有被彩色覆盖。"
+      },
+      {
+        "zone": "accent",
+        "label": "掠角轮廓色带",
+        "before": "边缘与暗底几乎融在一起，仅靠暗反光分辨体积。",
+        "after": "轮廓外沿依次出现紫、青、金黄与玫瑰粉连续色带。"
+      },
+      {
+        "zone": "highlight",
+        "label": "右侧标题文字区",
+        "before": "深暗底上白字与灰副标题清晰。",
+        "after": "文字与背景亮度色温完全未变，无溢光串色。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T22:01:54"
 }

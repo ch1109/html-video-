@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E038",
+  "generalPromptZh": "模拟双色机械套印工艺，将同尺寸的【色版A（单色一）】与【色版B（单色二）】置于【纸底色】上执行双版对准动效。阶段一：两张单色版分别停留在画幅左右两侧；阶段二：两版以正片叠底混合模式在1.3秒内缓入缓出相向滑拢，随着两版重叠，交叠区域实时计算长出【叠印第三色】；阶段三：两版停稳时故意保留1至2像素的细微套准错位以体现物理印刷特征，并停留展示第三色与错位边缘（屏幕叠色与真实油墨有差异，付印前须打样）。禁止提前画好第三色再淡入、错位过大导致图形难辨、两版尺码不一或用普通透明度冒充叠墨。",
+  "generalPromptEn": "Simulate two-plate mechanical overprint registration on [PAPER_BACKGROUND] using equal-sized single-color plates [PLATE_A] and [PLATE_B] blended via Multiply. Phase 1: position the two monochrome plates on opposite left and right sides. Phase 2: slide them toward each other over 1.3s (ease-in-out) so overlapping zones compute a genuine [OVERPRINT_THIRD_COLOR] live. Phase 3: stop intentionally 1 to 2 pixels off-register to convey mechanical print character and hold for inspection (note that screen overprint differs from physical ink and requires press proofing). Avoid pre-drawing and fading in the third color, excessive misregistration, mismatched plate scales, or plain opacity blending.",
+  "coreTraits": [
+    {
+      "label": "正片叠底",
+      "text": "两单色版1.3秒相向合拢，重叠区实时算出第三色而非假淡入。"
+    },
+    {
+      "label": "微差套准",
+      "text": "终态故意保留1至2像素错位，还原印刷手感又不损图形辨识。"
+    },
+    {
+      "label": "同尺单色",
+      "text": "两版尺寸完全一致且各含单一专色，禁用普通透明度替代。"
+    },
+    {
+      "label": "打样提示",
+      "text": "屏幕叠色仅作视觉模拟，实际印刷交付前须做油墨打样。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

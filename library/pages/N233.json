@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "N233",
+  "generalPromptZh": "采用左右分栏网页布局展示拆分为3至5个互不遮挡结构层的【核心产品剖面/外观图】：左侧产品坐标与尺寸全程钉死不动，右侧配合同步滚动条分段上滚【结构说明文案】（每段限标题加一行短句，每段停留不少于1.2秒）。阶段一：停留第一段时，左侧产品仅对应【结构层1】亮起【强调色】，其余部位退为中性灰线；阶段二：右侧上滚切至第二、第三段，左侧对应部位依次接力高亮（动态部件可伴随清晰旋转或微动示意），其余退灰，同一屏只读一段；阶段三：全部讲完后所有结构层恢复本色，完整收束回产品全貌。禁止左侧产品跟着文字漂移、单屏塞多段长文或高亮层互相遮挡。",
+  "generalPromptEn": "Design a split-screen sticky product showcase for [PRODUCT_DIAGRAM] split into 3 to 5 non-overlapping structural layers: pin the product immovably on the left while scrolling concise [FEATURE_SECTIONS] (title plus one short line, >=1.2s hold each) with a synced scrollbar on the right. Phase 1: on Section 1, highlight only [LAYER_1] in [ACCENT_COLOR] while dimming other layers to neutral outlines. Phase 2: as subsequent sections scroll into focus one at a time, highlight each matching part in turn (with clear micro-motion for moving parts). Phase 3: restore full natural colors across all layers to close on the complete product. Avoid drifting the product, multi-section clutter, or overlapping highlight layers.",
+  "coreTraits": [
+    {
+      "label": "产品钉死",
+      "text": "左侧产品位置与尺寸全程固定不动，稳固空间定位参照。"
+    },
+    {
+      "label": "一屏一段",
+      "text": "右侧文案精简为标题加短句分段上滚，每段至少停1.2秒。"
+    },
+    {
+      "label": "停读即亮",
+      "text": "文案停稳时原图对应结构层单独高亮，其余退为灰线衬托。"
+    },
+    {
+      "label": "全色收束",
+      "text": "末段全部部位恢复完整本色，帮观众把零件拼回整机。"
+    }
+  ],
   "interactive": {
     "kind": "scroll-drive",
     "title": "产品不动，说明往上走：定焦讲解",
@@ -45,5 +65,7 @@
       }
     ],
     "subject": "手持相机"
-  }
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
 }

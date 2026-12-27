@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E069",
   "whyItWorks": "高频剧烈抖动会瞬间打断人眼对画面边缘的精细追踪，把切换藏在振幅最大且对齐重鼓点的那一帧并留出余震，能让粗暴硬切变成爽脆的冲击力释放。",
+  "generalPromptZh": "配合明确的【重低音/撞击音效】，在【前场画面A】与【后场画面B】之间制作震动硬切转场（视频接驳前后各留转场余量）。阶段一：【前场画面A】稳定停留；阶段二：镜头在极短窗口内剧烈抖动数下并迅速增强振幅，严格对齐音效最重的一拍瞬间直接硬切至【后场画面B】；阶段三：切入【后场画面B】后立即衔接1至2拍快速衰减的物理余震，随即彻底停稳清晰展示。禁止脱离重音音效无故干抖像误操作、切后戛然而止毫无余震或抖动持续过久引发观感眩晕。",
+  "generalPromptEn": "Execute a punch-shake hard cut between [SCENE_A] and [SCENE_B] locked tightly to a heavy [IMPACT_SOUND] (with clip handles). Phase 1: hold [SCENE_A] steady. Phase 2: trigger a brief, escalating burst of camera shake and hard-cut to [SCENE_B] on the single heaviest frame of [IMPACT_SOUND]. Phase 3: carry 1 to 2 beats of rapid damped aftershock into [SCENE_B] before locking completely steady. Avoid shaking without an audio hit, cutting off vibration abruptly with zero aftershock, or shaking too long and causing motion fatigue.",
+  "coreTraits": [
+    {
+      "label": "踩准重音",
+      "text": "最狠的抖动硬切帧必须严密对准声音最重的一下撞击。"
+    },
+    {
+      "label": "切后余震",
+      "text": "换入新画面后保留短促衰减余震再停稳，增强物理真实感。"
+    },
+    {
+      "label": "短促防晕",
+      "text": "严格压缩整体抖动窗口时长，避免久抖让观众眼晕。"
+    },
+    {
+      "label": "拒绝干抖",
+      "text": "无重音配合绝不滥用，视频剪辑前后须各留转场余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E069"
 }

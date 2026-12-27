@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N346",
   "whyItWorks": "底层实拍剪影保证了人体重心轨迹绝对真实，顶层描摹则大胆提纯为轮廓线、速度弧与少数强调色，辅以 12fps 线条沸腾微抖；在“真实运动规律”与“极简手绘提纯”间取得了极佳平衡。",
+  "generalPromptZh": "以左右可滑动分界幕帘对比写实比例的【实拍动态剪影底片】与顶层12fps手绘【转描炭墨线稿】，直观呈现转描（Rotoscoping）的力学保真与风格化价值。阶段一：左侧呈现冷调胶片质感的实拍人体动作剪影，确立真实重心起伏、摆臂与蹬地比例；阶段二：右侧基于底片逐帧描摹，有意精简为抓形轮廓线、关键速度弧与极少数【强调色】，整镜保持统一线稿取舍标准，并以12fps离散刷新搭配克制的确定性微抖（line boil）赋予鲜活纸感；阶段三：平稳左右拉开分界幕帘，让观众实时校验线稿与底片重心严丝合缝。禁止原片动作僵硬、中途线稿密度突增或脱离底片乱画比例。",
+  "generalPromptEn": "Showcase rotoscoping through a sliding split-curtain comparing realistic [LIVE_ACTION_SILHOUETTE] against a 12fps hand-traced [ROTOSCOPE_LINEART] layer. Phase 1: show cool-toned filmic live-action motion on the left to ground authentic weight shifts, limb arcs, and anatomical proportions. Phase 2: trace frame-by-frame on the right using a consistent level of simplification—expressive contours, motion arcs, and minimal [ACCENT_COLOR]—refreshed at 12fps with subtle deterministic line boil for tactile paper character. Phase 3: glide the split curtain across so viewers verify exact center-of-mass alignment. Avoid stiff source acting, inconsistent mid-shot line density, or drifting off-reference.",
+  "coreTraits": [
+    {
+      "label": "底片保真",
+      "text": "人体比例、重心轨迹与发力节奏全部源自底层实拍影像。"
+    },
+    {
+      "label": "简化抓形",
+      "text": "顶层提炼轮廓线、速度弧与少数强调色，整镜取舍标准统一。"
+    },
+    {
+      "label": "12帧微抖",
+      "text": "以12fps离散刷新配确定性线条沸腾，赋予鲜活手绘纸感。"
+    },
+    {
+      "label": "幕帘校验",
+      "text": "滑动分屏幕帘实时对照底片与描摹，直观体现转描价值。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N346"
 }

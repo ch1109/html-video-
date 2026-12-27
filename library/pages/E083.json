@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E083",
   "whyItWorks": "“闪光定格—缩成宽白边相纸—微歪掉落”三步精确复刻了拍立得留念的瞬间记忆，先用白光锁住情感高潮，再借相片飘落干脆腾出舞台交给下一段回忆。",
+  "generalPromptZh": "在【前场画面A】与简洁干净、边界不杂乱的【后场画面B】之间制作拍立得定格落下转场（视频剪辑前后各留余量）。阶段一：【前场画面A】停留并触发一道利落快门闪光；阶段二：画面瞬间收框为四周带足够宽厚白边（底部更宽）的拍立得实体相纸，同时在空中清晰停顿片刻让观众看清拍下的定格内容；阶段三：相纸略微倾斜旋转受重力向下掉出画外，干净露出底层已就位的【后场画面B】并停稳。禁止省去空中停顿直接掉落让人看不清内容、白边过窄不像相纸，或底层新画面过于杂乱吞没相纸边缘。",
+  "generalPromptEn": "Create a Polaroid snap-and-drop transition from [SCENE_A] onto a clean, uncluttered [SCENE_B] (preserving clip handles). Phase 1: hold [SCENE_A] and fire a crisp camera flash. Phase 2: frame [SCENE_A] inside a thick white instant-photo border (extra wide at bottom) and hold briefly mid-air so viewers clearly register the captured snapshot. Phase 3: tilt and drop the photo smoothly off the bottom of the screen to reveal [SCENE_B] cleanly beneath. Avoid dropping with zero pause, thin borders that lose instant-film proportions, or overly busy backgrounds that swallow the white frame.",
+  "coreTraits": [
+    {
+      "label": "闪停落三步",
+      "text": "快门闪光、空中停顿看清、歪斜掉落三步缺一不可。"
+    },
+    {
+      "label": "宽厚白边",
+      "text": "四周白边与底部宽留白比例真实，一眼确立实体相纸感。"
+    },
+    {
+      "label": "新底简洁",
+      "text": "下层新画面边界清爽不过花，确保白色相框轮廓分明。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E083"
 }

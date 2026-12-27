@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E075",
   "whyItWorks": "一道极细竖直亮缝像扫描仪般匀速掠过，把途经像素瞬间拉扯成流动横纹再复原为新图，静与动的锋利边界牢牢锁住眼球，营造出精密数字穿梭感。",
+  "generalPromptZh": "在暗调或中等亮度底图的【前场画面A】与【后场画面B】之间制作细竖光缝扫描转场（视频剪辑前后各留余量）。阶段一：【前场画面A】静止停留；阶段二：一道极细的竖直高亮光缝以适中、清晰可辨的速度横向扫过画幅，光缝所过之处将像素顺势拉成短暂流动的横向细纹并完成向【后场画面B】的替换，光缝左右两侧尚未或已完成扫描的画面均保持静止不动；阶段三：光缝扫出画框，【后场画面B】完整静止定格。禁止用在纯亮白底图导致细缝隐形、扫描过快看不出光缝形态或两侧画面跟着乱晃。",
+  "generalPromptEn": "Create a narrow vertical light-slit scan transition between dark or mid-tone [SCENE_A] and [SCENE_B] (keeping clip handles). Phase 1: hold [SCENE_A] completely still. Phase 2: sweep a razor-thin bright vertical slit across the frame at a readable pace, stretching pixels briefly into flowing horizontal scanlines along the slit while swapping to [SCENE_B], keeping both unscanned and completed sides strictly stationary. Phase 3: clear the slit off-screen to hold [SCENE_B]. Avoid bright white backgrounds that hide the slit, overly fast sweeps that blur the line, or shifting the side plates.",
+  "coreTraits": [
+    {
+      "label": "细缝拉纹",
+      "text": "竖直亮缝极细，扫过处将像素短暂拉成流动横纹完成换图。"
+    },
+    {
+      "label": "两侧静止",
+      "text": "扫描全程仅光缝带产生动态，左右两侧画面稳固不动。"
+    },
+    {
+      "label": "底色反差",
+      "text": "避免用于过亮底图以防光缝看不清，扫描速度适中可读。"
+    },
+    {
+      "label": "留足余量",
+      "text": "衔接两段视频素材时，前尾与后头各预留完整转场帧。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E075"
 }

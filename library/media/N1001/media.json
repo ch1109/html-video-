@@ -1,0 +1,20 @@
+{
+  "id": "N1001",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "机械机构循环声",
+      "alt": "8.0 秒离线合成：起速微缓后稳定 0.25s 周期交替金属摆轮共振（1.85/2.28 kHz）+ 160 Hz 齿轮微嗡 + 7.30s 锁止咔哒，6.5 kHz 衰减 4.5 dB 消除刺耳毛刺。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D50/W1234/audio",
+      "file": "audio-604995c8.m4a",
+      "type": "audio",
+      "seconds": 8.0,
+      "sha": "8ce55ece1fdd2e83259e5e60a992d311f6d094c459dc30cf3cd8733258e7aaa9",
+      "at": "2026-12-27T22:01:28",
+      "lufs": -16.1
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "N1027",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "瞬态咔嗒与口水音清除（处理后）",
+      "alt": "近距中文口播干声（Leda）：before 注入 16 处 2–5ms 湿黏口水瞬态（2.5–7.2 kHz）与 4.2 kHz 数字爆点；after 呈现精准定点插值清除后的洁净原声；双轨等响校准至 -14.5 LUFS（差 0.0 LU）。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1258/after",
+      "file": "audio-19e90592.m4a",
+      "type": "audio",
+      "seconds": 8.77,
+      "sha": "49a1d045dec7aab63eee20f0aa0310da5f1c3271bf252b9dd88004508b8710d7",
+      "at": "2026-12-27T22:01:48",
+      "lufs": -14.5
+    },
+    {
+      "role": "before",
+      "subject": "瞬态咔嗒与口水音清除（处理前）",
+      "alt": "瞬态咔嗒与口水音清除对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D55/W1258/before",
+      "file": "before-73d3062a.m4a",
+      "type": "audio",
+      "seconds": 8.77,
+      "sha": "0b3cc3973e0df0a7c15c89ccfb5905befa9387e2c35d8f238df8edd1af8e6c11",
+      "at": "2026-12-27T22:01:48",
+      "lufs": -14.6
+    }
+  ]
+}

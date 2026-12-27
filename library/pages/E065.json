@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E065",
   "whyItWorks": "越转越快的角速度把画面边缘拉成离心漩涡，强制把观众目光收束到旋转中心点，顺势抹去前后两镜的构图差异；等漩涡减速展开时新场景从同一中心吐出，切换兼具冲击力与向心连贯感。",
+  "generalPromptZh": "在两个主体均位于画面中央且无文字的【前场画面A】与【后场画面B】之间制作旋转甩镜转场（接驳视频时前后各留转场余量）。阶段一：【前场画面A】短暂定格确立中心主体；阶段二：围绕两张画面共同的中心点由慢到快加速旋转，叠加同向径向旋涡模糊直至画面拉成旋转虚影，并在转速最快的模糊峰值瞬间切入【后场画面B】；阶段三：沿同一旋转方向平滑减速，停稳时画面水平线严格回正，清晰定格【后场画面B】。禁止主体偏离中心导致画面像被甩飞、用于含大段文字的画面或停稳时角度倾斜。",
+  "generalPromptEn": "Create a spin-whip transition between center-framed, text-free [SCENE_A] and [SCENE_B] (retaining clip handles for video). Phase 1: hold [SCENE_A] briefly to anchor the central subject. Phase 2: accelerate rotation around the shared subject center with matching rotational swirl blur until the frame blurs into a vortex, hiding the cut to [SCENE_B] at peak angular velocity. Phase 3: decelerate in the same spin direction so the horizon levels cleanly on [SCENE_B] at rest. Avoid off-center subjects that feel flung aside, frames containing readable text, or settling off-level.",
+  "coreTraits": [
+    {
+      "label": "同心定轴",
+      "text": "旋转中心精准对准两场画面的主体，防止画面被甩偏。"
+    },
+    {
+      "label": "峰旋暗切",
+      "text": "加速拉成旋涡模糊后在最高角速度帧切入下一画面。"
+    },
+    {
+      "label": "停稳回正",
+      "text": "沿同向顺势减速刹停，终帧水平线严格回正不歪斜。"
+    },
+    {
+      "label": "避开文字",
+      "text": "不用于含重要文字的画面，视频剪辑前后须各留余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-P0/E065"
 }

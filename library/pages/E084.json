@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E084",
   "whyItWorks": "刻意保留每步停顿与微小角度偏差，还原定格动画中一只看不见的手在桌面一顿一顿推换纸片的笨拙真实感，瞬间拉近亲切手作距离。",
+  "generalPromptZh": "在手作、纸艺或全片统一低帧率质感的【前场画面A】与【后场画面B】之间制作逐格定格推片转场（前后片段各留余量）。阶段一：【前场画面A】作为纸片静止停留；阶段二：以明显的低帧率一顿一顿步进方式将【前场画面A】横向推离画外，同时把【后场画面B】逐格推进画内——每一步之间明确停顿，且每步附带轻微的位置与角度手工误差以还原实拍定格动画手感；阶段三：【后场画面B】落定回正并静止停留。禁止将它混插在极度顺滑的高帧率动画中显得像卡顿掉帧，或推得过度均匀机械失去手工味。",
+  "generalPromptEn": "Animate a stop-motion paper-push transition between craft-styled [SCENE_A] and [SCENE_B] (matching a consistent low-framerate aesthetic, with clip handles). Phase 1: hold [SCENE_A] flat as a cut-paper sheet. Phase 2: step [SCENE_A] off-screen while pushing [SCENE_B] in through distinct held poses—pausing visibly on every step with slight organic position and rotation imperfections that feel hand-moved. Phase 3: settle [SCENE_B] cleanly in frame. Avoid mixing it into ultra-smooth animation where it reads like dropped frames, or spacing steps too evenly without tactile craft imperfection.",
+  "coreTraits": [
+    {
+      "label": "步进停顿",
+      "text": "纸片推走与推入严格一顿一顿逐格步进，每步清晰停留。"
+    },
+    {
+      "label": "手工微差",
+      "text": "每步叠加轻微位置与角度误差，避免推得过匀失掉手工味。"
+    },
+    {
+      "label": "画风统一",
+      "text": "契合手作定格片基调，不与高帧率顺滑动画混拼免像掉帧。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接视频素材时前段尾与后段头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E084"
 }

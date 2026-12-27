@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E095",
   "whyItWorks": "带着白色细沫的薄海水先急涌漫过旧景、再缓缓退去露出已被冲刷一新的画面，利用涨潮快、退潮慢的自然节律制造清爽洗礼感，完美契合夏日与文旅题材。",
+  "generalPromptZh": "在海岸、旅行或与海洋相关的【前场画面A】与【后场画面B】之间制作海浪泡沫漫过退潮转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：一层薄而透亮、前沿带细密白色泡沫边的海水顺势快速漫上铺盖全屏，盖住底图瞬间完成向【后场画面B】的切换；阶段三：海水以不同于上涌的舒缓节奏缓缓退回画外（绝不机械等速像倒放），清澈露出【后场画面B】并停稳。禁止强塞进与海毫无关联的室内或硬核题材，或退潮过急显得像视频倒放。",
+  "generalPromptEn": "Animate a shoreline wave-wash transition between coastal or ocean-related [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: hold [SCENE_A] cleanly. Phase 2: wash a thin translucent sheet of seawater edged with delicate white seafoam briskly up across the frame, swapping cleanly to [SCENE_B] underneath full coverage. Phase 3: recede back off-screen at a noticeably gentler, different speed than the surge—never like a mechanical rewind—revealing [SCENE_B] clearly. Avoid unrelated non-coastal topics or rushing the retreat so it looks reversed.",
+  "coreTraits": [
+    {
+      "label": "泡沫浪边",
+      "text": "薄海水前沿带真实细腻白泡沫，覆盖瞬间自然换景。"
+    },
+    {
+      "label": "进退异速",
+      "text": "漫上利落、退潮舒缓，严格区分进退速度防止像倒放。"
+    },
+    {
+      "label": "主题关联",
+      "text": "专用于海岸、旅行或涉水语境，无关题材切忌生搬硬套。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接视频素材时前段尾与后段头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E095"
 }

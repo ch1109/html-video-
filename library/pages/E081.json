@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E081",
   "whyItWorks": "刮板依次来回刮过黄、红、蓝、黑四层油墨，让观众亲眼见证新画面从单色色块逐层套印成形，手工印刷的节奏感与期待感远胜枯燥的直接淡入。",
+  "generalPromptZh": "在允许风格化偏色、强调手工版画质感的【前场画面A】与【后场画面B】之间制作四色丝网套印转场（给予充足时长以看清四趟工序，前后留余量）。阶段一：【前场画面A】停留并退为浅纸底；阶段二：刮板真实携带油墨来回刮过四次，依次将黄、红、蓝、黑四层专色网版逐层叠印在画面上，每趟刮过即清晰显现该色层叠加效果，最终合成完整【后场画面B】；阶段三：刮板离画，完整【后场画面B】清晰停留。禁止用于对商品色彩还原有严格精准要求的场景，或将转场压得过短导致四趟套印糊成一片。",
+  "generalPromptEn": "Build a four-pass silkscreen overprint transition between stylized [SCENE_A] and [SCENE_B] (allowing generous duration so all four passes read cleanly, plus clip handles). Phase 1: hold [SCENE_A] briefly before clearing to a print ground. Phase 2: sweep a squeegee back and forth four distinct times, visibly laying down yellow, magenta-red, cyan-blue, and black ink layers in sequence until they build up the full [SCENE_B]. Phase 3: clear the squeegee and hold [SCENE_B]. Avoid using it when strict product color accuracy is required, or compressing timing so the four passes blur together.",
+  "coreTraits": [
+    {
+      "label": "四色叠印",
+      "text": "按黄、红、蓝、黑四趟依次套印叠加，工序清晰可辨。"
+    },
+    {
+      "label": "刮板带墨",
+      "text": "刮板来回刮扫时真实携带对应色墨走过，杜绝空刮假叠。"
+    },
+    {
+      "label": "时长充裕",
+      "text": "留足时间让四趟套印逐层呈现，绝不压短糊成一片。"
+    },
+    {
+      "label": "避准色品",
+      "text": "商品色彩须严格保真时禁用，剪辑前后各留转场余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E081"
 }

@@ -1,0 +1,20 @@
+{
+  "id": "N993",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "地域器乐主题配乐",
+      "alt": "96 BPM 离线合成：D 宫五声音阶竹笛（含气声噪声与 5.3 Hz 揉弦）+ 弹拨五声分解伴奏 + 轻框鼓与木鱼点拍，22% 厅堂混响，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D49/W1229/audio",
+      "file": "audio-b11ff1e5.m4a",
+      "type": "audio",
+      "seconds": 12.0,
+      "sha": "4ab3b63aba4983f51a10c3f6fc1007c5e0ff5d32b8dae82ab49724aa74dd2dfc",
+      "at": "2026-12-27T22:01:23",
+      "lufs": -16.0
+    }
+  ]
+}

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E073",
   "whyItWorks": "斜向柔边强光带像擦拭玻璃反光般横扫全屏，人眼会本能追随最亮的光带移动，新画面紧贴光带尾迹即时替换，让转场显得干脆利落又自带精致光泽。",
+  "generalPromptZh": "在现代整洁或玻璃金属质感的【前场画面A】与【后场画面B】之间制作斜向光条扫过转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：一条宽度适中、呈倾斜角度且边缘柔和的强反光条像玻璃扫光般沿单一方向掠过画幅，光条经过的每一处立即精准替换为【后场画面B】，边界随光条同步推进；阶段三：光条彻底滑出画角，【后场画面B】完整清晰停留。禁止光条拉得过宽像一堵白墙、垂直生硬无倾角、换图滞后于光条或强行配在粗糙手作质感画面上显得违和。",
+  "generalPromptEn": "Create a diagonal glass-sheen light-sweep transition between clean modern [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] clearly. Phase 2: sweep a moderately slim, angled soft-edged highlight band across the frame like glass reflection, revealing [SCENE_B] immediately in its wake right along the trailing edge. Phase 3: exit the light band past the corner to hold [SCENE_B] cleanly. Avoid overly wide white-wall bands, rigid vertical bars, delayed image swaps, or pairing it with rough handmade textures where glass sheen feels artificial.",
+  "coreTraits": [
+    {
+      "label": "斜角柔边",
+      "text": "强光条保持倾斜角度与柔和羽化边缘，宽度克制不似白墙。"
+    },
+    {
+      "label": "扫过即换",
+      "text": "新画面紧贴光条轨迹同步显现，边界严密不拖泥带水。"
+    },
+    {
+      "label": "材质匹配",
+      "text": "适配整洁现代或反光界面，避免强配粗糙手作质感画面。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "衔接视频素材时前段尾与后段头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E073"
 }

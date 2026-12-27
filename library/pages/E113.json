@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E113",
   "whyItWorks": "人脑对旋转扫描线与“三、二、一”递减数字有极强的条件反射，每圈配齐声音节拍相当于把散乱注意力同步校准到同一零点，给正片开场制造仪式感与心理起跑线。",
+  "generalPromptZh": "仅用于全片正式开场前（绝不误插在片子中段），以老电影放映片头样式引出【正片首场画面】（总时长给足约3秒确保每个数字读清，接视频留余量）。阶段一：在带细微胶片颗粒与同心靶环的底面上，扫描指针自正上方出发匀速转满整一圈并同步显示数字“3”，配合清脆单音提示；阶段二：紧接依次完成“2”与“1”各整一圈扫描，每圈换数节点严格对齐对应节拍音效；阶段三：数字“1”扫毕瞬间利落切入清晰【正片首场画面】并正式启幕。禁止压扁至一秒内让数字糊成一团，或插在视频中段令观众误以为重头播放。",
+  "generalPromptEn": "Create a classic film-leader countdown opener exclusively before [OPENING_SCENE] (never mid-video; allow ~3s total so every digit reads clearly, with clip handles). Phase 1: over subtle film grain and target crosshairs, sweep the radar arm a full 360-degree revolution for numeral 3 paired with a crisp sync beep. Phase 2: repeat full single-revolution sweeps for 2 and 1, locking each numeral change tightly to its audio pip. Phase 3: cut cleanly into [OPENING_SCENE] right as 1 finishes. Avoid placing mid-video like a restart, or compressing to one second so numerals blur.",
+  "coreTraits": [
+    {
+      "label": "一数一圈",
+      "text": "三、二、一每个数字均配指针扫满整圈，时长充裕清晰。"
+    },
+    {
+      "label": "声画踩点",
+      "text": "每圈起止换数节点严格对齐清脆提示音，建立仪式感。"
+    },
+    {
+      "label": "仅限片头",
+      "text": "严格用于全片启幕引出正片，绝不插在片中引起重播误会。"
+    },
+    {
+      "label": "留足余量",
+      "text": "衔接正片素材时预留准确切入帧，避免末数被硬吞。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B2/E113"
 }

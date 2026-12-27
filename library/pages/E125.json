@@ -3,27 +3,15 @@
   "id": "E125",
   "enName": "Drag and Snap",
   "definition": "抓起卡片微微抬升离面，靠近接收槽位时亮起虚线磁吸预告框，松手稳落、取消回弹、放错摇晃提示原因。",
-  "coreTraits": [
-    {
-      "label": "离面反馈",
-      "text": "拖动瞬间略微放大并加深阴影，一眼区分静止与拿起。"
-    },
-    {
-      "label": "落点预告",
-      "text": "进入吸附半径先亮起虚线高亮框，松手前就知道能否放下。"
-    },
-    {
-      "label": "清晰收尾",
-      "text": "落位停稳、取消回弹、错区轻震提示，三种结果各自可辨。"
-    }
-  ],
+  "fitLimit": "目标区过密导致容易误吸，或需要像素级自由坐标摆放的画板。",
+  "whyItWorks": "提前亮起的吸附框消除了松手后的不确定感；取消回弹和错区提示不用长文案，就能让用户感知边界和规则。",
+  "generalPromptZh": "以六态交互状态机驱动【可拖拽卡片】向间距充足的【目标槽位组】（防相邻吸附半径重叠误吸）执行拖放吸附反馈动效。阶段一：卡片被抓起离面瞬间放大至1.05倍并外扩柔和投影，明确标示“已抓起”；阶段二：拖入合法【目标槽位】吸附半径时，槽位立刻亮起【强调色】虚线预告框并启动磁吸插值，让用户在松手前清晰预判落点；阶段三：按三种结果给出清晰差异反馈——合法投放时阻尼稳落并取消阴影外扩；按下取消或拖出有效区时缓出回弹原位；投放至【错误槽位】时触发约3Hz短促水平轻震，回弹同时弹出具体【拒绝原因提示】。禁止拖动与静止外观雷同、无落点预告松手瞬移或错区静默弹回不给原因。",
+  "generalPromptEn": "Drive a six-state drag-and-snap interaction moving [DRAGGABLE_CARD] toward well-spaced [TARGET_SLOTS] (preventing overlapping snap radii). Phase 1: on grab, scale [DRAGGABLE_CARD] to 1.05x and expand its drop shadow to signal lift-off clearly. Phase 2: upon entering a valid slot's snap radius, light up a dashed [ACCENT_COLOR] preview outline with magnetic interpolation so the landing spot is unmistakable before release. Phase 3: differentiate all three outcomes—damped settle on valid drop, ease-out return on cancel/out-of-bounds, and a brief ~3Hz horizontal shake plus an explicit [REJECTION_REASON] toast on invalid slots. Avoid identical static/drag states, sudden unpreviewed teleporting, or silent rejections.",
   "fitTasks": [
     "时间线素材拖拽归轨",
     "任务看板与步骤重新排序",
     "操作教学中的状态反馈演示"
   ],
-  "fitLimit": "目标区过密导致容易误吸，或需要像素级自由坐标摆放的画板。",
-  "whyItWorks": "提前亮起的吸附框消除了松手后的不确定感；取消回弹和错区提示不用长文案，就能让用户感知边界和规则。",
   "howToMake": [
     "拆清 idle、dragging、hover、dropped、cancelled、error 六个独立状态。",
     "进入接收区吸附半径时同步切换虚线高亮框和磁吸位移。",
@@ -35,20 +23,65 @@
     "松手前无落点提示，放手瞬间卡片突然瞬移。",
     "错区只静默回弹，不说明为什么不能放置。"
   ],
+  "coreTraits": [
+    {
+      "label": "离面抬升",
+      "text": "抓起即刻放大1.05倍并外扩投影，一眼区分拖动与静止态。"
+    },
+    {
+      "label": "虚框预判",
+      "text": "进入吸附半径亮起虚线预告框并磁吸引导，松手前知落点。"
+    },
+    {
+      "label": "三态分明",
+      "text": "成功阻尼稳落、取消缓出回弹、错区3Hz轻震并明示原因。"
+    },
+    {
+      "label": "槽距防误",
+      "text": "目标槽位间留足安全间距，杜绝相邻吸附半径重叠误吸。"
+    }
+  ],
   "interactive": {
     "kind": "drag-snap",
     "title": "把素材卡拖入对应轨道",
     "guide": "支持鼠标拖动、触摸，或用键盘 Tab 聚焦卡片 → Space/Enter 抓起 → 方向键切换目标区 → Enter 放下 / Esc 取消。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
     "items": [
-      { "id": "clip-main", "label": "主镜头片段", "group": "video" },
-      { "id": "bgm-soft", "label": "轻钢琴底乐", "group": "audio" }
+      {
+        "id": "clip-main",
+        "label": "主镜头片段",
+        "group": "video"
+      },
+      {
+        "id": "bgm-soft",
+        "label": "轻钢琴底乐",
+        "group": "audio"
+      }
     ],
     "zones": [
-      { "id": "track-video", "label": "画面轨", "accept": "video", "x": 72, "y": 36 },
-      { "id": "track-audio", "label": "音频轨", "accept": "audio", "x": 72, "y": 70 }
-    ],
-    "states": ["idle", "dragging", "hover", "dropped", "cancelled", "error"]
+      {
+        "id": "track-video",
+        "label": "画面轨",
+        "accept": "video",
+        "x": 72.0,
+        "y": 36.0
+      },
+      {
+        "id": "track-audio",
+        "label": "音频轨",
+        "accept": "audio",
+        "x": 72.0,
+        "y": 70.0
+      }
+    ]
   },
   "by": "route-c",
-  "at": "2026-12-26T21:05:00"
+  "at": "2026-12-27T22:01:57"
 }

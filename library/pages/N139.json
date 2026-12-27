@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N139",
+  "generalPromptZh": "锁定画心固定一点透视消失点，让镜头连续正向推进依次穿过多个相连的【主题空间房】（每间预设鲜明主色调、门洞尺寸与【代表陈设物件】，所有坐标纳入同一透视系计算）。阶段一：停在第一空间看清正前方门洞；阶段二：镜头用约2秒稳步推进穿过第一扇门洞，墙体与陈设按同一透视系严格同步放大，近墙贴近镜头自然滑出不突兀消失；阶段三：进入第二空间停顿约1秒看清陈设，再按相同推进与停留节奏依次穿过后续门洞，最终在末间主体前停稳。禁止消失点中途漂移、物件缩放脱离透视规律或连穿不停让人看不清各间内容。",
+  "generalPromptEn": "Drive a continuous one-point-perspective camera push through a series of linked [THEMED_ROOMS] sharing one permanently locked vanishing point (with distinct room palettes, doorways, and [SIGNATURE_PROPS] all computed in one perspective coordinate system). Phase 1: hold in Room 1 framing the doorway ahead. Phase 2: push steadily forward over ~2s through the doorway while walls and props scale strictly in sync, letting near walls pass off-lens cleanly without popping out. Phase 3: pause ~1s in each new room to read its details before pushing through the next doorway, holding cleanly in the final space. Avoid shifting vanishing points, inconsistent prop scaling, or rushing through without room holds.",
+  "coreTraits": [
+    {
+      "label": "固定消点",
+      "text": "一点透视消失点全程锁死不动，建立一气呵成的纵深感。"
+    },
+    {
+      "label": "同系同步",
+      "text": "所有墙体、门洞与陈设纳入同一透视坐标系同步缩放。"
+    },
+    {
+      "label": "逐间换色",
+      "text": "每间空间配独立色调与代表物件，过门后均停约1秒可读。"
+    },
+    {
+      "label": "自然出镜",
+      "text": "穿门时近墙平滑贴近镜头退出画外，绝不突然消失穿帮。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

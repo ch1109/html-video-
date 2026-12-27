@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E086",
   "whyItWorks": "空白相纸由浅灰影调缓缓浮出轮廓、最后才渗回真实色彩，精准借用暗房显影的等待悬念，牵引观众屏息辨认画面内容，特别契合回忆唤醒与温情揭晓。",
+  "generalPromptZh": "在舒缓叙事或回忆节奏的【前场画面A】与【后场画面B】之间制作暗房照片显影转场（前后片段各留转场余量）。阶段一：【前场画面A】过渡至一张彻底空白的相纸白卡；阶段二：影像从纯白底卡上由浅灰暗部开始缓缓浮现出清晰单色轮廓与层次，全程先显影调再出色彩；阶段三：色彩在最后阶段一点点自然渗透回归，清晰定格完整的【后场画面B】。禁止强塞进高密度快节奏剪辑中拖慢步调，或从第一帧就带着彩色浮现导致看不出化学显影过程。",
+  "generalPromptEn": "Build a darkroom photo-developing transition from [SCENE_A] into [SCENE_B] suited for measured, reflective pacing (preserving clip handles). Phase 1: transition [SCENE_A] into a completely blank white photographic print card. Phase 2: emerge subtle grayscale tones and contours slowly from pure white, building full monochrome density before hue arrives. Phase 3: bring true color back gradually last, settling crisply on [SCENE_B]. Avoid forcing it into rapid-fire edits where it drags momentum, or showing color right away instead of developing from blank white.",
+  "coreTraits": [
+    {
+      "label": "从白浮影",
+      "text": "严格从彻底空白的相纸白卡起步，先由浅入深浮现影调。"
+    },
+    {
+      "label": "色彩后至",
+      "text": "先立住黑白轮廓层次，最后再让真实色彩一点点渗透回归。"
+    },
+    {
+      "label": "慢镜适配",
+      "text": "契合回忆与舒缓叙事节奏，避免硬插进快节奏剪辑拖慢。"
+    },
+    {
+      "label": "留足余量",
+      "text": "衔接视频素材时前段尾与后段头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E086"
 }

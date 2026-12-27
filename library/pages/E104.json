@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E104",
   "whyItWorks": "画面裂成大小错落的杂志排版格并按节奏逐格翻换新内容，既避免了整屏同时切换的单调，又借不对称网格律动瞬间注入时尚刊物般的时髦编排感。",
+  "generalPromptZh": "在多元素或拼版构图的【前场画面A】与【后场画面B】之间制作不规则杂志分格错峰换图转场（前后视频留足余量）。阶段一：【前场画面A】完整停留；阶段二：画面划分为大小比例错落有致的杂志式排版网格（绝非千篇一律等大方格），各分格按清晰阅读次序一格接一格先后翻换为【后场画面B】对应局部；阶段三：末格换毕后网格细线消退，无缝合为完整【后场画面B】并停稳。禁止用于单一大型人脸或大主体居中画面导致被网格切碎难看，或所有格子同时齐换沦为廉价马赛克。",
+  "generalPromptEn": "Animate an editorial magazine-grid staggered transition between multi-element [SCENE_A] and [SCENE_B] (retaining clip handles). Phase 1: hold [SCENE_A] intact. Phase 2: divide the frame into an asymmetric magazine layout of varied-size cells (never uniform squares), flipping cells one by one in a crisp sequence to reveal [SCENE_B]. Phase 3: dissolve grid lines once the last cell updates to settle on the seamless [SCENE_B]. Avoid slicing a single large hero face or object awkwardly across seams, or swapping all cells simultaneously like a basic mosaic.",
+  "coreTraits": [
+    {
+      "label": "大小错落",
+      "text": "采用不对称杂志排版比例分格，拒绝呆板等大方格。"
+    },
+    {
+      "label": "逐格接力",
+      "text": "各格子按节奏一格格先后换图，绝不同时齐换变马赛克。"
+    },
+    {
+      "label": "忌切大主体",
+      "text": "单一居中大主体慎用防被割裂，换完后网格线自然隐去。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E104"
 }

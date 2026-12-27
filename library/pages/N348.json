@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N348",
   "whyItWorks": "接触、下压、经过、高点四类关键姿完整复现了人类行走的骨盆起伏与重心转移，支撑脚严格匹配地面刻度移动实现零打滑；只有脚底踩实了地面，观众大脑才会相信角色真的有物理重量。",
+  "generalPromptZh": "以闭合8帧步态周期完整演示【动画角色】的标准步行循环，前后双腿用深浅色清晰区分防止交叉混淆，底部配置与支撑脚完全同速后退的斜线地面刻度。阶段一：左右对称依次经过接触（脚跟着地）、下压（压低承重最低点）、经过（双腿交错）、高点（踮脚蹬起最高点）四对核心关键姿；阶段二：骨盆随步态自然起伏划出重量波浪线，支撑脚贴地向后移动的线速度与地面刻度滚动速度严密锁死一致，彻底杜绝滑步；阶段三：无缝首尾循环（切换潜行或昂首性格时须同步联动躯干倾角、膝弯度与步频）。禁止地面与脚速脱节打滑，或前后腿同色交叉难辨。",
+  "generalPromptEn": "Animate a seamless 8-frame closed walk cycle for [ANIMATED_CHARACTER] with dark/light tonal separation between near and far legs over a speed-locked scrolling ground track. Phase 1: hit all four mirrored key poses on both sides—Contact, Down (weight absorption low point), Passing, and High (push-off peak). Phase 2: trace a weighted pelvic wave while locking the planted foot's backward velocity strictly to the ground-line scroll speed for zero foot sliding. Phase 3: loop seamlessly end-to-end (adjusting torso lean, knee bend, and cadence together for personality variants). Avoid foot-ground speed mismatch causing moonwalking, or identical leg colors muddying crossovers.",
+  "coreTraits": [
+    {
+      "label": "四姿闭合",
+      "text": "完整呈现接触、下压、经过、高点四对左右镜像关键姿。"
+    },
+    {
+      "label": "贴地零滑",
+      "text": "支撑脚后移速度严格匹配地面刻度滚动速度，杜绝打滑。"
+    },
+    {
+      "label": "骨盆波浪",
+      "text": "骨盆高低起伏与脚掌蹬抬协同，真实传递身体重量感。"
+    },
+    {
+      "label": "深浅分腿",
+      "text": "前后双腿用深浅色明确区分，避免交叉经过瞬间混淆。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N348"
 }

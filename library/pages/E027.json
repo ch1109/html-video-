@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E027",
+  "generalPromptZh": "以【城市/街区建筑年份数据】驱动等距视角下的建筑逐年生长动效，早晚年代用清晰色阶区分，【缺失年份建筑】统一保留中性灰色底块。阶段一：底部时间指针启动，早期中心区域建筑率先从地面垂直挤出升起；阶段二：时间指针匀速推进，指针抵达哪一年，该年建成的建筑（或对应年份批次）才从地面向上长出，直观呈现空间扩张脉络；阶段三：外围最新建筑生长完成，时间指针定格在【终止年份】并停稳展示。禁止建筑从画外飞入、全部建筑同时弹出、用随机高度冒充数据或随意杜撰缺失年份。",
+  "generalPromptEn": "Drive an isometric urban-growth extrusion animation using [BUILDING_YEAR_DATASET], color-coding eras distinctly and keeping [UNKNOWN_YEAR_BUILDINGS] in neutral gray. Phase 1: start the timeline cursor as early core buildings extrude upward from ground level. Phase 2: advance the cursor continuously so each building—or year batch when dense—grows vertically from the ground only when the cursor reaches its completion year, revealing spatial expansion clearly. Phase 3: finish outer-ring construction and hold on [END_YEAR]. Avoid flying buildings in from off-screen, popping everything simultaneously, faking heights randomly, or guessing missing construction years.",
+  "coreTraits": [
+    {
+      "label": "年到才长",
+      "text": "时间指针与高度进度联动，建筑仅在对应建成年份起升。"
+    },
+    {
+      "label": "贴地挤出",
+      "text": "所有建筑从地面垂直生长，严禁画外飞入或全图同现。"
+    },
+    {
+      "label": "年代编码",
+      "text": "按建成年份分色呈现扩张脉络，缺失年份严格留灰。"
+    },
+    {
+      "label": "批次节流",
+      "text": "建筑数量庞大时按年份批次成组生长，避免逐栋杂乱。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

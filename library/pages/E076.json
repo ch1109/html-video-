@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E076",
   "whyItWorks": "把旧画面直接印在发光灯笼表面再随群灯升空，利用“物体承载记忆”的具象隐喻接管视线；远近大小错落的群灯形成空间纵深，让情绪在缓升中自然沉淀而非硬切中断。",
+  "generalPromptZh": "在夜景或暗调氛围的【前场画面A】与【后场画面B】之间制作孔明灯升空转场（总转场时长不少于2秒，前后视频留足余量）。阶段一：【前场画面A】清晰停留；阶段二：【前场画面A】真实印附在灯面上并折叠收拢为一盏由内发亮的暖色孔明灯，周围伴随远近大小错落的群灯一同缓缓升入夜空，让观众清楚看清画面化灯的全过程；阶段三：升空镜头自然衔接并定格于【后场画面B】。禁止将此转场接在明亮白天画面导致灯火不亮、总时长压短至不足两秒或旧画面只是淡出而未真实印在灯笼上。",
+  "generalPromptEn": "Animate a sky-lantern ascent transition between night or dark-toned [SCENE_A] and [SCENE_B] (allowing at least 2 seconds for the transition plus clip handles). Phase 1: hold [SCENE_A] clearly. Phase 2: fold and wrap [SCENE_A] genuinely onto the glowing surface of a warm sky lantern, rising gently alongside depth-varied background lanterns so viewers clearly register the frame becoming a lantern. Phase 3: resolve smoothly into [SCENE_B]. Avoid pairing with bright daytime shots where lanterns lose glow, rushing below 2 seconds, or fading out the old frame instead of mapping it onto the lantern.",
+  "coreTraits": [
+    {
+      "label": "实印灯面",
+      "text": "前场画面真实映射在发亮灯笼表面收拢，绝非假淡出。"
+    },
+    {
+      "label": "群灯错落",
+      "text": "周边配以远近大小有别的升空灯群，建立夜空纵深感。"
+    },
+    {
+      "label": "暗夜适配",
+      "text": "仅适配夜景或暗调语境，避免接在白天画面上灯火失色。"
+    },
+    {
+      "label": "两秒以上",
+      "text": "转场时长不少于两秒，留足时间看清画面收成灯笼的过程。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B2/E076"
 }

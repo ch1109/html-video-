@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E079",
   "whyItWorks": "画面绕中央书脊翻起并带出受光渐变，把视频瞬间锚定为“正在阅读的故事书”，观众大脑会自动把前后两镜归类为同一篇章的上下两页，叙事连贯度极高。",
+  "generalPromptZh": "在横版且核心主体不跨中线的【前场画面A】与【后场画面B】之间制作对开翻书转场（单次翻页点到为止，前后视频留足余量）。阶段一：【前场画面A】平整停留，正中确立清晰书脊折线；阶段二：画面右半边像实体书页般绕正中书脊向上翻起并向左落下，翻页弯曲面与书脊沟槽随角度呈现真实明暗阴影，同时露出右侧与完整铺开的【后场画面B】；阶段三：书页落稳后【后场画面B】平整清晰停留。禁止在竖版居中主体画面使用导致主体被拦腰切半，或连续机械翻页多次显得拖沓。",
+  "generalPromptEn": "Animate a center-spine book-turn transition between landscape [SCENE_A] and [SCENE_B] whose subjects do not straddle the centerline (used once cleanly, with clip handles). Phase 1: hold [SCENE_A] flat with a clear central spine crease. Phase 2: lift the right half like a real book page, arcing over the center spine to land on the left with realistic page-bend and gutter shading as [SCENE_B] opens beneath. Phase 3: settle flat on [SCENE_B]. Avoid applying to vertical frames where a central subject gets sliced in half, or repeating multiple flips back-to-back.",
+  "coreTraits": [
+    {
+      "label": "中脊翻落",
+      "text": "书脊严格居于画面正中，右半页沿书脊弧线翻起落下。"
+    },
+    {
+      "label": "翻页明暗",
+      "text": "页身拱起与书脊槽随角度叠加真实明暗过渡，增强纸感。"
+    },
+    {
+      "label": "忌切主体",
+      "text": "避免用于竖版或主体跨中线的构图，防止人物被拦腰劈半。"
+    },
+    {
+      "label": "单翻克制",
+      "text": "一次利落翻过即可，切忌连续乱翻，视频前后留足余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E079"
 }

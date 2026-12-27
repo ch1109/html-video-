@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E100",
   "whyItWorks": "两三种高对比纯色圆环紧跟节拍从中心接连爆开，最后一枚色环化作洞口敞开新画面，强向心几何节奏瞬间清空旧视觉残影，极适合轻快现代的 MG 动画衔接。",
+  "generalPromptZh": "在扁平图形、快节奏或色彩明快的【前场画面A】与【后场画面B】之间制作同心色环接力扩幕转场（仅选用与前后画面和谐呼应的2至3种【品牌/主题纯色】，前后留余量）。阶段一：【前场画面A】短暂停稳；阶段二：三个纯色正圆自画面中心紧跟彼此接连加速向外炸开铺满四角，色环间隔紧凑利落；阶段三：最后一个同心圆洞同步扩满画框，直接露出干净完整的【后场画面B】并停稳。禁止生硬贴在写实纪录或胶片画面上显得像塑料贴纸，或堆砌过多与前后画面毫不相干的杂乱配色。",
+  "generalPromptEn": "Create a concentric color-ring burst transition between graphic, upbeat [SCENE_A] and [SCENE_B] using just 2 to 3 harmonized [THEME_COLORS] (retaining clip handles). Phase 1: hold [SCENE_A] briefly. Phase 2: expand three solid circles rapidly in tight succession outward from screen center until each clears the corners. Phase 3: follow immediately with the final circular cutout revealing the crisp, full [SCENE_B] at rest. Avoid slapping flat rings onto grounded realistic footage like stickers, or picking clashing colors unrelated to either scene.",
+  "coreTraits": [
+    {
+      "label": "二三纯色",
+      "text": "严格选用两三种呼应前后画面的纯色，拒绝花哨杂色。"
+    },
+    {
+      "label": "紧跟炸开",
+      "text": "三个同心圆自画心紧凑接力扩满，末洞直接带出新画面。"
+    },
+    {
+      "label": "平面契合",
+      "text": "适合明快平面、科普与品牌包装，写实纪实画面慎用。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接视频素材时前段尾与后段头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E100"
 }

@@ -1,0 +1,20 @@
+{
+  "id": "N1020",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "双语专名自然嵌入",
+      "alt": "中英自然混读中文专业旁白干声（Kore，流畅嵌入 Loudness Meter / LUFS / True Peak Limiter / AAC），施加 90 Hz 高通与 2.6 kHz +1.6 dB 清晰度微调，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D53/W1254/audio",
+      "file": "audio-f84f3f27.m4a",
+      "type": "audio",
+      "seconds": 14.39,
+      "sha": "ced73323ea4e6537dc16ad23be6a22f8171545dc5b317602768ce707e83583cc",
+      "at": "2026-12-27T22:01:42",
+      "lufs": -16.1
+    }
+  ]
+}

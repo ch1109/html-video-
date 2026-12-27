@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "N239",
+  "generalPromptZh": "将完全同机位、地平线与主参照物坐标分毫不差的【旧状态画面A】与【新状态画面B】置于可拖动竖向分界线两侧，把最核心的变化区置于滑块来回扫过的中央区间。阶段一：白色竖线与中央双向箭头圆钮静停正中，左侧固定裁切显示“从前”旧态、右侧固定裁切显示“现在”新态；阶段二：光标紧扣圆钮，竖线、圆钮与光标连成一体同步先向左拖、再向右拖完整扫过关键变化区，变化随分界线当场实时显露；阶段三：平滑拖回画面正中并静止停留供左右对照。禁止两版背景结构错位、光标与滑块脱节延迟或核心变化躲在滑块扫不到的边角。",
+  "generalPromptEn": "Build an interactive before-and-after split slider pairing camera-locked [BEFORE_SCENE] on the left and [AFTER_SCENE] on the right with pixel-matched horizons and landmarks, placing key changes inside the central sweep zone. Phase 1: hold the white divider line and centered double-arrow handle steady at midpoint. Phase 2: lock cursor, handle, and divider together as one unit, dragging smoothly left and then right across the core change zone to wipe transformations live in place. Phase 3: return smoothly to center and hold for balanced comparison. Avoid misaligned horizons, cursor lag detached from the divider, or hiding key changes near unreached edges.",
+  "coreTraits": [
+    {
+      "label": "同位无缝",
+      "text": "前后两版共享完全一致的机位、地平线与主参照物坐标。"
+    },
+    {
+      "label": "三位一体",
+      "text": "白色竖线、双向箭头圆钮与光标严密绑定同步移动无延迟。"
+    },
+    {
+      "label": "左右定裁",
+      "text": "中线左侧恒显旧态、右侧恒显新态，来回扫过关键变化区。"
+    },
+    {
+      "label": "居中收尾",
+      "text": "演示扫查完毕后平滑拖回正中停稳，方便观众左右端详。"
+    }
+  ],
   "interactive": {
     "kind": "compare-wipe",
     "title": "拉一下看从前和现在：竖线卷帘",
@@ -49,5 +69,7 @@
         "locked": true
       }
     ]
-  }
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:01:58"
 }

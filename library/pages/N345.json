@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N345",
   "whyItWorks": "分层肢体按严格前后遮挡挂接在父子骨骼链上，配合两段式 IK 解算让脚底稳贴地面、膝肘自动弯折；既展示出骨骼驱动的高效联动逻辑，又避免了纸片人常见的悬空打滑穿帮。",
+  "generalPromptZh": "以分层剪纸肢体的【绑定角色】演示父子骨骼链与两段式IK反向动力学驱动原理，支持开关骨骼叠加层对照成片观感。阶段一：按严格Z轴遮挡层级（后臂后腿→躯干头部→前腿前臂）装配角色，内部叠加清晰骨盆至四肢的父子层级连杆；阶段二：拖动骨盆下蹲并配合带缓动的自然节奏，脊柱与头部自动继承位移，同时脚底稳贴地面、膝盖由两段式IK自动算出合理弯折角；阶段三：拖动末端手腕控制点伸向目标，手肘随IK解析解算联动弯折，避免无缓冲关键帧导致的机械臂僵硬感（大角度转身需配合多套贴图或蒙皮）。禁止肢体Z轴穿插错乱、脚底滑步浮空或生硬无缓冲运动。",
+  "generalPromptEn": "Demonstrate 2D skeletal rigging and two-bone IK on a layered cutout [RIGGED_CHARACTER] with toggleable bone overlays for structural comparison. Phase 1: stack limbs in strict z-order (rear arm/leg, torso/head, front leg/arm) linked to a parent-child bone hierarchy rooted at the pelvis. Phase 2: lower the pelvis with smooth easing so spine and head inherit motion naturally while feet stay planted and knees bend via analytical two-bone IK. Phase 3: move the wrist IK effector smoothly toward a target so the elbow flexes organically, avoiding robotic linear keyframes (noting large turns need swap art or mesh skinning). Avoid z-order clipping, sliding feet, or stiff un-eased motion.",
+  "coreTraits": [
+    {
+      "label": "严格Z序",
+      "text": "分层肢体按后肢、躯干头、前肢前后遮挡，杜绝穿插错乱。"
+    },
+    {
+      "label": "父子继承",
+      "text": "骨盆位移自然带动脊柱与头部联动，告别逐帧重绘整人。"
+    },
+    {
+      "label": "两段IK解算",
+      "text": "拖动末端目标点自动解算手肘与膝盖弯角，脚底稳贴地面。"
+    },
+    {
+      "label": "缓动防僵",
+      "text": "关键帧加缓冲防机械臂感，支持开关骨骼层直观拆解原理。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N345"
 }

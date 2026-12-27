@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E068",
   "whyItWorks": "虚化暗柱随横移自然划过镜头前方，完整复刻了人走过街角被遮挡再豁然开朗的日常经验，用物理遮挡替代生硬切镜，观众几乎察觉不到剪辑痕迹。",
+  "generalPromptZh": "在光线方向一致的【前场画面A】与【后场画面B】之间制作前景立柱遮挡横移转场（前后视频需留足转场余量）。阶段一：【前场画面A】按恒定横移速度平稳运动；阶段二：一根足够宽大、暗调且深度虚化的前景立柱紧贴镜头前快速横擦而过，柱宽必须完全覆盖接缝并短暂挡住画面中段，同时柱后场景以完全相同的横移方向与速度自然切换为【后场画面B】；阶段三：立柱彻底离开画框，【后场画面B】延续同速平稳过渡并停稳。禁止前后两场光线方向打架、柱子过细露接缝或两场横移速度不一致。",
+  "generalPromptEn": "Create a foreground pillar wipe transition between lighting-matched [SCENE_A] and [SCENE_B] (with video handles). Phase 1: pan steadily across [SCENE_A] at a constant horizontal speed. Phase 2: sweep a wide, dark, heavily defocused foreground pillar closely across the lens—broad enough to conceal the seam completely—while swapping behind it to [SCENE_B] moving in the exact same direction and velocity. Phase 3: clear the pillar off-frame and settle smoothly on [SCENE_B]. Avoid conflicting light directions between scenes, thin pillars that reveal the seam, or mismatched pan speeds.",
+  "coreTraits": [
+    {
+      "label": "暗虚够宽",
+      "text": "前景立柱足够暗、虚且宽大，彻底盖住两场画面接缝。"
+    },
+    {
+      "label": "同速横移",
+      "text": "柱前与柱后两段画面保持完全一致的横移方向与速度。"
+    },
+    {
+      "label": "光向统一",
+      "text": "前后两场主光方向须匹配，避免一擦过去就暴露拼贴感。"
+    },
+    {
+      "label": "平滑出画",
+      "text": "立柱擦离画框后新画面延续自然节奏，剪辑须留余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E068"
 }

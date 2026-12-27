@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E013",
+  "generalPromptZh": "对高分辨率【底图/界面截图】中的【细节目标区】执行局部放大镜注释。阶段一：指针在0.8秒内缓入缓出移动并停稳在【细节目标区】；阶段二：目标区域先恢复高亮色彩，其余区域同步变淡但不消失；阶段三：从原位置拉出细引线，在旁边不遮挡关键操作的空位用0.4秒（带轻微过冲）弹出1.6倍以上放大的清晰细节卡；阶段四：停住供读清细节，随后放大卡沿原路收回。禁止指针移动途中提前弹窗、放大图来源不符、放大后模糊或源位置与放大卡缺少连线。",
+  "generalPromptEn": "Create a local magnifier callout for [DETAIL_TARGET] inside a high-resolution [BASE_SCREENSHOT]. Phase 1: move the pointer smoothly over 0.8s (ease-in-out) until it settles on [DETAIL_TARGET]. Phase 2: restore full color to the target area while dimming—but not hiding—the rest of the frame. Phase 3: draw a thin connector from the source spot and pop out a >=1.6x magnified detail card in an unobstructed nearby zone over 0.4s with slight overshoot. Phase 4: hold for reading, then retract along the same path. Avoid popping the card while the pointer is still moving, mismatching source content, magnifying low-res blurry crops, or omitting the leader line.",
+  "coreTraits": [
+    {
+      "label": "先定后放",
+      "text": "指针0.8秒停稳且目标复色后，才用0.4秒微过冲弹出放大卡。"
+    },
+    {
+      "label": "引线溯源",
+      "text": "原位置与1.6倍以上放大卡以细线相连，背景降亮不消失。"
+    },
+    {
+      "label": "避让操作",
+      "text": "放大卡停靠在旁侧空位，不遮挡源区域与核心交互控件。"
+    },
+    {
+      "label": "清度校验",
+      "text": "确保源截图具备1.6倍以上放大清晰度，看完沿原路收回。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

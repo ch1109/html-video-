@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "E015",
+  "generalPromptZh": "为纵向或横向排列的【导航图标组】（建议不超过9项）与关联【主内容区】制作邻项让位联动动效。随着当前选中索引按正弦缓动依次移动，焦点图标向外侧横移约7%画宽、尺寸由约8%画高放大至约15%画高并高亮【强调色】；两侧邻项按距焦点的远近递减缩放与偏移，自动让出清晰间隙；右侧【主内容区】的色彩与信息随当前选中项同步离散切换。禁止所有图标同步变大、放大图标遮挡主内容、选后不复原或仅有变色而无空间主次。",
+  "generalPromptEn": "Animate a neighbor-yield navigation bar of [NAV_ICONS] (up to 9 items) linked to [MAIN_CONTENT_AREA]. As the active index advances with sinusoidal easing, push the focused icon outward by roughly 7% frame width, grow its size from ~8% to ~15% frame height, and highlight it in [ACCENT_COLOR]. Scale and displace neighboring icons smoothly in inverse proportion to their distance so clear gaps stay open, while switching [MAIN_CONTENT_AREA]'s color and content discretely to match the active item. Avoid enlarging all icons together, letting the active icon overlap content, failing to reset after selection, or relying on color change alone.",
+  "coreTraits": [
+    {
+      "label": "焦点外鼓",
+      "text": "选中图标外移约7%画宽并增至约15%画高，建立明确主次。"
+    },
+    {
+      "label": "按距让位",
+      "text": "邻项依距焦点远近递减偏移与缩放，始终留出清晰间隙。"
+    },
+    {
+      "label": "内容联动",
+      "text": "主内容区随焦点索引离散切换色值与信息，对应关系明确。"
+    },
+    {
+      "label": "数量上限",
+      "text": "图标超过九项时改用分组或文字标签，不靠放大硬撑。"
+    }
+  ],
   "interactive": {
     "kind": "hover-focus",
     "title": "邻项让位：焦点放大推开四周",
@@ -44,5 +64,7 @@
         "disabled": true
       }
     ]
-  }
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
 }

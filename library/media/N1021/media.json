@@ -1,0 +1,20 @@
+{
+  "id": "N1021",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "回应附和叠声",
+      "alt": "双人自然中文播客对谈干声（主讲 Kore + 听众短回应 Zephyr 于句间气口轻声附和），施加 85 Hz 高通、5% 室内短混响与轻微空气底声，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1255/audio",
+      "file": "audio-36f1f21c.m4a",
+      "type": "audio",
+      "seconds": 16.69,
+      "sha": "1994037b7d8a2308910ce9c25f633426e09bf73d7446e67f245e27e82090e1ca",
+      "at": "2026-12-27T22:01:42",
+      "lufs": -15.9
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "N999",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "材质摩擦细响",
+      "alt": "6.0 秒离线合成三组近场材质拟音：带速度调制的笔尖划纸（1.6–7.2 kHz）、纸张翻页与微脆折痕脉冲、织物柔擦（450–3600 Hz），180 Hz 高通收净，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D50/W1232/audio",
+      "file": "audio-f49f6969.m4a",
+      "type": "audio",
+      "seconds": 6.0,
+      "sha": "d5c1840b8eed99faff1225d1cafc3bc73eb5c0a80baeece29af92b28b2e5bb3f",
+      "at": "2026-12-27T22:01:27",
+      "lufs": -14.8
+    }
+  ]
+}

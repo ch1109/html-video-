@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E028",
+  "generalPromptZh": "在共享同一消失点与地平线的多段【连续空间场景】间制作门框穿越接景转场，前景【门框/洞口】位于推进方向中央。阶段一：先在前一空间静止停留，看清门洞与室内主体；阶段二：镜头用1.25秒缓入缓出正向推进，直至门框四条边同步擦过画面四边退出画框，同时后方【下一空间场景】自然接续为全屏画面；阶段三：穿过后在新空间同一构图位停稳供阅读，再按相同节奏依次推进后续空间。禁止门洞尚远即提前切场、前后场景地平线不一致、仅靠单图硬放大或刚穿过便立刻继续推镜。",
+  "generalPromptEn": "Build a doorway-match spatial transition across [SEQUENTIAL_ROOMS] sharing one vanishing point and horizon, with each foreground [DOORWAY_FRAME] centered on the travel axis. Phase 1: hold inside the current room so both the doorway and focal subject read clearly. Phase 2: push forward smoothly over 1.25s (ease-in-out) until all four edges of [DOORWAY_FRAME] sweep cleanly past the screen borders, seamlessly handing off to [NEXT_ROOM] at matching perspective. Phase 3: pause stably in the new room before repeating for subsequent spaces. Avoid cutting while the doorway is still distant, mismatching horizons, zooming a single flat image, or pushing again without a viewing hold.",
+  "coreTraits": [
+    {
+      "label": "透视同轴",
+      "text": "前后场景共享消失点与地平线，门洞置于推进方向正中。"
+    },
+    {
+      "label": "擦边换场",
+      "text": "1.25秒缓动推进，待门框四边擦出画框瞬间完成接景。"
+    },
+    {
+      "label": "穿后停稳",
+      "text": "每进入新空间均须在同一构图位停留阅读，拒绝连推不停。"
+    },
+    {
+      "label": "真实多层",
+      "text": "需至少两场同透视空间素材，避免仅用单图硬放大冒充。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

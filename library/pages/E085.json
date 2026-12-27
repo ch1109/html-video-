@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E085",
   "whyItWorks": "先在白纸上勾出轮廓线与排线、再逐步晕染上色变为实拍，顺应人类“先看清结构再填满细节”的绘画认知顺序，让新场景自带从无到有的诞生仪式感。",
+  "generalPromptZh": "在结构线条清晰、非极暗的【前场画面A】与【后场画面B】之间制作素描线稿上色成像转场（视频剪辑前后各留余量）。阶段一：【前场画面A】退为干净素描白纸；阶段二：先以铅笔线条在白纸上快速勾勒出【后场画面B】的主要轮廓并补入局部明暗排线，刻意留出一段清晰的纯黑白线稿停留拍；阶段三：在完整线稿基础上由淡至浓逐步填色还原光影，最终变为真实清晰的【后场画面B】并停稳。禁止对过暗提取不出线条的画面硬用导致糊成一片灰，或跳过纯线稿停留拍沦为普通淡入。",
+  "generalPromptEn": "Create a sketch-to-reality reveal transition from [SCENE_A] into well-defined, non-dark [SCENE_B] (with clip handles). Phase 1: clear [SCENE_A] onto crisp white drawing paper. Phase 2: sketch the primary contours and directional hatching of [SCENE_B] in pencil lines first, holding briefly on a distinct pure monochrome line-art stage. Phase 3: wash color and full tonal shading gradually over the finished sketch until it becomes the crisp, real [SCENE_B]. Avoid dark scenes that yield muddy gray instead of clean outlines, or skipping the line-art hold so it looks like a plain fade.",
+  "coreTraits": [
+    {
+      "label": "先线后色",
+      "text": "严格先在白纸上勾轮廓打排线，再逐步上色还原真实画面。"
+    },
+    {
+      "label": "线稿留拍",
+      "text": "中段刻意保留纯黑白线稿停留拍，绝不跳过沦为普通淡化。"
+    },
+    {
+      "label": "忌用极暗",
+      "text": "新画面需有清晰边缘供提线，过暗素材容易只剩一片灰。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E085"
 }

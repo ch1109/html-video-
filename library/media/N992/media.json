@@ -1,0 +1,20 @@
+{
+  "id": "N992",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "轻喜剧拨弦点奏",
+      "alt": "离线合成：高阻尼短促 Karplus-Strong 拨弦叠加木琴瞬态泛音，高低音大跨度跳进，7.3–8.0s 刻意留白接俏皮落版顿音，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D48/W1228/audio",
+      "file": "audio-2f8868d7.m4a",
+      "type": "audio",
+      "seconds": 12.0,
+      "sha": "a224666efe303e31401a4868ec01365941d1025a561dfd2d5aa9e262f8c5eec3",
+      "at": "2026-12-27T22:01:22",
+      "lufs": -15.9
+    }
+  ]
+}

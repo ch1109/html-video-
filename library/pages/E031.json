@@ -1,29 +1,49 @@
 {
- "v": 1,
- "id": "E031",
- "gradeNotes": {
-  "summary": "同一中性棋盘与黑圆在 t=1.9 秒仅切换柱镜着色器开关，展示光带扫过前后的竖向条状折射、高光细线与轻微色散。",
-  "checks": [
-   {
-    "zone": "highlight",
-    "label": "亮白棋盘与光带",
-    "before": "灰白方格平直均匀，无竖向亮度变化。",
-    "after": "光带位置形成柔和竖向提亮，每条玻璃左侧出现一线亮边。"
-   },
-   {
-    "zone": "shadow",
-    "label": "中央黑圆本体",
-    "before": "纯黑实心圆边缘平滑连续。",
-    "after": "圆周中段按 26 条柱面分成阶梯状错位，条内略带柱面明暗渐变。"
-   },
-   {
-    "zone": "accent",
-    "label": "折射边缘色散",
-    "before": "黑白交界利落无彩色镶边。",
-    "after": "黑圆切边与竖条边界出现细窄红青色散镶边。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T08:36:45"
+  "v": 1,
+  "id": "E031",
+  "generalPromptZh": "在【背景图像】上方叠加竖向柱面长虹玻璃纹理折射层，而前景【标题文字】独立置于顶层、绝不参与折射（需WebGL或预渲染支持）。阶段一：整张【背景图像】被竖条玻璃按柱面规律分段向左右反向偏移（最大位移严格控制在画宽3%以内），静止停留片刻；阶段二：一道纵向光带在2.9秒内两端稍慢地自左向右扫过画面，光带经过处身后约10%画宽内折射偏移平滑归零；阶段三：整张【背景图像】恢复完全平整清晰并静止展示。禁止单条位移超过画宽3%或将前景文字放进折射层导致难以阅读。",
+  "generalPromptEn": "Apply a vertical fluted-glass refraction pass over [BACKGROUND_IMAGE] while keeping foreground [TITLE_TEXT] completely outside the distortion layer (using WebGL or pre-rendered video). Phase 1: hold [BACKGROUND_IMAGE] fractured into vertical ribbed strips with bidirectional cylindrical sampling capped at 3% frame width. Phase 2: sweep a vertical band of light from left to right over 2.9s (eased at both ends), smoothly zeroing refraction displacement across a ~10% frame-width trailing transition behind the light. Phase 3: hold the fully flat, sharp original image. Avoid exceeding 3% width displacement or refracting foreground typography.",
+  "coreTraits": [
+    {
+      "label": "分段折射",
+      "text": "按竖条柱面规律左右反向取样，最大偏移严控在画宽3%内。"
+    },
+    {
+      "label": "光扫归零",
+      "text": "2.9秒光带自左向右扫过，身后约10%画宽内错位完全归零。"
+    },
+    {
+      "label": "字不折射",
+      "text": "前景文字独立置于顶层，确保全程锐利可读不发生畸变。"
+    },
+    {
+      "label": "渲染兜底",
+      "text": "实时环境需WebGL支持，无支持时改用预渲染高清视频。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "同一中性棋盘与黑圆在 t=1.9 秒仅切换柱镜着色器开关，展示光带扫过前后的竖向条状折射、高光细线与轻微色散。",
+    "checks": [
+      {
+        "zone": "highlight",
+        "label": "亮白棋盘与光带",
+        "before": "灰白方格平直均匀，无竖向亮度变化。",
+        "after": "光带位置形成柔和竖向提亮，每条玻璃左侧出现一线亮边。"
+      },
+      {
+        "zone": "shadow",
+        "label": "中央黑圆本体",
+        "before": "纯黑实心圆边缘平滑连续。",
+        "after": "圆周中段按 26 条柱面分成阶梯状错位，条内略带柱面明暗渐变。"
+      },
+      {
+        "zone": "accent",
+        "label": "折射边缘色散",
+        "before": "黑白交界利落无彩色镶边。",
+        "after": "黑圆切边与竖条边界出现细窄红青色散镶边。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T22:01:54"
 }

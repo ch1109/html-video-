@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E004",
+  "generalPromptZh": "以粗体大字【主体字】的封闭或半封闭空心字腔作镂空遮罩，底板为【底板色】，镂空内播放独立运动的【目标场景】影像（分辨率不低于成片）。阶段一：先静止停留占总时长约30%的时间，让观众读清大字并看到字腔内动态影像；阶段二：将缩放锚点精准定在空心字腔中央，在1.5秒内持续加速放大字形遮罩，直至所有笔画完全退出画外，同时【目标场景】保持原比例与独立运动、不随遮罩缩放；阶段三：新场景全屏清晰停留。禁止使用细体字、锚点落在实心笔画上、影像同步放大变糊或出画残留底板边角。",
+  "generalPromptEn": "Use the hollow counter of a heavy bold [HERO_CHARACTER] on a [MATTE_COLOR] plate as a cutout mask revealing independently moving [TARGET_SCENE] footage (at native output resolution or higher). Phase 1: hold the letterform for roughly 30% of total duration so viewers read the character while seeing motion inside. Phase 2: anchor the scale origin precisely inside the hollow counter and accelerate mask scale over 1.5s until every stroke exits the frame, keeping [TARGET_SCENE] unscaled and moving independently. Phase 3: hold the full-screen scene cleanly with zero leftover matte edges. Avoid thin fonts, centering on solid strokes, scaling the footage with the mask, or zooming before viewers can read the character.",
+  "coreTraits": [
+    {
+      "label": "字腔定锚",
+      "text": "放大中心严格落在粗体空心区域，避免先被实心笔画遮挡。"
+    },
+    {
+      "label": "先读后冲",
+      "text": "先留足静止读字时间，再以1.5秒持续加速放大至笔画全出画。"
+    },
+    {
+      "label": "影像独立",
+      "text": "镂空内影像保持原生比例与独立运动，不随遮罩放大变糊。"
+    },
+    {
+      "label": "彻底退场",
+      "text": "穿越结束后底板完全离开画框，无残留边缘或黑角。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E007",
+  "generalPromptZh": "基于连续时间序列【素材胶片条】（需高分辨率原帧），执行定帧抽片聚焦动效。阶段一：胶片条在1.4秒内先快后慢滑行并稳稳停在【关键动作帧】；阶段二：亮色选中框标出【关键动作帧】，该帧从原序列坐标处用0.5秒缓入缓出放大移至画面中央焦点区，原位保留空缺且周围暗化降级，左右紧邻的前一帧与后一帧保持可见以维持时间上下文；阶段三：中央大图与前后邻帧共同静止至少0.45秒供看清动作细节；阶段四：大图沿原路径缩回原位。禁止弹出无关图片、颠倒前后顺序或原位不留空缺。",
+  "generalPromptEn": "Create a pulled key-frame focus animation from a continuous [FILMSTRIP_SEQUENCE] of high-resolution frames. Phase 1: glide the strip with deceleration over 1.4s and stop cleanly on [KEY_ACTION_FRAME]. Phase 2: highlight [KEY_ACTION_FRAME] with a frame border, then scale and move it from its exact slot to the center focal area over 0.5s (ease-in-out), leaving an empty slot behind while dimming surroundings and keeping the immediately preceding and following frames visible for context. Phase 3: hold all three frames for at least 0.45s so the action reads clearly. Phase 4: return the enlarged frame along the same path to its original slot. Avoid inserting unrelated stills, reversing frame order, or hiding the source gap.",
+  "coreTraits": [
+    {
+      "label": "滑停定格",
+      "text": "胶片序列1.4秒先快后慢滑停，先建立连续时间顺序。"
+    },
+    {
+      "label": "原位抽出",
+      "text": "选中帧从原坐标0.5秒放大归中，原槽位留空保证来源可溯。"
+    },
+    {
+      "label": "邻帧留白",
+      "text": "保留前后相邻两格作上下文对照，中央帧至少停0.45秒。"
+    },
+    {
+      "label": "原路回位",
+      "text": "展示结束后沿原路径缩回原位，严禁插入无关素材或倒序。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

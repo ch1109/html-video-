@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E023",
+  "generalPromptZh": "基于真实观测序列【历史数据】与模型输出【预测区间数据】，制作观测与预测分段揭示动效。阶段一：历史实线在1秒内缓入缓出沿路径裁切画至【分界时间点】；阶段二：标出清晰的垂直分界线与【分界时间点】文字；阶段三：从分界点起，以虚线绘制预测中线并在1.2秒内缓入缓出向右张开多层半透明【预测区间色】置信扇形，越远越宽，边界严格取自模型结果；阶段四：末端显现上下界数值并注明区间所代表的概率定义，停稳供解读。禁止无模型数据手画扇形、预测用实线、只给乐观单线或省略区间概率说明。",
+  "generalPromptEn": "Create a segmented observation-and-forecast fan chart from [HISTORICAL_SERIES] and real model-generated [FORECAST_INTERVALS]. Phase 1: draw the solid historical line along its path over 1.0s (ease-in-out) up to [CUTOFF_DATE]. Phase 2: reveal the vertical divider and [CUTOFF_DATE] label. Phase 3: starting at the divider, extend a dashed central forecast and widen layered semi-transparent [INTERVAL_COLOR] confidence bands rightward over 1.2s (ease-in-out), strictly bound to model outputs. Phase 4: display upper and lower bound labels with the exact probability definition and hold. Avoid fabricating fans without interval data, styling forecasts as solid lines, showing only best-case paths, or omitting interval definitions.",
+  "coreTraits": [
+    {
+      "label": "实虚分界",
+      "text": "历史用实线1秒画至分界点，预测用虚线配多层扇形区分。"
+    },
+    {
+      "label": "真实区间",
+      "text": "1.2秒向右张开的上下界须来自模型输出，无数据禁画扇形。"
+    },
+    {
+      "label": "概率明示",
+      "text": "清楚写明分界日期、上下界数值及阴影区间对应的概率含义。"
+    },
+    {
+      "label": "双向呈现",
+      "text": "同时呈现上下边界随时间加宽的不确定性，不偏展示单侧。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N352",
   "whyItWorks": "左下角三级信息条与右上角呼吸红点角标复用了观众早已内化的新闻直播视觉密码，仅在时空切换时按锚条、底板、文字的顺序利落进退，既快速锚定现场坐标，又凭跳动时间码注入纪实紧迫感。",
+  "generalPromptZh": "在时空切换镜头中制作新闻纪录片风格的左下角【地点与实时时间码条】及右上角呼吸红点状态角标（内置可开关90%/95%安全区虚线，适配16:9、9:16与1:1画幅，遇底部新闻滚动条时整体上移避让）。信息严格分三级：主地点（限12字内）、副说明（限22字内）与实时推进时钟。阶段一：入场严格按广播专业三步节奏——左侧【强调色】竖直锚条率先立起、半透明深色底板横向滑出、三级文字分层淡升就位，右上角呼吸红点安静闪烁强化纪实感；阶段二：稳态停留足够扫读一眼坐标与时间；阶段三：片尾按逆序利落收回画外，绝不长时间挂屏抢戏或遮挡主字幕。禁止超长塞字、三层信息同字号无主次或生硬闪现。",
+  "generalPromptEn": "Create a broadcast-documentary lower-left [LOCATION_TIME_BAR] paired with a subtle breathing-dot status badge in the upper right (supporting toggleable 90%/95% safe-area guides across 16:9, 9:16, and 1:1, and shifting upward if a bottom ticker exists). Organize three strict tiers: primary location (<=12 chars), secondary context (<=22 chars), and live ticking timecode. Phase 1: enter in classic broadcast cadence—[ACCENT_COLOR] vertical anchor bar first, dark translucent plate slide-out second, tiered text fade-up third—while the corner dot pulses gently. Phase 2: hold briefly for instant spatial orientation. Phase 3: retract cleanly in reverse before the cut so it never crowds subtitles. Avoid wordy lines, flat unranked text, or abrupt pop-ins.",
+  "coreTraits": [
+    {
+      "label": "三级层级",
+      "text": "清晰区分主地点（12字内）、副说明（22字内）与实时时钟。"
+    },
+    {
+      "label": "广播三序",
+      "text": "锚条先立、底板滑出、文字淡升，时空交代完毕逆序利落收回。"
+    },
+    {
+      "label": "现场呼吸",
+      "text": "实时推进时间码配右上角呼吸红点，夯实正在发生的纪实感。"
+    },
+    {
+      "label": "安全避让",
+      "text": "内置90%/95%安全区参照适配多画幅，遇底滚动条自动上移。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N352"
 }

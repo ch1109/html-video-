@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E045",
+  "generalPromptZh": "构建条件分支路径的【分岔导流器】动效，将不同类别的【分类小球/数据对象】按预设规则准确送入对应的【目标分类槽】（例外情况亦须配置兜底去处）。阶段一：单颗对象从顶部入口沿轨道落入（每次仅允许一颗经过岔口）；阶段二：在对象抵达岔口前约0.2秒，中央导流挡板依据该对象类别提前旋转到位；阶段三：对象沿已就位的对应支路平滑滑行（绝不跳帧或穿模），落入匹配的【目标分类槽】并轻弹一次；阶段四：短暂停留确认归属后淡出，同时下一颗对象进入入口。禁止球穿挡板、球过后再转板、类别落错槽或多颗挤堵岔口。",
+  "generalPromptEn": "Visualize conditional routing through a [BRANCH_GATE] sorting typed [DATA_TOKENS] into matching [TARGET_BINS] (including an explicit fallback bin for exceptions). Phase 1: drop one token at a time from the top entry so only a single item crosses the junction. Phase 2: ~0.2s before arrival, rotate the central diverter gate into position based on the incoming token's class. Phase 3: guide the token smoothly along its designated track without jumping or clipping, landing in the matching [TARGET_BIN] with one small bounce. Phase 4: hold briefly to confirm, fade out, and feed the next token. Avoid clipping through the gate, late switching, misrouted tokens, or crowding the fork.",
+  "coreTraits": [
+    {
+      "label": "提前0.2秒",
+      "text": "挡板按来球类别提前约0.2秒转到位，严禁球过再转。"
+    },
+    {
+      "label": "单颗过岔",
+      "text": "每次只放行一颗对象通过岔口，杜绝多球拥挤穿模。"
+    },
+    {
+      "label": "严密对号",
+      "text": "对象沿预设路径平滑滑入对应终点槽并轻弹确认。"
+    },
+    {
+      "label": "规则兜底",
+      "text": "分类规则事先写明，真实系统例外项须安排专门出口。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

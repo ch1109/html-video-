@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E062",
   "whyItWorks": "主动失焦把锐利轮廓融化成柔和光斑，顺势抽离观众对前一场空间结构的记忆，再借合焦过程重新建立清晰边界，模仿人眼眨眼或转头重聚焦的生理体验，让跨时空切换毫无生硬割裂感。",
+  "generalPromptZh": "在包含清晰点光源或高光细节的【前场画面A】与【后场画面B】之间制作光学焦外化入转场（视频剪辑需前后预留转场余量）。阶段一：【前场画面A】清晰停留建立场景；阶段二：镜头平缓失焦，画面中的点光源与高光逐步胀大为边缘清晰锐利的圆形光斑，待整幅画面彻底进入全虚焦状态时平滑交接至同样全虚焦的【后场画面B】；阶段三：光斑同步收缩合焦，清晰显出【后场画面B】并停稳。禁止使用毫无点光源的平淡底图、未全虚即抢先换图或拉焦过快显得生硬失真。",
+  "generalPromptEn": "Build an optical rack-defocus dissolve between [SCENE_A] and [SCENE_B] containing distinct point lights or specular highlights (with adequate clip handles). Phase 1: hold [SCENE_A] in crisp focus. Phase 2: rack smoothly out of focus so point lights bloom into crisp-edged circular bokeh discs, dissolving to an equally defocused [SCENE_B] only at full blur. Phase 3: pull smoothly back into sharp focus to settle on [SCENE_B]. Avoid flat scenes with no point lights, swapping before full defocus, or snapping focus too fast.",
+  "coreTraits": [
+    {
+      "label": "圆斑清晰",
+      "text": "失焦时高光点胀成边缘锐利的真实圆光斑，非普通高斯糊。"
+    },
+    {
+      "label": "全虚交接",
+      "text": "严格在画面完全失焦的峰值区间完成两场画面过渡。"
+    },
+    {
+      "label": "光点前提",
+      "text": "两场素材需具备点光源或亮部细节，避免纯灰面糊成一片。"
+    },
+    {
+      "label": "匀速拉焦",
+      "text": "失焦与合焦节奏舒缓连贯，前后视频片段各留足转场余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-P0/E062"
 }

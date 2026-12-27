@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "E054",
+  "generalPromptZh": "构建中央准线读数固定、侧边【深度/量级标尺】反向向上滑动的刻度下潜动效（非真实测绘数据时须在画面标明“示意”），关键层以【强调色】突出。阶段一：自零刻度起在约0.95秒内缓入缓出下潜至第一【关键层级】；阶段二：抵达关键层时大幅减速停读约1.1秒，同时保留约4%的极慢微漂移防止画面死冻；阶段三：再次加速滑向第二、第三【关键层级】，每层重复减速微漂移停读节奏。禁止中央读数跟着刻度乱跑、全程匀速无停顿、停读时画面完全僵死或将示意深度伪装成真实数据。",
+  "generalPromptEn": "Create a depth-scale dive with a fixed central readout while a side [DEPTH_SCALE] scrolls upward past it (explicitly labeled Schematic if depths are illustrative), highlighting milestones in [ACCENT_COLOR]. Phase 1: dive from zero to the first [MILESTONE_LEVEL] over ~0.95s (ease-in-out). Phase 2: decelerate into a ~1.1s reading hold at the level while keeping ~4% slow drift so the frame never feels frozen. Phase 3: accelerate between subsequent [MILESTONE_LEVELS], repeating the slow-drift reading pause at each. Avoid moving the readout with the ticks, constant speed with no holds, dead-frozen pauses, or passing schematic depths as real measurements.",
+  "coreTraits": [
+    {
+      "label": "定读反滑",
+      "text": "中央读数准线全程固定，侧边标尺反向滑动呈现下潜感。"
+    },
+    {
+      "label": "层停微漂",
+      "text": "关键层减速停读约1.1秒并保留4%极慢漂移，避免死冻。"
+    },
+    {
+      "label": "段间变速",
+      "text": "层与层间0.95秒缓入缓出加速通过，突出重点层级节奏。"
+    },
+    {
+      "label": "示意标明",
+      "text": "非实测数值须在画面明确标注示意，杜绝误导观众。"
+    }
+  ],
   "camera": {
     "kind": "truck",
     "note": "中央读数固定，左侧刻度反向上滑模拟垂直下潜；0.37–1.17秒、2.43–3.23秒、4.47–5.3秒三段快滑抵近各层，停读期间仍极慢漂移至片尾6.6秒附近。",
@@ -55,6 +75,6 @@
     "subject": "深度刻度尺"
   },
   "by": "ft-intake",
-  "at": "2026-12-26T23:56:35",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "T06-2/E054"
 }

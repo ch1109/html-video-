@@ -1,0 +1,20 @@
+{
+  "id": "N1009",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "远近声音透视",
+      "alt": "9.0 秒离线三段对照：同一四音拨弦动机于 0.3s（近：8%湿/全频/0dB）、3.2s（中：30%湿/5.5kHz/-4dB）、6.1s（远：58%湿/2.8kHz/-8dB）依次呈现，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D51/W1244/audio",
+      "file": "audio-c1fa946c.m4a",
+      "type": "audio",
+      "seconds": 9.0,
+      "sha": "35a1affe511b638b7aa6809a538d8638e3e501025be72f42ddffc771985112f3",
+      "at": "2026-12-27T22:01:33",
+      "lufs": -14.5
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E040",
+  "generalPromptZh": "为一组并排【翻面圆牌/模块】（每枚仅放一个图形或1至2个字，正面为【正面图形】，背面为【背面图形】）制作绕固定偏置轴的双面翻转动画。阶段一：多枚牌面先静止朝前展示正面；阶段二：从左至右依次启动翻转（每枚耗时0.7秒缓入缓出，相邻错开0.3秒），绕各自固定转轴旋过90度最窄边沿瞬间切换至正向朝前的【背面图形】，同时按实时深度更新遮挡关系确保近端挡远端、牌面绝不穿模支架；阶段三：背面停稳展示后再依次翻回正面。禁止正对镜头时突换图案、背面文字左右反像、转轴漂移或单枚塞入过多文字。",
+  "generalPromptEn": "Animate a row of [FLIP_DISCS] (each carrying one icon or 1–2 characters, switching from [FRONT_ART] to [BACK_ART]) pivoting around fixed offset axes. Phase 1: hold all discs face-forward showing [FRONT_ART]. Phase 2: flip sequentially left-to-right (0.7s ease-in-out per disc, staggered 0.3s), swapping cleanly to un-mirrored [BACK_ART] at the exact 90-degree edge-on frame while updating depth sorting so closer edges properly occlude farther ones without clipping mounts. Phase 3: hold the back faces, then flip back sequentially. Avoid swapping art while face-on, mirrored back text, drifting axes, or cramming dense text onto discs.",
+  "coreTraits": [
+    {
+      "label": "90度换面",
+      "text": "绕固定转轴0.7秒翻转，严格在最窄侧边瞬间切换正反面。"
+    },
+    {
+      "label": "错峰0.3秒",
+      "text": "多枚牌面按0.3秒间隔依次接力翻转，形成清晰韵律。"
+    },
+    {
+      "label": "正向不反",
+      "text": "背面图形与字形方向保持正向，深度排序防牌面穿模支架。"
+    },
+    {
+      "label": "单枚极简",
+      "text": "每枚仅承载单图标或一两字，确保翻定后一眼辨识。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

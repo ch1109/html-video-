@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E094",
   "whyItWorks": "新画面伴随晃动液面与上升气泡自底部稳步注满全屏，并在临近顶部时自然放缓，用真实液体灌注的物理充盈感让换场显得清凉鲜活、毫不生硬。",
+  "generalPromptZh": "在饮品、清爽生活或轻松活泼语境的【前场画面A】与【后场画面B】之间制作液体注水升起转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：【后场画面B】像清澈液体般自画面底部向上涌涨注入，液面呈现持续晃动的自然波浪并夹带升腾小气泡（绝非僵硬平直的进度条）；阶段三：液面逼近画幅顶端时明显放慢缓冲，彻底注满画框并平息波纹，完整定格【后场画面B】。禁止用于庄重严肃题材显得像开玩笑，或将水面画成一条死板直线失去液体动势。",
+  "generalPromptEn": "Build a liquid-fill rise transition between lively, beverage, or playful [SCENE_A] and [SCENE_B] (retaining clip handles). Phase 1: hold [SCENE_A] steady. Phase 2: raise [SCENE_B] upward from the bottom like pouring liquid, featuring a lively sloshing wave crest and rising micro-bubbles rather than a rigid flat line. Phase 3: decelerate noticeably as the fluid approaches the top edge, filling the frame completely and settling calmly onto [SCENE_B]. Avoid solemn serious topics where fluid fill feels flippant, or straight-line waterlines that look like progress bars.",
+  "coreTraits": [
+    {
+      "label": "晃面带泡",
+      "text": "液面持续晃动起伏并夹带升腾气泡，绝不画成死板直线。"
+    },
+    {
+      "label": "近顶缓满",
+      "text": "液体涨至画框顶部前明显放慢缓冲，注满后平息波纹定格。"
+    },
+    {
+      "label": "活泼语境",
+      "text": "契合饮品、清凉或趣味内容，严肃庄重题材切忌滥用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E094"
 }

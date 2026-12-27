@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "N236",
+  "generalPromptZh": "用左右分屏严格等时长的对照方式演示传统转圈加载与骨架屏渐进填充（版式固定且图片框、文字行占位尺寸提前精确对齐，左右在同一时刻完成全部加载）。左侧在加载全程仅留白底与单一匀速转圈图标，直至末段一次性跳出整页；右侧在0秒起即摆出与成品同位同尺寸的灰色图片框与文字条骨架，附带一道每约1.6秒自左向右扫过的柔和亮光提示进度，随后按标题、主图、正文区块分步以约0.3秒柔和叠入原地替换真实【页面内容】，全程零版面跳动，最终左右定格为完全一致的成品页面。禁止左右耗时不等、骨架与真内容错位抖动或扫光过快刺眼。",
+  "generalPromptEn": "Demonstrate skeleton loading versus a plain spinner in a strictly equal-duration side-by-side comparison for a fixed-layout [PAGE_CONTENT] (finishing on the exact same second). On the left, show only a blank white canvas with a spinning loader until the entire page pops in at the end. On the right, display pixel-aligned gray placeholder blocks from frame zero with a gentle left-to-right shimmer sweeping every ~1.6s, then crossfade real title, hero image, and body rows sequentially in place over ~0.3s each with zero layout shift—settling both sides onto identical finished pages. Avoid unequal load times, layout jumping, or jarring fast shimmers.",
+  "coreTraits": [
+    {
+      "label": "同位灰骨",
+      "text": "加载伊始即呈现与成品同位同尺寸的图文骨架，消除白屏。"
+    },
+    {
+      "label": "缓扫示进",
+      "text": "灰块配约1.6秒柔和横向扫光提示仍在加载，安抚等待情绪。"
+    },
+    {
+      "label": "零跳分填",
+      "text": "真实内容按区块0.3秒原地叠入替换，全程杜绝版面跳动。"
+    },
+    {
+      "label": "等时对照",
+      "text": "对比演示确保左右总耗时完全一致，凸显主观等待感差异。"
+    }
+  ],
   "interactive": {
     "kind": "skeleton-load",
     "title": "先给轮廓再给内容：骨架占位",
@@ -53,5 +73,7 @@
         "label": "模拟失败重试"
       }
     ]
-  }
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:01:58"
 }

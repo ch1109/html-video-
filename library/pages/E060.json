@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E060",
+  "generalPromptZh": "将左侧【代码/指令列表】（正式教学基于真实执行轨迹，示例须注明伪代码）与右侧【画布输出图元】制作同步执行游标联动动效，高亮与连线采用【强调色】。阶段一：高亮游标停留在首行代码，初始化画布起点；阶段二：游标进入循环体，同一时刻仅高亮一行代码，并拉出连线精准指向右侧被该行改变的【目标图元】，每轮约0.35秒待图元变化彻底完成后游标才跳回循环首行或推进下一行；阶段三：循环结束执行终行代码，完整呈现最终输出并停稳。禁止游标跑完图形才齐出、连线指错图元、循环未回跳或把伪代码冒充真代码。",
+  "generalPromptEn": "Sync an execution cursor across [CODE_LISTING] (driven by real execution logs in tutorials, or labeled pseudocode in demos) and [CANVAS_OUTPUT] using [ACCENT_COLOR] highlights and connectors. Phase 1: highlight line 1 to initialize the canvas state. Phase 2: step into the loop highlighting strictly one line at a time, routing a connector to the exact [TARGET_PRIMITIVE] it mutates (~0.35s per iteration), and advancing or looping back only after that visual mutation finishes. Phase 3: run the closing line and hold the completed output. Avoid running the cursor to the end before graphics appear, mispointing connectors, skipping loop jump-backs, or disguising pseudocode as real code.",
+  "coreTraits": [
+    {
+      "label": "单行高亮",
+      "text": "任一时刻仅高亮一行代码，连线精准指向对应画布图元。"
+    },
+    {
+      "label": "变完才走",
+      "text": "每轮约0.35秒等待图元变化完成后，游标才跳行或回环。"
+    },
+    {
+      "label": "循环回跳",
+      "text": "清楚呈现循环回跳轨迹，杜绝游标走完图形才一齐蹦出。"
+    },
+    {
+      "label": "轨迹保真",
+      "text": "正式教学由真实执行日志驱动，非真代码须明示示例。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

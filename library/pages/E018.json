@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E018",
+  "generalPromptZh": "为3至5个顺序节点组成的【流程步骤条】制作状态交棒进度动效，完成态使用【完成强调色】。阶段一：当前节点先填满【完成强调色】并画完完成勾号；阶段二：仅在画勾结束后，完成标记向右拉出一条连线，用0.75秒缓入缓出延伸至下一节点；阶段三：以连线抵达作为唯一触发条件，点亮下一节点并重复填充、画勾与延伸流程；已完成的节点与连线全程不退色，全部完成后停稳展示。禁止多节点同时完成、线未到而下一步先亮、先走线后画勾或无真实事件却伪标已完成。",
+  "generalPromptEn": "Animate a sequential step-baton progress indicator across a 3-to-5-step [WORKFLOW_PIPELINE] using [COMPLETE_COLOR]. Phase 1: fill the active node with [COMPLETE_COLOR] and finish drawing its checkmark. Phase 2: only after the checkmark completes, extend a connecting line from that node toward the next step over 0.75s (ease-in-out). Phase 3: trigger the next node exclusively upon line arrival, repeating the fill-check-extend cycle while keeping completed nodes permanently lit; hold once all steps finish. Avoid completing multiple nodes simultaneously, lighting a step before the line arrives, drawing the line before the checkmark, or faking completion without real state events.",
+  "coreTraits": [
+    {
+      "label": "勾完出线",
+      "text": "节点填色并画完勾号后，才触发0.75秒连线向右生长。"
+    },
+    {
+      "label": "抵达点亮",
+      "text": "连线触达下一节点是点亮下一站的唯一启动条件。"
+    },
+    {
+      "label": "状态锁定",
+      "text": "已完成节点与路径保持完成色不退色，当前进度一目了然。"
+    },
+    {
+      "label": "事件驱动",
+      "text": "建议三至五步，真实产品中须严格绑定底层完成事件。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

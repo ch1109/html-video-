@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E078",
   "whyItWorks": "右上角卷起露出纸背与卷筒投影，精确唤醒翻动日历和画册的触觉记忆，用自然弧面阴影替代生硬擦除，让时间推移或章节翻新显得轻巧而有实体感。",
+  "generalPromptZh": "在叙事、日历或纸质出版语境的【前场画面A】与【后场画面B】之间制作右上角卷页转场（视频剪辑前后各留余量）。阶段一：【前场画面A】平整停留；阶段二：画面右上角卷曲掀起，像翻过一页挂历般斜向卷扫全屏，卷起处清晰露出纸张背面反光质感，并在下层的【后场画面B】上投出随卷筒移动的真实阴影；阶段三：卷筒利落退出左下画角，无遮挡地完整展示【后场画面B】。禁止强配硬核数字产品题材显得过时、卷动过慢久挡新画面或缺少纸背与卷筒阴影。",
+  "generalPromptEn": "Create a top-right page-curl transition between editorial or calendar-style [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] flat. Phase 2: lift and curl the upper-right corner diagonally across the screen like turning a wall calendar, clearly showing the paper underside texture while casting a live rolling cylinder shadow onto [SCENE_B] beneath. Phase 3: sweep the curled sheet briskly past the bottom-left edge to reveal [SCENE_B] unobstructed. Avoid mismatching it with modern digital topics, curling too slowly over the new frame, or omitting back-face lighting and shadows.",
+  "coreTraits": [
+    {
+      "label": "纸背投影",
+      "text": "卷起处清晰可见纸张背面质感，卷筒在底图投下实时阴影。"
+    },
+    {
+      "label": "斜卷利落",
+      "text": "自右上角干脆斜扫出画，避免卷得太慢长时间挡住新画面。"
+    },
+    {
+      "label": "题材契合",
+      "text": "适合日历、回忆或出版物语境，避免硬套数字前沿题材。"
+    },
+    {
+      "label": "余量预留",
+      "text": "接两段视频时前段尾与后段头须各留足完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E078"
 }

@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "E008",
+  "generalPromptZh": "在【前段动作镜头】与【后段接续镜头】之间执行动作匹配硬切（两段素材均须拍全动作起止）。阶段一：【前段动作镜头】中【动作主体】在1.2秒内由静止持续加速，在位移速度达到最高点的瞬间直接硬切；阶段二：【后段接续镜头】在切点处承接完全一致的运动方向、大致重合的画面位置与瞬时速度，在1.2秒内减速完成动作，前段声音尾部可自然跨过切点衔接；阶段三：新动作完成并停稳，清晰呈现【新场景】。禁止在动作停下后才切、使用叠化掩盖方向偏差或前后主体位置跳跃。",
+  "generalPromptEn": "Execute a match-on-action hard cut between [SHOT_A] and [SHOT_B] (both capturing full motion build-up and follow-through). Phase 1: accelerate [MOVING_SUBJECT] from rest over 1.2s in [SHOT_A] and cut sharply at peak velocity. Phase 2: open [SHOT_B] matching the exact motion vector, screen position, and instantaneous speed, decelerating over 1.2s to complete the action while letting the audio tail bridge the cut. Phase 3: settle cleanly to reveal [NEW_SETTING]. Avoid cutting after motion stops, masking mismatched directions with dissolves, or jumping subject position across the edit.",
+  "coreTraits": [
+    {
+      "label": "峰值硬切",
+      "text": "切点精准落在前段动作1.2秒加速后的最高瞬时速度处。"
+    },
+    {
+      "label": "矢量一致",
+      "text": "前后两镜运动方向相同、主体落点大致重合，严禁加叠化。"
+    },
+    {
+      "label": "动静衔接",
+      "text": "前段由静加速、后段由快减速，声音尾部可跨切点过渡。"
+    },
+    {
+      "label": "完整拍全",
+      "text": "两段素材均需保留完整动作起止，避免只拍静态结果。"
+    }
+  ],
   "cases": [
     {
       "id": "demo",
@@ -19,5 +39,5 @@
     }
   ],
   "by": "measure_cuts",
-  "at": "2026-12-26T16:21:19"
+  "at": "2026-12-27T22:01:53"
 }

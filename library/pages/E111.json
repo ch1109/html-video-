@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E111",
   "whyItWorks": "一阵带近虚远实层次的花瓣由稀变密掠过镜头前方，趁花瓣密度最高的一瞬完成换景再渐疏消散，用浪漫自然的前景遮挡柔化一切生硬时空跳跃。",
+  "generalPromptZh": "在春日、花季或柔美自然语境的【前场画面A】与【后场画面B】之间制作风卷花瓣掠过转场（视频剪辑前后各留余量）。阶段一：【前场画面A】清晰停留；阶段二：一阵自然风卷起带有明显近大虚、远小实景深层次的花瓣群自一侧吹过画面，花瓣密度先稀后密形成足够遮蔽换图的峰值波次，在花瓣最密处隐蔽切换至【后场画面B】；阶段三：花瓣密度顺风回落飘散出画，清晰定格【后场画面B】。禁止强用在季节严重不符的寒冬硬核场景，或花瓣稀疏零落遮不住切换接缝。",
+  "generalPromptEn": "Animate a wind-blown petal-sweep transition between spring or botanical [SCENE_A] and [SCENE_B] (retaining clip handles). Phase 1: hold [SCENE_A] calmly. Phase 2: gust layered petals across the lens with true depth-of-field variation—soft large foreground petals and crisp distant ones—building density to a thick crest that cleanly hides the swap to [SCENE_B]. Phase 3: taper petal density out of frame to hold [SCENE_B]. Avoid clashing with off-season winter or stark industrial topics, or sparse petals that expose the underlying cut.",
+  "coreTraits": [
+    {
+      "label": "远近虚实",
+      "text": "花瓣具备近大虚、中清、远小的真实景深层次与翻飞感。"
+    },
+    {
+      "label": "密峰藏切",
+      "text": "风卷花瓣密度有起有落，最浓峰值稳妥遮住换景瞬间。"
+    },
+    {
+      "label": "时令契合",
+      "text": "紧扣花季与柔和自然主题，避免季节违和或稀疏露馅。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E111"
 }

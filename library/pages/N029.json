@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N029",
+  "generalPromptZh": "在【前场画面A】与【后场画面B】的最高速同向横向甩动峰值处直接拼接换场（拍摄时须约定统一左甩或右甩，快门不过高以保留自然模糊）。阶段一：【前场画面A】静止停留后迅速沿单一水平方向急加速横甩，将画面拉成饱满的横向运动模糊色带；阶段二：在横向模糊速度最高点直接切入同样朝该方向高速滑动的【后场画面B】模糊色带，切点处速度严格连续零停顿；阶段三：承接同向惯性平稳减速刹稳，色带逐渐还原清晰并定格展示【后场画面B】。禁止前后甩镜方向相反、切点停顿卡壳或高快门无模糊露刀口。",
+  "generalPromptEn": "Join [SCENE_A] and [SCENE_B] with a matched-direction whip-pan cut at peak horizontal blur (shooting both clips in one agreed pan direction with natural motion-blur shutter speed). Phase 1: hold [SCENE_A] briefly, then accelerate hard horizontally until the image smears into dense horizontal color streaks. Phase 2: cut directly at peak velocity into [SCENE_B] already streaking in the exact same horizontal direction with zero pause across the edit. Phase 3: decelerate smoothly to a crisp stop revealing [SCENE_B]. Avoid opposing pan directions, stalling at the cut, or crisp high-shutter frames that expose the splice.",
+  "coreTraits": [
+    {
+      "label": "同向急甩",
+      "text": "前后两段严格约定同一水平甩动方向，绝不左甩接右甩。"
+    },
+    {
+      "label": "色带藏切",
+      "text": "切点两侧均已拉成自然横向动态模糊色带，隐藏剪辑刀口。"
+    },
+    {
+      "label": "不断速度",
+      "text": "高速拼接点速度连续零停顿，随后平稳减速刹稳定格。"
+    },
+    {
+      "label": "快门适度",
+      "text": "拍摄不设过高快门，保留足够动态模糊提升衔接顺滑度。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

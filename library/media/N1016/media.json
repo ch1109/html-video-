@@ -1,0 +1,20 @@
+{
+  "id": "N1016",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "戏剧停顿留白",
+      "alt": "故事型中文旁白干声（Orus），在揭示核心结论前保留完整悬念停顿，施加 85 Hz 高通、5% 室内微混响与极弱连续空气底声，校准至 -16 LUFS。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D53/W1250/audio",
+      "file": "audio-9235f67a.m4a",
+      "type": "audio",
+      "seconds": 20.27,
+      "sha": "1388a2686eeaeea1dffc5462f0ce97833a3e0fe6db276f58bb234aa8b3b7cbe9",
+      "at": "2026-12-27T22:01:39",
+      "lufs": -16.1
+    }
+  ]
+}

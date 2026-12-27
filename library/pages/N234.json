@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "N234",
+  "generalPromptZh": "基于一幅内含3个以上清晰独立细节（各细节间距大于光圈半径以防同屏串亮）的【完整场景插画】，制作暗夜手电筒探照交互揭示动效。阶段一：全屏压为近黑暗底，仅显示顶部简短【引导标题】与浅色光标，隐藏屋内一切内容；阶段二：光标沿柔和曲线移动，以光标尖端为圆心带出一圈边缘平滑过渡变暗的圆形光斑，依次移动并停留在每个【隐藏细节物件】上（每处清晰停留约0.8秒供看清）；阶段三：光圈自末处物件先慢后快加速扩满全屏，【引导标题】同步淡出，完整揭晓温暖明亮的【完整场景插画】并停稳。禁止细节过密一照露多件、光圈边缘生硬无渐变或停留过短。",
+  "generalPromptEn": "Create a cursor-spotlight dark-reveal interaction over a detailed [FULL_SCENE_ART] containing 3+ distinct hidden objects spaced farther apart than the spotlight radius. Phase 1: open on a near-black screen showing only a brief top [PROMPT_TITLE] and a light cursor. Phase 2: glide the cursor along curved paths with a soft-feathered circular light cone centered strictly on the cursor tip, pausing ~0.8s on each [HIDDEN_OBJECT] one at a time. Phase 3: accelerate the spotlight radius from the final object to fill the entire viewport while fading [PROMPT_TITLE] out, revealing the warm full [FULL_SCENE_ART]. Avoid crowded details revealed together, hard unfeathered light edges, or rushed pauses.",
+  "coreTraits": [
+    {
+      "label": "漆黑起势",
+      "text": "开场除提示字与光标外全黑隐匿，制造明确探索悬念。"
+    },
+    {
+      "label": "尖端柔光",
+      "text": "圆形光斑以光标尖端为圆心、边缘平滑渐暗，真实如手电。"
+    },
+    {
+      "label": "逐件停照",
+      "text": "细节间距大于光圈半径，沿路径逐一照亮并每处停约0.8秒。"
+    },
+    {
+      "label": "扩满揭晓",
+      "text": "末处光圈先慢后快扩至全屏、标题淡出，痛快揭开全景。"
+    }
+  ],
   "interactive": {
     "kind": "hover-focus",
     "title": "鼠标走到哪亮到哪：暗场手电筒",
@@ -44,5 +64,7 @@
         "disabled": true
       }
     ]
-  }
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:01:58"
 }

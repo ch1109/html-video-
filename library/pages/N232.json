@@ -1,6 +1,26 @@
 {
   "v": 1,
   "id": "N232",
+  "generalPromptZh": "构建垂直滚动距离直接映射【纵向尺度/深度区间】的网页视差下潜叙事页，配备连续过渡的无断层【背景色带】、3至5个代表性【深度参照物】与实时【深度/尺度读数】。阶段一：开场停在顶部起点（如0刻度明亮表层），确立视觉基线；阶段二：随右侧滚动条平稳下滑，页面位移、背景明暗色带渐变与实时读数严格同步推进，各【深度参照物】按真实区间依次从下进入、从上离开，全程绝无生硬分屏断层；阶段三：抵达最深终点时收束至局部微光照亮【终极目标细节】，与开头明亮形成鲜明首尾反差并停稳。禁止滚动条与读数脱节、背景出现分段横线或参照物堆挤。",
+  "generalPromptEn": "Build a scroll-driven vertical depth journey mapping scroll distance directly to [DEPTH_SCALE_RANGE] with one seamless continuous [DEPTH_GRADIENT], 3 to 5 milestone [DEPTH_LANDMARKS], and a live [DEPTH_READOUT]. Phase 1: open briefly at the bright top zero-mark surface. Phase 2: as the scrollbar glides downward, synchronize page scroll, continuous background darkening (with zero hard section seams), and live readout updates while [DEPTH_LANDMARKS] enter from below and exit upward at true intervals. Phase 3: settle at the bottom depth with a focused spotlight illuminating [FINAL_DISCOVERY] in stark contrast to the bright opening. Avoid desynced readouts, banded color breaks, or crowded landmarks.",
+  "coreTraits": [
+    {
+      "label": "三者同步",
+      "text": "滚动条进度、页面位移与实时深度读数严格线性对应。"
+    },
+    {
+      "label": "色带连续",
+      "text": "背景随纵向深度平滑变暗，全程杜绝明显分屏横线断层。"
+    },
+    {
+      "label": "按深依次",
+      "text": "三至五个代表性参照物依真实区间下进上出，尺度感直观。"
+    },
+    {
+      "label": "微光收束",
+      "text": "底端由局部微光照亮终景，与开头明亮表层形成强烈反差。"
+    }
+  ],
   "interactive": {
     "kind": "scroll-drive",
     "title": "往下滚就潜到海底：多维联动",
@@ -45,5 +65,7 @@
       }
     ],
     "subject": "海洋下潜"
-  }
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
 }

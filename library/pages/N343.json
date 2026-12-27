@@ -2,7 +2,27 @@
   "v": 1,
   "id": "N343",
   "whyItWorks": "在统一 24fps 基准下把一拍一、一拍二、一拍三放进同屏并行对比，彻底排除了切换视频造成的短期记忆衰减；残影点阵间距把抽象的帧率差异变成肉眼可量的步幅差，丝滑与顿挫立判高下。",
+  "generalPromptZh": "在统一的24fps播放基准时钟下，采用上下三条并行跑道同屏对比同一【运动角色/物体】的一拍一（每帧重画）、一拍二（每2帧一换，12张/秒）与一拍三（每3帧一换，8张/秒）节拍差异，下方配套实时曝光表。阶段一：三条跑道在同一时刻以完全相同的总位移起跑，仅改变重画保持间隔（1/2/3帧），杜绝切视频对比的主观记忆偏差；阶段二：各轨同步留下残影点阵，点阵间距直观呈现不同拍数下的位移步幅差异，曝光表实时区分重画新帧与保持旧帧的密度；阶段三：循环播放清晰辨认丝滑连贯与脆爽手绘顿挫的区别（注意背景匀速推拉时前景一拍三易显抖动割裂）。禁止用不同总时长跑道或静态截图代替连续播放对照。",
+  "generalPromptEn": "Compare animation on ones (24 drawings/s), twos (12 drawings/s), and threes (8 drawings/s) simultaneously across three parallel tracks under one shared 24fps playback clock using the same [ANIMATED_SUBJECT], paired with a live exposure sheet. Phase 1: launch all three lanes across identical total travel, altering strictly the drawing hold interval (1, 2, or 3 frames) to eliminate memory bias. Phase 2: plot spacing ghost dots along each lane to reveal step-size differences visually while the exposure sheet marks fresh drawings versus held frames. Phase 3: loop steadily to contrast fluid smoothness against crisp hand-drawn snap (noting that ones/twos avoid stutter against smooth camera pans). Avoid mismatched speeds or static-only comparisons.",
+  "coreTraits": [
+    {
+      "label": "同钟三轨",
+      "text": "锁定24fps基准播放时钟，仅改1/2/3帧重画间隔同屏对照。"
+    },
+    {
+      "label": "残影显步",
+      "text": "跑道残影点阵间距直观看清不同拍数下的单次位移跨度。"
+    },
+    {
+      "label": "实时帧表",
+      "text": "同步曝光表清楚区分重画新帧与保持旧帧的节奏密度。"
+    },
+    {
+      "label": "运镜避坑",
+      "text": "需连续播放体验顿挫感，匀速运镜时前景慎用一拍三防割裂。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:58",
   "sourceKey": "Outsource-W2B/W2B-B2/N343"
 }

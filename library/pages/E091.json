@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E091",
   "whyItWorks": "多面立体棱镜把完整画面拆成数十个带折光边缘的小面并按错落时序逐一翻面，人眼追逐闪烁翻动的小块自然过渡到新画面，兼具珠宝般的精致节奏与动感。",
+  "generalPromptZh": "在非人脸特写的【前场画面A】与【后场画面B】之间制作多面切面玻璃错峰翻转转场（视频剪辑前后各留余量）。阶段一：【前场画面A】平整清晰停留；阶段二：画面隔着一块块数克制（不致过密像碎瓷砖）、边缘带立体棱光折射的多面体玻璃分割，各个小切面按明确方向波次先后翻转切换至【后场画面B】（绝不同时齐翻）；阶段三：全部切面翻定并抹平棱边，清晰呈现【后场画面B】。禁止用于人物面部特写导致人脸被切碎破坏观感，或切面划得过于细碎杂乱。",
+  "generalPromptEn": "Create a faceted-glass staggered-flip transition between non-portrait [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] flat. Phase 2: divide the view through a restrained number of beveled glass facets with crisp specular edges—avoiding tiny shattered-tile clutter—and flip facets sequentially in a directional wave rather than all at once to reveal [SCENE_B]. Phase 3: settle all facets seamlessly into the clean [SCENE_B]. Avoid close-up faces that get awkwardly sliced up, or overly dense facet counts.",
+  "coreTraits": [
+    {
+      "label": "棱边立体",
+      "text": "每个玻璃切面均带清晰立体倒角与棱边反光，质感真实。"
+    },
+    {
+      "label": "错峰波翻",
+      "text": "各小切面按方向波次先后翻转至新图，拒绝全体同时齐翻。"
+    },
+    {
+      "label": "忌切人脸",
+      "text": "避开人物特写画面防人脸被切碎，块数克制不似碎瓷砖。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E091"
 }

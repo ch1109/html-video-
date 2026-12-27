@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E044",
+  "generalPromptZh": "为一排顶部悬挂的【信息挂牌组】制作错相阻尼摆锤传力动效，背景为【背景色】，触发球为【强调色】。阶段一：一颗触发小球沿水平方向加速撞击首张挂牌，确立明确力学起因；阶段二：首张挂牌绕顶部固定挂点荡开并碰触下一张，能量以每张延迟0.32秒的错相节奏依次向后传递，各挂牌角度按衰减正弦收敛且最大摆角不超过30度；阶段三：全部挂牌摆幅迅速衰减至完全停稳，清晰呈现【挂牌文案】供阅读。禁止无起因自摆、所有挂牌同时晃动、摆角过大导致文字难读或未停稳就切换内容。",
+  "generalPromptEn": "Animate a phase-staggered damped pendulum relay across a row of top-hung [INFO_CARDS] on [BACKGROUND_COLOR], struck by an [ACCENT_COLOR] initiator ball. Phase 1: accelerate the ball into the first card to establish clear physical cause. Phase 2: pivot the first card around its top anchor into the next, propagating energy down the row with a 0.32s stagger per card via damped sinusoidal swings capped at 30 degrees. Phase 3: converge all swings rapidly to stillness so [CARD_COPY] reads cleanly. Avoid unmotivated motion, swinging all cards together, excessive tilt obscuring text, or switching content before rest.",
+  "coreTraits": [
+    {
+      "label": "撞击起势",
+      "text": "先由小球加速撞击首牌给出清晰起因，绝不凭空自摆。"
+    },
+    {
+      "label": "错相0.32秒",
+      "text": "相邻挂牌按0.32秒依次受激绕挂点摆动，避免全排齐晃。"
+    },
+    {
+      "label": "限角收敛",
+      "text": "最大摆角严控在30度内并按阻尼衰减，确保读字前停稳。"
+    },
+    {
+      "label": "稳后再换",
+      "text": "待所有挂牌摆幅归零可读后再停留或衔接后续内容。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

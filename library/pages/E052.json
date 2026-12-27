@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E052",
+  "generalPromptZh": "利用【当前章标题】末尾早已存在的极简几何【标识图标】（颜色严格等于【下一章底色】，形状简练放大无锯齿）执行扩幕转场。阶段一：展示【当前章标题】，行尾【标识图标】伴随极轻微呼吸静止停留；阶段二：【标识图标】脱离行尾移向画心附近并在约0.52秒内持续加速放大，直至完全覆盖画面四个角落；阶段三：在图标彻底盖满画幅的那一帧无缝切换至【下一章内容】，使原图标化作新章底色并停稳展示。禁止图标凭空冒出、放大后四角漏出旧画面、复杂图标露锯齿或新标题提前露出。",
+  "generalPromptEn": "Execute an icon-takeover transition using a clean, simple geometric [TITLE_ICON] already present at the end of [CURRENT_TITLE], colored identically to [NEXT_CHAPTER_BG]. Phase 1: hold [CURRENT_TITLE] while [TITLE_ICON] breathes subtly. Phase 2: detach [TITLE_ICON] toward screen center and accelerate its scale over ~0.52s until it completely covers all four corners without aliasing. Phase 3: swap to [NEXT_CHAPTER_CONTENT] on the exact frame full coverage is reached, turning the icon into the new ground and holding steadily. Avoid spawning icons out of nowhere, leaking old corners, scaling intricate jagged shapes, or revealing the next title early.",
+  "coreTraits": [
+    {
+      "label": "已有元素",
+      "text": "扩幕图标源自旧标题行尾既有图形，绝不凭空生造跳出。"
+    },
+    {
+      "label": "满角换章",
+      "text": "约0.52秒加速放大盖过四角瞬间切换内容，杜绝漏边。"
+    },
+    {
+      "label": "色承新底",
+      "text": "图标颜色与下一章底色完全一致，过渡自然无色差跳变。"
+    },
+    {
+      "label": "简形抗锯",
+      "text": "选用极简矢量几何图形，确保极端放大后边缘依旧锐利。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

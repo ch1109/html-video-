@@ -1,0 +1,35 @@
+{
+  "id": "N1024",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "齿音控制（处理后）",
+      "alt": "高密度齿音中文干声（Zephyr）：before 对 5.0–9.5 kHz 超阈齿音峰增强凸显刺耳嘶声；after 施加分频动态包络抑制（8ms 启动/45ms 释放，定向压低超阈齿音 ~7 dB，保留元音）；双轨等响校准，差 0.1 LU。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1185/after",
+      "file": "audio-8e34d2bb.m4a",
+      "type": "audio",
+      "seconds": 8.38,
+      "sha": "ed89a6986861ce9815bf52192cd6c4ea79a740a6307c40bdaea4956781e4277d",
+      "at": "2026-12-27T22:01:45",
+      "lufs": -15.9
+    },
+    {
+      "role": "before",
+      "subject": "齿音控制（处理前）",
+      "alt": "齿音控制对比用处理前干声。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D54/W1185/before",
+      "file": "before-3e83c43c.m4a",
+      "type": "audio",
+      "seconds": 8.38,
+      "sha": "247d0039d30980bcb460fa6277234bbc736d6a14374d1118a5971bf2e3d7fbdc",
+      "at": "2026-12-27T22:01:45",
+      "lufs": -16.1
+    }
+  ]
+}

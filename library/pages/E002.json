@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E002",
+  "generalPromptZh": "在静态【主句】中对单个【旧字】执行字模换轨替换为【新字】，背景为【背景色】，其余字符与排版全程静止。阶段一：先静止展示完整旧句供阅读；阶段二：【旧字】在0.45秒内沿水平方向缓入缓出滑入邻格让出明显空位；阶段三：空位完全露出后，以【强调色】或异材质区分的【新字】在0.2秒内从正上方加速垂直落入并锁定基线，接缝处闪过0.1秒短光后熄灭；阶段四：停稳展示新句。禁止新旧字同格叠化、未留空即落字、整行抖动或落点偏离基线。",
+  "generalPromptEn": "Create an orthogonal type-slot swap replacing a single [OLD_CHAR] with [NEW_CHAR] inside a static [SENTENCE] on [BACKGROUND_COLOR], keeping all other characters fixed. Phase 1: hold the original sentence for reading. Phase 2: slide [OLD_CHAR] horizontally into an adjacent slot over 0.45s (ease-in-out) to expose a clear empty cell. Phase 3: once the gap is open, drop [NEW_CHAR]—distinguished by [ACCENT_COLOR] or surface finish—vertically from above with acceleration over 0.2s, locking onto the baseline with a 0.1s seam flash. Phase 4: hold the updated sentence cleanly. Avoid in-place crossfades, dropping before the gap opens, whole-line jitter, or baseline misalignment.",
+  "coreTraits": [
+    {
+      "label": "正交两段",
+      "text": "先0.45秒水平让格露出空位，再0.2秒垂直加速落入新字。"
+    },
+    {
+      "label": "单字替换",
+      "text": "仅替换同尺寸字格内的单个字符，其余字与背景全程不动。"
+    },
+    {
+      "label": "材质区分",
+      "text": "新字通过独立强调色或材质标识变化，接缝短光提示锁定。"
+    },
+    {
+      "label": "基线对齐",
+      "text": "新旧字格尺寸一致，新字落稳后严格贴合原行基线。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

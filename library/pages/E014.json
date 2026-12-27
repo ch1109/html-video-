@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E014",
+  "generalPromptZh": "让同一【容器外壳】（配色【容器色】）在0.9秒内从【小卡片】连续插值变形为【大页面】，同步平滑过渡位置、宽高、圆角与投影。阶段一：小卡片静止停留，让观众先读清【共享标题】；阶段二：变形前三分之一时段，外壳启动扩张且【旧卡片内容】快速淡出退场；阶段三：变形中段仅保留外壳与【共享标题】连续位移至目标页眉；阶段四：变形后段外壳到位同时【新页面内容】淡入，终态静止阅读。禁止用整体等比缩放冒充宽高插值，或让新旧两套内容同时可读。",
+  "generalPromptEn": "Morph one shared [CONTAINER_SHELL] in [SURFACE_COLOR] continuously from [COMPACT_CARD] into [EXPANDED_PAGE] over 0.9s, interpolating position, width, height, corner radius, and shadow together. Phase 1: hold the compact card so viewers read [SHARED_TITLE]. Phase 2: during the first third of the 0.9s morph, begin expanding the shell while fading out [OLD_CONTENT]. Phase 3: through the middle phase, keep only the morphing shell and [SHARED_TITLE] moving continuously toward the header slot. Phase 4: fade in [NEW_CONTENT] as the shell locks in, then hold for reading. Avoid uniform scaling instead of true bounds interpolation, or making old and new content readable simultaneously.",
+  "coreTraits": [
+    {
+      "label": "边界插值",
+      "text": "0.9秒内同步插值位置、宽高、圆角与投影，禁用整体缩放。"
+    },
+    {
+      "label": "标题延续",
+      "text": "共享标题全程可见且轨迹可追踪，串联卡片与详情页身份。"
+    },
+    {
+      "label": "三段交接",
+      "text": "旧内容先退、中段仅留外壳与标题、末段新内容入场。"
+    },
+    {
+      "label": "跨度适配",
+      "text": "形态差异过大时可延至1.2秒或加中间态，避免内容叠字。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

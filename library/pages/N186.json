@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N186",
+  "generalPromptZh": "准备两张网格尺寸完全一致、轮廓一眼可辨的像素画【像素场景A】与【像素场景B】，以统一深色底板托住起飞空位执行按列重组转场。阶段一：【像素场景A】由整齐无缝的像素方格拼成并静止停留；阶段二：在约2.6秒内，像素方格自左向右按列依次松开，每块沿抛物线向上抬起并略微缩小，严格在抛物线最高点瞬间切换为【像素场景B】对应格色值；阶段三：方块稳稳落回各自原格、边缘严丝合缝拼成完整【像素场景B】并静止展示。禁止全部方块同时乱飞、在落地后才换色或落位出现错格缝隙。",
+  "generalPromptEn": "Reassemble [PIXEL_SCENE_A] into [PIXEL_SCENE_B]—built on identical crisp pixel grids over a unified dark backing—via a column-wave airborne flip. Phase 1: hold [PIXEL_SCENE_A] as a seamless mosaic. Phase 2: over ~2.6s, release columns sequentially left-to-right, arcing each tile upward along a parabola with slight shrink and swapping its color to [PIXEL_SCENE_B]'s matching cell strictly at the peak of its arc. Phase 3: land every tile cleanly back into its exact grid cell with zero gaps to hold [PIXEL_SCENE_B]. Avoid launching all tiles at once, swapping colors after landing, or leaving misaligned grid seams.",
+  "coreTraits": [
+    {
+      "label": "同网无缝",
+      "text": "前后两幅像素画共享完全一致的网格尺寸，起止严丝合缝。"
+    },
+    {
+      "label": "按列起飞",
+      "text": "像素方块自左向右按列依次松开，沿抛物线微缩升空。"
+    },
+    {
+      "label": "顶点换色",
+      "text": "每个方块严格在空中抛物线最高点完成新旧场景色值切换。"
+    },
+    {
+      "label": "深底托空",
+      "text": "统一深色底色承托起飞空位，落回原格即成完整新景。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

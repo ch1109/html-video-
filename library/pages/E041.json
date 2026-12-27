@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E041",
+  "generalPromptZh": "用经纬交织逐行编织的方式生成【目标织纹/图案】，经线采用【经线色】，纬线采用【纬线色】，网格间距固定且成片中每格宽度不小于6像素。阶段一：纵向经线就位，梭子带动纬线按每行约0.14秒的节奏逐行左右交替往返，织面向下生长；阶段二：奇数行与偶数行采用严格互补的上下压线遮挡掩码，实现一行压上、一行压下的真实交织逻辑，且梭子所在端点实时决定当前纬线可见长度；阶段三：整幅【目标织纹/图案】织满后静止停留供看清结构。禁止整块布自上而下硬擦出、每行压法雷同像平面印花、梭子与线头脱节或格距过密闪花。",
+  "generalPromptEn": "Reveal [WOVEN_PATTERN] row by row through alternating warp-and-weft weaving with [WARP_COLOR] vertical threads and [WEFT_COLOR] horizontal threads on a fixed grid (>=6px per cell at final resolution). Phase 1: with warp threads set, drive a shuttle back and forth across alternating left-to-right and right-to-left rows at ~0.14s per row so the fabric grows downward. Phase 2: apply strictly complementary over-under occlusion masks on odd and even rows while tying each active weft thread's revealed length directly to the shuttle tip. Phase 3: hold the finished weave clearly. Avoid wiping the whole cloth top-to-bottom, identical over-under rows, detached shuttles, or fine grids that flicker.",
+  "coreTraits": [
+    {
+      "label": "奇偶互补",
+      "text": "相邻两行上下压线遮挡掩码相反，还原真实交织结构。"
+    },
+    {
+      "label": "梭领线长",
+      "text": "每行约0.14秒左右交替往返，梭子位置即当前已织端点。"
+    },
+    {
+      "label": "格宽护航",
+      "text": "格距恒定且成片每格不少于6像素，杜绝高密网格闪烁。"
+    },
+    {
+      "label": "拒绝硬擦",
+      "text": "逐行真实编织生长，严禁整块图案从上往下简单擦出。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}

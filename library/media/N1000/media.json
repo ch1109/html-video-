@@ -1,0 +1,20 @@
+{
+  "id": "N1000",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "脚步落地拟音",
+      "alt": "6.0 秒离线合成九步不重复硬木地板脚步：每步含 115 Hz 空腔脚跟叩击 + 48–63ms 延迟前掌轻擦，按由远及近动态渐变音量、低通（2.6–9.1 kHz）与混响湿比（45%→10%）。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D50/W1233/audio",
+      "file": "audio-df60df3b.m4a",
+      "type": "audio",
+      "seconds": 6.0,
+      "sha": "5b65dc9b4247d1e1aaedb646fe88df1e1952415bc666a17fbd06cb5f981641ae",
+      "at": "2026-12-27T22:01:27",
+      "lufs": -16.0
+    }
+  ]
+}

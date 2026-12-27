@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E009",
+  "generalPromptZh": "为运动画面中的【目标物件】绑定锚点跟标注释，由锚点圆点、细引线与简短【标签文案】组成（配色使用【强调色】与高对比底色）。镜头移动时，锚点持续锁定【目标物件】实时坐标，引线端点与【标签文案】按固定偏移同步跟随，同时避开人脸与核心动作区；当【前景遮挡物】掠过挡住目标时，标签与引线自动收缩为一个小圆点，待目标重新露出再平滑展开；若目标完全丢失跟踪则整组隐藏。禁止目标丢失后标签悬空、文字静止贴屏、引线穿越人脸或全屏堆满标签。",
+  "generalPromptEn": "Bind an anchored callout—comprising an anchor dot, thin leader line, and brief [LABEL_TEXT] in [ACCENT_COLOR]—to [TARGET_OBJECT] in a moving shot. As the camera pans or tracks, update the anchor continuously to [TARGET_OBJECT]'s coordinates with a fixed text offset that stays clear of faces and key action. When [FOREGROUND_OCCLUDER] blocks the target, collapse the leader and label into a compact dot, expanding smoothly once visibility returns; if tracking is lost completely, hide the entire group. Avoid floating labels after track loss, screen-locked static text, leaders crossing faces, or overcrowding multiple labels.",
+  "coreTraits": [
+    {
+      "label": "坐标锁死",
+      "text": "锚点实时绑定目标坐标，引线与文字按固定偏移同步跟随。"
+    },
+    {
+      "label": "遮挡收放",
+      "text": "前景挡住目标时缩成小点，重现后展开，丢失目标则整组隐藏。"
+    },
+    {
+      "label": "避让主体",
+      "text": "引线与标签避开人脸与核心动作区，单屏控制标注数量。"
+    },
+    {
+      "label": "降级兜底",
+      "text": "缺乏稳定跟踪数据时改用固定标注并手动逐帧校正。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:53"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "N1002",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "音高渐强预告声",
+      "alt": "5.0 秒离线合成：0.15–4.15s 三声道失谐合成器 110→660 Hz 指数滑升 + STFT 时变低通噪声 300→8500 Hz，4.15s 12ms 截断 + 0.14s 呼吸空隙 + 4.29s 低频释放。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D50/W1236/audio",
+      "file": "audio-e6659355.m4a",
+      "type": "audio",
+      "seconds": 5.0,
+      "sha": "c3f34b66c8a88c4da3118604a3bb9b9e3e138289ad473081b33940f320d8c13c",
+      "at": "2026-12-27T22:01:29",
+      "lufs": -14.5
+    }
+  ]
+}

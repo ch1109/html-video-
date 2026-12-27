@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E112",
   "whyItWorks": "画面骤缩为带两侧齿孔的胶片单格，随放映机先加速再减速的卷带滚动停稳在下一格，直接调用老电影院的机械换帧记忆，赋予剪辑浓郁的复古纪实质感。",
+  "generalPromptZh": "在复古纪实、档案回顾或影史题材的【前场画面A】与【后场画面B】之间制作实体胶片齿孔走带转场（前后片段各留余量）。阶段一：【前场画面A】略微收框显出左右两侧带真实齿孔的实体胶片画格；阶段二：胶片带沿纵向先加速后减速飞快走带滚过，高速度段叠加匹配方向的竖向动态模糊（绝不清晰生硬像翻相册），并在高速走带中顺势切入【后场画面B】所在画格；阶段三：胶片减速卡位停稳并重新撑满全屏展示【后场画面B】。禁止强配前沿新潮数码产品显得陈旧，或走带毫无动态模糊缺乏机芯速度感。",
+  "generalPromptEn": "Build a sprocketed film-strip roll transition between archival or retro [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: frame [SCENE_A] inside a physical film cell flanked by crisp sprocket holes on both edges. Phase 2: accelerate the film strip vertically through a fast scroll with matching vertical motion blur—never stiff sharp paging—landing smoothly onto [SCENE_B]'s frame. Phase 3: decelerate cleanly into gate lock and expand back to full-frame [SCENE_B]. Avoid pairing with cutting-edge modern tech where film feels dated, or omitting vertical motion blur.",
+  "coreTraits": [
+    {
+      "label": "双侧齿孔",
+      "text": "缩格后左右两侧呈现真实胶片齿孔与格间黑线特征。"
+    },
+    {
+      "label": "变速带糊",
+      "text": "走带严格先加速后减速并叠竖向模糊，杜绝像干翻相片。"
+    },
+    {
+      "label": "复古契合",
+      "text": "适合影史档案与怀旧纪实，前沿数码新品宣传慎用。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "接驳两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E112"
 }

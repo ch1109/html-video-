@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E114",
   "whyItWorks": "画面先压成水平亮线再坍缩成中心孤点归入一瞬纯黑，随即如显像管通电般重新展开，用极简强反差的开关机仪式干脆利落地斩断旧章节、重启新段落。",
+  "generalPromptZh": "在章节终结、时空断电或强烈段落隔断的【前场画面A】与【后场画面B】之间制作CRT显像管老电视关机再开机转场（前后片段各留余量）。阶段一：【前场画面A】清晰停留；阶段二：整幅画面先迅速垂直压扁成一条极细锐利的水平高亮白线（不可过粗失真），随即水平向画心极速收束为一个发亮白点并彻底熄灭，中段刻意保留短暂纯黑停顿；阶段三：自画心重新如开机般由点展线、由线撑满全屏，清晰浮现【后场画面B】并停稳。禁止用在连贯顺承叙事中段让人误以为全片结束，或亮线画得过粗不像老显像管。",
+  "generalPromptEn": "Animate a CRT television power-off and power-on transition between clearly separated [SCENE_A] and [SCENE_B] (preserving clip handles). Phase 1: hold [SCENE_A] steady. Phase 2: collapse the frame vertically into one razor-thin bright horizontal scan line, shrink it horizontally into a single glowing center dot, and extinguish it into a brief beat of pure black. Phase 3: reverse the sequence cleanly—dot to thin line to full screen—to reveal [SCENE_B]. Avoid using it mid-flow in continuous narration where it feels like an ending, or drawing a thick chunky line.",
+  "coreTraits": [
+    {
+      "label": "先线后点",
+      "text": "严格遵循压成极细亮线、缩成中心亮点、熄灭三步物理序。"
+    },
+    {
+      "label": "中段留黑",
+      "text": "关机熄灭后留短暂纯黑停顿，再逆序开机展开新画面。"
+    },
+    {
+      "label": "强隔断用",
+      "text": "适用于大章节切换或收束重启，连贯叙事中段切忌滥用。"
+    },
+    {
+      "label": "细线还原",
+      "text": "水平亮线纤细锐利还原显像管特征，视频前后留足余量。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:57",
   "sourceKey": "Outsource-W2B/W2B-B1/E114"
 }

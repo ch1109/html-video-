@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E109",
   "whyItWorks": "先由一点炸出蛛网裂纹停顿一瞬、再让玻璃碎片受重力加速坠落露出新场景，用“打破旧世界表象”的强烈视觉隐喻瞬间引爆情绪反转。",
+  "generalPromptZh": "在打破常规、冲突爆发或悬念揭晓的【前场画面A】与【后场画面B】之间制作物理玻璃碎裂坠落转场（前后片段各留余量）。阶段一：【前场画面A】清晰停留；阶段二：自单一受击点瞬间迸射出蛛网状清晰裂纹并短暂停留一拍，确立“先裂后碎”的物理因果；阶段三：裂开的玻璃碎片受重力作用由慢到快加速向下坠落出画，同时边缘带自然折射高光，彻底露出后方的【后场画面B】并停稳。禁止用于温馨平和段落惊吓观众，或让碎片匀速缓慢飘走失去真实重量感。",
+  "generalPromptEn": "Animate a physical glass-shatter transition between dramatic, rule-breaking [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] intact. Phase 2: spider-web crisp fracture lines outward from one impact point with a brief readable crack beat before separation. Phase 3: drop the shards downward under true gravitational acceleration—with crisp edge speculars—clearing cleanly off the bottom to reveal [SCENE_B] behind. Avoid jarring placement inside cozy heartwarming scenes, or floating shards away at constant weightless speed.",
+  "coreTraits": [
+    {
+      "label": "先裂后碎",
+      "text": "先由撞击点炸出蛛网裂纹停一拍，再整面瓦解掉落。"
+    },
+    {
+      "label": "重力加速",
+      "text": "玻璃碎片严格按重力加速度下坠出画，拒绝无重量飘走。"
+    },
+    {
+      "label": "冲突适配",
+      "text": "契合破局、震惊与戏剧冲突，温馨日常段落切忌惊吓。"
+    },
+    {
+      "label": "余量留足",
+      "text": "衔接两段视频素材时，前尾与后头须各预留完整转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E109"
 }

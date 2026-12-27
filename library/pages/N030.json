@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N030",
+  "generalPromptZh": "借助【前场画面A】中真实存在的【高亮光源区（如窗户或日光）】平滑过曝切入【后场画面B】（前后可安排同一【呼应标志物】建立回忆联结）。阶段一：【前场画面A】安静静止停留；阶段二：柔和白光自【高亮光源区】平缓向外扩散蔓延（绝非突然刺眼闪白），约1.2秒内整幅画面温和融进纯白并短暂定格约0.3秒；阶段三：纯白自四周缓缓退去，【后场画面B】中较暗的主体轮廓先于明亮背景浮现，随后完整露出清晰的新场景并停稳。禁止无光源凭空爆白、刺眼急闪或前后呼应标志物外形失真。",
+  "generalPromptEn": "Transition from [SCENE_A] into [SCENE_B] through a motivated overexposure bloom originating from a real [BRIGHT_SOURCE] (optionally linking a shared [ANCHOR_LANDMARK] across both eras). Phase 1: hold [SCENE_A] calmly. Phase 2: expand soft white light gradually outward from [BRIGHT_SOURCE] over ~1.2s—never a harsh flash—melting gently into pure white for a ~0.3s hold. Phase 3: recede the white bloom from the edges so darker subjects in [SCENE_B] emerge before bright highlights, settling clearly on the full scene. Avoid unmotivated full-frame flashes, jarring spikes, or inconsistent shapes on shared landmarks.",
+  "coreTraits": [
+    {
+      "label": "真源扩散",
+      "text": "白光严格从前场可信的真实亮源区平缓向外蔓延过曝。"
+    },
+    {
+      "label": "纯白短停",
+      "text": "中段温和融进纯白并停留约0.3秒，全程杜绝刺眼闪白。"
+    },
+    {
+      "label": "暗部先现",
+      "text": "退曝进入新场景时，深色主体比高光背景更早浮出层次。"
+    },
+    {
+      "label": "物件呼应",
+      "text": "前后场景共用外形一致的标志物，自然建立回忆与时空联结。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:57"
+}

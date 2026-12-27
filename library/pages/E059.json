@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E059",
+  "generalPromptZh": "依据最终配乐提取的【节拍时间表】制作累积式分拍盖印构图动效（配色【主图形色】与【副图形色】，严控每秒大面积明暗变化不超过3次防闪烁）。阶段一：按每拍精准对齐鼓点，强拍盖下大尺寸【主图形】、弱拍补入小尺寸【副图形】，每枚以约0.1秒由1.3倍压定至原大，且所有盖下的图形永久留存逐步拼成完整阵型；阶段二：中心主圆补齐后，在末拍闭合外环并将整体构图平滑缩小约30%，拉远停稳呈现【完整徽章/总图】。禁止图形滞后鼓点、每拍全屏闪白、盖新消旧或终局拼不成完整结构。",
+  "generalPromptEn": "Drive a cumulative beat-stamp composition from the final music track's [BEAT_MAP] using [PRIMARY_SHAPE_COLOR] and [SECONDARY_SHAPE_COLOR] (keeping large luminance flashes <=3 per second). Phase 1: lock each stamp tightly to the beat—large [PRIMARY_SHAPES] on strong beats, small [SECONDARY_SHAPES] on weak beats—pressing each from 1.3x down to 1.0x over ~0.1s while keeping all prior stamps onscreen to build one cohesive emblem. Phase 2: fill the center, close the outer ring on the final beat, and pull back by shrinking the whole mark ~30% to hold the complete [EMBLEM_LAYOUT]. Avoid lagging beats, full-screen white flashes, vanishing earlier stamps, or disjointed geometry.",
+  "coreTraits": [
+    {
+      "label": "踩点压印",
+      "text": "严格对准终版音乐节拍表，每枚0.1秒由1.3倍压定至原大。"
+    },
+    {
+      "label": "强弱分型",
+      "text": "强拍落主大形、弱拍补小副形，已盖图形全部累积留存。"
+    },
+    {
+      "label": "末拍拉远",
+      "text": "终拍闭合外环并整体缩约三成，拉远定格展现完整徽章。"
+    },
+    {
+      "label": "光敏安全",
+      "text": "严禁每拍全屏闪白，每秒大面积明暗切换控制在三次内。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:55"
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "N258",
+  "generalPromptZh": "把环境主色反差鲜明的【前场空间A】与【后场空间B】贴合在三维立方体相邻两面，并用参考线提前锁死两场中共享【核心锚点（如桌椅与人物）】的完全一致像素坐标。阶段一：【前场空间A】正面静止停留建立人物与空间；阶段二：约2.0秒内整幅画面像实体立方体先慢后快再慢向左旋转90度，两面共用一条笔直垂直交界棱无裂缝，呈真实近边高、远边矮的透视投影变形（外底暗边克制不过宽）；阶段三：旋转精准停在90度不过头，【后场空间B】稳稳转至正面，共享【核心锚点】原位丝毫未动而周遭环境已彻底改天换地并停稳展示。禁止平面假滑动无透视、交界棱裂开黑缝或锚点人物移位。",
+  "generalPromptEn": "Map strongly contrasting [SPACE_A] and [SPACE_B] onto two adjacent faces of a 3D cube while locking a shared [ANCHOR_SUBJECT] (such as desk and seated person) to identical pixel coordinates in both scenes. Phase 1: hold [SPACE_A] squarely face-on. Phase 2: rotate the cube 90 degrees left over ~2.0s (ease-in-out) with genuine perspective foreshortening (near edge taller, far edge shorter) joined cleanly along one crack-free vertical corner edge over a tight dark outer matte. Phase 3: lock precisely at 90 degrees with zero overshoot so [SPACE_B] faces front while [ANCHOR_SUBJECT] stays untouched in place. Avoid flat 2D slides, split corner seams, or shifting anchor coordinates.",
+  "coreTraits": [
+    {
+      "label": "共棱真透",
+      "text": "两场贴合立方体邻面共用笔直交界棱，呈现真实近大远小。"
+    },
+    {
+      "label": "锚点锁位",
+      "text": "前后共享主体与道具像素坐标完全重合，凸显环境瞬移。"
+    },
+    {
+      "label": "精准九十",
+      "text": "约2秒先慢后快再慢转向，严密停在90度正面绝不过头。"
+    },
+    {
+      "label": "色差抓眼",
+      "text": "两场环境主色拉开强反差，外底露黑边严格控制克制宽度。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:58"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "N1006",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "房间底噪铺底",
+      "alt": "10.0 秒离线合成平稳室内空气底噪：轻相关立体声粉红倾斜频谱 + 110/240 Hz 室内微弱驻波 + 48–2400 Hz 平滑带通，首尾 0.8s 淡化；为方便在线试听校准至 -16 LUFS（实片请降至 -35 至 -45 dBFS）。",
+      "tool": "Python DSP 离线合成 + ffmpeg ebur128",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "OUT-D51/W1241/audio",
+      "file": "audio-c591d668.m4a",
+      "type": "audio",
+      "seconds": 10.0,
+      "sha": "67d267b6642f43759068673e81e94369f08788b8bd31536701281118e8215f7c",
+      "at": "2026-12-27T22:01:31",
+      "lufs": -16.1
+    }
+  ]
+}

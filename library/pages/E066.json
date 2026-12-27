@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E066",
   "whyItWorks": "镜头沿消失点极速前冲拉出径向动态模糊，把观众的视野强行吸进画面中心，借高速运动盲区掩盖前后街景跳切，同时保留强烈的空间穿越惯性。",
+  "generalPromptZh": "在透视消失点接近且前进方向一致的【前场纵深画面A】与【后场纵深画面B】之间制作冲刺推近转场（视频剪辑前后各留转场余量）。阶段一：【前场纵深画面A】短暂停顿建立空间纵深；阶段二：镜头朝消失点深处由慢到快猛烈加速推进，伴随以消失点为中心的放射状动态模糊，在推进最快最糊的峰值帧无缝切入【后场纵深画面B】；阶段三：承接同一前冲惯性由快到慢明显减速，清晰定格于【后场纵深画面B】。禁止前后朝向相反造成撞墙错觉、全程匀速缺乏冲劲或消失点偏移过远。",
+  "generalPromptEn": "Execute a dash-zoom push transition between [DEPTH_SCENE_A] and [DEPTH_SCENE_B] sharing closely aligned vanishing points and forward motion axes (with clip handles). Phase 1: hold [DEPTH_SCENE_A] briefly to establish depth. Phase 2: accelerate aggressively toward the vanishing point with radial zoom blur, hiding the cut to [DEPTH_SCENE_B] at peak forward speed and blur. Phase 3: carry momentum through a clear deceleration phase to settle crisply on [DEPTH_SCENE_B]. Avoid conflicting directions that feel like hitting a wall, flat constant speed without punch, or mismatched vanishing points.",
+  "coreTraits": [
+    {
+      "label": "消失点近",
+      "text": "前后两场透视消失点与前进方向一致，避免撞墙割裂感。"
+    },
+    {
+      "label": "先加后减",
+      "text": "明确做出前段加速冲刺与后段减速刹停，禁用呆板匀速。"
+    },
+    {
+      "label": "放射藏切",
+      "text": "以消失点为中心叠加放射动态模糊，最糊峰值完成换景。"
+    },
+    {
+      "label": "预留余量",
+      "text": "接两段视频时前段尾与后段头须各预留足够转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:55",
   "sourceKey": "Outsource-W2B/W2B-B1/E066"
 }

@@ -2,7 +2,27 @@
   "v": 1,
   "id": "E089",
   "whyItWorks": "一滴浓墨落纸后沿宣纸纤维由一点向四周深浅不均地自然洇开，墨影内部直接透出下一幕影像，兼具东方水墨留白韵味与由点及面的强烈视线牵引力。",
+  "generalPromptZh": "在素雅留白、东方或克制色调的【前场画面A】与【后场画面B】之间制作宣纸墨染洇开转场（视频剪辑前后各留余量）。阶段一：【前场画面A】静定停留；阶段二：一滴浓墨自画面单一落点滴下，沿真实纸张纤维纹理向四周不规则洇散，渗出边缘呈现浓淡深浅层次（绝非生硬规整的几何圆），墨迹内部同步浮现【后场画面B】；阶段三：墨韵铺满画幅并平滑收敛，清晰定格【后场画面B】。禁止强用于高饱和五彩热闹画面导致混色发脏，或洇散轨迹过于圆整沦为普通圆形遮罩。",
+  "generalPromptEn": "Animate an ink-bleed transition on fibrous paper between restrained, understated [SCENE_A] and [SCENE_B] (with clip handles). Phase 1: hold [SCENE_A] calmly. Phase 2: land a single ink drop at one origin point and bleed it organically along paper fibers with rich tonal gradients from dense core to pale feathered edges—never a geometric circle—revealing [SCENE_B] inside the spreading ink. Phase 3: expand across the frame and settle cleanly into [SCENE_B]. Avoid bright busy multicolor scenes that turn muddy, or overly circular spreads that look like basic circle wipes.",
+  "coreTraits": [
+    {
+      "label": "单点起洇",
+      "text": "墨滴从单一落点沿纸纹纤维向外自然洇散，轨迹有机不圆。"
+    },
+    {
+      "label": "浓淡层次",
+      "text": "渗出边缘自带由深到浅的墨韵过渡，墨内同步显现新图。"
+    },
+    {
+      "label": "素雅契合",
+      "text": "适配留白与低饱和画面，高饱和热闹彩图慎用免显脏。"
+    },
+    {
+      "label": "前后留帧",
+      "text": "衔接两段视频素材时，前尾与后头须各预留转场时长。"
+    }
+  ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-27T22:01:56",
   "sourceKey": "Outsource-W2B/W2B-B1/E089"
 }

@@ -1,29 +1,49 @@
 {
- "v": 1,
- "id": "E011",
- "gradeNotes": {
-  "summary": "在中心主体区域保留高饱和暖色与锐度，向外柔和过渡为低饱和冷灰底纸，用局部显影把视线收拢至橘猫与藤椅。",
-  "checks": [
-   {
-    "zone": "accent",
-    "label": "藤椅上的橘猫",
-    "before": "暖橙毛色融在同样偏黄的墙面中。",
-    "after": "保留鲜明橘黄毛色与藤条纹理，主体从背景跳出。"
-   },
-   {
-    "zone": "shadow",
-    "label": "两侧泥墙与地砖",
-    "before": "整面墙壁均为土黄色且纹理明显。",
-    "after": "柔和褪色为冷灰淡底，大幅降低周边抢眼程度。"
-   },
-   {
-    "zone": "highlight",
-    "label": "白色搪瓷杯",
-    "before": "偏暖灰背景上的白杯。",
-    "after": "靠近过渡边缘保留干净冷白轮廓。"
-   }
-  ]
- },
- "by": "ft-intake",
- "at": "2026-12-27T01:36:47"
+  "v": 1,
+  "id": "E011",
+  "generalPromptZh": "以完全像素对齐的【单色底图】与【全彩原图】制作局部显影动效，从画面中的【核心证物/目标】开始上色。阶段一：先静止展示【单色底图】建立旧照基调；阶段二：以【核心证物/目标】遮罩为起点先显出真实色彩，目标轮廓全程不移位、不变形；阶段三：在约1.2秒内通过带不规则颗粒边界的噪声阈值由目标向外缓入缓出扩散，将周围单色画面逐步转为【全彩原图】；阶段四：停住供观察色彩关系。禁止从画面中心均匀画圆扩散、彩图与单色图构图错位或未考证颜色却不标明“推测复原”。",
+  "generalPromptEn": "Create a local color-development reveal between pixel-aligned [MONOCHROME_IMAGE] and [FULL_COLOR_IMAGE], originating from [KEY_OBJECT]. Phase 1: hold [MONOCHROME_IMAGE] briefly to establish the archival state. Phase 2: restore true color inside [KEY_OBJECT]'s exact mask first while keeping its silhouette completely static. Phase 3: over roughly 1.2s (ease-in-out), expand an organic, grain-edged noise threshold outward from [KEY_OBJECT] until the surrounding scene becomes [FULL_COLOR_IMAGE]. Phase 4: hold to inspect color relationships. Avoid uniform circular wipes from screen center, mismatched alignment between monochrome and color plates, or presenting unverified colors without an inferred-restoration note.",
+  "coreTraits": [
+    {
+      "label": "目标起色",
+      "text": "色彩严格从指定目标遮罩内率先显现，而非从画心平均扩散。"
+    },
+    {
+      "label": "像素对齐",
+      "text": "单色与彩色两层构图轮廓逐点一致，显影中目标零位移。"
+    },
+    {
+      "label": "颗粒前沿",
+      "text": "1.2秒噪声阈值扩张形成不规则颗粒边界，避免生硬圆形。"
+    },
+    {
+      "label": "考证标注",
+      "text": "历史旧物色彩无法考证时须注明推测复原，不冒充真实色。"
+    }
+  ],
+  "gradeNotes": {
+    "summary": "在中心主体区域保留高饱和暖色与锐度，向外柔和过渡为低饱和冷灰底纸，用局部显影把视线收拢至橘猫与藤椅。",
+    "checks": [
+      {
+        "zone": "accent",
+        "label": "藤椅上的橘猫",
+        "before": "暖橙毛色融在同样偏黄的墙面中。",
+        "after": "保留鲜明橘黄毛色与藤条纹理，主体从背景跳出。"
+      },
+      {
+        "zone": "shadow",
+        "label": "两侧泥墙与地砖",
+        "before": "整面墙壁均为土黄色且纹理明显。",
+        "after": "柔和褪色为冷灰淡底，大幅降低周边抢眼程度。"
+      },
+      {
+        "zone": "highlight",
+        "label": "白色搪瓷杯",
+        "before": "偏暖灰背景上的白杯。",
+        "after": "靠近过渡边缘保留干净冷白轮廓。"
+      }
+    ]
+  },
+  "by": "ft-intake",
+  "at": "2026-12-27T22:01:53"
 }

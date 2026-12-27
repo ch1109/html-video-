@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "E036",
+  "generalPromptZh": "基于同一镜头衍生的逐点像素对齐【清晰原层】与【雾化模糊层】（色彩曝光完全一致），制作圆形清晰孔径揭示动效。阶段一：开场仅在边缘干净的主圆孔径内露出清晰【主角主体】，周边区域保持均匀雾化；阶段二：主圆实时紧跟【主角主体】移动，期间可配合辅助小圆短暂开合提示细节；阶段三：主圆半径在0.8秒内由慢到快扩张至超过画面对角线一半，彻底盖过四个画角，全屏转为清晰全景并停稳展示。禁止圆内与圆外机位不符、孔径滞后丢人、放大后四角残雾或两层偏色。",
+  "generalPromptEn": "Build a circular clear-aperture reveal using pixel-aligned [SHARP_LAYER] and [BLURRED_LAYER] plates derived from the exact same shot with identical color grading. Phase 1: open with a crisp-edged main circle framing [HERO_SUBJECT] sharply against the soft blurred surroundings. Phase 2: track [HERO_SUBJECT] continuously with the main circle while optional smaller inspection apertures open and close briefly. Phase 3: accelerate the main circle's radius over 0.8s past half the screen diagonal so it clears all four corners, holding the full sharp scene cleanly. Avoid mismatched camera angles between layers, lagging tracking, leftover corner haze, or color shifts.",
+  "coreTraits": [
+    {
+      "label": "同源对齐",
+      "text": "清晰层与模糊层必须来自同一画面，像素与色彩逐点一致。"
+    },
+    {
+      "label": "紧跟主角",
+      "text": "边缘干净的圆孔实时套住主体移动，绝不滞后丢目标。"
+    },
+    {
+      "label": "盖过四角",
+      "text": "末段0.8秒加速扩至超过半对角线，彻底清除四角残雾。"
+    },
+    {
+      "label": "小圆点缀",
+      "text": "中段可辅助小圆短暂开合，终态停稳呈现完整清晰全景。"
+    }
+  ],
+  "by": "agent",
+  "at": "2026-12-27T22:01:54"
+}
