@@ -1,0 +1,149 @@
+{
+  "v": 1,
+  "id": "WK-0028",
+  "title": "机械表的原理---机械运行的全过程大揭秘",
+  "author": "药乐车表爱好者",
+  "say": "442 秒的机械手表三维原理拆解动画，在灰白中性底上将整枚腕表与机芯逐层透明化拆开，依次演示主发条、齿轮传动系、擒纵机构和平衡轮的运转与夹板装回。",
+  "take": "全片用“中性灰背景+低饱和银灰零件+高饱和黄铜/红宝石重点着色+同色引导线文字”的工业科普套路，即便上百个零件同屏，视线也能立刻落在当前讲解的核心部件上。",
+  "limits": "1. 属于三维自动/步骤拆解动画而非带可拖拽网页滑块的交互页；2. 发布于 2021-10-13，早于近两年偏好范围；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（三维机械结构动画）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Df4y177y7/",
+      "why": ""
+    }
+  ],
+  "published": "2021-10-13",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 442,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Df4y177y7/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 90880,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Df4y177y7/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 1958,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Df4y177y7/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 3293,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Df4y177y7/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 69,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Df4y177y7/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 540,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 40.0,
+      "title": "外壳透明露机芯层",
+      "see": "第 0 至 40 秒，浅灰中性背景上完整的机械腕表保持居中，金属表壳与表盘变为半透明，露出内部多层齿轮、发条盒和红色宝石轴承的纵深排列。",
+      "why": "先让观众看到所有零件都在同一副壳子里各占一层，建立空间坐标后再逐件拆解不会迷失方向。",
+      "how": "1. 保持中性浅灰背景和固定主体位置；2. 将非重点外壳设为低对比度半透明材质；3. 先做 1–2 秒整机透视定场，再逐步拉开部件间距。",
+      "refs": [
+        "N230"
+      ],
+      "dims": [
+        "material",
+        "camera",
+        "layout"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 115.0,
+      "to": 145.0,
+      "title": "重点齿轮高亮标注",
+      "see": "第 115 至 140 秒，机芯夹板等外围结构压成淡灰半透明，只有当前讲解的中心轮、三轮、四轮与红宝石轴承保留明黄与玫红高亮，旁侧用白色细线拉出双语名称如“center wheel 中心轮”“third wheel 中间轮”。",
+      "why": "把 90% 的配角零件统一压灰，只点亮当前讲的 1–2 个传动件，复杂度再高也能一眼分清因果链条。",
+      "how": "1. 统一把背景与配角部件设为无色灰金属或半透明；2. 仅为当前主讲零件赋予高饱和功能色（如黄铜、洋红）；3. 用细引线就近贴上不超过 4 个字的部件标签。",
+      "refs": [
+        "N230"
+      ],
+      "dims": [
+        "color",
+        "type",
+        "layout"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 250.0,
+      "to": 320.0,
+      "title": "摆轮擒纵运转特写",
+      "see": "第 250 至 315 秒，标题卡“ESCAPEMENT & BALANCE WHEEL 擒纵机构和平衡轮”切入，镜头推近黄色摆轮、擒纵叉与擒纵轮的啮合处，银灰底座退后，清楚展现零件逐层叠合与往复摆动。",
+      "why": "先给章节大字卡再拉近核心动作部件，保留明黄色主体与灰底的反差，把精密节拍感放大给观众看。",
+      "how": "1. 重要子系统前用干净的居中标题卡过渡；2. 放大局部时仍保留相邻灰色参照物以防看不清装配关系；3. 放慢节拍动作留出观察时间。",
+      "refs": [
+        "N230"
+      ],
+      "dims": [
+        "camera",
+        "motion",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c4",
+      "from": 400.0,
+      "to": 435.0,
+      "title": "多层夹板逐层归位",
+      "see": "第 400 至 430 秒，画面依次展示“main plate 主夹板”“barrel bridge 筒形桥”“train wheel bridge 上夹板”“balance bridge 平衡桥”从分解状态逐层贴合归位并最终合上整表外壳。",
+      "why": "结尾把前面拆开讲完的零件按层级一一装回，既收束结构又强化了“一层层拆合”的整体记忆。",
+      "how": "1. 结尾预留装配回放段，按从底板到表壳的顺序逐层落位；2. 每落一层同步浮现 1 个短标签，最后 2 秒切换回完整成品外观。",
+      "refs": [
+        "N230"
+      ],
+      "dims": [
+        "narrative",
+        "transition"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/02",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

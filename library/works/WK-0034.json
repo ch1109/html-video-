@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "id": "WK-0034",
+  "title": "30秒讲述优秀人工智能宣传片！产品功能展示一目了然",
+  "author": "元意空间科技动画",
+  "say": "61 秒的产品界面宣传动效短片，实际展示的是“The new Office App”的手机端功能：以明亮的文档卡片开场，逐一特写拍照转文档、手写签名与 PDF 批注等功能，每个特写后立刻接回真实手机界面成品演示。",
+  "take": "干净的高节奏功能宣传公式：每段只放大一个具体操作（转换、签名、批注），短字标题贴在边缘留白处，随后马上把视角拉回斜铺的手机真实界面里看结果，既好看又好懂。",
+  "limits": "1. B 站标题写为“人工智能宣传片”但实际画面为 Microsoft Office App 宣传片（属商业工作室转载/展示案例）；2. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "没有说明（商业 UI 动态设计宣传片）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1A2yjBwEcJ/",
+      "why": ""
+    }
+  ],
+  "published": "2025-11-19",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 61,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1A2yjBwEcJ/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 528,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1A2yjBwEcJ/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 5,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1A2yjBwEcJ/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 10,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1A2yjBwEcJ/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1A2yjBwEcJ/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 18.0,
+      "title": "开场卡片接界面层叠",
+      "see": "第 0 至 12 秒，浅灰白底上“The new Office App”简短标题配漂浮彩色立体图标开场，随后立刻切入放大特写的多层文档界面与手机端功能卡片叠放。",
+      "why": "第一眼用清爽标题和主图标定调，不讲废话直接把界面拆成多层卡片推到眼前，节奏明快。",
+      "how": "1. 开场 2 秒内摆出极简产品名与主视觉图标；2. 立刻把核心界面拆成 3–4 层悬浮卡片做放大推进；3. 保持浅中性底色让彩色卡片自然跳出来。",
+      "refs": [
+        "N213"
+      ],
+      "dims": [
+        "layout",
+        "motion",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 36.0,
+      "to": 60.0,
+      "title": "特写操作接成品界面",
+      "see": "第 36 至 54 秒，亮紫红斜切背景上依次特写“Convert images into files”表格扫描、“Signature”签名三色圆点控件特写，以及“Actions like sign a PDF”完整手机成品界面展示。",
+      "why": "每次只放大一个关键功能控件，紧接着立刻展示手机上的真实成品效果，观众一分钟就能记住三个核心卖点。",
+      "how": "1. 按“单功能特写→短标题→手机成品界面”三步循环排布；2. 短标题不超过 4–5 个英文词或 8 个汉字并置于右上留白；3. 用统一的高饱和渐变底色串联各段。",
+      "refs": [
+        "N213"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "rhythm"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/08",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}

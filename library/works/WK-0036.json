@@ -1,0 +1,99 @@
+{
+  "v": 1,
+  "id": "WK-0036",
+  "title": "Blender风格化城市可视化动画",
+  "author": "羊小波blender",
+  "say": "16 秒的 Blender 风格化等距微缩城市可视化动画，在深蓝暗底与程序化纹理网格上，将周围建筑群压为冷灰暗调，依次高亮亮橙色地标方块与发光路线，并联动左下角仪表数据。",
+  "take": "非常适合用来参考“暗底网格上长出局部微缩焦点”的构图：大面积灰暗建筑群退后当底板，唯一高饱和的暖橙色光柱、路径和气泡瞬间把视线钉死在目标地块上。",
+  "limits": "1. 该片是等距暗底微缩城市局部亮起路径的演示，并非从圆形光圈边缘向外生长树木小车的动画；2. 时长仅 16 秒，公开预览帧仅 5 帧；3. 核验方式：通过 B 站免登公开 view 接口与官方 videoshot 预览雪碧图逐格实看关键帧（未下载视频流、未逐秒听音轨）。",
+  "tools": "标题与简介注明使用 Blender 程序化纹理与波纹扩散节点制作",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1NU411F7gf/",
+      "why": ""
+    }
+  ],
+  "published": "2024-03-06",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 16,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "2026-12-27",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1NU411F7gf/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 4493,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1NU411F7gf/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 35,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1NU411F7gf/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 104,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1NU411F7gf/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 14,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1NU411F7gf/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 3,
+      "at": "2026-12-27",
+      "basis": "B站免登公开接口（api.bilibili.com/x/web-interface/view data.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 0.0,
+      "to": 15.0,
+      "title": "暗底网格亮起橙地标",
+      "see": "第 0 至 15 秒，深蓝黑等距网格上排布着低饱和灰蓝色微缩建筑群，从初始暗景中逐渐点亮一处暖橙色定位气泡、一座半透明发光橙色柱体与一条贯通街区的橙红曲线路径，左侧同步显示白色极简数据指标与环形进度。",
+      "why": "先把整个微缩网格世界压进冷暗底里，只把当前要展示的地块和路线点亮成暖橙色，主次关系极其干净。",
+      "how": "1. 把非焦点建筑和地面统一设为低饱和深蓝灰并加细微网格纹理；2. 只给 1–2 个目标地块与连接路径赋予暖橙色自发光材质；3. 角落保留轻量化单色统计环衬托信息感。",
+      "refs": [
+        "N227"
+      ],
+      "dims": [
+        "color",
+        "material",
+        "layout"
+      ]
+    }
+  ],
+  "sourceKey": "T08-2/10",
+  "by": "t08-scout",
+  "at": "2026-12-27T11:58:00"
+}
