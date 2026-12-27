@@ -1,0 +1,20 @@
+{
+  "id": "N1135",
+  "title": "错峰序列编排",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.35,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "9 张网格卡片共享同一上移缩放模板，按 65ms 固定错峰延时沿阅读方向波浪展开，下方附实时重叠时序条。",
+  "params": [],
+  "wall": "16:9"
+}

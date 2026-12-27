@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "id": "N1139",
+  "definition": "抓起卡片瞬间抬升投影，拖近合法槽位亮出虚框吸附预示，松手落定或越界取消弹回原位",
+  "whyItWorks": "像把冰箱贴拿起来贴到格子板上：一拿起来就有影子，凑近目标格立刻亮框提示，松手自动吸正，放歪了弹回原处。",
+  "interactive": {
+    "kind": "drag-snap",
+    "title": "拖放吸附与落点预示沙盒",
+    "guide": "拖动卡片至目标槽位体验虚框预示与吸附落位；拖到锁定槽触发报错，按 Esc 或松手在空白处取消弹回，支持方向键+Enter/Esc。",
+    "states": [
+      "idle",
+      "hover",
+      "dragging",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "items": [
+      {
+        "id": "task-card",
+        "label": "可拖拽任务卡片",
+        "group": "task"
+      }
+    ],
+    "zones": [
+      {
+        "id": "source-slot",
+        "label": "待排槽位",
+        "accept": "task",
+        "x": 20.0,
+        "y": 52.0
+      },
+      {
+        "id": "target-slot",
+        "label": "目标投放槽",
+        "accept": "task",
+        "x": 50.0,
+        "y": 52.0
+      },
+      {
+        "id": "locked-slot",
+        "label": "锁定槽（不可投）",
+        "accept": "none",
+        "x": 80.0,
+        "y": 52.0
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:14:04"
+}

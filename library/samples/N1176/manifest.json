@@ -1,0 +1,20 @@
+{
+  "id": "N1176",
+  "title": "镜内曝光过渡",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "左右分屏对照人物走入亮窗时的原始过曝死白与经 2.4 秒缓入缓出曝光补偿后的稳态亮度曲线。",
+  "params": [],
+  "wall": "16:9"
+}

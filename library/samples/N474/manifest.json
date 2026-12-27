@@ -1,0 +1,22 @@
+{
+  "id": "N474",
+  "title": "工作台工程面板骨架占位",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "演示固定高度灰块骨架扫光、原位渐显零跳版填充、弱网单区超时重试及重置。",
+  "params": [],
+  "wall": "16:9"
+}

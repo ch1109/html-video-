@@ -1,0 +1,33 @@
+{
+  "id": "N1042",
+  "title": "形态渐变过渡",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "主体轮廓顶点由圆形徽标连续弹性插值为六边灯笼轮廓，色彩与背景同步平稳过渡。",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一段画面",
+      "type": "image",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一段画面",
+      "type": "image",
+      "default": ""
+    }
+  ],
+  "wall": "16:9"
+}

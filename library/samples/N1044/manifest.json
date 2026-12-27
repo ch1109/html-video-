@@ -1,0 +1,20 @@
+{
+  "id": "N1044",
+  "title": "折线趋势图",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.5,
+  "poster": 3.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "按真实时间间隔绘制双曲线，遇到缺测区间自动断开并在线尾直接标注名称。",
+  "params": [],
+  "wall": "16:9"
+}

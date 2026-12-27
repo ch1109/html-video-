@@ -1,0 +1,20 @@
+{
+  "id": "N1129",
+  "title": "刚体碰撞落位",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "六块坚硬字符积木受统一重力依次坠落，彼此发生刚体碰撞、角度偏转与阻尼停稳，全程零软体压扁。",
+  "params": [],
+  "wall": "16:9"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "N1144",
+  "title": "周期铺砌瓦片拼接",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "基于边中点对称的特鲁谢双圆弧瓦片铺满画布，沿斜向波前平滑旋转局部瓦片 90 度实时重连曲线通路。",
+  "params": [],
+  "wall": "16:9"
+}

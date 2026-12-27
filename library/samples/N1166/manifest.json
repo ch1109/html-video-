@@ -1,0 +1,20 @@
+{
+  "id": "N1166",
+  "title": "错拍波浪拖尾",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "8 节串联脊柱游鱼自头部向尾梢逐节叠加 0.48 rad 相位延迟并放大末梢振幅，流畅传递连续 S 形波浪。",
+  "params": [],
+  "wall": "16:9"
+}

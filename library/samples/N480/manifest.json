@@ -1,0 +1,22 @@
+{
+  "id": "N480",
+  "title": "灰片 Log 原素材与调色定稿卷帘对比",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "拖动竖向卷帘分割线或点选检查点对比前后画面差异，点击只读锁定层触发保护提示。",
+  "params": [],
+  "wall": "16:9"
+}

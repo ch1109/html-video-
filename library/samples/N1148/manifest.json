@@ -1,0 +1,20 @@
+{
+  "id": "N1148",
+  "title": "织物风吹飘动模拟",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.3,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "顶边五点锚定的 18×12 柔性织物网格受重力垂坠与阵风扫过，按网格面倾角实时渲染丝绸褶皱明暗。",
+  "params": [],
+  "wall": "16:9"
+}

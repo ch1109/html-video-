@@ -1,0 +1,20 @@
+{
+  "id": "N1150",
+  "title": "光线步进距离场造型",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "逐像素执行三维有向距离场球面步进求交与多项式平滑融合（smin），实时渲染无网格液态金属球环雕塑。",
+  "params": [],
+  "wall": "16:9"
+}

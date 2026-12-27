@@ -1,0 +1,20 @@
+{
+  "id": "N1141",
+  "title": "算法细分递归树",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 3.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "从底部主干按固定缩放比逐代递归展开至第 8 层，并周期调制分叉角度展现全树自相似联动。",
+  "params": [],
+  "wall": "16:9"
+}

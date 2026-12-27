@@ -1,0 +1,22 @@
+{
+  "id": "N914",
+  "title": "即时撤销示例",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "四张卡片列表移出收藏项后弹出底部深色撤销条，点击单步原位恢复并触发绿色边框确认。",
+  "params": [],
+  "wall": "16:9"
+}

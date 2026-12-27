@@ -1,0 +1,20 @@
+{
+  "id": "N1047",
+  "title": "面积堆叠趋势图",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.5,
+  "poster": 3.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "从零基线向上层层堆叠三组同单位业务收入，顶缘轮廓直显总盘增长与构成消长。",
+  "params": [],
+  "wall": "16:9"
+}

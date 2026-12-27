@@ -1,0 +1,22 @@
+{
+  "id": "N472",
+  "title": "工程模板卡原位展开详情",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "演示卡片悬停浮起、原位平滑展开详情、锁定项权限报错反馈及按 Esc 收回列表。",
+  "params": [],
+  "wall": "16:9"
+}

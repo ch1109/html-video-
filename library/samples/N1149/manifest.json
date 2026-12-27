@@ -1,0 +1,20 @@
+{
+  "id": "N1149",
+  "title": "视觉反馈迭代",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "以 28 层确定性历史回溯展开双帧缓存微缩、微旋与亮度衰减，实时生成色相递进的递归漩涡拖尾。",
+  "params": [],
+  "wall": "16:9"
+}

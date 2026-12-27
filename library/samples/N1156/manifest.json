@@ -1,0 +1,20 @@
+{
+  "id": "N1156",
+  "title": "真人逐格定格",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "三脚架固定街景下以 6 fps 离散逐格连播立正人物贴地滑行与中段反重力腾空，带轻微实拍曝光波动。",
+  "params": [],
+  "wall": "16:9"
+}

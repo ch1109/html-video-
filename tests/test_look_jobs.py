@@ -432,16 +432,35 @@ def test_pictures_are_only_ordered_for_researched_words(env):
         None,
     )
     if raw_name is None:
-        # 领域 01 全量考据清零后，在隔离副本中挑选一条无示范图且非组合部件的独立词重置为 raw，保持原有验证逻辑不变
+        # 领域 01 全量考据且满图清零后，在隔离副本中先摘除两条独立词的 demo 关联：
+        # 第 1 条重置为 raw（用于验证未考据不下单），第 2 条保持 own（确保 before_wants 至少含 1 条已考据独立词）。
         d = atlas.load(root, "01")
+        picked = []
         for idx, t in enumerate(d["terms"]):
             tid = t["id"]
             if t.get("state") == "own" and t.get("name") != "清线风格" and tid not in combo_part_ids and not any(x["role"] == "demo" for x in have.get(tid, [])):
-                raw_name = t["name"]
-                d["terms"][idx] = {k: v for k, v in t.items() if k in ("id", "name", "sub", "axis")}
-                d["terms"][idx]["state"] = "raw"
-                atlas._write(root, "01", d)
-                break
+                picked.append((idx, t))
+                if len(picked) == 1:
+                    break
+        if not picked:
+            cands = [
+                (idx, t) for idx, t in enumerate(d["terms"])
+                if t.get("state") == "own" and t.get("name") != "清线风格" and t["id"] not in combo_part_ids
+            ]
+            assert len(cands) >= 2
+            picked = cands[:2]
+            drop_tids = {t["id"] for _, t in picked}
+            lf = atlas.folder(root) / "links.txt"
+            kept_lines = [
+                line for line in lf.read_text("utf-8").splitlines()
+                if line.startswith("#") or not (line.split()[0:1] and line.split()[0] in drop_tids and line.split()[2:3] == ["demo"])
+            ]
+            lf.write_text("\n".join(kept_lines) + "\n", encoding="utf-8")
+        idx, t = picked[0]
+        raw_name = t["name"]
+        d["terms"][idx] = {k: v for k, v in t.items() if k in ("id", "name", "sub", "axis")}
+        d["terms"][idx]["state"] = "raw"
+        atlas._write(root, "01", d)
         all_terms = atlas.terms(root)
     before_wants = jobs._picture_wants(root)
     assert before_wants and all(

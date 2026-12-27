@@ -1,0 +1,20 @@
+{
+  "id": "N1131",
+  "title": "阶跃顿挫插值",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "同屏对照 8 格离散阶跃跳变与连续平滑曲线，包含机械跳格表盘与直角锯齿时间波形。",
+  "params": [],
+  "wall": "16:9"
+}

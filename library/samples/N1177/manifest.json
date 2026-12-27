@@ -1,0 +1,20 @@
+{
+  "id": "N1177",
+  "title": "闪屏与频闪消除",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "分屏对照高频 LED 逐帧亮度频闪与经 9 帧时间滑动窗口均值滤波后的稳定曝光输出及实时示波。",
+  "params": [],
+  "wall": "16:9"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "N1049",
+  "title": "矩阵热力图",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.5,
+  "poster": 3.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "5×8二维周期方格矩阵搭配单调感知色带与底栏色标尺，快速定位高密热点区。",
+  "params": [],
+  "wall": "16:9"
+}

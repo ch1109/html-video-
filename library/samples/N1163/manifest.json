@@ -1,0 +1,20 @@
+{
+  "id": "N1163",
+  "title": "慢入慢出间距控制",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.35,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "上下双轨对照匀速等距与慢入慢出（两端密叠、中段拉稀），并附 16 帧洋葱皮间距标尺。",
+  "params": [],
+  "wall": "16:9"
+}

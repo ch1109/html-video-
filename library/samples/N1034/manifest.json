@@ -1,0 +1,33 @@
+{
+  "id": "N1034",
+  "title": "线性划像",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "一条18度斜向硬边附带暖橙色带横扫全屏，原地将前段昼景替换为后段暖室。",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一段画面",
+      "type": "image",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一段画面",
+      "type": "image",
+      "default": ""
+    }
+  ],
+  "wall": "16:9"
+}

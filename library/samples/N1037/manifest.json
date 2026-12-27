@@ -1,0 +1,33 @@
+{
+  "id": "N1037",
+  "title": "百叶条带划像",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "画幅等分为10条水平百叶错峰收窄，中段形成新旧交错条纹并完整露出后段。",
+  "params": [
+    {
+      "key": "from",
+      "label": "前一段画面",
+      "type": "image",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一段画面",
+      "type": "image",
+      "default": ""
+    }
+  ],
+  "wall": "16:9"
+}

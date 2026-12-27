@@ -1,0 +1,20 @@
+{
+  "id": "N1147",
+  "title": "软体挤压变形模拟",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "两颗带内部气压与面积保持约束的 24 节点软体球先后坠地与互挤，接触面真实压平鼓胀并果冻微颤复原。",
+  "params": [],
+  "wall": "16:9"
+}

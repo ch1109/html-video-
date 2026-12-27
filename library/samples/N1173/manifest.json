@@ -1,0 +1,20 @@
+{
+  "id": "N1173",
+  "title": "三维反求跟踪合成",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "虚拟相机绕轨平滑移动时同步重投三维地面网格、特征跟踪点与锚定立体方块，底座零漂移并带接触阴影。",
+  "params": [],
+  "wall": "16:9"
+}

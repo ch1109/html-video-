@@ -1,0 +1,20 @@
+{
+  "id": "N1160",
+  "title": "待机微动与呼吸循环",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "角色双脚锁定地面零漂移，胸腔按 2.5 秒周期微幅起伏，头颈与双臂滞后 0.14 秒自然随动并附呼吸曲线。",
+  "params": [],
+  "wall": "16:9"
+}

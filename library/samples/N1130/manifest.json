@@ -1,0 +1,20 @@
+{
+  "id": "N1130",
+  "title": "越位弹簧停稳",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "同屏对比低阻尼越位、标准欠阻尼与临界阻尼三种弹簧方程，并在第 2.4 秒演示半途打断的速度继承折返。",
+  "params": [],
+  "wall": "16:9"
+}

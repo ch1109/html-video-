@@ -1,0 +1,20 @@
+{
+  "id": "N1151",
+  "title": "域扭曲像素流变",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "通过两层嵌套噪声域扭曲 f(p + f(p + t)) 直接按闭式坐标计算大理石烟云流变纹理，无需帧缓存即可任意跳帧。",
+  "params": [],
+  "wall": "16:9"
+}

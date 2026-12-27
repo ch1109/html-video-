@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "id": "N913",
+  "interactive": {
+    "kind": "skeleton-load",
+    "title": "流式呈现示例",
+    "guide": "观察三阶段卡片在顶部锚点锁死不变的前提下，从 2 行、5 行增量铺展至 8 行并伴随蓝色光标提示；可点击按钮模拟增量输出、中断报错或按 Esc 复位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "blocks": [
+      {
+        "id": "stage-1",
+        "kind": "card",
+        "title": "阶段 1 · 2 行输出",
+        "meta": "顶部锚点锁死，首批增量流式铺展 2 行并显示蓝色光标",
+        "fail": false
+      },
+      {
+        "id": "stage-2",
+        "kind": "card",
+        "title": "阶段 2 · 5 行输出",
+        "meta": "原地向下扩展至 5 行，避免已读内容跳动",
+        "fail": false
+      },
+      {
+        "id": "stage-3",
+        "kind": "list",
+        "title": "阶段 3 · 8 行输出",
+        "meta": "完整铺展至 8 行收尾，支持中途中断报错态演练",
+        "fail": true
+      }
+    ],
+    "modes": [
+      {
+        "id": "stream",
+        "label": "增量输出"
+      },
+      {
+        "id": "interrupt",
+        "label": "模拟中断"
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:14:00"
+}

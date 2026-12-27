@@ -1,0 +1,25 @@
+{
+  "id": "N1181",
+  "title": "手持摄影",
+  "duration": 4.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "params": [
+    {
+      "key": "speed",
+      "label": "运镜速度",
+      "type": "range",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1.0
+    }
+  ],
+  "wall": "16:9",
+  "kind": "craft",
+  "effect": false
+}

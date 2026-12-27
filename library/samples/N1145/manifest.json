@@ -1,0 +1,20 @@
+{
+  "id": "N1145",
+  "title": "群集仿生游动",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "84 个自治智能体按分离、对齐、聚合三力实时转向并自动绕过中央障碍柱，预解算轨迹确保任意 seek 一致。",
+  "params": [],
+  "wall": "16:9"
+}

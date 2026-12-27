@@ -1,0 +1,20 @@
+{
+  "id": "N1132",
+  "title": "弹性拉扯粘连",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.65,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "模拟移动端列表越界下拉时的非线性递减跟手阻力与底槽露白，松手后沿临界阻尼弹回零位。",
+  "params": [],
+  "wall": "16:9"
+}

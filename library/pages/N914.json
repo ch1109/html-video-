@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "N914",
+  "interactive": {
+    "kind": "toggle-switch",
+    "title": "即时撤销示例",
+    "guide": "点击移除第 2 张带红心卡片，观察底部深色撤销条弹出，点击撤销或按 Enter 即可单步原位恢复并亮起绿边，按 Esc 复位。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "modes": [
+      {
+        "id": "removed",
+        "label": "移除第 2 项",
+        "theme": "danger",
+        "summary": "移出第 2 张收藏卡并在底部弹出深色撤销条，保留原位槽信息"
+      },
+      {
+        "id": "restored",
+        "label": "即时撤销",
+        "theme": "success",
+        "summary": "点击撤销或按 Enter 单步原位恢复第 2 张收藏卡并亮起绿边确认"
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-27T22:14:00"
+}

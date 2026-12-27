@@ -1,0 +1,22 @@
+{
+  "id": "N470",
+  "title": "把分镜素材卡拖入对应轨道",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "演示素材卡片悬停聚焦、磁吸拖动落位、错误目标弹回及按 Esc 取消归位全流程。",
+  "params": [],
+  "wall": "16:9"
+}

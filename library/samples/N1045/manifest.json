@@ -1,0 +1,20 @@
+{
+  "id": "N1045",
+  "title": "散点关联图",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.5,
+  "poster": 3.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "在双连续数值坐标系中落点展现正相关簇群、参考回归虚线与红色离群样本。",
+  "params": [],
+  "wall": "16:9"
+}

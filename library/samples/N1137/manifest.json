@@ -1,0 +1,20 @@
+{
+  "id": "N1137",
+  "title": "散点变色分群",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "100 颗样本圆点先在 10×10 总阵中原位变色停顿，随后沿轻弧线迁徙重组为 45/35/20 三个定量方阵。",
+  "params": [],
+  "wall": "16:9"
+}

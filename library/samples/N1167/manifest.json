@@ -1,0 +1,20 @@
+{
+  "id": "N1167",
+  "title": "双接触点父子切换",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.45,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "在单帧接触时刻硬切道具父级（桌面→左手→右手→桌面），零像素跳变与脱手绝对静稳。",
+  "params": [],
+  "wall": "16:9"
+}

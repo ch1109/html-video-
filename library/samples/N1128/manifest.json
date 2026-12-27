@@ -1,0 +1,20 @@
+{
+  "id": "N1128",
+  "title": "挤压拉伸回弹",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.45,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "软弹块体从高位拉长下落，触底锁锚压扁守恒面积，随后衰减回弹两次停稳并附实时宽高比曲线。",
+  "params": [],
+  "wall": "16:9"
+}

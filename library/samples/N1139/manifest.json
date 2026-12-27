@@ -1,0 +1,22 @@
+{
+  "id": "N1139",
+  "title": "拖放吸附与落点预示",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "Pointer & Keyboard Events"
+  ],
+  "note": "支持确定性六态演示（静止/悬停/拖动/吸附落位/取消弹回/非法报错）及真实鼠标与键盘交互。",
+  "params": [],
+  "wall": "16:9"
+}

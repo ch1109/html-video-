@@ -1,0 +1,20 @@
+{
+  "id": "N1153",
+  "title": "瀑布流滚动声谱图",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "对数频率刻度与 Inferno 单调感知色阶绘制匀速左移的时频瀑布声谱带，清晰呈现基频滑音、泛音列与瞬态鼓点。",
+  "params": [],
+  "wall": "16:9"
+}

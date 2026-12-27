@@ -1,0 +1,22 @@
+{
+  "id": "N913",
+  "title": "流式呈现示例",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "三格浅色卡片锁定顶部起点，内容条从 2 行至 8 行增量铺展并附带蓝色光标与中断恢复反馈。",
+  "params": [],
+  "wall": "16:9"
+}

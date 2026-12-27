@@ -1,0 +1,20 @@
+{
+  "id": "N1134",
+  "title": "遮罩揭字",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "三行主副标题沿各自贴合行高的锐利水平裁切线逐行升出，零羽化零淡入，收尾反向干净收回。",
+  "params": [],
+  "wall": "16:9"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "N1182",
+  "title": "稳定器滑移",
+  "duration": 4.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "params": [
+    {
+      "key": "speed",
+      "label": "运镜速度",
+      "type": "range",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1.0
+    }
+  ],
+  "poster": 2.0,
+  "wall": "16:9",
+  "kind": "craft",
+  "effect": false
+}

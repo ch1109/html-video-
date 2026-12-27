@@ -1,0 +1,20 @@
+{
+  "id": "N1142",
+  "title": "噪声等高线波纹",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "对连续二维三角合成噪声高度场执行行进方格插值，提取 12 层主辅分明的动态闭合等高线。",
+  "params": [],
+  "wall": "16:9"
+}

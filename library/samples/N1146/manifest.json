@@ -1,0 +1,20 @@
+{
+  "id": "N1146",
+  "title": "弹簧质点弹性网",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "四周锚定的弹簧质点网格受两次瞬时脉冲拨动，实时解算胡克张力波传导与阻尼回稳并按张力着色连杆。",
+  "params": [],
+  "wall": "16:9"
+}

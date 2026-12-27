@@ -1,0 +1,20 @@
+{
+  "id": "N1172",
+  "title": "微表情形变过渡",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "围绕中性脸以四组独立形态键权重无级混合眉眼与口角形变，刻意保留左右非对称微差融出复合表情。",
+  "params": [],
+  "wall": "16:9"
+}

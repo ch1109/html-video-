@@ -1,0 +1,20 @@
+{
+  "id": "N1140",
+  "title": "沃罗诺伊晶胞划分",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "28 颗确定性种子沿闭合轨道低速漂移，实时按最近邻距离场切分凸多边形晶胞并高亮垂直平分晶界。",
+  "params": [],
+  "wall": "16:9"
+}

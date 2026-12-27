@@ -1,0 +1,20 @@
+{
+  "id": "N1052",
+  "title": "简化拓扑路线图",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.5,
+  "poster": 3.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "仅用水平、垂直与45度折线排布双专色线路，以双环符号突出换乘枢纽且站名水平零压线。",
+  "params": [],
+  "wall": "16:9"
+}

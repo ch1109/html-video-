@@ -1,0 +1,22 @@
+{
+  "id": "N479",
+  "title": "移动端图文流紧凑 / 沉浸视图切换",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "切换工作台亮暗主题或紧凑沉浸视图，点击锁定项触发不可用报错，按 Esc 恢复默认。",
+  "params": [],
+  "wall": "16:9"
+}

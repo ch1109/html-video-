@@ -1,0 +1,20 @@
+{
+  "id": "N1138",
+  "title": "手绘逐帧沸腾线",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.25,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "在暖纸底面上以 4 套确定性手绘微扰轮廓按 8 fps 离散循环切换，让静止插画与边框保持自然笔触微颤。",
+  "params": [],
+  "wall": "16:9"
+}

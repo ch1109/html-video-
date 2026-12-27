@@ -1,0 +1,22 @@
+{
+  "id": "N476",
+  "title": "导出任务参数即时校验",
+  "kind": "craft",
+  "effect": false,
+  "interactive": true,
+  "duration": 6.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D"
+  ],
+  "note": "逐项输入参数时实时反馈合法绿框与非法红字纠错建议，全部通过后激活提交，按 Esc 清空。",
+  "params": [],
+  "wall": "16:9"
+}

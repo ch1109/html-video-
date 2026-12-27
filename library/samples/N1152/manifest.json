@@ -1,0 +1,20 @@
+{
+  "id": "N1152",
+  "title": "实时音频时域示波",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "左侧展示过零点稳相触发的时域声波曲线（含静音拉平段），右侧同步呈现双声道 X-Y 李萨如相位环。",
+  "params": [],
+  "wall": "16:9"
+}

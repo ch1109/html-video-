@@ -1,0 +1,20 @@
+{
+  "id": "N1133",
+  "title": "液态融球牵引",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "基于二维标量势场实时渲染多颗液态融球靠近吸合、拉出凹弧液桥与拉断缩圆的连续过程。",
+  "params": [],
+  "wall": "16:9"
+}

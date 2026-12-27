@@ -1,0 +1,25 @@
+{
+  "id": "N1190",
+  "title": "声音桥接",
+  "duration": 5.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "params": [
+    {
+      "key": "showHud",
+      "label": "显示时间线",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    }
+  ],
+  "wall": "16:9",
+  "kind": "craft",
+  "effect": false
+}

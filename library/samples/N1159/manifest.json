@@ -1,0 +1,20 @@
+{
+  "id": "N1159",
+  "title": "动作捕捉驱动角色",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "左侧真人光学动捕点云经关节旋转与腿长比例重定向，实时驱动右侧卡通骨架并校准脚底接地零漂移。",
+  "params": [],
+  "wall": "16:9"
+}

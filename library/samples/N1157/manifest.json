@@ -1,0 +1,20 @@
+{
+  "id": "N1157",
+  "title": "反向动力学IK解算",
+  "kind": "craft",
+  "effect": false,
+  "duration": 5.0,
+  "poster": 1.75,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D"
+  ],
+  "note": "双脚踝钉死地面锚点零滑步，骨盆下蹲与左右移重心时由解析二节 IK 实时反解膝盖弯折角并锁定极向量方向。",
+  "params": [],
+  "wall": "16:9"
+}
