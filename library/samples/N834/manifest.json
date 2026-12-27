@@ -1,0 +1,47 @@
+{
+  "id": "N834",
+  "title": "球窝骨架偶动画",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 2.0,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "定格铝孔台面上展示精密不锈钢与黄铜球窝骨架的正运动学（FK）联动摆步、锁脚钉台与偶体同步对比。",
+  "params": [
+    {
+      "key": "poseMode",
+      "label": "动作演示",
+      "type": "choice",
+      "options": {
+        "walk": "行进摆步",
+        "balance": "单脚定姿",
+        "salute": "抬手扶镜"
+      },
+      "default": "walk"
+    },
+    {
+      "key": "showHud",
+      "label": "关节角度",
+      "type": "choice",
+      "options": {
+        "on": "显示读数",
+        "off": "隐藏读数"
+      },
+      "default": "on"
+    },
+    {
+      "key": "armatureStyle",
+      "label": "骨架材质",
+      "type": "choice",
+      "options": {
+        "brass": "黄铜不锈钢",
+        "titanium": "钛灰工程"
+      },
+      "default": "brass"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "N897",
+  "title": "讲者小窗（分屏演示）",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 2.5,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "主屏展示等轴测三维建筑体块逐步拆解高亮，右下角安全区停靠讲者画中画小窗，手势与步骤提示实时同步联动。",
+  "params": [
+    {
+      "key": "pipCorner",
+      "label": "小窗位置",
+      "type": "choice",
+      "options": {
+        "right": "右下安全区",
+        "left": "左下安全区"
+      },
+      "default": "right"
+    },
+    {
+      "key": "accent",
+      "label": "高亮色",
+      "type": "color",
+      "default": "#4CC9F0"
+    },
+    {
+      "key": "showSafe",
+      "label": "安全框",
+      "type": "choice",
+      "options": {
+        "off": "隐藏虚框",
+        "on": "显示安全区"
+      },
+      "default": "off"
+    }
+  ]
+}

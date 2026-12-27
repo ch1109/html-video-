@@ -1,0 +1,47 @@
+{
+  "id": "N833",
+  "title": "微缩黏土实景搭拍",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "影棚微距浅景深暖光光晕配手工揉捏指印肌理的彩泥街巷与信差偶体，按一拍二节奏轻微摇摆呼吸。",
+  "params": [
+    {
+      "key": "fps",
+      "label": "逐格节奏",
+      "type": "choice",
+      "options": {
+        "12": "12 fps（一拍二）",
+        "8": "8 fps（一拍三）"
+      },
+      "default": "12"
+    },
+    {
+      "key": "lampWarmth",
+      "label": "街灯色温",
+      "type": "choice",
+      "options": {
+        "amber": "暖琥珀灯",
+        "cream": "柔奶油光",
+        "twilight": "暮蓝暖灯"
+      },
+      "default": "amber"
+    },
+    {
+      "key": "texture",
+      "label": "指印肌理",
+      "type": "choice",
+      "options": {
+        "on": "明显揉捏痕",
+        "soft": "细腻哑光"
+      },
+      "default": "on"
+    }
+  ]
+}

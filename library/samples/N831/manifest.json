@@ -1,0 +1,48 @@
+{
+  "id": "N831",
+  "title": "剪纸定格动画",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "俯拍粗织布台面多层哑光彩卡落影，按一拍二/一拍三阶梯抽帧驱动关节小狐狸过桥与纸云平移。",
+  "params": [
+    {
+      "key": "fps",
+      "label": "定格帧率",
+      "type": "choice",
+      "options": {
+        "12": "12 fps（一拍二）",
+        "8": "8 fps（一拍三）",
+        "24": "24 fps（一拍一）"
+      },
+      "default": "12"
+    },
+    {
+      "key": "paperEdge",
+      "label": "裁切白茬",
+      "type": "choice",
+      "options": {
+        "on": "显示纸边",
+        "off": "纯色平切"
+      },
+      "default": "on"
+    },
+    {
+      "key": "bgTone",
+      "label": "台布底色",
+      "type": "choice",
+      "options": {
+        "linen": "米白粗布",
+        "kraft": "暖牛皮纸",
+        "sage": "浅青布台"
+      },
+      "default": "linen"
+    }
+  ]
+}

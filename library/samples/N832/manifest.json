@@ -1,0 +1,47 @@
+{
+  "id": "N832",
+  "title": "赛璐璐分层动画",
+  "kind": "craft",
+  "effect": false,
+  "uses": [],
+  "duration": 5.0,
+  "poster": 2.3,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16"],
+  "tech": ["Canvas 2D"],
+  "note": "水粉无描边远中景静态底图与封闭黑线两档平涂赛璐璐角色分层叠拍，展现多平面视差错位与一拍二骑行节奏。",
+  "params": [
+    {
+      "key": "speed",
+      "label": "骑行速度",
+      "type": "choice",
+      "options": {
+        "normal": "轻快巡航",
+        "slow": "慢踩观景",
+        "fast": "迎风冲刺"
+      },
+      "default": "normal"
+    },
+    {
+      "key": "layerHint",
+      "label": "分层角标",
+      "type": "choice",
+      "options": {
+        "on": "显示层标",
+        "off": "纯净画面"
+      },
+      "default": "on"
+    },
+    {
+      "key": "timeTone",
+      "label": "天色氛围",
+      "type": "choice",
+      "options": {
+        "noon": "夏日正午",
+        "dusk": "晴朗黄昏"
+      },
+      "default": "noon"
+    }
+  ]
+}
