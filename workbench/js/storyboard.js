@@ -7,7 +7,6 @@ import { api, escapeHtml } from "./api.js";
 import { openBoard } from "./direction.js";
 import { voicePanel, evidencePanel } from "./creator.js";
 import { renderShotDesk } from "./shotdesk.js";
-import { followProduced } from "./board-images.js";
 
 const DISPLAY_MODES = [
   "motion",
@@ -28,17 +27,17 @@ function cloneJson(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
-// S13-P2：配音来源徽标——真人 / AI 合成 / 占位
+// S13-P2：配音来源徽标——真人 / AI 合成 / 占位（样式已迁至 p1-review-sb.css 语义类）
 const VOICE_BADGE = {
-  uploaded: ["真人配音", "#DCFCE7;color:#166534"],
-  "tts-local": ["AI 配音", "#E0E7FF;color:#3730A3"],
-  "tts-preview": ["占位音", "#FEF3C7;color:#92400E"],
+  uploaded: ["真人配音", "sb-voice-badge--uploaded"],
+  "tts-local": ["AI 配音", "sb-voice-badge--ai"],
+  "tts-preview": ["占位音", "sb-voice-badge--preview"],
 };
 
 function voiceBadge(a) {
-  const [label, colors] = VOICE_BADGE[a.source] || VOICE_BADGE.uploaded;
+  const [label, cls] = VOICE_BADGE[a.source] || VOICE_BADGE.uploaded;
   const extra = a.source === "tts-local" && a.tts?.voice ? ` · ${a.tts.voice}` : a.normalized ? " · 已归一" : "";
-  return `<span style="margin-left:6px;padding:1px 6px;border-radius:4px;background:${colors}">${escapeHtml(label + extra)}</span>`;
+  return `<span class="sb-voice-badge ${cls}">${escapeHtml(label + extra)}</span>`;
 }
 
 const SB_MODES = [
@@ -46,7 +45,34 @@ const SB_MODES = [
   ["structure", "脚本与结构"],
 ];
 
-/** S14：分镜页分两种模式——镜头精修（默认，有镜头时）与原来的结构编辑；项目切换只有一处。 */
+/** 打开分镜图高清灯箱（取代原先吞噬 176px 首屏的顶部静态图条）。 */
+function openBoardsLightbox(ctx, proj, startIdx = 0) {
+  const images = proj?.boardImages || [];
+  if (!images.length) return;
+  function show(idx) {
+    const i = Math.max(0, Math.min(images.length - 1, idx));
+    const item = images[i];
+    ctx.openModal(`分镜图 · ${proj.title || proj.projectId}`, `
+      <div class="made-view">
+        <div class="made-title">
+          <strong>${escapeHtml(item.name)}${item.stale ? "（旧脚本）" : ""}</strong>
+          <span class="mono">${i + 1} / ${images.length}</span>
+        </div>
+        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener"><img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.name)}"></a>
+        <div class="made-title">
+          <button class="btn btn-sm" type="button" id="made-prev" ${i ? "" : "disabled"}>上一张</button>
+          <a class="btn btn-sm btn-ghost" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">查看原图</a>
+          <button class="btn btn-sm" type="button" id="made-next" ${i + 1 < images.length ? "" : "disabled"}>下一张</button>
+        </div>
+      </div>`);
+    document.getElementById("modal-dialog")?.classList.add("modal-wide");
+    document.getElementById("made-prev")?.addEventListener("click", () => show(i - 1));
+    document.getElementById("made-next")?.addEventListener("click", () => show(i + 1));
+  }
+  show(startIdx);
+}
+
+/** 分镜页双模式：镜头精修 / 脚本与结构；顶部收口为单行 40px 工具条（整页 Chrome <= 110px）。 */
 export async function renderStoryboardView(container, ctx) {
   const projects = ctx.state.projectsCache || [];
   if (!projects.length) {
@@ -59,22 +85,30 @@ export async function renderStoryboardView(container, ctx) {
   // 有成片或导演 HTML 才有东西可精修；新建项目先落在结构编辑
   const mode = ctx.state.params?.step === "script" ? "structure" : ctx.state.params?.step === "storyboard" && tl?.shots?.length ? "desk" : ctx.state.sbMode[pid] || (tl && tl.shots.length && ((tl.exports || []).length || tl.hasDirectorHtml) ? "desk" : "structure");
   const cur = projects.find((p) => p.projectId === pid);
+  const boards = cur?.boardImages || [];
+  const frameCount = boards.filter((b) => !b.sheet).length;
 
   container.innerHTML = `
-    <div class="sb-head">
-      <span class="sb-head-meta" title="${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}">${tl?.durationSec ? escapeHtml(durText(tl.durationSec)) : ""}</span>
-      <button class="btn btn-sm" type="button" id="sb-look">风格与动效</button>
-      <button class="btn btn-sm" type="button" id="sb-board">导演预演</button>
-      <div class="segmented" id="sb-view-seg" role="tablist" aria-label="分镜页模式">
-        ${SB_MODES.map(([k, label]) => `<button type="button" role="tab" data-sbmode="${k}" aria-selected="${mode === k}" class="${mode === k ? "active" : ""}">${label}</button>`).join("")}
+    <div class="sb-head sb-toolbar">
+      <div class="sb-toolbar-left" id="sb-toolbar-left">
+        <span class="sb-head-meta mono" title="${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}">${tl?.durationSec ? escapeHtml(durText(tl.durationSec)) : ""}</span>
+      </div>
+      <div class="sb-toolbar-right">
+        ${boards.length ? `<button class="btn btn-xs btn-ghost" type="button" id="sb-open-boards">分镜图 (${frameCount || boards.length})</button>` : ""}
+        <button class="btn btn-xs" type="button" id="sb-look">风格与动效</button>
+        <button class="btn btn-xs" type="button" id="sb-board">导演预演</button>
+        <div class="segmented" id="sb-view-seg" role="tablist" aria-label="分镜页模式">
+          ${SB_MODES.map(([k, label]) => `<button type="button" role="tab" data-sbmode="${k}" aria-selected="${mode === k}" class="${mode === k ? "active" : ""}">${label}</button>`).join("")}
+        </div>
       </div>
     </div>
-    <div class="board-host"></div>
     <div id="sb-body"></div>`;
-  followProduced(container, ctx);
+
   const setMode = (m) => { delete ctx.state.params.step; ctx.state.sbMode[pid] = m; ctx.drawShell(); renderStoryboardView(container, ctx); };
   container.querySelectorAll("[data-sbmode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.sbmode)));
+  container.querySelector("#sb-open-boards")?.addEventListener("click", () => openBoardsLightbox(ctx, cur, 0));
   const body = container.querySelector("#sb-body");
+  const toolbarLeft = container.querySelector("#sb-toolbar-left");
 
   let desk;
   container.querySelector("#sb-look").onclick = () => {
@@ -95,10 +129,17 @@ export async function renderStoryboardView(container, ctx) {
     openBoard(ctx, pid);
   };
   if (mode === "desk" && tl) {
-    desk = await renderShotDesk(body, ctx, { pid, timeline: tl, onSwitchToStructure: () => setMode("structure") });
+    desk = await renderShotDesk(body, ctx, {
+      pid,
+      timeline: tl,
+      bindHost: toolbarLeft,
+      boardImages: boards,
+      onOpenBoard: (idx) => openBoardsLightbox(ctx, cur, idx),
+      onSwitchToStructure: () => setMode("structure"),
+    });
     return;
   }
-  await renderStructureEditor(body, ctx, pid, tl);
+  await renderStructureEditor(body, ctx, pid, tl, toolbarLeft);
   const box = ctx.state.params?.step === "script" && body.querySelector("#sb-script-box");
   if (box) {
     for (let n = box.parentElement; n; n = n.parentElement) if (n.tagName === "DETAILS") n.open = true;
@@ -107,7 +148,7 @@ export async function renderStoryboardView(container, ctx) {
   }
 }
 
-async function renderStructureEditor(container, ctx, pid, tl) {
+async function renderStructureEditor(container, ctx, pid, tl, toolbarLeft) {
   const [detailRes, recipesRes] = await Promise.all([api.getProject(pid), api.listRecipes()]);
   let detail = detailRes;
   const recipes = recipesRes.recipes || [];
@@ -185,7 +226,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
         <div class="pipeline-strip-next">
           ${pipe
             ? (nextLabel ? `<span>推荐下一步：<strong>${escapeHtml(nextLabel)}</strong></span>` : `<span>状态已同步</span>`)
-            : `<span class="mono" style="color:var(--ink-muted)">正在检测流程进度…</span>`}
+            : `<span class="mono u-muted">正在检测流程进度…</span>`}
         </div>
       </div>
       <div class="pipeline-steps">
@@ -283,17 +324,17 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     const mediaRes = await api.listMedia({});
     const assets = (mediaRes.assets || []).filter((a) => a.type === "video" || a.type === "image");
     const html = `
-      <div class="field" style="margin-bottom:12px">
+      <div class="field u-mb-3">
         <input class="input" id="mp-search" placeholder="筛选私有素材 ID / 标签…">
       </div>
-      <div id="mp-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-height:52vh;overflow:auto">
+      <div id="mp-grid" class="sb-mp-grid">
         ${assets.map((a) => `
-          <button type="button" class="panel panel-tight" data-pick-path="${escapeHtml(a.path)}" style="text-align:left;cursor:pointer;padding:8px">
-            <div style="aspect-ratio:16/9;background:#111113;border-radius:4px;overflow:hidden;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#A1A1AA;font-size:11px">
-              ${a.thumbUrl || a.url ? `<img src="${escapeHtml(a.thumbUrl || a.url)}" style="width:100%;height:100%;object-fit:cover">` : escapeHtml(a.type)}
+          <button type="button" class="panel panel-tight sb-mp-card" data-pick-path="${escapeHtml(a.path)}">
+            <div class="sb-mp-thumb">
+              ${a.thumbUrl || a.url ? `<img src="${escapeHtml(a.thumbUrl || a.url)}" class="sb-mp-img">` : escapeHtml(a.type)}
             </div>
-            <div class="mono" style="font-size:11px;font-weight:600">${escapeHtml(a.id)}</div>
-            <div style="font-size:11px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.path)}</div>
+            <div class="mono sb-mp-id">${escapeHtml(a.id)}</div>
+            <div class="sb-mp-path">${escapeHtml(a.path)}</div>
           </button>
         `).join("") || `<div class="empty-state">私有库暂无可用视频或图片，请先前往「资产与基因库」上传入库。</div>`}
       </div>
@@ -322,20 +363,20 @@ async function renderStructureEditor(container, ctx, pid, tl) {
 
   function renderSchemaParams(recipe, paramsObj) {
     if (!recipe) {
-      return `<div style="font-size:12px;color:var(--ink-muted);padding:8px 0">这一幕没用镜头模板，画面由 Agent 原创。</div>`;
+      return `<div class="sb-params-empty">这一幕没用镜头模板，画面由 Agent 原创。</div>`;
     }
     const schema = recipe.paramsSchema || {};
     const props = schema.properties || {};
     const requiredSet = new Set(schema.required || []);
     const keys = Object.keys(props);
-    if (!keys.length) return `<div style="font-size:12px;color:var(--ink-muted)">这个模板没有可填的参数。</div>`;
+    if (!keys.length) return `<div class="u-text-xs u-muted">这个模板没有可填的参数。</div>`;
 
     return `
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+      <div class="sb-params-list">
         ${keys.map((k) => {
           const prop = props[k] || {};
           const val = paramsObj?.[k];
-          const reqMark = requiredSet.has(k) ? `<span style="color:#C93B2B">*</span>` : "";
+          const reqMark = requiredSet.has(k) ? `<span class="u-accent">*</span>` : "";
           const hint = [
             prop.type,
             prop.minLength ? `≥${prop.minLength}字` : "",
@@ -353,7 +394,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
               </select>`;
           } else if (prop.type === "boolean") {
             control = `
-              <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+              <label class="u-row u-text-sm">
                 <input type="checkbox" data-param-key="${escapeHtml(k)}" data-param-type="boolean" ${val ? "checked" : ""}>
                 <span>启用 ${escapeHtml(k)}</span>
               </label>`;
@@ -363,7 +404,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
             control = `<textarea class="textarea mono" rows="2" data-param-key="${escapeHtml(k)}" data-param-type="json">${escapeHtml(val !== undefined ? JSON.stringify(val) : (prop.type === "array" ? "[]" : "{}"))}</textarea>`;
           } else if (isMediaField) {
             control = `
-              <div style="display:flex;gap:6px">
+              <div class="sb-media-input-row">
                 <input class="input mono" data-param-key="${escapeHtml(k)}" data-param-type="string" value="${escapeHtml(val ?? "")}" placeholder="media/footage/...">
                 <button type="button" class="btn btn-sm" data-pick-media-for="${escapeHtml(k)}">选素材</button>
               </div>`;
@@ -459,7 +500,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     const hasSavedSb = Boolean(detail.storyboard && Array.isArray(detail.storyboard.scenes) && detail.storyboard.scenes.length > 0);
     ctx.openModal(`一键生成第一版 · ${escapeHtml((ctx.state.projectsCache.find((p) => p.projectId === pid) || {}).title || pid)}`, `
       <form id="first-cut-form" class="agent-modal">
-        <div id="fc-det-opts" style="display:flex;flex-direction:column;gap:10px">
+        <div id="fc-det-opts" class="sb-fc-opts">
           <div class="form-grid-2">
             <div class="field">
               <label class="field-label" for="fc-stop-after">做到哪一步停下</label>
@@ -577,44 +618,41 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     const activeParams = (curScene.recipeRef ? curScene.params : (curShot.params || curScene.params)) || {};
     const matchedRecipe = findRecipe(activeRecipeRef);
 
+    // 将编辑模式与保存按钮融入顶部单行工具栏，消除冗余双层工具条
+    if (toolbarLeft) {
+      toolbarLeft.innerHTML = `
+        <span class="sb-head-meta mono" title="${fps} fps · ${totalFrames} 帧">全片 ${(totalFrames / fps).toFixed(1)}s</span>
+        <div class="segmented" id="sb-mode-seg">
+          <button type="button" data-mode="form" class="${editMode === "form" ? "active" : ""}">表单</button>
+          <button type="button" data-mode="json" class="${editMode === "json" ? "active" : ""}" title="plan/storyboard.json">原始数据</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-xs" id="sb-save-btn" ${readonly ? `disabled title="${escapeHtml(readonly)}"` : ""}>校验并保存分镜</button>`;
+    }
+
     container.innerHTML = `
-      <div class="filter-bar" style="margin-bottom:14px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:12px;color:var(--ink-muted)" title="${fps} fps · ${totalFrames} 帧">全片 ${(totalFrames / fps).toFixed(1)} 秒</span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <div class="segmented" id="sb-mode-seg">
-            <button data-mode="form" class="${editMode === "form" ? "active" : ""}">表单</button>
-            <button data-mode="json" class="${editMode === "json" ? "active" : ""}" title="plan/storyboard.json">原始数据</button>
-          </div>
-          <button class="btn btn-primary btn-sm" id="sb-save-btn" ${readonly ? `disabled title="${escapeHtml(readonly)}"` : ""}>校验并保存分镜</button>
-        </div>
-      </div>
-
-      <div class="pipeline-strip" id="sb-pipeline-strip">
-        ${renderPipelineInnerHtml(pipelineData)}
-      </div>
-
-      ${saveErrors.length ? `<div class="error-banner"><strong>校验未通过：</strong><ul style="margin:6px 0 0 18px;padding:0">${saveErrors.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>` : ""}
+      ${saveErrors.length ? `<div class="error-banner"><strong>校验未通过：</strong><ul class="sb-err-list">${saveErrors.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>` : ""}
 
       <div class="sb-layout">
-        <!-- 左栏：脚本 + 大纲 -->
-        <div style="display:flex;flex-direction:column;gap:14px">
+        <!-- 左栏：7 步向导 + 脚本 + 大纲 -->
+        <div class="sb-left-col">
+          <div class="pipeline-strip pipeline-strip--compact" id="sb-pipeline-strip">
+            ${renderPipelineInnerHtml(pipelineData)}
+          </div>
           <section class="panel panel-tight">
-            <div class="section-head" style="margin-bottom:8px">
+            <div class="section-head sb-head-tight">
               <h3 class="section-title">口播 / 旁白脚本</h3>
-              <span class="mono" id="sb-script-stat" style="font-size:11px;color:var(--ink-muted)">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
+              <span class="mono sb-meta-xs" id="sb-script-stat">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
             </div>
             <textarea class="textarea" id="sb-script-box" rows="6" placeholder="粘贴或编辑项目脚本…">${escapeHtml(scriptDraft)}</textarea>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <label class="btn btn-xs" style="cursor:pointer">
+            <div class="u-row u-row-between u-row-wrap u-mt-2">
+              <div class="sb-script-tools">
+                <label class="btn btn-xs u-cursor-pointer">
                   导入配音
                   <input type="file" id="sb-audio-upload" hidden accept=".wav,.mp3,.m4a,.aac,.aiff">
                 </label>
                 <button class="btn btn-xs" id="sb-btn-tts-local" title="本机离线中文 AI 配音（预置音色，不克隆真人）">AI 配音</button>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-tts" title="macOS 系统语音，仅供预览">占位音</button>
-                <select class="select" id="sb-align-engine" aria-label="口播识别方式" style="width:auto;padding:2px 6px;font-size:11px">
+                <select class="select sb-align-select" id="sb-align-engine" aria-label="口播识别方式">
                   ${Object.entries(ALIGN_LABELS).map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}
                 </select>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-align" title="识别口播里每个字的时间">对齐口播</button>
@@ -629,17 +667,17 @@ async function renderStructureEditor(container, ctx, pid, tl) {
               <button type="button" class="btn btn-primary btn-sm" id="sb-btn-first-cut">一键生成第一版</button>
             </div>
             ${detail.audioInput ? `
-              <div style="margin-top:8px;padding:6px 8px;background:#F7F6F3;border-radius:6px">
-                <div class="mono" style="font-size:11px;color:#52525B;margin-bottom:4px">
+              <div class="sb-audio-box">
+                <div class="mono sb-audio-meta">
                   当前配音：${escapeHtml(detail.audioInput.name)}
                   ${voiceBadge(detail.audioInput)}
                 </div>
-                <audio controls src="${escapeHtml(detail.audioInput.url)}" style="width:100%;height:28px"></audio>
+                <audio controls src="${escapeHtml(detail.audioInput.url)}" class="sb-audio-player"></audio>
               </div>` : ""}
           </section>
 
           <section class="panel panel-tight">
-            <div class="section-head" style="margin-bottom:8px">
+            <div class="section-head sb-head-tight">
               <h3 class="section-title">分镜时间线（${sb.scenes.length} 幕 · ${allShots.length} 个镜头）</h3>
               <button class="btn btn-xs" id="sb-add-scene">+ 加一幕</button>
             </div>
@@ -658,7 +696,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
                 <div class="scene-group">
                   <div class="scene-head">
                     <span title="${escapeHtml(sc.sceneId)}">${escapeHtml(sceneName(sc.sceneId))} · ${escapeHtml(sc.title || "未命名")}</span>
-                    <div style="display:flex;gap:4px">
+                    <div class="sb-scene-actions">
                       ${si > 0 ? `<button class="btn btn-xs btn-ghost" data-move-scene="${si}:-1" title="上移一幕">↑</button>` : ""}
                       ${si < sb.scenes.length - 1 ? `<button class="btn btn-xs btn-ghost" data-move-scene="${si}:1" title="下移一幕">↓</button>` : ""}
                       <button class="btn btn-xs btn-ghost" data-add-shot="${si}">+ 镜头</button>
@@ -672,9 +710,9 @@ async function renderStructureEditor(container, ctx, pid, tl) {
                       <div class="shot-pill ${active}" data-sel-si="${si}" data-sel-hi="${hi}">
                         <div>
                           <strong class="mono">${escapeHtml(sh.shotId)}</strong>
-                          <span style="color:var(--ink-muted);margin-left:6px">${escapeHtml(rLabel ? String(rLabel).split("@")[0] : (sh.displayMode || "自定义"))}</span>
+                          <span class="sb-shot-recipe">${escapeHtml(rLabel ? String(rLabel).split("@")[0] : (sh.displayMode || "自定义"))}</span>
                         </div>
-                        <span class="mono" style="font-size:11px;color:var(--ink-muted)">${sh.startFrame}–${sh.endFrameExclusive}f</span>
+                        <span class="mono sb-meta-xs">${sh.startFrame}–${sh.endFrameExclusive}f</span>
                       </div>`;
                   }).join("")}
                 </div>
@@ -697,13 +735,13 @@ async function renderStructureEditor(container, ctx, pid, tl) {
                 <h3 class="section-title" title="${escapeHtml(curScene.sceneId)} / ${escapeHtml(curShot.shotId)}">${escapeHtml(sceneName(curScene.sceneId))} · 第 ${curScene.shots.indexOf(curShot) + 1} 个镜头</h3>
                 <div class="section-sub">时长 ${((curShot.endFrameExclusive - curShot.startFrame) / fps).toFixed(2)} 秒</div>
               </div>
-              <div style="display:flex;gap:6px">
+              <div class="sb-inline-actions">
                 <button class="btn btn-xs" id="sb-draft-shot" title="只渲染开头、中间、结尾 3 帧">出 3 张草稿图</button>
                 ${curScene.shots.length > 1 ? `<button class="btn btn-xs btn-ghost" id="sb-del-shot">删除此镜头</button>` : ""}
               </div>
             </div>
 
-            <div class="form-grid-3" style="margin-bottom:12px">
+            <div class="form-grid-3 u-mb-3">
               <div class="field">
                 <label class="field-label" title="Scene ID">幕编号</label>
                 <input class="input mono" id="inp-scene-id" value="${escapeHtml(curScene.sceneId)}">
@@ -720,7 +758,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
               </div>
             </div>
 
-            <div class="form-grid-3" style="margin-bottom:14px">
+            <div class="form-grid-3 sb-grid-mb-14">
               <div class="field">
                 <label class="field-label" title="Shot ID">镜头编号</label>
                 <input class="input mono" id="inp-shot-id" value="${escapeHtml(curShot.shotId)}">
@@ -735,7 +773,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
               </div>
             </div>
 
-            <div class="form-grid-2" style="margin-bottom:16px">
+            <div class="form-grid-2 u-mb-4">
               <div class="field">
                 <label class="field-label" title="displayMode">画面类型</label>
                 <select class="select" id="inp-display-mode">
@@ -751,11 +789,11 @@ async function renderStructureEditor(container, ctx, pid, tl) {
               </div>
             </div>
 
-            <div style="border-top:1px solid rgba(24,24,27,0.08);padding-top:14px">
-              <div class="section-head" style="margin-bottom:6px">
+            <div class="sb-params-section">
+              <div class="section-head sb-head-xs">
                 <h4 class="section-title" title="Scene paramsSchema">这一幕的模板参数</h4>
                 ${matchedRecipe ? `
-                  <div style="display:flex;gap:6px">
+                  <div class="sb-inline-actions">
                     ${matchedRecipe.examples?.short ? `<button class="btn btn-xs" id="sb-fill-short">填入短样例</button>` : ""}
                     ${matchedRecipe.examples?.long ? `<button class="btn btn-xs" id="sb-fill-long">填入长样例</button>` : ""}
                   </div>` : ""}
@@ -857,8 +895,8 @@ async function renderStructureEditor(container, ctx, pid, tl) {
       });
     });
 
-    // 模式切换
-    container.querySelectorAll("#sb-mode-seg button").forEach((btn) => {
+    // 模式切换（挂载于顶部单行工具栏）
+    (toolbarLeft || container).querySelectorAll("#sb-mode-seg button").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (editMode === "json") {
           try {
@@ -1061,8 +1099,8 @@ async function renderStructureEditor(container, ctx, pid, tl) {
       });
     }
 
-    // 保存并校验
-    container.querySelector("#sb-save-btn").addEventListener("click", async () => {
+    // 保存并校验（挂载于顶部单行工具栏）
+    (toolbarLeft || container).querySelector("#sb-save-btn")?.addEventListener("click", async () => {
       saveErrors = [];
       if (editMode === "json") {
         try {

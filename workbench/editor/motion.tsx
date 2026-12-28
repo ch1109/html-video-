@@ -381,7 +381,7 @@ export function Lettering({ c, f, fps }: { c: Clip; f: number; fps: number }) {
       return (
         <span
           style={{
-            background: "#163e43",
+            background: "#242E36",
             borderRadius: ".2em",
             padding: ".12em .44em",
           }}
@@ -393,8 +393,8 @@ export function Lettering({ c, f, fps }: { c: Clip; f: number; fps: number }) {
       return (
         <span
           style={{
-            background: "#142037",
-            borderLeft: ".16em solid #ff6e47",
+            background: "#1F1F22",
+            borderLeft: ".16em solid #E05A47",
             padding: ".1em .4em",
           }}
         >
@@ -416,7 +416,7 @@ export function Lettering({ c, f, fps }: { c: Clip; f: number; fps: number }) {
       return (
         <span
           style={{
-            background: "linear-gradient(120deg,#67fee1,#98adff,#fda0e1)",
+            background: "linear-gradient(120deg,#ECEAE4,#E2A857,#E05A47)",
             backgroundClip: "text",
             color: "transparent",
           }}
@@ -428,7 +428,7 @@ export function Lettering({ c, f, fps }: { c: Clip; f: number; fps: number }) {
       return (
         <span
           style={{
-            background: `linear-gradient(#53ecd4,#53ecd4) bottom left/${p * 100}% .12em no-repeat`,
+            background: `linear-gradient(#E05A47,#E05A47) bottom left/${p * 100}% .12em no-repeat`,
           }}
         >
           {text}
@@ -524,7 +524,7 @@ export function Graphic({
   thumb?: boolean;
 }) {
   const id = c.graphic,
-    color = c.color || "#58e1cb",
+    color = c.color || "#E05A47",
     p = Math.max(0, Math.min(1, f / (c.enterFrames || fps))),
     t = f / fps;
   const data = (c.data || "24,62,42,88,68")

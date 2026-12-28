@@ -1,6 +1,10 @@
 /** 听声音：波形来自真实文件。有配好的画面时，声音对准动作那一刻响；换声音时画面和位置都不动，永远只有一路声音。 */
 import { esc } from "../look-api.js";
+import { uiIcon } from "../icons.js";
 import { hush, sec, still } from "./kit.js";
+
+/** 试听按钮统一挂载标准 Lucide play/pause 图标（保留原文本供 E2E 断言匹配）。 */
+const toggleHtml = (playing, label) => `${uiIcon(playing ? "pause" : "play", { size: 14 })}<span>${label}</span>`;
 
 const waves = new Map();
 /** 把真实音频读成一排高度。读不出来就不画，不用假波形顶替。 */
@@ -20,9 +24,9 @@ export function mount(host, { profile, state, toast }) {
   host.innerHTML = `
     <div class="lk2-listen">
       ${scenes.length ? `<div class="lk2-stage-frame" data-pic><video class="lk2-video" muted playsinline preload="auto" aria-label="配着听的画面"></video></div>` : ""}
-      <div class="lk2-wave"><svg viewBox="0 0 220 60" preserveAspectRatio="none" aria-hidden="true"></svg><i class="lk2-wave-now" aria-hidden="true"></i><input type="range" min="0" step="0.01" value="0" aria-label="听到哪里"></div>
+      <div class="lk2-wave"><svg viewBox="0 0 220 60" preserveAspectRatio="none" shape-rendering="geometricPrecision" aria-hidden="true"></svg><i class="lk2-wave-now" aria-hidden="true"></i><input type="range" min="0" step="0.01" value="0" aria-label="听到哪里"></div>
       <div class="lk2-stage-controls">
-        <div class="lk2-ctrl-left"><button type="button" class="lk2-btn lk2-btn-primary lk2-btn-sm" data-snd="toggle">试听</button><span class="lk2-time mono" data-snd="time"></span><span class="lk2-meta-text" data-snd="hit"></span></div>
+        <div class="lk2-ctrl-left"><button type="button" class="lk2-btn lk2-btn-primary lk2-btn-sm" data-snd="toggle">${toggleHtml(false, "试听")}</button><span class="lk2-time mono" data-snd="time"></span><span class="lk2-meta-text" data-snd="hit"></span></div>
         <div class="lk2-ctrl-right">
           ${scenes.length ? `<div class="lk2-seg-group" role="group" aria-label="怎么听">${[["with", "带着画面听"], ["only", "只听声音"], ["mute", "关掉声音看"]].map(([k, n]) => `<button type="button" class="lk2-seg-btn" data-mode="${k}" aria-pressed="${state.soundMode === k}">${n}</button>`).join("")}</div>` : ""}
           ${scenes.length > 1 ? `<select class="lk2-select" data-snd="video" aria-label="配着哪段画面听">${scenes.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select>` : ""}
@@ -46,7 +50,8 @@ export function mount(host, { profile, state, toast }) {
     const t = cur(), svg = host.querySelector(".lk2-wave svg"), w = await wave(t.url);
     if (!host.isConnected || cur() !== t) return;
     const x0 = hit() === null ? 0 : (hit() / total()) * 220, wide = led() ? (t.duration / total()) * 220 : 220;
-    svg.innerHTML = (w || []).map((h, i) => `<rect x="${(x0 + (i / 220) * wide).toFixed(2)}" y="${(30 - h * 28).toFixed(1)}" width="${Math.max(0.2, (wide / 220) * 0.7).toFixed(2)}" height="${Math.max(0.6, h * 56).toFixed(1)}"/>`).join("") + (hit() === null ? "" : `<line x1="${x0}" x2="${x0}" y1="0" y2="60"/>`);
+    const hitX = x0.toFixed(2);
+    svg.innerHTML = (w || []).map((h, i) => `<rect x="${(x0 + (i / 220) * wide).toFixed(2)}" y="${(30 - h * 28).toFixed(1)}" width="${Math.max(0.2, (wide / 220) * 0.7).toFixed(2)}" height="${Math.max(0.6, h * 56).toFixed(1)}" rx="0.25"/>`).join("") + (hit() === null ? "" : `<line x1="${hitX}" x2="${hitX}" y1="0" y2="60" stroke-linecap="round"/>`);
     svg.classList.toggle("is-off", !loud());
     $("hit").textContent = hit() === null ? (w ? "" : "波形读不出来，声音照样能听") : `动作在 ${hit().toFixed(2)} 秒落定，声音从这里起`;
   }
@@ -63,12 +68,12 @@ export function mount(host, { profile, state, toast }) {
     if (on) raf = requestAnimationFrame(tick);
   }
   function start() {
-    on = true; state.soundPlaying = true; $("toggle").textContent = state.soundMode === "mute" ? "停下" : "停下试听";
+    on = true; state.soundPlaying = true; $("toggle").innerHTML = toggleHtml(true, state.soundMode === "mute" ? "停下" : "停下试听");
     if (pic()) v.play().catch(() => {});
     if (!led()) { hush(audio); audio.play().catch(() => { stop(); toast("浏览器拦住了声音，再点一次", true); }); }
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
-  function stop() { on = false; state.soundPlaying = false; cancelAnimationFrame(raf); audio.pause(); v?.pause(); if ($("toggle")) $("toggle").textContent = state.soundMode === "mute" ? "看画面" : "试听"; }
+  function stop() { on = false; state.soundPlaying = false; cancelAnimationFrame(raf); audio.pause(); v?.pause(); if ($("toggle")) $("toggle").innerHTML = toggleHtml(false, state.soundMode === "mute" ? "看画面" : "试听"); }
   const volume = () => { audio.volume = state.soundLoudnessMatch && cur().gain ? cur().gain : 1; };
   function load(at = 0) {
     const t = cur();

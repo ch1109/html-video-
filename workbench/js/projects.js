@@ -85,7 +85,7 @@ export async function renderProjectsView(container, ctx) {
   const benchmark = bmRes || { summary: {}, projects: [] };
   let inbox = inboxRes || { total: 0, projects: [] };
 
-  let viewMode = "gallery"; // gallery | analytics
+  let viewMode = ctx.state.params?.tab === "analytics" ? "analytics" : "gallery"; // gallery | analytics
   let shelf = "mine"; // mine 我的作品 | bench 标杆与测试
   let searchKw = "";
   let engineFilter = "all";
@@ -116,45 +116,47 @@ export async function renderProjectsView(container, ctx) {
     const rows = benchmark.projects || [];
     const bc = benchmark.baselineComparison || {};
     return `
-      <section class="panel" style="margin-bottom:14px">
-        <div class="section-head" style="margin-bottom:6px">
+      <section class="panel pj-bench-panel">
+        <div class="section-head pj-head-6">
           <h3 class="section-title">S4 质量优先 · 效率、缓存与配方复用基线（PRD §19.3）</h3>
-          <span class="mono" style="font-size:11px;color:#71717A">中位墙钟 ${s.medianRenderWallSec ?? "—"}s · 最慢 ${s.maxRenderWallSec ?? "—"}s · 缓存 ${s.totalCacheValidEntries ?? 0}/${s.totalCacheEntries ?? 0} · 质量达标 ${s.qualityQualifiedCount ?? 0}/${s.projectCount ?? 0}</span>
+          <span class="mono pj-sub-xs">中位墙钟 ${s.medianRenderWallSec ?? "—"}s · 最慢 ${s.maxRenderWallSec ?? "—"}s · 缓存 ${s.totalCacheValidEntries ?? 0}/${s.totalCacheEntries ?? 0} · 质量达标 ${s.qualityQualifiedCount ?? 0}/${s.projectCount ?? 0}</span>
         </div>
         <div class="section-sub">${escapeHtml(benchmark.policyNote || "")}（基线状态：${escapeHtml(bc.efficiencyClaim || "待评测")}）</div>
       </section>
-      <div class="data-table-wrap">
+      <div class="data-table-wrap data-table-wrap--sticky">
         <table class="data-table">
           <thead>
             <tr>
               <th>项目 ID</th>
               <th>队列 / 模式</th>
               <th>引擎 / 驱动</th>
-              <th>画幅</th>
-              <th>导出版本</th>
-              <th>最新导出墙钟</th>
-              <th>缓存 (有效/总)</th>
-              <th>配方 / 原创镜</th>
+              <th class="num-col">画幅</th>
+              <th class="num-col">导出版本</th>
+              <th class="num-col">最新导出墙钟</th>
+              <th class="num-col">缓存 (有效/总)</th>
+              <th class="num-col">配方 / 原创镜</th>
               <th>质量达标</th>
-              <th>外部费用</th>
+              <th class="num-col">外部费用</th>
             </tr>
           </thead>
           <tbody>
             ${rows.map((r) => `
               <tr>
                 <td>
-                  <a href="#watch/${escapeHtml(r.projectId)}" style="color:#18181B;font-weight:600;text-decoration:none" class="mono">${escapeHtml(r.projectId)}</a>
-                  <div style="font-size:11px;color:#71717A">${escapeHtml(r.title)}</div>
+                  <a href="#watch/${escapeHtml(r.projectId)}" class="mono pj-id-link pj-id-link--bold pj-cell-link">
+                    <span>${escapeHtml(r.projectId)}</span>
+                    <span class="pj-sub-xs">${escapeHtml(r.title)}</span>
+                  </a>
                 </td>
                 <td class="mono">${escapeHtml(r.cohort || "—")} · ${escapeHtml(r.creativeMode || "—")}</td>
                 <td class="mono">${escapeHtml(r.engine)} · ${escapeHtml(r.timingDriver)}</td>
-                <td class="mono">${escapeHtml(r.aspect)}</td>
-                <td class="mono">${r.exportCount} (${escapeHtml(r.latestExportVersion || "—")})</td>
-                <td class="mono">${r.latestRenderWallSec !== null && r.latestRenderWallSec !== undefined ? `${r.latestRenderWallSec.toFixed(2)}s` : "—"}</td>
-                <td class="mono">${r.cacheValidEntries}/${r.cacheEntries}</td>
-                <td class="mono">${r.recipeShots} / ${r.originalShots}</td>
+                <td class="num-col">${escapeHtml(r.aspect)}</td>
+                <td class="num-col">${r.exportCount} (${escapeHtml(r.latestExportVersion || "—")})</td>
+                <td class="num-col">${r.latestRenderWallSec !== null && r.latestRenderWallSec !== undefined ? `${r.latestRenderWallSec.toFixed(2)}s` : "—"}</td>
+                <td class="num-col">${r.cacheValidEntries}/${r.cacheEntries}</td>
+                <td class="num-col">${r.recipeShots} / ${r.originalShots}</td>
                 <td class="mono">${r.qualityQualified === true ? "达标" : (r.qualityQualified === false ? "未过门禁" : "待审")}</td>
-                <td class="mono">${r.externalSpend === "unknown" ? "unknown" : `${r.externalSpend} ${r.currency}`}</td>
+                <td class="num-col">${r.externalSpend === "unknown" || r.externalSpend == null ? "未知" : `${r.externalSpend} ${r.currency}`}</td>
               </tr>
             `).join("")}
           </tbody>
@@ -189,12 +191,12 @@ export async function renderProjectsView(container, ctx) {
         </div>
         <div class="kpi-item ledger-kpi">
           <div class="kpi-label">Agent 累计花费与耗时</div>
-          <div class="kpi-num mono">${fmtUsd(s.totalCostUsd ?? 0, (s.totalRevisions ?? 0) - (s.unknownCostRevisions ?? 0))}</div>
+          <div class="kpi-num mono${!((s.totalRevisions ?? 0) - (s.unknownCostRevisions ?? 0)) ? " is-kpi-muted" : ""}">${fmtUsd(s.totalCostUsd ?? 0, (s.totalRevisions ?? 0) - (s.unknownCostRevisions ?? 0))}</div>
           <div class="kpi-foot">累计耗时 ${fmtSec(s.totalWallSec ?? 0)}${s.unknownCostRevisions ? ` · ${s.unknownCostRevisions} 轮未知费用` : ""}</div>
         </div>
         <div class="kpi-item ledger-kpi">
           <div class="kpi-label">修订与交付总产出</div>
-          <div class="kpi-num mono">${s.totalDeliverables ?? 0}<span style="font-size:15px;font-weight:500;color:#71717A"> 交付 / ${s.totalRevisions ?? 0} 修订</span></div>
+          <div class="kpi-num mono">${s.totalDeliverables ?? 0}<span class="pj-kpi-sub"> 交付 / ${s.totalRevisions ?? 0} 修订</span></div>
           <div class="kpi-foot">导出 ${s.totalExports ?? 0} 版 · 待改批注 ${s.openFeedbackCount ?? 0} · 待确认 ${s.fixedFeedbackCount ?? 0}</div>
         </div>
         <div class="kpi-item ledger-kpi">
@@ -205,23 +207,23 @@ export async function renderProjectsView(container, ctx) {
       </section>
 
       <section class="ledger-section">
-        <div class="section-head" style="margin-bottom:10px">
+        <div class="section-head pj-head-10">
           <div>
             <h3 class="section-title">分项目成本与交付明细 (${projRows.length})</h3>
             <div class="section-sub">点击项目 ID 直接进入暗箱审片与版本对照</div>
           </div>
           <button type="button" class="btn btn-xs" id="ledger-refresh">${ledgerLoading ? "刷新中…" : "刷新账本"}</button>
         </div>
-        <div class="data-table-wrap">
+        <div class="data-table-wrap data-table-wrap--sticky">
           <table class="data-table">
             <thead>
               <tr>
                 <th>项目 ID</th>
                 <th>状态</th>
-                <th>导出 / 交付</th>
-                <th>修订轮次</th>
-                <th>Agent 花费</th>
-                <th>待改 / 待确认批注</th>
+                <th class="num-col">导出 / 交付</th>
+                <th class="num-col">修订轮次</th>
+                <th class="num-col">Agent 花费</th>
+                <th class="num-col">待改 / 待确认批注</th>
               </tr>
             </thead>
             <tbody>
@@ -230,19 +232,21 @@ export async function renderProjectsView(container, ctx) {
                 return `
                   <tr>
                     <td>
-                      <a href="#watch/${escapeHtml(r.projectId)}" data-ledger-review="${escapeHtml(r.projectId)}" class="mono" style="color:var(--ink-primary);font-weight:600;text-decoration:none">${escapeHtml(r.projectId)}</a>
-                      <div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(r.title || r.projectId)}</div>
+                      <a href="#watch/${escapeHtml(r.projectId)}" data-ledger-review="${escapeHtml(r.projectId)}" class="mono pj-id-link pj-id-link--bold pj-cell-link">
+                        <span>${escapeHtml(r.projectId)}</span>
+                        <span class="pj-sub-xs">${escapeHtml(r.title || r.projectId)}</span>
+                      </a>
                     </td>
                     <td>
                       <span class="status-pill"><span class="status-dot ${stDot}"></span>${escapeHtml(stText)}</span>
-                      ${r.archived ? `<span class="tag tag-archived" style="margin-left:4px">已归档</span>` : ""}
+                      ${r.archived ? `<span class="tag tag-archived pj-ml-4">已归档</span>` : ""}
                     </td>
-                    <td class="mono">${r.exportCount ?? 0} 版 / ${r.deliverableCount ?? 0} 交付</td>
-                    <td class="mono">${r.revisionCount ?? 0} 轮${r.wallSec ? ` (${fmtSec(r.wallSec)})` : ""}</td>
-                    <td class="mono">${fmtUsd(r.costUsd ?? 0, (r.revisionCount ?? 0) - (r.unknownCostRevisions ?? 0))}${r.unknownCostRevisions ? ` <span style="color:var(--ink-muted);font-size:11px">(+${r.unknownCostRevisions}未知)</span>` : ""}</td>
-                    <td class="mono">
-                      ${r.openFeedbackCount ? `<span style="color:var(--status-warn);font-weight:600">${r.openFeedbackCount} 待改</span>` : `0 待改`}
-                      · ${r.fixedFeedbackCount ? `<span style="color:var(--accent-crimson);font-weight:600">${r.fixedFeedbackCount} 待确认</span>` : `0 待确认`}
+                    <td class="num-col">${r.exportCount ?? 0} 版 / ${r.deliverableCount ?? 0} 交付</td>
+                    <td class="num-col">${r.revisionCount ?? 0} 轮${r.wallSec ? ` (${fmtSec(r.wallSec)})` : ""}</td>
+                    <td class="num-col">${fmtUsd(r.costUsd ?? 0, (r.revisionCount ?? 0) - (r.unknownCostRevisions ?? 0))}${r.unknownCostRevisions ? ` <span class="pj-sub-xs">(+${r.unknownCostRevisions}未知)</span>` : ""}</td>
+                    <td class="num-col">
+                      ${r.openFeedbackCount ? `<span class="pj-stat-warn">${r.openFeedbackCount} 待改</span>` : `0 待改`}
+                      · ${r.fixedFeedbackCount ? `<span class="pj-stat-accent">${r.fixedFeedbackCount} 待确认</span>` : `0 待确认`}
                     </td>
                   </tr>
                 `;
@@ -253,11 +257,11 @@ export async function renderProjectsView(container, ctx) {
       </section>
 
       <section class="ledger-section">
-        <div class="section-head" style="margin-bottom:10px">
+        <div class="section-head pj-head-10">
           <h3 class="section-title">最近修订成本明细 (${revRows.length})</h3>
           <span class="section-sub">按启动时间倒序展示最近 20 条 Agent 修订记录</span>
         </div>
-        <div class="data-table-wrap">
+        <div class="data-table-wrap data-table-wrap--sticky">
           <table class="data-table">
             <thead>
               <tr>
@@ -265,24 +269,26 @@ export async function renderProjectsView(container, ctx) {
                 <th>项目</th>
                 <th>模型</th>
                 <th>状态</th>
-                <th>花费 USD</th>
-                <th>耗时</th>
-                <th>版本变更</th>
+                <th class="num-col">花费 USD</th>
+                <th class="num-col">耗时</th>
+                <th class="num-col">版本变更</th>
               </tr>
             </thead>
             <tbody>
               ${revRows.map((rv) => `
                 <tr>
-                  <td class="mono" style="font-weight:600">${escapeHtml(rv.revisionId || "—")}</td>
+                  <td class="mono u-fw-600">${escapeHtml(rv.revisionId || "—")}</td>
                   <td>
-                    <a href="#watch/${escapeHtml(rv.projectId)}" data-ledger-review="${escapeHtml(rv.projectId)}" class="mono" style="color:var(--ink-primary);text-decoration:none">${escapeHtml(rv.projectId || "—")}</a>
-                    ${rv.projectTitle ? `<div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(rv.projectTitle)}</div>` : ""}
+                    <a href="#watch/${escapeHtml(rv.projectId)}" data-ledger-review="${escapeHtml(rv.projectId)}" class="mono pj-id-link pj-cell-link">
+                      <span>${escapeHtml(rv.projectId || "—")}</span>
+                      ${rv.projectTitle ? `<span class="pj-sub-xs">${escapeHtml(rv.projectTitle)}</span>` : ""}
+                    </a>
                   </td>
                   <td class="mono">${escapeHtml(rv.model || "default")}</td>
                   <td class="mono">${escapeHtml(rv.status || "—")}</td>
-                  <td class="mono">${fmtUsd(rv.costUsd)}</td>
-                  <td class="mono">${fmtSec(rv.wallSec)}</td>
-                  <td class="mono">${escapeHtml(rv.fromVersion || "—")} → ${escapeHtml(rv.toVersion || "—")}</td>
+                  <td class="num-col">${fmtUsd(rv.costUsd)}</td>
+                  <td class="num-col">${fmtSec(rv.wallSec)}</td>
+                  <td class="num-col">${escapeHtml(rv.fromVersion || "—")} → ${escapeHtml(rv.toVersion || "—")}</td>
                 </tr>
               `).join("") || `<tr><td colspan="7" class="empty-state">暂无 Agent 修订流水记录</td></tr>`}
             </tbody>
@@ -389,26 +395,22 @@ export async function renderProjectsView(container, ctx) {
     const titleOf = (pid) => allProjects.find((x) => x.projectId === pid)?.title || pid;
 
     container.innerHTML = `
-      ${inbox.total ? `
-        <section class="inbox-strip" aria-label="待你确认的修订">
+      ${viewMode === "gallery" && inbox.total ? `
+        <section class="inbox-strip inbox-strip--compact" aria-label="待你确认的修订">
           <div class="inbox-lead">
-            <span class="inbox-count mono">${inbox.total}</span>
-            <div>
-              <div class="inbox-title">条修订待你确认</div>
-              <div class="inbox-sub">Agent 已改好并导出新版本，进入并排对照逐条确认或退回</div>
-            </div>
+            <span class="dot dot-urgent" aria-hidden="true"></span>
+            <span class="inbox-title"><strong class="mono">${inbox.total}</strong> 条修订待你确认</span>
           </div>
           <div class="inbox-chips">
             ${inbox.projects.map((p) => `
-              <button class="inbox-chip inbox-chip--rich" data-inbox-pid="${escapeHtml(p.projectId)}">
+              <button class="inbox-chip" data-inbox-pid="${escapeHtml(p.projectId)}" title="${escapeHtml(String(p.items[0]?.comment || ""))}">
                 <span class="inbox-chip-title">${escapeHtml(titleOf(p.projectId))}</span>
-                <span class="inbox-chip-sum">${escapeHtml(String(p.items[0]?.comment || "").slice(0, 46))}${String(p.items[0]?.comment || "").length > 46 ? "…" : ""}</span>
-                <span class="inbox-chip-foot"><strong>${p.count} 处</strong>${p.items[0]?.fixedIn ? ` · 新版是${escapeHtml(ver(p.items[0].fixedIn))}` : ""} · 进入对照 →</span>
+                <span class="mono"><strong>${p.count} 处</strong>${p.items[0]?.fixedIn ? ` · ${escapeHtml(ver(p.items[0].fixedIn))}` : ""} →</span>
               </button>`).join("")}
           </div>
         </section>` : ""}
       <div class="filter-bar">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="as-toolbar-group">
           <div class="segmented" id="proj-view-seg">
             <button data-v="gallery" data-shelf="mine" class="${viewMode === "gallery" && shelf === "mine" ? "active" : ""}">我的作品 (${mine.length})</button>
             <button data-v="gallery" data-shelf="bench" class="${viewMode === "gallery" && shelf === "bench" ? "active" : ""}">标杆与测试 (${benchCnt})</button>
@@ -423,11 +425,11 @@ export async function renderProjectsView(container, ctx) {
               <button data-val="archived" class="${statusFilter === "archived" ? "active" : ""}" title="归档的视频在这里，点「更多 › 恢复」放回">已归档 (${archivedCnt})</button>
               <button data-val="all" class="${statusFilter === "all" ? "active" : ""}">全部</button>
             </div>` : ""}
-            <select class="select" id="proj-engine-select" aria-label="按引擎筛选" style="width:auto">
+            <select class="select pj-select-auto" id="proj-engine-select" aria-label="按引擎筛选">
               <option value="all">全部制作方式</option>
               ${engineList.map((e) => `<option value="${escapeHtml(e.id)}" ${engineFilter === e.id ? "selected" : ""}>${escapeHtml(e.label)}</option>`).join("")}
             </select>
-            <select class="select" id="proj-sort-select" aria-label="项目排序" style="width:auto">
+            <select class="select pj-select-auto" id="proj-sort-select" aria-label="项目排序">
               <option value="updated" ${sortBy === "updated" ? "selected" : ""}>排序：最近活跃</option>
               <option value="feedback" ${sortBy === "feedback" ? "selected" : ""}>排序：待改/待确认批注优先</option>
               <option value="exports" ${sortBy === "exports" ? "selected" : ""}>排序：导出版本多</option>
@@ -469,16 +471,16 @@ export async function renderProjectsView(container, ctx) {
                 ` : ""}
                 <div class="project-meta-row">
                   <span class="status-pill"><span class="status-dot ${stDot}"></span>${escapeHtml(p.workState.label)}</span>
-                  <span style="color:#71717A" title="${del.width || 1080}×${del.height || 1920} · ${del.fps || 30}fps">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
+                  <span class="u-muted" title="${del.width || 1080}×${del.height || 1920} · ${del.fps || 30}fps">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
                 </div>
-                <div class="project-meta-row" style="font-size:12px;color:#71717A">
+                <div class="project-meta-row pj-meta-muted">
                   <span>${p.exportCount ? `已出 ${p.exportCount} 版` : "还没出片"}</span>
                   <span>${p.fixedFeedbackCount
-                    ? `<strong style="color:var(--accent-crimson)">${p.fixedFeedbackCount} 条待你确认</strong>`
-                    : p.openFeedbackCount ? `<strong style="color:var(--status-warn)">${p.openFeedbackCount} 条意见待改</strong>` : `<span title="${escapeHtml(p.styleRef || "")}">${escapeHtml(styleLabelOf(p))}</span>`}</span>
+                    ? `<strong class="pj-accent">${p.fixedFeedbackCount} 条待你确认</strong>`
+                    : p.openFeedbackCount ? `<strong class="pj-warn">${p.openFeedbackCount} 条意见待改</strong>` : `<span title="${escapeHtml(p.styleRef || "")}">${escapeHtml(styleLabelOf(p))}</span>`}</span>
                 </div>
                 <div class="project-actions">
-                  <button class="btn btn-primary btn-sm" style="flex:1" data-primary="${escapeHtml(primaryAction(p).act)}" data-pid-act="${escapeHtml(p.projectId)}">${escapeHtml(primaryAction(p).label)}</button>
+                  <button class="btn btn-primary btn-sm pj-btn-grow u-grow" data-primary="${escapeHtml(primaryAction(p).act)}" data-pid-act="${escapeHtml(p.projectId)}">${escapeHtml(primaryAction(p).label)}</button>
                   <details class="more-menu">
                     <summary class="btn btn-sm" aria-label="${escapeHtml(p.title || p.projectId)} 的更多操作">更多</summary>
                     <div class="more-menu-list">
@@ -643,7 +645,7 @@ export async function openNewProjectModal(ctx, selectedRef = "") {
   const defaultId = `PROJECT-${new Date().toISOString().slice(5, 10).replace("-", "")}-${Math.floor(100 + Math.random() * 899)}`;
 
   const html = `
-    <form id="new-proj-form" style="display:flex;flex-direction:column;gap:14px">
+    <form id="new-proj-form" class="pj-form-stack">
       <div class="form-grid-2">
         <div class="field">
           <label class="field-label">编号 <span class="field-hint">英文字母、数字、-，用作文件夹名</span></label>
@@ -709,13 +711,13 @@ export async function openNewProjectModal(ctx, selectedRef = "") {
         <textarea class="textarea" name="script" rows="5" placeholder="直接粘贴完整旁白脚本或分幕大纲…"></textarea>
       </div>
 
-      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#52525B">
+      <label class="pj-check-label">
         <input type="checkbox" name="starter" checked>
         同时生成一份可以改的分镜草稿
       </label>
 
       <div id="new-proj-err" class="error-banner" hidden></div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px">
+      <div class="pj-modal-foot pj-modal-foot--spacious">
         <button type="button" class="btn btn-ghost" id="np-cancel">取消</button>
         <button type="submit" class="btn btn-primary">新建并去写分镜</button>
       </div>
@@ -777,7 +779,7 @@ export function projectForms(ctx,refresh){
   function openCloneModal(p) {
     const pid = p.projectId;
     ctx.openModal(`复制一份 · ${escapeHtml(p.title || pid)}`, `
-      <form id="clone-proj-form" style="display:flex;flex-direction:column;gap:14px">
+      <form id="clone-proj-form" class="pj-form-stack">
         <div class="form-grid-2">
           <div class="field">
             <label class="field-label">编号 <span class="field-hint">英文字母、数字、-、_，用作文件夹名</span></label>
@@ -794,7 +796,7 @@ export function projectForms(ctx,refresh){
         </label>
         <div class="agent-guard">只复制脚本、分镜和风格；旧的成片、看片意见和验收状态都不带过去，原视频保持不变。</div>
         <div id="clone-proj-err" class="error-banner" hidden></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px">
+        <div class="pj-modal-foot">
           <button type="button" class="btn btn-sm btn-ghost" id="clone-cancel">取消</button>
           <button type="submit" class="btn btn-sm btn-primary" id="clone-submit">复制</button>
         </div>
@@ -831,7 +833,7 @@ export function projectForms(ctx,refresh){
     const pid = p.projectId;
     const tagsStr = Array.isArray(p.tags) ? p.tags.join(", ") : "";
     ctx.openModal(`改名与标签 · ${escapeHtml(p.title || pid)}`, `
-      <form id="meta-proj-form" style="display:flex;flex-direction:column;gap:14px">
+      <form id="meta-proj-form" class="pj-form-stack">
         <div class="field">
           <label class="field-label">片名 <span class="field-hint">1–120 字</span></label>
           <input class="input" name="title" required maxlength="120" value="${escapeHtml(p.title || pid)}">
@@ -845,7 +847,7 @@ export function projectForms(ctx,refresh){
           <textarea class="textarea" name="notes" rows="3" maxlength="500" placeholder="记录受众、客户要求或复用说明…">${escapeHtml(p.notes || "")}</textarea>
         </div>
         <div id="meta-proj-err" class="error-banner" hidden></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px">
+        <div class="pj-modal-foot">
           <button type="button" class="btn btn-sm btn-ghost" id="meta-cancel">取消</button>
           <button type="submit" class="btn btn-sm btn-primary" id="meta-submit">保存修改</button>
         </div>

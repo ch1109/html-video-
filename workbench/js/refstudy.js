@@ -61,7 +61,7 @@ export function renderRefStudyHtml(refs, examples) {
       <div class="rs-grid">
         <section class="rs-player panel panel-tight" aria-label="原片">
           <video id="rs-video" playsinline controls preload="metadata"></video>
-          <div class="rs-now" id="rs-now" aria-live="polite">选一条开始</div>
+          <div class="refstudy-now" id="rs-now" aria-live="polite">选一条开始</div>
           <div class="rs-detail" id="rs-detail"></div>
           <fieldset class="rs-borrow" id="rs-borrow" disabled>
             <legend>只借用</legend>
@@ -84,7 +84,7 @@ export function renderRefStudyHtml(refs, examples) {
               </button>`).join("")}
           </div>
           ${shots.length ? `
-            <h3 class="section-title" style="margin-top:14px">参考片逐镜（${shots.length}）</h3>
+            <h3 class="section-title rs-shots-title">参考片逐镜（${shots.length}）</h3>
             <div class="rs-items rs-shots">
               ${shots.map((x) => `
                 <button type="button" class="rs-item rs-item--shot" data-rs-key="${escapeHtml(x.key)}">

@@ -111,22 +111,27 @@ function Sample({ item }: { item: Card }) {
   } as Clip;
   const art = (b: boolean) => (
     <div className={b ? "scenery dawn" : "scenery"}>
+      {/* 暗房光学质感微缩场景（摒弃高饱和青绿山峰贴片） */}
       <svg viewBox="0 0 150 84" preserveAspectRatio="xMidYMid slice">
         <circle
-          cx={b ? 109 : 46}
-          cy={b ? 29 : 34}
-          r={16}
-          fill={b ? "#ffe5ab" : "#c7fff2"}
+          cx={b ? 108 : 46}
+          cy={b ? 28 : 32}
+          r={15}
+          fill={b ? "#E2B986" : "#D6D3CB"}
+          fillOpacity={b ? 0.72 : 0.45}
         />
         <path
-          d={b ? "M0 63L67 22L124 72H0Z" : "M0 70L86 22L150 74Z"}
-          fill={b ? "#ce6852" : "#228590"}
+          d={b ? "M0 64L66 24L124 72H0Z" : "M0 70L84 24L150 74Z"}
+          fill={b ? "#5B463F" : "#2D3842"}
         />
         <path
-          d={b ? "M0 48Q64 36 150 82H0Z" : "M0 73Q77 78 150 39V84H0Z"}
-          fill={b ? "#713f56" : "#104760"}
+          d={b ? "M0 50Q64 38 150 82H0Z" : "M0 73Q76 76 150 40V84H0Z"}
+          fill={b ? "#3A2F2C" : "#1F262C"}
         />
-        <path d="M0 75Q75 64 150 69V85H0Z" fill={b ? "#392d48" : "#062d46"} />
+        <path
+          d="M0 75Q75 65 150 70V85H0Z"
+          fill={b ? "#1F1B1A" : "#15181C"}
+        />
       </svg>
     </div>
   );
@@ -180,7 +185,10 @@ function Sample({ item }: { item: Card }) {
           ) : c.fx ? (
             art(false)
           ) : (
-            <div className="emblem">Aa</div>
+            <div className="emblem">
+              <span className="emblemGlyph">Aa</span>
+              <span className="emblemTag">{item.group}</span>
+            </div>
           )}
           <Overlay c={c} f={f} fps={30} />
         </div>
@@ -314,7 +322,7 @@ export function Gallery({
   return (
     <>
       <div className="search">
-        <Search />
+        <Search size={16} strokeWidth={1.75} aria-hidden="true" />
         <input
           value={q}
           placeholder="搜索全部效果和模板"
@@ -328,7 +336,7 @@ export function Gallery({
           title="我的收藏"
           onClick={() => filter(group === "收藏" ? "全部" : "收藏")}
         >
-          <Star />
+          <Star size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
       </div>
       {tab === "动效" && (
@@ -380,7 +388,7 @@ export function Gallery({
             disabled={!c}
             onClick={publish}
           >
-            <BookmarkPlus />
+            <BookmarkPlus size={16} strokeWidth={1.75} aria-hidden="true" />
             保存组合
           </button>
         )}
@@ -428,7 +436,12 @@ export function Gallery({
                   }
                 }}
               >
-                <Star fill={liked ? "currentColor" : "none"} />
+                <Star
+                  size={16}
+                  strokeWidth={1.75}
+                  fill={liked ? "currentColor" : "none"}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           );
@@ -589,13 +602,13 @@ export function MotionControls({
         {select("插值", "ease", curves)}
         <svg className="curve" viewBox="0 0 220 90">
           <path
-            stroke="#394348"
+            stroke="rgba(255,255,255,0.12)"
             fill="none"
             d="M10 10H210V80H10ZM10 45H210M110 10V80M10 80L210 10"
           />
           <polyline
             fill="none"
-            stroke="#58e1cb"
+            stroke="#E05A47"
             strokeWidth="2"
             points={Array.from(
               { length: 101 },
@@ -605,8 +618,9 @@ export function MotionControls({
           {c.ease === "bezier" && [0, 2].map(i => {
             const cx = 10 + a[i] * 200, cy = 80 - a[i+1] * 70;
             return <g key={i}>
-              <line x1={i ? 210 : 10} y1={i ? 10 : 80} x2={cx} y2={cy} stroke="#9cabb9" />
-              <circle data-knot={i} cx={cx} cy={cy} r="6" fill={i ? "#ffc183" : "#58e1cb"}
+              <line x1={i ? 210 : 10} y1={i ? 10 : 80} x2={cx} y2={cy} stroke="#8A8A93" />
+              <circle data-knot={i} cx={cx} cy={cy} r="6" fill={i ? "#E2A857" : "#E05A47"}
+                stroke="#ECEAE4" strokeWidth="1.5"
                 style={{ touchAction: "none", cursor: curveLocked ? "not-allowed" : "grab" }}
                 onPointerDown={e => {
                   if (curveLocked || e.currentTarget.closest("fieldset:disabled") || e.button !== 0) return;

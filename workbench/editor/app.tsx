@@ -8,17 +8,15 @@ import {
   ArrowLeft,
   CheckCheck,
   Clock3,
-  ZoomIn,
-  ZoomOut,
+  Minimize2,
+  Maximize2,
   Undo2,
   Redo2,
-  History,
-  Sparkles,
   ArrowUpFromLine,
   PanelLeft,
   PanelRight,
-  Scan,
-  Maximize,
+  Frame,
+  Cpu,
   SkipBack,
   SkipForward,
   Play,
@@ -28,6 +26,7 @@ import {
   X,
   Clapperboard,
   ChevronRight,
+  Expand,
 } from "lucide-react";
 import { Film, clamp, value, type Clip, type Change } from "./composition";
 import {
@@ -49,13 +48,42 @@ import { LookButton } from "./looks";
 import { Issues, type Issue } from "./issues";
 import { CanvasUpdate } from "./canvasUpdate";
 import { animated, Inspector, Library, Records } from "./panels";
+/** 左侧紧凑垂直工具轨宽度（展开抽屉前将最大水平空间归还检视器） */
+const RAIL_W = 56;
+/** 根据视口尺寸与活跃轨道数量计算安全布局边界，保证 1440px 检视器 >= 45%、1024px >= 32%，同时多轨工程无需上下滚动遮挡 */
+function layoutBounds(w: number, h: number, activeTracks = 2) {
+  const narrow = w <= 1180;
+  const compact = w <= 1080;
+  const maxL = w < 900 ? RAIL_W : compact ? 248 : narrow ? 260 : Math.floor(w * 0.36);
+  const defaultDrawerW = compact ? 248 : narrow ? 256 : 296;
+  const maxR = w < 730 ? 0 : compact ? 232 : narrow ? 244 : Math.floor(w * 0.34);
+  const defaultR = w < 730 ? 0 : compact ? 228 : narrow ? 240 : 272;
+  const maxB = narrow
+    ? Math.max(145, Math.min(256, Math.round(h * 0.34), h - 320))
+    : Math.max(145, Math.min(Math.round(h * 0.42), h - 340));
+  // 2–3 条活跃轨保持 202–224px 紧凑黄金比例；5+ 条密集多轨按实需高度自动延展，避免顶轨滚入吸顶标尺下方
+  const neededB =
+    activeTracks >= 5
+      ? 68 + activeTracks * 36 + 10
+      : h <= 780
+        ? 202
+        : h <= 920
+          ? 224
+          : 248;
+  const defaultB = clamp(Math.round(neededB), 145, maxB);
+  return { narrow, compact, maxL, defaultDrawerW, maxR, defaultR, maxB, defaultB };
+}
+
 function App({ initial }: { initial: Doc }) {
   const [workspace] = useState(() =>
     recall<
       Partial<{
+        v: number;
         frame: number;
         selected: string;
         L: number;
+        drawer: boolean;
+        drawerW: number;
         R: number;
         B: number;
         fold: boolean;
@@ -87,21 +115,54 @@ function App({ initial }: { initial: Doc }) {
     [group, setGroup] = useState<string[]>([]),
     [preview, setPreview] = useState<Clip>(),
     [proxy, setProxy] = useState(true);
-  const portrait = initial.timeline.height > initial.timeline.width;
-  const [L, left] = useState(
-      innerWidth < 900 ? 0 : Math.min(workspace.L ?? 300, innerWidth * 0.4),
+  const initialActiveTracks = useMemo(() => {
+    const used = new Set(initial.timeline.clips.map((x) => x.track));
+    return Math.max(2, used.size);
+  }, [initial.timeline.clips]);
+  const initialBounds = layoutBounds(innerWidth, innerHeight, initialActiveTracks);
+  const isV2Workspace = workspace.v === 2;
+  // 默认收起左侧素材抽屉、仅保留 56px 垂直工具轨，最大化检视器面积
+  const [drawerOpen, setDrawerOpen] = useState(
+      isV2Workspace && !initialBounds.compact ? !!workspace.drawer : false,
+    ),
+    [drawerW, setDrawerW] = useState(
+      clamp(
+        isV2Workspace && workspace.drawerW
+          ? workspace.drawerW
+          : initialBounds.defaultDrawerW,
+        220,
+        Math.max(220, initialBounds.maxL),
+      ),
     ),
     [R, right] = useState(
-      innerWidth < 730 ? 0 : Math.min(workspace.R ?? 282, innerWidth * 0.4),
+      innerWidth < 730
+        ? 0
+        : Math.min(
+            isV2Workspace && workspace.R !== undefined
+              ? workspace.R
+              : initialBounds.defaultR,
+            initialBounds.maxR,
+          ),
     ),
     [B, bottom] = useState(
       clamp(
-        workspace.B ?? Math.min(393, innerHeight * (portrait ? 0.34 : 0.465)),
+        isV2Workspace && workspace.B !== undefined
+          ? workspace.B
+          : initialBounds.defaultB,
         145,
-        innerHeight - 310,
+        initialBounds.maxB,
       ),
     ),
     [fold, foldBottom] = useState(workspace.fold ?? false);
+  const L = drawerOpen ? Math.min(drawerW, Math.max(220, initialBounds.maxL)) : RAIL_W;
+  const openDrawer = () => {
+    if (innerWidth <= 1080) right(0);
+    setDrawerOpen(true);
+  };
+  const toggleDrawer = () => {
+    if (!drawerOpen && innerWidth <= 1080) right(0);
+    setDrawerOpen((v) => !v);
+  };
   const player = useRef<PlayerRef>(null),
     viewer = useRef<HTMLDivElement>(null),
     timer = useRef(0),
@@ -126,15 +187,34 @@ function App({ initial }: { initial: Doc }) {
   useEffect(() => {
     if (old) return;
     const persist = () =>
-      remember("workspace", { frame, selected, L, R, B, fold, loop });
+      remember("workspace", {
+        v: 2,
+        frame,
+        selected,
+        L,
+        drawer: drawerOpen,
+        drawerW,
+        R,
+        B,
+        fold,
+        loop,
+      });
     if (!playing || frame % fps === 0) persist();
     window.addEventListener("pagehide", persist);
     return () => window.removeEventListener("pagehide", persist);
-  }, [frame, selected, L, R, B, fold, loop, old, playing, fps]);
+  }, [frame, selected, L, drawerOpen, drawerW, R, B, fold, loop, old, playing, fps]);
   useEffect(() => {
     const resize = () => {
-      bottom((n) => clamp(n, 145, innerHeight - 310));
-      if (innerWidth < 900) left(0);
+      const bounds = layoutBounds(innerWidth, innerHeight);
+      bottom((n) => clamp(n, 145, bounds.maxB));
+      if (bounds.compact) {
+        setDrawerOpen(false);
+        right((n) => (n ? Math.min(n, bounds.maxR) : 0));
+      } else if (bounds.narrow) {
+        setDrawerW((n) => Math.min(n, bounds.maxL));
+        right((n) => (n ? Math.min(n, bounds.maxR) : 0));
+      }
+      if (innerWidth < 900) setDrawerOpen(false);
       if (innerWidth < 730) right(0);
     };
     window.addEventListener("resize", resize);
@@ -205,8 +285,8 @@ function App({ initial }: { initial: Doc }) {
   }, []);
   function show(s: string) {
     setTab(s);
-    if (innerWidth < 850) left(0);
-    if (!R) right(282);
+    if (innerWidth <= 1080) setDrawerOpen(false);
+    if (!R) right(layoutBounds(innerWidth, innerHeight).defaultR || 232);
   }
   function choose(id: string) {
     replacing("");
@@ -535,6 +615,7 @@ function App({ initial }: { initial: Doc }) {
       void drafts.flush();
     }
   }
+  const readOnly = !!(doc.approved || doc.readonly || old);
   const props = useMemo(
     () => ({
       timeline: preview && !old
@@ -546,7 +627,8 @@ function App({ initial }: { initial: Doc }) {
       canvas: shown.canvas,
       canvases: shown.canvases,
       missing: playback.missing,
-      selected: playing || old ? "" : selected,
+      selected: playing || readOnly ? "" : selected,
+      readOnly,
       safe,
       onDrag,
       onText: editText,
@@ -556,6 +638,7 @@ function App({ initial }: { initial: Doc }) {
       shown,
       playback,
       selected,
+      readOnly,
       safe,
       preview,
       files,
@@ -598,6 +681,24 @@ function App({ initial }: { initial: Doc }) {
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
   });
+  const outputCloseRef = useRef<HTMLButtonElement>(null);
+  /** 导出/预览弹层开启时监听 Escape 关闭并妥善管理焦点 */
+  useEffect(() => {
+    if (!output) return;
+    const prev = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    outputCloseRef.current?.focus();
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopPropagation();
+      setOutput("");
+    };
+    window.addEventListener("keydown", onEsc, true);
+    return () => {
+      window.removeEventListener("keydown", onEsc, true);
+      prev?.focus?.();
+    };
+  }, [output]);
   const compareRequest = useRef(0);
   const savedLoop = useRef<[number, number] | undefined>(undefined);
   function switchPair(next?: Pair) {
@@ -768,7 +869,7 @@ function App({ initial }: { initial: Doc }) {
       <main
         inert={!!drafts.issue}
         style={{
-          gridTemplateRows: `50px minmax(0,1fr) 5px ${fold ? 44 : B}px`,
+          gridTemplateRows: `48px minmax(0,1fr) 3px ${fold ? 38 : B}px`,
         }}
       >
         <header>
@@ -817,7 +918,7 @@ function App({ initial }: { initial: Doc }) {
               apply={apply}
             />
           )}
-          <small role="status" className={drafts.batch ? "unsaved" : ""}>
+          <small role="status" className={"saveChip tnum " + (drafts.batch ? "unsaved" : "")}>
             {drafts.batch || busy ? <Clock3 /> : <CheckCheck />}
             {drafts.issue
               ? "待处理"
@@ -859,14 +960,6 @@ function App({ initial }: { initial: Doc }) {
             }}
           />
           <ShortcutHelp />
-          <button onClick={() => show("历史")}>
-            <History />
-            <span>历史版本</span>
-          </button>
-          <button onClick={() => show("AI 编辑")}>
-            <Sparkles />
-            <span>AI 动态</span>
-          </button>
           {cancelId && <button onClick={async () => {
             setCancelId("");
             try {
@@ -892,9 +985,14 @@ function App({ initial }: { initial: Doc }) {
         </header>
         <div
           className="top"
-          style={{ gridTemplateColumns: `${L}px 5px minmax(0,1fr) 5px ${R}px` }}
+          style={{
+            gridTemplateColumns: `${L}px ${drawerOpen ? 3 : 0}px minmax(0,1fr) ${R ? 3 : 0}px ${R}px`,
+          }}
         >
           <Library
+            open={drawerOpen}
+            onOpen={openDrawer}
+            onToggle={toggleDrawer}
             replacing={!!c && c.id === replaceId}
             cancel={() => replacing("")}
             assets={assets}
@@ -920,66 +1018,63 @@ function App({ initial }: { initial: Doc }) {
           <div
             className="resize"
             onPointerDown={() =>
-              drag((e) => left(clamp(e.clientX, 235, innerWidth * 0.4)))
+              drag((e) => {
+                if (e.clientX < 150) {
+                  setDrawerOpen(false);
+                  return;
+                }
+                const bounds = layoutBounds(innerWidth, innerHeight);
+                setDrawerOpen(true);
+                setDrawerW(clamp(e.clientX, 220, Math.max(220, bounds.maxL)));
+              })
             }
           />
           <section className="stage">
             <div className="line">
               <button
-                title="素材区"
-                onClick={() => {
-                  if (innerWidth < 850) right(0);
-                  left(L ? 0 : 290);
-                }}
+                className={drawerOpen ? "active" : ""}
+                title={drawerOpen ? "收起素材抽屉" : "展开素材抽屉"}
+                aria-label={drawerOpen ? "收起素材抽屉" : "展开素材抽屉"}
+                onClick={toggleDrawer}
               >
                 <PanelLeft />
               </button>
-              <button
-                title="全屏素材区"
-                onClick={() =>
-                  document.querySelector(".library")?.requestFullscreen()
-                }
-              >
-                <Maximize />
-              </button>
-              <small>
+              <small className="viewerMeta tnum">
                 {t.width} × {t.height} · {fps} fps
               </small>
               <button
-                className="tint enlarge"
+                className={"stageChip enlarge " + (fold ? "active" : "")}
                 title={fold ? "展开时间线" : "放大预览，收起时间线"}
                 onClick={() => foldBottom(!fold)}
               >
-                {fold ? <ZoomOut /> : <ZoomIn />}
+                {fold ? <Minimize2 /> : <Expand />}
                 <span>{fold ? "恢复布局" : "放大预览"}</span>
               </button>
               <button
-                className={proxy ? "active" : ""}
+                className={"stageChip " + (proxy ? "active" : "")}
                 title="高分辨率视频使用本地代理"
+                aria-pressed={proxy}
                 onClick={() => setProxy(!proxy)}
               >
-                代理{Object.keys(files).length || ""}
+                <Cpu />
+                <span>代理{Object.keys(files).length || ""}</span>
               </button>
               <button
-                className={safe ? "active" : ""}
-                title="安全区"
+                className={"stageChip " + (safe ? "active" : "")}
+                title="安全区参考线"
+                aria-pressed={safe}
                 onClick={() => setSafe(!safe)}
               >
-                <Scan />
+                <Frame />
+                <span>安全区</span>
               </button>
               <button
-                title="全屏属性区"
-                onClick={() =>
-                  document.querySelector(".inspector")?.requestFullscreen()
-                }
-              >
-                <Maximize />
-              </button>
-              <button
-                title="属性区"
+                className={R ? "active" : ""}
+                title={R ? "收起属性区" : "展开属性区"}
+                aria-label={R ? "收起属性区" : "展开属性区"}
                 onClick={() => {
-                  if (innerWidth < 850) left(0);
-                  right(R ? 0 : 282);
+                  if (innerWidth <= 1080) setDrawerOpen(false);
+                  right(R ? 0 : layoutBounds(innerWidth, innerHeight).defaultR || 232);
                 }}
               >
                 <PanelRight />
@@ -1005,23 +1100,30 @@ function App({ initial }: { initial: Doc }) {
                 moveToBeginningWhenEnded={false}
                 errorFallback={({ error }) => <p>{error.message}</p>}
               />
+              {t.clips.length === 0 && (
+                <div className="viewerEmpty">
+                  <strong>空工程画布</strong>
+                  <span>从左侧工具轨展开素材或添加文字，拖入时间线即可开始剪辑</span>
+                </div>
+              )}
             </div>
             <div className="transport">
-              <div>
+              <div className="tnum">
                 <strong>{clock(frame, fps)}</strong> / {clock(t.duration, fps)}
               </div>
               <div>
-                <button title="上一帧" onClick={() => seek(frame - 1)}>
+                <button title="上一帧" aria-label="上一帧" onClick={() => seek(frame - 1)}>
                   <SkipBack />
                 </button>
                 <button
                   className="play"
                   title={playing ? "暂停" : "播放"}
+                  aria-label={playing ? "暂停" : "播放"}
                   onClick={() => player.current?.toggle()}
                 >
                   {playing ? <Pause /> : <Play />}
                 </button>
-                <button title="下一帧" onClick={() => seek(frame + 1)}>
+                <button title="下一帧" aria-label="下一帧" onClick={() => seek(frame + 1)}>
                   <SkipForward />
                 </button>
               </div>
@@ -1055,9 +1157,10 @@ function App({ initial }: { initial: Doc }) {
                 </button>
                 <button
                   title="全屏预览"
+                  aria-label="全屏预览"
                   onClick={() => player.current?.requestFullscreen()}
                 >
-                  <Maximize />
+                  <Maximize2 />
                 </button>
               </div>
             </div>
@@ -1081,9 +1184,16 @@ function App({ initial }: { initial: Doc }) {
           <div
             className="resize"
             onPointerDown={() =>
-              drag((e) =>
-                right(clamp(innerWidth - e.clientX, 240, innerWidth * 0.4)),
-              )
+              drag((e) => {
+                const bounds = layoutBounds(innerWidth, innerHeight);
+                right(
+                  clamp(
+                    innerWidth - e.clientX,
+                    innerWidth <= 1180 ? 200 : 232,
+                    Math.max(232, bounds.maxR),
+                  ),
+                );
+              })
             }
           />
           <aside
@@ -1093,10 +1203,12 @@ function App({ initial }: { initial: Doc }) {
                 player.current?.pause();
             }}
           >
-            <div className="tabs">
-              {["属性", "AI 编辑", "历史"].map((s) => (
+            <div className="tabs" role="tablist">
+              {["属性", "AI 编辑", "历史版本"].map((s) => (
                 <button
                   key={s}
+                  role="tab"
+                  aria-selected={tab === s}
                   className={tab === s ? "on" : ""}
                   onClick={() => show(s)}
                 >
@@ -1120,8 +1232,7 @@ function App({ initial }: { initial: Doc }) {
                   drafts={drafts}
                   replace={() => {
                     replacing(c.id);
-                    if (!L) left(300);
-                    if (innerWidth < 850) right(0);
+                    openDrawer();
                   }}
                   c={c}
                   t={t}
@@ -1216,7 +1327,13 @@ function App({ initial }: { initial: Doc }) {
           onPointerDown={() => {
             foldBottom(false);
             drag((e) =>
-              bottom(clamp(innerHeight - e.clientY, 145, innerHeight - 310)),
+              bottom(
+                clamp(
+                  innerHeight - e.clientY,
+                  145,
+                  layoutBounds(innerWidth, innerHeight).maxB,
+                ),
+              ),
             );
           }}
         />
@@ -1258,9 +1375,15 @@ function App({ initial }: { initial: Doc }) {
           compare={old?.timeline.revision}
         />
         {(toast || shown.missing.length > 0 || doc.readonly) && (
-          <div className="toast" onClick={() => tell("")}>
+          <button
+            type="button"
+            className="toast"
+            role="status"
+            aria-live="polite"
+            onClick={() => tell("")}
+          >
             {toast || doc.readonly || "素材缺失 · " + shown.missing.join("，")}
-          </div>
+          </button>
         )}
 
         {issues.length > 0 && <Issues items={issues} close={() => setIssues([])}
@@ -1269,11 +1392,28 @@ function App({ initial }: { initial: Doc }) {
             reveal(x.id, x.frame);
           }} />}
         {output && (
-          <div className="modal">
-            <div>
+          <dialog
+            className="modal"
+            open
+            aria-modal="true"
+            aria-label={output.includes("/exports/") ? "导出成片预览" : "区间预览"}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setOutput("");
+            }}
+            onCancel={(e) => {
+              e.preventDefault();
+              setOutput("");
+            }}
+          >
+            <div className="modal-card">
               <div className="line">
                 {output.includes("/exports/") ? "已导出 · 待审片" : "区间预览"}
-                <button onClick={() => setOutput("")}>
+                <button
+                  ref={outputCloseRef}
+                  type="button"
+                  aria-label="关闭预览"
+                  onClick={() => setOutput("")}
+                >
                   <X />
                 </button>
               </div>
@@ -1286,21 +1426,117 @@ function App({ initial }: { initial: Doc }) {
                 {output.includes("/exports/") ? "进入审片" : "打开预览文件"}
               </a>
             </div>
-          </div>
+          </dialog>
         )}
       </main>
       <Recovery drafts={drafts} doc={doc} />
     </>
   );
 }
-const root = createRoot(document.getElementById("root")!);
-api("open")
-  .then((initial) => root.render(<App initial={initial} />))
-  .catch((e) =>
-    root.render(
-      <div className="pad">
-        {e.message}
-        <a href="/#videos">返回我的作品</a>
-      </div>,
-    ),
+/** 将初始打开接口的异常转换为清晰的中文提示，避免裸露 Failed to fetch 等英文报错 */
+function describeOpenError(err: unknown): { title: string; detail: string } {
+  const raw = err instanceof Error ? err.message : String(err || "");
+  if (/failed to fetch|networkerror|load failed/i.test(raw)) {
+    return {
+      title: "无法连接本地工作台服务",
+      detail: "请确认本地服务已启动并正常运行，随后点击「重试」或返回「我的作品」重新进入。",
+    };
+  }
+  if (/unexpected token|json/i.test(raw)) {
+    return {
+      title: "剪辑工程响应异常",
+      detail: "服务端返回了无法解析的数据，请点击「重试」或返回「我的作品」重新打开。",
+    };
+  }
+  if (/not found|不存在|404/i.test(raw)) {
+    return {
+      title: "未找到对应作品",
+      detail: `作品「${pid}」不存在或已被移除，请返回「我的作品」重新选择。`,
+    };
+  }
+  if (/[\u4e00-\u9fa5]/.test(raw)) {
+    return {
+      title: "载入剪辑工程失败",
+      detail: raw,
+    };
+  }
+  return {
+    title: "载入剪辑工程失败",
+    detail: `暂时无法打开作品「${pid}」，请检查本地服务状态后点击「重试」。`,
+  };
+}
+
+function Bootstrap() {
+  const missingProject = !pid.trim();
+  const [initial, setInitial] = useState<Doc | null>(null);
+  const [loading, setLoading] = useState(!missingProject);
+  const [err, setErr] = useState<{ title: string; detail: string } | null>(
+    missingProject
+      ? {
+          title: "未选择作品",
+          detail: "请先从「我的作品」选择一部作品进入剪辑台。",
+        }
+      : null,
   );
+  function load() {
+    if (!pid.trim()) {
+      setLoading(false);
+      setErr({
+        title: "未选择作品",
+        detail: "请先从「我的作品」选择一部作品进入剪辑台。",
+      });
+      return;
+    }
+    setLoading(true);
+    setErr(null);
+    api("open")
+      .then((doc) => {
+        setInitial(doc);
+        setLoading(false);
+      })
+      .catch((e) => {
+        setErr(describeOpenError(e));
+        setLoading(false);
+      });
+  }
+  useEffect(() => {
+    if (!missingProject) load();
+  }, []);
+  if (initial) return <App initial={initial} />;
+  if (loading) {
+    return (
+      <div className="bootScreen">
+        <div className="bootCard" role="status">
+          <div className="bootBadge">
+            <Clapperboard />
+          </div>
+          <h1>正在载入剪辑工程…</h1>
+          <p>作品编号：{pid}</p>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="bootScreen">
+      <div className="bootCard" role="alert">
+        <div className="bootBadge">
+          <Clapperboard />
+        </div>
+        <h1>{err?.title || "无法打开剪辑台"}</h1>
+        <p>{err?.detail || "请先从「我的作品」选择一部作品进入剪辑台。"}</p>
+        <div className="bootActions">
+          <a className="bootPrimary" href="/#videos">
+            <ArrowLeft />
+            返回我的作品
+          </a>
+          <button type="button" className="bootSecondary" onClick={load}>
+            重试
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const root = createRoot(document.getElementById("root")!);
+root.render(<Bootstrap />);

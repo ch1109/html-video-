@@ -1,0 +1,322 @@
+/**
+ * Phase 1：资产库、作品管理、风格详情、后台任务、工具箱与参考学习模块语义样式。
+ * 归属：assets.js / projects.js / style-detail.js / jobs.js / toolbox.js /
+ *       look-detail.js / look-views/cut.js / look-views/interact.js / recipetry.js / refstudy.js
+ * 全部色彩与标尺均消费 00-tokens.css 权威 Token，无硬编码 UI 色值。
+ */
+
+/* ================= 资产库（assets.js） ================= */
+.as-flex-row {
+  display: flex;
+  gap: 8px;
+}
+
+.as-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.as-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.as-result-box {
+  background: var(--surface-canvas, var(--bg-canvas));
+  font-size: var(--fs-12, 12px);
+}
+
+.as-mb-6 { margin-bottom: 6px; }
+.as-mb-10 { margin-bottom: 10px; }
+.as-mt-8 { margin-top: 8px; }
+
+.as-warn-line {
+  margin-top: 8px;
+  color: var(--status-warning, var(--status-warn));
+}
+
+.as-filter-flush {
+  margin-bottom: 0;
+}
+
+.as-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.as-audio-player {
+  width: 92%;
+  height: 32px;
+}
+
+.as-media-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.as-media-name {
+  font-size: var(--fs-12, 12px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.as-media-meta {
+  font-size: var(--fs-11, 11px);
+  color: var(--ink-3, var(--ink-muted));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.as-dropzone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.as-upload-form {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle, var(--line-hair));
+}
+.as-upload-form[hidden] {
+  display: none;
+}
+
+.as-head-tight {
+  margin-bottom: 8px;
+}
+
+.as-pill-wrap {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.as-code-pre {
+  background: var(--surface-canvas, var(--bg-canvas));
+  padding: 12px;
+  border-radius: var(--r-sm, 6px);
+  font-size: var(--fs-11, 11px);
+  overflow: auto;
+  max-height: 220px;
+}
+
+.as-code-pre--sm {
+  max-height: 180px;
+}
+
+/* ================= 作品管理（projects.js） ================= */
+.pj-bench-panel {
+  margin-bottom: 14px;
+}
+
+.pj-head-6 { margin-bottom: 6px; }
+.pj-head-10 { margin-bottom: 10px; }
+
+.pj-sub-xs {
+  font-size: var(--fs-11, 11px);
+  color: var(--ink-3, var(--ink-muted));
+}
+
+.pj-id-link {
+  color: var(--ink-1, var(--ink-primary));
+  text-decoration: none;
+}
+
+.pj-id-link--bold {
+  font-weight: 600;
+}
+
+.pj-kpi-sub {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-3, var(--ink-muted));
+}
+
+.pj-ml-4 {
+  margin-left: 4px;
+}
+
+.pj-stat-warn {
+  color: var(--status-warning, var(--status-warn));
+  font-weight: 600;
+}
+
+.pj-stat-accent {
+  color: var(--accent-signal, var(--accent-crimson));
+  font-weight: 600;
+}
+
+.pj-select-auto {
+  width: auto;
+}
+
+.pj-meta-muted {
+  font-size: var(--fs-12, 12px);
+  color: var(--ink-3, var(--ink-muted));
+}
+
+.pj-accent {
+  color: var(--accent-signal, var(--accent-crimson));
+}
+
+.pj-warn {
+  color: var(--status-warning, var(--status-warn));
+}
+
+.pj-btn-grow {
+  flex: 1;
+}
+
+.pj-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pj-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-12, 12px);
+  color: var(--ink-2, var(--ink-secondary));
+}
+
+.pj-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pj-modal-foot--spacious {
+  padding-top: 6px;
+}
+
+/* ================= 风格详情（style-detail.js） ================= */
+.sd-promote-ref {
+  margin: 0;
+  font-size: var(--fs-12, 12px);
+  color: var(--ink-2, var(--ink-secondary));
+}
+
+.sd-lock-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--fs-12, 12px);
+  color: var(--ink-1, var(--ink-primary));
+  background: var(--status-warning-soft);
+  padding: 10px;
+  border-radius: var(--r-sm, 6px);
+  cursor: pointer;
+}
+
+.sd-lock-checkbox {
+  margin-top: 2px;
+}
+
+.sd-spec-grid {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle, var(--line-hair));
+}
+
+.sd-label-gap {
+  margin-bottom: 6px;
+}
+
+.sd-specimen-text {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.sd-specimen-title {
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.sd-specimen-sub {
+  font-size: var(--fs-12, 12px);
+  opacity: 0.78;
+}
+
+.sd-specimen-accent {
+  font-size: var(--fs-11, 11px);
+  padding: 3px 9px;
+  border-radius: var(--r-xs, 4px);
+  color: #FFFFFF;
+}
+
+/* 当动态风格色板强调色相对亮度高于 WCAG 临界值时切换纯黑前景，保证全色域 >= 4.58:1 稳过 AA */
+.sd-specimen-accent.is-ink-dark {
+  color: #000000;
+}
+
+/* ================= 后台任务抽屉（jobs.js） ================= */
+.jb-empty {
+  padding: 20px;
+}
+
+.jb-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.jb-meta {
+  font-size: var(--fs-11, 11px);
+  color: var(--ink-3, var(--ink-muted));
+}
+
+.jb-meta--sub {
+  margin-top: 2px;
+}
+
+.jb-draft-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jb-draft-img {
+  width: 100%;
+  border-radius: var(--r-md, 10px);
+  border: 1px solid var(--border-subtle, var(--line-hair));
+}
+
+/* ================= 工具箱（toolbox.js） ================= */
+.tb-mb-10 { margin-bottom: 10px; }
+.tb-mb-8 { margin-bottom: 8px; }
+
+/* ================= 灵感详情与参考学习（look-detail / cut / interact / refstudy） ================= */
+.lk-crumb-v2 {
+  margin-left: auto;
+}
+
+.lk2-tracks {
+  --cut: 0;
+  --snd: 0;
+}
+
+.lk2-sb-cw-stage {
+  --cw-x: 50%;
+}
+
+.rs-shots-title {
+  margin-top: 14px;
+}

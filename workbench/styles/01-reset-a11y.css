@@ -1,0 +1,134 @@
+/* ==========================================================================
+   AI Video Studio · 可变字体注册、无障碍焦点环宪法与全局动效降级
+   ========================================================================== */
+
+/* ---- 三套本地开源可变字体（彻底终结 400/900 断层与系统假粗体） ---- */
+@font-face {
+  font-family: "Inter";
+  src: url("/files/media/fonts/open/Inter-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("/files/media/fonts/open/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/files/media/fonts/open/JetBrainsMono-VF.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- 基础盒模型与表单强调色（告别刺眼系统默认亮蓝 Radio/Checkbox） ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  accent-color: var(--ink-1);
+}
+
+/* 原生表单控件与等宽元素统一继承可变字体栈，避免出现 Arial 等系统默认回退断层 */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+[data-studio-mode="darkroom"],
+.lk-dialog {
+  accent-color: var(--dark-accent-signal);
+}
+
+/* ---- 全局键盘焦点环宪法（:focus-visible 唯一统一标准） ---- */
+:is(
+  a[href],
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  dialog,
+  [tabindex]:not([tabindex="-1"]),
+  [role="button"],
+  [role="tab"],
+  .btn,
+  .nav-item
+):focus-visible {
+  outline: 2px solid var(--focus-ring, var(--accent-signal));
+  outline-offset: 2px;
+}
+
+/* 局部暗房舞台与暗房模式下统一使用高对比暗房印泥朱红焦点环 */
+:is(
+  [data-studio-mode="darkroom"],
+  .lk-dialog,
+  .stage-box,
+  .wz-stage,
+  .sd-stage,
+  .cmp2
+) :is(
+  a[href],
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  dialog,
+  [tabindex]:not([tabindex="-1"]),
+  [role="button"],
+  [role="tab"],
+  .btn,
+  .nav-item
+):focus-visible {
+  outline: 2px solid var(--dark-accent-signal);
+  outline-offset: 2px;
+}
+
+/* ---- 通用数字等宽对齐与屏幕阅读器专用类（覆盖全站原生 <time> 时间码） ---- */
+.tnum,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- 全站统一减弱动效降级（覆盖主工作台、灵感库、研究室与本地剪辑台） ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

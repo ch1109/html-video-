@@ -20,6 +20,8 @@ import {
   Diamond,
   Copy,
   RotateCcw,
+  HardDrive,
+  PanelLeftClose,
 } from "lucide-react";
 import {
   file,
@@ -177,7 +179,16 @@ function Recovery({revision, close, done}: {revision: number; close: () => void;
   </dialog>;
 }
 
+/** 统一素材时长展示为 MM:SS，避免与时间线制式割裂 */
+function formatAssetDuration(seconds: number) {
+  const total = Math.max(0, Math.round(seconds));
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
 export function Library({
+  open,
+  onOpen,
+  onToggle,
   assets,
   t,
   frame,
@@ -191,6 +202,9 @@ export function Library({
   refresh,
   notify,
 }: {
+  open: boolean;
+  onOpen: () => void;
+  onToggle: () => void;
   assets: Asset[];
   t: Timeline;
   frame: number;
@@ -210,12 +224,31 @@ export function Library({
     [q, query] = useState(""),
     [peek, view] = useState<Asset>();
   const upload = useRef<HTMLInputElement>(null);
+  const peekCloseRef = useRef<HTMLButtonElement>(null);
   const [files, choose] = useState<File[]>([]);
   const [durations, setDurations] = useState<Record<string, string>>({});
+  /** 素材预览弹层开启时监听 Escape 关闭并维护键盘焦点往返 */
+  useEffect(() => {
+    if (!peek) return;
+    const prev = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    peekCloseRef.current?.focus();
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopPropagation();
+      view(undefined);
+    };
+    window.addEventListener("keydown", onEsc, true);
+    return () => {
+      window.removeEventListener("keydown", onEsc, true);
+      prev?.focus?.();
+    };
+  }, [peek]);
   useEffect(() => {
     if (replacing) {
       setTab("素材");
       query("");
+      onOpen();
       if (!assets.some((a) => a.group === group && compatible(a))) {
         const available = assets.find(compatible);
         if (available) setGroup(available.group);
@@ -237,168 +270,216 @@ export function Library({
       [x.name, x.assetId, ...(x.tags || [])].some(v=>v?.toLowerCase().includes(q.toLowerCase())),
   );
   return (
-    <aside className="library">
-      <div className="tools">
+    <aside className={"library " + (open ? "open" : "collapsed")}>
+      {/* 始终挂载上传 input，确保收起态仍兼容拖拽与 E2E 文件导入 */}
+      <input
+        type="file"
+        hidden
+        ref={upload}
+        multiple
+        onChange={(e) => {
+          choose(Array.from(e.target.files || []));
+          e.target.value = "";
+        }}
+      />
+      <nav className="tools" aria-label="剪辑素材工具">
         {tabs.map(([s, I]) => (
           <button
-            className={tab === s ? "active" : ""}
+            type="button"
+            className={open && tab === s ? "active" : ""}
+            title={open && tab === s ? `收起${s}面板` : `展开${s}面板`}
+            aria-pressed={open && tab === s}
             key={s}
             onClick={() => {
               cancel();
-              setTab(s);
+              if (open && tab === s) {
+                onToggle();
+              } else {
+                setTab(s);
+                onOpen();
+              }
             }}
           >
             <I />
-            {s}
+            <span>{s}</span>
           </button>
         ))}
-      </div>
-      <div className="pad">
-        {tab !== "素材" && tab !== "音频" ? (
-          <Gallery
-            key={tab}
-            tab={tab}
-            c={selected}
-            t={t}
-            frame={frame}
-            apply={effect}
-            add={add}
-            notify={notify}
-            patch={patch}
-          />
-        ) : (
-          <>
-            {replacing && (
-              <div className="line replaceHint">
-                <span>替换「{selected?.name}」</span>
-                <button onClick={cancel}>取消</button>
+        <span className="railSpacer" />
+        <button
+          type="button"
+          className="railManage"
+          title="素材管理"
+          onClick={() => setManage(true)}
+        >
+          <HardDrive />
+          <span>素材管理</span>
+        </button>
+      </nav>
+      <div className="drawer" aria-hidden={!open}>
+        <div className="drawerHead">
+          <strong>{tab}</strong>
+          <button
+            type="button"
+            title="收起素材抽屉"
+            aria-label="收起素材抽屉"
+            onClick={onToggle}
+          >
+            <PanelLeftClose />
+          </button>
+        </div>
+        <div className="pad">
+          {tab !== "素材" && tab !== "音频" ? (
+            <Gallery
+              key={tab}
+              tab={tab}
+              c={selected}
+              t={t}
+              frame={frame}
+              apply={effect}
+              add={add}
+              notify={notify}
+              patch={patch}
+            />
+          ) : (
+            <>
+              {replacing && (
+                <div className="line replaceHint">
+                  <span>替换「{selected?.name}」</span>
+                  <button onClick={cancel}>取消</button>
+                </div>
+              )}
+              <div className="search">
+                <Search />
+                <input
+                  placeholder={replacing ? "搜索可替换素材" : "搜索全部素材"}
+                  value={q}
+                  onChange={(e) => query(e.target.value)}
+                />
+                <button className="tint" onClick={() => upload.current?.click()}>
+                  <Upload />
+                  导入
+                </button>
               </div>
-            )}
-            <div className="search">
-              <Search />
-              <input
-                placeholder={replacing ? "搜索可替换素材" : "搜索全部素材"}
-                value={q}
-                onChange={(e) => query(e.target.value)}
-              />
-              <button className="tint" onClick={() => upload.current?.click()}>
-                <Upload />
-                导入
-              </button>
-              <input
-                type="file"
-                hidden
-                ref={upload}
-                multiple
-                onChange={(e) => {
-                  choose(Array.from(e.target.files || []));
-                  e.target.value = "";
-                }}
-              />
-            </div>
-            <button onClick={() => setManage(true)}>素材管理</button>
-            {manage && <Recovery key={t.revision} revision={t.revision} close={() => setManage(false)}
-              done={() => { setManage(false); refresh(); notify("已恢复原件，原授权和时间线未改动"); }} />}
-            {files.length > 0 && <ImportDialog files={files} close={() => choose([])} done={(message) => {
-              choose([]); setTab("素材"); setGroup("导入"); query(""); refresh(); notify(message);
-            }} />}
-            {tab === "素材" && (
-              <div className="groups">
-                {["项目", "共享", "AI", "导入"].map((g) => (
-                  <button
-                    className={group === g && !q ? "on" : ""}
-                    key={g}
-                    onClick={() => {
-                      query("");
-                      setGroup(g);
-                    }}
+              {tab === "素材" && (
+                <div className="groups">
+                  {["项目", "共享", "AI", "导入"].map((g) => (
+                    <button
+                      className={group === g && !q ? "on" : ""}
+                      key={g}
+                      onClick={() => {
+                        query("");
+                        setGroup(g);
+                      }}
+                    >
+                      {g === "AI" ? "AI 生成" : g}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="grid">
+                {list.map((a) => (
+                  <div
+                    className="asset"
+                    key={a.src}
+                    title={a.name}
+                    draggable
+                    onDragStart={(e) =>
+                      e.dataTransfer.setData("application/avs", JSON.stringify(a))
+                    }
                   >
-                    {g === "AI" ? "AI 生成" : g}
-                  </button>
+                    <button
+                      className="thumb"
+                      title={"预览 · " + a.name}
+                      onClick={() => view(a)}
+                    >
+                      {a.thumbnail ? <img loading="lazy" src={file(a.thumbnail)} alt="" /> : a.kind === "video" ? (
+                        <video
+                          preload="metadata"
+                          onLoadedMetadata={(e) => {
+                            const seconds = e.currentTarget.duration;
+                            if (Number.isFinite(seconds))
+                              setDurations((d) => ({
+                                ...d,
+                                [a.src]: formatAssetDuration(seconds),
+                              }));
+                          }}
+                          muted
+                          src={file(a.src) + "#t=0.1"}
+                        />
+                      ) : a.kind === "image" ? (
+                        <img loading="lazy" src={file(a.src)} />
+                      ) : a.kind === "audio" ? (
+                        <Art src={a.src} wave width={140} />
+                      ) : (
+                        <span>Aa 字</span>
+                      )}
+                    </button>
+                    <span className="assetType">
+                      {(a.seconds ? formatAssetDuration(a.seconds) : durations[a.src]) ||
+                        (
+                          {
+                            video: "视频",
+                            audio: "音频",
+                            image: "图片",
+                            font: "字体",
+                          } as Record<string, string>
+                        )[a.kind]}
+                    </span>
+                    <div className="assetBtns">
+                      {!replacing && (
+                        <button title="添加到时间线" onClick={() => insert(a)}>
+                          <Plus />
+                        </button>
+                      )}
+                      {compatible(a) && (
+                        <button
+                          title="替换选中素材"
+                          onClick={() => insert(a, true)}
+                        >
+                          <Replace />
+                          {replacing ? "替换" : ""}
+                        </button>
+                      )}
+                    </div>
+                    {a.license && <small className="importStatus">{licenses[a.license] || "待确认"}
+                      {!!a.missingFields?.length && ` · 核对${a.missingFields.join("、")}`}</small>}
+                    <div>{a.name}</div>
+                  </div>
                 ))}
               </div>
-            )}
-            <div className="grid">
-              {list.map((a) => (
-                <div
-                  className="asset"
-                  key={a.src}
-                  title={a.name}
-                  draggable
-                  onDragStart={(e) =>
-                    e.dataTransfer.setData("application/avs", JSON.stringify(a))
-                  }
-                >
-                  <button
-                    className="thumb"
-                    title={"预览 · " + a.name}
-                    onClick={() => view(a)}
-                  >
-                    {a.thumbnail ? <img loading="lazy" src={file(a.thumbnail)} alt="" /> : a.kind === "video" ? (
-                      <video
-                        preload="metadata"
-                        onLoadedMetadata={(e) => {
-                          const seconds = Math.round(e.currentTarget.duration);
-                          if (Number.isFinite(seconds))
-                            setDurations((d) => ({
-                              ...d,
-                              [a.src]: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
-                            }));
-                        }}
-                        muted
-                        src={file(a.src) + "#t=0.1"}
-                      />
-                    ) : a.kind === "image" ? (
-                      <img loading="lazy" src={file(a.src)} />
-                    ) : a.kind === "audio" ? (
-                      <Art src={a.src} wave width={140} />
-                    ) : (
-                      <span>Aa 字</span>
-                    )}
-                  </button>
-                  <span className="assetType">
-                    {(a.seconds ? `${a.seconds.toFixed(1)} 秒` : durations[a.src]) ||
-                      (
-                        {
-                          video: "视频",
-                          audio: "音频",
-                          image: "图片",
-                          font: "字体",
-                        } as Record<string, string>
-                      )[a.kind]}
-                  </span>
-                  <div className="assetBtns">
-                    {!replacing && (
-                      <button title="添加到时间线" onClick={() => insert(a)}>
-                        <Plus />
-                      </button>
-                    )}
-                    {compatible(a) && (
-                      <button
-                        title="替换选中素材"
-                        onClick={() => insert(a, true)}
-                      >
-                        <Replace />
-                        {replacing ? "替换" : ""}
-                      </button>
-                    )}
-                  </div>
-                  {a.license && <small className="importStatus">{licenses[a.license] || "待确认"}
-                    {!!a.missingFields?.length && ` · 核对${a.missingFields.join("、")}`}</small>}
-                  <div>{a.name}</div>
-                </div>
-              ))}
-            </div>
-            {!list.length && <p>这里还没有素材</p>}
-          </>
-        )}
+              {!list.length && <p>这里还没有素材</p>}
+            </>
+          )}
+        </div>
       </div>
+      {manage && <Recovery key={t.revision} revision={t.revision} close={() => setManage(false)}
+        done={() => { setManage(false); refresh(); notify("已恢复原件，原授权和时间线未改动"); }} />}
+      {files.length > 0 && <ImportDialog files={files} close={() => choose([])} done={(message) => {
+        choose([]); setTab("素材"); setGroup("导入"); query(""); onOpen(); refresh(); notify(message);
+      }} />}
       {peek && (
-        <div className="modal" onClick={() => view(undefined)}>
-          <div onClick={(e) => e.stopPropagation()}>
+        <dialog
+          className="modal"
+          open
+          aria-modal="true"
+          aria-label="素材预览"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) view(undefined);
+          }}
+          onCancel={(e) => {
+            e.preventDefault();
+            view(undefined);
+          }}
+        >
+          <div className="modal-card">
             <div className="line">
               {peek.name}
-              <button onClick={() => view(undefined)}>
+              <button
+                ref={peekCloseRef}
+                type="button"
+                aria-label="关闭素材预览"
+                onClick={() => view(undefined)}
+              >
                 <X />
               </button>
             </div>
@@ -419,6 +500,7 @@ export function Library({
               <p>选中文字后可应用此字体</p>
             )}
             <button
+              type="button"
               className="primary"
               onClick={() => {
                 insert(peek, replacing);
@@ -428,7 +510,7 @@ export function Library({
               {replacing ? "替换选中素材" : "使用素材"}
             </button>
           </div>
-        </div>
+        </dialog>
       )}
     </aside>
   );
@@ -557,6 +639,66 @@ export function Inspector({
       </label>
     );
   }
+  /** 识别颜色类参数并规范化 HEX 供原生取色器消费 */
+  const paramLabels: Record<string, string> = {
+    title: "标题",
+    sub: "字幕",
+    metric: "重点",
+    formula: "说明",
+    color: "主色",
+    accent: "强调色",
+    bg: "背景色",
+    background: "背景色",
+    textColor: "文字色",
+    stroke: "描边色",
+    fill: "填充色",
+  };
+  function isColorParam(key: string, val: string) {
+    return (
+      /(color|colour|accent|fill|stroke|^bg$|background)/i.test(key) ||
+      /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(val.trim())
+    );
+  }
+  function normalizeHex(raw: string, fallback = "#ECEAE4") {
+    const s = raw.trim();
+    if (/^#[0-9a-f]{6}$/i.test(s)) return s;
+    const m = s.match(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i);
+    if (m) return `#${m[1]}${m[1]}${m[2]}${m[2]}${m[3]}${m[3]}`;
+    return fallback;
+  }
+  function colorField(label: string, key: string, base: string) {
+    const props = field(label, key, base);
+    const hex = normalizeHex(String(props.value || ""), "#ECEAE4");
+    return (
+      <div className="colorParam" key={key}>
+        <span>{label}</span>
+        <div className="colorControl">
+          <label className="colorSwatchWrap" title={`选取${label}`}>
+            <span className="colorSwatch" style={{ background: hex }} />
+            <input
+              type="color"
+              aria-label={`${label}取色器`}
+              disabled={props.disabled}
+              value={hex}
+              onChange={props.onChange}
+            />
+          </label>
+          <input
+            type="text"
+            className="colorHex tnum"
+            aria-label={label}
+            placeholder="#ECEAE4"
+            disabled={props.disabled}
+            value={props.value}
+            onChange={props.onChange}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.currentTarget.blur();
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
   function text(label: string, s: string, key: string) {
     return (
       <label key={key} className="field">
@@ -617,36 +759,21 @@ export function Inspector({
             {num("字号", "fontSize", 64)}
           </>
         )}
-        {["text", "shape"].includes(c.kind) && (
-          <label className="line">
-            颜色
-            <input
-              type="color"
-              {...field(
-                "颜色",
-                "color",
-                c.color || (c.kind === "shape" ? "#50dfcb" : "#ffffff"),
-              )}
-            />
-          </label>
-        )}
+        {["text", "shape"].includes(c.kind) &&
+          colorField(
+            "颜色",
+            "color",
+            c.color || (c.kind === "shape" ? "#E05A47" : "#ECEAE4"),
+          )}
         {c.kind === "canvas" && (
           <details open>
-            <summary>镜头文字</summary>
-            {Object.entries(c.params || {}).map(([k, s]) =>
-              text(
-                (
-                  {
-                    title: "标题",
-                    sub: "字幕",
-                    metric: "重点",
-                    formula: "说明",
-                  } as Record<string, string>
-                )[k] || k,
-                s,
-                "params." + k,
-              ),
-            )}
+            <summary>镜头参数</summary>
+            {Object.entries(c.params || {}).map(([k, s]) => {
+              const label = paramLabels[k] || k;
+              return isColorParam(k, s)
+                ? colorField(label, "params." + k, s)
+                : text(label, s, "params." + k);
+            })}
           </details>
         )}
         {!audio && c.kind !== "pending" && (
@@ -864,6 +991,8 @@ export function Records({
   const [note, set] = useState(() => recall("note", ""));
   const [scope, choose] = useState("");
   const [saving, setSaving] = useState(false);
+  const [keepAudio, setKeepAudio] = useState(true);
+  const [keepRevision, setKeepRevision] = useState(true);
   async function changeScope(
     action: { clear: true } | { start: number; end: number },
   ) {
@@ -907,11 +1036,20 @@ export function Records({
       : mode === "range"
         ? "循环区间"
         : "播放头";
+  const targetTitle =
+    mode === "clip" && c
+      ? `锁定片段 · ${c.name || c.text || c.id}`
+      : mode === "range"
+        ? "锁定循环区间"
+        : "锁定当前单帧";
   return (
     <div className="pad">
       {ai && (
-        <>
-          <h3>交给 AI 修改</h3>
+        <section className="callSheet" aria-label="局部交回 AI 通告单">
+          <div className="callSheetHead">
+            <h3>局部交回 AI</h3>
+            <span className="callSheetRev tnum">R{t.revision}</span>
+          </div>
           <div
             className="handoff"
             role="status"
@@ -919,12 +1057,17 @@ export function Records({
           >
             {bound ? (
               <>
-                <strong>
-                  {stale ? "上次交接已失效" : "已交接"} · 第 {bound.revision}{" "}
-                  次修订
-                </strong>
-                <div>
-                  {bound.scope.start} – {bound.scope.end - 1} 帧
+                <div className="handoffTop">
+                  <span className="dot" aria-hidden="true" />
+                  <strong>
+                    {stale ? "上次交接已失效" : "已交接"} · 第 {bound.revision}{" "}
+                    次修订
+                  </strong>
+                </div>
+                <div className="handoffSpan tnum">
+                  {bound.scope.start} – {bound.scope.end - 1} 帧 ·{" "}
+                  {clock(bound.scope.start, t.fps)} –{" "}
+                  {clock(bound.scope.end - 1, t.fps)}
                 </div>
                 <small>
                   {stale
@@ -933,9 +1076,13 @@ export function Records({
                 </small>
               </>
             ) : (
-              "尚未限制 AI 修改范围"
+              <div className="handoffTop">
+                <span className="dot" aria-hidden="true" />
+                <span>尚未限制 AI 修改范围</span>
+              </div>
             )}
           </div>
+          <div className="callSheetLabel">范围锁定方式</div>
           <div className="groups scope">
             {[
               ["range", "循环区间"],
@@ -953,9 +1100,18 @@ export function Records({
               </button>
             ))}
           </div>
-          <p className="interval">
-            待交接 · {from} – {end - 1} 帧 · 共 {end - from} 帧
-          </p>
+          <div className="callSheetRange">
+            <div className="callSheetRangeTop">
+              <strong className="callSheetTarget">{targetTitle}</strong>
+              <span className="callSheetTc tnum">
+                {clock(from, t.fps)} – {clock(end - 1, t.fps)}
+              </span>
+            </div>
+            <p className="interval">
+              待交接 · {from} – {end - 1} 帧 · 共 {end - from} 帧
+            </p>
+            {!range && <small>快捷键 I / O 可在时间线标记循环区间</small>}
+          </div>
           {crossing.length > 0 && (
             <details className="crossing">
               <summary>{crossing.length} 个片段跨出选区</summary>
@@ -968,54 +1124,79 @@ export function Records({
               ))}
             </details>
           )}
-          {mode === "clip" && <small>{c?.name || c?.text}</small>}
-          {!range && <small>用 I 和 O 标记循环区间</small>}
+          <div className="callSheetLabel">导演修订指令</div>
           <textarea
-            placeholder="希望如何调整这个区间？"
+            placeholder="希望如何调整这个区间？（如节奏、镜头细节或文案）"
             value={note}
             onChange={(e) => {
               set(e.target.value);
               remember("note", e.target.value);
             }}
           />
-          <button
-            className="tint"
-            disabled={!note.trim() || readonly || saving}
-            onClick={async () => {
-              if (!(await changeScope({ start: from, end }))) return;
-              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订、交接范围与锁定状态，用 edit.selection ${JSON.stringify({ projectId: pid, revision: t.revision, start: from, end })} 读取选区和相邻转场，先用 edit.plan 预演并核对影响和回退修订，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部画面用 rangeVisual，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
-              try {
-                await navigator.clipboard.writeText(prompt);
-                notify("已复制，请粘贴给 Codex 或 Claude Code");
-              } catch {
-                window.prompt("复制修改指令", prompt);
-              }
-            }}
-          >
-            <Copy />
-            复制修改指令
-          </button>
-          <button
-            disabled={!bound || readonly || saving}
-            onClick={async () => {
-              if (await changeScope({ clear: true }))
-                notify("已解除 AI 修改范围限制");
-            }}
-          >
-            解除 AI 范围限制
-          </button>
-          {note && (
+          <label className="callSheetCheck">
+            <input
+              type="checkbox"
+              checked={keepAudio}
+              onChange={(e) => setKeepAudio(e.target.checked)}
+            />
+            保持原始配音与音效时间点不动
+          </label>
+          <label className="callSheetCheck">
+            <input
+              type="checkbox"
+              checked={keepRevision}
+              onChange={(e) => setKeepRevision(e.target.checked)}
+            />
+            修订生成后保留当前版本 R{t.revision} 可随时回退
+          </label>
+          <div className="callSheetActions">
             <button
-              onClick={() => {
-                set("");
-                remember("note", "");
+              className="btnAccentOutline"
+              disabled={!note.trim() || readonly || saving}
+              onClick={async () => {
+                if (!(await changeScope({ start: from, end }))) return;
+                const constraints = [
+                  keepAudio ? "保持原始配音与音效时间点不动" : "",
+                  keepRevision ? `保留第 ${t.revision} 次修订以便随时回退` : "",
+                ]
+                  .filter(Boolean)
+                  .join("；");
+                const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}${constraints ? `（约束：${constraints}）` : ""}。先用 edit.get 核对修订、交接范围与锁定状态，用 edit.selection ${JSON.stringify({ projectId: pid, revision: t.revision, start: from, end })} 读取选区和相邻转场，先用 edit.plan 预演并核对影响和回退修订，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部画面用 rangeVisual，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
+                try {
+                  await navigator.clipboard.writeText(prompt);
+                  notify("已复制，请粘贴给 Codex 或 Claude Code");
+                } catch {
+                  window.prompt("复制修改指令", prompt);
+                }
               }}
             >
-              清空
+              <Copy />
+              复制修改指令
             </button>
-          )}
+            <div className="callSheetSubActions">
+              <button
+                disabled={!bound || readonly || saving}
+                onClick={async () => {
+                  if (await changeScope({ clear: true }))
+                    notify("已解除 AI 修改范围限制");
+                }}
+              >
+                解除 AI 范围限制
+              </button>
+              {note && (
+                <button
+                  onClick={() => {
+                    set("");
+                    remember("note", "");
+                  }}
+                >
+                  清空
+                </button>
+              )}
+            </div>
+          </div>
           {readonly && <p>请先返回当前版本并保存修改</p>}
-        </>
+        </section>
       )}
       <h3>{ai ? "AI 修改记录" : "历史版本"}</h3>
       {!list.length && <p>暂无修改记录</p>}

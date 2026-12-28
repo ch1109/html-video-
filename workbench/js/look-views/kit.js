@@ -26,23 +26,25 @@ export function player(host, o) {
   const segs = o.segments || [];
   let total = o.duration || 0, range = normRange(o.range, total), raf = 0, dead = false;
   host.innerHTML = `
-    <div class="lk2-stage-frame">
-      <video class="lk2-video" src="${esc(o.src)}" poster="${esc(o.poster || "")}" muted playsinline preload="auto" aria-label="${esc(o.label || "")}"></video>
-      ${o.badge ? `<div class="lk2-stage-badges"><span class="lk2-badge lk2-badge-muted">${esc(o.badge)}</span></div>` : ""}
-    </div>
-    <div class="lk2-stage-controls">
-      <div class="lk2-ctrl-left">
-        <button type="button" class="lk2-ctrl-btn lk2-ctrl-play" data-vid="play">播放</button>
-        <button type="button" class="lk2-ctrl-btn" data-vid="replay">重播</button>
-        <input type="range" class="lk2-scrub" data-vid="scrub" min="0" max="${total || 1}" step="0.01" value="0" aria-label="播放位置">
-        <span class="lk2-time mono" data-vid="time"></span>
+    <div class="lk2-bezel">
+      <div class="lk2-stage-frame">
+        <video class="lk2-video" src="${esc(o.src)}" poster="${esc(o.poster || "")}" muted playsinline preload="auto" aria-label="${esc(o.label || "")}"></video>
+        ${o.badge ? `<div class="lk2-stage-badges"><span class="lk2-badge lk2-badge-muted">${esc(o.badge)}</span></div>` : ""}
       </div>
-      <div class="lk2-ctrl-right">
-        <button type="button" class="lk2-ctrl-btn" data-vid="prev" aria-label="后退一帧">‹</button><button type="button" class="lk2-ctrl-btn" data-vid="next" aria-label="前进一帧">›</button>
-        <label class="lk2-rate"><span class="sr-only">播放快慢，只影响观看</span><select data-vid="rate">${RATES.map((x) => `<option value="${x}"${x === 1 ? " selected" : ""}>${x === 1 ? "原速" : `${x}×`}</option>`).join("")}</select></label>
-        ${o.audio ? `<button type="button" class="lk2-ctrl-btn" data-vid="sound" aria-pressed="false">声音</button>` : ""}
-        ${o.right || ""}
-        <button type="button" class="lk2-ctrl-btn" data-vid="full">全屏</button>
+      <div class="lk2-stage-controls">
+        <div class="lk2-ctrl-left">
+          <button type="button" class="lk2-ctrl-btn lk2-ctrl-play" data-vid="play">播放</button>
+          <button type="button" class="lk2-ctrl-btn" data-vid="replay">重播</button>
+          <input type="range" class="lk2-scrub" data-vid="scrub" min="0" max="${total || 1}" step="0.01" value="0" aria-label="播放位置">
+          <span class="lk2-time mono" data-vid="time"></span>
+        </div>
+        <div class="lk2-ctrl-right">
+          <button type="button" class="lk2-ctrl-btn" data-vid="prev" aria-label="后退一帧">‹</button><button type="button" class="lk2-ctrl-btn" data-vid="next" aria-label="前进一帧">›</button>
+          <label class="lk2-rate"><span class="sr-only">播放快慢，只影响观看</span><select data-vid="rate">${RATES.map((x) => `<option value="${x}"${x === 1 ? " selected" : ""}>${x === 1 ? "原速" : `${x}×`}</option>`).join("")}</select></label>
+          ${o.audio ? `<button type="button" class="lk2-ctrl-btn" data-vid="sound" aria-pressed="false">声音</button>` : ""}
+          ${o.right || ""}
+          <button type="button" class="lk2-ctrl-btn" data-vid="full">全屏</button>
+        </div>
       </div>
     </div>
     ${segs.length ? `<div class="lk2-segments" role="group" aria-label="关键段落，点一下只循环这一段">${segs.map((s) => `<button type="button" class="lk2-seg-chip" data-seg-id="${s.id}" aria-pressed="false"><span>${esc(s.label)}</span><span class="lk2-seg-time mono">${s.start.toFixed(1)}–${s.end.toFixed(1)}</span></button>`).join("")}<button type="button" class="lk2-link" data-vid="whole" hidden>看整段</button></div>` : ""}`;

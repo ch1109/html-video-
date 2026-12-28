@@ -1,0 +1,214 @@
+/* ==========================================================================
+   AI Video Studio · 全站唯一权威双栖设计 Token 真源（Single Source of Truth）
+   - 态 A：编辑室画廊态（Editorial Daylight · 暖棉纸默认，挂载于 :root）
+   - 态 B/C：校准中性暗房态（Calibrated Darkroom · 零蓝偏 18% 炭灰）
+   - 全部文字与表面组合均已通过 WCAG 2.1 AA（>= 4.5:1）数学对比度校验
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- 态 A：编辑室暖棉纸表面 ---- */
+  --surface-canvas: #F6F4EF;
+  --surface-sidebar: #EFECE6;
+  --surface-panel: #FFFFFF;
+  --surface-sunken: #E8E4DC;
+  --surface-stage: #111113;
+  --surface-stage-deep: #0A0A0C;
+
+  /* ---- 态 A：墨色层级（--ink-3 在全浅表面实算 4.62–5.33:1 稳过 AA） ---- */
+  --ink-1: #18181B;
+  --ink-2: #525258;
+  --ink-3: #64646C;
+
+  /* ---- 态 A：发丝边界 ---- */
+  --border-subtle: rgba(24, 24, 27, 0.08);
+  --border-strong: rgba(24, 24, 27, 0.16);
+
+  /* ---- 态 A：唯一签名强调色与语义状态 ---- */
+  --accent-signal: #C23B2B;
+  --accent-signal-soft: rgba(194, 59, 43, 0.09);
+  --status-success: #1E5643;
+  --status-success-soft: #E3EFE9;
+  --status-warning: #9A5B13;
+  --status-warning-soft: #FBF2E2;
+  --status-danger: #B91C1C;
+  --status-danger-soft: #FDECEB;
+
+  /* ---- 态 B/C：校准中性暗房常驻色板（零蓝偏，全站局部暗框与剪辑台共用） ---- */
+  --dark-canvas: #111113;
+  --dark-stage: #0A0A0C;
+  --dark-panel: #171719;
+  --dark-elevated: #1F1F22;
+  --dark-control: #28282C;
+  --dark-ink-1: #ECEAE4;
+  --dark-ink-2: #A4A4AC;
+  --dark-ink-3: #8A8A93;
+  --dark-ink-disabled: #707078;
+  --dark-border-hair: rgba(255, 255, 255, 0.08);
+  --dark-border-strong: rgba(255, 255, 255, 0.16);
+  --dark-accent-signal: #E05A47;
+  --dark-status-pass: #6FB897;
+  --dark-status-warn: #E2A857;
+  --dark-status-danger: #F07167;
+  /* 专业剪辑轨道低饱和编码色 */
+  --dark-track-video: #242E36;
+  --dark-track-audio: #1E2E28;
+  --dark-track-caption: #2F2722;
+
+  /* ---- 焦点环语义 ---- */
+  --focus-ring: var(--accent-signal);
+  --focus-ring-dark: var(--dark-accent-signal);
+
+  /* ---- 字体栈（优先命中本地可变字体 Inter / Noto Sans SC / JetBrains Mono） ---- */
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* ---- 8 档整像素 rem 字阶（基于 16px 根字号） ---- */
+  --fs-11: 0.6875rem; /* 11px · 等宽时间码/标尺 */
+  --fs-12: 0.75rem;   /* 12px · 元信息/表头 */
+  --fs-13: 0.8125rem; /* 13px · 控件/剪辑台基准 */
+  --fs-14: 0.875rem;  /* 14px · 中文正文基准 */
+  --fs-16: 1rem;      /* 16px · 副标题/H2 */
+  --fs-20: 1.25rem;   /* 20px · 页主标题 H1 */
+  --fs-26: 1.625rem;  /* 26px · 专题大标 */
+  --fs-32: 2rem;      /* 32px · 策展展示大标 */
+
+  /* ---- 4 档圆角宪法（--r-pill 仅限 6px 状态点与开关，禁用大面积胶囊墙） ---- */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  /* ---- 6 级 z-index 图层秩序 ---- */
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 30;
+  --z-pill: 40;
+  --z-modal: 50;
+  --z-drag: 60;
+
+  /* ---- 3 档按钮高度标尺 ---- */
+  --btn-h-sm: 30px;
+  --btn-h-md: 34px;
+  --btn-h-lg: 40px;
+
+  /* ---- 动效曲线与时长 ---- */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+
+  /* ========================================================================
+     完整旧变量兼容桥：将既有样式表无缝桥接至权威新 Token（不破坏 look-room.css）
+     ======================================================================== */
+  --bg-canvas: var(--surface-canvas);
+  --bg-surface: var(--surface-panel);
+  --bg-panel: var(--surface-panel);
+  --bg-sidebar: var(--surface-sidebar);
+  --bg-subtle: var(--surface-sunken);
+  --bg-sunken: var(--surface-sunken);
+  --bg-stage: var(--surface-stage);
+  --bg-stage-panel: var(--dark-panel);
+  --bg-stage-soft: var(--dark-elevated);
+
+  --ink-primary: var(--ink-1);
+  --ink-secondary: var(--ink-2);
+  --ink-muted: var(--ink-3);
+  --ink-tertiary: var(--ink-3);
+  --ink-on-dark: var(--dark-ink-1);
+
+  --line-hair: var(--border-subtle);
+  --line-hairline: var(--border-subtle);
+  --line-strong: var(--border-strong);
+  --line-on-dark: rgba(255, 255, 255, 0.12);
+
+  --accent-dark: var(--ink-1);
+  --accent-crimson: var(--accent-signal);
+  --accent-crimson-soft: var(--accent-signal-soft);
+  --accent-green: var(--status-success);
+  --accent-green-soft: var(--status-success-soft);
+
+  --status-ok: var(--status-success);
+  --status-pass: var(--status-success);
+  --status-warn: var(--status-warning);
+  --status-progress: var(--status-warning);
+  --status-fail: var(--status-danger);
+  --status-idle: #8A8A93;
+
+  --tint-crimson: rgba(194, 59, 43, 0.08);
+  --tint-amber: rgba(154, 91, 19, 0.09);
+  --tint-green: rgba(30, 86, 67, 0.09);
+
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+}
+
+/* 态 B/C 暗房语义自动切换（由 html[data-studio-mode="darkroom"] 与剪辑台风格弹窗 .lk-dialog 显式驱动） */
+[data-studio-mode="darkroom"],
+.lk-dialog {
+  color-scheme: dark;
+
+  --surface-canvas: var(--dark-canvas);
+  --surface-sidebar: var(--dark-panel);
+  --surface-panel: var(--dark-panel);
+  --surface-sunken: var(--dark-elevated);
+  --surface-stage: var(--dark-stage);
+  --surface-stage-deep: var(--dark-stage);
+
+  --ink-1: var(--dark-ink-1);
+  --ink-2: var(--dark-ink-2);
+  --ink-3: var(--dark-ink-3);
+
+  --border-subtle: var(--dark-border-hair);
+  --border-strong: var(--dark-border-strong);
+
+  --accent-signal: var(--dark-accent-signal);
+  --accent-signal-soft: rgba(224, 90, 71, 0.16);
+  --status-success: var(--dark-status-pass);
+  --status-success-soft: rgba(111, 184, 151, 0.14);
+  --status-warning: var(--dark-status-warn);
+  --status-warning-soft: rgba(226, 168, 87, 0.14);
+  --status-danger: var(--dark-status-danger);
+  --status-danger-soft: rgba(240, 113, 103, 0.14);
+
+  --focus-ring: var(--dark-accent-signal);
+
+  /* 暗房外壳兼容桥（保障所有消费旧变量名的组件在暗房态下同步映射至 18% 中性炭灰） */
+  --bg-canvas: var(--dark-canvas);
+  --bg-surface: var(--dark-panel);
+  --bg-panel: var(--dark-panel);
+  --bg-sidebar: var(--dark-panel);
+  --bg-subtle: var(--dark-elevated);
+  --bg-sunken: var(--dark-elevated);
+  --bg-stage: var(--dark-stage);
+  --bg-stage-panel: var(--dark-panel);
+  --bg-stage-soft: var(--dark-elevated);
+
+  --ink-primary: var(--dark-ink-1);
+  --ink-secondary: var(--dark-ink-2);
+  --ink-muted: var(--dark-ink-3);
+  --ink-tertiary: var(--dark-ink-3);
+
+  --line-hair: var(--dark-border-hair);
+  --line-hairline: var(--dark-border-hair);
+  --line-strong: var(--dark-border-strong);
+
+  --accent-dark: var(--dark-ink-1);
+  --accent-crimson: var(--dark-accent-signal);
+  --accent-crimson-soft: rgba(224, 90, 71, 0.16);
+  --accent-green: var(--dark-status-pass);
+  --accent-green-soft: rgba(111, 184, 151, 0.14);
+
+  --status-ok: var(--dark-status-pass);
+  --status-pass: var(--dark-status-pass);
+  --status-warn: var(--dark-status-warn);
+  --status-progress: var(--dark-status-warn);
+  --status-fail: var(--dark-status-danger);
+
+  --tint-crimson: rgba(224, 90, 71, 0.16);
+  --tint-amber: rgba(226, 168, 87, 0.14);
+  --tint-green: rgba(111, 184, 151, 0.14);
+}

@@ -18,8 +18,8 @@ export function mount(host, { item, profile, base }) {
   const cam = profile.camera, move = cam && MOVE[cam.kind];
   host.innerHTML = `<div data-p></div><div class="lk2-camrow">
       ${freeze(item.videoUrl, 0.03, "开始的画面")}${freeze(item.videoUrl, -0.08, "结束的画面")}
-      ${move ? `<figure class="lk2-cam"><svg viewBox="0 0 240 190" role="img" aria-label="从上往下看的示意：${esc(cam.name)}">
-        <path class="fov" data-fov /><path class="path" d="${PATH[cam.kind] || ""}"/><line class="focal" data-focal hidden />
+      ${move ? `<figure class="lk2-cam"><svg viewBox="0 0 240 190" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="从上往下看的示意：${esc(cam.name)}">
+        <path class="fov" data-fov /><path class="path" stroke-width="1.75" d="${PATH[cam.kind] || ""}"/><line class="focal" data-focal hidden />
         ${cam.kind === "focus" ? `<circle class="who" cx="${X - 16}" cy="118" r="9"/><circle class="who" cx="${X + 16}" cy="46" r="9"/>` : `<circle class="who" data-who cx="${X}" cy="${Y}" r="12"/>`}
         <g data-cam><rect x="-9" y="-7" width="18" height="14" rx="2"/><path d="M-5 -7 L-8 -14 H8 L5 -7Z"/></g></svg>
         <figcaption><strong>${esc(cam.name)}</strong><span>俯视示意，不是实测轨迹</span></figcaption></figure>` : ""}

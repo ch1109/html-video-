@@ -4,12 +4,13 @@
  */
 import { openProjectLook } from "./look-apply.js";
 import { escapeHtml as esc } from "./api.js";
-import { editNote, ver } from "./words.js";
+import { uiIcon } from "./icons.js";
+import { editNote, ver, workTone } from "./words.js";
 import { reuseProject } from "./composer.js";
 
 export const WORK_ROUTES = new Set(["brief", "storyboard", "watch"]);
 const MODES = { brief: "需求与脚本", storyboard: "分镜", watch: "看片", edit: "剪辑", delivery: "交付" };
-const BACK = { videos: "我的作品", tasks: "制作进度", inbox: "首页" };
+const BACK = { videos: "作品", tasks: "进度", inbox: "首页" };
 
 function activeMode({ route, params }) {
   if (route === "storyboard") return params.step === "script" ? "brief" : "storyboard";
@@ -33,6 +34,14 @@ export function editHref(pid, { v, t } = {}, fps = 30) {
   return `/assets/editor/index.html?${q}`;
 }
 
+function stageDotClass(ws) {
+  const tone = workTone(ws);
+  if (tone === "done") return "dot-pass";
+  if (tone === "stuck") return "dot-fail";
+  if (tone === "review" || tone === "confirm") return "dot-warn";
+  return "";
+}
+
 export function drawShell(ctx) {
   const { state } = ctx;
   const host = document.getElementById("work-shell");
@@ -48,21 +57,26 @@ export function drawShell(ctx) {
   const last = list.at(-1)?.version;
   const name = (e) => `${ver(e.version)}${e.version === last ? "（最新）" : ""}${editNote(e)}`;
   const picker = list.length > 1
-    ? `<select class="select" id="wz-ver" aria-label="版本">${list.map((e) => `<option value="${esc(e.version)}"${e.version === cur ? " selected" : ""}>${esc(name(e))}</option>`).join("")}</select>`
+    ? `<select class="select stage-ver-sel" id="wz-ver" aria-label="版本">${list.map((e) => `<option value="${esc(e.version)}"${e.version === cur ? " selected" : ""}>${esc(name(e))}</option>`).join("")}</select>`
     : list.length ? `<span class="stage-ver">${esc(name(list[0]))}</span>` : "";
   host.querySelector(".stage-title").innerHTML = `
-    <button type="button" data-step="back">← ${BACK[from]}</button>
-    <h1 title="${esc(p.title || pid)}">${esc(p.title || pid)}</h1>
-    ${picker}
-    ${list.length > 1 && cur !== last ? '<button type="button" class="stage-old" id="wz-jump-latest">这是旧版 · 回到最新</button>' : ""}
-    ${p.workState.latest.kind === "sample" && (!cur || cur === last) ? '<span class="stage-src">这是小样，不是全片</span>' : ""}
-    <span class="stage-state" role="status">${esc(p.workState.label)}</span>
-    <details class="more-menu"><summary aria-label="更多操作">⋯</summary><div class="more-pop">
+    <button type="button" class="stage-back" data-step="back" aria-label="返回${BACK[from]}">${uiIcon("arrow-left", { size: 14 })}<span>${BACK[from]}</span></button>
+    <span class="stage-identity">
+      <h1 title="${esc(p.title || pid)}">${esc(p.title || pid)}</h1>
+      ${picker}
+      ${list.length > 1 && cur !== last ? '<button type="button" class="stage-old" id="wz-jump-latest">回到最新</button>' : ""}
+      ${p.workState.latest.kind === "sample" && (!cur || cur === last) ? '<span class="stage-src">小样</span>' : ""}
+      <span class="stage-state" role="status"><span class="status-dot ${stageDotClass(p.workState)}" aria-hidden="true"></span><span>${esc(p.workState.label)}</span></span>
+    </span>`;
+  const moreHost = host.querySelector("#work-more");
+  if (moreHost) {
+    moreHost.innerHTML = `<details class="more-menu"><summary class="stage-more-btn" aria-label="更多操作">⋯</summary><div class="more-pop">
       <button type="button" data-step="look">风格与动效</button>
       <button type="button" data-step="pro">专业工具</button>
       <button type="button" data-step="reuse">沿用风格做新视频</button>
       <button type="button" data-step="copy">复制作品编号</button>
     </div></details>`;
+  }
   const active = activeMode(state);
   const enc = encodeURIComponent(pid);
   const href = { brief: `#brief/${enc}`, storyboard: `#storyboard/${enc}?step=storyboard`, watch: `#watch/${enc}`,
@@ -75,7 +89,8 @@ export function drawShell(ctx) {
     const step = e.target.closest("[data-step]")?.dataset.step;
     if (!step || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    host.querySelector(".more-menu").open = false;
+    const menu = host.querySelector(".more-menu");
+    if (menu) menu.open = false;
     go(ctx, p, step, from);
   };
 }

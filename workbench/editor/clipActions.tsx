@@ -48,7 +48,25 @@ export function ClipActions({c,t,frame,apply}: {
     </div>
     <label>平移帧数 <input aria-label="字幕平移" type="number" value={delta} onChange={e=>setDelta(e.target.value)}/></label>
     <label>统一字号 <input aria-label="批量字号" type="number" min="1" placeholder="保留" value={size} onChange={e=>setSize(e.target.value)}/></label>
-    <label>统一颜色 <input aria-label="批量颜色" type="text" placeholder="#ffffff" value={color} onChange={e=>setColor(e.target.value)}/></label>
+    <label>
+      统一颜色
+      <span className="inlineColor">
+        <input
+          type="color"
+          aria-label="选择批量颜色"
+          value={/^#[0-9a-f]{6}$/i.test(color.trim()) ? color.trim() : "#ECEAE4"}
+          onChange={e=>setColor(e.target.value)}
+        />
+        <input
+          aria-label="批量颜色"
+          className="tnum"
+          type="text"
+          placeholder="#ECEAE4"
+          value={color}
+          onChange={e=>setColor(e.target.value)}
+        />
+      </span>
+    </label>
     <button data-batch-caption disabled={!ids.length || (!Number(delta) && !size && !color)}
       onClick={()=>apply([{op:'captions', ids, delta:Number(delta), style}],`调整 ${ids.length} 条字幕`)}>应用到 {ids.length} 条字幕</button>
   </details>;

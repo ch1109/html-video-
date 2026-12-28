@@ -10,7 +10,7 @@ export const clock = (s) => (s ? (s < 60 ? `${Math.round(s * 10) / 10} 秒` : `$
 export function coverOf(data, i) {
   const s = data.samples[i.id], c = i.cover, k = data.sketches[i.id];
   if (s && s.poster) return { type: "video", src: s.loop, poster: s.poster, tag: s.params.some((p) => p.type === "text") ? "完整样片，可换文案" : "完整样片", time: clock(s.duration) };
-  if (c) return { type: c.type, src: c.url, poster: c.type === "image" ? c.url : c.poster, pair: c.pair, tag: [c.ai ? "AI 示例" : "示例", c.pair ? "前后对照" : c.type === "audio" ? "试听" : ""].filter(Boolean).join("，"), time: c.type === "image" ? "" : clock(c.seconds), alt: c.alt };
+  if (c) return { type: c.type, src: c.url, poster: c.pair?.[1] || (c.type === "image" ? c.url : c.poster), pair: c.pair, tag: [c.ai ? "AI 示例" : "示例", c.pair ? "前后对照" : c.type === "audio" ? "试听" : ""].filter(Boolean).join("，"), time: c.type === "image" ? "" : clock(c.seconds), alt: c.alt };
   if (k && k.poster) return { type: "video", src: k.loop, poster: k.poster, tag: i.kind === "tech" ? "技术示例" : k.from === i.id ? "动态示意" : "借用配套画面", time: "" };
   return { type: "none", tag: s ? "实时样片" : "只有文字" };
 }

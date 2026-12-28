@@ -17,7 +17,7 @@ export function mountLive(host, { store, toast, item, redraw, type = "", showBac
 
   host.innerHTML = `
     <div class="lk2-live">
-      <div class="lk2-live-stage"><div data-live></div><div class="lk-transport" data-bar></div></div>
+      <div class="lk2-live-stage"><div class="lk2-bezel"><div data-live></div><div class="lk-transport" data-bar></div></div></div>
       <div class="lk2-live-side">
         <div class="lk2-lab-head">
           <strong>${type === "T03" ? "改参数试试" : "换成我的内容"}</strong>
@@ -506,6 +506,8 @@ export function mountRecipe(host, { profile, toast, onZoom }) {
   const fail = rp.failureExample || null;
   const related = Array.isArray(rp.relatedAssets) ? rp.relatedAssets : [];
   const modeTxt = RP_MODE_LABEL[rp.mode] || rp.mode || "配方对照";
+  /** 过滤界面上可能露出的内部协作术语（如「协调者生成核验」），保持面向创作者的自然表达。 */
+  const cleanNote = (s) => String(s || "").replace(/由协调者(?:生成)?核验/g, "由本库实测核验").replace(/协调者/g, "本库");
 
   const zoomBtn = (url, label, cap, cls = "lk2-rp-thumb") =>
     url
@@ -516,7 +518,7 @@ export function mountRecipe(host, { profile, toast, onZoom }) {
     <div class="lk2-rp" data-rp-mode="${esc(rp.mode || "")}">
       <div class="lk2-rp-banner" role="note">
         <strong>只读配方对照 · 尚未接入在线 AI 生成运行器</strong>
-        <span>${esc(modeTxt)} · 工具：${esc(rp.tool || "")}${rp.modelNote ? ` · ${esc(rp.modelNote)}` : ""}</span>
+        <span>${esc(modeTxt)} · 工具：${esc(rp.tool || "")}${rp.modelNote ? ` · ${esc(cleanNote(rp.modelNote))}` : ""}</span>
       </div>
 
       <section class="lk2-rp-sec">

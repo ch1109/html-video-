@@ -182,7 +182,23 @@ async function ensureActiveProject() {
 const TITLES = { assets: "创作资产", media: "创作资产", toolbox: "系统", system: "系统", projects: "系统" };
 const SYSTEM = { toolbox: "工具箱", system: "运行环境", projects: "批量与分析" };
 
+/** 同步全站双栖明暗模式：看片自动入暗房，灵感库遵循本地持久化开关，其余一律暖棉纸编辑室。 */
+function syncStudioMode(route = state.route) {
+  let mode = "editorial";
+  if (route === "watch") {
+    mode = "darkroom";
+  } else if (route === "looks") {
+    try {
+      mode = localStorage.getItem("avs.looks.darkroom") === "1" ? "darkroom" : "editorial";
+    } catch {
+      mode = "editorial";
+    }
+  }
+  document.documentElement.dataset.studioMode = mode;
+}
+
 function updateTopbar() {
+  syncStudioMode(state.route);
   document.querySelectorAll(".nav-item").forEach((btn) => {
     const at = WORK_ROUTES.has(state.route) ? state.workFrom || "videos" : state.route === "media" ? "assets" : SYSTEM[state.route] ? "toolbox" : state.route;
     btn.classList.toggle("active", btn.dataset.route === at);
@@ -322,6 +338,7 @@ function navigate(route, projectId = null, updateHash = true, params = {}) {
   mainCanvas.scrollTop = 0;
   state.route = route;
   state.params = params || {};
+  syncStudioMode(route);
   if (projectId) selectProject(projectId);
   if (WORK_ROUTES.has(route)) {
     // 从哪一页进来就回哪一页；在作品内切换时不变

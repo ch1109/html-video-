@@ -148,11 +148,13 @@ function textStage(host, profile) {
 
 function imageStage(host, item) {
   host.innerHTML = `
+    <div class="lk2-bezel">
       <div class="lk2-stage-frame">
         <button type="button" class="lk2-img-zoom-btn" data-zoom aria-label="放大看 ${esc(item.title)}"><img src="${esc(item.imageUrl)}" alt="${esc(item.title)}"></button>
         <div class="lk2-stage-badges"><span class="lk2-badge lk2-badge-muted">${esc(item.sourceLabel)}</span></div>
       </div>
-      <div class="lk2-stage-controls"><span class="lk2-meta-text">点画面放大看细节</span><button type="button" class="lk2-ctrl-btn" data-zoom>放大看</button></div>`;
+      <div class="lk2-stage-controls"><span class="lk2-meta-text">点击画面放大查看细节 · ${esc(item.sourceLabel)}</span><button type="button" class="lk2-ctrl-btn" data-zoom>放大看</button></div>
+    </div>`;
   host.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => openZoomDialog(item.imageUrl, item.title, `${item.title} · ${item.sourceLabel}`)));
 }
 
@@ -175,10 +177,12 @@ function filmStage(host, item) {
       ? `需在原网站观看，请手动拖到 ${fromAt}${item.storyNote ? ` · ${item.storyNote}` : ""}`
       : item.storyNote || "";
   host.innerHTML = `
-    <div class="lk2-stage-frame lk2-film" data-film>
-      <button type="button" class="lk2-film-go"><strong>${esc(btnTitle)}</strong><span>${esc(btnSub)}</span></button>
-    </div>
-    <div class="lk2-stage-controls"><span class="lk2-meta-text">${esc(ctrlNote)}</span><a class="lk2-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">去原网站看</a></div>`;
+    <div class="lk2-bezel">
+      <div class="lk2-stage-frame lk2-film" data-film>
+        <button type="button" class="lk2-film-go"><strong>${esc(btnTitle)}</strong><span>${esc(btnSub)}</span></button>
+      </div>
+      <div class="lk2-stage-controls"><span class="lk2-meta-text">${esc(ctrlNote)}</span><a class="lk2-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">去原网站看</a></div>
+    </div>`;
   const go = host.querySelector(".lk2-film-go");
   go.addEventListener("click", () => {
     if (!hasEmbed) return window.open(item.url, "_blank", "noopener,noreferrer");

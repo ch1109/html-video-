@@ -5,6 +5,7 @@
  */
 import { sceneName, ver } from "./words.js";
 import { api, escapeHtml, fmtTimecode } from "./api.js";
+import { uiIcon } from "./icons.js";
 import { createStage, loadPeaks } from "./stage.js";
 
 const CONTEXT_SEC = 1.5;
@@ -21,10 +22,23 @@ function bindingBanner(tl, dirty) {
   return { cls: "is-unknown", text: b.detail || "还没有导出版本" };
 }
 
-export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStructure }) {
+export async function renderShotDesk(host, ctx, { pid, timeline, bindHost = null, boardImages = [], onOpenBoard = null, onSwitchToStructure }) {
   let tl = timeline;
   const isDirector = tl.engine === "html-director" && tl.hasDirectorHtml;
   let cuesInfo = isDirector ? await api.getCues(pid).catch(() => null) : null;
+
+  // 把静态分镜图按镜头序号直接融入左侧图文镜头轨（取代顶部 176px 巨幅静态横条）
+  const shotFrames = (boardImages || []).filter((item) => !item.sheet);
+  function frameForShot(sh, idx) {
+    if (!shotFrames.length) return null;
+    const hit = shotFrames.find((img) => {
+      const name = String(img.name || "").toUpperCase();
+      return (sh.shotId && name.includes(String(sh.shotId).toUpperCase()))
+        || (sh.sceneId && name.includes(String(sh.sceneId).toUpperCase()));
+    });
+    const picked = hit || shotFrames[idx] || null;
+    return picked ? { img: picked, index: (boardImages || []).indexOf(picked) } : null;
+  }
 
   let latest = tl.exports.at(-1);
   const fps = tl.fps || 30;
@@ -50,20 +64,20 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
 
   host.innerHTML = `
     <div class="sd">
-      <div class="sd-bind" id="sd-bind" role="status"></div>
+      ${bindHost ? "" : '<div class="sd-bind" id="sd-bind" role="status"></div>'}
       <div class="sd-grid">
         <aside class="sd-script panel panel-tight" aria-label="脚本与分镜">
           <div class="sd-col-head"><h3 class="section-title">脚本与分镜</h3>
-            <span class="sd-sub">${tl.shots.length} 镜 · ${tl.sentences.length} 句</span></div>
+            <span class="sd-sub mono">${tl.shots.length} 镜 · ${tl.sentences.length} 句</span></div>
           <div class="sd-script-list" id="sd-script-list"></div>
         </aside>
         <section class="sd-stage-col" aria-label="舞台">
           <div class="sd-stage" id="sd-stage"></div>
           <div class="sd-transport" role="toolbar" aria-label="播放控制">
-            <button type="button" class="btn btn-sm btn-primary" id="sd-play-shot" title="从本镜前 ${CONTEXT_SEC} 秒播到本镜后 ${CONTEXT_SEC} 秒（空格）">▶ 本镜及前后</button>
+            <button type="button" class="btn btn-sm btn-primary" id="sd-play-shot" title="从本镜前 ${CONTEXT_SEC} 秒播到本镜后 ${CONTEXT_SEC} 秒（空格）">${uiIcon("play", { size: 13 })}<span>本镜及前后</span></button>
             <button type="button" class="btn btn-sm" id="sd-play-all">从这里播放</button>
-            <button type="button" class="btn btn-sm btn-ghost" id="sd-step-back" aria-label="后退一帧">‹ 帧</button>
-            <button type="button" class="btn btn-sm btn-ghost" id="sd-step-fwd" aria-label="前进一帧">帧 ›</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sd-step-back" aria-label="后退一帧">${uiIcon("step-back", { size: 13 })}<span>帧</span></button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sd-step-fwd" aria-label="前进一帧"><span>帧</span>${uiIcon("step-forward", { size: 13 })}</button>
             <span class="mono sd-time" id="sd-time" aria-live="off">00:00.00</span>
             <label class="sd-check"><input type="checkbox" id="sd-safe"> 安全区</label>
           </div>
@@ -76,7 +90,10 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
       <div class="sd-timeline panel panel-tight" id="sd-timeline" aria-label="时间线"></div>
     </div>`;
 
-  const $ = (sel) => host.querySelector(sel);
+  if (bindHost) {
+    bindHost.innerHTML = `<div class="sd-bind sd-bind--inline" id="sd-bind" role="status"></div>`;
+  }
+  const $ = (sel) => host.querySelector(sel) || (bindHost ? bindHost.querySelector(sel) : null);
   const stage = createStage($("#sd-stage"), {
     pid,
     mode: isDirector ? "html" : "video",
@@ -93,7 +110,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     const b = bindingBanner(tl, isDirty());
     const canRender = tl.binding?.state === "edited-since" && !readonly && !isDirty();
     const prev = tl.exports.length >= 2 ? tl.exports[tl.exports.length - 2] : null;
-    $("#sd-bind").className = `sd-bind ${b.cls}`;
+    $("#sd-bind").className = `sd-bind${bindHost ? " sd-bind--inline" : ""} ${b.cls}`;
     $("#sd-bind").innerHTML = `
       <span class="sd-bind-dot" aria-hidden="true"></span>
       <span>${escapeHtml(String(b.text || "").replace(/\bv0*(\d+)\b/g, (_, n) => `第 ${n} 版`))}</span>
@@ -155,13 +172,17 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     list.innerHTML = tl.shots.map((sh, i) => {
       const sents = tl.sentences.filter((s) => s.sceneId === sh.sceneId && s.shotId === sh.shotId);
       const nCues = (cuesInfo?.cues || []).filter((c) => c.scene === sh.sceneId).length;
+      const frame = frameForShot(sh, i);
       return `
-        <div class="sd-shot ${i === selShot ? "is-active" : ""}" data-shot="${i}">
-          <button type="button" class="sd-shot-head" data-shot-go="${i}" aria-pressed="${i === selShot}">
-            <span class="sd-shot-id" title="${escapeHtml(sh.sceneId)}">${escapeHtml(sceneName(sh.sceneId))}</span>
-            <span class="sd-shot-title">${escapeHtml(sh.title || "")}</span>
-            <span class="mono sd-shot-range">${sh.startSec.toFixed(1)}–${sh.endSec.toFixed(1)}s</span>
-          </button>
+        <div class="sd-shot ${i === selShot ? "is-active" : ""}${frame ? " has-thumb" : ""}" data-shot="${i}">
+          <div class="sd-shot-top">
+            ${frame ? `<button type="button" class="sd-shot-thumb" data-shot-thumb="${frame.index}" title="放大分镜图：${escapeHtml(frame.img.name)}"><img src="${escapeHtml(frame.img.url)}" alt="${escapeHtml(frame.img.name)}" loading="lazy"></button>` : ""}
+            <button type="button" class="sd-shot-head" data-shot-go="${i}" aria-pressed="${i === selShot}">
+              <span class="sd-shot-id" title="${escapeHtml(sh.sceneId)}">${escapeHtml(sceneName(sh.sceneId))}</span>
+              <span class="sd-shot-title">${escapeHtml(sh.title || "")}</span>
+              <span class="mono sd-shot-range">${sh.startSec.toFixed(1)}–${sh.endSec.toFixed(1)}s</span>
+            </button>
+          </div>
           ${nCues ? `<div class="sd-shot-meta">${nCues} 个可调时间点</div>` : ""}
           ${sents.map((s) => `
             <button type="button" class="sd-line" data-line="${s.index}" title="跳到 ${fmtSec(s.startSec)}">
@@ -172,6 +193,10 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     }).join("") + (tl.sentenceSource === "none"
       ? `<div class="sd-empty">没有逐字对齐的旁白时间，句子无法对到画面上${readonly ? "" : "；对齐后（分镜页「对齐」）这里会列出每一句"}。</div>` : "");
     list.querySelectorAll("[data-shot-go]").forEach((b) => b.addEventListener("click", () => selectShot(Number(b.dataset.shotGo), true)));
+    list.querySelectorAll("[data-shot-thumb]").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      onOpenBoard?.(Number(b.dataset.shotThumb));
+    }));
     list.querySelectorAll("[data-line]").forEach((b) => b.addEventListener("click", () => {
       const s = tl.sentences[Number(b.dataset.line)];
       const idx = tl.shots.findIndex((x) => x.sceneId === s.sceneId && x.shotId === s.shotId);
@@ -477,11 +502,15 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     }
   }
 
+  let lastPlaying = null;
   stage.onTime((t) => {
     $("#sd-time").textContent = `${fmtTimecode(t, fps)} / ${fmtTimecode(duration, fps)}`;
     const head = $("#sd-tl-head");
     if (head && duration) head.style.left = `${(t / duration) * 100}%`;
-    $("#sd-play-shot").textContent = stage.playing ? "❚❚ 暂停" : "▶ 本镜及前后";
+    if (lastPlaying !== stage.playing) {
+      lastPlaying = stage.playing;
+      $("#sd-play-shot").innerHTML = `${uiIcon(stage.playing ? "pause" : "play", { size: 13 })}<span>${stage.playing ? "暂停" : "本镜及前后"}</span>`;
+    }
   });
   stage.seek(curT);
   {

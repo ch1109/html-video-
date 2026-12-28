@@ -1191,7 +1191,7 @@ function mountCompareWipe(host, { cfg, item, base }) {
 
   shell.body.innerHTML = `
     <div class="lk2-sb-cw">
-      <div class="lk2-sb-cw-stage" data-cw-stage style="--cw-x:50%">
+      <div class="lk2-sb-cw-stage" data-cw-stage>
         <div class="lk2-sb-cw-layer is-after">
           <span class="lk2-sb-cw-tag">${esc(cfg.afterLabel)}</span>
           <p data-cw-after-txt></p>

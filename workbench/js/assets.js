@@ -4,6 +4,7 @@ import { useStyle } from "./composer.js";
  * 工具箱 S15 起独立成页（#toolbox，见 toolbox.js）。
  */
 import { api, escapeHtml, safeColorCss } from "./api.js";
+import { uiIcon } from "./icons.js";
 import { bindRecipeCards, renderRecipeCardsHtml } from "./recipetry.js";
 import { bindRefStudy, renderRefStudyHtml } from "./refstudy.js";
 import { openToolModal, openUseModal } from "./mediause.js";
@@ -44,9 +45,14 @@ export async function renderAssetsView(container, ctx) {
   let mediaFilterType = "";
   let mediaQuery = "";
   let pendingFile = null;
+  let mediaTimer = null;
+  let mediaReqSeq = 0;
 
   async function refreshMedia() {
+    clearTimeout(mediaTimer);
+    const seq = ++mediaReqSeq;
     const res = await api.listMedia({ q: mediaQuery, type: mediaFilterType });
+    if (seq !== mediaReqSeq) return;
     mediaList = res.assets || [];
     expandedTerms = res.expandedTerms || [];
     draw();
@@ -57,7 +63,7 @@ export async function renderAssetsView(container, ctx) {
     const maxNo = Math.max(0, ...styles.map((st) => Number((String(st.id || "").match(/^STYLE-(\d+)$/) || [])[1] || 0)));
     const nextId = `STYLE-${String(maxNo + 1).padStart(3, "0")}`;
     const html = `
-      <form id="new-style-form" style="display:flex;flex-direction:column;gap:12px">
+      <form id="new-style-form" class="u-stack">
         <div class="form-grid-2">
           <div class="field">
             <label class="field-label">风格编号 <span class="field-hint" title="不可与已批准的 L5 正式版重名">已自动取一个没用过的</span></label>
@@ -72,6 +78,15 @@ export async function renderAssetsView(container, ctx) {
           <label class="field-label">风格名称和一句说明</label>
           <input class="input" name="note" required placeholder="例如：S5 暖纸编辑部 · 极简矢量曲线与杂志排版">
         </div>
+        <div class="ns-live-preview" id="ns-live-preview" aria-label="实时配色预览">
+          <div class="ns-preview-card" id="ns-preview-card">
+            <div class="ns-preview-head">
+              <span class="ns-preview-title" id="ns-preview-title">实时风格色板预览</span>
+              <span class="ns-preview-accent mono" id="ns-preview-accent">强调色</span>
+            </div>
+            <div class="ns-preview-sub" id="ns-preview-sub">暖纸背景、卡片高面与文字对比实时联动</div>
+          </div>
+        </div>
         <div class="form-grid-2">
           <div class="field">
             <label class="field-label">默认画幅</label>
@@ -82,25 +97,37 @@ export async function renderAssetsView(container, ctx) {
           </div>
           <div class="field">
             <label class="field-label">强调色（重点、高亮）</label>
-            <input class="input mono" name="accentColor" value="#1D4ED8">
+            <div class="ns-color-row">
+              <input type="color" class="ns-color-pick" data-color-for="accentColor" value="#C23B2B" aria-label="选取强调色">
+              <input class="input mono" name="accentColor" value="#C23B2B">
+            </div>
           </div>
         </div>
         <div class="form-grid-3">
           <div class="field">
             <label class="field-label">背景色</label>
-            <input class="input mono" name="bgColor" value="#F2F0EB">
+            <div class="ns-color-row">
+              <input type="color" class="ns-color-pick" data-color-for="bgColor" value="#F6F4EF" aria-label="选取背景色">
+              <input class="input mono" name="bgColor" value="#F6F4EF">
+            </div>
           </div>
           <div class="field">
             <label class="field-label">卡片色</label>
-            <input class="input mono" name="surfaceColor" value="#FFFFFF">
+            <div class="ns-color-row">
+              <input type="color" class="ns-color-pick" data-color-for="surfaceColor" value="#FFFFFF" aria-label="选取卡片色">
+              <input class="input mono" name="surfaceColor" value="#FFFFFF">
+            </div>
           </div>
           <div class="field">
             <label class="field-label">文字色</label>
-            <input class="input mono" name="inkColor" value="#141619">
+            <div class="ns-color-row">
+              <input type="color" class="ns-color-pick" data-color-for="inkColor" value="#18181B" aria-label="选取文字色">
+              <input class="input mono" name="inkColor" value="#18181B">
+            </div>
           </div>
         </div>
         <div id="ns-err" class="error-banner" hidden></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">
+        <div class="as-modal-foot">
           <button type="button" class="btn btn-ghost" id="ns-cancel">取消</button>
           <button type="submit" class="btn btn-primary">新建试用版</button>
         </div>
@@ -109,6 +136,36 @@ export async function renderAssetsView(container, ctx) {
     ctx.openModal("新建风格（先作为试用版）", html);
     const form = document.getElementById("new-style-form");
     const errBox = document.getElementById("ns-err");
+    const previewWrap = document.getElementById("ns-live-preview");
+    const previewCard = document.getElementById("ns-preview-card");
+    const previewAccent = document.getElementById("ns-preview-accent");
+    const previewTitle = document.getElementById("ns-preview-title");
+    const syncColorPreview = () => {
+      const bg = safeColorCss(form.elements.bgColor?.value, "#F6F4EF");
+      const surf = safeColorCss(form.elements.surfaceColor?.value, "#FFFFFF");
+      const ink = safeColorCss(form.elements.inkColor?.value, "#18181B");
+      const acc = safeColorCss(form.elements.accentColor?.value, "#C23B2B");
+      if (previewWrap) previewWrap.style.background = bg;
+      if (previewCard) {
+        previewCard.style.background = surf;
+        previewCard.style.color = ink;
+      }
+      if (previewAccent) previewAccent.style.background = acc;
+      if (previewTitle) previewTitle.textContent = form.elements.note?.value.trim() || "实时风格色板预览";
+    };
+    form.querySelectorAll("[data-color-for]").forEach((picker) => {
+      const target = form.elements[picker.dataset.colorFor];
+      picker.addEventListener("input", () => {
+        if (target) target.value = picker.value.toUpperCase();
+        syncColorPreview();
+      });
+      target?.addEventListener("input", () => {
+        if (/^#[0-9a-fA-F]{6}$/.test(target.value.trim())) picker.value = target.value.trim();
+        syncColorPreview();
+      });
+    });
+    form.elements.note?.addEventListener("input", syncColorPreview);
+    syncColorPreview();
     document.getElementById("ns-cancel").addEventListener("click", () => ctx.closeModal());
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -141,17 +198,17 @@ export async function renderAssetsView(container, ctx) {
 
   function openCompatModal(recipeId) {
     const html = `
-      <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="u-stack">
         <div class="field">
           <label class="field-label" title="变量兼容检查（AT-11）">选一个风格，看这个镜头模板能不能用在它上面</label>
-          <div style="display:flex;gap:8px">
+          <div class="as-flex-row">
             <select class="select mono" id="cmp-style-sel">
               ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "试用版"}）</option>`).join("")}
             </select>
             <button type="button" class="btn btn-primary btn-sm" id="cmp-run-btn">开始检查</button>
           </div>
         </div>
-        <div id="cmp-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选好风格后点「开始检查」。</div>
+        <div id="cmp-result-box" class="panel panel-tight as-result-box">选好风格后点「开始检查」。</div>
       </div>
     `;
     ctx.openModal(`能不能用在别的风格上 · ${(recipes.find((r) => r.id === recipeId) || {}).title || recipeId}`, html);
@@ -163,9 +220,9 @@ export async function renderAssetsView(container, ctx) {
         const res = await api.checkCompat(recipeId, targetStyle);
         const m = res.metrics || {};
         box.innerHTML = `
-          <div style="margin-bottom:6px"><strong>结论：</strong><span title="${escapeHtml(m.verdict || res.status || "")}">${escapeHtml(VERDICTS[m.verdict] || m.verdict || res.status)}</span></div>
+          <div class="as-mb-6"><strong>结论：</strong><span title="${escapeHtml(m.verdict || res.status || "")}">${escapeHtml(VERDICTS[m.verdict] || m.verdict || res.status)}</span></div>
           <div>${escapeHtml(m.adaptationHint || "")}</div>
-          ${(m.missingRequired || []).length ? `<div class="error-banner" style="margin-top:8px">缺失必需变量：${escapeHtml(m.missingRequired.join(", "))}</div>` : ""}
+          ${(m.missingRequired || []).length ? `<div class="error-banner as-mt-8">缺失必需变量：${escapeHtml(m.missingRequired.join(", "))}</div>` : ""}
         `;
       } catch (err) {
         box.innerHTML = `<div class="error-banner">${escapeHtml(err.message)}</div>`;
@@ -175,7 +232,7 @@ export async function renderAssetsView(container, ctx) {
 
   function openMixModal() {
     const html = `
-      <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="u-stack">
         <div class="form-grid-3">
           <div class="field">
             <label class="field-label">主风格</label>
@@ -196,7 +253,7 @@ export async function renderAssetsView(container, ctx) {
           </div>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="mix-run-btn" title="AT-30">检查多个参考能不能混用</button>
-        <div id="mix-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选好两个风格和借用哪方面，再点上面的按钮。</div>
+        <div id="mix-result-box" class="panel panel-tight as-result-box">选好两个风格和借用哪方面，再点上面的按钮。</div>
       </div>
     `;
     ctx.openModal("检查多个参考能不能混用", html);
@@ -211,8 +268,8 @@ export async function renderAssetsView(container, ctx) {
         const m = res.metrics || {};
         box.innerHTML = `
           <div><strong>结论：</strong><span title="${escapeHtml(m.verdict || res.status || "")}">${escapeHtml(VERDICTS[m.verdict] || m.verdict || res.status)}</span>（主风格${m.primaryLocked ? "是正式版" : "还是试用版"}）</div>
-          ${(m.conflicts || []).length ? `<div class="error-banner" style="margin-top:8px">${escapeHtml(m.conflicts.join("；"))}</div>` : ""}
-          ${(m.warnings || []).length ? `<div style="margin-top:8px;color:#B45309">${escapeHtml(m.warnings.join("；"))}</div>` : ""}
+          ${(m.conflicts || []).length ? `<div class="error-banner as-mt-8">${escapeHtml(m.conflicts.join("；"))}</div>` : ""}
+          ${(m.warnings || []).length ? `<div class="as-warn-line">${escapeHtml(m.warnings.join("；"))}</div>` : ""}
         `;
       } catch (err) {
         box.innerHTML = `<div class="error-banner">${escapeHtml(err.message)}</div>`;
@@ -230,7 +287,6 @@ export async function renderAssetsView(container, ctx) {
     }
     const rank = (s) => (s.locked ? 1 : 0);
     return `
-      <p class="section-sub">30 款旧集锦已移到「创作灵感库」。<button type="button" class="btn btn-sm" id="btn-open-plates">去看旧集锦</button></p>
       <div class="style-cards">
         ${[...groups.entries()].map(([sid, vers]) => {
           vers.sort((a, b) => rank(b) - rank(a) || String(b.version).localeCompare(String(a.version), undefined, { numeric: true }));
@@ -252,16 +308,25 @@ export async function renderAssetsView(container, ctx) {
               </div>
               <div class="style-body">
                 <div class="style-head">
-                  <h3 class="section-title" title="${escapeHtml(sid)}">${escapeHtml(main.displayName || sid)}</h3>
-                  <span class="style-main">主版本 ${escapeHtml(main.version)}${main.locked ? " · 正式版" : " · 试用版"}</span>
+                  <div class="style-head-info">
+                    <h3 class="section-title" title="${escapeHtml(sid)}">${escapeHtml(main.displayName || sid)}</h3>
+                    <span class="style-main">主版本 ${escapeHtml(main.version)}${main.locked ? " · 正式版" : " · 试用版"}</span>
+                  </div>
+                  <div class="style-head-actions">
+                    <div class="segmented style-vers" role="tablist" aria-label="${escapeHtml(sid)} 的版本">
+                      ${vers.map((v) => `<button type="button" role="tab" aria-selected="${v.ref === cur.ref}" class="${v.ref === cur.ref ? "active" : ""}" data-style-ver="${escapeHtml(sid)}" data-ref="${escapeHtml(v.ref)}">${escapeHtml(v.version)}${v.locked ? "" : " 试用版"}</button>`).join("")}
+                    </div>
+                    <button class="btn btn-primary btn-sm" data-choose-style="${escapeHtml(cur.ref)}">用这个风格创作</button>
+                  </div>
                 </div>
-                <div class="segmented style-vers" role="tablist" aria-label="${escapeHtml(sid)} 的版本">
-                  ${vers.map((v) => `<button type="button" role="tab" aria-selected="${v.ref === cur.ref}" class="${v.ref === cur.ref ? "active" : ""}" data-style-ver="${escapeHtml(sid)}" data-ref="${escapeHtml(v.ref)}">${escapeHtml(v.version)}${v.locked ? "" : " 试用版"}</button>`).join("")}
-                </div>
-                <button class="btn btn-primary" data-choose-style="${escapeHtml(cur.ref)}">用这个风格创作</button>${renderStyleDetail(cur)}
+                ${renderStyleDetail(cur)}
               </div>
             </article>`;
         }).join("")}
+      </div>
+      <div class="as-plates-foot">
+        <span class="section-sub">30 款旧集锦版式已归入「创作灵感库」</span>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-open-plates">前往浏览 →</button>
       </div>
     `;
   }
@@ -272,10 +337,10 @@ export async function renderAssetsView(container, ctx) {
 
   function renderMediaTab() {
     return `
-      <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="u-stack-md">
         <!-- 搜索过滤 -->
-        <div class="filter-bar" style="margin-bottom:0">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="filter-bar as-filter-flush">
+          <div class="as-toolbar-group">
             <input type="search" class="input filter-search" id="media-search-inp" placeholder="支持中文语义检索（如 暗房/合规/音效/空镜）…" value="${escapeHtml(mediaQuery)}">
             <div class="segmented" id="media-type-seg">
               ${[["", "全部"], ["video", "视频"], ["image", "图片"], ["sfx", "音效"], ["font", "字体"]].map(([v, l]) => `
@@ -283,7 +348,7 @@ export async function renderAssetsView(container, ctx) {
               `).join("")}
             </div>
           </div>
-          <span class="mono" style="font-size:12px;color:#71717A">共 ${mediaList.length} 项${expandedTerms.length > 1 ? ` · 语义扩展: ${escapeHtml(expandedTerms.slice(0, 4).join(", "))}` : ""}</span>
+          <span class="mono u-text-xs u-muted">共 ${mediaList.length} 项${expandedTerms.length > 1 ? ` · 语义扩展: ${escapeHtml(expandedTerms.slice(0, 4).join(", "))}` : ""}</span>
         </div>
 
         <section class="media-grid">
@@ -301,34 +366,41 @@ export async function renderAssetsView(container, ctx) {
               previewEl = `<img src="${escapeHtml(a.thumbUrl || a.url)}" alt="${escapeHtml(a.id)}" loading="lazy">${zoneOverlay}`;
             } else if (a.type === "sfx" && a.url) {
               previewCls = "media-preview is-audio";
+              const durLabel = m.durationSec ? `${Number(m.durationSec).toFixed(1)}s` : "0.0s";
               previewEl = `
-                <svg viewBox="0 0 220 28" width="88%" height="26" aria-hidden="true">
-                  <path d="M2 14 L32 14 L38 6 L44 22 L50 4 L56 24 L62 10 L68 18 L74 14 L120 14 L126 7 L132 21 L138 11 L144 17 L150 14 L218 14"
-                        fill="none" stroke="rgba(24,24,27,0.32)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <audio src="${escapeHtml(a.url)}" controls preload="none" style="width:92%;height:32px"></audio>
+                <div class="sfx-player" data-sfx-player>
+                  <button type="button" class="sfx-play-btn" data-sfx-toggle aria-label="试听 ${escapeHtml(mediaTitle(a))}">${uiIcon("play", { size: 14 })}</button>
+                  <div class="sfx-track" data-sfx-track role="slider" tabindex="0" aria-label="试听进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="sfx-fill" data-sfx-fill></div>
+                  </div>
+                  <span class="sfx-dur mono" data-sfx-time>${escapeHtml(durLabel)}</span>
+                  <audio src="${escapeHtml(a.url)}" preload="metadata" class="u-hidden" data-sfx-audio></audio>
+                </div>
               `;
             } else if (a.type === "font") {
               previewCls = "media-preview is-font";
-              const isBlack = /black|900/i.test(String(a.id) + String(a.path));
+              const isHeavy = /black|bold|700|900/i.test(String(a.id) + String(a.path));
               previewEl = `
-                <div class="font-specimen-glyph" style="font-weight:${isBlack ? 900 : 400}">永 · AaBb 120+</div>
-                <div class="font-specimen-sub mono">Noto Sans SC · ${isBlack ? "Black 900" : "Regular 400"}</div>
+                <div class="font-specimen-glyph${isHeavy ? " is-heavy" : ""}">永 · AaBb 120+</div>
+                <div class="font-specimen-sub mono">Noto Sans SC · ${isHeavy ? "重字重展示" : "常规 400"}</div>
               `;
             }
+            const cleanNotes = a.notes ? String(a.notes).replace(/[，,]?\s*provider:\S+/g, "").replace(/（\s*）/g, "").trim() : "";
+            const titleText = mediaTitle(a);
+            const showNotes = cleanNotes && cleanNotes !== titleText;
             return `
               <article class="media-card">
                 <div class="${previewCls}">${previewEl}</div>
                 <div class="media-body">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                    <strong style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(a.id)}">${escapeHtml(mediaTitle(a))}</strong>
+                  <div class="as-media-head">
+                    <strong class="as-media-name" title="${escapeHtml(a.id)}">${escapeHtml(titleText)}</strong>
                     <span class="tag" title="${escapeHtml(a.license)}">${escapeHtml(LICENSE_NAMES[a.license] || a.license)}</span>
                   </div>
-                  <div class="mono" style="font-size:11px;color:#71717A;display:flex;justify-content:space-between;align-items:center;gap:6px">
+                  <div class="mono as-media-meta">
                     <span>${[m.width ? (m.width < m.height ? "竖" : m.width > m.height ? "横" : "方") + ` ${m.width}×${m.height}` : "", m.durationSec ? `${Number(m.durationSec).toFixed(m.durationSec < 10 ? 1 : 0)} 秒` : ""].filter(Boolean).join(" · ")}</span>
                     <button class="btn btn-xs btn-ghost" data-copy-path="${escapeHtml(a.path || "")}" title="复制素材位置，发给 Agent 时用">复制位置</button>
                   </div>
-                  ${a.notes ? `<div style="font-size:12px;color:#52525B" title="${escapeHtml(a.notes)}">${escapeHtml(String(a.notes).replace(/[，,]?\s*provider:\S+/g, "").replace(/（\s*）/g, ""))}</div>` : ""}
+                  ${showNotes ? `<div class="u-text-xs u-ink-2" title="${escapeHtml(cleanNotes)}">${escapeHtml(cleanNotes)}</div>` : ""}
                   <div class="tag-row">${(a.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>
                   ${["image", "video"].includes(a.type) ? `
                     <div class="mu-actions">
@@ -340,25 +412,25 @@ export async function renderAssetsView(container, ctx) {
                     </div>` : ""}
                 </div>
               </article>`;
-          }).join("") || `<div class="empty-state">无匹配素材。</div>`}
+          }).join("") || `<div class="empty-state">${mediaQuery.trim() ? `未找到匹配「${escapeHtml(mediaQuery.trim())}」的素材，请换个关键词或切换类型筛选。` : "无匹配素材。"}</div>`}
         </section>
         <details class="mu-fold" ${pendingFile ? "open" : ""}>
           <summary>上传新素材</summary>
         <!-- 拖拽上传入库区 -->
         <section class="dropzone" id="media-dropzone">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div class="as-dropzone-head">
             <div>
               <h3 class="section-title">把文件拖到这里，或选择本地文件</h3>
               <div class="section-sub">视频、图片、音频都可以（MP4 / MOV / PNG / JPG / WEBP / WAV / MP3）。会自动读出尺寸和时长、生成缩略图。</div>
             </div>
-            <label class="btn btn-primary btn-sm" style="cursor:pointer">
+            <label class="btn btn-primary btn-sm u-cursor-pointer">
               选择本地文件
               <input type="file" id="media-file-input" hidden accept=".mp4,.mov,.mkv,.webm,.png,.jpg,.jpeg,.webp,.wav,.mp3,.m4a,.aac">
             </label>
           </div>
 
-          <form id="media-upload-form" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(24,24,27,0.08);${pendingFile ? "" : "display:none"}">
-            <div class="form-grid-3" style="margin-bottom:10px">
+          <form id="media-upload-form" class="as-upload-form"${pendingFile ? "" : " hidden"}>
+            <div class="form-grid-3 as-mb-10">
               <div class="field">
                 <label class="field-label">已选文件</label>
                 <input class="input mono" id="up-filename" readonly value="${escapeHtml(pendingFile?.name || "")}">
@@ -376,7 +448,7 @@ export async function renderAssetsView(container, ctx) {
                 </select>
               </div>
             </div>
-            <div class="form-grid-3" style="margin-bottom:10px">
+            <div class="form-grid-3 as-mb-10">
               <div class="field">
                 <label class="field-label">标签（用逗号隔开）</label>
                 <input class="input" name="tags" placeholder="broll, macro, darkroom">
@@ -390,7 +462,7 @@ export async function renderAssetsView(container, ctx) {
                 <input class="input" name="notes" placeholder="用途或拍摄来源">
               </div>
             </div>
-            <div style="display:flex;justify-content:flex-end;gap:8px">
+            <div class="as-form-actions">
               <button type="button" class="btn btn-ghost btn-sm" id="up-cancel">取消</button>
               <button type="submit" class="btn btn-primary btn-sm">检查并放进素材库</button>
             </div>
@@ -402,16 +474,16 @@ export async function renderAssetsView(container, ctx) {
           <summary>素材来源（${providers.filter((pv) => pv.state === "ready").length} 条可用 / ${providers.length} 条）</summary>
         <!-- 统一供应链路线真实状态 (asset_acquire) -->
         <section>
-          <div class="section-head" style="margin-bottom:8px">
+          <div class="section-head as-head-tight">
             <h3 class="section-title">多源供应路线真实状态（asset_acquire）</h3>
             <span class="section-sub">无授权或无密钥路线严格保持阻塞，绝不假冒就绪</span>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div class="as-pill-wrap">
             ${providers.map((pv) => `
               <div class="status-pill" title="${escapeHtml(pv.detail)}">
                 <span class="status-dot ${pv.state === "ready" ? "dot-pass" : "dot-fail"}"></span>
                 <strong>${escapeHtml(pv.label)}</strong>
-                <span class="mono" style="color:#71717A">${escapeHtml(pv.detail)}</span>
+                <span class="mono u-muted">${escapeHtml(pv.detail)}</span>
               </div>
             `).join("")}
           </div>
@@ -442,7 +514,7 @@ export async function renderAssetsView(container, ctx) {
           <button data-tab="refs" class="${subTab === "refs" ? "active" : ""}" title="原「参考与范例」">参考片 (${examples.length})</button>
         </div>
         ${subTab === "styles" ? `
-          <div style="display:flex;gap:8px">
+          <div class="as-flex-row">
             <button class="btn btn-sm" id="btn-mix-check" title="AT-30">检查多个参考能不能混用</button>
             <button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格</button>
           </div>` : ""}
@@ -514,15 +586,15 @@ export async function renderAssetsView(container, ctx) {
         const r = recipes.find((x) => x.id === el.dataset.recipeDetail);
         if (!r) return;
         ctx.openModal(`镜头模板 · ${r.title || r.id}`, `
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <div style="font-size:12px;color:#52525B" title="${escapeHtml((r.compatibleStyles || []).join(", "))}">适用风格：${escapeHtml((r.compatibleStyles || []).map((ref) => (styles.find((x) => x.id === String(ref).split("@")[0]) || {}).displayName || ref).join("、") || "不限")}</div>
+          <div class="u-stack">
+            <div class="u-text-xs u-ink-2" title="${escapeHtml((r.compatibleStyles || []).join(", "))}">适用风格：${escapeHtml((r.compatibleStyles || []).map((ref) => (styles.find((x) => x.id === String(ref).split("@")[0]) || {}).displayName || ref).join("、") || "不限")}</div>
             <div>
               <div class="field-label" title="paramsSchema">可以填的参数</div>
-              <pre class="mono" style="background:#F7F6F3;padding:12px;border-radius:6px;font-size:11px;overflow:auto;max-height:220px">${escapeHtml(JSON.stringify(r.paramsSchema, null, 2))}</pre>
+              <pre class="mono as-code-pre">${escapeHtml(JSON.stringify(r.paramsSchema, null, 2))}</pre>
             </div>
             <div>
               <div class="field-label" title="examples/short.json">填好的样例</div>
-              <pre class="mono" style="background:#F7F6F3;padding:12px;border-radius:6px;font-size:11px;overflow:auto;max-height:180px">${escapeHtml(JSON.stringify(r.examples?.short || {}, null, 2))}</pre>
+              <pre class="mono as-code-pre as-code-pre--sm">${escapeHtml(JSON.stringify(r.examples?.short || {}, null, 2))}</pre>
             </div>
           </div>
         `);
@@ -578,32 +650,48 @@ export async function renderAssetsView(container, ctx) {
       });
 
       const ms = container.querySelector("#media-search-inp");
-      let mediaComposing = false;
-      let mediaTimer = null;
-      let mediaReqSeq = 0;
-      const runMediaSearch = async (val) => {
-        mediaQuery = val;
-        const seq = ++mediaReqSeq;
-        const res = await api.listMedia({ q: mediaQuery, type: mediaFilterType });
-        if (seq !== mediaReqSeq) return;
-        mediaRes = res;
-        draw();
-        const again = container.querySelector("#media-search-inp");
-        again?.focus();
-        again?.setSelectionRange(mediaQuery.length, mediaQuery.length);
-      };
-      ms.addEventListener("compositionstart", () => { mediaComposing = true; });
-      ms.addEventListener("compositionend", (e) => {
-        mediaComposing = false;
-        clearTimeout(mediaTimer);
-        runMediaSearch(e.target.value);
-      });
-      ms.addEventListener("input", (e) => {
-        if (mediaComposing) return;
-        const val = e.target.value;
-        clearTimeout(mediaTimer);
-        mediaTimer = setTimeout(() => runMediaSearch(val), 220);
-      });
+      if (ms) {
+        let mediaComposing = false;
+        const runMediaSearch = async (val) => {
+          mediaQuery = val;
+          const seq = ++mediaReqSeq;
+          try {
+            const res = await api.listMedia({ q: mediaQuery, type: mediaFilterType });
+            if (seq !== mediaReqSeq || subTab !== "media") return;
+            // 同步更新渲染数据源，避免对只读初始响应重新赋值导致 TypeError
+            mediaList = res.assets || [];
+            expandedTerms = res.expandedTerms || [];
+            const curInp = container.querySelector("#media-search-inp");
+            const hadFocus = document.activeElement === curInp;
+            const pos = curInp?.selectionStart ?? mediaQuery.length;
+            draw();
+            if (hadFocus) {
+              const again = container.querySelector("#media-search-inp");
+              again?.focus();
+              try {
+                again?.setSelectionRange(pos, pos);
+              } catch {
+                // 部分浏览器不支持对 search 输入框设置光标区间，忽略即可
+              }
+            }
+          } catch (err) {
+            if (seq !== mediaReqSeq) return;
+            ctx.toast(err.message || "素材搜索失败", true);
+          }
+        };
+        ms.addEventListener("compositionstart", () => { mediaComposing = true; });
+        ms.addEventListener("compositionend", (e) => {
+          mediaComposing = false;
+          clearTimeout(mediaTimer);
+          runMediaSearch(e.target.value);
+        });
+        ms.addEventListener("input", (e) => {
+          if (mediaComposing) return;
+          const val = e.target.value;
+          clearTimeout(mediaTimer);
+          mediaTimer = setTimeout(() => runMediaSearch(val), 220);
+        });
+      }
 
       container.querySelectorAll("[data-copy-path]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -614,6 +702,50 @@ export async function renderAssetsView(container, ctx) {
           } catch {
             ctx.toast(p);
           }
+        });
+      });
+
+      container.querySelectorAll("[data-sfx-player]").forEach((box) => {
+        const audio = box.querySelector("[data-sfx-audio]");
+        const btn = box.querySelector("[data-sfx-toggle]");
+        const track = box.querySelector("[data-sfx-track]");
+        const fill = box.querySelector("[data-sfx-fill]");
+        const timeEl = box.querySelector("[data-sfx-time]");
+        if (!audio || !btn) return;
+        const setPlayingUI = (playing) => {
+          btn.classList.toggle("is-playing", playing);
+          btn.innerHTML = uiIcon(playing ? "pause" : "play", { size: 14 });
+        };
+        const syncSfx = () => {
+          const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+          const pct = dur ? Math.min(100, (audio.currentTime / dur) * 100) : 0;
+          if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+          track?.setAttribute("aria-valuenow", String(Math.round(pct)));
+          if (timeEl && dur) timeEl.textContent = audio.paused && audio.currentTime === 0 ? `${dur.toFixed(1)}s` : `${audio.currentTime.toFixed(1)}s`;
+        };
+        audio.addEventListener("loadedmetadata", syncSfx);
+        audio.addEventListener("timeupdate", syncSfx);
+        audio.addEventListener("play", () => setPlayingUI(true));
+        audio.addEventListener("pause", () => setPlayingUI(false));
+        audio.addEventListener("ended", () => {
+          audio.currentTime = 0;
+          setPlayingUI(false);
+          syncSfx();
+        });
+        btn.addEventListener("click", () => {
+          if (audio.paused) {
+            container.querySelectorAll("[data-sfx-audio]").forEach((other) => { if (other !== audio) other.pause(); });
+            audio.play().catch(() => {});
+          } else {
+            audio.pause();
+          }
+        });
+        track?.addEventListener("click", (e) => {
+          if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+          const r = track.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+          audio.currentTime = ratio * audio.duration;
+          syncSfx();
         });
       });
 

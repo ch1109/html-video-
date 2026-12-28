@@ -45,13 +45,27 @@ export function wallPlay(host) {
   return { watch() {}, stop: hoverPlay(host) };
 }
 
-/** 一行两个、一行三个交替，最后凑不满的一行也不留大空。 */
+/** 非对称杂志画册节奏：首行 7:5 策展双主打（等高齐平），其余三列 4/4/4 呼吸排布，尾行不留大空。 */
 export function spans(n) {
   const out = [];
-  for (let left = n, k = 0; left > 0; k++) {
-    let c = [2, 3, 3][k % 3];
-    if (left === 4) c = 2; else if (left < c) c = left;
-    for (let i = 0; i < c; i++) out.push(c === 2 ? 6 : 4);
+  let left = n;
+  if (left >= 5) {
+    out.push(7, 5);
+    left -= 2;
+  } else if (left === 2) {
+    return [7, 5];
+  } else if (left === 4) {
+    return [6, 6, 6, 6];
+  } else if (left === 1) {
+    return [12];
+  }
+  for (let k = 0; left > 0; k++) {
+    let c = 3;
+    if (left === 4) c = 2;
+    else if (left === 2) c = 2;
+    else if (left < c) c = left;
+    const span = c === 1 ? 12 : c === 2 ? 6 : 4;
+    for (let i = 0; i < c; i++) out.push(span);
     left -= c;
   }
   return out;
@@ -64,7 +78,7 @@ export function drawWall(host, rows, card, memory = {}) {
   let at = 0, play = null, eye = null;
   const add = (to) => {
     const box = document.createElement("template");
-    box.innerHTML = rows.slice(at, to).map((x, i) => card(x, size[at + i])).join("");
+    box.innerHTML = rows.slice(at, to).map((x, i) => card(x, size[at + i], at + i)).join("");
     ul.append(box.content);
     at = Math.min(to, rows.length); memory.shown = at;
     play?.watch(ul);

@@ -34,9 +34,19 @@ const pics = (v, t) => (t.links || []).filter((l) => v.names[l.id] && coverOf(v.
 const refOf = (t) => `${t.id}@${t.rev || 1}`;
 const line = (t) => t.say || "待考据";
 
-/** 画面卡。图只是相近参考时，直接写在卡上。 */
-const shot = (v, attr, name, say, asset, near, span) => `<li class="lk-card" style="--span:${span}"><button type="button" class="lk-card-main" ${attr}><span class="lk-pic"><img src="${coverOf(v.data, v.names[asset]).poster}" alt="" loading="lazy" decoding="async"></span><span class="lk-cap"><span><b>${esc(name)}</b>${near ? "<i>相近参考</i>" : ""}<small>${esc(say)}</small></span></span></button></li>`;
-const termShot = (v) => (t, span) => { const l = pics(v, t)[0]; return shot(v, `data-term="${t.id}"`, t.name, line(t), l.id, l.role === "near", span); };
+const cleanLabel = (s) => String(s || "").replace(/[（(]入口[一二三四五六七八九十\d]+[）)]/g, "").trim();
+
+/** 光学色系微点映射至图谱 hue 维度（14px 视觉圆点外包 24×24px 点击热区，零内联样式）。 */
+const ATLAS_HUE_CLASS = { warm: "is-warm", cool: "is-cool", mono: "is-mono", many: "is-sand" };
+
+/** 画面卡：外置极简题注、双图优先效果图（lessons.md），悬停显控不遮挡画幅。 */
+const shot = (v, attr, name, say, asset, near, span, idx = 0) => {
+  const c = coverOf(v.data, v.names[asset]);
+  const imgSrc = c.pair ? (c.pair[1] || c.pair[0]) : c.poster;
+  const hero = idx < 2 && (span === 7 || span === 5);
+  return `<li class="lk-card${hero ? " is-hero" : ""}" style="--span:${span}"><button type="button" class="lk-card-main" ${attr}><span class="lk-pic"><img src="${imgSrc}" alt="" loading="lazy" decoding="async"></span><span class="lk-cap"><span class="lk-cap-row"><b>${esc(name)}</b>${near ? "<i>相近参考</i>" : ""}</span><small>${esc(say)}</small></span></button></li>`;
+};
+const termShot = (v) => (t, span, idx) => { const l = pics(v, t)[0]; return shot(v, `data-term="${t.id}"`, t.name, line(t), l.id, l.role === "near", span, idx); };
 /** 没图的用一行文字，不留空白大框。 */
 const word = (t) => `<li><button type="button" data-term="${t.id}"><b>${esc(t.name)}</b>${t.say ? `<span>${esc(t.say)}</span>` : ""}<small>${t.state === "alias" ? `就是「${esc(t.toName)}」` : t.state === "moved" ? "已移到别的领域" : t.state === "archive" ? "已归档" : `${t.say ? "" : "待考据，"}待补图`}</small></button></li>`;
 /** 一组词：有图的在前，没图的在后，已归档、并走和移走的放最后。 */
@@ -94,7 +104,7 @@ function effect(box, v, d, halts) {
   box.append(walls[1]);
   // 两个效果借了同一张参考图时，只放一张，另一个写成文字，免得看着像重复
   const used = new Set(), all = d.combos.filter((c) => v.names[c.asset]), shown = all.filter((c) => !used.has(c.asset) && used.add(c.asset)), rest = d.combos.filter((c) => !shown.includes(c));
-  halts.push(drawWall(walls[0], shown, (c, span) => shot(v, `data-combo="${c.id}"`, c.name, c.say, c.asset, c.role !== "demo", span), {}));
+  halts.push(drawWall(walls[0], shown, (c, span, idx) => shot(v, `data-combo="${c.id}"`, c.name, c.say, c.asset, c.role !== "demo", span, idx), {}));
   halts.push(drawWall(walls[1], one, termShot(v), {}));
   if (rest.length) walls[0].insertAdjacentHTML("beforeend", `<ul class="at-words">${rest.map((c) => `<li><button type="button" data-combo="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.say)}</span><small>待补图</small></button></li>`).join("")}</ul>`);
 }
@@ -103,17 +113,54 @@ const chosen = (d, w) => w.split(",").filter(Boolean).flatMap((x) => { const [k,
 function feel(box, v, d, m, halts) {
   const on = chosen(d, m.w), items = Object.entries(d.feel.items).filter(([i]) => v.names[i] && coverOf(v.data, v.names[i]).poster);
   const hit = (skip) => items.filter(([, x]) => on.every((c) => c.k === skip || x[c.k] === c.i)), rows = hit("");
-  const blank = d.feel.dims.filter((x) => !items.some(([, y]) => y[x.id]));
-  box.innerHTML = `<div class="lk-feel">${d.feel.dims.filter((x) => !blank.includes(x)).map((x) => { const pool = hit(x.id); return `<div role="group" aria-label="${esc(x.name)}"><span aria-hidden="true">${esc(x.name)}</span>${x.values.map((y) => [y, pool.filter(([, z]) => z[x.id] === y.id).length, on.some((c) => c.k === x.id && c.i === y.id)]).filter(([, n, sel]) => n || sel).map(([y, , sel]) => `<button type="button" data-pickfeel="${x.id}:${y.id}" aria-pressed="${sel}" title="${esc(y.say)}">${esc(y.name)}</button>`).join("")}</div>`; }).join("")}
-    <p role="status">${rows.length} 张${on.length ? `<button type="button" class="lk-link" data-nofeel>清空</button><button type="button" class="lk-link" data-mixfeel>把这几项加入组合</button>` : ""}</p></div>${blank.length ? `<p class="lk-gap">${blank.map((x) => esc(x.name)).join("、")}还没给图片标过，暂时不能用来筛。</p>` : ""}<div class="at-hits"></div>`;
+  const activeDims = d.feel.dims.filter((x) => items.some(([, y]) => y[x.id]));
+  const blank = d.feel.dims.filter((x) => !activeDims.includes(x));
+  // 单行主条放「质感 (surface)」保障直达点击与首屏画幅占比，右侧放「色调 (hue)」光学微点，其余收进可折叠抽屉
+  const primaryDim = activeDims.find((x) => x.id === "surface") || activeDims[0];
+  const hueDim = activeDims.find((x) => x.id === "hue" && x !== primaryDim);
+  const drawerDims = activeDims.filter((x) => x !== primaryDim && x !== hueDim);
+  const optsFor = (x) => {
+    const pool = hit(x.id);
+    return x.values.map((y) => [y, pool.filter(([, z]) => z[x.id] === y.id).length, on.some((c) => c.k === x.id && c.i === y.id)]).filter(([, n, sel]) => n || sel);
+  };
+  const primaryOpts = primaryDim ? optsFor(primaryDim) : [];
+  const hueOpts = hueDim ? optsFor(hueDim) : [];
+  const drawerOnCount = on.filter((c) => drawerDims.some((x) => x.id === c.k)).length;
+  const drawerOpen = Boolean(m.atlasFeelDrawer || drawerOnCount > 0);
+  const drawerHtml = drawerDims.map((x) => {
+    const list = optsFor(x);
+    return list.length ? `<div class="lk-feel-row" role="group" aria-label="${esc(x.name)}"><span class="lk-feel-label" aria-hidden="true">${esc(x.name)}</span><div class="lk-feel-opts">${list.map(([y, , sel]) => `<button type="button" class="lk-plain-opt" data-pickfeel="${x.id}:${y.id}" aria-pressed="${sel}" title="${esc(y.say)}">${esc(y.name)}</button>`).join("")}</div></div>` : "";
+  }).filter(Boolean).join("");
+  box.innerHTML = `<div class="lk-feel lk-feel-slim">
+    <div class="lk-micro-filter">
+      <div class="lk-filter-links" role="group" aria-label="${esc(primaryDim?.name || "特征")}">
+        <button type="button" class="lk-filter-link${!on.some((c) => c.k === primaryDim?.id) ? " is-active" : ""}" data-nofeel aria-pressed="${!on.length}">全部质感</button>
+        ${primaryOpts.map(([y, , sel]) => `<button type="button" class="lk-filter-link" data-pickfeel="${primaryDim.id}:${y.id}" aria-pressed="${sel}" title="${esc(y.say)}">${esc(y.name)}</button>`).join("")}
+      </div>
+      <div class="lk-micro-tools">
+        ${hueOpts.length ? `<div class="lk-swatches" role="group" aria-label="${esc(hueDim.name)}"><span>色系</span>${hueOpts.map(([y, , sel]) => `<button type="button" class="lk-swatch-btn${sel ? " is-active" : ""}" data-pickfeel="${hueDim.id}:${y.id}" aria-pressed="${sel}" aria-label="${esc(hueDim.name)}：${esc(y.name)}" title="${esc(y.name)} · ${esc(y.say)}"><span class="lk-swatch-dot ${ATLAS_HUE_CLASS[y.id] || "is-sand"}" aria-hidden="true"></span></button>`).join("")}</div>` : ""}
+        ${drawerHtml ? `<button type="button" class="lk-drawer-btn" data-at-drawer aria-expanded="${drawerOpen}">更多特征${drawerOnCount ? ` (${drawerOnCount})` : ""}</button>` : ""}
+      </div>
+    </div>
+    ${drawerHtml ? `<div class="lk-feel-drawer"${drawerOpen ? "" : " hidden"}>${drawerHtml}</div>` : ""}
+    <p class="lk-feel-meta" role="status"><span>${rows.length} 张参考画面</span>${on.length ? `<button type="button" class="lk-link" data-nofeel>清空</button><button type="button" class="lk-link" data-mixfeel>把这几项加入组合</button>` : ""}</p>
+  </div>${blank.length ? `<p class="lk-gap">${blank.map((x) => esc(x.name)).join("、")}还没给图片标过，暂时不能用来筛。</p>` : ""}<div class="at-hits"></div>`;
+  box.querySelector("[data-at-drawer]")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const dr = box.querySelector(".lk-feel-drawer");
+    if (!dr) return;
+    dr.hidden = !dr.hidden;
+    m.atlasFeelDrawer = !dr.hidden;
+    e.currentTarget.setAttribute("aria-expanded", String(!dr.hidden));
+  });
   const by = {};
   d.terms.filter(live).forEach((t) => t.links.forEach((l) => { if (l.role === "demo") by[l.id] ||= t; }));
   const wall = box.querySelector(".at-hits");
   if (!rows.length) { wall.innerHTML = `<div class="lk-none"><p>这几项加起来没有图，去掉一项试试。</p><button type="button" class="btn" data-nofeel>清空</button></div>`; return; }
-  halts.push(drawWall(wall, rows.map(([i]) => i), (i, span) => { const t = by[i], a = v.names[i]; return shot(v, t ? `data-term="${t.id}"` : `data-open="${i}"`, t?.name || a.name, t?.say || a.line, i, false, span); }, {}));
+  halts.push(drawWall(wall, rows.map(([i]) => i), (i, span, idx) => { const t = by[i], a = v.names[i]; return shot(v, t ? `data-term="${t.id}"` : `data-open="${i}"`, t?.name || a.name, t?.say || a.line, i, false, span, idx); }, {}));
 }
 
-/** 按领域自身维度筛选词条：单选轴互斥，多选轴同维取并集、跨维取交集。 */
+/** 按领域自身维度筛选词条：首轴单行素字直达，其余维度收入可折叠抽屉，消除胶囊海。 */
 function dims(box, v, d, m, halts) {
   const pool = d.terms.filter(live), axes = Object.entries(d.axes || {});
   const picked = new Map();
@@ -129,13 +176,36 @@ function dims(box, v, d, m, halts) {
     }
     return true;
   });
-  const rows = hit(""), groups = axes.map(([k, ax]) => {
+  const rows = hit("");
+  const built = axes.map(([k, ax]) => {
     const vals = ax.values?.length ? ax.values : [...new Set(pool.flatMap((t) => asList(t.dimValues?.[k])))];
     const base = hit(k), sel = picked.get(k) || [];
     const chips = vals.map((val) => [val, base.filter((t) => asList(t.dimValues?.[k]).includes(val)).length, sel.includes(val)]).filter(([, n, on]) => n || on);
-    return chips.length ? `<div role="group" aria-label="${esc(ax.name)}" title="${esc(ax.ask || "")}"><span aria-hidden="true">${esc(ax.name)}</span>${chips.map(([val, n, on]) => `<button type="button" data-pickdim="${esc(k)}:${esc(val)}" aria-pressed="${on}" title="${esc(ax.ask || "")}">${esc(val)} <small>${n}</small></button>`).join("")}</div>` : "";
-  }).filter(Boolean).join("");
-  box.innerHTML = `<div class="lk-feel">${groups}<p role="status">共 ${rows.length} 个词${picked.size ? `<button type="button" class="lk-link" data-nodim>清空</button>` : ""}</p></div><div class="at-hits"></div>`;
+    return chips.length ? { k, ax, chips } : null;
+  }).filter(Boolean);
+  const first = built[0], rest = built.slice(1);
+  const restSelected = rest.reduce((acc, g) => acc + (picked.get(g.k)?.length || 0), 0);
+  const drawerOpen = Boolean(m.atlasDimDrawer || restSelected > 0);
+  const drawerHtml = rest.map((g) => `<div class="lk-feel-row" role="group" aria-label="${esc(g.ax.name)}" title="${esc(g.ax.ask || "")}"><span class="lk-feel-label" aria-hidden="true">${esc(g.ax.name)}</span><div class="lk-feel-opts">${g.chips.map(([val, n, on]) => `<button type="button" class="lk-plain-opt" data-pickdim="${esc(g.k)}:${esc(val)}" aria-pressed="${on}" title="${esc(g.ax.ask || "")}">${esc(val)} <small class="tnum">${n}</small></button>`).join("")}</div></div>`).join("");
+  box.innerHTML = `<div class="lk-feel lk-feel-slim">
+    ${first ? `<div class="lk-micro-filter">
+      <div class="lk-filter-links" role="group" aria-label="${esc(first.ax.name)}">
+        <button type="button" class="lk-filter-link${!picked.size ? " is-active" : ""}" data-nodim aria-pressed="${!picked.size}">全部${esc(first.ax.name)}</button>
+        ${first.chips.map(([val, n, on]) => `<button type="button" class="lk-filter-link" data-pickdim="${esc(first.k)}:${esc(val)}" aria-pressed="${on}" title="${esc(first.ax.ask || "")}">${esc(val)} <small class="tnum">${n}</small></button>`).join("")}
+      </div>
+      ${drawerHtml ? `<div class="lk-micro-tools"><button type="button" class="lk-drawer-btn" data-dim-drawer aria-expanded="${drawerOpen}">更多维度${restSelected ? ` (${restSelected})` : ""}</button></div>` : ""}
+    </div>` : ""}
+    ${drawerHtml ? `<div class="lk-feel-drawer"${drawerOpen ? "" : " hidden"}>${drawerHtml}</div>` : ""}
+    <p class="lk-feel-meta" role="status"><span>共 ${rows.length} 个词条</span>${picked.size ? `<button type="button" class="lk-link" data-nodim>清空</button>` : ""}</p>
+  </div><div class="at-hits"></div>`;
+  box.querySelector("[data-dim-drawer]")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const dr = box.querySelector(".lk-feel-drawer");
+    if (!dr) return;
+    dr.hidden = !dr.hidden;
+    m.atlasDimDrawer = !dr.hidden;
+    e.currentTarget.setAttribute("aria-expanded", String(!dr.hidden));
+  });
   const host = box.querySelector(".at-hits");
   if (!rows.length) { host.innerHTML = `<div class="lk-none"><p>这几个条件加起来没有词条，去掉一项试试。</p><button type="button" class="btn" data-nodim>清空</button></div>`; return; }
   halts.push(drawTerms(host, v, rows));
@@ -144,14 +214,14 @@ function dims(box, v, d, m, halts) {
 function terms(box, v, d, m, halts) {
   const at = m.s, g = d.group[at[0]], inSub = (t, s) => t.sub === s || t.also?.includes(s), count = (s) => d.terms.filter((t) => live(t) && inSub(t, s)).length;
   if (!g) {
-    box.innerHTML = `<div class="lk-dir at-dir">${d.groups.map((x) => `<section><h2><button type="button" data-sub="${x.id}">${esc(x.name)}</button></h2>${d.subs.filter((s) => s.id[0] === x.id).map((s) => `<button type="button" data-sub="${s.id}"><span>${esc(s.name)}</span><small>${count(s.id)}</small></button>`).join("")}</section>`).join("")}</div>`;
+    box.innerHTML = `<div class="lk-dir at-dir">${d.groups.map((x) => `<section class="lk-dir-card"><h2><button type="button" data-sub="${x.id}">${esc(cleanLabel(x.name))}</button></h2>${d.subs.filter((s) => s.id[0] === x.id).map((s) => `<button type="button" data-sub="${s.id}"><span>${esc(cleanLabel(s.name))}</span><small class="tnum">${count(s.id)}</small></button>`).join("")}</section>`).join("")}</div>`;
     return;
   }
   const subs = d.subs.filter((s) => s.id[0] === g.id), show = d.sub[at] ? [d.sub[at]] : subs;
-  box.innerHTML = `<button type="button" class="lk-back" data-sub="">← 全部大类</button><h2 class="at-title">${esc(g.name)}</h2>
-    ${subs.length > 1 ? `<div class="lk-tabs" role="group" aria-label="小类"><button type="button" data-sub="${g.id}" aria-pressed="${at === g.id}">全部</button>${subs.map((s) => `<button type="button" data-sub="${s.id}" aria-pressed="${at === s.id}">${esc(s.name)} <small>${count(s.id)}</small></button>`).join("")}</div>` : ""}`;
+  box.innerHTML = `<button type="button" class="lk-back" data-sub="">← 全部大类</button><h2 class="at-title">${esc(cleanLabel(g.name))}</h2>
+    ${subs.length > 1 ? `<div class="lk-tabs" role="group" aria-label="小类"><button type="button" data-sub="${g.id}" aria-pressed="${at === g.id}">全部</button>${subs.map((s) => `<button type="button" data-sub="${s.id}" aria-pressed="${at === s.id}">${esc(cleanLabel(s.name))} <small class="tnum">${count(s.id)}</small></button>`).join("")}</div>` : ""}`;
   for (const s of show) {
-    if (show.length > 1) box.insertAdjacentHTML("beforeend", `<h3 class="lk-sideh">${esc(s.name)}</h3>`);
+    if (show.length > 1) box.insertAdjacentHTML("beforeend", `<h3 class="lk-sideh">${esc(cleanLabel(s.name))}</h3>`);
     const wall = document.createElement("div");
     wall.className = "at-group"; box.append(wall);
     halts.push(drawTerms(wall, v, d.terms.filter((t) => inSub(t, s.id))));

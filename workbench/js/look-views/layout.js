@@ -5,7 +5,7 @@ const CIRCLED = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨"];
 
 export const ready = (_item, profile) => Boolean(profile?.layoutCompare?.content && Array.isArray(profile.layoutCompare.modes) && profile.layoutCompare.modes.length >= 2);
 
-export function mount(host, { profile }) {
+export function mount(host, { item, profile }) {
   const cfg = profile.layoutCompare;
   const c = cfg.content || {};
   const modes = cfg.modes || [];
@@ -13,6 +13,7 @@ export function mount(host, { profile }) {
   let showGrid = false;
   let showOrder = false;
   let useLong = false;
+  const heroImg = item?.imageUrl || item?.posterUrl || profile?.cases?.find((x) => x.imageUrl || x.posterUrl)?.posterUrl || "";
 
   const curMode = () => modes.find((m) => m.id === modeId) || modes[0];
   const titleText = () => (useLong && c.longTitle ? c.longTitle : c.title || "");
@@ -30,7 +31,7 @@ export function mount(host, { profile }) {
     return `
       <div class="lk2-ly-order" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="${path}" fill="none" vector-effect="non-scaling-stroke"/>
+          <path d="${path}" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
         </svg>
         ${nodes}
       </div>`;
@@ -49,6 +50,11 @@ export function mount(host, { profile }) {
 
   const renderCard = (m) => {
     const items = Array.isArray(c.items) ? c.items : [];
+    const picHtml = heroImg
+      ? `<div class="lk2-ly-picbox is-media"><img class="lk2-ly-picimg" src="${esc(heroImg)}" alt="${esc(c.imageNote || item?.title || "真实版式样例")}" loading="lazy">${c.imageNote ? `<span class="lk2-ly-piccap">${esc(c.imageNote)}</span>` : ""}</div>`
+      : c.imageNote
+        ? `<div class="lk2-ly-picbox"><span>${esc(c.imageNote)}</span></div>`
+        : "";
     return `
       <div class="lk2-ly-canvas is-${esc(m.id)}${showGrid ? " has-grid" : ""}" data-ly-canvas data-mode="${esc(m.id)}">
         ${showGrid ? `<div class="lk2-ly-gridlines" aria-hidden="true">${Array.from({ length: 12 }, () => `<i></i>`).join("")}</div>` : ""}
@@ -60,7 +66,7 @@ export function mount(host, { profile }) {
           </header>
           <div class="lk2-ly-aside">
             ${c.stat ? `<div class="lk2-ly-stat"><strong>${esc(c.stat)}</strong>${c.statLabel ? `<span>${esc(c.statLabel)}</span>` : ""}</div>` : ""}
-            ${c.imageNote ? `<div class="lk2-ly-picbox"><span>${esc(c.imageNote)}</span></div>` : ""}
+            ${picHtml}
           </div>
           ${items.length ? `<dl class="lk2-ly-items">${items.map((it) => `<div><dt>${esc(it.label)}</dt><dd>${esc(it.value)}</dd></div>`).join("")}</dl>` : ""}
         </div>

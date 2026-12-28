@@ -68,11 +68,13 @@ export function mount(host, { item, profile, onZoom, base, hasViewLack = false }
       host.innerHTML = `
         <div class="lk2-gr">
           ${lackHtml}
-          <div class="lk2-stage-frame">
-            <button type="button" class="lk2-img-zoom-btn" data-gr-zoom="${esc(url)}" data-gr-alt="${esc(alt)}" aria-label="放大看 ${esc(alt)}">
-              <img src="${esc(url)}" alt="${esc(alt)}">
-            </button>
-            <div class="lk2-stage-badges"><span class="lk2-badge lk2-badge-muted">仅结果图</span></div>
+          <div class="lk2-bezel">
+            <div class="lk2-stage-frame">
+              <button type="button" class="lk2-img-zoom-btn" data-gr-zoom="${esc(url)}" data-gr-alt="${esc(alt)}" aria-label="放大看 ${esc(alt)}">
+                <img src="${esc(url)}" alt="${esc(alt)}">
+              </button>
+              <div class="lk2-stage-badges"><span class="lk2-badge lk2-badge-muted">仅结果图</span></div>
+            </div>
           </div>
           ${notesHtml()}
         </div>`;
@@ -94,44 +96,46 @@ export function mount(host, { item, profile, onZoom, base, hasViewLack = false }
 
     host.innerHTML = `
       <div class="lk2-gr">
-        ${
-          drag
-            ? `<div class="lk2-slider-stage is-hero" style="--split:${split}%">
-                <img class="lk2-slider-base" src="${esc(item.afterUrl)}" alt="${esc(item.afterLabel || "调色后")}">
-                <div class="lk2-slider-top"><img src="${esc(item.beforeUrl)}" alt="${esc(item.beforeLabel || "调色前")}"></div>
-                <div class="lk2-slider-divider" aria-hidden="true"><span>↔</span></div>
-                <div class="lk2-slider-tag is-left">${esc(item.beforeLabel || "调色前")}</div>
-                <div class="lk2-slider-tag is-right">${esc(item.afterLabel || "调色后")}</div>
-                <input type="range" class="lk2-slider-input" min="0" max="100" value="${split}" aria-label="拖动分界线，对比处理前后">
-              </div>`
-            : `<div class="lk2-cmp-grid${side ? "" : " is-one"}">
-                ${panels
-                  .map(
-                    ([, u, n]) => `
-                  <figure class="lk2-cmp-pane">
-                    <div class="lk2-cmp-media">
-                      <button type="button" class="lk2-img-zoom-btn" data-gr-zoom="${esc(u)}" data-gr-alt="${esc(n)}">
-                        <img src="${esc(u)}" alt="${esc(n)}">
-                      </button>
-                      <span class="lk2-cmp-tag">${esc(n)}</span>
-                    </div>
-                  </figure>`
-                  )
-                  .join("")}
-              </div>`
-        }
-        <div class="lk2-stage-controls">
-          <div class="lk2-seg-group" role="group" aria-label="怎么比">
-            ${[
-              ["drag", "拖着比"],
-              ["side", "并排"],
-              ["before", "只看原来"],
-              ["after", "只看结果"],
-            ]
-              .map(([k, n]) => `<button type="button" class="lk2-seg-btn" data-pair="${k}" aria-pressed="${k === mode}">${n}</button>`)
-              .join("")}
+        <div class="lk2-bezel">
+          ${
+            drag
+              ? `<div class="lk2-slider-stage is-hero" style="--split:${split}%">
+                  <img class="lk2-slider-base" src="${esc(item.afterUrl)}" alt="${esc(item.afterLabel || "调色后")}">
+                  <div class="lk2-slider-top"><img src="${esc(item.beforeUrl)}" alt="${esc(item.beforeLabel || "调色前")}"></div>
+                  <div class="lk2-slider-divider" aria-hidden="true"><span>↔</span></div>
+                  <div class="lk2-slider-tag is-left">${esc(item.beforeLabel || "调色前")}</div>
+                  <div class="lk2-slider-tag is-right">${esc(item.afterLabel || "调色后")}</div>
+                  <input type="range" class="lk2-slider-input" min="0" max="100" value="${split}" aria-label="拖动分界线，对比处理前后">
+                </div>`
+              : `<div class="lk2-cmp-grid${side ? "" : " is-one"}">
+                  ${panels
+                    .map(
+                      ([, u, n]) => `
+                    <figure class="lk2-cmp-pane">
+                      <div class="lk2-cmp-media">
+                        <button type="button" class="lk2-img-zoom-btn" data-gr-zoom="${esc(u)}" data-gr-alt="${esc(n)}">
+                          <img src="${esc(u)}" alt="${esc(n)}">
+                        </button>
+                        <span class="lk2-cmp-tag">${esc(n)}</span>
+                      </div>
+                    </figure>`
+                    )
+                    .join("")}
+                </div>`
+          }
+          <div class="lk2-stage-controls">
+            <div class="lk2-seg-group" role="group" aria-label="怎么比">
+              ${[
+                ["drag", "拖着比"],
+                ["side", "并排"],
+                ["before", "只看原来"],
+                ["after", "只看结果"],
+              ]
+                .map(([k, n]) => `<button type="button" class="lk2-seg-btn" data-pair="${k}" aria-pressed="${k === mode}">${n}</button>`)
+                .join("")}
+            </div>
+            <span class="lk2-meta-text tnum" data-gr-readout>${drag ? `对比中轴 ${split}% · 左右拖拽核对` : "同一张底图，只有处理不同"}</span>
           </div>
-          <span class="lk2-meta-text">同一张底图，只有处理不同</span>
         </div>
         ${notesHtml()}
       </div>`;
@@ -140,6 +144,8 @@ export function mount(host, { item, profile, onZoom, base, hasViewLack = false }
     slider?.addEventListener("input", () => {
       split = Number(slider.value);
       host.querySelector(".lk2-slider-stage")?.style.setProperty("--split", `${split}%`);
+      const rd = host.querySelector("[data-gr-readout]");
+      if (rd) rd.textContent = `对比中轴 ${split}% · 左右拖拽核对`;
     });
     host.querySelectorAll("[data-pair]").forEach((b) =>
       b.addEventListener("click", () => {

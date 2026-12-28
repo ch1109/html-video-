@@ -30,19 +30,26 @@ export async function drawFront(host, v, tab) {
   if (tab === "heat") hot(host, v, d);
   else if (tab === "picks") host.innerHTML = picks(v, d);
   else {
-    const row = (t) => `<li><button type="button" class="fr-topic" data-front="${t.id}">${strip(v, t)}<span><b>${esc(t.title)}</b><span>${esc(t.question || t.lead || "")}</span><small>${[`${t.count} 件作品`, t.creators && `${t.creators} 位作者`, t.gain].filter(Boolean).map(esc).join("，")}</small>${t.lack?.length && t.count ? `<small>还差：${t.lack.map(esc).join("；")}</small>` : ""}</span></button></li>`;
+    const row = (t) => `<li><button type="button" class="fr-topic" data-front="${t.id}">${strip(v, t)}<span class="fr-topic-body"><b>${esc(t.title)}</b><span class="fr-topic-q">${esc(t.question || t.lead || "")}</span><small class="tnum">${[`${t.count} 件作品`, t.creators && `${t.creators} 位作者`, t.gain].filter(Boolean).map(esc).join(" · ")}</small>${t.lack?.length && t.count ? `<small class="fr-topic-lack">待补：${t.lack.map(esc).join("；")}</small>` : ""}</span></button></li>`;
     const soon = (t) => `<li><button type="button" data-front="${t.id}"><b>${esc(t.title)}</b><span>${esc(t.gain || "")}</span></button></li>`;
     const open = d.items.filter((t) => !t.mine && t.count), empty = d.items.filter((t) => !t.mine && !t.count);
     const mine = d.items.filter((t) => t.mine);
-    host.innerHTML = `<ul class="fr-topics">${open.map(row).join("")}</ul>${empty.length ? `<section class="lk-band fr-soon"><h2>题目定好了，作品还在找</h2><ul>${empty.map(soon).join("")}</ul></section>` : ""}<section class="fr-own"><header><h2>我自己研究的</h2><button type="button" class="btn" data-fr="new">新建研究</button></header>
+    host.innerHTML = `<ul class="fr-topics">${open.map(row).join("")}</ul>${empty.length ? `<section class="lk-band fr-soon"><h2>题目定好了，作品还在找</h2><ul>${empty.map(soon).join("")}</ul></section>` : ""}<section class="fr-own"><header><h2>我自己研究的</h2><button type="button" class="btn btn-sm" data-fr="new">新建研究</button></header>
       ${mine.length ? `<ul class="fr-topics">${mine.map(row).join("")}</ul>` : `<p class="lk-fine">看到一批想弄明白的作品，把链接贴进来，AI 会按同样的办法帮你比出哪些值得借。</p>`}</section>`;
   }
   host.onclick = (e) => { if (e.target.closest("[data-fr=new]")) createDialog(v); const f = e.target.closest("[data-front]"); if (f) { v.memory.focus = ""; v.env.go({ front: f.dataset.front }); } };
   return hoverPlay(host);
 }
 
-/** 专题的配图。没有合适的就不留空框。 */
-const strip = (v, t) => { const p = t.likes.map((x) => v.names[x] && coverOf(v.data, v.names[x])).filter((c) => c?.poster); return p.length ? `<span class="fr-strip" aria-hidden="true">${p.map((c) => `<img src="${c.poster}" alt="" loading="lazy" decoding="async">`).join("")}</span>` : ""; };
+/** 专题的配图：有近似样例时拼图呈现，缺图时渲染统一排印封面（放领域/收获关键词与期号，不重印主标题）。 */
+const strip = (v, t) => {
+  const p = t.likes.map((x) => v.names[x] && coverOf(v.data, v.names[x])).filter((c) => c?.poster);
+  if (p.length) return `<span class="fr-strip" aria-hidden="true">${p.map((c) => `<img src="${c.pair ? (c.pair[1] || c.pair[0]) : c.poster}" alt="" loading="lazy" decoding="async">`).join("")}</span>`;
+  const kicker = t.asOf ? `前沿专题 · ${t.asOf}` : "前沿专题";
+  const focus = t.gain || (t.creators ? `${t.creators} 位作者实战对照` : "实战方法与视觉观察");
+  const meta = t.count ? `${t.count} 件作品${t.trends ? ` · ${t.trends} 条趋势` : ""}` : "选题筹备中";
+  return `<span class="fr-strip fr-strip-typo" aria-hidden="true"><span class="fr-typo-kicker tnum">${esc(kicker)}</span><strong class="fr-typo-title">${esc(focus)}</strong><span class="fr-typo-meta tnum">${esc(meta)}</span></span>`;
+};
 
 function heatTable(host, v, d, id, kind = "") {
   const one = d.ranked.length === 1, basis = [...new Set(d.ranked.map((r) => r.basis))], same = basis.length === 1 && !one, flat = d.ranked.every((r) => !r.growth);
@@ -77,7 +84,7 @@ function hot(host, v, d) {
 const picks = (v, d) => (d.items.length ? `<p class="lk-fine">按五项各 0 到 2 分评，满 8 分、没有一项是 0 才放进来。只评看过画面的；热度不算分。都是 AI 初评，还没有经人确认。</p>
   <ul class="fr-works">${d.items.map((w) => `<li>${pic(v, w.like)}<div><h2>${esc(w.title)}</h2><p class="fr-by">${esc(w.author)}，${w.total} 分（满分 10）</p><p>${esc(w.take)}</p>
     <details><summary>五项怎么评的</summary><dl class="fr-score">${Object.entries(d.scoreNames).map(([k, n]) => `<div><dt>${n} ${w.review.scores[k]}</dt><dd>${esc(w.review.why[k])}</dd></div>`).join("")}</dl></details>
-    <div class="lk-acts">${go(w.links[0].url, "看原作")}<button type="button" class="lk-link" data-front="${w.topic}">看所在专题</button></div></div></li>`).join("")}</ul>` : `<p class="lk-none">还没有作品达到精选标准。</p>`);
+    <div class="lk-acts">${go(w.links[0].url, "看原作")}<button type="button" class="lk-link" data-front="${w.topic}">看所在专题</button></div></div></li>`).join("")}</ul>` : `<div class="lk-none fr-picks-empty"><h3>还没有作品达到精选标准</h3><p>精选仅收录看过完整成片、五项维度均无短板且总分满 8/10 的真实参考作品。</p><div class="lk-acts"><button type="button" class="btn btn-sm" data-l="">浏览前沿专题</button><button type="button" class="btn btn-ghost btn-sm" data-l="works">查看全部作品</button></div></div>`);
 
 // ---------------------------------------------------------------- 专题页
 
@@ -97,21 +104,50 @@ export async function frontView(v, id) {
       ${w.clips?.length ? `<ul class="fr-clips">${w.clips.map((c) => `<li><b>${mmss(c.from)}</b> ${esc(c.title)}：${esc(c.see)}</li>`).join("")}</ul>` : ""}
       <div class="lk-acts">${w.work && w.watch ? `<button type="button" class="btn btn-sm" data-work="${w.work}">${w.clips?.length ? "看这几段" : "在这里看"}</button>` : ""}${w.links.map((x) => go(x.url, x.platform)).join("")}<button type="button" class="lk-link" data-keep="${w.id}">存进研究室</button></div></div></li>`;
   const yours = [...(d.answers.yours || [])].sort((x, y) => Boolean(y.demo) - Boolean(x.demo)), borrow = d.answers.borrow || [], drawn = (r) => r.refs.some((i) => v.names[i]);
-  const sec = (k, html) => (d.answers[k]?.length ? `<section class="fr-sec"><h2>${d.asks[k]}</h2>${html}</section>` : "");
+  const toc = [];
+  const sec = (k, html) => {
+    if (!d.answers[k]?.length) return "";
+    const sid = `fr-sec-${k}`, title = d.asks[k];
+    toc.push([sid, title]);
+    return `<section class="fr-sec" id="${sid}"><h2>${esc(title)}</h2>${html}</section>`;
+  };
+  const borrowHtml = sec("borrow", `${borrow.some(drawn) ? `<ul class="fr-borrow">${borrow.filter(drawn).map((r) => `<li>${refs({ refs: r.refs.slice(0, 1) })}<div><p>${esc(r.text)}</p><small>看：${from(r.works)}</small></div></li>`).join("")}</ul>` : ""}${borrow.some((r) => !drawn(r)) ? `<ul class="fr-lines">${borrow.filter((r) => !drawn(r)).map(line).join("")}</ul>` : ""}`);
+  const yoursHtml = sec("yours", `<ul class="fr-yours">${yours.map((r, n) => `<li${r.demo ? ` class="has-demo"` : ""}>${r.demo ? `<figure class="fr-demo-bezel"><video src="/files/library/front/media/${esc(r.demo)}.mp4" poster="/files/library/front/media/${esc(r.demo)}.jpg" controls muted loop playsinline preload="none" aria-label="示意：${esc(r.text)}"></video><figcaption>照这段要求自己做的示意，没用原作的画面</figcaption></figure>` : ""}<p>${esc(r.text)}</p><div class="lk-acts">${r.ask ? `<button type="button" class="btn btn-sm" data-ask="${n}">复制给 AI</button><details><summary>看要求全文</summary><pre>${esc(r.ask)}</pre></details>` : ""}</div></li>`).join("")}</ul>`);
+  const waysHtml = sec("ways", `<ul class="fr-lines">${(d.answers.ways || []).map(line).join("")}</ul>`);
+  if (d.claims.length) toc.push(["fr-sec-claims", "这批作品有什么共同点"]);
+  const spreadHtml = sec("spread", `<ul class="fr-lines">${(d.answers.spread || []).map(line).join("")}</ul>`);
+  if (d.works.length || d.mine) toc.push(["fr-sec-works", "作品"]);
+  if (d.works.length) toc.push(["fr-sec-heat", "热度"]);
   const todo = d.mine && d.steps.some((s) => s.total !== null && s.done < s.total || s.stuck);
-  body.innerHTML = `<article class="fr"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>${esc(d.title)}</h1></header>
-    <p class="fr-lead">${esc(d.lead || d.range || "")}</p><p class="lk-fine">${d.works.length ? `${d.works.length} 件作品，` : "还没有作品，"}${d.accessName}，截至 ${d.asOf}。${shown.filter((w) => w.seen === "page").length ? `其中 ${shown.filter((w) => w.seen === "page").length} 件看过画面，其余只读了文字。` : shown.length ? "都只读了文字，没有看到成片。" : ""}</p>
-    ${d.lack?.length ? `<div class="fr-lack"><section><h2>还差什么</h2><ul>${d.lack.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>${d.look?.length ? `<section><h2>会看这几点</h2><ul>${d.look.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}${d.accept ? `<section><h2>收什么，不收什么</h2><p>收：${esc(d.accept)}。</p><p>不收：${esc(d.reject || "")}。</p></section>` : ""}</div>` : ""}
-    ${todo ? `<div class="rs-call"><p><b>${d.works.length ? "还没分析完。" : "先贴几个链接。"}</b>${d.works.length ? `在 Claude Code 或 Codex 里说「${SAY}」，就会接着做。` : ""}</p>${d.works.length ? `<div><button type="button" class="btn btn-sm" data-a="say">复制这句话</button></div>` : ""}</div>` : ""}
-    ${sec("borrow", `${borrow.some(drawn) ? `<ul class="fr-borrow">${borrow.filter(drawn).map((r) => `<li>${refs({ refs: r.refs.slice(0, 1) })}<div><p>${esc(r.text)}</p><small>看：${from(r.works)}</small></div></li>`).join("")}</ul>` : ""}${borrow.some((r) => !drawn(r)) ? `<ul class="fr-lines">${borrow.filter((r) => !drawn(r)).map(line).join("")}</ul>` : ""}`)}
-    ${sec("yours", `<ul class="fr-yours">${yours.map((r, n) => `<li${r.demo ? ` class="has-demo"` : ""}>${r.demo ? `<figure><video src="/files/library/front/media/${esc(r.demo)}.mp4" poster="/files/library/front/media/${esc(r.demo)}.jpg" controls muted loop playsinline preload="none" aria-label="示意：${esc(r.text)}"></video><figcaption>照这段要求自己做的示意，没用原作的画面</figcaption></figure>` : ""}<p>${esc(r.text)}</p><div class="lk-acts">${r.ask ? `<button type="button" class="btn" data-ask="${n}">复制给 AI</button><details><summary>看要求全文</summary><pre>${esc(r.ask)}</pre></details>` : ""}</div></li>`).join("")}</ul>`)}
-    ${sec("ways", `<ul class="fr-lines">${(d.answers.ways || []).map(line).join("")}</ul>`)}
-    ${d.claims.length ? `<section class="fr-sec"><h2>这批作品有什么共同点</h2><ul class="fr-claims">${d.claims.map(claim).join("")}</ul></section>` : ""}
-    ${sec("spread", `<ul class="fr-lines">${(d.answers.spread || []).map(line).join("")}</ul>`)}
-    <section class="fr-sec"${d.works.length || d.mine ? "" : " hidden"}><h2>作品</h2>${shown.length ? `<ul class="fr-works">${shown.map(work).join("")}</ul>` : ""}${rest.length ? (shown.length ? `<details class="fr-more"><summary>没有选进来的 ${rest.length} 件</summary><ul class="fr-works">${rest.map(work).join("")}</ul></details>` : `<ul class="fr-works">${rest.map(work).join("")}</ul>`) : ""}
-      ${d.mine ? `<form class="fr-paste lk-form"><label>再贴几个链接<textarea class="textarea" name="text" rows="4" placeholder="https://…&#10;一行一个。后面可以写：标题 | 作者 | 发布日期 | 原作链接"></textarea></label><p class="lk-msg" role="alert"></p><button class="btn">加进来</button></form>` : ""}</section>
-    ${d.works.length ? `<section class="fr-sec"><h2>热度</h2><div class="fr-heatbox"></div></section>` : ""}
-    <details class="fr-more"><summary>怎么收集的</summary><p class="lk-fine">${[d.range && `范围：${d.range}`, (d.from || d.to) && `时间：${d.from || "不限"} 到 ${d.to || "不限"}`].filter(Boolean).map(esc).join("。")}</p><ol class="fr-steps">${d.steps.map((s) => `<li><b>${s.name}</b><span>${s.total === null ? s.done : `${s.done} / ${s.total}`}</span><small>${esc(s.stuck)}</small></li>`).join("")}</ol></details></article>`;
+  const seenCount = shown.filter((w) => w.seen === "page").length;
+  const seenSummary = seenCount ? `其中 ${seenCount} 件看过画面，其余只读了文字。` : shown.length ? "都只读了文字，没有看到成片。" : "";
+  body.innerHTML = `<article class="fr">
+    <div class="lk-crumb fr-crumb"><button type="button" class="lk-back" data-a="back">← 返回前沿专题</button>${v.darkroomBtn ? v.darkroomBtn() : ""}</div>
+    <div class="fr-layout">
+      <div class="fr-main">
+        <header class="fr-header">
+          <span class="fr-kicker">前沿研究专栏</span>
+          <h1>${esc(d.title)}</h1>
+          <p class="fr-lead">${esc(d.lead || d.range || "")}</p>
+          <p class="lk-fine fr-meta-line">${d.works.length ? `${d.works.length} 件作品，` : "还没有作品，"}${d.accessName}，截至 ${d.asOf}。${seenSummary}</p>
+        </header>
+        ${todo ? `<div class="rs-call"><p><b>${d.works.length ? "还没分析完。" : "先贴几个链接。"}</b>${d.works.length ? `在 Claude Code 或 Codex 里说「${SAY}」，就会接着做。` : ""}</p>${d.works.length ? `<div><button type="button" class="btn btn-sm" data-a="say">复制这句话</button></div>` : ""}</div>` : ""}
+        ${borrowHtml}
+        ${yoursHtml}
+        ${waysHtml}
+        ${d.claims.length ? `<section class="fr-sec" id="fr-sec-claims"><h2>这批作品有什么共同点</h2><ul class="fr-claims">${d.claims.map(claim).join("")}</ul></section>` : ""}
+        ${spreadHtml}
+        <section class="fr-sec" id="fr-sec-works"${d.works.length || d.mine ? "" : " hidden"}><h2>作品</h2>${shown.length ? `<ul class="fr-works">${shown.map(work).join("")}</ul>` : ""}${rest.length ? (shown.length ? `<details class="fr-more"><summary>没有选进来的 ${rest.length} 件</summary><ul class="fr-works">${rest.map(work).join("")}</ul></details>` : `<ul class="fr-works">${rest.map(work).join("")}</ul>`) : ""}
+          ${d.mine ? `<form class="fr-paste lk-form"><label>再贴几个链接<textarea class="textarea" name="text" rows="4" placeholder="https://…&#10;一行一个。后面可以写：标题 | 作者 | 发布日期 | 原作链接"></textarea></label><p class="lk-msg" role="alert"></p><button class="btn">加进来</button></form>` : ""}</section>
+        ${d.works.length ? `<section class="fr-sec" id="fr-sec-heat"><h2>热度</h2><div class="fr-heatbox"></div></section>` : ""}
+        <div class="fr-appendix">
+          ${d.lack?.length ? `<details class="fr-more fr-lack-fold"><summary>研究补充与待补清单（${d.lack.length} 项）</summary><div class="fr-lack"><section><h3>还差什么</h3><ul>${d.lack.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>${d.look?.length ? `<section><h3>会看这几点</h3><ul>${d.look.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}${d.accept ? `<section><h3>收什么，不收什么</h3><p>收：${esc(d.accept)}。</p><p>不收：${esc(d.reject || "")}。</p></section>` : ""}</div></details>` : ""}
+          <details class="fr-more"><summary>怎么收集的</summary><p class="lk-fine">${[d.range && `范围：${d.range}`, (d.from || d.to) && `时间：${d.from || "不限"} 到 ${d.to || "不限"}`].filter(Boolean).map(esc).join("。")}</p><ol class="fr-steps">${d.steps.map((s) => `<li><b>${s.name}</b><span class="tnum">${s.total === null ? s.done : `${s.done} / ${s.total}`}</span><small>${esc(s.stuck)}</small></li>`).join("")}</ol></details>
+        </div>
+      </div>
+      ${toc.length ? `<aside class="fr-toc" aria-label="本篇目录"><div class="fr-toc-card"><span class="fr-toc-title">本篇目录</span><nav>${toc.map(([sid, title]) => `<button type="button" class="fr-toc-link" data-toc="${sid}">${esc(title)}</button>`).join("")}</nav><dl class="fr-toc-meta"><div><dt>收录作品</dt><dd class="tnum">${d.works.length} 件</dd></div><div><dt>更新截至</dt><dd class="tnum">${esc(d.asOf)}</dd></div></dl></div></aside>` : ""}
+    </div>
+  </article>`;
   if (d.works.length) heatTable(body.querySelector(".fr-heatbox"), v, d.heat, id);
   v.cleanups.push(hoverPlay(body));
   const again = () => frontView(v, id);
@@ -124,6 +160,7 @@ export async function frontView(v, id) {
   body.onclick = async (e) => {
     const j = e.target.closest("[data-jump]"), b = e.target.closest("button"), s = b?.dataset || {};
     if (j) { e.preventDefault(); const el = body.querySelector(`#fr-${j.dataset.jump}`), box = el.closest("details"); if (box) box.open = true; el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); }
+    if (s.toc) { const el = body.querySelector(`#${s.toc}`); el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
     if (s.a === "back") env.go({ d: "front" });
     if (s.a === "say") copy(ctx, SAY, "已复制，去对话里粘贴发送");
     if (s.work) env.go({ work: s.work });

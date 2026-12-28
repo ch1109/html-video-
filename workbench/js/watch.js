@@ -8,6 +8,7 @@ import { openBoard, openTaste, openFormats } from "./direction.js";
 import { voicePanel, evidencePanel, bindImpact } from "./creator.js";
 import { bindChapters } from "./chapters.js";
 import { api, escapeHtml } from "./api.js";
+import { uiIcon } from "./icons.js";
 import { chip, sayToAgent, userText } from "./ui.js";
 import { aspectName, blockerSentence, clock, deliveryText, durText, editNote, fbState, qcSentence, styleName, untestedSentence, ver, verNum } from "./words.js";
 
@@ -17,16 +18,30 @@ function isDraft(f) {
   return Boolean(f.draft);
 }
 
+/** 播放器主/辅按钮统一使用标准 Lucide play/pause 图标（保留原有纯文本语义与 E2E 选择器）。 */
+function playBtnHtml(playing, label) {
+  return `${uiIcon(playing ? "pause" : "play", { size: 14 })}<span>${escapeHtml(label)}</span>`;
+}
+
+function setPlayBtn(btn, playing, label) {
+  if (!btn) return;
+  const key = `${playing ? 1 : 0}:${label}`;
+  if (btn.dataset.playState === key) return;
+  btn.dataset.playState = key;
+  btn.innerHTML = playBtnHtml(playing, label);
+}
+
+/** 平台安全区参考叠加层（横屏 16:9 / 竖屏 9:16），统一非缩放 1.75px 描边与暗房校准语义色。 */
 function safeZoneSvg(w, h) {
-  if (w > h) {
-    return `<svg class="wz-safe" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="192" y="108" width="1536" height="864" fill="none" stroke="rgba(223,54,40,.7)" stroke-width="3"/>
-      <line x1="0" y1="910" x2="1920" y2="910" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="8 8"/></svg>`;
-  }
-  return `<svg class="wz-safe" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="76" y="156" width="928" height="1529" fill="none" stroke="rgba(200,168,107,.7)" stroke-width="3" stroke-dasharray="12 8"/>
-    <rect x="76" y="1460" width="928" height="230" fill="rgba(223,54,40,.12)" stroke="rgba(223,54,40,.8)" stroke-width="3"/>
-    <rect x="930" y="700" width="150" height="700" fill="rgba(223,54,40,.12)" stroke="rgba(223,54,40,.8)" stroke-width="3"/></svg>`;
+  const isWide = w > h;
+  const viewBox = isWide ? "0 0 1920 1080" : "0 0 1080 1920";
+  const body = isWide
+    ? `<rect x="192" y="108" width="1536" height="864" fill="none" stroke="rgba(224,90,71,.82)" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+      <line x1="0" y1="910" x2="1920" y2="910" stroke="rgba(236,234,228,.55)" stroke-width="1.75" stroke-dasharray="8 8" vector-effect="non-scaling-stroke"/>`
+    : `<rect x="76" y="156" width="928" height="1529" fill="none" stroke="rgba(226,168,87,.78)" stroke-width="1.75" stroke-dasharray="10 8" vector-effect="non-scaling-stroke"/>
+      <rect x="76" y="1460" width="928" height="230" fill="rgba(224,90,71,.14)" stroke="rgba(224,90,71,.85)" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+      <rect x="930" y="700" width="150" height="700" fill="rgba(224,90,71,.14)" stroke="rgba(224,90,71,.85)" stroke-width="1.75" vector-effect="non-scaling-stroke"/>`;
+  return `<svg class="wz-safe" viewBox="${viewBox}" preserveAspectRatio="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
 
 const SPOTS = 5; // 自动检查默认列出的位置数，其余展开看
@@ -187,30 +202,45 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       drawConfirm();
       return;
     }
+    const portrait = H > W;
+    const initDur = (curExp() === latest() && detail.qc?.frames ? detail.qc.frames / fps : 0)
+      || curExp()?.reviewFormat?.durationSec
+      || (curExp() === latest() ? task?.projectView?.durationSec : 0)
+      || 0;
     el.innerHTML = `
       <div class="page-watch">
-        <div class="wz-grid${sideHidden() ? " no-side" : ""}">
+        <div class="wz-grid${sideHidden() ? " no-side" : ""}${portrait ? " is-portrait" : ""}">
           <div class="wz-left">
-            <div class="wz-stage" style="--ar:${W} / ${H}">
-              <div class="wz-frame" style="aspect-ratio:${W} / ${H}">
-                <video id="wz-video" src="${escapeHtml(curExp().url)}" playsinline preload="metadata"></video>
-                <div class="wz-layer" id="wz-layer" title="暂停后点画面，在那个位置记一条意见"></div>
-                <div id="wz-safe-host"></div>
+            <div class="wz-monitor-shell">
+              <div class="wz-stage" style="--ar:${W} / ${H}">
+                <div class="wz-frame" style="aspect-ratio:${W} / ${H}">
+                  <video id="wz-video" src="${escapeHtml(curExp().url)}" playsinline preload="metadata"></video>
+                  <div class="wz-layer" id="wz-layer" title="暂停后点画面，在那个位置记一条意见"></div>
+                  <div id="wz-safe-host"></div>
+                </div>
+              </div>
+              <div class="wz-transport-dock">
+                <div id="wz-chapters"></div>
+                <div class="dk-scrub-rail" id="wz-scrub" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+                  <div class="dk-scrub-track">
+                    <div class="dk-scrub-fill" id="wz-scrub-fill"></div>
+                    <div class="dk-scrub-markers" id="wz-scrub-markers"></div>
+                    <div class="dk-scrub-head" id="wz-scrub-head"></div>
+                  </div>
+                </div>
+                <div class="wz-controls">
+                  <button class="btn btn-primary btn-sm" type="button" id="wz-play">${playBtnHtml(false, "播放")}</button>
+                  <span class="wz-time mono tnum" id="wz-time">${clock(0)} / ${clock(initDur)}</span>
+                  <div class="wz-under">
+                    ${proj.status === "approved" ? "<span>已验收 · 复制后可续改</span>"
+                      : '<span class="wz-under-tip">暂停点画面标位 · <button class="wz-link" type="button" id="wz-note-here">在这一刻记一条</button></span>'}
+                    <span class="key-hint">空格播放 · ← → 逐帧 · M 记意见</span>
+                    <button class="wz-link" type="button" id="wz-side" aria-expanded="${!sideHidden()}">${sideHidden() ? "展开右栏" : "收起右栏"}</button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div id="wz-chapters"></div>
-            <div class="wz-controls">
-              <button class="btn btn-primary btn-sm" type="button" id="wz-play">播放</button>
-              <input type="range" id="wz-scrub" min="0" max="1000" value="0" aria-label="播放进度">
-              <span class="wz-time" id="wz-time">0:00.0</span>
-            </div>
             <button type="button" id="wz-resume" class="btn btn-sm" hidden></button>
-            <div class="wz-under">
-              ${proj.status === "approved" ? "<span>已验收。要继续修改，请先在作品管理里复制一份。</span>"
-                : '<span>暂停后点画面标记位置，或 <button class="wz-link" type="button" id="wz-note-here">在这一刻记一条</button></span>'}
-              <span class="key-hint">空格播放 · ← → 逐帧</span>
-              <button class="wz-link" type="button" id="wz-side" aria-expanded="${!sideHidden()}">${sideHidden() ? "展开右栏" : "收起右栏"}</button>
-            </div>
             <details class="wz-tools">
               <summary>更多看片工具</summary>
               <div class="wz-tool-row">
@@ -312,7 +342,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   function noteHtml(f) {
     const [st, tone] = fbState(f);
     return `<div class="wz-fb">
-      <div class="wz-fb-top"><button class="wz-tc" type="button" data-locate="${escapeHtml(f.id)}">${f.exportVersion ? escapeHtml(ver(f.exportVersion)) + " · " : ""}${clock(f.timeSec)}</button>
+      <div class="wz-fb-top"><button class="wz-tc tnum" type="button" data-locate="${escapeHtml(f.id)}">${f.exportVersion ? escapeHtml(ver(f.exportVersion)) + " · " : ""}${clock(f.timeSec)}</button>
         ${chip(st, tone)}</div>
       ${f.line ? userText("「" + f.line + "」", "p", "wz-muted") : ""}
       ${f.author === "agent" ? '<span class="wz-src">Agent 自查发现</span>' : ""}${userText(f.comment, "p", "wz-fb-text")}${protection(f)}
@@ -330,7 +360,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     return `
       <h3 class="wz-h">我的意见 <small>${active.length ? `${active.length} 条` : "还没有"}</small></h3>
       <form class="wz-compose" id="wz-compose" hidden>
-        <p class="wz-where" id="wz-where"></p><span class="note-key-help wz-muted">⌘ / Ctrl + Enter 记下草稿</span>
+        <p class="wz-where tnum" id="wz-where"></p><span class="note-key-help wz-muted">⌘ / Ctrl + Enter 记下草稿</span>
         <label class="sr-only" for="wz-text">要怎么改</label>
         <div class="studio-actions"><select class="select" id="note-range" aria-label="意见范围"><option value="point">这一刻</option><option value="range">这一段</option><option value="all">全片</option></select><input class="input" type="number" min="0" step="any" id="note-end" aria-label="结束秒数" placeholder="结束秒数" hidden></div>
         <textarea id="wz-text" rows="3" aria-describedby="wz-where wz-err" placeholder="说一句要怎么改，例如：这里的数字太小，手机上看不清" required></textarea>
@@ -366,8 +396,8 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const spot = (j) => {
       const at = clock(Number(j.frame) / fps);
       return `<li>${j.listenFrom != null
-        ? `<button class="wz-tc" type="button" data-listen="${Number(j.listenFrom)}" data-until="${Number(j.listenTo)}" aria-label="听 ${at} 前后">▶ ${at}</button>`
-        : `<button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}" aria-label="看 ${at}">${at}</button>`}
+        ? `<button class="wz-tc tnum" type="button" data-listen="${Number(j.listenFrom)}" data-until="${Number(j.listenTo)}" aria-label="听 ${at} 前后">${uiIcon("play", { size: 14 })} ${at}</button>`
+        : `<button class="wz-tc tnum" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}" aria-label="看 ${at}">${at}</button>`}
         ${escapeHtml(j.label)}${editLink(j, j.kind)}</li>`;
     };
     let room = SPOTS; // 整片默认最多列这么多处，先列严重的
@@ -384,7 +414,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       const [q1, why] = qcSentence(it);
       const j = isEvents(it) ? null : it.jumps?.[0];
       return `<div class="wz-qc ${it.acked ? "is-ok" : ""}">
-        <b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
+        <b>${escapeHtml(q1)}${j ? ` <button class="wz-tc tnum" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
         ${it.acked ? `<p class="wz-muted">你标了「没问题」</p>` : `<p>${escapeHtml(why)}</p>${spots(it)}<div class="wz-qc-acts">
           <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
           <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button>${j ? editLink(j, it.name) : ""}</div>`}
@@ -456,6 +486,20 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     ctx.drawShell();
   }
 
+  function renderWatchMarkers() {
+    const host = el.querySelector("#wz-scrub-markers");
+    const v = el.querySelector("#wz-video");
+    if (!host) return;
+    const dur = (v && Number.isFinite(v.duration) && v.duration > 0) ? v.duration : 0;
+    if (!dur) { host.innerHTML = ""; return; }
+    const pins = fb().filter((f) => !f.exportVersion || f.exportVersion === curVer);
+    host.innerHTML = pins.map((f) => {
+      const pct = Math.max(0, Math.min(100, (Number(f.timeSec || 0) / dur) * 100));
+      const tone = f.status === "verified" ? "is-pass" : f.status === "fixed" ? "is-warn" : "is-accent";
+      return `<span class="dk-scrub-pin ${tone}" style="left:${pct.toFixed(2)}%" title="${escapeHtml(clock(f.timeSec))} · ${escapeHtml(f.comment || "")}"></span>`;
+    }).join("");
+  }
+
   function refreshSide() {
     ctx.drawShell();
     syncState();
@@ -465,6 +509,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     if (q) q.innerHTML = qcHtml();
     const d = el.querySelector("#wz-decide");
     if (d) d.innerHTML = decideHtml();
+    renderWatchMarkers();
     bindSide();
     restore();
   }
@@ -481,7 +526,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       let saved = 0;
       try { saved = Number(sessionStorage.getItem(key)); } catch { return; }
       if (!(saved >= 1 && saved < v.duration - 0.4) || v.currentTime > 0.15) return;
-      resume.textContent = '从 ' + clock(saved) + ' 继续';
+      setPlayBtn(resume, false, "从 " + clock(saved) + " 继续");
       resume.hidden = false;
       resume.onclick = () => {
         resume.hidden = true;
@@ -518,15 +563,24 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     });
     const play = el.querySelector("#wz-play");
     const scrub = el.querySelector("#wz-scrub");
+    const scrubFill = el.querySelector("#wz-scrub-fill");
+    const scrubHead = el.querySelector("#wz-scrub-head");
     const time = el.querySelector("#wz-time");
     const layer = el.querySelector("#wz-layer");
+    const setScrubRatio = (ratio) => {
+      const clamped = Math.max(0, Math.min(1, ratio || 0));
+      const pct = `${(clamped * 100).toFixed(3)}%`;
+      if (scrubFill) scrubFill.style.width = pct;
+      if (scrubHead) scrubHead.style.left = pct;
+      scrub?.setAttribute("aria-valuenow", String(Math.round(clamped * 1000)));
+    };
     const sync = () => {
       time.textContent = `${clock(v.currentTime)} / ${clock(v.duration || 0)}`;
-      if (v.duration) scrub.value = String((v.currentTime / v.duration) * 1000);
-      play.textContent = v.paused ? "播放" : "暂停";
+      if (v.duration) setScrubRatio(v.currentTime / v.duration);
+      setPlayBtn(play, !v.paused, v.paused ? "播放" : "暂停");
     };
     v.addEventListener("timeupdate", sync);
-    v.addEventListener("loadedmetadata", sync);
+    v.addEventListener("loadedmetadata", () => { sync(); renderWatchMarkers(); });
     v.addEventListener("play", () => { showPin(null); sync(); });
     v.addEventListener("seeked", () => {
       if (!v.isConnected) return;
@@ -535,7 +589,39 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     });
     v.addEventListener("pause", sync);
     play.addEventListener("click", () => (v.paused ? v.play().catch(() => {}) : v.pause()));
-    scrub.addEventListener("input", () => { if (v.duration) v.currentTime = (Number(scrub.value) / 1000) * v.duration; });
+    if (scrub) {
+      const seekAtClientX = (clientX) => {
+        if (!v.duration) return;
+        const r = scrub.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+        v.currentTime = ratio * v.duration;
+        setScrubRatio(ratio);
+      };
+      scrub.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        scrub.focus({ preventScroll: true });
+        if (e.isTrusted) scrub.setPointerCapture(e.pointerId);
+        seekAtClientX(e.clientX);
+        const onMove = (ev) => seekAtClientX(ev.clientX);
+        const onUp = () => {
+          scrub.removeEventListener("pointermove", onMove);
+          scrub.removeEventListener("pointerup", onUp);
+          scrub.removeEventListener("pointercancel", onUp);
+        };
+        scrub.addEventListener("pointermove", onMove);
+        scrub.addEventListener("pointerup", onUp);
+        scrub.addEventListener("pointercancel", onUp);
+      });
+      scrub.addEventListener("keydown", (e) => {
+        if (!v.duration) return;
+        const delta = e.shiftKey ? 5 : 1;
+        if (e.key === "ArrowLeft") { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - delta); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); v.currentTime = Math.min(v.duration, v.currentTime + delta); }
+        else if (e.key === "Home") { e.preventDefault(); v.currentTime = 0; }
+        else if (e.key === "End") { e.preventDefault(); v.currentTime = v.duration; }
+      });
+    }
+    if (v.readyState >= 1) renderWatchMarkers();
     layer.addEventListener("pointerdown", (e) => {
       // 不阻止的话，紧随其后的 mousedown 会把焦点从意见输入框挪回页面
       e.preventDefault();
@@ -968,10 +1054,10 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const b = root.querySelector(`#${prefix}-b`);
     const play = root.querySelector(`#${prefix}-play`);
     const videos = [a, b].filter(Boolean);
-    const initialLabel = play.textContent;
+    const initialLabel = play.textContent.trim();
     const pause = () => {
       videos.forEach((v) => v.pause());
-      play.textContent = initialLabel;
+      setPlayBtn(play, false, initialLabel);
     };
     const seek = (sec) => videos.forEach((v) => { v.currentTime = sec; });
     const align = () => {
@@ -985,7 +1071,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       pause();
       seek(sec);
       resume = true;
-      play.textContent = "从这里播放";
+      setPlayBtn(play, false, "从这里播放");
       b.closest(".cmp2").scrollIntoView({ block: "nearest" });
     }, prefix === "cf" ? reset : null, change);
     // 有申报区间时播到区间结束就停；用户从别处接着播则不拦
@@ -1017,12 +1103,12 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       if (!b.paused) {
         pause();
         resume = true;
-        play.textContent = "继续播放";
+        setPlayBtn(play, false, "继续播放");
         return;
       }
       until = change && !resume ? change.endSec : null;
       seek(resume ? b.currentTime : start);
-      play.textContent = "暂停";
+      setPlayBtn(play, true, "暂停");
       Promise.all(videos.map((v) => v.play())).catch((err) => {
         if (!b.isConnected || err.name === "AbortError") return;
         pause();
@@ -1051,7 +1137,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       </div>
       ${b.changes ? `<p class="wz-note">这一版改了：${userText(b.changes)}</p>` : ""}
       <div class="wz-tool-row">${listenHtml(a, b)}
-        <button class="btn btn-sm" type="button" id="cmp-play">两边一起播放</button>
+        <button class="btn btn-sm" type="button" id="cmp-play">${playBtnHtml(false, "两边一起播放")}</button>
         <button class="btn btn-sm" type="button" id="cmp-reset">回到 ${clock(video.currentTime)}</button></div>
       <div class="impact-host"></div>
       <div class="form-foot">
@@ -1101,7 +1187,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         ${change ? `<div class="cf-track" role="img" aria-label="改动在 ${clock(change.startSec)} 到 ${clock(change.endSec)}，你的意见在 ${clock(asked)}"><i></i><b></b></div>` : ""}
         <div class="wz-tool-row">
           ${listenHtml(from, to)}
-          <button class="btn btn-sm" type="button" id="cf-play">${from ? "两边一起播放" : "播放"}（${change ? "只播改动这一段" : "从改动前 1.5 秒"}）</button>
+          <button class="btn btn-sm" type="button" id="cf-play">${playBtnHtml(false, `${from ? "两边一起播放" : "播放"}（${change ? "只播改动这一段" : "从改动前 1.5 秒"}）`)}</button>
           <button class="btn btn-sm" type="button" id="cf-reset">回到改动处</button>
           ${change && Math.abs(asked - t) > 0.1 ? `<button class="btn btn-sm" type="button" id="cf-asked">看你提意见的 ${clock(asked)}</button>` : ""}
         </div>
@@ -1202,7 +1288,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}。请让 Agent 先处理。</div>` : ""}
         ${unacked.length ? `<div class="warn-note">还有 ${unacked.length} 项自动检查你没看：${unacked.map((it) => escapeHtml(qcSentence(it)[0])).join("；")}。勾选下面的框就算你看过了。</div>` : ""}
         ${voice ? `<div class="warn-note">现在是电脑合成的占位配音。可以先验收画面，配音换好后再出一版。</div>` : ""}
-        <label class="check-row"><input type="checkbox" id="ac-ok" ${blockers.length ? "disabled" : ""}> 我已从头到尾复核本版画面、内容和适用的声音，确认可以交付</label>
+        <label class="accept-check-row"><input type="checkbox" id="ac-ok" ${blockers.length ? "disabled" : ""}> 我已从头到尾复核本版画面、内容和适用的声音，确认可以交付</label>
         <p class="wz-muted" id="ac-why">${blockers.length ? "有问题没处理，暂时不能验收。" : "勾选上面这一项后才能验收。"}</p>
         <details><summary>写一句备注（可不填）</summary><input class="input" id="ac-note" maxlength="200" placeholder="例如：画面可以，配音之后换"></details>
         <p class="form-err" id="ac-err" role="alert" hidden></p>

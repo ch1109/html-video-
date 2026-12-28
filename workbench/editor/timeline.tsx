@@ -11,7 +11,6 @@ import {
   Unlock,
   Volume2,
   VolumeX,
-  Maximize,
   Scissors,
   Copy,
   ClipboardPaste,
@@ -21,17 +20,20 @@ import {
   Link2,
   Minus,
   Plus,
-  Scan,
+  ChevronsLeftRight,
+  UnfoldVertical,
   ArrowUp,
   ArrowDown,
   PanelBottomClose,
   PanelBottomOpen,
+  Layers,
 } from "lucide-react";
 import {
   clamp,
   file,
   type Clip,
   type Timeline,
+  type Track,
   type Change,
 } from "./composition";
 import {
@@ -43,7 +45,24 @@ import {
   type Asset,
   type Op,
 } from "./api";
-const label = 144;
+// 与 editor.css 中 .tracklabel 宽度与起始安全偏移保持严格一致，确保播放头竖线与标尺零偏差对齐
+const label = 166;
+const gutter = 10;
+// 纯音频轨道集合：仅显示静音与锁定，绝不出现视觉眼睛图标
+const AUDIO_TRACKS = new Set(["voice", "music", "sfx"]);
+// 空工程默认展示的核心引导轨道，其余空白轨自动折叠释放检视器空间
+const STARTER_TRACKS = new Set(["video", "voice", "caption"]);
+// 专业剪辑台等宽轨道代号（对齐 proto_03 暗房轨道头风格）
+const TRACK_CODES: Record<string, string> = {
+  video: "V1",
+  overlay: "V2",
+  motion: "FX",
+  title: "T1",
+  caption: "T2",
+  voice: "A1",
+  music: "A2",
+  sfx: "A3",
+};
 export const Art = memo(function Art({
   src,
   wave = false,
@@ -73,12 +92,13 @@ export const Art = memo(function Art({
         const time = (i: number) => (offset + ((duration || n) * i) / w) / n;
         if (wave) {
           const a = data.peaks;
-          ctx.fillStyle = "#76e3cc";
+          // 温润松烟绿音频波形，摒弃刺眼荧光薄荷青
+          ctx.fillStyle = "#6FB897";
           for (let x = 0; x < w; x += 3) {
             const start = Math.floor(time(x) * a.length),
               end = Math.ceil(time(x + 3) * a.length);
-            const level = (Math.max(...a.slice(start, end), 1) * h) / 105;
-            ctx.fillRect(x, (h - level) / 2, 2, level);
+            const level = (Math.max(...a.slice(start, end), 1) * h) / 108;
+            ctx.fillRect(x, (h - level) / 2, 2, Math.max(2, level));
           }
         } else {
           const img = new Image();
@@ -107,7 +127,7 @@ export const Art = memo(function Art({
     };
   }, [src, wave, width, offset, duration, fps]);
   return (
-    <canvas ref={ref} width={clamp(Math.ceil(width), 1, 12000)} height="34" />
+    <canvas ref={ref} width={clamp(Math.ceil(width), 1, 12000)} height="44" />
   );
 });
 type Props = {
@@ -155,10 +175,11 @@ export function Tracks({
 }: Props) {
   const [zoom, setZoom] = useState(() => recall<number>("zoom", 1)),
     [snap, setSnap] = useState(true),
-    [size, setSize] = useState(innerWidth - label - 20),
+    [size, setSize] = useState(innerWidth - label - gutter - 20),
     [ghosts, setGhosts] = useState<Map<string, Clip>>(),
     [box, setBox] = useState<React.CSSProperties>(),
-    [linked, setLinked] = useState(true);
+    [linked, setLinked] = useState(true),
+    [showEmpty, setShowEmpty] = useState(false);
   useEffect(() => remember("zoom", zoom), [zoom]);
   const ref = useRef<HTMLDivElement>(null),
     bar = useRef<HTMLDivElement>(null);
@@ -168,11 +189,11 @@ export function Tracks({
     width = Math.max(size, Math.ceil(duration * k + 24)),
     unit =
       [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800].find(
-        (s) => s * fps * k > 64,
+        (s) => s * fps * k > 68,
       ) || 3600;
   useEffect(() => {
     const observer = new ResizeObserver(() =>
-      setSize(Math.max(200, ref.current!.clientWidth - label)),
+      setSize(Math.max(200, ref.current!.clientWidth - label - gutter)),
     );
     observer.observe(ref.current!);
     return () => observer.disconnect();
@@ -386,8 +407,35 @@ export function Tracks({
     ["delete", "删除", Trash2],
     ["lock", c?.locked ? "解锁" : "锁定", c?.locked ? Lock : Unlock],
   ] as const;
+  // 按当前工程实际片段动态计算空白轨道，默认折叠以释放垂直检视器空间
+  const renderedClips = t.clips.map((x) => ghosts?.get(x.id) ?? x);
+  const occupiedTracks = new Set(renderedClips.map((x) => x.track));
+  const hasAnyClips = renderedClips.length > 0;
+  const isEmptyTrack = (tr: Track) =>
+    !occupiedTracks.has(tr.id) &&
+    !tr.locked &&
+    !tr.muted &&
+    !tr.hidden &&
+    (hasAnyClips || !STARTER_TRACKS.has(tr.id));
+  const emptyTracks = t.tracks.filter(isEmptyTrack);
+  const visibleTracks = showEmpty
+    ? t.tracks
+    : t.tracks.filter((tr) => !isEmptyTrack(tr));
+  const dense = visibleTracks.length >= 5;
   return (
-    <section className={"timeline " + (fold ? "fold" : "")}>
+    <section
+      className={"timeline " + (fold ? "fold" : "") + (dense ? " dense" : "")}
+      onDragOver={(e) => {
+        // 拖入素材靠近时间线时自动展开空白轨，方便落入任意轨道
+        if (
+          !showEmpty &&
+          emptyTracks.length > 0 &&
+          e.dataTransfer.types.includes("application/avs")
+        ) {
+          setShowEmpty(true);
+        }
+      }}
+    >
       {markers.panel}
       {box && <div className="selectionBox" style={box} />}
       <div className="toolbar">
@@ -421,6 +469,7 @@ export function Tracks({
         </button>
         <button
           className={linked ? "active" : ""}
+          aria-pressed={linked}
           title="关联的片段一起移动"
           onClick={() => setLinked(!linked)}
         >
@@ -437,7 +486,7 @@ export function Tracks({
           <small className="timing">已选 {picked.size} 个 · 锁定片段不移动、不删除</small>
         ) : range ? (
           <small className="timing active">
-            循环 {range[0]} – {range[1] - 1} 帧 · 共 {range[1] - range[0]} 帧
+            循环 {clock(range[0], fps)} – {clock(range[1] - 1, fps)} · 共 {range[1] - range[0]} 帧
           </small>
         ) : c ? (
           <small className="timing">
@@ -445,6 +494,24 @@ export function Tracks({
           </small>
         ) : null}
         <span className="spacer" />
+        {emptyTracks.length > 0 && (
+          <button
+            type="button"
+            className={"emptyTracksBtn " + (showEmpty ? "active" : "")}
+            aria-pressed={showEmpty}
+            title={
+              showEmpty
+                ? "收起无片段的空白轨道"
+                : `展开全部 ${emptyTracks.length} 条空白轨道`
+            }
+            onClick={() => setShowEmpty((v) => !v)}
+          >
+            <Layers />
+            {showEmpty
+              ? `收起空白轨 (${emptyTracks.length})`
+              : `+ 显示空白轨 (${emptyTracks.length})`}
+          </button>
+        )}
         {markers.button}
         <button title="缩小" onClick={() => setZoom(Math.max(0.5, zoom / 1.5))}>
           <Minus />
@@ -462,7 +529,7 @@ export function Tracks({
           <Plus />
         </button>
         <button title="适应窗口" onClick={() => setZoom(1)}>
-          <Scan />
+          <ChevronsLeftRight />
         </button>
         <button
           title="全屏时间线"
@@ -472,14 +539,14 @@ export function Tracks({
               : e.currentTarget.closest("section")?.requestFullscreen()
           }
         >
-          <Maximize />
+          <UnfoldVertical />
         </button>
         <button title={fold ? "展开时间线" : "折叠时间线"} onClick={toggle}>
           {fold ? <PanelBottomOpen /> : <PanelBottomClose />}
         </button>
       </div>
       <div ref={ref} className="scroll">
-        <div style={{ width: width + label, position: "relative" }}>
+        <div style={{ width: width + label + gutter, position: "relative" }}>
           <div className="row ruler">
             <div className="tracklabel">{clock(frame, fps)}</div>
             <div
@@ -490,23 +557,22 @@ export function Tracks({
             >
               {Array.from(
                 { length: Math.ceil(width / (unit * fps * k)) },
-                (_, i) => (
-                  <span key={i} style={{ left: unit * i * fps * k }}>
-                    {clock(unit * i * fps, fps).slice(0, 5)}
-                  </span>
-                ),
+                (_, i) => {
+                  const leftPx = unit * i * fps * k;
+                  if (i > 0 && leftPx > width - 38) return null;
+                  return (
+                    <span key={i} style={{ left: leftPx }}>
+                      {clock(unit * i * fps, fps).slice(0, 5)}
+                    </span>
+                  );
+                },
               )}
               {range && (
                 <div
+                  className="rangeHighlight"
                   style={{
-                    position: "absolute",
-                    pointerEvents: "none",
-                    top: 0,
-                    bottom: 0,
                     left: range[0] * k,
                     width: (range[1] - range[0]) * k,
-                    background: "#57edd52b",
-                    borderInline: "1px solid #57edd5",
                   }}
                 />
               )}
@@ -528,7 +594,16 @@ export function Tracks({
               <b style={{ left: k * frame }} />
             </div>
           </div>
-          {t.tracks.map((tr, idx) => {
+          {visibleTracks.map((tr) => {
+            const idx = t.tracks.indexOf(tr);
+            const isAudio = AUDIO_TRACKS.has(tr.id);
+            const isEmpty = !occupiedTracks.has(tr.id);
+            const rowKind =
+              tr.id === "video" || tr.id === "overlay"
+                ? "trackVideo"
+                : isAudio
+                  ? "trackAudio"
+                  : "trackText";
             const patch = (p: object, index?: number) =>
               apply(
                 [{ op: "track", id: tr.id, patch: p, index }],
@@ -536,7 +611,7 @@ export function Tracks({
               );
             return (
               <div
-                className={"row " + (tr.hidden ? "dim" : "")}
+                className={`row ${rowKind} ${tr.hidden ? "dim" : ""} ${isEmpty ? "emptyTrack" : ""}`}
                 key={tr.id}
                 data-track={tr.id}
               >
@@ -557,22 +632,31 @@ export function Tracks({
                       <ArrowDown />
                     </button>
                   </span>
+                  <span className="trackCode tnum">
+                    {TRACK_CODES[tr.id] || tr.id.slice(0, 2).toUpperCase()}
+                  </span>
                   <strong>{tr.name}</strong>
-                  <button
-                    title="显示或隐藏"
-                    disabled={disabled}
-                    onClick={() => patch({ hidden: !tr.hidden })}
-                  >
-                    {tr.hidden ? <EyeOff /> : <Eye />}
-                  </button>
-                  <button
-                    disabled={disabled}
-                    title="静音"
-                    className={tr.muted ? "active" : ""}
-                    onClick={() => patch({ muted: !tr.muted })}
-                  >
-                    {tr.muted ? <VolumeX /> : <Volume2 />}
-                  </button>
+                  {/* 语义化轨头控制：视觉轨仅显隐，纯音频轨仅静音；若画面轨曾被静音则保留解除入口 */}
+                  {!isAudio && (
+                    <button
+                      title="显示或隐藏"
+                      disabled={disabled}
+                      className={tr.hidden ? "active" : ""}
+                      onClick={() => patch({ hidden: !tr.hidden })}
+                    >
+                      {tr.hidden ? <EyeOff /> : <Eye />}
+                    </button>
+                  )}
+                  {(isAudio || (tr.id === "video" && tr.muted)) && (
+                    <button
+                      disabled={disabled}
+                      title="静音"
+                      className={tr.muted ? "active" : ""}
+                      onClick={() => patch({ muted: !tr.muted })}
+                    >
+                      {tr.muted ? <VolumeX /> : <Volume2 />}
+                    </button>
+                  )}
                   <button
                     disabled={disabled}
                     title="锁定轨道"
@@ -593,8 +677,7 @@ export function Tracks({
                     if (a) drop(JSON.parse(a), point(e.clientX), tr.id);
                   }}
                 >
-                  {t.clips
-                    .map((x) => ghosts?.get(x.id) ?? x)
+                  {renderedClips
                     .filter((x) => x.track === tr.id)
                     .map((x) => (
                       <div
@@ -673,7 +756,7 @@ export function Tracks({
               </div>
             );
           })}
-          <div className="head" style={{ left: label + frame * k }} />
+          <div className="head" style={{ left: label + gutter + frame * k }} />
         </div>
       </div>
     </section>

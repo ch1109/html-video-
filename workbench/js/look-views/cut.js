@@ -36,7 +36,7 @@ export function mount(host, { item, base }) {
   };
 
   host.innerHTML = `<div data-p></div>
-    <div class="lk2-tracks${isRhythm ? " is-rhythm" : ""}" style="--cut:0;--snd:0">
+    <div class="lk2-tracks${isRhythm ? " is-rhythm" : ""}">
       <div class="lk2-lane" data-lane="video">${buildVideoLane(totalSec)}</div>
       ${hasAudio && sound != null ? `<div class="lk2-lane is-sound"><b>声音</b><i class="a"></i><i class="b"></i></div>` : ""}
       <span class="lk2-now" aria-hidden="true"></span>

@@ -15,10 +15,9 @@ export function createJobController(ctx) {
   const logOut = document.getElementById("job-log-output");
   const pill = document.getElementById("job-pill");
 
-  // S15：主页面上不显示抽屉，只在有任务运行时显示右下角小胶囊；点胶囊临时展开日志
+  // 桌面端内嵌侧栏底部的后台任务槽：点击展开/收起底部任务控制台抽屉
   pill.addEventListener("click", () => {
-    document.body.classList.add("show-jobs");
-    setOpen(true);
+    setOpen(!isOpen);
   });
 
   let isOpen = false;
@@ -27,12 +26,16 @@ export function createJobController(ctx) {
   let pollTimer = null;
 
   function setOpen(next) {
-    isOpen = next;
+    isOpen = Boolean(next);
     bodyEl.hidden = !isOpen;
+    document.body.classList.toggle("show-jobs", isOpen);
     chevron.textContent = isOpen ? "收起 ▼" : "展开 ▲";
+    pill.setAttribute("aria-expanded", String(isOpen));
   }
 
-  toggleBar.addEventListener("click", () => setOpen(!isOpen));
+  toggleBar.addEventListener("click", () => {
+    setOpen(!isOpen);
+  });
 
   function statusDotClass(status) {
     if (status === "done") return "dot-pass";
@@ -94,15 +97,32 @@ export function createJobController(ctx) {
   }
 
   function renderPill(running) {
-    if (!running.length) {
-      pill.hidden = true;
+    pill.hidden = false;
+    if (running.length) {
+      const j = running[0];
+      pill.classList.remove("is-idle");
+      pill.classList.add("is-running");
+      const meta = etaText(j.frames?.etaSec) || mins(j.startedAt);
+      pill.innerHTML = `<span class="status-dot dot-warn is-pulsing" aria-hidden="true"></span>`
+        + `<span class="job-pill-label">正在${escapeHtml(jobLabel(j))}${running.length > 1 ? ` 等 ${running.length} 项` : ""}</span>`
+        + (meta ? `<span class="job-pill-time mono">${escapeHtml(meta)}</span>` : "");
+      pill.title = projTitle(j.projectId) || "点击查看后台任务实时日志";
       return;
     }
-    const j = running[0];
-    pill.hidden = false;
-    pill.innerHTML = `<span class="status-dot dot-warn is-pulsing" aria-hidden="true"></span>`
-      + `<span>正在${escapeHtml(jobLabel(j))}${running.length > 1 ? ` 等 ${running.length} 项` : ""} · ${escapeHtml(etaText(j.frames?.etaSec) || mins(j.startedAt))}</span>`;
-    pill.title = projTitle(j.projectId) || "";
+    pill.classList.remove("is-running");
+    pill.classList.add("is-idle");
+    const latest = jobs[0];
+    if (latest) {
+      const hhmm = String(latest.finishedAt || latest.startedAt || "").slice(11, 16);
+      pill.innerHTML = `<span class="status-dot ${statusDotClass(latest.status)}" aria-hidden="true"></span>`
+        + `<span class="job-pill-label">${escapeHtml(jobLabel(latest))}${escapeHtml(latest.status === "done" ? "已完成" : ` · ${STATUS_LABEL[latest.status] || ""}`)}</span>`
+        + (hhmm ? `<span class="job-pill-time mono">${escapeHtml(hhmm)}</span>` : "");
+      pill.title = `点击展开后台任务日志（最近：${jobLabel(latest)}）`;
+    } else {
+      pill.innerHTML = `<span class="status-dot dot-pass" aria-hidden="true"></span>`
+        + `<span class="job-pill-label">后台任务就绪</span>`;
+      pill.title = "点击展开后台任务控制台";
+    }
   }
 
   // 标签页标题提示：任务在后台结束时提醒，回到页面后恢复
@@ -142,7 +162,7 @@ export function createJobController(ctx) {
     }
 
     if (!jobs.length) {
-      listCol.innerHTML = `<div class="empty-state" style="padding:20px">暂无运行记录</div>`;
+      listCol.innerHTML = `<div class="empty-state jb-empty">暂无运行记录</div>`;
       logOut.textContent = "暂无任务输出。";
       return;
     }
@@ -156,13 +176,13 @@ export function createJobController(ctx) {
         const active = j.id === selectedJobId ? "active" : "";
         return `
           <div class="job-row ${active}" data-job-id="${escapeHtml(j.id)}">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <div class="jb-row-head">
               <span><span class="status-dot ${statusDotClass(j.status)}"></span> <strong>${escapeHtml(jobLabel(j))}</strong></span>
               ${j.status === "running"
                 ? `<button class="btn btn-xs btn-ghost job-cancel" data-cancel="${escapeHtml(j.id)}">取消</button>`
-                : `<span class="mono" style="font-size:11px;color:#71717A">${escapeHtml(STATUS_LABEL[j.status] || j.status)}</span>`}
+                : `<span class="mono jb-meta">${escapeHtml(STATUS_LABEL[j.status] || j.status)}</span>`}
             </div>
-            <div class="mono" style="font-size:11px;color:#71717A;margin-top:2px">
+            <div class="mono jb-meta jb-meta--sub">
               ${escapeHtml(projTitle(j.projectId) || j.projectId || "全局")} · ${escapeHtml((j.startedAt || "").slice(11, 16))}
               ${j.status === "done" && j.artifactUrl?.startsWith("/files/projects/") && ["export_animatic", "reframe", "repair_preview", "director_trials"].includes(j.action)
                 ? `<a href="${escapeHtml(j.artifactUrl)}" download>下载 MP4</a>` : ""}
@@ -244,9 +264,9 @@ export function createJobController(ctx) {
       } else if (job.artifactUrl && /\.(png|jpg|jpeg|webp)$/i.test(job.artifactUrl)) {
         ctx.toast(`已生成草稿预览图`);
         ctx.openModal(`单镜头草稿预览 · ${job.projectId || ""}`, `
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div class="mono" style="font-size:12px;color:#52525B">${escapeHtml(job.logs || "")}</div>
-            <img src="${escapeHtml(job.artifactUrl)}?t=${Date.now()}" alt="草稿预览图" style="width:100%;border-radius:8px;border:1px solid rgba(24,24,27,0.12)">
+          <div class="jb-draft-preview">
+            <div class="mono u-text-xs u-ink-2">${escapeHtml(job.logs || "")}</div>
+            <img src="${escapeHtml(job.artifactUrl)}?t=${Date.now()}" alt="草稿预览图" class="jb-draft-img">
           </div>
         `);
       } else if (job.artifactUrl) {

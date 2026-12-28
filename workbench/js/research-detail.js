@@ -84,7 +84,7 @@ export async function labView(v, id) {
 
   function draw() {
     dirty = false;
-    body.innerHTML = `<article class="rs-page"><div class="lk-crumb"><button type="button" class="lk-back" data-a="back">← 我的研究室</button><span class="mono">${d.id}</span></div>
+    body.innerHTML = `<article class="rs-page"><div class="lk-crumb"><button type="button" class="lk-back" data-a="back">← 我的研究室</button><span class="rs-crumb-right"><span class="mono">${d.id}</span>${v.darkroomBtn ? v.darkroomBtn() : ""}</span></div>
       <header class="rs-title"><h1>${esc(d.title)}</h1><p>${d.kinds.map((k) => KIND[k]).join("、")}，${day(d.createdAt)}收录${d.names.length ? `，也叫${d.names.map((n) => `「${esc(n)}」`).join("、")}` : ""}</p></header>
       <div class="rs-two"><div class="rs-left"><div class="lk-tabs rs-inputs"></div><div class="rs-stage"></div></div><div class="rs-right">${late()}${mine()}${status()}${review()}${useIt()}${more()}</div></div></article>`;
     tabs(); media(); mapping();

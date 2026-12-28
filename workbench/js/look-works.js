@@ -6,22 +6,44 @@ const SITE = { bilibili: "哔哩哔哩", youtube: "YouTube", vimeo: "Vimeo", tik
 export const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const by = (w) => [w.author || "作者未知", w.published || "", w.kindNames?.join("、") || ""].filter(Boolean).map(esc).join("，");
 
-/** 一件作品的入口。没有画面可放（不存别人的截图），就把片名和看点写大。 */
-export const workCard = (w) => `<li class="wk-card"><button type="button" data-work="${esc(w.id || w.work)}"><b>${esc(w.title)}</b><span>${esc(w.take || w.say || "")}</span><small>${by(w)}${w.clips ? `，${w.clips} 段可看` : ""}</small></button></li>`;
+const WORK_PAGE = 18;
 
-export async function drawWorks(host, v, kind = "") {
+/** 一件作品的杂志索引卡：精简留白与 1px 发丝线节奏，彻底告别 214px 实心灰砖墙。 */
+export const workCard = (w) => {
+  const tags = (w.kindNames || []).slice(0, 2).map((k) => `<span class="wk-kind">${esc(k)}</span>`).join("");
+  return `<li class="wk-card"><button type="button" data-work="${esc(w.id || w.work)}">
+    <span class="wk-card-top"><b>${esc(w.title)}</b>${w.clips ? `<span class="wk-badge tnum">${w.clips} 段</span>` : ""}</span>
+    <span class="wk-take">${esc(w.take || w.say || "")}</span>
+    <span class="wk-meta"><small>${esc([w.author || "作者未知", w.published || ""].filter(Boolean).join(" · "))}</small>${tags ? `<span class="wk-kinds">${tags}</span>` : ""}</span>
+  </button></li>`;
+};
+
+export async function drawWorks(host, v, kind = "", shown = WORK_PAGE) {
   let d;
   try { d = await looks.act("works", { kind }); } catch (e) { host.innerHTML = `<div class="lk-none"><p>没能打开：${esc(e.message)}</p><button type="button" class="btn" data-a="retry">重试</button></div>`; return () => {}; }
   if (!host.isConnected) return () => {};
   const ready = d.items.filter((w) => w.ready), rest = d.items.filter((w) => !w.ready);
-  host.innerHTML = `<div class="lk-feel"><div role="group" aria-label="哪一类">${[["", "全部"], ...Object.entries(d.kinds)].map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${n}</button>`).join("")}</div></div>
-    ${ready.length ? `<ul class="wk-list">${ready.map(workCard).join("")}</ul>` : `<div class="lk-none"><p>还没有标好片段的作品。要看过画面、写明从第几秒看起，才会放在这里。</p></div>`}
-    ${rest.length ? `<section class="lk-band wk-rest"><h2>只读过报道，还没人看过画面</h2><ul class="wk-list">${rest.map(workCard).join("")}</ul></section>` : ""}`;
+  const paint = (limit) => {
+    const visible = ready.slice(0, limit), left = Math.max(0, ready.length - visible.length);
+    host.innerHTML = `<div class="lk-micro-filter wk-bar">
+      <div class="lk-filter-links" role="group" aria-label="哪一类">${[["", "全部"], ...Object.entries(d.kinds)].map(([k, n]) => `<button type="button" class="lk-filter-link" data-kind="${k}" aria-pressed="${k === kind}">${esc(n)}</button>`).join("")}</div>
+      <span class="lk-fine tnum">${ready.length} 件已标片段${rest.length ? ` · ${rest.length} 件待看片` : ""}</span>
+    </div>
+    ${visible.length ? `<ul class="wk-list">${visible.map(workCard).join("")}</ul>` : `<div class="lk-none"><p>还没有标好片段的作品。要看过画面、写明从第几秒看起，才会放在这里。</p></div>`}
+    ${left ? `<div class="lk-more-wall wk-pager"><button type="button" class="btn btn-sm" data-wk-more>继续展开 ${Math.min(WORK_PAGE, left)} 件（剩余 ${left} 件）</button><button type="button" class="btn btn-ghost btn-sm" data-wk-all>展开全部</button></div>` : ""}
+    ${rest.length ? `<details class="lk-band wk-rest"><summary>只读过报道，还没人看过画面（${rest.length} 件）</summary><ul class="wk-list wk-list-compact">${rest.map(workCard).join("")}</ul></details>` : ""}`;
+  };
+  let curLimit = shown;
+  paint(curLimit);
   host.onclick = (e) => {
+    const more = e.target.closest("[data-wk-more]");
+    if (more) { e.stopPropagation(); curLimit += WORK_PAGE; paint(curLimit); return; }
+    const all = e.target.closest("[data-wk-all]");
+    if (all) { e.stopPropagation(); curLimit = ready.length; paint(curLimit); return; }
     const b = e.target.closest("[data-kind]");
     if (!b) return;
     e.stopPropagation();
-    drawWorks(host, v, b.dataset.kind).then(() => host.querySelector(`[data-kind="${b.dataset.kind}"]`)?.focus());
+    drawWorks(host, v, b.dataset.kind, WORK_PAGE).then(() => host.querySelector(`[data-kind="${b.dataset.kind}"]`)?.focus());
   };
   return () => {};
 }

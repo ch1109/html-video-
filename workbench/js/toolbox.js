@@ -64,15 +64,20 @@ export async function mountToolbox(el, ctx) {
             </select>
           </div>
           <div class="field">
-            <label class="field-label">${r.input === "media" ? "要处理的素材" : "脚本"} <span class="field-hint">视频文件夹里的路径</span></label>
-            ${r.input === "media" ? `<p class="field-hint tbx-easier">不知道路径？去「风格与素材库 › 我的素材」，在素材卡上直接点「去背景」或「放大」，会自动带入文件。<a href="#assets" data-tbx-to-media>去素材库</a></p>` : ""}
+            <label class="field-label">
+              <span>${r.input === "media" ? "要处理的素材" : "脚本"}</span>
+              ${r.input === "media"
+                ? `<button type="button" class="tbx-media-link" data-tbx-to-media>从素材库挑选 →</button>`
+                : `<span class="field-hint">视频文件夹里的路径</span>`}
+            </label>
             <input class="input mono" name="input" required placeholder="${escapeHtml(r.input === "script" && r.exts?.includes(".jsx") ? "视频文件夹里的 .jsx 脚本，如 assets/effectcraft/title.jsx" : INPUT_HINT[r.input])}">
           </div>
           <div class="field">
-            <label class="field-label">结果文件名 <span class="field-hint">字母、数字、-、_</span></label>
+            <label class="field-label"><span>结果文件名</span><span class="field-hint">字母、数字、-、_</span></label>
             <input class="input mono" name="name" required pattern="[A-Za-z0-9][A-Za-z0-9_\\-]{0,63}" placeholder="hero">
           </div>
         </div>
+        ${r.input === "media" ? `<p class="field-hint tbx-easier-foot">不知道路径时，可直接点上方「从素材库挑选」或在素材卡上点「去背景 / 放大」自动带入。</p>` : ""}
         <div class="form-grid-3">
           ${opts}
           ${r.needsScene ? `<div class="field"><label class="field-label">场景名 <span class="field-hint">脚本里的类名</span></label><input class="input mono" name="scene" required placeholder="Formula"></div>` : ""}
@@ -91,18 +96,19 @@ export async function mountToolbox(el, ctx) {
     return `
       <div class="data-table-wrap">
         <table class="data-table tbx-table">
-          <thead><tr><th>工具</th><th>用途</th><th>许可</th><th>结论</th></tr></thead>
+          <thead><tr><th>工具</th><th>用途</th><th>许可</th><th class="num-col">关注数</th><th>结论</th></tr></thead>
           <tbody>
             ${groups.map(([label, items]) => `
-              <tr class="tbx-group"><td colspan="4">${escapeHtml(label)} · ${items.length}</td></tr>
+              <tr class="tbx-group"><td colspan="5">${escapeHtml(label)} · ${items.length}</td></tr>
               ${items.map((i) => `
                 <tr>
-                  <td><div class="tbx-name">${escapeHtml(i.id)}</div><div class="mono tbx-repo">${escapeHtml(i.repo || "")}${i.stars ? ` · ★${Number(i.stars).toLocaleString()}` : ""}</div></td>
+                  <td><div class="tbx-name">${escapeHtml(i.id)}</div><div class="mono tbx-repo">${escapeHtml(i.repo || "")}</div></td>
                   <td>${escapeHtml(i.purpose || "")}</td>
                   <td class="mono">${escapeHtml(i.license || "")}</td>
+                  <td class="num-col">${i.stars ? Number(i.stars).toLocaleString() : "—"}</td>
                   <td><div class="tbx-reason" ${i.integration ? `title="接入位置：${escapeHtml(i.integration)}"` : ""}>${escapeHtml(i.reason || "")}</div></td>
                 </tr>`).join("")}
-            `).join("") || `<tr><td colspan="4" class="empty-state">这一类下没有工具</td></tr>`}
+            `).join("") || `<tr><td colspan="5" class="empty-state">这一类下没有工具</td></tr>`}
           </tbody>
         </table>
       </div>`;
@@ -113,18 +119,18 @@ export async function mountToolbox(el, ctx) {
     el.innerHTML = `
       <div class="tbx">
         <section class="panel panel-tight">
-          <div class="section-head" style="margin-bottom:10px">
+          <div class="section-head tb-mb-10">
             <h3 class="section-title">处理素材</h3>
             <span class="section-sub" title="锁版本安装在 ~/.avs-tools；Agent 经 toolbox.run 在断网沙箱里调用">工具装在这台电脑上，Agent 做片时也会用。绿点表示已装好。</span>
           </div>
           ${runnerForm()}
         </section>
         <section>
-          <div class="section-head" style="margin-bottom:8px">
+          <div class="section-head tb-mb-8">
             <h3 class="section-title">开源工具目录</h3>
             <span class="section-sub" title="system/toolbox/catalog.json">我们评估过的开源工具，以及要不要用的结论 · 关注数统计于 ${escapeHtml(data.checkedAt || "未知")}</span>
           </div>
-          <div class="segmented" id="tbx-rating" style="margin-bottom:10px">
+          <div class="segmented tb-mb-10" id="tbx-rating">
             ${Object.entries(RATINGS).map(([k, label]) => `<button data-rating="${k}" class="${k === rating ? "active" : ""}" title="${RATING_HINT[k]}">${label} (${counts[k]})</button>`).join("")}
           </div>
           ${catalogTable()}

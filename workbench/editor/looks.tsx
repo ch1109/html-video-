@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Palette } from "lucide-react";
+import { Palette, X } from "lucide-react";
 
 export type LookAppliedPayload = {
   pid?: string;
@@ -55,7 +55,26 @@ export function LookButton({ project, label, span, onOpen, onApplied }: {
         onKeyDown={(e) => e.stopPropagation()}
         onClose={() => setSrc("")}
       >
-        <button autoFocus onClick={() => dialog.current?.close()}>关闭</button>
+        {/* 独立中性暗房顶栏：将关闭按钮置于标题条内，杜绝悬浮压盖 iframe 内部「+ 收录」 */}
+        <div className="lookDialogBar">
+          <div className="lookDialogTitle">
+            <Palette />
+            <strong>创作灵感库</strong>
+            <small>
+              作用范围：{label}
+              {appliedLabel ? ` · 当前「${appliedLabel}」` : ""}
+            </small>
+          </div>
+          <button
+            type="button"
+            className="lookDialogClose"
+            autoFocus
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+            关闭
+          </button>
+        </div>
         {src && <iframe src={src} title="创作灵感库" allow="fullscreen; clipboard-write" />}
       </dialog>
     </>

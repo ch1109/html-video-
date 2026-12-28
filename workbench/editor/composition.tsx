@@ -103,6 +103,7 @@ export type Props = {
   missing?: string[];
   files?: Record<string, string>;
   selected?: string;
+  readOnly?: boolean;
   safe?: boolean;
   onDrag?: (e: React.PointerEvent, c: Clip, mode: string) => void;
   onText?: (c: Clip) => void;
@@ -295,7 +296,10 @@ export function LayerFrame({ c, p, tr, f, config, fontsLoaded }: {
         : 1);
   const x = v("x"),
     y = v("y") + (anim === "rise" ? (1 - t) * 90 : 0),
-    selected = p.selected === c.id;
+    selected = p.selected === c.id,
+    // 只读工程、片段锁定或轨道锁定时，禁止渲染可拖拽的画布变换框与手柄
+    locked = !!(p.readOnly || c.locked || tr.locked),
+    canTransform = selected && !locked;
   const w = v(
       "width",
       c.kind === "shape"
@@ -326,6 +330,8 @@ export function LayerFrame({ c, p, tr, f, config, fontsLoaded }: {
     fps,
   );
   const font = c.fontSrc ? "Edit" + c.id : c.font || "PingFang SC, sans-serif";
+  const gizmoStroke = Math.max(2, Math.round(Math.min(width, height) * 0.0028));
+  const handleSize = Math.max(12, Math.round(Math.min(width, height) * 0.015));
   return (
     <div
       data-layer={c.id}
@@ -338,8 +344,12 @@ export function LayerFrame({ c, p, tr, f, config, fontsLoaded }: {
         width: w,
         height: h,
         transform: `rotate(${v("rotation")}deg) scale(${s}) ${motion.transform || ""}`,
-        cursor: p.onDrag ? "move" : "default",
-        outline: selected ? `3px solid #57f3da` : undefined,
+        cursor: p.onDrag && !locked ? "move" : "default",
+        outline: canTransform ? `${gizmoStroke}px solid #E05A47` : undefined,
+        outlineOffset: canTransform ? -gizmoStroke : undefined,
+        boxShadow: canTransform
+          ? `inset 0 0 0 ${Math.max(1, Math.round(gizmoStroke * 1.4))}px rgba(236, 234, 228, 0.34)`
+          : undefined,
       }}
     >
       {ramped && c.kind === "video" && <RampAudio c={c} src={src} />}
@@ -387,7 +397,7 @@ export function LayerFrame({ c, p, tr, f, config, fontsLoaded }: {
             style={{
               width: w,
               height: c.shape === "line" ? h * 0.06 : h,
-              background: c.color || "#50dfcb",
+              background: c.color || "#E05A47",
               borderRadius: c.shape === "circle" ? "50%" : 0,
             }}
           />
@@ -419,27 +429,56 @@ export function LayerFrame({ c, p, tr, f, config, fontsLoaded }: {
           />
         )}
       </div>
-      {selected &&
-        ["scale", "rotation"].map((mode) => (
-          <div
-            key={mode}
-            onPointerDown={(e) => {
-              e.stopPropagation();
-              p.onDrag?.(e, c, mode);
-            }}
-            style={{
-              position: "absolute",
-              width: width * 0.025,
-              height: width * 0.025,
-              borderRadius: mode === "rotation" ? "50%" : 0,
-              right: mode === "rotation" ? "48%" : 0,
-              bottom: mode === "rotation" ? 0 : 0,
-              cursor: mode === "rotation" ? "grab" : "nwse-resize",
-              background: "#51eed2",
-              boxShadow: "0 0 0 3px #183936",
-            }}
-          />
-        ))}
+      {canTransform && (
+        <>
+          {/* 精致内嵌四角参考锚点（满幅画面亦绝不被 AbsoluteFill 裁切） */}
+          {(
+            [
+              { left: 3, top: 3 },
+              { right: 3, top: 3 },
+              { left: 3, bottom: 3 },
+            ] as React.CSSProperties[]
+          ).map((pos, idx) => (
+            <div
+              key={idx}
+              style={{
+                position: "absolute",
+                ...pos,
+                width: Math.round(handleSize * 0.62),
+                height: Math.round(handleSize * 0.62),
+                borderRadius: 2,
+                background: "#ECEAE4",
+                border: `${gizmoStroke}px solid #E05A47`,
+                pointerEvents: "none",
+              }}
+            />
+          ))}
+          {/* 缩放与旋转精密交互手柄（约 8px 屏幕观感，克制内嵌不糊画面） */}
+          {(["scale", "rotation"] as const).map((mode) => (
+            <div
+              key={mode}
+              title={mode === "rotation" ? "拖动旋转" : "拖动缩放"}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                p.onDrag?.(e, c, mode);
+              }}
+              style={{
+                position: "absolute",
+                width: handleSize,
+                height: handleSize,
+                borderRadius: mode === "rotation" ? "50%" : 2,
+                right: mode === "rotation" ? "50%" : 3,
+                bottom: 3,
+                transform: mode === "rotation" ? "translateX(50%)" : undefined,
+                cursor: mode === "rotation" ? "grab" : "nwse-resize",
+                background: "#ECEAE4",
+                border: `${gizmoStroke}px solid #E05A47`,
+                boxShadow: "0 1px 6px rgba(10, 10, 12, 0.65)",
+              }}
+            />
+          ))}
+        </>
+      )}
     </div>
   );
 }
@@ -475,15 +514,25 @@ export function Film(p: Props) {
             )),
         )}
       {p.safe && (
-        <div
-          style={{
-            position: "absolute",
-            inset: "8%",
-            pointerEvents: "none",
-            border: "3px dashed #ffffffaa",
-            boxShadow: "0 0 0 200px #0002",
-          }}
-        />
+        <>
+          {/* 动作安全区 5%（暖白虚线）与标题安全区 10%（暗房印泥朱红细线） */}
+          <div
+            style={{
+              position: "absolute",
+              inset: "5%",
+              pointerEvents: "none",
+              border: "2px dashed rgba(236, 234, 228, 0.42)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: "10%",
+              pointerEvents: "none",
+              border: "2px solid rgba(224, 90, 71, 0.55)",
+            }}
+          />
+        </>
       )}
     </AbsoluteFill>
   );

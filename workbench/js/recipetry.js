@@ -35,7 +35,7 @@ export function renderRecipeCardsHtml(recipes, projects = []) {
                 : "还没在成片里用过，只有静帧"}</div>
             </div>
             <div class="project-actions">
-              <button class="btn btn-sm btn-primary" style="flex:1" data-recipe-try="${escapeHtml(r.id)}">套到一镜试试</button>
+              <button class="btn btn-sm btn-primary pj-btn-grow u-grow" data-recipe-try="${escapeHtml(r.id)}">套到一镜试试</button>
               <button class="btn btn-sm" data-recipe-detail="${escapeHtml(r.id)}">参数样例</button>
               <button class="btn btn-sm" data-recipe-compat="${escapeHtml(r.id)}" title="跨风格兼容检查">换风格能用吗</button>
             </div>

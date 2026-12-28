@@ -12,6 +12,20 @@ const STRIP = 6; // 首屏缩略条最多放几张，多的收进“全部”
 const TRY = ["T03", "T04"]; // 能当场改时，先试再用
 const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
+/** 智能收口过长案例短标题，避免在缩略条里截断成残缺病句（如“一个有三个摊位的”）。 */
+function compactCaseTitle(c) {
+  const raw = String(c?.shortTitle || c?.title || "").trim();
+  if (!raw) return "";
+  const cleaned = raw
+    .replace(/^一个(?:拥有|带有|有)?/, "")
+    .replace(/^一座(?:拥有|带有|有)?/, "")
+    .replace(/^(?:一张|一段|一组|一款)/, "")
+    .replace(/[的之]$/, "")
+    .trim();
+  const base = cleaned.length >= 2 ? cleaned : raw;
+  return base.length > 10 ? `${base.slice(0, 9)}…` : base;
+}
+
 export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
   const { body, data, env, ctx } = v;
   const d = await looks.get(id, null, { view: env.view, entry: env.entry });
@@ -58,7 +72,12 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
   const ownCase = () => profile.cases.find((c) => c.stageUrl && c.styleId === profile.id && c.params);
 
   // ---------------------------------------------------------------- 零件
-  const pic = (c, alt = "") => (c.posterUrl || c.imageUrl ? `<img src="${esc(c.posterUrl || c.imageUrl)}" alt="${esc(alt)}" loading="lazy">` : `<i class="lk2-nopic">${esc(c.by || c.title)}</i>`); // 真实作品不存截图，用名字代替
+  // 双图对照优先取效果图（afterUrl），真实外站无图参考以优雅排印书签呈现，告别死黑文字砖
+  const pic = (c, alt = "") => {
+    const src = c.afterUrl || c.posterUrl || c.imageUrl;
+    if (src) return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+    return `<span class="lk2-nopic"><small class="lk2-nopic-kicker">外站参考</small><b>${esc(compactCaseTitle(c) || c.by || c.title)}</b></span>`;
+  };
   const likeName = () => { const k = store.getViewingCase()?.mediaType; return profile.mode === "sound" ? "我喜欢这个声音" : k === "image" || k === "before_after" ? "我喜欢这个画面" : "我喜欢这几秒"; };
   function like() {
     const c = store.getViewingCase(), film = c?.mediaType === "film", el = body.querySelector(".lk2-video");
@@ -103,13 +122,12 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
       </div>`;
   }
 
-  /** 画面下面一行：正在看什么、从哪来、能对它做什么 */
+  /** 画面下面一行：精炼单行展示正在看什么与轻操作，终结五层堆叠腰斩。 */
   function caption() {
     const c = store.getViewingCase();
     if (!c || view?.type === "T10" && profile.story) return "";
     const on = state.adoptedCaseId === c.id, many = profile.cases.length > 1 && profile.mode !== "sound";
-    return `<div class="lk2-cap">${profile.cases.length < 2 ? "" : `<p><span class="lk2-eyebrow">正在看</span> <strong>${esc(c.title)}</strong>${c.durationLabel ? ` <span class="lk2-meta-text">${esc(c.durationLabel)}</span>` : ""}</p>`}
-      ${c.storyNote && !longNote(c) ? `<p class="lk2-cap-note">${esc(c.storyNote)}</p>` : ""}
+    return `<div class="lk2-cap"><div class="lk2-cap-info">${profile.cases.length < 2 ? "" : `<span class="lk2-cap-title"><span class="lk2-eyebrow">正在看</span> <strong>${esc(c.title)}</strong>${c.durationLabel ? ` <span class="lk2-meta-text tnum">${esc(c.durationLabel)}</span>` : ""}</span>`}${c.storyNote && !longNote(c) ? `<span class="lk2-cap-note">${esc(c.storyNote)}</span>` : ""}</div>
       <div class="lk2-cur-acts">${many ? `<button type="button" class="lk2-link" data-act="adopt"${on ? " disabled" : ""}>${on ? "已选用这一版" : "选用这一版"}</button>` : ""}${c.traits?.length ? `<button type="button" class="lk2-link" data-act="extract">只借其中几项</button>` : ""}${profile.kind !== "tech" ? `<button type="button" class="lk2-link" data-act="like">${likeName()}</button>` : ""}${many ? `<button type="button" class="lk2-link" data-act="favcase" aria-pressed="${Boolean(state.favCases[c.id])}">${state.favCases[c.id] ? "已收藏这个画面" : "收藏这个画面"}</button>` : ""}</div></div>`;
   }
 
@@ -120,14 +138,14 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     const rows = profile.cases;
     if (rows.length < 2 || profile.mode === "sound" || view?.type === "T10" && profile.story) return "";
     const now = store.getViewingCase()?.id, some = all ? rows : rows.slice(0, STRIP);
-    return `<div class="lk2-thumb-strip${all ? " is-all" : ""}" role="group" aria-label="换一个画面看">${some.map((c) => `<button type="button" class="lk2-thumb${c.id === now ? " is-active" : ""}" data-thumb="${esc(c.id)}" aria-pressed="${c.id === now}">${pic(c)}<span>${esc(c.shortTitle || c.title)}${c.id === state.adoptedCaseId ? "（已选用）" : ""}</span></button>`).join("")}</div>
-      ${rows.length > STRIP ? `<button type="button" class="lk2-link" data-act="all" aria-expanded="${all}">${all ? "收起" : `看全部 ${rows.length} 个`}</button>` : ""}`;
+    return `<div class="lk2-thumb-strip${all ? " is-all" : ""}" role="group" aria-label="换一个画面看">${some.map((c) => `<button type="button" class="lk2-thumb${c.id === now ? " is-active" : ""}" data-thumb="${esc(c.id)}" aria-pressed="${c.id === now}" title="${esc(c.title)}">${pic(c)}<span>${esc(compactCaseTitle(c))}${c.id === state.adoptedCaseId ? " · 已选" : ""}</span></button>`).join("")}</div>
+      ${rows.length > STRIP ? `<button type="button" class="lk2-link lk2-strip-more" data-act="all" aria-expanded="${all}">${all ? "收起" : `看全部 ${rows.length} 个`}</button>` : ""}`;
   }
 
-  const near = () => (profile.nearStyles.length ? `<section class="lk2-sec"><div class="lk2-sec-head"><h2 class="lk2-sec-h">容易混的几条</h2></div>
+  const near = () => (profile.nearStyles.length ? `<section class="lk2-sec"><div class="lk2-sec-head"><h2 class="lk2-sec-h">容易混的几条</h2><span class="lk2-meta-text">同专业库相近对照 · 优先展示成片效果</span></div>
       <div class="lk2-near-grid" style="--cols:${Math.min(Math.max(profile.nearStyles.length, 2), 4)}">${profile.nearStyles.map((n) => `<article class="lk2-near-card" data-near-id="${esc(n.styleId)}">
         <button type="button" class="lk2-near-card-media" data-open-style="${esc(n.styleId)}" aria-label="看 ${esc(n.styleName)}">${pic(n)}</button>
-        <div class="lk2-near-body"><strong>${esc(n.styleName)}</strong><p>${esc(n.diffSummary)}</p>
+        <div class="lk2-near-body"><div class="lk2-near-name"><strong>${esc(n.styleName)}</strong><span class="mono">${esc(n.styleId)}</span></div><p>${esc(n.diffSummary)}</p>
           ${profile.comparisons.some((p) => p.candidatesB.includes(n.id)) ? `<div class="lk2-near-acts"><button type="button" class="lk2-link" data-near-cmp="${esc(n.id)}">并排比较</button></div>` : ""}</div></article>`).join("")}</div></section>` : "");
 
   function more() {
@@ -168,13 +186,15 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     body.innerHTML = `
       <article class="lk2-page" data-id="${esc(id)}" data-view="${view?.type || ""}">
         <div class="lk2-topbar">
-          <div class="lk2-topbar-left"><button type="button" class="lk2-back" data-nav="back">← 返回${env.entry ? "做法" : ""}</button>
-            ${at >= 0 && order.length > 1 ? `<div class="lk2-step-nav"><button type="button" class="lk2-back" data-step="-1"${at ? "" : " disabled"}>上一条</button><button type="button" class="lk2-back" data-step="1"${at < order.length - 1 ? "" : " disabled"}>下一条</button></div>` : ""}</div>
+          <div class="lk2-topbar-left">
+            <button type="button" class="lk2-back" data-nav="back">← 返回${env.entry ? "做法" : "画廊"}</button>
+            <span class="lk2-crumb-sep" aria-hidden="true">/</span>
+            <span class="lk2-crumb-meta"><span class="mono">${esc(profile.id)}</span> · ${esc(profile.category)}</span>
+            ${at >= 0 && order.length > 1 ? `<div class="lk2-step-nav"><button type="button" class="lk2-back" data-step="-1"${at ? "" : " disabled"}>上一条</button><button type="button" class="lk2-back" data-step="1"${at < order.length - 1 ? "" : " disabled"}>下一条</button></div>` : ""}
+          </div>
+          <div class="lk2-topbar-right">${v.darkroomBtn ? v.darkroomBtn() : ""}</div>
         </div>
         ${comparing ? `<div id="lk2-compare-host"></div>` : `<section class="lk2-hero">
-          <header class="lk2-head"><span class="lk2-kind-label">${esc(profile.category)}</span>
-        <div class="lk2-name-row"><h1 tabindex="-1">${esc(profile.name)}</h1>${profile.enName ? `<span class="lk2-en">${esc(profile.enName)}</span>` : ""}</div>
-        <p class="lk2-def">${esc(profile.definition)}</p></header>
           <div class="lk2-stage-col">
             ${views.length > 1 ? `<div class="lk2-versions" role="group" aria-label="换个角度看">${views.map((x) => `<button type="button" data-view="${x.type}" aria-pressed="${x.type === view.type}"><b>${esc(x.name)}</b></button>`).join("")}</div>` : ""}
             ${view ? `<p class="lk2-ask">${esc(view.at?.line || view.ask)}</p>` : ""}
@@ -183,7 +203,14 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
             ${view?.lack ? `<p class="lk2-lack">${esc(view.lack)}</p>` : ""}
             <div data-strip></div><div data-cap></div>
           </div>
-          <aside class="lk2-summary-col" data-side></aside></section>`}
+          <aside class="lk2-inspector" aria-label="技法拆解与决策面板">
+            <header class="lk2-head">
+              <span class="lk2-kind-label"><span class="mono">${esc(profile.id)}</span> · ${esc(profile.category)}</span>
+              <div class="lk2-name-row"><h1 tabindex="-1">${esc(profile.name)}</h1>${profile.enName ? `<span class="lk2-en">${esc(profile.enName)}</span>` : ""}</div>
+              <p class="lk2-def">${esc(profile.definition)}</p>
+            </header>
+            <div class="lk2-summary-col" data-side></div>
+          </aside></section>`}
         ${near()}${more()}
       </article>`;
     if (comparing) box.renderComparePanel(body.querySelector("#lk2-compare-host")); else { stage(); redo(); }

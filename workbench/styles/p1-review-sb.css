@@ -1,0 +1,414 @@
+/*
+ * Phase 1 审片（review.js）与分镜（storyboard.js）专属语义样式
+ * 仅存放超出 02-primitives.css 公共原语类、或需覆盖 styles.css 默认值的模块级语义样式。
+ * 全文件色值均引用 00-tokens.css 权威设计系统 Token，零硬编码 #hex。
+ */
+
+/* =========================================================
+ * 一、审片专业工具（review.js）专属样式 (.rv-*)
+ * ========================================================= */
+
+.rv-topbar {
+  margin-bottom: 10px;
+}
+
+.rv-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rv-head-tight {
+  margin-bottom: 8px;
+}
+
+.rv-head-sm {
+  margin-bottom: 10px;
+}
+
+.rv-head-flush {
+  margin-bottom: 0;
+}
+
+.rv-meta-xs {
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--ink-3, var(--ink-muted));
+}
+
+.rv-sub-title {
+  font-size: var(--fs-13, 0.8125rem);
+  margin-bottom: 6px;
+}
+
+/* 暗箱舞台空态提示：使用暗房次级墨色确保高对比度 */
+.rv-stage-empty {
+  color: var(--dark-ink-2, var(--ink-on-dark));
+}
+
+/* 侧栏分段标签占满宽度并等分 */
+.rv-side-tabs {
+  width: 100%;
+}
+
+.rv-side-tabs > button {
+  flex: 1;
+}
+
+/* 批注表单与空态 */
+.rv-fb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rv-tag-must {
+  background: var(--status-danger-soft, var(--surface-sidebar));
+  color: var(--status-danger, var(--status-fail));
+}
+
+.rv-empty-fb {
+  padding: 22px 10px;
+}
+
+.rv-empty-compact {
+  padding: 18px;
+}
+
+.rv-empty-sm {
+  padding: 14px;
+}
+
+/* 修订历史选择器 */
+.rv-rev-picker {
+  width: auto;
+  padding: 2px 8px;
+  font-size: var(--fs-11, 0.6875rem);
+  margin-left: auto;
+}
+
+/* 质检原始报告与告警 */
+.rv-raw-report {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle, var(--line-hair));
+}
+
+.rv-raw-report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.rv-check-warn {
+  margin-top: 6px;
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--status-warning, var(--status-warn));
+}
+
+.rv-run-meta {
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--ink-3, var(--ink-muted));
+  margin-top: 10px;
+}
+
+.rv-reports-wrap {
+  margin-top: 10px;
+}
+
+/* 交付包与历史归档 */
+.rv-deliver-desc {
+  font-size: var(--fs-12, 0.75rem);
+  color: var(--ink-2, var(--ink-secondary));
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.rv-backup-opt {
+  display: block;
+  margin: 8px 0;
+  font-size: var(--fs-12, 0.75rem);
+}
+
+.rv-deliver-warn {
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--status-warning, var(--status-warn));
+  align-self: center;
+}
+
+.rv-deliv-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle, var(--line-hair));
+  font-size: var(--fs-12, 0.75rem);
+}
+
+.rv-deliv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.rv-deliv-meta {
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--ink-3, var(--ink-muted));
+  margin: 4px 0;
+}
+
+/* 意见六类归因分诊条 */
+.rv-triage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rv-triage-bar {
+  height: 5px;
+  background: var(--surface-sidebar, var(--bg-sidebar));
+  border-radius: var(--r-xs, 4px);
+  overflow: hidden;
+  margin: 3px 0 2px;
+}
+
+.rv-triage-fill {
+  height: 100%;
+  background: transparent;
+}
+
+.rv-triage-fill.is-active {
+  background: var(--ink-1, var(--ink-primary));
+}
+
+.rv-triage-note {
+  margin-top: 8px;
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--ink-2, var(--ink-secondary));
+  line-height: 1.5;
+}
+
+/* 脚本与风格包预览 */
+.rv-info-meta {
+  font-size: var(--fs-12, 0.75rem);
+  color: var(--ink-2, var(--ink-secondary));
+  line-height: 1.7;
+}
+
+.rv-script-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+  font-size: var(--fs-12, 0.75rem);
+  background: var(--surface-canvas, var(--bg-canvas));
+  padding: 10px;
+  border-radius: var(--r-sm, 6px);
+  max-height: 180px;
+  overflow: auto;
+}
+
+.rv-code-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: var(--fs-11, 0.6875rem);
+  background: var(--surface-canvas, var(--bg-canvas));
+  padding: 10px;
+  border-radius: var(--r-sm, 6px);
+  max-height: 180px;
+  overflow: auto;
+}
+
+.rv-zoom-img {
+  width: 100%;
+  border-radius: var(--r-sm, 6px);
+  display: block;
+}
+
+/* =========================================================
+ * 二、可视化分镜与配方编辑器（storyboard.js）专属样式 (.sb-*)
+ * ========================================================= */
+
+.sb-topbar {
+  margin-bottom: 14px;
+}
+
+.sb-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sb-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sb-head-tight {
+  margin-bottom: 8px;
+}
+
+.sb-head-xs {
+  margin-bottom: 6px;
+}
+
+.sb-meta-xs {
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--ink-3, var(--ink-muted));
+}
+
+.sb-err-list {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+/* 脚本工具栏与配音预览卡片 */
+.sb-script-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sb-align-select {
+  width: auto;
+  padding: 2px 6px;
+  font-size: var(--fs-11, 0.6875rem);
+}
+
+.sb-audio-box {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: var(--surface-canvas, var(--bg-canvas));
+  border-radius: var(--r-sm, 6px);
+}
+
+.sb-audio-meta {
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--ink-2, var(--ink-secondary));
+  margin-bottom: 4px;
+}
+
+.sb-audio-player {
+  width: 100%;
+  height: 28px;
+}
+
+/* 配音来源语义徽标 */
+.sb-voice-badge {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: var(--r-xs, 4px);
+}
+
+.sb-voice-badge--uploaded {
+  background: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+.sb-voice-badge--ai {
+  background: var(--surface-sunken, var(--bg-subtle));
+  color: var(--ink-1, var(--ink-primary));
+}
+
+.sb-voice-badge--preview {
+  background: var(--status-warning-soft, var(--surface-sidebar));
+  color: var(--status-warning, var(--status-warn));
+}
+
+/* 幕与镜头操作组 */
+.sb-scene-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.sb-inline-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.sb-shot-recipe {
+  color: var(--ink-3, var(--ink-muted));
+  margin-left: 6px;
+}
+
+.sb-grid-mb-14 {
+  margin-bottom: 14px;
+}
+
+/* 配方参数区与首版向导表单 */
+.sb-params-section {
+  border-top: 1px solid var(--border-subtle, var(--line-hair));
+  padding-top: 14px;
+}
+
+.sb-params-empty {
+  font-size: var(--fs-12, 0.75rem);
+  color: var(--ink-3, var(--ink-muted));
+  padding: 8px 0;
+}
+
+.sb-params-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sb-media-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.sb-fc-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 私有素材挑选弹窗网格 */
+.sb-mp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  max-height: 52vh;
+  overflow: auto;
+}
+
+.sb-mp-card {
+  text-align: left;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.sb-mp-thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--surface-stage, var(--bg-stage));
+  border-radius: var(--r-xs, 4px);
+  overflow: hidden;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark-ink-2, var(--ink-on-dark));
+  font-size: var(--fs-11, 0.6875rem);
+}
+
+.sb-mp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sb-mp-id {
+  font-size: var(--fs-11, 0.6875rem);
+  font-weight: 600;
+}
+
+.sb-mp-path {
+  font-size: var(--fs-11, 0.6875rem);
+  color: var(--ink-3, var(--ink-muted));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

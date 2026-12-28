@@ -3,6 +3,7 @@
  * S6-W1/P1：局部 DOM 刷新（不销毁重加载 <video>）+ 并排 A/B 音轨切换 + 历史修订/抽帧对照/改动文件审计 + 批注进度条标点。
  */
 import { api, escapeHtml, fmtTimecode, FEEDBACK_STATUS, PENDING_STATUSES } from "./api.js";
+import { uiIcon } from "./icons.js";
 import { createStage } from "./stage.js";
 import { ver, aspectName, sceneName } from "./words.js";
 
@@ -145,30 +146,30 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const counts = triageData?.counts || {};
     const totalFb = Number(triageData?.total || 0);
     return `
-      <div class="section-head" style="margin-bottom:8px">
+      <div class="section-head rv-head-tight">
         <h3 class="section-title" title="PRD §14.1 六类归因">意见归类</h3>
         <button class="btn btn-xs" id="rv-triage-refresh">${triageLoading ? "刷新中…" : "刷新分诊"}</button>
       </div>
-      ${triageLoading && !triageData ? `<div style="font-size:12px;color:var(--ink-muted)">正在按六类归因统计批注…</div>` : `
-        <div style="display:flex;flex-direction:column;gap:6px">
+      ${triageLoading && !triageData ? `<div class="u-text-xs u-muted">正在按六类归因统计批注…</div>` : `
+        <div class="rv-triage-list">
           ${ATTR_LABELS.map(([key, label, hint]) => {
             const n = Number(counts[key] || 0);
             const pct = totalFb > 0 ? Math.round((n / totalFb) * 100) : 0;
             return `
-              <div style="font-size:12px">
-                <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="u-text-xs">
+                <div class="u-row u-row-between">
                   <span>${escapeHtml(label)}</span>
-                  <span class="mono" style="font-weight:600">${n}</span>
+                  <span class="mono u-fw-600">${n}</span>
                 </div>
-                <div style="height:5px;background:#F4F4F5;border-radius:3px;overflow:hidden;margin:3px 0 2px">
-                  <div style="height:100%;width:${pct}%;background:${n > 0 ? "#18181B" : "transparent"}"></div>
+                <div class="rv-triage-bar">
+                  <div class="rv-triage-fill${n > 0 ? " is-active" : ""}" style="width:${pct}%"></div>
                 </div>
-                <div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(hint)}</div>
+                <div class="rv-meta-xs">${escapeHtml(hint)}</div>
               </div>
             `;
           }).join("")}
         </div>
-        <div style="margin-top:8px;font-size:11px;color:#52525B;line-height:1.5">
+        <div class="rv-triage-note">
           ${escapeHtml(triageData?.policyNote || "一次局部反馈不自动等同全局禁忌；style-spec / recipe / global-aesthetic 须验证后晋升。")}
         </div>
       `}
@@ -286,6 +287,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     if (compareRev) compareRev = findRevision(compareRev.id) || compareRev;
   }
 
+  /** 视频安全区几何叠加层（广播安全框与中心十字准星，非 UI 图标；统一 1.75 线宽）。 */
   function renderSafeZoneSvg() {
     if (!showSafeZones) return "";
     const del = detail.project?.delivery || {};
@@ -294,19 +296,19 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     if (w > h) {
       return `
         <svg class="safezone-overlay" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="96" y="54" width="1728" height="972" fill="none" stroke="rgba(200,168,107,0.55)" stroke-width="2" stroke-dasharray="10 6"/>
-          <rect x="192" y="108" width="1536" height="864" fill="none" stroke="rgba(223,54,40,0.65)" stroke-width="2"/>
-          <line x1="0" y1="910" x2="1920" y2="910" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="6 6"/>
-          <line x1="960" y1="510" x2="960" y2="570" stroke="rgba(223,54,40,0.75)" stroke-width="1.5"/>
-          <line x1="930" y1="540" x2="990" y2="540" stroke="rgba(223,54,40,0.75)" stroke-width="1.5"/>
+          <rect x="96" y="54" width="1728" height="972" fill="none" stroke="rgba(200,168,107,0.55)" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="10 6"/>
+          <rect x="192" y="108" width="1536" height="864" fill="none" stroke="rgba(223,54,40,0.65)" stroke-width="1.75" stroke-linecap="round"/>
+          <line x1="0" y1="910" x2="1920" y2="910" stroke="rgba(255,255,255,0.45)" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="6 6"/>
+          <line x1="960" y1="510" x2="960" y2="570" stroke="rgba(223,54,40,0.75)" stroke-width="1.75" stroke-linecap="round"/>
+          <line x1="930" y1="540" x2="990" y2="540" stroke="rgba(223,54,40,0.75)" stroke-width="1.75" stroke-linecap="round"/>
         </svg>`;
     }
     return `
       <svg class="safezone-overlay" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true">
-        <rect x="76" y="156" width="928" height="1529" fill="none" stroke="rgba(200,168,107,0.6)" stroke-width="2.5" stroke-dasharray="12 8"/>
-        <rect x="76" y="1460" width="928" height="230" fill="rgba(223,54,40,0.08)" stroke="rgba(223,54,40,0.75)" stroke-width="2"/>
-        <line x1="540" y1="920" x2="540" y2="1000" stroke="rgba(223,54,40,0.75)" stroke-width="2"/>
-        <line x1="500" y1="960" x2="580" y2="960" stroke="rgba(223,54,40,0.75)" stroke-width="2"/>
+        <rect x="76" y="156" width="928" height="1529" fill="none" stroke="rgba(200,168,107,0.6)" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="12 8"/>
+        <rect x="76" y="1460" width="928" height="230" fill="rgba(223,54,40,0.08)" stroke="rgba(223,54,40,0.75)" stroke-width="1.75" stroke-linecap="round"/>
+        <line x1="540" y1="920" x2="540" y2="1000" stroke="rgba(223,54,40,0.75)" stroke-width="1.75" stroke-linecap="round"/>
+        <line x1="500" y1="960" x2="580" y2="960" stroke="rgba(223,54,40,0.75)" stroke-width="1.75" stroke-linecap="round"/>
       </svg>`;
   }
 
@@ -327,16 +329,28 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     if (vidB) vidB.muted = compareAudio !== "right";
   }
 
+  /** 统一专业审片播控条时间码制式：当前时间 / 总时长（MM:SS.cc，总时长未知时显示单值）。 */
+  function fmtTransportTimecode(sec, dur) {
+    const cur = fmtTimecode(sec, fps);
+    return Number.isFinite(dur) && dur > 0 ? `${cur} / ${fmtTimecode(dur, fps)}` : cur;
+  }
+
+  function knownDurationSec() {
+    const vid = getActiveVideoEl();
+    if (vid && Number.isFinite(vid.duration) && vid.duration > 0) return vid.duration;
+    const frames = Number(detail.project?.delivery?.frames || 0);
+    return frames > 0 ? frames / fps : 0;
+  }
+
   function renderScrubberMarkers() {
     const box = container.querySelector("#rv-scrubber-markers");
     if (!box) return;
-    const vid = getActiveVideoEl();
-    const dur = (vid && vid.duration) || Number(detail.project?.delivery?.frames ? detail.project.delivery.frames / fps : 0) || 1;
+    const dur = knownDurationSec() || 1;
     const items = detail.feedback || [];
     box.innerHTML = items.map((it) => {
       const pct = Math.max(0, Math.min(100, (Number(it.timeSec || 0) / dur) * 100));
       const cls = it.status === "verified" ? "scrubber-dot--verified" : (it.status === "fixed" ? "scrubber-dot--fixed" : "");
-      return `<button type="button" class="scrubber-dot ${cls}" style="left:${pct.toFixed(2)}%" data-marker-sec="${Number(it.timeSec || 0)}" title="${escapeHtml(it.id)} @${Number(it.timeSec || 0).toFixed(2)}s: ${escapeHtml(it.comment)}"></button>`;
+      return `<button type="button" class="scrubber-dot ${cls}" style="left:${pct.toFixed(2)}%" data-marker-sec="${Number(it.timeSec || 0)}" title="${escapeHtml(it.id)} @${fmtTimecode(it.timeSec, fps)}: ${escapeHtml(it.comment)}"></button>`;
     }).join("");
     box.querySelectorAll("[data-marker-sec]").forEach((dot) => {
       dot.addEventListener("click", () => seekBoth(Number(dot.dataset.markerSec)));
@@ -347,11 +361,18 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     currentSec = Math.max(0, Number(sec || 0));
     const frame = Math.round(currentSec * fps);
     const tcEl = container.querySelector("#rv-tc-readout");
-    if (tcEl) { tcEl.textContent = fmtTimecode(currentSec, fps); tcEl.title = `第 ${frame} 帧`; }
-    const scrub = container.querySelector("#rv-scrubber");
     const vid = getActiveVideoEl();
+    const dur = knownDurationSec();
+    if (tcEl) { tcEl.textContent = fmtTransportTimecode(currentSec, dur); tcEl.title = `第 ${frame} 帧`; }
+    const scrub = container.querySelector("#rv-scrubber");
     if (scrub && vid && vid.duration) {
-      scrub.value = String((currentSec / vid.duration) * 1000);
+      const ratio = Math.max(0, Math.min(1, currentSec / vid.duration));
+      const pct = `${(ratio * 100).toFixed(3)}%`;
+      const fill = container.querySelector("#rv-scrub-fill");
+      const head = container.querySelector("#rv-scrub-head");
+      if (fill) fill.style.width = pct;
+      if (head) head.style.left = pct;
+      scrub.setAttribute("aria-valuenow", String(Math.round(ratio * 1000)));
     }
     const secInput = container.querySelector("#fb-sec-input");
     if (secInput && document.activeElement !== secInput) {
@@ -469,11 +490,11 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         <div class="fb-item-head">
           <div class="fb-item-tags">
             ${pending ? `<input type="checkbox" class="fb-pick" data-fb-pick="${escapeHtml(it.id)}" ${selectedFb.has(it.id) ? "checked" : ""} title="选中后只为这几条生成修订指令">` : ""}
-            <button type="button" class="btn btn-xs mono" data-seek="${it.timeSec}">${fmtTimecode(it.timeSec, fps)}</button>
+            <button type="button" class="btn btn-xs mono tnum" data-seek="${it.timeSec}">${fmtTimecode(it.timeSec, fps)}</button>
             <span class="fb-status ${st.cls}">${st.label}</span>
             <span class="tag">${escapeHtml(it.category || "质感")}</span>
             ${it.attribution ? `<span class="tag mono">${escapeHtml(it.attribution)}</span>` : ""}
-            ${it.severity === "must" ? `<span class="tag" style="background:#FEE2E2;color:#991B1B">必改</span>` : ""}
+            ${it.severity === "must" ? `<span class="tag rv-tag-must">必改</span>` : ""}
             ${it.fixedIn ? `<span class="tag mono">${escapeHtml(it.fixedIn)}</span>` : ""}
           </div>
           <div class="fb-item-actions">${actions}</div>
@@ -489,7 +510,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           </div>` : ""}
         ${reopenNote ? `<div class="fb-reopen-note">退回说明：${escapeHtml(reopenNote.note)}</div>` : ""}
         ${agentNote && it.status !== "open" ? `<div class="fb-agent-note"><span>Agent</span><span class="cmp-clamp" title="点击展开全文">${escapeHtml(agentNote.note)}</span></div>` : ""}
-        ${it.sceneId ? `<div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:4px">${escapeHtml(it.sceneId)}${it.shotId ? " / " + escapeHtml(it.shotId) : ""}</div>` : ""}
+        ${it.sceneId ? `<div class="mono rv-meta-xs u-mt-1">${escapeHtml(it.sceneId)}${it.shotId ? " / " + escapeHtml(it.shotId) : ""}</div>` : ""}
       </div>`;
   }
 
@@ -519,7 +540,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     if (!rev) return "";
     const st = REV_STATUS[rev.status] || rev.status;
     const revPicker = revs.length > 1 ? `
-      <select class="select mono" id="rev-history-sel" style="width:auto;padding:2px 8px;font-size:11px;margin-left:auto">
+      <select class="select mono rv-rev-picker" id="rev-history-sel">
         ${[...revs].reverse().map((r) => `<option value="${escapeHtml(r.id)}" ${r.id === rev.id ? "selected" : ""}>${escapeHtml(r.id)} (${escapeHtml(REV_STATUS[r.status] || r.status)})</option>`).join("")}
       </select>` : "";
 
@@ -531,7 +552,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const changedFiles = rev.changedFiles || [];
     return `
       <div class="rev-card ${bad ? "rev-card--bad" : warn ? "rev-card--warn" : "rev-card--ok"}">
-        <div class="rev-card-head" style="gap:8px">
+        <div class="rev-card-head">
           <strong>${escapeHtml(rev.id)} · ${escapeHtml(st)}</strong>
           <span class="mono rev-card-meta">${fmtCost(rev.costUsd)}${rev.wallSec ? ` · ${fmtWall(rev.wallSec)}` : ""}${rev.model ? ` · ${escapeHtml(rev.model)}` : ""}${rev.numTurns ? ` · ${rev.numTurns}轮` : ""}</span>
           ${revPicker}
@@ -539,7 +560,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         <div class="rev-card-body">
           ${rev.toVersion ? `<span class="mono">${escapeHtml(rev.fromVersion || "—")} → ${escapeHtml(rev.toVersion)}</span> · ` : ""}
           已修复 ${fixed} / ${results.length || (rev.feedbackIds || []).length} 条
-          ${bad && rev.exitCode !== undefined && rev.exitCode !== null ? `<span class="mono" style="color:#B91C1C"> · exit=${escapeHtml(rev.exitCode)}</span>` : ""}
+          ${bad && rev.exitCode !== undefined && rev.exitCode !== null ? `<span class="mono u-danger"> · exit=${escapeHtml(rev.exitCode)}</span>` : ""}
         </div>
         ${(rev.warnings || []).length ? `<ul class="rev-warn">${rev.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : ""}
         ${rev.agentNotes && String(rev.agentNotes).trim() && String(rev.agentNotes).trim() !== "无" ? `
@@ -549,12 +570,12 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         ${(rev.outsideChanges || []).length ? `<div class="rev-warn">项目目录之外出现改动（已保留，未回滚）：<span class="mono">${rev.outsideChanges.slice(0, 6).map(escapeHtml).join("、")}</span></div>` : ""}
         ${changedFiles.length ? `
           <details class="rev-files">
-            <summary class="mono" style="cursor:pointer">改动文件 (${changedFiles.length})</summary>
+            <summary class="mono u-cursor-pointer">改动文件 (${changedFiles.length})</summary>
             <pre class="mono">${escapeHtml(changedFiles.join("\n"))}</pre>
           </details>` : ""}
         ${frames.length ? `
-          <div style="margin-top:8px">
-            <div class="mono" style="font-size:11px;color:var(--ink-muted)">审片抽帧对照 (${frames.length})</div>
+          <div class="u-mt-2">
+            <div class="mono rv-meta-xs">审片抽帧对照 (${frames.length})</div>
             <div class="rev-frames-grid">
               ${frames.map((fr) => `
                 <button type="button" class="rev-frame-thumb" data-zoom-img="${escapeHtml(fr.url)}" data-zoom-title="${escapeHtml(rev.id + ' · ' + fr.name)}">
@@ -583,8 +604,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         <div class="cmp-chips">
           ${items.map((x, i) => `
             <button class="cmp-chip ${i === cmpIdx ? "is-active" : ""} cmp-chip--${escapeHtml(x.fb.status)}" data-cmp-idx="${i}">
-              <span class="mono">${escapeHtml(x.fb.id)}</span>
-              <span class="mono">${fmtTimecode(x.fb.timeSec, fps)}</span>
+              <span class="mono tnum">${escapeHtml(x.fb.id)}</span>
+              <span class="mono tnum">${fmtTimecode(x.fb.timeSec, fps)}</span>
             </button>`).join("")}
           <button class="cmp-exit" id="cmp-exit" title="退出逐条对照">退出</button>
         </div>
@@ -626,7 +647,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       <div class="cmp-diff" role="status">
         ${loopBtn}
         <span class="cmp-diff-text"><strong>${escapeHtml(d.headline)}</strong> <span class="cmp-diff-note">${escapeHtml(d.note)}</span></span>
-        ${(d.ranges || []).slice(0, 6).map((r) => `<button class="btn btn-dark btn-xs mono" data-diff-seek="${r.startSec}">${fmtTimecode(r.startSec, fps)}–${fmtTimecode(r.endSec, fps)}</button>`).join("")}
+        ${(d.ranges || []).slice(0, 6).map((r) => `<button class="btn btn-dark btn-xs mono tnum" data-diff-seek="${r.startSec}">${fmtTimecode(r.startSec, fps)}–${fmtTimecode(r.endSec, fps)}</button>`).join("")}
       </div>`;
   }
 
@@ -659,21 +680,50 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       audioUrl: tl?.audio ? `/files/projects/${pid}/${tl.audio}` : null,
     });
     const playBtn = container.querySelector("#rv-html-play");
+    const htmlScrub = container.querySelector("#rv-html-scrub");
+    const htmlFill = container.querySelector("#rv-html-scrub-fill");
+    const htmlHead = container.querySelector("#rv-html-scrub-head");
+    const setHtmlRatio = (ratio) => {
+      const clamped = Math.max(0, Math.min(1, ratio || 0));
+      const pct = `${(clamped * 100).toFixed(3)}%`;
+      if (htmlFill) htmlFill.style.width = pct;
+      if (htmlHead) htmlHead.style.left = pct;
+      htmlScrub?.setAttribute("aria-valuenow", String(Math.round(clamped * 1000)));
+    };
     htmlStage.onTime((t, playing) => {
       currentSec = t;
       const tc = container.querySelector("#rv-html-tc");
-      if (tc) { tc.textContent = fmtTimecode(t, fps); tc.title = `第 ${Math.round(t * fps)} 帧`; }
-      if (playBtn) playBtn.textContent = playing ? "暂停" : "播放";
-      const scrub = container.querySelector("#rv-html-scrub");
-      if (scrub && dur && document.activeElement !== scrub) scrub.value = String((t / dur) * 1000);
+      if (tc) { tc.textContent = fmtTransportTimecode(t, dur); tc.title = `第 ${Math.round(t * fps)} 帧`; }
+      if (playBtn) playBtn.innerHTML = `${uiIcon(playing ? "pause" : "play", { size: 13 })}<span>${playing ? "暂停" : "播放"}</span>`;
+      if (dur) setHtmlRatio(t / dur);
       const secInput = container.querySelector("#fb-sec-input");
       if (secInput && document.activeElement !== secInput) secInput.value = t.toFixed(2);
       updateFbContext();
     });
     htmlStage.seek(currentSec);
-    container.querySelector("#rv-html-scrub")?.addEventListener("input", (e) => {
-      if (dur) htmlStage.seek((Number(e.target.value) / 1000) * dur);
-    });
+    if (htmlScrub) {
+      const seekHtml = (clientX) => {
+        if (!dur) return;
+        const r = htmlScrub.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+        htmlStage.seek(ratio * dur);
+        setHtmlRatio(ratio);
+      };
+      htmlScrub.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        if (e.isTrusted) htmlScrub.setPointerCapture(e.pointerId);
+        seekHtml(e.clientX);
+        const onMove = (ev) => seekHtml(ev.clientX);
+        const onUp = () => {
+          htmlScrub.removeEventListener("pointermove", onMove);
+          htmlScrub.removeEventListener("pointerup", onUp);
+          htmlScrub.removeEventListener("pointercancel", onUp);
+        };
+        htmlScrub.addEventListener("pointermove", onMove);
+        htmlScrub.addEventListener("pointerup", onUp);
+        htmlScrub.addEventListener("pointercancel", onUp);
+      });
+    }
     playBtn?.addEventListener("click", () => (htmlStage.playing ? htmlStage.pause() : htmlStage.play()));
     container.querySelector("#rv-html-back")?.addEventListener("click", () => htmlStage.step(-1));
     container.querySelector("#rv-html-fwd")?.addEventListener("click", () => htmlStage.step(1));
@@ -684,7 +734,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const curExp = exportsList[selectedExportIdx] || exportsList[0];
 
     if (stageMode === "single") {
-      if (!curExp) return `<div class="empty-state" style="color:#A1A1AA">这个视频还没出片。可以切到「网页实时预览」先看，或者去分镜精修点「生成视频」。</div>`;
+      if (!curExp) return `<div class="empty-state rv-stage-empty">这个视频还没出片。可以切到「网页实时预览」先看，或者去分镜精修点「生成视频」。</div>`;
       return `
         <div class="video-frame-wrap">
           <video id="rv-video-main" src="${escapeHtml(curExp.url)}" playsinline preload="metadata"></video>
@@ -694,18 +744,23 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     }
 
     if (stageMode === "html") {
-      if (!detail.htmlPlayerUrl) return `<div class="empty-state" style="color:#A1A1AA">该项目无 output_video.html。</div>`;
+      if (!detail.htmlPlayerUrl) return `<div class="empty-state rv-stage-empty">该项目无 output_video.html。</div>`;
       setTimeout(mountHtmlStage, 0);
       return `
         <div class="rv-html-stage">
           <p class="rv-src-note">实时预览当前工程，不是成片</p>
           <div id="rv-html-stage-host" class="rv-html-stage-host"></div>
-          <input type="range" class="scrubber rv-html-scrub" id="rv-html-scrub" min="0" max="1000" value="0" aria-label="网页实时预览进度">
+          <div class="dk-scrub-rail rv-html-scrub" id="rv-html-scrub" role="slider" tabindex="0" aria-label="网页实时预览进度" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+            <div class="dk-scrub-track">
+              <div class="dk-scrub-fill" id="rv-html-scrub-fill"></div>
+              <div class="dk-scrub-head" id="rv-html-scrub-head"></div>
+            </div>
+          </div>
           <div class="rv-html-transport" role="toolbar" aria-label="网页实时预览">
-            <button class="btn btn-dark btn-xs" id="rv-html-play">播放</button>
-            <button class="btn btn-dark btn-xs" id="rv-html-back" aria-label="后退一帧">‹ 帧</button>
-            <button class="btn btn-dark btn-xs" id="rv-html-fwd" aria-label="前进一帧">帧 ›</button>
-            <span class="timecode-readout mono" id="rv-html-tc">${fmtTimecode(currentSec, fps)}</span>
+            <button class="btn btn-dark btn-xs" id="rv-html-play">${uiIcon("play", { size: 13 })}<span>播放</span></button>
+            <button class="btn btn-dark btn-xs" id="rv-html-back" aria-label="后退一帧">${uiIcon("step-back", { size: 13 })}<span>帧</span></button>
+            <button class="btn btn-dark btn-xs" id="rv-html-fwd" aria-label="前进一帧"><span>帧</span>${uiIcon("step-forward", { size: 13 })}</button>
+            <span class="timecode-readout mono tnum" id="rv-html-tc">${fmtTransportTimecode(currentSec, knownDurationSec())}</span>
             <span class="rv-html-note">作品实时运行，带旁白；和成片逐帧一致才算导出正确</span>
           </div>
         </div>`;
@@ -730,7 +785,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             </div>
             ${compareLeftUrl
               ? `<video id="rv-video-a" src="${escapeHtml(compareLeftUrl)}" playsinline preload="metadata" ${compareAudio !== "left" ? "muted" : ""}></video>`
-              : `<div class="empty-state" style="color:#A1A1AA">无前置版本（本次为首次导出）</div>`}
+              : `<div class="empty-state rv-stage-empty">无前置版本（本次为首次导出）</div>`}
           </div>
           <div class="compare-slot">
             <div class="compare-slot-head">
@@ -741,7 +796,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             </div>
             ${compareRightUrl
               ? `<video id="rv-video-b" src="${escapeHtml(compareRightUrl)}" playsinline preload="metadata" ${compareAudio !== "right" ? "muted" : ""}></video>`
-              : `<div class="empty-state" style="color:#A1A1AA">暂无右侧对照视频</div>`}
+              : `<div class="empty-state rv-stage-empty">暂无右侧对照视频</div>`}
           </div>
         </div>
       `;
@@ -750,10 +805,10 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const sheet = detail.previews.find((pv) => /contact-sheet\.png$/.test(pv.path));
     if (sheet) {
       setTimeout(() => renderKeyframes(sheet), 0);
-      return `<div class="keyframes" id="rv-keyframes"><div class="empty-state" style="color:#A1A1AA">正在载入关键帧…</div></div>`;
+      return `<div class="keyframes" id="rv-keyframes"><div class="empty-state rv-stage-empty">正在载入关键帧…</div></div>`;
     }
     if (!detail.previews.length) {
-      return `<div class="empty-state" style="color:#A1A1AA">暂无联系表或宫格预览图，可运行「preview」或检查 checks/snapshots。</div>`;
+      return `<div class="empty-state rv-stage-empty">暂无联系表或宫格预览图，可运行「preview」或检查 checks/snapshots。</div>`;
     }
     return `
       <div class="contact-gallery">
@@ -798,7 +853,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             return `
               <button type="button" class="kf" data-kf-sec="${sec}" aria-label="${fmtTimecode(sec, fps)} ${escapeHtml(lineAt(sec))}">
                 <span class="kf-img" style="width:${cellW}px;height:${Math.round(th * scale)}px;background-image:url('${escapeHtml(sheet.url)}');background-size:${img.naturalWidth * scale}px ${img.naturalHeight * scale}px;background-position:-${(margin + c * (tw + pad)) * scale}px -${(margin + r * (th + pad)) * scale}px"></span>
-                <span class="kf-meta mono" title="${escapeHtml(smp.sceneId)}">${escapeHtml(sceneName(smp.sceneId))} · ${fmtTimecode(sec, fps)}</span>
+                <span class="kf-meta mono tnum" title="${escapeHtml(smp.sceneId)}">${escapeHtml(sceneName(smp.sceneId))} · ${fmtTimecode(sec, fps)}</span>
                 <span class="kf-line">${escapeHtml(lineAt(sec))}</span>
               </button>`;
           }).join("")}
@@ -825,17 +880,17 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const scenes = detail.storyboard?.scenes || detail.timing?.acts || [];
       return `
         ${renderRevisionCard()}
-        <div class="panel panel-tight">
-          <div class="section-head" style="margin-bottom:10px">
+        <section class="rv-sec">
+          <div class="section-head rv-head-sm">
             <h3 class="section-title">记一条批注</h3>
-            <span class="mono fb-ctx" id="fb-ctx" aria-live="polite"></span>
+            <span class="mono tnum fb-ctx" id="fb-ctx" aria-live="polite"></span>
           </div>
-          <p class="fb-howto">暂停 → 在画面上点要改的位置 → 说一句。版本、镜头、旁白和截图会自动带上。</p>
+          <p class="fb-howto">暂停 → 点画面标定位置 → 写一句修改意见（自动附带版本、时间码与截图）。</p>
           <details class="fb-cells">
             <summary>不用鼠标标位置</summary>
             <div class="fb-cells-grid" role="group" aria-label="在画面上标出大致位置（可选）"><button type="button" data-fb-cell="0.1667,0.1667" aria-label="位置：左上">左上</button><button type="button" data-fb-cell="0.5000,0.1667" aria-label="位置：中上">中上</button><button type="button" data-fb-cell="0.8333,0.1667" aria-label="位置：右上">右上</button><button type="button" data-fb-cell="0.1667,0.5000" aria-label="位置：左中">左中</button><button type="button" data-fb-cell="0.5000,0.5000" aria-label="位置：正中">正中</button><button type="button" data-fb-cell="0.8333,0.5000" aria-label="位置：右中">右中</button><button type="button" data-fb-cell="0.1667,0.8333" aria-label="位置：左下">左下</button><button type="button" data-fb-cell="0.5000,0.8333" aria-label="位置：中下">中下</button><button type="button" data-fb-cell="0.8333,0.8333" aria-label="位置：右下">右下</button></div>
           </details>
-          <form id="fb-form" style="display:flex;flex-direction:column;gap:9px">
+          <form id="fb-form" class="rv-fb-form">
             <div class="field">
               <label class="visually-hidden" for="fb-comment-input">意见</label>
               <textarea class="textarea" id="fb-comment-input" name="comment" rows="2" required placeholder="例如：30 天晚半拍出现，让观众先读左边"></textarea>
@@ -846,7 +901,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
               <label><input type="radio" name="scope" value="style-spec"> 以后同风格都这样做</label>
             </fieldset>
             <details class="fb-more">
-              <summary>更多（时间、维度、级别、所属幕、归因）</summary>
+              <summary>更多选项（时间、维度、级别、所属幕、归因）</summary>
             <div class="form-grid-3">
               <div class="field">
                 <label class="field-label" for="fb-sec-input">时间 (秒)</label>
@@ -894,17 +949,17 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             </details>
             <button class="btn btn-primary btn-sm btn-block" type="submit">记下这条批注</button>
           </form>
-        </div>
+        </section>
 
-        <div class="panel panel-tight">
-          <div class="section-head" style="margin-bottom:10px">
+        <section class="rv-sec">
+          <div class="section-head rv-head-sm">
             <h3 class="section-title">批注列表 (${fbItems.length})</h3>
           </div>
           ${renderHandoffActions(fbItems)}
           <div class="fb-list">
-            ${[...fbItems].sort((a, b) => ((FB_ORDER[a.status] ?? 5) - (FB_ORDER[b.status] ?? 5)) || (Number(a.timeSec) - Number(b.timeSec))).map((it) => renderFbCard(it)).join("") || `<div class="empty-state" style="padding:22px 10px">暂无审片批注。播放时点击「+ 在此帧记批注」可直接记录帧位置。</div>`}
+            ${[...fbItems].sort((a, b) => ((FB_ORDER[a.status] ?? 5) - (FB_ORDER[b.status] ?? 5)) || (Number(a.timeSec) - Number(b.timeSec))).map((it) => renderFbCard(it)).join("") || `<div class="empty-state rv-empty-fb">暂无审片批注。播放时点击「+ 在此帧记批注」可直接记录帧位置。</div>`}
           </div>
-        </div>
+        </section>
       `;
     }
 
@@ -918,7 +973,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const untested = q ? q.items.filter((it) => it.state === "not-tested" || it.state === "not-applicable") : [];
       const jumpBtns = (it) => (it.jumps || []).slice(0, 8).map((j) => {
         const sec = Number(j.frame) / fps;
-        return `<button type="button" class="btn btn-xs qc-jump" data-qc-jump="${Number(j.frame)}" title="${j.startFrame != null ? `问题段第 ${Number(j.startFrame)}–${Number(j.endFrame)} 帧，跳到其中最明显的第 ${Number(j.frame)} 帧` : `第 ${Number(j.frame)} 帧${j.endFrame != null ? `–${Number(j.endFrame)}` : ""}`}">跳到 ${fmtTimecode(sec, fps)}</button>`;
+        return `<button type="button" class="btn btn-xs mono tnum qc-jump" data-qc-jump="${Number(j.frame)}" title="${j.startFrame != null ? `问题段第 ${Number(j.startFrame)}–${Number(j.endFrame)} 帧，跳到其中最明显的第 ${Number(j.frame)} 帧` : `第 ${Number(j.frame)} 帧${j.endFrame != null ? `–${Number(j.endFrame)}` : ""}`}">跳到 ${fmtTimecode(sec, fps)}</button>`;
       }).join("");
       const qcRow = (it) => `
         <div class="qc-item qc-item--${escapeHtml(it.state)}">
@@ -938,9 +993,9 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           <span class="check-row-val"><span title="${escapeHtml(it.detail || "")}">${escapeHtml(it.text || it.stateLabel)}</span><span class="status-dot ${dotCls(it.state)}"></span></span>
         </div>`;
       const rawReports = checks.map((c) => `
-            <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(24,24,27,0.08)">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <strong class="mono" style="font-size:12px">${escapeHtml(c.file)}</strong>
+            <div class="rv-raw-report">
+              <div class="rv-raw-report-head">
+                <strong class="mono u-text-xs">${escapeHtml(c.file)}</strong>
                 <span class="status-pill"><span class="status-dot ${dotCls(c.status)}"></span>${escapeHtml(c.status)}</span>
               </div>
               ${(c.checks || []).map((ck) => {
@@ -956,10 +1011,10 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                     </span>
                   </div>`;
               }).join("")}
-              ${(c.issues && c.issues.length) ? `<div style="margin-top:6px;font-size:11px;color:#B45309">告警/问题 ${c.issues.length} 项（首条：${escapeHtml(c.issues[0].message || c.issues[0].code)}）</div>` : ""}
+              ${(c.issues && c.issues.length) ? `<div class="rv-check-warn">告警/问题 ${c.issues.length} 项（首条：${escapeHtml(c.issues[0].message || c.issues[0].code)}）</div>` : ""}
             </div>`).join("");
       return `
-        <div class="panel panel-tight">
+        <section class="rv-sec">
           <div class="section-head">
             <h3 class="section-title">质检结论</h3>
             <button class="btn btn-xs" id="rv-rerun-check">重新检查</button>
@@ -987,26 +1042,26 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             </div>`}
 
           ${rs.runCount || rs.cacheEntries ? `
-            <div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:10px">
+            <div class="mono rv-run-meta">
               执行记录 ${rs.runCount || 0} 次 · 累计耗时 ${rs.totalDurationMs || 0} ms · 缓存 ${rs.cacheValidEntries || 0}/${rs.cacheEntries || 0}
             </div>` : ""}
           ${checks.length ? `
             <details class="qc-fold">
               <summary>原始数据（${checks.length} 份报告）</summary>
               ${rawReports}
-            </details>` : `<div class="empty-state" style="padding:18px">暂无 checks/*.json 报告。</div>`}
+            </details>` : `<div class="empty-state rv-empty-compact">暂无 checks/*.json 报告。</div>`}
 
           ${reports.length ? `
-            <div style="margin-top:10px">
-              <div class="section-title" style="font-size:13px;margin-bottom:6px">独立 Reviewer / 对照报告 (${reports.length})</div>
+            <div class="rv-reports-wrap">
+              <div class="section-title rv-sub-title">独立 Reviewer / 对照报告 (${reports.length})</div>
               ${reports.map((rp) => `
-                <details class="report-box" open>
-                  <summary class="mono" style="cursor:pointer;font-size:12px;font-weight:600">${escapeHtml(rp.name)}</summary>
+                <details class="report-box">
+                  <summary class="mono u-cursor-pointer u-text-xs u-fw-600">${escapeHtml(rp.name)}</summary>
                   <pre class="report-pre">${escapeHtml(rp.content.slice(0, 3200))}</pre>
                 </details>
               `).join("")}
             </div>` : ""}
-        </div>
+        </section>
       `;
     }
 
@@ -1022,8 +1077,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const exps = detail.exports || [];
       const deliverVer = (isApproved && detail.project?.approval?.version) || exps[exps.length - 1]?.version || null;
       const coverPanel = `
-          <div class="panel panel-tight">
-            <div class="section-head" style="margin-bottom:8px">
+          <section class="rv-sec">
+            <div class="section-head rv-head-tight">
               <h3 class="section-title">封面</h3>
               ${cv && deliverVer ? `<span class="status-pill"><span class="status-dot ${cv.version === deliverVer ? "dot-pass" : "dot-warn"}"></span>${cv.version === deliverVer ? "随交付包导出" : "版本不一致"}</span>` : ""}
             </div>
@@ -1031,14 +1086,14 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
               <div class="cover-card">
                 ${cv.url ? `<img class="cover-thumb" src="${escapeHtml(cv.url)}" alt="封面：${escapeHtml(cv.version)} 第 ${Number(cv.frame)} 帧">` : ""}
                 <div class="cover-meta">
-                  <div class="mono">${escapeHtml(cv.version)} · 第 ${Number(cv.frame)} 帧（${fmtTimecode(Number(cv.frame) / fps, fps)}）</div>
+                  <div class="mono tnum">${escapeHtml(cv.version)} · 第 ${Number(cv.frame)} 帧（${fmtTimecode(Number(cv.frame) / fps, fps)}）</div>
                   <div>${Number(cv.width) || "?"}×${Number(cv.height) || "?"} 原尺寸 PNG</div>
-                  <div style="color:var(--ink-muted)">${escapeHtml(String(cv.setAt || "").replace("T", " "))}</div>
+                  <div class="u-muted">${escapeHtml(String(cv.setAt || "").replace("T", " "))}</div>
                   ${deliverVer && cv.version !== deliverVer ? `<div class="qc-item-hint">封面来自 ${escapeHtml(cv.version)}，交付的是 ${escapeHtml(deliverVer)}，交付包不会放入；请对 ${escapeHtml(deliverVer)} 重新设置。</div>` : ""}
                 </div>
               </div>` : `<p class="cover-empty">还没有设置封面。不设时平台会用首帧或自动选帧。</p>`}
             <p class="cover-help">${cv ? "更换" : "设置"}：在播放器里定位到想要的画面，点「设为封面」或按 C。</p>
-          </div>`;
+          </section>`;
       const lastExp = exps[exps.length - 1] || null;
       const variants = lastExp?.variants || [];
       const alpha = variants.find((v) => v.kind === "alpha");
@@ -1048,9 +1103,9 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const htmlReason = inferred ? "早期手工项目没有工程记录，不能生成"
         : (!["html-director", "hyperframes"].includes(engine) ? `${engine} 引擎不支持 HTML 作品包` : (!lastExp ? "还没有成片" : ""));
       const purposes = `
-          <div class="panel panel-tight">
-            <div class="section-head" style="margin-bottom:8px"><h3 class="section-title">按用途交付</h3>
-              <span class="mono" style="font-size:11px;color:var(--ink-muted)">${lastExp ? `最新 ${escapeHtml(lastExp.version)}` : "暂无成片"}</span></div>
+          <section class="rv-sec">
+            <div class="section-head rv-head-tight"><h3 class="section-title">按用途交付</h3>
+              <span class="mono rv-meta-xs">${lastExp ? `最新 ${escapeHtml(lastExp.version)}` : "暂无成片"}</span></div>
             <ul class="deliver-purposes">
               <li class="${lastExp ? "" : "is-off"}"><span class="dp-name">发审片 MP4</span>
                 ${lastExp ? `<a class="btn btn-xs" href="${escapeHtml(lastExp.url)}" download="${escapeHtml(pid + "-" + lastExp.version + ".mp4")}">下载</a>` : `<span class="dp-why">还没有成片</span>`}</li>
@@ -1062,87 +1117,87 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                 ${htmlPkg ? `<a class="btn btn-xs" href="${escapeHtml(htmlPkg.url)}" download>下载</a>`
                   : (htmlReason ? `<span class="dp-why">${escapeHtml(htmlReason)}</span>` : `<button class="btn btn-xs" id="rv-make-html">生成（双击离线可播）</button>`)}</li>
             </ul>
-          </div>`;
+          </section>`;
       return `
-        <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="rv-stack-flat">
           ${purposes}
-          <div class="panel panel-tight">
-            <div class="section-head" style="margin-bottom:8px">
+          <section class="rv-sec">
+            <div class="section-head rv-head-tight">
               <h3 class="section-title" title="PRD §12.3 五类交付物">交付包</h3>
               <span class="status-pill"><span class="status-dot ${isApproved ? "dot-pass" : "dot-warn"}"></span>${isApproved ? "已验收" : "还没验收（先出草案）"}</span>
             </div>
-            <p style="font-size:12px;color:#52525B;margin:0 0 10px 0;line-height:1.5">
+            <p class="rv-deliver-desc">
               把成片、可编辑工程、分镜、素材授权清单和检查报告打成一个压缩包；授权不清楚或仅供参考的素材会被拦下，不会混进商用交付。
             </p>
             ${exps.find(x => x.version === deliverVer)?.render?.engine === "remotion-edit" ? `
-              <label style="display:block;margin:8px 0;font-size:12px">
+              <label class="rv-backup-opt">
                 <input type="checkbox" id="rv-full-backup" ${delivering ? "disabled" : ""}>
                 另存本地剪辑备份（含引用原件和字体文件，占用额外磁盘，不放入交付 ZIP）
               </label>` : ""}
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="u-row u-row-wrap">
               ${isApproved ? `
                 <button class="btn btn-primary btn-sm" id="rv-deliver-official" ${delivering ? "disabled" : ""}>${delivering ? "正在归档…" : "生成正式交付包 (ZIP)"}</button>
               ` : `
                 <button class="btn btn-sm" id="rv-deliver-draft" ${delivering ? "disabled" : ""}>${delivering ? "正在归档…" : "导出草案交付包 (ZIP)"}</button>
-                <span style="font-size:11px;color:#B45309;align-self:center">在看片页验收后才能生成正式版</span>
+                <span class="rv-deliver-warn">在看片页验收后才能生成正式版</span>
               `}
             </div>
-          </div>
+          </section>
           ${coverPanel}
 
-          <div class="panel panel-tight">
-            <div class="section-head" style="margin-bottom:8px">
+          <section class="rv-sec">
+            <div class="section-head rv-head-tight">
               <h3 class="section-title">历史交付版本 (${delivs.length})</h3>
             </div>
             ${delivs.length ? delivs.map((d) => {
               const cc = d.categoryCounts || {};
               return `
-                <div style="padding:8px 0;border-bottom:1px solid rgba(24,24,27,0.08);font-size:12px">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                    <span class="mono" style="font-weight:600">${escapeHtml(d.version)}</span>
+                <div class="rv-deliv-row">
+                  <div class="rv-deliv-head">
+                    <span class="mono u-fw-600">${escapeHtml(d.version)}</span>
                     <span class="status-pill"><span class="status-dot ${d.draft ? "dot-warn" : "dot-pass"}"></span>${d.draft ? "草案 draft" : "正式 approved"}</span>
                   </div>
-                  <div class="mono" style="font-size:11px;color:var(--ink-muted);margin:4px 0">
+                  <div class="mono rv-deliv-meta">
                     ${escapeHtml((d.createdAt || "").replace("T", " "))} · ${fmtSize(d.zipBytes)} · 成片${cc.video || 0}/工程${cc.editable || 0}/清单${cc.storyboardAssets || 0}/质检${cc.qualityReports || 0}
                   </div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+                  <div class="u-row u-row-wrap u-mt-1">
                     ${d.zipUrl ? `<a class="btn btn-xs btn-primary" href="${escapeHtml(d.zipUrl)}" download="${escapeHtml(d.zipName || "")}">下载 ZIP</a>` : ""}
                     ${d.deliveryMdUrl ? `<a class="btn btn-xs" href="${escapeHtml(d.deliveryMdUrl)}" target="_blank" rel="noopener">DELIVERY.md</a>` : ""}
                     ${d.manifestUrl ? `<a class="btn btn-xs" href="${escapeHtml(d.manifestUrl)}" target="_blank" rel="noopener">Manifest</a>` : ""}
                   </div>
                 </div>
               `;
-            }).join("") : `<div class="empty-state" style="padding:14px">暂无交付归档记录，点击上方按钮导出首份交付包。</div>`}
-          </div>
+            }).join("") : `<div class="empty-state rv-empty-sm">暂无交付归档记录，点击上方按钮导出首份交付包。</div>`}
+          </section>
 
-          <div class="panel panel-tight" id="rv-triage-panel">
+          <section class="rv-sec" id="rv-triage-panel">
             ${renderTriageInnerHtml()}
-          </div>
+          </section>
         </div>
       `;
     }
 
     return `
-      <div class="panel panel-tight" style="display:flex;flex-direction:column;gap:12px">
-        <div class="section-head" style="margin-bottom:0">
+      <section class="rv-sec u-stack">
+        <div class="section-head rv-head-flush">
           <h3 class="section-title">导演与工程摘要</h3>
           <button class="btn btn-xs" id="rv-open-static">导出审核页</button>
         </div>
-        <div style="font-size:12px;color:#52525B;line-height:1.7">
-          <div>项目：<strong style="color:#18181B">${escapeHtml(detail.project.title)}</strong></div>
+        <div class="rv-info-meta">
+          <div>项目：<strong class="u-ink-1">${escapeHtml(detail.project.title)}</strong></div>
           <div title="${escapeHtml(pid)} · ${escapeHtml(detail.project.engine)} · ${escapeHtml(detail.project.timingDriver)}">${escapeHtml(aspectName(detail.project?.delivery?.width, detail.project?.delivery?.height))} · ${detail.project.timingDriver === "speech" ? "跟着口播走" : "不跟口播"}</div>
           <div class="mono">风格: ${escapeHtml(detail.project.styleRef || "项目独立风格")}</div>
         </div>
         <div>
-          <div class="field-label" style="margin-bottom:4px">旁白 / 脚本正文</div>
-          <pre style="margin:0;white-space:pre-wrap;font:inherit;font-size:12px;background:#F7F6F3;padding:10px;border-radius:6px;max-height:180px;overflow:auto">${escapeHtml(detail.script || "（无脚本）")}</pre>
+          <div class="field-label u-mb-1">旁白 / 脚本正文</div>
+          <pre class="rv-script-pre">${escapeHtml(detail.script || "（无脚本）")}</pre>
         </div>
         ${detail.stylePackMd ? `
           <div>
-            <div class="field-label" style="margin-bottom:4px">STYLE_PACK.md 节选</div>
-            <pre class="mono" style="margin:0;white-space:pre-wrap;font-size:11px;background:#F7F6F3;padding:10px;border-radius:6px;max-height:180px;overflow:auto">${escapeHtml(detail.stylePackMd.slice(0, 1200))}</pre>
+            <div class="field-label u-mb-1">STYLE_PACK.md 节选</div>
+            <pre class="mono rv-code-pre">${escapeHtml(detail.stylePackMd.slice(0, 1200))}</pre>
           </div>` : ""}
-      </div>
+      </section>
     `;
   }
 
@@ -1216,8 +1271,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         syncTimecodeUI(master.currentTime);
         renderScrubberMarkers();
       });
-      master.addEventListener("play", () => { if (playBtn) playBtn.textContent = "暂停"; });
-      master.addEventListener("pause", () => { if (playBtn) playBtn.textContent = "播放"; });
+      master.addEventListener("play", () => { if (playBtn) playBtn.innerHTML = `${uiIcon("pause", { size: 13 })}<span>暂停</span>`; });
+      master.addEventListener("pause", () => { if (playBtn) playBtn.innerHTML = `${uiIcon("play", { size: 13 })}<span>播放</span>`; });
     }
     if (stageMode === "compare" && vidA && vidA !== master) {
       vidA.addEventListener("loadedmetadata", () => {
@@ -1409,15 +1464,20 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     host.innerHTML = `
       <div class="stage-controls">
         <div class="scrubber-wrap">
-          <input type="range" class="scrubber" id="rv-scrubber" min="0" max="1000" value="0">
-          <div class="scrubber-markers" id="rv-scrubber-markers"></div>
+          <div class="dk-scrub-rail" id="rv-scrubber" role="slider" tabindex="0" aria-label="审片播放进度" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+            <div class="dk-scrub-track">
+              <div class="dk-scrub-fill" id="rv-scrub-fill"></div>
+              <div class="scrubber-markers" id="rv-scrubber-markers"></div>
+              <div class="dk-scrub-head" id="rv-scrub-head"></div>
+            </div>
+          </div>
         </div>
         <div class="controls-row">
           <div class="controls-group">
-            <button class="btn btn-dark btn-xs" id="rv-btn-play">${isPlaying ? "暂停" : "播放"}</button>
-            <button class="btn btn-dark btn-xs" id="rv-step-back" aria-label="后退一帧">‹ 帧</button>
-            <button class="btn btn-dark btn-xs" id="rv-step-fwd" aria-label="前进一帧">帧 ›</button>
-            <span class="timecode-readout mono" id="rv-tc-readout" title="第 ${Math.round(currentSec * fps)} 帧">${fmtTimecode(currentSec, fps)}</span>
+            <button class="btn btn-dark btn-xs" id="rv-btn-play">${uiIcon(isPlaying ? "pause" : "play", { size: 13 })}<span>${isPlaying ? "暂停" : "播放"}</span></button>
+            <button class="btn btn-dark btn-xs" id="rv-step-back" aria-label="后退一帧">${uiIcon("step-back", { size: 13 })}<span>帧</span></button>
+            <button class="btn btn-dark btn-xs" id="rv-step-fwd" aria-label="前进一帧"><span>帧</span>${uiIcon("step-forward", { size: 13 })}</button>
+            <span class="timecode-readout mono tnum" id="rv-tc-readout" title="第 ${Math.round(currentSec * fps)} 帧">${fmtTransportTimecode(currentSec, knownDurationSec())}</span>
           </div>
           <div class="controls-group">
             ${stageMode === "compare" ? `
@@ -1428,8 +1488,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             <button class="btn btn-dark btn-xs ${showSafeZones ? "btn-crimson" : ""}" id="rv-btn-safezone">安全区</button>
             ${[0.5, 1.0, 1.5].map((r) => `<button class="btn btn-dark btn-xs mono ${playbackRate === r ? "btn-crimson" : ""}" data-rate="${r}">${r}x</button>`).join("")}
             <button class="btn btn-dark btn-xs" id="rv-btn-cover" title="把当前帧设为封面（快捷键 C）" aria-keyshortcuts="C">设为封面</button>
-            <button class="btn btn-dark btn-xs" id="rv-btn-to-desk" title="在「镜头精修」里打开这一刻所在的镜头和旁白">在分镜中打开此处</button>
-            <button class="btn btn-crimson btn-xs" id="rv-btn-mark">+ 在此帧记批注</button>
+            <button class="btn btn-dark btn-xs" id="rv-btn-to-desk" title="在「镜头精修」里打开这一刻所在的镜头和旁白">分镜精修</button>
+            <button class="btn btn-crimson btn-xs" id="rv-btn-mark">+ 此帧打点</button>
           </div>
         </div>
       </div>`;
@@ -1487,11 +1547,41 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const szHost = container.querySelector("#rv-safezone-host");
       if (szHost) szHost.innerHTML = renderSafeZoneSvg();
     });
-    host.querySelector("#rv-scrubber")?.addEventListener("input", (e) => {
-      const m = getActiveVideoEl();
-      if (!m || !m.duration) return;
-      seekBoth((Number(e.target.value) / 1000) * m.duration);
-    });
+    const rvScrub = host.querySelector("#rv-scrubber");
+    if (rvScrub) {
+      const seekAtX = (clientX) => {
+        const m = getActiveVideoEl();
+        if (!m || !m.duration) return;
+        const r = rvScrub.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+        seekBoth(ratio * m.duration);
+      };
+      rvScrub.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("[data-marker-sec]")) return;
+        e.preventDefault();
+        rvScrub.focus({ preventScroll: true });
+        if (e.isTrusted) rvScrub.setPointerCapture(e.pointerId);
+        seekAtX(e.clientX);
+        const onMove = (ev) => seekAtX(ev.clientX);
+        const onUp = () => {
+          rvScrub.removeEventListener("pointermove", onMove);
+          rvScrub.removeEventListener("pointerup", onUp);
+          rvScrub.removeEventListener("pointercancel", onUp);
+        };
+        rvScrub.addEventListener("pointermove", onMove);
+        rvScrub.addEventListener("pointerup", onUp);
+        rvScrub.addEventListener("pointercancel", onUp);
+      });
+      rvScrub.addEventListener("keydown", (e) => {
+        const m = getActiveVideoEl();
+        if (!m || !m.duration) return;
+        const step = e.shiftKey ? 5 : 1;
+        if (e.key === "ArrowLeft") { e.preventDefault(); seekBoth(Math.max(0, currentSec - step)); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); seekBoth(Math.min(m.duration, currentSec + step)); }
+        else if (e.key === "Home") { e.preventDefault(); seekBoth(0); }
+        else if (e.key === "End") { e.preventDefault(); seekBoth(m.duration); }
+      });
+    }
     host.querySelector("#rv-btn-cover")?.addEventListener("click", () => setCoverAtCurrent());
     host.querySelector("#rv-btn-to-desk")?.addEventListener("click", () => {
       ctx.state.storyboardIntent = { pid, sec: currentSec };
@@ -1530,13 +1620,15 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const side = container.querySelector("#rv-side-host");
     if (!side) return;
     side.innerHTML = `
-      <div class="segmented" id="rv-side-tabs" style="width:100%">
-        <button data-tab="feedback" class="${rightTab === "feedback" ? "active" : ""}" style="flex:1">批注 (${(detail.feedback || []).length})</button>
-        <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检${detail.qc ? ` <span class="status-dot ${{ pass: "dot-pass", review: "dot-warn", blocked: "dot-fail" }[detail.qc.verdict] || ""}" aria-hidden="true"></span>${detail.qc.verdict === "review" ? (detail.qc.needsReview || []).length : ""}<span class="sr-only">${escapeHtml(detail.qc.headline)}</span>` : ""}</button>
-        <button data-tab="delivery" class="${rightTab === "delivery" ? "active" : ""}" style="flex:1">交付 (${(detail.deliverables || []).length})</button>
-        <button data-tab="info" class="${rightTab === "info" ? "active" : ""}" style="flex:1">脚本</button>
+      <div class="dk-side-tabs" id="rv-side-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="feedback" class="${rightTab === "feedback" ? "active" : ""}">批注 <span class="tab-count">${(detail.feedback || []).length}</span></button>
+        <button type="button" role="tab" data-tab="checks" class="${rightTab === "checks" ? "active" : ""}">质检${detail.qc ? ` <span class="status-dot ${{ pass: "dot-pass", review: "dot-warn", blocked: "dot-fail" }[detail.qc.verdict] || ""}" aria-hidden="true"></span>${detail.qc.verdict === "review" ? `<span class="tab-count">${(detail.qc.needsReview || []).length}</span>` : ""}<span class="sr-only">${escapeHtml(detail.qc.headline)}</span>` : ""}</button>
+        <button type="button" role="tab" data-tab="delivery" class="${rightTab === "delivery" ? "active" : ""}">交付 <span class="tab-count">${(detail.deliverables || []).length}</span></button>
+        <button type="button" role="tab" data-tab="info" class="${rightTab === "info" ? "active" : ""}">脚本</button>
       </div>
-      ${renderRightPanelHtml()}
+      <div class="dk-side-scroll">
+        ${renderRightPanelHtml()}
+      </div>
     `;
 
     side.querySelectorAll("#rv-side-tabs button").forEach((btn) => {
@@ -1591,7 +1683,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     });
     side.querySelectorAll("[data-zoom-img]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        ctx.openModal(btn.dataset.zoomTitle || "抽帧对照", `<img src="${escapeHtml(btn.dataset.zoomImg)}" style="width:100%;border-radius:6px">`);
+        ctx.openModal(btn.dataset.zoomTitle || "抽帧对照", `<img src="${escapeHtml(btn.dataset.zoomImg)}" class="rv-zoom-img">`);
       });
     });
     side.querySelectorAll("[data-seek]").forEach((btn) => {
@@ -1661,7 +1753,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         await navigator.clipboard.writeText(text);
         ctx.toast("已复制修订指令，粘贴到你的 Codex / Claude Code 会话");
       } catch (err) {
-        if (text) ctx.openModal("修订指令", `<pre class="mono" style="white-space:pre-wrap;font-size:12px">${escapeHtml(text)}</pre>`);
+        if (text) ctx.openModal("修订指令", `<pre class="mono u-pre-wrap u-text-xs">${escapeHtml(text)}</pre>`);
         else ctx.toast(err.message || "生成修订指令失败", true);
       }
     });
@@ -1714,24 +1806,22 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
 
   function drawShell() {
     const del = detail.project?.delivery || {};
+    const portrait = Number(del.height || 1920) > Number(del.width || 1080);
     container.innerHTML = `
-      <div class="filter-bar" style="margin-bottom:14px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-sm" type="button" id="rv-back">← 回到看片</button>
-          <span style="font-size:12px;color:var(--ink-muted)" title="${del.width || 1080}×${del.height || 1920} · ${fps}fps · ${escapeHtml(detail.project.engine)}">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
-        </div>
-        <div id="rv-header-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
-      </div>
-
-      <div class="review-layout">
+      <div class="review-layout${portrait ? " is-portrait" : ""}">
         <section class="stage-box">
           <div class="stage-topbar">
+            <div class="rv-topbar-left">
+              <button class="btn btn-dark btn-xs" type="button" id="rv-back">${uiIcon("arrow-left", { size: 13 })}<span>看片</span></button>
+              <span class="rv-aspect-meta mono" title="${del.width || 1080}×${del.height || 1920} · ${fps}fps · ${escapeHtml(detail.project.engine)}">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
+            </div>
             <div class="segmented segmented-dark" id="rv-mode-seg">
               <button data-mode="single" class="${stageMode === "single" ? "active" : ""}">成片播放</button>
               <button data-mode="compare" class="${stageMode === "compare" ? "active" : ""}">并排对照</button>
               <button data-mode="html" class="${stageMode === "html" ? "active" : ""}" ${detail.htmlPlayerUrl ? "" : `disabled title="这类视频没有网页版画面，只能看出片后的视频"`}>网页实时预览</button>
               <button data-mode="contacts" class="${stageMode === "contacts" ? "active" : ""}">全片关键帧</button>
             </div>
+            <div id="rv-header-actions" class="u-row u-row-wrap"></div>
           </div>
 
           <div class="stage-viewport ${stageMode === "compare" ? "is-compare" : ""}" id="rv-stage-viewport"></div>
@@ -1739,7 +1829,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           <div id="rv-controls-host"></div>
         </section>
 
-        <aside class="review-side" id="rv-side-host"></aside>
+        <aside class="review-side dk-inspector-pane" id="rv-side-host"></aside>
       </div>
     `;
 
