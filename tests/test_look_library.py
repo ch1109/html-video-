@@ -286,6 +286,8 @@ def test_policy_request_respects_negations(root):
 
 def test_negation_scope_and_unknown(root):
     assert "三维" in rec.parse("温暖一点，不要三维")["avoid"] and "温暖" in rec.parse("温暖一点，不要三维")["moods"]
+    stripped = rec.NEGATION.sub(" ", "不要鸡汤的科普")
+    assert "科普" in stripped and "鸡汤" not in stripped
     assert rec.recommend(root, "qwerty")["items"] == []
     with pytest.raises(lib.LookError):
         rec.recommend(root, intent={"moods": ["不存在"]})

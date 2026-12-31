@@ -360,7 +360,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             from tools import look_api
             self._send_json(200, look_api.detail(self.root, m.group(1), int((qs.get("revision") or ["0"])[0]) or None, view=(qs.get("view") or [""])[0], entry=(qs.get("entry") or [""])[0]))
             return
-        m = re.fullmatch(r"/api/looks/([a-z]+)", path)
+        m = re.fullmatch(r"/api/looks/([a-zA-Z]+)", path)
         if m and method == "POST":
             from tools import look_api
             self._send_json(200, look_api.act(self.root, m.group(1), self._read_json_body()))

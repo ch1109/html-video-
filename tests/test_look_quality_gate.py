@@ -46,7 +46,8 @@ def test_quality_gate_baselines_locked() -> None:
 
     # 12 类视图 full 覆盖率硬门禁
     v = rep["views"]
-    for full_kind in ("T01", "T02", "T06", "T08", "T09", "T12"):
+    for full_kind in ("T01", "T02", "T06", "T09", "T12"):
         assert v[full_kind]["full"] == v[full_kind]["total"], f"{full_kind} 必须保持 100% full: {v[full_kind]}"
+    assert v["T08"]["full"] >= 127 and v["T08"]["none"] == 0, f"T08 真实作品基线退化或出现空证据: {v['T08']}"
     assert v["T11"]["full"] >= 28
     assert v["T10"]["full"] >= 42

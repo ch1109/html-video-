@@ -13,18 +13,18 @@ def test_atlas_check_clean():
     assert atlas.check(ROOT) == []
 
 
-def test_field01_count_strictly_567_and_states():
+def test_field01_count_strictly_597_and_states():
     d01 = atlas.load(ROOT, "01")
     terms01 = d01["terms"]
-    assert len(terms01) == 567
+    assert len(terms01) == 597
     counts = Counter(t["state"] for t in terms01)
     assert counts["doubt"] == 0
-    assert counts["own"] == 348
+    assert counts["own"] == 378
     assert counts["variant"] == 60
     assert counts["alias"] == 17
     assert counts["moved"] == 40
     assert counts["archive"] == 102
-    assert sum(counts.values()) == 567
+    assert sum(counts.values()) == 597
 
 
 def test_a_class_promotions_and_honest_retentions():
@@ -72,8 +72,8 @@ def test_b_class_moved_cleanly_with_zero_links_or_combos():
 def test_new_target_domain_terms_for_moved_gaps():
     every = atlas.terms(ROOT)
     new_specs = {
-        "W1395": ("02", "复古票据版式", "C01"),
-        "W1396": ("02", "网络粗野主义界面", "D01"),
+        "W1395": ("02", "复古票据版式", "H02"),
+        "W1396": ("02", "网络粗野主义界面", "J01"),
         "W1397": ("12", "色彩脚本", "F01"),
     }
     for wid, (fid, name, sub) in new_specs.items():

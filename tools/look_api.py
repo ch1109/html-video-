@@ -19,6 +19,19 @@ def _project(root: Path, pid: str) -> Path:
     return p
 
 
+def _quality_tier(qi: dict[str, Any] | None, cov: dict[str, Any] | None) -> str:
+    """结合 quarantine.json 与首图 qualityScore 推导等级：隔离项优先，否则 >=95 为 S、>=90 为 A，默认 A。"""
+    if qi and qi.get("tier"):
+        return str(qi["tier"]).upper()
+    score = (cov or {}).get("qualityScore")
+    if isinstance(score, (int, float)) and not isinstance(score, bool):
+        if score >= 95:
+            return "S"
+        if score >= 90:
+            return "A"
+    return "A"
+
+
 def _wall(root: Path, m: dict[str, Any]) -> dict[str, Any]:
     folder = lib.base(root) / "samples" / m["id"]
     loop = lib.read_json(folder / "loop.json", {}) or {}
@@ -50,21 +63,73 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
     styles = [a for a in every.values() if a["kind"] == "style"]
     own = {i for i, by in lib.makers(root).items() if by == "user"}
     from tools import look_like, look_slots
+    tax_view = tax.view(root)
     shown, felt = look_slots.table(root), look_like.moods(root)
+    # 一次性构建 18 域映射、F01 九大维度聚合、隔离表与主色缓存，避免逐条重复扫表
+    field_by_lib = {code: f["id"] for f in tax_view.get("fields") or [] for code in f.get("libs") or []}
+    terms_all = look_atlas.terms(root)
+    linked_fields_by_asset: dict[str, set[str]] = {}
+    f01_dims_by_asset: dict[str, dict[str, set[str]]] = {}
+    for lnk in look_atlas.links(root):
+        tid = lnk.get("term") or ""
+        aid = lnk.get("asset") or ""
+        t_obj = terms_all.get(tid)
+        if not t_obj or not aid:
+            continue
+        fid = t_obj.get("field") or ""
+        if fid:
+            linked_fields_by_asset.setdefault(aid, set()).add(fid)
+        if fid == "01" and t_obj.get("state") in look_atlas.LIVE:
+            dv = t_obj.get("dimValues")
+            if isinstance(dv, dict):
+                bucket = f01_dims_by_asset.setdefault(aid, {})
+                for ax_k, vals in dv.items():
+                    if isinstance(vals, list) and vals:
+                        bucket.setdefault(ax_k, set()).update(str(v) for v in vals if v)
+    f01_axes = list(look_atlas.axes_of(root, "01").keys())
+    f01_dims_map = {
+        aid: {ax_k: sorted(ax_map[ax_k]) for ax_k in f01_axes if ax_map.get(ax_k)}
+        for aid, ax_map in f01_dims_by_asset.items()
+    }
+    q_items = lib.quarantine_items(root)
+    color_cache = media.dominant_colors_cache(root)
+    sketches_map = {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}
     for r in rows:
-        r["own"] = r["id"] in own
-        if c := media.cover(root, r["id"]):
-            r["cover"] = c
-        have = shown[r["id"]]["have"]
+        rid = r["id"]
+        r["own"] = rid in own
+        cov = media.cover(root, rid)
+        if cov:
+            r["cover"] = cov
+        r["mediaMeta"] = media.media_meta(root, rid, cov, smp_index.get(rid), sketches_map.get(rid))
+        r["dominantColors"] = list(color_cache.get(rid) or [])
+        qi = q_items.get(rid)
+        r["quarantined"] = bool(qi and not qi.get("protected"))
+        r["qualityTier"] = _quality_tier(qi, cov)
+        if qi:
+            r["quarantineInfo"] = {k: qi[k] for k in ("tier", "reason", "rule", "protected", "recoverable") if k in qi}
+        fids = set(linked_fields_by_asset.get(rid) or ())
+        if r.get("lib") in field_by_lib:
+            fids.add(field_by_lib[r["lib"]])
+        for code in r.get("also") or []:
+            if code in field_by_lib:
+                fids.add(field_by_lib[code])
+        r["fieldIds"] = sorted(fids)
+        r["f01Dims"] = f01_dims_map.get(rid, {})
+        have = shown[rid]["have"]
         r["grade"] = next((g for g in ("applied", "principle") if have.get(g)), "")
         r["films"] = have.get("film", 0)
-        t = (every[r["id"]].get("spec") or {}).get("traits") or {}
+        t = (every[rid].get("spec") or {}).get("traits") or {}
         r["feel"] = {k: t[k] for k in ("dir", "tempo") if t.get(k)}
-        if r["id"] in felt and not r["facets"]:
-            r["facets"] = {"moods": felt[r["id"]], "basis": "ai"}
-    return {"items": rows, **found, "taxonomy": tax.view(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
+        if rid in felt and not r["facets"]:
+            r["facets"] = {"moods": felt[rid], "basis": "ai"}
+    q_summary = {
+        "count": len(q_items),
+        "hidden": sum(not bool(v.get("protected")) for v in q_items.values()),
+        "protected": sum(bool(v.get("protected")) for v in q_items.values()),
+    }
+    return {"items": rows, **found, "taxonomy": tax_view, "samples": {i: _wall(root, m) for i, m in smp_index.items()},
             "taste": look_taste.rank(root, q.get("pid", ""), every=every),
-            "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
+            "sketches": sketches_map, "user": user, "summary": lib.summary(root), "quarantineSummary": q_summary,
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
             "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "promptNames": prompts.KINDS, "locks": look.LOCKS, "basis": lib.BASIS,
             "tests": tests(root), "bindings": lib.read_json(lib.base(root) / "bindings.json", {}) or {}, "recipes": look.recipes(root), "pending": len([p for p in lib.proposals(root) if p["status"] == "pending"])}
@@ -112,7 +177,10 @@ def detail(root: Path, aid: str, revision: int | None = None, *, view: str = "",
     a["place"] = tax.place(root, a)
     a["entries"] = cat.for_asset(root, aid)
     from tools import look_pages
+    qi = lib.quarantine_items(root).get(aid)
+    cov = media.cover(root, aid)
     return {"page": look_pages.build(root, aid, view=view, entry=entry) if revision is None else None, "asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "codeFacts": look_web.facts(code) if code else None, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
+            "quarantine": qi, "quarantined": bool(qi and not qi.get("protected")), "qualityTier": _quality_tier(qi, cov), "dominantColors": media.dominant_colors(root, aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
             "sample": _wall(root, m) if m else None,
             "live": {**_wall(root, live), "sketch": bool(live.get("sketch")), "sharp": live.get("scale", 3) > 1, "from": s["shown"], "vendor": live.get("tech") or []} if live and (live.get("sketch") or s["shown"] != aid) else None,
@@ -185,6 +253,10 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return lib.mark(root, favorite=b.get("id"), on=bool(b.get("on", True)), merge=b.get("merge"))
     if action == "seen":
         return lib.mark(root, seen=b.get("id"))
+    if action == "saveFilter":
+        return lib.save_filter(root, b)
+    if action == "dropFilter":
+        return lib.drop_filter(root, str(b.get("id") or ""))
     if action == "save":
         return lib.save(root, b.get("id"), b.get("patch") or {}, base_revision=b.get("baseRevision"), by=by, basis="human", note=str(b.get("note") or ""))
     if action == "restore":

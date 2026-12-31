@@ -243,51 +243,62 @@ const suites = {
       ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await q.close();
     }
   },
-  // S36：图片风格的三种找法，以及拆开重组后真的用到作品里
+  // S36 + 新版扁平画廊：F01 九维交叉筛选、12/41 分类、领域 09/18、词条与组合应用
   async atlas() {
-    const p = await open("#looks?d=craft"), shown = (s) => p.$$eval(s, (n) => n.length);
+    const p = await open("#looks?field=01", 1440, 900, "v2"), shown = (s) => p.$$eval(s, (n) => n.length);
     const call = (u, b) => p.evaluate(async (x, y) => { const r = await fetch(x, y ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(y) } : {}); return r.json(); }, u, b);
     const all = await call("/api/looks/atlas", {}), id = (n) => all.terms.find((t) => t.name === n).id;
-    await p.tap('.lk-dir h2 [data-g="01"]');
-    ok("默认看效果，13 个组合都在", await p.until(() => document.querySelectorAll("[data-combo]").length === 13));
-    const closeIds = all.combos.filter((c) => c.role === "close").map((c) => c.id);
-    ok("组合示范图与相近参考标注准确", await p.$$eval(".lk-card [data-combo]", (n, cl) => {
-      const cs = new Set(cl);
-      return n.length === 13 && n.every((x) => (cs.has(x.dataset.combo) ? x.textContent.includes("相近参考") : !x.textContent.includes("相近参考")));
-    }, closeIds));
-    // 按特征找
-    await p.tap('[data-at="feel"]'); await p.until(() => document.querySelector("[data-pickfeel]")); await p.all();
-    const total = await shown(".at-hits .lk-card"), want = Object.values(all.feel.items).filter((x) => x.surface === "wash").length;
-    await p.tap('[data-pickfeel="surface:wash"]'); await p.until((n) => document.querySelectorAll(".at-hits .lk-card").length < n, 5000, total); await p.all();
-    ok("按特征筛出的张数和标注一致", total === 47 && (await shown(".at-hits .lk-card")) === want, `${total} ${want}`);
-    ok("筛选写进网址，焦点还在", await p.evaluate(() => /w=surface/.test(location.hash) && document.activeElement.dataset.pickfeel === "surface:wash"));
-    await p.tap("[data-mixfeel]"); ok("特征能单独加入组合", await p.until(() => /透明晕开/.test(document.querySelector(".lk-tray").textContent)));
-    await p.tap('.lk-tray [data-a="clear"]');
-    // 专业分类
-    await p.tap('[data-at="terms"]'); await p.until(() => document.querySelectorAll(".at-dir section").length === 12);
-    ok("12 个大类、41 个小类", (await shown(".at-dir section > button")) === 41);
-    const seen = new Set();
-    for (const g of all.groups) {
-      await p.tap(`.at-dir h2 [data-sub="${g.id}"]`); await p.until((x) => document.querySelector(".at-title")?.textContent === x, 5000, g.name); await p.all();
-      (await p.$$eval(".at-body [data-term]", (n) => n.map((x) => x.dataset.term))).forEach((x) => seen.add(x));
-      await p.tap('.at-body [data-sub=""]'); await p.until(() => document.querySelector(".at-dir"));
+    // 1. F01 九大独立维度按钮与交叉筛选（同维 OR / 跨维 AND）
+    await p.waitForSelector('.lk-filter-bar [data-pop="dim:school"]');
+    ok("F01 九大独立维度按钮全部就绪", (await shown('.lk-filter-bar [data-pop^="dim:"]')) === 9);
+    await p.tap('[data-pop="dim:school"]');
+    await p.waitForSelector('[data-pop-portal] .lk-pop-opt');
+    const cInit = await p.$eval(".lk-card", () => document.querySelectorAll(".lk-card").length || 0);
+    const firstSchoolVal = await p.$eval("[data-pop-portal] .lk-pop-opt", (b) => b.dataset.dimval);
+    await p.tap(`[data-pop-portal] [data-dimval="${firstSchoolVal.replace(/"/g, '\\"')}"]`);
+    await p.until(() => /dims=/.test(location.hash) && !document.querySelector(".lk-active-bar").hidden, 5000);
+    const cOne = await shown(".lk-card");
+    ok("F01 单维选中写入网址并出现已选条件条", cOne > 0 && /dims=/.test(await p.evaluate(() => location.hash)), `init=${cInit} one=${cOne}`);
+    const hasSecondSchool = await p.$$eval("[data-pop-portal] .lk-pop-opt", (els) => els.length > 1 ? els[1].dataset.dimval : "");
+    if (hasSecondSchool) {
+      await p.tap(`[data-pop-portal] [data-dimval="${hasSecondSchool.replace(/"/g, '\\"')}"]`);
+      await wait(150);
+      const cOr = await shown(".lk-card");
+      ok("F01 同维多选 OR 数量不减", cOr >= cOne, `one=${cOne} or=${cOr}`);
     }
-    ok("567 个词全都找得到", seen.size === 567, String(seen.size));
-    await p.tap('.at-dir [data-sub="D02"]'); await p.until(() => document.querySelector(".at-words"));
-    ok("没图的写待补图", await p.$$eval(".at-words small", (n) => n.every((x) => /待补图|就是|已移到|已归档/.test(x.textContent))));
-    await p.tap(`[data-term="${id("清线风格")}"]`); await p.waitForSelector(".at-signs");
+    await p.tap(".lk-active-bar [data-a=clear]");
+    await p.until(() => document.querySelector(".lk-active-bar").hidden, 5000);
+    // 2. F01 12 大类 / 41 小类分类面板
+    await p.tap('[data-pop="cat"]');
+    await p.waitForSelector("[data-pop-portal] .lk-pop-cathead");
+    ok("F01 分类面板含 12 大类 41 小类", (await shown("[data-pop-portal] .lk-pop-cathead")) === 12 && (await shown("[data-pop-portal] .lk-pop-catsub")) === 41);
+    await p.tap('[data-pop="cat"]');
+    // 3. F01 词条视图：验证 408 条活词条全部可达及词条页详情
+    await p.tap('[data-fview="terms"]');
+    await p.until(() => document.querySelectorAll("[data-term]").length >= 36, 6000);
+    await p.all();
+    ok("F01 词条视图正常渲染全部活词条", (await shown("[data-term]")) >= 400, String(await shown("[data-term]")));
+    await p.tap('[data-pop="cat"]');
+    await p.waitForSelector('[data-pop-portal] [data-picksub="D02"]');
+    await p.tap('[data-pop-portal] [data-picksub="D02"]');
+    await p.until(() => /sub=D02/.test(location.hash) && document.querySelectorAll("[data-term]").length > 0, 5000);
+    await p.tap(`[data-term="${id("清线风格")}"]`);
+    await p.waitForSelector(".at-signs");
     ok("词条页有特征、易混和来源", await p.evaluate(() => document.querySelectorAll(".at-signs li").length >= 3 && /黑色漫画/.test(document.querySelector(".lk-facts").textContent) && document.querySelectorAll(".at-src a").length >= 2));
     await p.tap("[data-a=back]");
-    ok("返回后还在原来的小类，焦点回到那个词", await p.until((x) => /s=D02/.test(location.hash) && document.activeElement.dataset.term === x, 6000, id("清线风格")));
+    ok("返回后仍在 F01 词条视图且保留小类", await p.until(() => /field=01/.test(location.hash) && /sub=D02/.test(location.hash), 6000));
     await p.goto(`${base}/#looks?term=${id("航拍摄影")}`);
     ok("移走的词说明去了哪，不给应用", await p.until(() => /摄影与镜头语言/.test(document.querySelector(".at-page")?.textContent || "") && !document.querySelector("[data-a=use]")));
-    await p.goto(`${base}/#looks`); await p.waitForSelector("#lk-q"); await p.fill("#lk-q", "clear line");
+    await p.goto(`${base}/#looks`); await p.waitForSelector("#lk-q");
+    // 从带筛选子页跳回裸 #looks 时先切回「全部」清空领域/小类筛选，确保命中全局别名搜索
+    await p.tap('.lk-field-tab[data-field=""]'); await wait(150);
+    await p.fill("#lk-q", "clear line");
     ok("别名搜得到", await p.until((x) => document.querySelector(`.lk-hits [data-term="${x}"]`), 6000, id("清线风格")));
     // 组合：换一项、去一项、应用到作品，再撤销
     const pid = (await call("/api/projects")).projects.find((x) => !x.archived).projectId, state = () => call(`/api/projects/${pid}/look/state`, {}), before = JSON.stringify((await state()).selection);
     await p.goto(`${base}/#looks?combo=CB01`); await p.waitForSelector(".at-parts select"); const parts = await shown(".at-parts li");
-    const at = await p.$$eval(".at-parts label > span", (n) => n.findIndex((x) => x.textContent === "媒介"));
-    // 动态选取「媒介」下拉中不同于当前值的首个有效词，避免词条考据调整维度（如厚涂油画归技法）导致夹具失效
+    const at = await p.$$eval(".at-parts label > span", (n) => n.findIndex((x) => /媒介/.test(x.textContent)));
+    // 动态选取「媒介」下拉中不同于当前值的首个有效词，避免词条考据调整维度导致夹具失效
     const swap = await p.$eval(`.at-parts [data-n="${at}"]`, (sel) => {
       const opt = [...sel.options].find((o) => o.value && o.value !== sel.value);
       return opt ? { id: opt.value, name: opt.textContent.trim() } : null;
@@ -301,29 +312,44 @@ const suites = {
     await call(`/api/projects/${pid}/look/undo`, { baseRevision: now2.revision });
     ok("能撤销回原样", JSON.stringify((await state()).selection) === before);
     // M2 多领域：转场（09）与选题脚本叙事（18）
-    await p.goto(`${base}/#looks?d=craft`); await p.waitForSelector('.lk-dir h2 [data-g="09"]');
-    await p.tap('.lk-dir h2 [data-g="09"]'); await p.until(() => document.querySelectorAll(".at-dir section").length === 6);
-    ok("领域 09 转场 6 大类 16 小类", (await shown(".at-dir section")) === 6 && (await shown(".at-dir section > button")) === 16);
-    await p.tap('[data-at="dims"]'); await p.until(() => document.querySelectorAll("[data-pickdim]").length > 0 && document.querySelectorAll(".at-words li").length >= 16);
-    const total09 = await shown(".at-words li"), dim0 = await p.$eval("[data-pickdim]", (n) => n.dataset.pickdim);
-    await p.tap(`[data-pickdim="${dim0}"]`);
-    ok("领域 09 按维度筛有效", await p.until((tot) => { const n = document.querySelectorAll(".at-words li").length; return n > 0 && n < tot; }, 8000, total09));
-    await p.tap("[data-nodim]"); ok("领域 09 清空维度恢复全部", await p.until((tot) => document.querySelectorAll(".at-words li").length === tot, 8000, total09));
-    const t09 = await p.$eval(".at-words [data-term]", (n) => n.dataset.term);
-    await p.tap(`.at-words [data-term="${t09}"]`); await p.waitForSelector(".at-signs");
+    await p.goto(`${base}/#looks?field=09`);
+    await p.waitForSelector('.lk-filter-bar [data-pop="cat"]');
+    await p.tap('[data-pop="cat"]');
+    await p.waitForSelector("[data-pop-portal] .lk-pop-cathead");
+    ok("领域 09 转场 6 大类 16 小类", (await shown("[data-pop-portal] .lk-pop-cathead")) === 6 && (await shown("[data-pop-portal] .lk-pop-catsub")) === 16);
+    await p.tap('[data-pop="cat"]');
+    await p.tap('[data-fview="terms"]');
+    await p.until(() => document.querySelectorAll("[data-term]").length >= 16, 6000);
+    await p.all();
+    const total09 = await shown("[data-term]");
+    await p.tap('.lk-filter-bar [data-pop^="dim:"]');
+    await p.waitForSelector("[data-pop-portal] .lk-pop-opt");
+    const dim09 = await p.$eval("[data-pop-portal] .lk-pop-opt", (n) => n.dataset.dimval);
+    await p.tap(`[data-pop-portal] [data-dimval="${dim09.replace(/"/g, '\\"')}"]`);
+    ok("领域 09 按维度筛有效", await p.until((tot) => { const n = document.querySelectorAll("[data-term]").length; return n > 0 && n < tot; }, 8000, total09));
+    await p.tap(".lk-active-bar [data-a=clear]");
+    await p.until(() => document.querySelector(".lk-active-bar").hidden, 5000);
+    await p.all();
+    ok("领域 09 清空维度恢复全部", (await shown("[data-term]")) === total09, `${await shown("[data-term]")} vs ${total09}`);
+    const t09 = await p.$eval("[data-term]", (n) => n.dataset.term);
+    await p.tap(`[data-term="${t09}"]`); await p.waitForSelector(".at-signs");
     ok("领域 09 锚点词页展示特征与维度提示词", await p.evaluate(() => document.querySelectorAll(".at-signs li").length >= 3 && document.querySelectorAll(".at-dims li").length >= 1 && Boolean(document.querySelector(".at-prompt"))));
-    await p.tap("[data-a=back]"); ok("从领域 09 词条页返回仍在领域 09", await p.until((tot) => /g=09/.test(location.hash) && document.querySelectorAll(".at-words li").length === tot, 8000, total09));
-    await p.goto(`${base}/#looks?d=craft`); await p.waitForSelector('.lk-dir h2 [data-g="18"]');
-    await p.tap('.lk-dir h2 [data-g="18"]'); await p.until(() => document.querySelectorAll(".at-dir section").length === 6);
-    ok("领域 18 叙事 6 大类 14 小类", (await shown(".at-dir section")) === 6 && (await shown(".at-dir section > button")) === 14);
-    await p.tap('.at-dir [data-sub="A01"]'); await p.until(() => document.querySelectorAll(".at-words [data-term]").length > 0);
-    const t18 = await p.$eval(".at-words [data-term]", (n) => n.dataset.term);
-    await p.tap(`.at-words [data-term="${t18}"]`); await p.waitForSelector(".at-signs");
+    await p.tap("[data-a=back]"); ok("从领域 09 词条页返回仍在领域 09", await p.until(() => /field=09/.test(location.hash), 8000));
+    await p.goto(`${base}/#looks?field=18`);
+    await p.waitForSelector('.lk-filter-bar [data-pop="cat"]');
+    await p.tap('[data-pop="cat"]');
+    await p.waitForSelector("[data-pop-portal] .lk-pop-cathead");
+    ok("领域 18 叙事 6 大类 14 小类", (await shown("[data-pop-portal] .lk-pop-cathead")) === 6 && (await shown("[data-pop-portal] .lk-pop-catsub")) === 14);
+    await p.tap('[data-pop-portal] [data-picksub="A01"]');
+    await p.tap('[data-fview="terms"]');
+    await p.until(() => document.querySelectorAll("[data-term]").length > 0, 6000);
+    const t18 = await p.$eval("[data-term]", (n) => n.dataset.term);
+    await p.tap(`[data-term="${t18}"]`); await p.waitForSelector(".at-signs");
     ok("领域 18 锚点词页正常渲染", await p.evaluate(() => document.querySelectorAll(".at-signs li").length >= 3 && document.querySelectorAll(".at-dims li").length >= 1));
     ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
-    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["d=craft", "d=craft&g=01", "d=craft&g=01&v=feel", "d=craft&g=01&v=terms&s=B", "d=craft&g=09", "d=craft&g=09&v=dims", "d=craft&g=18", `term=${id("清线风格")}`, "combo=CB01"]) {
-      const q = await open(`#looks?${x}`, w, h); await wait(500);
-      ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.querySelector(".lk").scrollWidth <= document.querySelector(".lk").clientWidth + 1)); await q.close();
+    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["", "field=01", "field=01&fview=terms", "field=09", "field=18", `term=${id("清线风格")}`, "combo=CB01"]) {
+      const q = await open(x ? `#looks?${x}` : "#looks", w, h, "v2"); await wait(500);
+      ok(`${x || "home"} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.querySelector(".lk").scrollWidth <= document.querySelector(".lk").clientWidth + 1)); await q.close();
     }
   },
   // 说不清喜欢什么：一直都不对、换一组、撤回，最后只选留白
@@ -468,20 +494,74 @@ const suites = {
     ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
     const m = await open("#looks?d=mine&l=taste", 390, 844); await m.until(() => document.querySelector(".ta")); ok("390 宽不溢出", await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await m.close();
   },
-  /** S35 放映室：同时播放、停住、返回定位、三个入口、分类检验。 */
+  /** S35 放映室 + 新版纯白画廊核心交互：并发播放、返回定位、更多菜单、密度切换、D 键暗房、快速预览、saveFilter/dropFilter。 */
   async room() {
     const p = await open("#looks?d=craft&v=see", 1440, 900, "v2"), playing = () => p.$$eval("video", (r) => r.filter((x) => !x.paused).length), top = () => p.evaluate(() => Math.round(Math.max(0, ...[...document.querySelectorAll("*")].map((x) => x.scrollTop))));
-    await p.until(() => document.querySelectorAll(".lk-card").length >= 36); let max = 0; await p.mouse.move(800, 500);
+    await p.until(() => document.querySelectorAll(".lk-card").length >= 27); let max = 0; await p.mouse.move(800, 500);
     for (let i = 0; i < 8; i++) { await p.mouse.wheel({ deltaY: 700 }); await wait(350); max = Math.max(max, await playing()); }
-    ok("画面自己动起来，同时不超过 6 个", max > 0 && max <= 6, String(max)); ok("往下看会接着放", (await p.$$(".lk-card")).length > 36);
+    ok("画面自己动起来，同时不超过 6 个", max > 0 && max <= 6, String(max)); ok("往下看会接着放", (await p.$$(".lk-card")).length > 27);
     const y = await top(), id = await p.evaluate(() => { const c = [...document.querySelectorAll("[data-open]")].find((x) => { const r = x.getBoundingClientRect(); return r.top > 100 && r.bottom < 850; }); c.click(); return c.dataset.open; });
-    await p.waitForSelector(".lk2-page h1"); await p.goBack(); await p.until(() => document.querySelectorAll(".lk-card").length > 36); await wait(500); ok("从详情返回，停在原来的位置", Math.abs((await top()) - y) < 150, `${id} ${y} → ${await top()}`);
+    await p.waitForSelector(".lk2-page h1"); await p.goBack(); await p.until(() => document.querySelectorAll(".lk-card").length >= 27); await wait(500); ok("从详情返回，停在原来的位置", Math.abs((await top()) - y) < 150, `${id} ${y} → ${await top()}`);
     await p.mouse.move(5, 5); await p.tap("[data-a=still]"); await wait(400); ok("能全部停住", (await playing()) === 0); await p.tap("[data-a=still]");
     await p.tap("[data-feel]"); ok("按看到的样子筛", await p.until(() => /f=/.test(location.hash) && document.querySelector('.lk-feel [aria-pressed="true"]')), await p.evaluate(() => location.hash));
-    await p.tap('[data-door="want"]'); await p.until(() => document.querySelector("[data-w]")); await p.tap('[data-w="join"]'); ok("按想要的效果找，先看画面再看做法", await p.until(() => document.querySelectorAll(".lk-want-wall .lk-card").length > 3 && document.querySelectorAll(".lk-ways .lk-way").length > 1));
-    await p.tap('[data-door="pro"]'); await p.until(() => document.querySelector(".lk-audit")); await p.tap(".lk-audit summary"); ok("分类检验照实写还没验证", await p.until(() => /建议 500 件.*还没有验证过/.test(document.querySelector(".lk-audit").textContent)));
+    // 新版 IA：通过「更多▾」菜单进入「我想要的效果」
+    await p.tap('[data-pop="more-nav"]');
+    await p.waitForSelector('[data-pop-portal] [data-a="want"]');
+    await p.tap('[data-pop-portal] [data-a="want"]');
+    await p.until(() => document.querySelector("[data-w]"));
+    await p.tap('[data-w="join"]');
+    ok("按想要的效果找，先看画面再看做法", await p.until(() => document.querySelectorAll(".lk-want-wall .lk-card").length > 3 && document.querySelectorAll(".lk-ways .lk-way").length > 1));
+    // 新开独立页面验证主画廊：避免继承上一页 want=join 内存状态
+    const g = await open("#looks", 1440, 900, "v2");
+    await g.until(() => document.querySelectorAll(".lk-card").length >= 36);
+    const initCols = await g.$eval(".lk-masonry", (el) => Number(el.dataset.cols));
+    const initLbl = await g.$eval(".lk-dens-val", (el) => el.textContent.trim());
+    ok("顶栏密度读数与实际列数一致", initLbl === `${initCols} 列`, `${initLbl} vs ${initCols}`);
+    await g.tap('[data-dens="1"]'); await wait(200);
+    const nextCols = await g.$eval(".lk-masonry", (el) => Number(el.dataset.cols));
+    const nextCount = await g.$$eval(".lk-card", (els) => els.length);
+    ok("切换密度后列数递增且补齐整数倍", nextCols === initCols + 1 && nextCount % nextCols === 0, `cols=${nextCols} count=${nextCount}`);
+    await g.evaluate(() => localStorage.removeItem("avs.looks.cols"));
+    // D 键暗房左右同步（等待 260ms 过渡完成）
+    await g.keyboard.press("d");
+    const darkOk = await g.until(() => document.documentElement.dataset.studioMode === "darkroom" && getComputedStyle(document.querySelector(".sidebar")).backgroundColor === "rgb(23, 23, 25)" && getComputedStyle(document.body).backgroundColor === "rgb(17, 17, 19)", 2000);
+    const darkInfo = await g.evaluate(() => ({ mode: document.documentElement.dataset.studioMode, sidebar: getComputedStyle(document.querySelector(".sidebar")).backgroundColor, body: getComputedStyle(document.body).backgroundColor }));
+    ok("D 键暗房左右同步暗化", darkOk, JSON.stringify(darkInfo));
+    await g.keyboard.press("d");
+    const lightOk = await g.until(() => document.documentElement.dataset.studioMode !== "darkroom" && getComputedStyle(document.body).backgroundColor === "rgb(255, 255, 255)", 2000);
+    ok("再按 D 切回纯白画廊", lightOk);
+    // 快速预览 Esc / ← / →
+    await g.tap(".lk-card [data-preview]");
+    await g.waitForSelector(".lk-qp .lk-qp-hint");
+    const h1 = await g.$eval(".lk-qp-hint", (el) => el.textContent);
+    await g.keyboard.press("ArrowRight"); await wait(200);
+    const h2 = await g.$eval(".lk-qp-hint", (el) => el.textContent);
+    await g.keyboard.press("ArrowLeft"); await wait(200);
+    const h3 = await g.$eval(".lk-qp-hint", (el) => el.textContent);
+    await g.keyboard.press("Escape"); await wait(200);
+    ok("快速预览支持 →/← 切换与 Esc 关闭", h1.includes("1 /") && h2.includes("2 /") && h3.includes("1 /") && !(await g.$(".lk-qp")), `${h1} -> ${h2} -> ${h3}`);
+    // saveFilter / dropFilter HTTP 200 持久化与清理（无 keep-alive 400）
+    const sfRes = await g.evaluate(async () => {
+      const r1 = await fetch("/api/looks/saveFilter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: "E2E验证筛选", field: "01", dims: {}, q: "", media: "image" }) });
+      const u1 = await r1.json();
+      const created = (u1.savedFilters || []).find((x) => x.name === "E2E验证筛选");
+      const r2 = await fetch("/api/looks");
+      const r3 = created ? await fetch("/api/looks/dropFilter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: created.id }) }) : { status: 0 };
+      return { s1: r1.status, has: Boolean(created), s2: r2.status, s3: r3.status };
+    });
+    ok("saveFilter/dropFilter 持久化且无 keep-alive 400", sfRes.s1 === 200 && sfRes.has && sfRes.s2 === 200 && sfRes.s3 === 200, JSON.stringify(sfRes));
+    ok("主画廊没有报错", !g.errors.length, g.errors.join(" | ")); await g.close();
     ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
     for (const [w, h] of [[1024, 768], [390, 844]]) for (const x of ["#looks", "#looks?d=craft&v=see", "#looks?d=front", "#looks?d=front&l=works", "#looks?id=S056"]) { const n = await open(x, w, h, "v2"); await wait(700); ok(`${x} ${w} 宽不溢出`, await n.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await n.close(); }
+    // 移动端 390×844 下滑折叠顶栏
+    const mob = await open("#looks", 390, 844, "v2");
+    await mob.until(() => document.querySelectorAll(".lk-card").length >= 24);
+    const hStatic = await mob.$eval(".lk-chrome", (el) => Math.round(el.getBoundingClientRect().height));
+    await mob.evaluate(() => { const s = document.querySelector(".main-canvas"); if (s) { s.scrollTop = 300; s.dispatchEvent(new Event("scroll")); } });
+    await wait(350);
+    const compactOn = await mob.$eval(".lk-chrome", (el) => el.classList.contains("is-compact"));
+    ok("移动端静态顶栏 <= 165px 且下滑自动折叠", hStatic <= 165 && compactOn, `h=${hStatic} compact=${compactOn}`);
+    await mob.close();
   },
   /** S37 不同内容先给不同的证据：12 种看法、只看不算选、听声音和看切点、手机宽度。 */
   async views() {

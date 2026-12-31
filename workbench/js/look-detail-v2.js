@@ -1,12 +1,13 @@
 /** 详情页：先给能判断“我想用这个”的证据，再决定带走什么。先看哪种由后端按条目和真实素材定，缺的照实写。 */
 
 import { looks, esc } from "./look-api.js";
-import { openApply } from "./look-apply.js";
+import { openApply, copy } from "./look-apply.js";
 import { openLike } from "./look-like.js";
 import { buildProfile, findProfileCase } from "./look-v2-profiles.js";
 import { createV2Store } from "./look-v2-engine.js";
 import { panels } from "./look-v2-panels.js";
 import { renderV2PrimaryStage, stopAllMedia } from "./look-v2-stage.js";
+import { F01_AXIS_NAMES, F01_AXIS_ORDER } from "./look-atlas.js";
 
 const STRIP = 6; // 首屏缩略条最多放几张，多的收进“全部”
 const TRY = ["T03", "T04"]; // 能当场改时，先试再用
@@ -29,7 +30,7 @@ function compactCaseTitle(c) {
 export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
   const { body, data, env, ctx } = v;
   const d = await looks.get(id, null, { view: env.view, entry: env.entry });
-  if (!body.isConnected) return;
+  if (!body.isConnected || (v.isCurrent && !v.isCurrent())) return;
   looks.act("seen", { id }).then((u) => { data.user = u; }, () => {});
 
   const profile = buildProfile(d), views = profile.view?.others || [];
@@ -53,7 +54,10 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
   const stopStage = () => stopAllMedia(body.querySelector("#lk2-primary-stage"));
 
   /** 网址跟着看法和选段走，刷新、收藏、发给自己都能回到这里 */
-  const sync = () => env.sync?.({ id, entry: env.entry, view: view && view.type !== profile.view?.base ? view.type : "", seg: seg ? seg.map((x) => Math.round(x * 100) / 100).join("-") : "" });
+  const sync = () => {
+    if (!body.isConnected || (v.isCurrent && !v.isCurrent())) return;
+    env.sync?.({ id, entry: env.entry, view: view && view.type !== profile.view?.base ? view.type : "", seg: seg ? seg.map((x) => Math.round(x * 100) / 100).join("-") : "" });
+  };
 
   function enter(type, first = false) {
     view = views.find((x) => x.type === type) || profile.view;
@@ -103,12 +107,49 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
       <div class="lk2-sel-chips">${chips.join("") || `<span class="lk2-meta-text">还没选</span>`}${state.includeWholeStyle ? "" : `<button type="button" class="lk2-link" data-sel="add-whole">加回整套规律</button>`}${state.undoStack.length ? `<button type="button" class="lk2-link" data-sel="undo">撤销</button>` : ""}</div></div>`;
   }
 
+  /** 生成差异化补充元信息（主辅色板、F01 九维标签、摄影建议值、隔离状态）。 */
+  function diffMeta() {
+    const item = v.names?.[id] || d.asset || {};
+    const parts = [];
+    const isQuarantined = Boolean(d.quarantined ?? item.quarantined);
+    const qInfo = d.quarantine || item.quarantineInfo || null;
+    const tier = d.qualityTier || item.qualityTier || "";
+    if (isQuarantined) {
+      const qReason = qInfo?.reason ? `，原因：${esc(qInfo.reason)}` : "";
+      parts.push(`<div class="lk2-quarantine-note" role="note">已隔离（质量等级 ${esc(tier || "C")}${qReason}）：历史直链仍可访问，默认列表已隐藏。</div>`);
+    } else if (tier === "C" || qInfo) {
+      const qReason = qInfo?.reason ? `，${esc(qInfo.reason)}` : "";
+      const prot = qInfo?.protected ? "（受引用保护，仅降权不隐藏）" : "";
+      parts.push(`<div class="lk2-quarantine-note" role="note">质量提示：等级 ${esc(tier || "C")}${qReason}${prot}。</div>`);
+    }
+    const rawColors = Array.isArray(d.dominantColors) && d.dominantColors.length ? d.dominantColors : item.dominantColors;
+    const colors = Array.isArray(rawColors)
+      ? rawColors.filter((h) => typeof h === "string" && /^#[0-9a-f]{3,8}$/i.test(h.trim())).slice(0, 6)
+      : [];
+    if (colors.length) {
+      parts.push(`<div class="lk2-dm-row"><span class="lk2-eyebrow">主辅色板</span><div class="lk2-dm-swatches">${colors.map((h) => `<button type="button" class="lk-qp-swatch" data-hex="${esc(h)}" title="复制色值 ${esc(h)}"><span class="lk-qp-chip" style="--c:${esc(h)}" aria-hidden="true"></span><code>${esc(h)}</code></button>`).join("")}</div></div>`);
+    }
+    const dims = item.f01Dims || {};
+    const dimEntries = F01_AXIS_ORDER.filter((k) => Array.isArray(dims[k]) && dims[k].length);
+    if (dimEntries.length) {
+      parts.push(`<div class="lk2-dm-row"><span class="lk2-eyebrow">视觉维度</span><div class="lk2-dm-tags">${dimEntries.slice(0, 6).map((k) => `<span class="lk-qp-tag"><em>${esc(F01_AXIS_NAMES[k])}</em>${esc(dims[k].slice(0, 2).join("、"))}</span>`).join("")}</div></div>`);
+    }
+    const isPhoto = (Array.isArray(item.fieldIds) && item.fieldIds.includes("11")) || ["C01", "C02", "C06"].includes(item.lib);
+    if (isPhoto) {
+      const cam = item.camera || null;
+      const hasReal = Boolean(cam && (cam.lens || cam.focal || cam.aperture));
+      parts.push(`<div class="lk2-dm-row"><span class="lk2-eyebrow">镜头与用光 ${hasReal ? "" : `<span class="lk-suggest-badge">建议值</span>`}</span><p class="lk2-meta-text">${esc(hasReal ? [cam.lens, cam.focal, cam.aperture].filter(Boolean).join(" · ") : "35–50mm 定焦 · 柔和侧逆光 · 中浅景深（无实拍 EXIF，仅供参考）")}</p></div>`);
+    }
+    return parts.length ? `<div class="lk2-diff-meta">${parts.join("")}</div>` : "";
+  }
+
   function side() {
     const c = store.getViewingCase(), m = store.getSelectionMode(), can = store.canApply(), whole = m === "whole";
     const tryIt = whole && view?.try && TRY.includes(view.type) && ownCase() && state.stageMode !== "live", main = whole && view ? view.use : store.getPrimaryCtaLabel();
     const words = profile.mode !== "sound" && !["T04", "T07", "T09", "T11"].includes(view?.type), only = c && ["reference", "unknown"].includes(c.rights) && c.grade !== "principle";
     return `
       ${profile.coreTraits.length ? `<ul class="lk2-traits">${profile.coreTraits.slice(0, 3).map((t) => `<li${t.label ? "" : ` class="is-plain"`}>${t.label ? `<strong>${esc(t.label)}</strong>` : ""}<span>${esc(t.text)}</span></li>`).join("")}</ul>` : ""}
+      ${diffMeta()}
       <dl class="lk2-terms">${view ? `<div><dt>会带走</dt><dd>${esc(view.take)}</dd></div>` : ""}${profile.fitLimit ? `<div><dt>不适合</dt><dd>${esc(profile.fitLimit.replace(/^不适合/, ""))}</dd></div>` : ""}${only ? `<div><dt>注意</dt><dd>正在看的画面只能参考，不能放进作品</dd></div>` : ""}</dl>
       ${selection()}
       <div class="lk2-cta-wrap">
@@ -167,11 +208,61 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
         </div></details></div></section>`;
   }
 
+  /** 按当前静态单图的真实宽高比为详情页展框切换 .is-portrait / .is-square，消除竖幅与方幅左右过宽黑边。 */
+  function fitImageStageAspect(host, c) {
+    const bezel = host.querySelector(".lk2-bezel");
+    const frame = host.querySelector(".lk2-stage-frame");
+    const img = frame?.querySelector(".lk2-img-zoom-btn img");
+    if (!bezel || !frame || !img || c?.mediaType !== "image" || state.stageMode === "live") return;
+
+    const apply = (rawAr) => {
+      bezel.classList.remove("is-portrait", "is-square");
+      frame.classList.remove("is-portrait", "is-square");
+      const ar = Number(rawAr);
+      if (!Number.isFinite(ar) || ar <= 0) {
+        frame.style.removeProperty("--ar");
+        return;
+      }
+      const rounded = Math.round(Math.min(2.6, Math.max(0.45, ar)) * 10000) / 10000;
+      if (ar < 0.9) {
+        bezel.classList.add("is-portrait");
+        frame.classList.add("is-portrait");
+        frame.style.setProperty("--ar", String(rounded));
+      } else if (ar <= 1.15) {
+        bezel.classList.add("is-square");
+        frame.classList.add("is-square");
+        frame.style.setProperty("--ar", String(rounded));
+      } else {
+        frame.style.removeProperty("--ar");
+      }
+    };
+
+    const metaAr = Number(c.width) > 0 && Number(c.height) > 0
+      ? Number(c.width) / Number(c.height)
+      : Number(c.aspectRatio) > 0
+        ? Number(c.aspectRatio)
+        : (c.id === profile.cases[0]?.id ? Number(d.mediaMeta?.aspectRatio || v.names?.[id]?.mediaMeta?.aspectRatio || 0) : 0);
+    if (metaAr > 0) apply(metaAr);
+
+    if (img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      apply(img.naturalWidth / img.naturalHeight);
+    } else {
+      img.addEventListener("load", () => {
+        if (img.isConnected && img.naturalWidth > 0 && img.naturalHeight > 0) {
+          apply(img.naturalWidth / img.naturalHeight);
+        }
+      }, { once: true });
+    }
+  }
+
   // ---------------------------------------------------------------- 画
   function stage() {
     const host = body.querySelector("#lk2-primary-stage");
     body.querySelector(".lk2-page").toggleAttribute("data-live", state.stageMode === "live");
-    if (host) renderV2PrimaryStage(host, store, toast, { view, seg, redraw: () => { stage(); redo(); }, onRange: (r) => { seg = r; sync(); } });
+    if (host) {
+      renderV2PrimaryStage(host, store, toast, { view, seg, redraw: () => { stage(); redo(); }, onRange: (r) => { seg = r; sync(); } });
+      fitImageStageAspect(host, store.getViewingCase());
+    }
   }
   /** 只刷新选择和说明，正在播的画面不动 */
   function redo() {
@@ -238,6 +329,8 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     async "export-mp4"() { toast("正在导出视频…"); const r = await looks.act("export", { id: profile.id, params: state.params || {}, duration: state.paramSec || null, aspect: state.viewingAspect }); toast(`导出完成：${r.width}×${r.height}`); window.open(r.url, "_blank", "noopener"); },
   };
   body.onclick = (e) => {
+    const hexBtn = e.target.closest?.("[data-hex]");
+    if (hexBtn) { copy(ctx, hexBtn.dataset.hex, `已复制色值 ${hexBtn.dataset.hex}`); return; }
     const b = e.target.closest("button"), s = b?.dataset;
     if (!b || b.closest("#lk2-primary-stage, #lk2-compare-host, #lk2-prompt-host")) return;
     const act = s.act || s.nav || s.more;

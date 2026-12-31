@@ -32,7 +32,7 @@ DIM_EN = {"layout": "Layout grid", "type": "Typography", "color": "Colour", "mat
           "rhythm": "Rhythm and holds", "transition": "Transitions", "sound": "Sound", "narrative": "Narrative"}
 TOKEN = re.compile(r"\{([tcxp]):([^{}]*)\}")
 CONTEXT = re.compile(r"(?:按照|参考|参照|依照|如|见)(?:上方|上图|上述|上文|下方|当前|本页|原样片|样片|原视频|该视频)|当前(?:视频|页面|样片)|as (?:shown )?above|this (?:page|video)|the reference video", re.I)
-VAGUE = re.compile(r"高级感|电影感|科技感|未来感|流畅自然|震撼|炫酷|酷炫|唯美|大气|高端|惊艳|视觉冲击力|cinematic feel|high-end|stunning|sleek|epic", re.I)
+VAGUE = re.compile(r"高级感|电影感|科技感|未来感|流畅自然|震撼|炫酷|酷炫|唯美|大气|高端|惊艳|视觉冲击力|cinematic feel|high-end|\bstunning\b|\bsleek\b|\bepic\b", re.I)
 
 
 def edits_path(root: Path, aid: str) -> Path:

@@ -20,7 +20,7 @@ const DARKROOM_KEY = "avs.looks.darkroom";
 const DARKROOM_ICON = '<svg class="ui-icon ui-icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const DAYLIGHT_ICON = '<svg class="ui-icon ui-icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
 
-/** 读取用户持久化的灵感库暗房浏览偏好（默认 false → 态 A 暖棉纸画廊）。 */
+/** 读取用户持久化的灵感库暗房浏览偏好（默认 false → 纯白画廊态）。 */
 export function isLooksDarkroom() {
   try { return localStorage.getItem(DARKROOM_KEY) === "1"; } catch { return false; }
 }
@@ -30,25 +30,25 @@ export function applyLooksDarkroom(on) {
   document.documentElement.dataset.studioMode = on ? "darkroom" : "editorial";
   document.querySelectorAll('[data-a="darkroom"]').forEach((btn) => {
     btn.setAttribute("aria-pressed", String(on));
-    btn.setAttribute("aria-label", on ? "返回暖棉纸画廊（快捷键 D）" : "切换暗房浏览（快捷键 D）");
+    btn.setAttribute("aria-label", on ? "返回纯白画廊（快捷键 D）" : "切换暗房浏览（快捷键 D）");
     const lbl = btn.querySelector(".lk-lamp-label");
-    if (lbl) lbl.textContent = on ? "返回暖纸" : "暗房浏览";
+    if (lbl) lbl.textContent = on ? "亮态画廊" : "暗房";
     const iconSlot = btn.querySelector(".lk-lamp-icon");
     if (iconSlot) iconSlot.innerHTML = on ? DAYLIGHT_ICON : DARKROOM_ICON;
   });
 }
 
-/** 生成精致的「暗房浏览 D」顶栏控光按钮（供画廊顶栏与详情页顶栏共用）。 */
+/** 生成精致的「暗房 D」顶栏控光按钮（供画廊顶栏与详情页顶栏共用）。 */
 export function darkroomButton() {
   const on = isLooksDarkroom();
-  return `<button type="button" class="lk-lamp-toggle" data-a="darkroom" aria-pressed="${on}" aria-label="${on ? "返回暖棉纸画廊（快捷键 D）" : "切换暗房浏览（快捷键 D）"}" title="按 D 键在暖棉纸画廊与暗房浏览之间切换"><span class="lk-lamp-icon">${on ? DAYLIGHT_ICON : DARKROOM_ICON}</span><span class="lk-lamp-label">${on ? "返回暖纸" : "暗房浏览"}</span><kbd class="lk-kbd" aria-hidden="true">D</kbd></button>`;
+  return `<button type="button" class="lk-lamp-toggle" data-a="darkroom" aria-pressed="${on}" aria-label="${on ? "返回纯白画廊（快捷键 D）" : "切换暗房浏览（快捷键 D）"}" title="按 D 键在纯白画廊与暗房浏览之间切换"><span class="lk-lamp-icon">${on ? DAYLIGHT_ICON : DARKROOM_ICON}</span><span class="lk-lamp-label">${on ? "亮态画廊" : "暗房"}</span><kbd class="lk-kbd" aria-hidden="true">D</kbd></button>`;
 }
 
 function toggleLooksDarkroom(ctx) {
   const next = document.documentElement.dataset.studioMode !== "darkroom";
   try { localStorage.setItem(DARKROOM_KEY, next ? "1" : "0"); } catch { /* 沙箱存储受限时仅本次生效 */ }
   applyLooksDarkroom(next);
-  ctx?.toast?.(next ? "已进入暗房浏览（按 D 返回）" : "已切回暖棉纸画廊");
+  ctx?.toast?.(next ? "已进入暗房浏览（按 D 返回）" : "已切回纯白画廊");
 }
 
 function isEditableTarget(el) {
@@ -60,6 +60,7 @@ function isEditableTarget(el) {
 
 export async function renderLooksView(container, ctx) {
   const p = ctx.state.params || {};
+  const routeSeq = ctx.renderSeq;
   // 剪辑台把这一页放进弹层 iframe 里用：带上作品和时间段，隐去导航并立刻进入暗房防闪白
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
@@ -68,6 +69,7 @@ export async function renderLooksView(container, ctx) {
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
     id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, trial: p.try, rules: p.rules, front: p.front, work: p.work, term: p.term, combo: p.combo, view: p.view, seg: p.seg, embedded: Boolean(p.pick), pid: p.pid || "",
+    isRouteCurrent: () => ctx.renderSeq === routeSeq,
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     // 不带编号就是回到发现页，把原来的条件带回去
     go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.see || to.try || to.front || to.work || to.term || to.combo || to.d ? to : params()) }),
@@ -77,10 +79,14 @@ export async function renderLooksView(container, ctx) {
 
 /** host 里打开整个模块。env: {id, compare, go(params), pid, scope, scopeLabel, onApplied, embedded, close} */
 export async function mountLooks(host, ctx, env) {
+  // 单调递增代际 token：连续快速切页时严格隔离旧挂载的异步回调、清理函数与 URL 同步
+  const mountSeq = (host.__lkMountSeq = (host.__lkMountSeq || 0) + 1);
+  const isCurrent = () => host.__lkMountSeq === mountSeq && (!env.isRouteCurrent || env.isRouteCurrent());
   host.lkCleanup?.();
   const cleanups = [];
-  host.lkCleanup = () => { cleanups.splice(0).forEach((f) => f()); };
-  // 非嵌入式整页进入 #looks 时：初始化态 A 暖棉纸（或已持久化暗房），绑定全局 D 键并确保离开路由清理
+  const myCleanup = () => { cleanups.splice(0).forEach((f) => f()); };
+  host.lkCleanup = myCleanup;
+  // 非嵌入式整页进入 #looks 时：初始化纯白画廊（或已持久化暗房），绑定全局 D 键并确保离开路由清理
   if (!env.embedded) {
     document.body.classList.add("is-looks-view");
     applyLooksDarkroom(isLooksDarkroom());
@@ -109,14 +115,19 @@ export async function mountLooks(host, ctx, env) {
     // 剪辑台嵌入式 iframe 选取态默认与剪辑台暗房保持一致，杜绝反向闪白
     document.documentElement.dataset.studioMode = "darkroom";
   }
-  const guard = new MutationObserver(() => { if (!host.isConnected || !host.querySelector(".lk")) { host.lkCleanup?.(); } });
+  const guard = new MutationObserver(() => {
+    // 严格仅清理当前代际自身，绝不误杀后来者的 host.lkCleanup
+    if (isCurrent() && (!host.isConnected || !host.querySelector(".lk"))) {
+      myCleanup();
+    }
+  });
   cleanups.push(() => guard.disconnect());
   host.innerHTML = `<div class="lk"><div class="loading-state">正在打开…</div></div>`;
-  const shell = host.firstElementChild; // 切页时容器还是同一个，要看自己这块还在不在；晚到的旧页不能盖住新页
+  const shell = host.firstElementChild; // 切页时容器还是同一个，配合 mountSeq 双重校验晚到旧页不覆盖新页
   const data = await looks.list({ pid: env.pid });
-  if (!shell.isConnected) return;
+  if (!isCurrent() || !shell.isConnected) return;
   await adoptOldFavorites(data);
-  if (!shell.isConnected) return;
+  if (!isCurrent() || !shell.isConnected) return;
   const root = document.createElement("div");
   root.className = `lk${env.embedded ? " lk-embedded" : ""}`;
   root.innerHTML = `<div class="lk-body"></div><aside class="lk-tray" aria-label="当前组合" hidden></aside>`;
@@ -137,7 +148,11 @@ export async function mountLooks(host, ctx, env) {
   const body = root.querySelector(".lk-body"), names = Object.fromEntries(data.items.map((i) => [i.id, i]));
   // 离开后还在播的视频不会被浏览器回收，要主动停掉
   cleanups.push(() => root.querySelectorAll("video").forEach((x) => { x.pause(); x.removeAttribute("src"); x.load(); }));
-  const view = { data, names, ctx, env, cleanups, body, host, memory, edit: (a) => editDialog(view, a), darkroomBtn: () => (env.embedded ? "" : darkroomButton()) };
+  const safeEnv = {
+    ...env,
+    sync: env.sync ? (q) => { if (isCurrent()) env.sync(q); } : undefined,
+  };
+  const view = { data, names, ctx, env: safeEnv, cleanups, body, host, memory, isCurrent, edit: (a) => editDialog(view, a), darkroomBtn: () => (env.embedded ? "" : darkroomButton()) };
   tray(root.querySelector(".lk-tray"), view);
   if (env.embedded && env.d) readParams({ d: env.d }); // 弹层里没有网址，去哪一页直接带进来
   if (/^[VMCDAX]\d{2}-\d{2}/.test(env.compare || "")) return versusView(view, env.compare.split(","));

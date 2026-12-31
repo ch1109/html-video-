@@ -35,10 +35,11 @@ export async function detailView(v, id, opts = {}) {
   }
   const { body, data, env, ctx } = v;
   const d = await looks.get(id), a = d.asset, spec = a.spec || {}, own = Boolean(d.sample), playable = d.sample || d.live;
+  if (!body.isConnected || (v.isCurrent && !v.isCurrent())) return;
   // 有真实示例时先看示例；样片本身就能播，所以样片优先。另一种用按钮切过去
   const flip = v.memory.flip === id, asFiles = d.files.length > 0 && (playable && (own !== flip) ? false : true), live = asFiles ? null : playable;
   const media = asFiles ? mediaStage(d.files, a.name) : null;
-  if (!body.isConnected) return;
+  if (!body.isConnected || (v.isCurrent && !v.isCurrent())) return;
   looks.act("seen", { id }).then((u) => { data.user = u; }, () => {});
   const shown = live?.from || id, borrowed = live && !own && shown !== id, native = live?.duration || d.facts?.seconds || 5;
   const st = { params: {}, changed: {}, duration: null, aspect: live?.aspects[0] || "16:9" };

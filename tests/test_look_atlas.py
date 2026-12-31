@@ -215,7 +215,7 @@ def test_marks_and_pictures_can_be_added_and_taken_back(root):
 
 def test_page_and_agent_read_the_same_words():
     v = api.act(ROOT, "atlas", {})
-    assert len(v["terms"]) == 567 and len(v["subs"]) == 41 and v["status"]["states"]["raw"] + v["status"]["studied"] == 567
+    assert len(v["terms"]) == 597 and len(v["subs"]) == 41 and v["status"]["states"]["raw"] + v["status"]["studied"] == 597
     assert [d["id"] for d in v["feel"]["dims"]][-1] == "shape"
     one = api.act(ROOT, "atlas", {"id": wid("清线风格")})
     assert one["near"][0]["name"] == "黑色漫画" and "不用排线" in one["rule"]
@@ -230,11 +230,11 @@ def test_multi_field_atlas_views_and_check():
     v01 = api.act(ROOT, "atlas", {"field": "01"})
     v09 = api.act(ROOT, "atlas", {"field": "09"})
     v18 = api.act(ROOT, "atlas", {"field": "18"})
-    assert v01["status"]["total"] == 567 and len(v01["combos"]) >= 18
-    assert v09["field"] == "09" and len(v09["groups"]) == 6 and len(v09["subs"]) == 16 and len(v09["terms"]) >= 16
+    assert v01["status"]["total"] == 597 and len(v01["combos"]) >= 24
+    assert v09["field"] == "09" and len(v09["groups"]) == 8 and len(v09["subs"]) == 21 and len(v09["terms"]) >= 80
     assert v09["status"]["total"] == len(v09["terms"]) and v09["combos"] == [] and v09["feel"]["dims"] == []
-    assert "dim1" in v09["axes"] and v09["axes"]["dim1"]["one"] is True and len(v09["axes"]["dim1"]["values"]) >= 4
-    assert v18["field"] == "18" and len(v18["groups"]) == 6 and len(v18["subs"]) == 14 and len(v18["terms"]) >= 20
+    assert "narrative_function" in v09["axes"] and v09["axes"]["narrative_function"]["one"] is True and len(v09["axes"]["narrative_function"]["values"]) >= 4
+    assert v18["field"] == "18" and len(v18["groups"]) == 7 and len(v18["subs"]) == 20 and len(v18["terms"]) >= 90
     assert v18["status"]["total"] == len(v18["terms"]) and v18["combos"] == [] and v18["boundaries"]
 
 
@@ -245,9 +245,9 @@ def test_cross_field_dim1_does_not_collide_but_same_field_single_axis_blocks():
     # 09 的一条 + 18 的一条（均挂载在各自领域的 dim1）不产生 SAME_AXIS 冲突
     cross_conflicts = says(ROOT, t09[0], t18[0])
     assert "SAME_AXIS" not in cross_conflicts
-    # 同领域 09 两条均为单选轴 dim1（接续机制）必拦下
+    # 同领域 09 两条均为单选轴 narrative_function（叙事功能与切口显隐）必拦下
     same_field = says(ROOT, t09[0], t09[1])
-    assert same_field["SAME_AXIS"]["block"] is True and "接续机制" in same_field["SAME_AXIS"]["message"]
+    assert same_field["SAME_AXIS"]["block"] is True and "叙事功能与切口显隐" in same_field["SAME_AXIS"]["message"]
 
 
 def test_find_matches_plain_and_one_handles_named_near():
@@ -258,8 +258,10 @@ def test_find_matches_plain_and_one_handles_named_near():
     all_hits = atlas.find(ROOT, "交叉叠化", limit=5)
     assert any(h["field"] == "09" and h["name"] == "交叉叠化" for h in all_hits)
     # 领域 09/18 词条 one() 和 rule() 均正常解析 near（含只有 name 的项）
+    hits_hier = atlas.find(ROOT, "视觉层次", limit=12)
+    assert any(h["field"] == "03" and h["id"] == "W0783" for h in hits_hier), hits_hier[:5]
     w09 = atlas.load(ROOT, "09")["terms"][0]["id"]
     detail09 = api.act(ROOT, "atlas", {"id": w09})
-    assert detail09["field"] == "09" and detail09["axisName"] == "接续机制" and detail09["near"] and detail09["rule"]
+    assert detail09["field"] == "09" and detail09["axisName"] == "叙事功能与切口显隐" and detail09["near"] and detail09["rule"]
     r09 = atlas.rule(ROOT, w09)
     assert r09["field"] == "09" and r09["axisMeta"]["one"] is True and r09["items"][0]["failure"]

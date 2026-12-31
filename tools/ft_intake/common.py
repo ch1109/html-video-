@@ -60,7 +60,9 @@ UNSTEADY_HTML = re.compile(
     r"Math\.random|Date\.now|new\s+Date|setTimeout|setInterval|@keyframes|\btransition\s*:",
     re.I,
 )
-IMAGE_AXES_NAMES = {a["name"] for a in atlas.AXES.values()}
+IMAGE_AXES_NAMES = {a["name"] for a in atlas.AXES.values()} | {
+    "流派", "媒介", "形态", "造型语言", "技法", "气质", "地域", "时代", "视觉特性",
+}
 CAMERA_ZH_MAP = {
     "机位绕着主体走": "orbit", "环绕": "orbit",
     "机位往前靠": "push", "推镜": "push", "推进": "push",

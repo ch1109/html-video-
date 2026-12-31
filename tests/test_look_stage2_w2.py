@@ -190,6 +190,7 @@ def test_new_t02_presets_pass_pages_and_ft_scan(tmp_path: Path, aid: str, preset
 
 
 def test_new_t02_css_presets_exist():
-    css = (ROOT / "workbench/look-v2.css").read_text("utf-8")
+    parts = [ROOT / "workbench/look-v2.css", ROOT / "workbench/styles/isolated/demo-sandbox.css"]
+    css = "\n".join(p.read_text("utf-8") for p in parts if p.is_file())
     for preset in ("zen-margin", "bauhaus-geo", "editorial-spread", "four-panel-comic", "infographic-flow"):
         assert f".lk2-ly-canvas.is-{preset}" in css

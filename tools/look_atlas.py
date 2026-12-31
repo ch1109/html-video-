@@ -37,14 +37,14 @@ WID = re.compile(r"W\d{4}")
 CID = re.compile(r"CB\d{2,3}")
 # 九个维度。one：同一处只能有一个；dims：对应作品的哪几个维度，锁定时用
 AXES: dict[str, dict[str, Any]] = {
-    "school": {"name": "流派", "ask": "遵循什么艺术传统", "one": False, "dims": ["material", "color"]},
-    "medium": {"name": "媒介", "ask": "用什么材料画或做的", "one": True, "dims": ["material"]},
+    "school": {"name": "艺术流派", "ask": "遵循什么艺术传统", "one": False, "dims": ["material", "color"]},
+    "medium": {"name": "创作媒介", "ask": "用什么材料画或做的", "one": True, "dims": ["material"]},
     "form": {"name": "表现形式", "ask": "以什么形式呈现", "one": False, "dims": ["material"]},
     "shape": {"name": "造型语言", "ask": "物体怎么被塑造", "one": True, "dims": ["material"]},
-    "craft": {"name": "技法", "ask": "画面怎么形成", "one": False, "dims": ["material"]},
-    "mood": {"name": "美学", "ask": "整体是什么审美", "one": False, "dims": ["material", "color"]},
+    "craft": {"name": "绘制技法", "ask": "画面怎么形成", "one": False, "dims": ["material"]},
+    "mood": {"name": "视觉美学", "ask": "整体是什么审美", "one": False, "dims": ["material", "color"]},
     "culture": {"name": "文化地域", "ask": "来自什么文化传统", "one": False, "dims": ["material", "color"]},
-    "era": {"name": "年代", "ask": "像哪个时代", "one": False, "dims": ["material", "color"]},
+    "era": {"name": "年代特征", "ask": "像哪个时代", "one": False, "dims": ["material", "color"]},
     "tech": {"name": "技术表现", "ask": "靠什么技术实现", "one": True, "dims": ["material"]},
 }
 STATES = {"raw": "待考据", "own": "独立", "alias": "别名", "variant": "变体", "moved": "移到别的领域", "doubt": "证据不足", "archive": "已归档"}
@@ -205,6 +205,7 @@ _SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("铺底", "垫音", "氛围长音"),
     ("钩子", "前三秒", "开场抓人"),
     ("倒叙", "结果先抛", "结论先行"),
+    ("层级", "层次", "主次"),
     ("折纸", "纸艺", "立体书"),
     ("水墨", "墨韵", "宣纸"),
     ("拼贴", "剪报", "剪贴"),
@@ -245,6 +246,9 @@ def _syn_expand(q_low: str) -> set[str]:
     return extra
 
 
+_FIND_INDEX_CACHE: dict[Any, tuple[dict[str, dict[str, Any]], list[Any], dict[str, float], float]] = {}
+
+
 def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str, Any]]:
     """按名称、英文名、别名、大白话说法、说明和特征找。别名指到本名，移走的不列。
 
@@ -257,30 +261,58 @@ def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str,
     q_norm = rec.norm(rec.NEGATION.sub(" ", raw_q).strip())
     if not q_norm:
         return []
-    every = terms(root)
-    pool = [t for t in every.values() if not field or t["field"] == field]
-    if not pool:
-        return []
+    atlas_docs = [(f["id"], load(root, f["id"])) for f in fields(root) if f.get("atlas")]
+    cache_key = (str(root), field, tuple((fid, id(doc)) for fid, doc in atlas_docs))
+    cached = _FIND_INDEX_CACHE.get(cache_key)
     pairs = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}  # noqa: E731
+    if cached is not None:
+        every, prepared, idf_map, default_idf = cached
+        if not prepared:
+            return []
+    else:
+        every = {t["id"]: {**t, "field": fid} for fid, doc in atlas_docs for t in doc.get("terms") or []}
+        pool = [t for t in every.values() if not field or t["field"] == field]
+        if not pool:
+            return []
+
+        # 预处理候选词条并按当前词条集动态计算字符 DF/IDF（与具体领域无关）
+        df: Counter[str] = Counter()
+        prepared = []
+        for t in pool:
+            names = [rec.norm(x) for x in (t["name"], t.get("en") or "", *(t.get("aliases") or [])) if x]
+            plains = [rec.norm(x) for x in (t.get("plain") or []) if x]
+            raw_body = " ".join([
+                t["name"],
+                t.get("en") or "",
+                *(t.get("aliases") or []),
+                t.get("say") or "",
+                *(t.get("signs") or []),
+                *(t.get("plain") or []),
+                t.get("when") or "",
+                t.get("from") or "",
+                *[
+                    str(val)
+                    for dv_v in (t.get("dimValues") or {}).values()
+                    for val in (dv_v if isinstance(dv_v, list) else ([dv_v] if dv_v else []))
+                ],
+            ])
+            body = rec.norm(raw_body)
+            body_clean = _PUNCT_RE.sub("", body)
+            body_core = _strip_stop(body)
+            cjk_set = set(_CJK_RE.findall(body_clean))
+            name_clean = _PUNCT_RE.sub("", " ".join(names))
+            name_pairs = pairs(name_clean)
+            df.update(cjk_set)
+            prepared.append((t, names, plains, body, pairs(body_clean), pairs(body_core), name_pairs, cjk_set))
+
+        n_docs = len(pool)
+        idf_map = {c: math.log((n_docs + 1.0) / (cnt + 1.0)) + 1.0 for c, cnt in df.items()}
+        default_idf = math.log(n_docs + 1.0) + 1.0
+        if len(_FIND_INDEX_CACHE) >= 32:
+            _FIND_INDEX_CACHE.clear()
+        _FIND_INDEX_CACHE[cache_key] = (every, prepared, idf_map, default_idf)
+
     words = [w for w in re.split(r"[\s,，、。；?!？！]+", q_norm) if w]
-
-    # 预处理候选词条并按当前词条集动态计算字符 DF/IDF（与具体领域无关）
-    df: Counter[str] = Counter()
-    prepared = []
-    for t in pool:
-        names = [rec.norm(x) for x in (t["name"], t.get("en") or "", *(t.get("aliases") or [])) if x]
-        plains = [rec.norm(x) for x in (t.get("plain") or []) if x]
-        raw_body = " ".join([t["name"], *(t.get("aliases") or []), t.get("say") or "", *(t.get("signs") or []), *(t.get("plain") or []), t.get("from") or ""])
-        body = rec.norm(raw_body)
-        body_clean = _PUNCT_RE.sub("", body)
-        body_core = _strip_stop(body)
-        cjk_set = set(_CJK_RE.findall(body_clean))
-        df.update(cjk_set)
-        prepared.append((t, names, plains, body, pairs(body_clean), pairs(body_core), cjk_set))
-
-    n_docs = len(pool)
-    idf_map = {c: math.log((n_docs + 1.0) / (cnt + 1.0)) + 1.0 for c, cnt in df.items()}
-    default_idf = math.log(n_docs + 1.0) + 1.0
     idf = lambda c: idf_map.get(c, default_idf)  # noqa: E731
 
     q_clean = _PUNCT_RE.sub("", q_norm)
@@ -293,7 +325,7 @@ def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str,
     neg_words = {nw for nw in neg_words if nw not in q_clean}
 
     best: dict[str, tuple[float, dict[str, Any], str]] = {}
-    for t, names, plains, body, b_pairs, bc_pairs, cjk_set in prepared:
+    for t, names, plains, body, b_pairs, bc_pairs, n_pairs, cjk_set in prepared:
         score = 0.0
         for w in words:
             score += (
@@ -316,6 +348,14 @@ def find(root: Path, q: str, limit: int = 12, field: str = "") -> list[dict[str,
                 syn_hit = syn_pairs & (b_pairs | bc_pairs)
                 if syn_hit:
                     score += 0.65 * sum((idf(bg[0]) + idf(bg[1])) * 0.5 for bg in syn_hit)
+        if n_pairs:
+            n_hit = (q_pairs | q_core_pairs) & n_pairs
+            if n_hit:
+                score += 3.5 * len(n_hit)
+            if syn_pairs:
+                sn_hit = syn_pairs & n_pairs
+                if sn_hit:
+                    score += 2.2 * len(sn_hit)
         if q_core_cjk:
             hit_cjk = q_core_cjk & cjk_set
             if hit_cjk:
@@ -387,17 +427,43 @@ def view(root: Path, field: str = "01") -> dict[str, Any]:
             "feel": {"dims": [], "items": {}},
         }
     ax_map = axes_of(root, field)
-    axes_out = {
-        k: {
-            "name": a["name"], "ask": a.get("ask", ""), "one": bool(a.get("one", False)),
-            **({"values": list(a["values"])} if a.get("values") else {}),
+    # 统计活词条在各个维度上的真实可选值与词条数，供前端零硬编码渲染交叉筛选
+    dim_counts: dict[str, Counter[str]] = {k: Counter() for k in ax_map}
+    dim_term_counts: Counter[str] = Counter()
+    for t in d.get("terms") or []:
+        if t.get("state") not in LIVE:
+            continue
+        dv = t.get("dimValues")
+        if not isinstance(dv, dict):
+            continue
+        for k in ax_map:
+            vals = dv.get(k)
+            vals_list = vals if isinstance(vals, list) else ([vals] if isinstance(vals, str) and vals.strip() else [])
+            if vals_list:
+                dim_term_counts[k] += 1
+                for val in dict.fromkeys(str(v) for v in vals_list if v):
+                    dim_counts[k][val] += 1
+    axes_out = {}
+    for k, a in ax_map.items():
+        declared = list(a.get("values") or [])
+        seen_vals = list(dim_counts[k].keys())
+        values = [*declared, *[v for v in seen_vals if v not in declared]]
+        entry: dict[str, Any] = {
+            "name": a["name"],
+            "short": a.get("short") or "",
+            "ask": a.get("ask", ""),
+            "one": bool(a.get("one", False)),
+            "counts": {v: int(dim_counts[k].get(v, 0)) for v in values} if dim_counts[k] else {},
+            "termCount": int(dim_term_counts.get(k, 0)),
         }
-        for k, a in ax_map.items()
-    }
+        if values:
+            entry["values"] = values
+        axes_out[k] = entry
     keep = (
         "id", "name", "en", "sub", "also", "axis", "state", "say", "signs", "near",
         "from", "aliases", "sources", "to", "dest", "why", "rev",
         "dimValues", "plain", "when", "avoid", "params", "prompt",
+        "pairs", "displayMode", "mediaNeed", "related", "plainDef",
     )
     by_name = {t["name"]: t["id"] for t in d.get("terms") or [] if t.get("id") and t.get("name")}
     term_rows = []

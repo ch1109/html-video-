@@ -43,8 +43,13 @@ NEW_8_PRESETS = (
 )
 
 
+def _t02_css() -> str:
+    parts = [ROOT / "workbench/look-v2.css", ROOT / "workbench/styles/isolated/demo-sandbox.css"]
+    return "\n".join(p.read_text("utf-8") for p in parts if p.is_file())
+
+
 def test_p4w2_t02_8_layout_compare_valid_and_safe() -> None:
-    css = (ROOT / "workbench/look-v2.css").read_text("utf-8")
+    css = _t02_css()
     for aid in TARGETS:
         data = pages.load(ROOT, aid)
         assert data is not None, f"缺少页面文件：{aid}"
@@ -74,7 +79,7 @@ def test_p4w2_t02_preserves_existing_copy_fields() -> None:
 
 
 def test_p4w2_t02_css_keeps_main_19_and_adds_8_presets() -> None:
-    css = (ROOT / "workbench/look-v2.css").read_text("utf-8")
+    css = _t02_css()
     for preset in MAIN_PRESETS:
         assert f".lk2-ly-canvas.is-{preset}" in css, f"main 已有预设被改动或删除：{preset}"
     for preset in NEW_8_PRESETS:

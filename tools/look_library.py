@@ -785,11 +785,100 @@ def summary(root: Path) -> dict[str, Any]:
     return {"counts": count, "stateNames": STATE_NAMES, "kinds": KIND_NAMES}
 
 
+# ---------------------------------------------------------------- 非破坏性隔离注册表
+
+_QUARANTINE_CACHE: dict[str, tuple[int, dict[str, Any]]] = {}
+
+
+def quarantine_path(root: Path) -> Path:
+    return base(root) / "quarantine.json"
+
+
+def quarantine(root: Path) -> dict[str, Any]:
+    """读取非破坏性 C 级素材隔离注册表（缺失或损坏时安全回退空表，不删改任何原文件）。"""
+    f = quarantine_path(root)
+    key = str(f)
+    try:
+        stamp = f.stat().st_mtime_ns
+    except FileNotFoundError:
+        _QUARANTINE_CACHE.pop(key, None)
+        return {"version": 1, "updatedAt": "", "items": {}}
+    cached = _QUARANTINE_CACHE.get(key)
+    if not cached or cached[0] != stamp:
+        raw = read_json(f, {}) or {}
+        if not isinstance(raw, dict):
+            raw = {}
+        items = raw.get("items") if isinstance(raw.get("items"), dict) else {}
+        data = {"version": int(raw.get("version") or 1), "updatedAt": str(raw.get("updatedAt") or ""), "items": items}
+        cached = _QUARANTINE_CACHE[key] = (stamp, data)
+    return cached[1]
+
+
+def quarantine_items(root: Path) -> dict[str, dict[str, Any]]:
+    return {str(k): v for k, v in (quarantine(root).get("items") or {}).items() if isinstance(v, dict)}
+
+
 # ---------------------------------------------------------------- 收藏与最近使用
 
 def user_state(root: Path) -> dict[str, Any]:
     d = read_json(Path(root) / ".workbench" / "library.json", {}) or {}
-    return {"favorites": d.get("favorites") or [], "recent": d.get("recent") or [], "seen": d.get("seen") or [], "copied": d.get("copied") or []}
+    return {
+        "favorites": d.get("favorites") or [],
+        "recent": d.get("recent") or [],
+        "seen": d.get("seen") or [],
+        "copied": d.get("copied") or [],
+        "savedFilters": d.get("savedFilters") or [],
+    }
+
+
+def _clean_saved_filter(raw: dict[str, Any]) -> dict[str, Any]:
+    name = _text(str(raw.get("name") or ""), "name", 60)
+    if not name:
+        raise LookError("INVALID_FIELD", "请填写筛选组合名称")
+    dims_raw = raw.get("dims") if isinstance(raw.get("dims"), dict) else {}
+    dims: dict[str, list[str]] = {}
+    for k, vals in dims_raw.items():
+        if not isinstance(vals, list):
+            continue
+        cleaned = [str(v).strip()[:40] for v in vals if str(v).strip()]
+        if cleaned:
+            dims[str(k)[:32]] = list(dict.fromkeys(cleaned))[:20]
+    seed = json.dumps({"name": name, "field": raw.get("field") or "", "dims": dims, "q": raw.get("q") or "", "media": raw.get("media") or ""}, ensure_ascii=False, sort_keys=True)
+    fid = str(raw.get("id") or "").strip()
+    if not fid or not re.fullmatch(r"SF-[0-9a-f]{8}", fid):
+        fid = f"SF-{hashlib.sha256(seed.encode()).hexdigest()[:8]}"
+    return {
+        "id": fid,
+        "name": name,
+        "field": str(raw.get("field") or "").strip()[:16],
+        "dims": dims,
+        "q": str(raw.get("q") or "").strip()[:200],
+        "media": str(raw.get("media") or "").strip()[:32],
+        "createdAt": now(),
+    }
+
+
+def save_filter(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    """保存常用筛选组合到 .workbench/library.json（与 favorites/recent/seen 共处，不破坏原字段）。"""
+    item = _clean_saved_filter(payload or {})
+    with lock(root):
+        d = user_state(root)
+        rest = [x for x in d["savedFilters"] if isinstance(x, dict) and x.get("id") != item["id"]]
+        d["savedFilters"] = [item, *rest][:50]
+        _cache._atomic_write_json(Path(root) / ".workbench" / "library.json", d)
+        return d
+
+
+def drop_filter(root: Path, filter_id: str) -> dict[str, Any]:
+    """删除指定的已保存筛选组合。"""
+    fid = str(filter_id or "").strip()
+    if not fid:
+        raise LookError("INVALID_FIELD", "缺少筛选组合编号")
+    with lock(root):
+        d = user_state(root)
+        d["savedFilters"] = [x for x in d["savedFilters"] if isinstance(x, dict) and x.get("id") != fid]
+        _cache._atomic_write_json(Path(root) / ".workbench" / "library.json", d)
+        return d
 
 
 def mark(root: Path, *, favorite: str | None = None, on: bool = True, used: str | None = None, seen: str | None = None, copied: str | None = None, merge: list[str] | None = None) -> dict[str, Any]:

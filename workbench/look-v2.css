@@ -367,6 +367,34 @@
 .lk2-img-zoom-btn { display: block; width: 100%; height: 100%; border: 0; padding: 0; background: var(--dark-stage, #0A0A0C); cursor: zoom-in; }
 .lk2-img-zoom-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
+/* 离线单文件互动 HTML 示范舞台（亮态/暗房双栖兼容） */
+.lk2-bezel .lk2-html-demo-frame-wrap,
+.lk2-html-demo-frame-wrap {
+  aspect-ratio: auto;
+  height: 560px;
+  background: var(--lk2-surf);
+  border-bottom: 1px solid var(--lk2-hair);
+}
+.lk2-html-demo-frame {
+  width: 100%;
+  height: 560px;
+  border: 0;
+  display: block;
+  background: var(--lk2-surf);
+}
+a.lk2-ctrl-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .lk2-bezel .lk2-html-demo-frame-wrap,
+  .lk2-html-demo-frame-wrap,
+  .lk2-html-demo-frame {
+    height: 460px;
+  }
+}
+
 .lk2-stage-badges { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
 .lk2-badge {
   background: rgba(17, 17, 19, 0.82);

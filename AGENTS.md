@@ -73,3 +73,9 @@
 ## 制作分镜图同步
 
 接手制作时尽早把任务关联到实际项目。Codex、Claude 和其他制作工具每完成一张可审阅的分镜图，就把它保存到 `projects/<项目编号>/previews/storyboard/`。按镜头顺序命名，例如 `S001.png`、`S002-A.jpg`、`S002-B.webp`。先写临时文件，完整后改名。修订同一张图时可直接替换同名文件。工作台每约 5 秒读取一次，制作进度和作品的分镜页可直接查看，还没有成片时首页和我的作品会用第一张当封面。仅有分镜拼图时使用 `previews/contact-sheet.png`。这里仅存放实际制作图，分镜脚本和网页草图不充当原图。
+
+## 本机 Gemini App 优先外包规范（生图与独立 HTML）
+
+- **统一优先通道**：所有需要 AI 生成、重绘、风格变体的**静态图片**（灵感库封面、风格示范图、分镜参考图、海报/摄影/三维/版画素材），以及**独立 HTML 动画、互动示范、单文件视觉展示页生成任务**，**必须优先通过本机 GeminiDock（`gemini-app` MCP：`dispatch` / `followup` / `status`，或 CLI `~/.local/bin/geminidock`，共享工作区 `/Users/chch/Desktop/GeminiImages`）外包给本机 `/Applications/Gemini.app` 完成**。
+- **严禁擅自替换与泄密**：未经用户明确批准，严禁改用 `image-generator`、第三方付费生图 API、外部随机图库或廉价占位假图；严禁外泄整仓源码、内部数据库、密钥或无关文件。遇到 `MAYBE_SENT` 或权限阻塞时保留任务书并如实报告，禁止盲目重发。
+- **技能与去 AI 味规范**：涉及创作灵感库重构、18 领域分类整理、批量生图/审图、无损替换（`superseded: true` 留盘并同步过滤 `cover()` / `_auto()` / `_picture()`）与隔离端口 `4301` 实机验收时，自动激活并遵循 `inspiration-library-curator` 技能（工作区 `.agents/skills/inspiration-library-curator/SKILL.md` 及全局镜像 `~/.agents/skills/inspiration-library-curator/SKILL.md`）。所有产出图片须经 `sips` 读取尺寸与 `read_file` 亲眼按 100 分制审核（严禁伪文字/假印章/假时间戳/塑料 AI 味及重复模板）。

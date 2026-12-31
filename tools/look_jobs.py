@@ -762,11 +762,26 @@ def _scan_page(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[
 
 # ---------------------------------------------------------------- 词条和特征
 
+LEGACY_F01_AXIS_ALIASES = {
+    "流派": "school",
+    "媒介": "medium",
+    "形态": "form",
+    "造型语言": "shape",
+    "技法": "craft",
+    "气质": "mood",
+    "地域": "culture",
+    "时代": "era",
+    "视觉特性": "tech",
+}
+
+
 def _scan_term(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     given, every = {str(x.get("编号")): x for x in d.get("词条") or []}, atlas.terms(root)
     by, state = {w["name"]: i for i, w in every.items()}, {v: k for k, v in atlas.STATES.items()}
     dest = {f["name"]: f["id"] for f in atlas.fields(root)}
     axes_by_field = {f["id"]: {a["name"]: k for k, a in atlas.axes_of(root, f["id"]).items()} for f in atlas.fields(root) if f.get("atlas")}
+    if "01" in axes_by_field:
+        axes_by_field["01"] = {**LEGACY_F01_AXIS_ALIASES, **axes_by_field["01"]}
     used, out = Counter(str(s.get("链接")) for r in given.values() for s in r.get("来源") or [] if isinstance(s, dict)), []
     for x in t["items"]:
         wid, r = x["target"], given.get(x["target"])
@@ -782,6 +797,8 @@ def _scan_term(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[
         st, to = state.get(str(r.get("结论")), ""), str(r.get("归到") or "").strip()
         field_id = (every.get(wid) or {}).get("field") or "01"
         axis = axes_by_field.get(field_id) or {a["name"]: k for k, a in atlas.axes_of(root, field_id).items()}
+        if field_id == "01":
+            axis = {**LEGACY_F01_AXIS_ALIASES, **axis}
         raw = {"state": st, "sub": str(r.get("小类") or ""), "axis": axis.get(str(r.get("维度")), ""), "en": str(r.get("英文名") or "").strip(), "aliases": [str(v).strip() for v in r.get("别名") or [] if str(v).strip()], "say": str(r.get("一句话") or "").strip(),
                "signs": [str(v).strip() for v in r.get("看得见的特征") or [] if str(v).strip()][:5], "near": [{"id": by.get(str(n.get("词"))) or "", "name": str(n.get("词")), "diff": str(n.get("差在哪") or "").strip()} for n in r.get("容易混") or []][:2],
                "from": str(r.get("年代地域") or "").strip().replace("不确定", ""), "sources": [{"title": str(s.get("标题") or "")[:120], "url": str(s.get("链接") or "").strip(), "says": str(s.get("它怎么说") or "").strip()} for s in r.get("来源") or []], "why": str(r.get("理由") or "").strip()}

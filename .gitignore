@@ -31,6 +31,7 @@ projects/*/remotion/public/
 !library/trials/*.mp4
 !library/front/media/*.mp4
 !library/media/**/*.m4a
+!library/media/**/*.wav
 media/footage/
 projects/*/exports/
 projects/*/previews/*.mp4
@@ -129,3 +130,9 @@ quality/comfort/
 quality/ux-check-1216/
 quality/v3/
 workbench/prototypes/
+
+# GeminiDock 本机任务交接目录与临时缓存、E2E 大体积本地截图
+.gemini-task/
+previews/edit-cache/
+docs/taxonomy-loop/evidence/
+projects/P-TASK-20261208-01/review/look/

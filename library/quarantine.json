@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-29T16:48:02",
+  "note": "非破坏性素材隔离注册表：只记录降权或默认隐藏的 C 级候选资产，严禁删改 library/media/* 原文件。被用户收藏、项目引用或作为唯一演示/共用基准底图的资产标 protected=true（仅降权/提示，不隐藏，quarantined=false）。整资产级硬损坏数为 0；B 级同质化待替换池（含 391 个小车站资产）待 Gemini 新图分批替换后再逐批移入隔离。；2026-12-29：N386 已替换为 Gemini App 1344x756 高清封面，移出 LOW_RES 列表。",
+  "items": {
+    "N284": {
+      "tier": "C",
+      "reason": "三段声画剪法对照视频（声音和画面一起换 / J-cut 下一场声音先到 / L-cut 上一场声音留一会儿）刻意采用 same: true 同画面基准设计，因此三张海报首帧（cut-7d43b95d.jpg、cut-867a7379.jpg、cut-0ccafffc.jpg）SHA256 相同属预期同源对照而非异常坏档；不可删除或隐藏（保障 e2e_looks cuts 套件与 W0758 demo 正常）。",
+      "rule": "EX-002",
+      "originalPath": "library/media/N284",
+      "quarantinedAt": "2026-12-28T22:20:00",
+      "recoverable": true,
+      "protected": true
+    },
+    "S214": {
+      "tier": "C",
+      "reason": "before-0afdc784.webp 与 E035/before-4c260148.webp SHA256 完全重复，系前后对比复用同一张 before 基准底图；且为 W0931 demo，保留不隐藏。",
+      "rule": "EX-001",
+      "originalPath": "library/media/S214/before-0afdc784.webp",
+      "quarantinedAt": "2026-12-28T22:20:00",
+      "recoverable": true,
+      "protected": true
+    }
+  }
+}

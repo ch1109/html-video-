@@ -101,6 +101,10 @@ export function renderV2PrimaryStage(host, store, toast, o = {}) {
     host.__lk2StageStop = VIEWS.T11.mount(host, { item, profile, state, live: sampleCandidate, base: { src: item.videoUrl, poster: item.posterUrl, label: item.title, badge: item.sourceLabel, duration: item.duration, segments: item.segments }, toast, redraw, hasViewLack });
     return;
   }
+  if (item.mediaType === "html_demo") {
+    htmlDemoStage(host, item);
+    return;
+  }
   if (item.mediaType === "image") {
     imageStage(host, item);
     if (type === "T02") host.insertAdjacentHTML("beforeend", `<p class="lk2-lack">当前条目暂无版式对照排法，暂展示普通画面。</p>`);
@@ -144,6 +148,16 @@ function textStage(host, profile) {
         ${t.steps?.length ? `<ol>${t.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
         ${t.detail?.length ? `<dl>${t.detail.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
       </div>`;
+}
+
+function htmlDemoStage(host, item) {
+  host.innerHTML = `
+    <div class="lk2-bezel">
+      <div class="lk2-stage-frame lk2-html-demo-frame-wrap">
+        <iframe class="lk2-html-demo-frame" src="${esc(item.htmlUrl)}" title="${esc(item.title)}" sandbox="allow-scripts" loading="lazy"></iframe>
+      </div>
+      <div class="lk2-stage-controls"><span class="lk2-meta-text">互动 HTML 示范 · ${esc(item.sourceLabel)} · 离线单文件可交互</span><a class="lk2-ctrl-btn" href="${esc(item.htmlUrl)}" target="_blank" rel="noopener">新窗口打开</a></div>
+    </div>`;
 }
 
 function imageStage(host, item) {

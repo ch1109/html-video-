@@ -439,7 +439,9 @@ def _media_check(f: Path, want: dict[str, Any], rules: dict[str, Any]) -> tuple[
         info = media.probe(f)
     except (lib.LookError, subprocess.TimeoutExpired, ValueError) as e:
         return [getattr(e, "message", f"{f.name} 读不了")], [], {}
-    kind = media.TYPES.get(Path(want["file"]).suffix) or info["type"]
+    raw_kind = media.TYPES.get(Path(want["file"]).suffix.lower())
+    # .html 源文件经录屏生成视频时，预期类型沿用探针实测类型（避免与 media.TYPES 新增的 html 冲突）
+    kind = info["type"] if raw_kind in (None, "html") else raw_kind
     if info["type"] != kind:
         bad.append(f"{f.name} 应该是{ {'image': '图片', 'video': '视频', 'audio': '音频'}[kind] }")
     if f.stat().st_size > MAX_FILE[info["type"]]:

@@ -741,9 +741,18 @@ def _media(
 
 def _file(aid: str, x: dict[str, Any]) -> dict[str, Any]:
     from tools import look_slots as slots
-    return {"mediaType": x["type"], "styleId": aid, "videoUrl": x["url"] if x["type"] == "video" else "", "imageUrl": x["url"] if x["type"] == "image" else "", "audioUrl": x["url"] if x["type"] == "audio" else "",
-            "posterUrl": x["poster"] or (x["url"] if x["type"] == "image" else ""), "duration": x.get("seconds"), "aspects": [], "width": x.get("width"), "height": x.get("height"),
-            "origin": slots.file_origin(x), "grade": slots.file_grade(x), "rights": x.get("license") or "unknown", "rightsName": x["licenseName"]}
+    is_html = x["type"] == "html"
+    return {
+        "mediaType": "html_demo" if is_html else x["type"],
+        "styleId": aid,
+        "videoUrl": x["url"] if x["type"] == "video" else "",
+        "imageUrl": x["url"] if x["type"] == "image" else "",
+        "audioUrl": x["url"] if x["type"] == "audio" else "",
+        **({"htmlUrl": x["url"]} if is_html else {}),
+        "posterUrl": x["poster"] or (x["url"] if x["type"] == "image" else ""),
+        "duration": x.get("seconds"), "aspects": [], "width": x.get("width"), "height": x.get("height"),
+        "origin": slots.file_origin(x), "grade": slots.file_grade(x), "rights": x.get("license") or "unknown", "rightsName": x["licenseName"],
+    }
 
 
 def _film(c: dict[str, Any]) -> dict[str, Any]:
@@ -785,7 +794,8 @@ def _auto(
     for i, x in aid_shows.items():
         if f"sample:{i}" not in used and (m := _media(root, f"sample:{i}", sk_idx=sk_idx, s_idx=s_idx, shows_idx=shows_idx, every=all_assets)):
             out.append({"id": f"show-{i[-1]}", "media": f"sample:{i}", **m, "title": x["title"], "shortTitle": x["title"][:8], "storyNote": x.get("note") or ""})
-    files = [x for x in media.view(root, aid) if not x["missing"]]
+    all_files = [x for x in media.view(root, aid) if not x["missing"]]
+    files = [x for x in all_files if not x.get("superseded")] or all_files
     by = {x["role"]: x for x in files}
     if by.get("before", {}).get("type") == by.get("after", {}).get("type") == "image":
         x, y = by["before"], by["after"]
@@ -808,11 +818,15 @@ def _auto(
 
 
 def _picture(root: Path, aid: str) -> dict[str, Any] | None:
-    """代表这一条的一张画面：样片、示例（前后对照优先展示处理后），都没有才用示意。"""
+    """代表这一条的一张画面：样片、示例（优先非 audio/html；前后对照优先展示处理后），都没有才用含 poster 的 html 或示意。"""
     if m := _media(root, f"sample:{aid}"):
         return m
-    rows = [x for x in media.view(root, aid) if not x["missing"] and x["type"] != "audio"]
-    x = next((x for x in rows if x.get("role") == "after"), rows[0] if rows else None)
+    all_rows = [x for x in media.view(root, aid) if not x["missing"]]
+    active = [x for x in all_rows if not x.get("superseded")] or all_rows
+    visual = [x for x in active if x["type"] not in ("audio", "html")]
+    x = next((r for r in visual if r.get("role") == "after"), visual[0] if visual else None)
+    if x is None:
+        x = next((r for r in active if r["type"] == "html" and r.get("poster")), None)
     return _file(aid, x) if x else _media(root, f"sketch:{aid}")
 
 

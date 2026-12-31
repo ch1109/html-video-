@@ -68,7 +68,7 @@ AVOID_FEEL = {
     "老套": {"names": ("S064", "S072", "S080", "S070"), "moods": ("前卫", "年轻")}, "吵": {"maxEnergy": 2}, "快": {"maxEnergy": 2}, "拥挤": {"maxDensity": 2},
     "复杂": {"maxDensity": 2}, "严肃": {"maxFormality": 2}, "可爱": {"names": (), "avoidMoods": ("活泼",)}, "冷": {"avoidMoods": ("冷静", "科技")},
 }
-NEGATION = re.compile(r"(?:不(?=(?:翻|闪|滚|转|弹|要三维|卡通|撞色|黑底))|不要|不想要|不想|不用|别用|别|避免|拒绝|去掉|禁止|不能有|不能|没有|不喜欢|无需|少用)([^，。；！？,.;!?\n]{1,24})")
+NEGATION = re.compile(r"(?:不(?=(?:翻|闪|滚|转|弹|要三维|卡通|撞色|黑底))|不要|不想要|不想|不用|别用|别|避免|拒绝|去掉|禁止|不能有|不能|没有|不喜欢|无需|少用)((?:(?!的(?!(?:沉闷|压抑|花哨|廉价|老套|繁琐|单调|生硬|杂乱|浮夸|土气|刺眼|油腻|嘈杂)感?))[^，。；！？,.;!?\n]){1,24})")
 KEEP = {
     "quote": (("原文", "引文", "出处", "逐字", "条文原句", "原句"), "保留原文与出处"), "voice": (("口播", "配音", "人声"), "以口播为主"),
     "footage": (("实拍", "素材", "照片", "视频素材"), "有实拍素材"), "bilingual": (("双语", "中英", "英文字幕"), "中英双语"),
@@ -397,7 +397,7 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
         def value(r):  # 与已选的越像，扣得越多：三个方向要真的不一样
             near = 0.0
             for p in picked:
-                near = max(near, 1.6 * (r["asset"]["category"] == p["asset"]["category"]) + 0.5 * len(set(r["facets"]["moods"]) & set(p["facets"]["moods"]))
+                near = max(near, 1.6 * (bool(r["asset"].get("category")) and r["asset"].get("category") == p["asset"].get("category")) + 0.5 * len(set(r["facets"]["moods"]) & set(p["facets"]["moods"]))
                            + 0.4 * (r["facets"]["energy"] == p["facets"]["energy"]) + 0.3 * (r["facets"]["density"] == p["facets"]["density"]))
             return r["score"] - near
         best = max(rows, key=value)

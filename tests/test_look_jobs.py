@@ -105,6 +105,9 @@ def test_gaps_become_batches_and_new_kinds_are_tried_first(env):
 @pytest.mark.parametrize("kind", list(jobs.TYPES))
 def test_every_brief_is_self_contained(env, kind):
     root, work = env
+    if kind == "page" and not jobs._wants(root, "page"):
+        # P0-A 将全库 1,672 条 spec 缺口清零后，在隔离副本中临时移除 S002 页面文件以继续验证写详情页简报生成
+        (root / "library" / "pages" / "S002.json").unlink(missing_ok=True)
     if kind == "term" and not jobs._wants(root, "term"):
         # 领域 01 全量考据清零后，在隔离副本中构造 2 条未考据词条以继续验证词条考据简报生成
         d = atlas.load(root, "01")
