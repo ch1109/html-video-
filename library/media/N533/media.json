@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "文艺复兴骨粉淡象牙纸本银尖笔鸢尾花与手部研究",
+      "alt": "银尖笔画（W0075）原创示范作品：文艺复兴骨粉淡象牙纸本银尖笔鸢尾花与手部研究。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "古典文艺复兴银尖笔（Silverpoint）素描：涂抹微暖淡米白骨粉底（Prepared Ground）的纸面上，极度克制纤细、柔和中带微妙暖棕氧化金属光泽的极细线条描绘一枝优雅鸢尾花蕾与修长轻托的古典手部局部，笔迹无法擦除的纯粹优雅精准，层次含蓄高贵，绝无浓黑粗线条。画幅 2:3 满出血无边框。\nAuthentic Renaissance silverpoint metalpoint drawing on delicately tinted warm pale-ivory bone-ash prepared rag paper, vertical 2:3 full-bleed. Exquisite restrained study of a blooming iris stem gently held beside a graceful poised hand rendered with whisper-fine, un-erasable silvery lines gently oxidized to a soft warm sepia-gray patina. Feather-light parallel contour hatching, luminous airy paper ground, zero heavy dark blacks or smudges. Strictly no text, no signature, no stylus visible, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-092/W0075",
+      "taskId": "F01-092",
+      "file": "example-gemini-bbf1b8e9.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "bbf1b8e956e30ebf1c72205426c7c0ead1965b6162ad0f9a27a70c07a4d8dd87",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "骨粉底 paper 上极纤细氧化暖褐银尖细线，高贵克制手部解剖无误。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以传统银尖笔技法在刷有均匀浅暖米灰哑光磨料底胶的纸面上精细刻画山脚石木小车站：全图色调极其清淡雅致，呈氧化后的柔和银灰与浅暖棕褐色，无任何粗重浓黑涂抹；线条纤细刚硬且粗细均一，右侧石木候车棚、弯轨、层叠远山以及站台上左手提旧皮箱的戴帽男子、几名候车旅人和最右侧木长椅上蜷睡的猫，其全部明暗体积皆靠极细密的平行与交叉短排线层层叠加而出，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c2f82f4551c814a279fd18c8f65dc90d475de17399fa8377bbb63de842d39064",
-      "at": "2026-12-27T18:55:07"
+      "at": "2026-12-27T18:55:07",
+      "superseded": true,
+      "supersededBy": "F01-092",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

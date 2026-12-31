@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "悬崖海岸复古螺旋桨水上飞机三渲二渲染",
+      "alt": "F06 卡通三渲二（W1271）原创示范作品：悬崖海岸复古螺旋桨水上飞机三渲二渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高精度3D卡通三渲二（Cel Shading / Toon Shading）广角场景渲染：阳光明媚的碧蓝悬崖海岸木栈台旁，一架红白条纹复古双翼螺旋桨水上飞机轻泊在清澈浅湾，机翼旁站着戴护目镜的年轻机械师；**严格呈现3D建模的精确硬表面透视结构 + 动画赛璐璐两到三阶硬边明暗切分色块 + 利落均匀的深墨色外轮廓描边**，明快高饱和蓝白晴空与手绘感云团。画幅 16:9 满出血无边框。\nCrisp high-end 3D cel-shaded toon-rendered animation frame (modern anime feature film 3D-to-2D aesthetic), horizontal 16:9 full-bleed. A sleek vintage red-and-cream floatplane seaplane moored beside a sunlit cliffside wooden jetty overlooking bright turquoise coastal coves, while a stylized mechanic wearing aviator goggles adjusts a wing strut. Unmistakable accurate 3D architectural and mechanical perspective combined with clean stepped hard-edged two-tone cel shadows, crisp thin dark-ink contour outlines, bright specular rim highlights, and vivid clear summer skies with crisp stylized cumulus clouds. Strictly zero realistic noise grain, zero train or station, zero text, zero watermark, zero frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F06-003/W1271",
+      "taskId": "F06-003",
+      "file": "example-gemini-20948a67.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "20948a67a1bfc65da4fb4f9e288e9393c1ac97c77481bd2e21106ee7ecb2af3b",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "精确三维透视硬表面搭配赛璐璐阶梯明暗与利落描边，阳光海岸气氛明快，清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "三渲二卡通风格呈现山脚木站台，人物、橘白小猫、长椅、木棚、铁轨和远山均带有清晰的黑色描边与两三档平涂分档阴影，天空为带细密网点的明黄色。一名戴帽围巾的人物提着棕色旧箱子站在站台上，左侧长椅上坐着一只橘白猫。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "18d48cc88c08833df132867564de79c7980d6c4ed2913183fbe0a594ead26504",
-      "at": "2026-12-24T22:54:49"
+      "at": "2026-12-24T22:54:49",
+      "superseded": true,
+      "supersededBy": "F06-003",
+      "supersededAt": "2026-12-29T09:16:14"
     },
     {
       "role": "example",

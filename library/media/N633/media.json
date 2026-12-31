@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "浅灰棚拍手工低模象牙白与红褐卡纸拼装复古双翼飞机模型",
+      "alt": "纸模型（W0288）原创示范作品：浅灰棚拍手工低模象牙白与红褐卡纸拼装复古双翼飞机模型。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实精密手作摄影「纸模型（Hand-Assembled Papercraft Model）」：纯净中性浅灰无缝摄影棚桌面上，一架完全用哑光象牙白、红褐与深灰厚卡纸手工裁切折棱并精细粘合而成的复古双翼螺旋桨飞机模型；**微距镜头诚实呈现每一条卡纸折压切口微白边缘、细微几何多边形折面结构、极其细小的手工粘贴接缝与真实柔棚微距浅景深**，绝无假塑料 3D 光泽，零文字。画幅 4:3 满出血。\nAuthentic macro studio photograph of a lovingly hand-assembled faceted Papercraft airplane model on a clean seamless pale-gray tabletop, horizontal 4:3 full-bleed. A vintage open-cockpit biplane crafted strictly from thick matte ivory, muted crimson, and charcoal cardstock folded neatly into crisp low-poly geometric panels. Genuine handcrafted physical cues clearly visible: faint pale white thickness of cut card edges, tiny neat glue-tab seams along wings, subtle crisp paper creases, delicate soft diffused studio shadows and realistic shallow macro focus. Strictly NO glossy plastic CG look, NO text or decals, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-206/W0288",
+      "taskId": "F01-206",
+      "file": "example-gemini-c76a60a3.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "c76a60a353ae454e1621661bc26e37a1363657cd46fadfd6a36e808f6f541cac",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "卡纸白边厚度切口与手工胶缝极其真实，无CG塑料感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "柔光实拍的手工印纹卡纸缩微纸模型场景。站房斜顶、木柱栏杆、站灯、低面数折纸松树与雪峰、右手提卡纸箱的戴帽人偶、长椅上坐着的折面橘猫以及前景纸制铁轨均由印有低精度木石色块纹理的硬卡纸压痕弯折黏合而成，棱边扁平锐利并隐约露出白色纸芯切边。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8d941a7edc9db590cf68fcdcd1d2d99e2fb81f22e276e032fc246f3905378de9",
-      "at": "2026-12-27T18:55:39"
+      "at": "2026-12-27T18:55:39",
+      "superseded": true,
+      "supersededBy": "F01-206",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "柔暗窗光下斑驳石灰土墙裂纹老陶钵与一枝枯苔野芒日本侘寂静物实拍",
+      "alt": "日本侘寂美学（W0436）原创示范作品：柔暗窗光下斑驳石灰土墙裂纹老陶钵与一枝枯苔野芒日本侘寂静物实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《Kinfolk》/杉本博司级「日本侘寂美学（Wabi-sabi）」静物实拍：自然微弱北向阴天侧窗光洒在一堵斑驳泛黄微裂的老旧土灰泥墙面与粗糙风化老杉木台上，一只釉面残缺起泡、带有金缮修补细微暗痕（绝不浮夸炫金）的灰褐手工备前粗陶碗静立一侧，碗旁斜卧一枝干枯曲折的野芒草茎。低饱和灰褐、苔绿、陶土与暗米白旧色调，超过一半克制留白，满溢时间安静沉淀的气韵。画幅 3:4 满出血，零文字。\nQuiet poetic Japanese Wabi-sabi fine-art still-life photograph, 3:4 vertical full-bleed. Dim overcast window light gently grazing a weathered cracked earthen plaster wall and worn dark cedar plank table holding one asymmetric handmade charcoal-brown unglazed stoneware bowl with natural firing scars and faint hairline craquelure beside a single dried twisted twig. Restrained low-saturation earth palette of ash gray, damp moss, raw terracotta, and aged bone white with generous peaceful negative space, tactile analog film grain, strictly NO shiny luxury gold clichés, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-303/W0436",
+      "taskId": "F01-303",
+      "file": "example-gemini-89c3984b.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "89c3984b55045690241cc3154d12a5921ce57c322b445b603b6da9c352abb460",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "裂纹土墙、素烧残缺粗陶碗与枯枝，侘寂意境克制纯粹。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "呈现日本侘寂旧物美学的低饱和静谧小车站。阴天柔和漫射侧光下，左侧未经抛光的风化灰褐木构站房露着斑驳剥落的灰泥土墙、锈蚀铁件与生苔青石台阶；站棚下陈旧木长椅蜷卧着一只虎斑猫，穿粗纺土褐大衣的背影旅人右手提旧皮箱静候，微锈单轨伸入右侧灰白雾霭山谷。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "10337f86cc4b8b4b1ba2a83ab937e6f39afb5351b9118827e75609ce63a3555a",
-      "at": "2026-12-27T18:55:44"
+      "at": "2026-12-27T18:55:44",
+      "superseded": true,
+      "supersededBy": "F01-303",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

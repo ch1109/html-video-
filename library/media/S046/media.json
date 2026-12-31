@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "宋代院体古绢设色工笔白山茶与翠羽山雀",
+      "alt": "工笔画（W0118）原创示范作品：宋代院体古绢设色工笔白山茶与翠羽山雀。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "宋代皇家画院级「工笔画（Gongbi Meticulous Brush Painting）」古绢立轴：温润微黄、清晰可见细密经纬织纹的熟绢底面上，**以极度精准匀细如发丝的淡墨线条严谨勾勒一枝斜逸的洁白重瓣山茶花、蜡质墨绿叶片与一只羽翼根根分明、目光灵动的蓝翠色小山雀**；三矾九染出清透典雅的晕染体积与粉嫩花蕊，**严禁伪造题跋汉字或红色假印章**。画幅 2:3 满出血无边框。\nMuseum-quality Song-Dynasty imperial academy Gongbi meticulous bird-and-flower painting on subtly aged warm woven silk, vertical 2:3 full-bleed. An exquisite slender arching branch of luminous white double camellia blossoms and waxy dark-emerald leaves supporting a delicately detailed azure-and-ivory songbird. Razor-fine hairline ink contour lines (Goule) filled with countless translucent layered mineral washes (Sansan Jiuran) capturing delicate feather barbs, petal translucency, and quiet noble poise. Authentic fine woven silk texture. Strictly ZERO calligraphy text, ZERO red seals, no scroll border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-128/W0118",
+      "taskId": "F01-128",
+      "file": "example-gemini-9ef30528.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "9ef3052881121c71f5e1ba86bc55f28e75e44e9d0cb66a2e62cfeac50810366e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古绢经纬纹理、游丝细线与三矾九染羽翼，零假印章汉字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "泛黄细密的金褐色绢底上以细匀墨线勾勒：远山施石青、石绿由深到浅层层罩染并点出少量金线与祥云，松枝伸展，左侧朱红木构小车站的站台长椅上坐着一只猫，穿大衣提旧箱子的人立于铁轨旁。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "77cf406c4807354f429ceeec22867740ed4e841d5283898f5c4989560e37061c",
-      "at": "2026-12-24T22:54:38"
+      "at": "2026-12-24T22:54:38",
+      "superseded": true,
+      "supersededBy": "F01-128",
+      "supersededAt": "2026-12-29T10:24:05"
     },
     {
       "role": "example",

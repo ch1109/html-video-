@@ -1,0 +1,39 @@
+{
+  "id": "N1337",
+  "items": [
+    {
+      "role": "before",
+      "subject": "拓扑/基准 · 极简耳机金属转轴与圆角外壳：全四边面控制笼卡线白模 vs 阳极氧化钛银高光终渲对照",
+      "alt": "严格锁死精密耳机头梁转轴、圆孔螺丝槽与机位：前态为全四边面细分控制笼白模（圆孔周围环绕清晰保护边），后态平滑细分为路径追踪阳极氧化浅钛银金属终渲，高光连续丝滑无波纹挤压。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Subdivision Surface Hard-Surface Modeling (细分曲面硬表面建模), identical camera framing and geometry comparing wireframe/base mesh vs final rendering/analysis.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1687/N1337/before",
+      "file": "before-ae5e139d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "ae5e139d812c3abf70c1e2585b77026b47f2ed9bd1a3459b0e5cbed0d0f6ff9a",
+      "at": "2026-12-30T20:51:11"
+    },
+    {
+      "role": "after",
+      "subject": "终渲/验证 · 极简耳机金属转轴与圆角外壳：全四边面控制笼卡线白模 vs 阳极氧化钛银高光终渲对照",
+      "alt": "严格锁死精密耳机头梁转轴、圆孔螺丝槽与机位：前态为全四边面细分控制笼白模（圆孔周围环绕清晰保护边），后态平滑细分为路径追踪阳极氧化浅钛银金属终渲，高光连续丝滑无波纹挤压。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Subdivision Surface Hard-Surface Modeling (细分曲面硬表面建模), identical camera framing and geometry comparing wireframe/base mesh vs final rendering/analysis.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1687/N1337/after",
+      "file": "after-3c3407f3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "3c3407f3a6f1af1086cabb3a32aee6c7ecc4ce32f6874f6af58eb027b765d902",
+      "at": "2026-12-30T20:51:11"
+    }
+  ]
+}

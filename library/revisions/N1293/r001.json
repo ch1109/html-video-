@@ -1,0 +1,68 @@
+{
+  "id": "N1293",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:19:57",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F02-P0-B2 示范资产入库（W2231 传统吉祥纹样现代几何转译）",
+  "patch": {
+    "name": "传统吉祥纹样现代几何转译",
+    "summary": "提取盘长结、云纹等传统吉祥母题的核心辨识骨架，剥离繁琐描金渐层，用统一等宽圆角模数网格重构为跨尺寸当代符号。",
+    "lib": "V02",
+    "sub": "文化",
+    "also": [],
+    "origin": "本机 Gemini App 原创示范",
+    "sourceKey": "GEMINI-F02-P0-B2/W2231/N1293",
+    "prompt": "Contemporary East Asian brand case-study diptych poster demonstrating Modern Geometric Reinterpretation of Traditional Auspicious Motifs, 16:9 full-bleed on warm rice paper (#F5F1E8): left ornate antique brocade endless-knot medallion vs right minimalist flat vector emblem over a modular circular grid with 3 miniature applications.",
+    "spec": {
+      "oneLine": "提取盘长结、云纹等传统吉祥母题的核心辨识骨架，剥离繁琐描金渐层，用统一等宽圆角模数网格重构为跨尺寸当代符号。",
+      "plain": "提取盘长结、云纹等传统吉祥母题的核心辨识骨架，剥离繁琐描金渐层，用统一等宽圆角模数网格重构为跨尺寸当代符号。 直接照搬古画纹样在手机图标或小尺寸包装上会糊成一团；而保留结构骨肉、统一几何曲率后，既保住文化亲缘又拥有当代设计锐度。",
+      "core": [
+        "左右同幅并置传统繁复实物参考与现代矢量转译稿，让转译前后的骨架继承关系不言自明。",
+        "彻底舍弃写实金线与阴影，仅用 1 套等粗描边、统一圆角半径与对称正负形提炼母题轮廓。",
+        "在转译稿下方同步给出黑底反白小标、特种纸压凹礼盒与四方连续底纹三类真实落地缩略验证。"
+      ],
+      "mistakes": [
+        "过度抽象把传统特征删光：沦为无文化辨识度的普通回形针几何标。改法：保留标志性的盘长穿插结或云头回旋节律。",
+        "直接给古纹样加个粗黑框凑数：没有真正的几何重构与模数统一。改法：必须落在圆规模数网格上逐弧重绘。"
+      ],
+      "aliases": [
+        "Modern Geometric Reinterpretation of Traditional Auspicious Motifs"
+      ],
+      "fit": {
+        "types": "新东方茶饮与美妆品牌、节庆精工礼盒体系、博物馆文创升级、非遗当代化传播"
+      },
+      "unfit": [
+        "追求原汁原味历史考据与工笔文物复刻的场景，应直接保留传统实物工艺细节而非几何简化。"
+      ],
+      "en": {
+        "name": "Modern Geometric Reinterpretation of Traditional Auspicious Motifs"
+      },
+      "detail": {
+        "grid": "继承锚点：盘长结与云头辨识骨架。",
+        "contrast": "重构法则：等粗线宽与统一圆角模数。",
+        "hierarchy": "落地验证：反白标 / 压凹礼盒 / 平铺带。",
+        "order": "提取盘长结、云纹等传统吉祥母题的核心辨识骨架，剥离繁琐描金渐层，用统一等宽圆角模数网格重构为跨尺寸当代符号。"
+      },
+      "dims": {
+        "layout": "传统吉祥纹样现代几何转译 · 左右同幅并置传统繁复实物参考与现代矢量转译稿，让转译前后的骨架继承关系不言自明。",
+        "type": "传统吉祥纹样现代几何转译 · 彻底舍弃写实金线与阴影，仅用 1 套等粗描边、统一圆角半径与对称正负形提炼母题轮廓。",
+        "color": "传统吉祥纹样现代几何转译 · 在转译稿下方同步给出黑底反白小标、特种纸压凹礼盒与四方连续底纹三类真实落地缩略验证。"
+      },
+      "cases": [
+        {
+          "title": "传统吉祥纹样现代几何转译标准示范",
+          "scene": "左侧讲清文化来历，右侧证明小到黑底反白标、大到礼盒压凹与平铺纹样都能稳稳站住。",
+          "motion": "静止阅读主版面或配合长短中文抗折行对照查看读序重心变化。"
+        }
+      ],
+      "limits": [
+        "追求原汁原味历史考据与工笔文物复刻的场景，应直接保留传统实物工艺细节而非几何简化。",
+        "过度抽象把传统特征删光：沦为无文化辨识度的普通回形针几何标。改法：保留标志性的盘长穿插结或云头回旋节律。",
+        "直接给古纹样加个粗黑框凑数：没有真正的几何重构与模数统一。改法：必须落在圆规模数网格上逐弧重绘。"
+      ]
+    }
+  }
+}

@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "红绘陶瓶上的竞跑运动员与回纹颈饰",
+      "alt": "古希腊艺术（竖幅 2:3）独立原创示范作品：红绘陶瓶上的竞跑运动员与回纹颈饰",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-030/W0002",
+      "taskId": "F01-030",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-030/images/01.jpg",
+      "prompt": "古希腊红绘陶瓶特写：黑漆釉底与赤陶色竞跑运动员肌肉内线极其精准，上下回纹带古朴，器表釉光与微小年代裂纹博物馆级真实。",
+      "file": "example-gemini-999ae093.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "999ae09312da188ffa3433d3468595f1b55176437574434c5ac4dbbc3af942fc",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古希腊红绘陶瓶特写：黑漆釉底与赤陶色竞跑运动员肌肉内线极其精准，上下回纹带古朴，器表釉光与微小年代裂纹博物馆级真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以红褐古典陶绘与石刻浮雕风格绘制山脚石柱小车站，上下饰有规整古希腊棕榈叶纹带；身着垂坠希顿袍的青年呈单腿承重的自然古典站姿、神情庄重克制，左手提旧箱子立于多立克石柱廊前，石长椅上坐着一只猫，右侧橄榄树与石板路通向远处古典山峦。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5d13aac7e296c00945fa1f3ab2feea71629f8c7495eefb554d33774d7f3d01eb",
-      "at": "2026-12-27T01:51:33"
+      "at": "2026-12-27T01:51:33",
+      "superseded": true,
+      "supersededBy": "example-gemini-999ae093.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

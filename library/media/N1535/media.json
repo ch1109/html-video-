@@ -1,0 +1,39 @@
+{
+  "id": "N1535",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "卷积脉冲响应真实空间匹配",
+      "alt": "同一干净干声先后卷积进入狭小车厢 (RT60 0.18s)、瓷砖浴室 (0.9s) 与大礼堂石厅 (2.3s) 三套真实 IR",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Convolution IR Space Match (卷积脉冲响应真实空间匹配): 同一干净干声先后卷积进入狭小车厢 (RT60 0.18s)、瓷砖浴室 (0.9s) 与大礼堂石厅 (2.3s) 三套真实 IR with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2173/N1535/audio",
+      "file": "audio-14ed45b7.wav",
+      "type": "audio",
+      "seconds": 7.5,
+      "lufs": -16.1,
+      "qualityScore": 96,
+      "sha": "14ed45b7adf8fce7add09fdabab5c3ff70dc80c494aa332ea06f090ae3e2db6f",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "卷积脉冲响应真实空间匹配 · 声学频谱波形图",
+      "alt": "同一干净干声先后卷积进入狭小车厢 (RT60 0.18s)、瓷砖浴室 (0.9s) 与大礼堂石厅 (2.3s) 三套真实 IR（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Convolution IR Space Match (卷积脉冲响应真实空间匹配): 同一干净干声先后卷积进入狭小车厢 (RT60 0.18s)、瓷砖浴室 (0.9s) 与大礼堂石厅 (2.3s) 三套真实 IR with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2173/N1535/spectrogram",
+      "file": "example-fce4248e.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "fce4248e7a11ac8bd498ca373252a965f4445a0f19c6cf14fbf227297eac8410",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

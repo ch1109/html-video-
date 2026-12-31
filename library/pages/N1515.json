@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N1515",
+  "enName": "Strange Attractor Phase",
+  "definition": "通过数值积分（如四阶龙格-库塔）追踪确定性混沌动力系统轨迹，将不可预测却又高度有序的相空间曲面可视化。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "三维非线性微分方程轨迹在正交视角下缓速自转，呈现双翼混沌轨道与细密能量密度丝线",
+  "howToMake": [
+    "优先采用 RK4 积分避免欧拉法能量发散飞出无限远。",
+    "用细线叠加透明度自然累积轨道高频驻留带的厚重光感。",
+    "随确定性时间缓速绕纵轴旋转，揭示三维折叠曲面拓扑。"
+  ],
+  "commonPitfalls": [
+    "步长 dt 设得太大导致数值爆炸整条线直接变成 NaN 空白。",
+    "缺少慢速透视旋转仅拍平扁正面，丢失蝶翼交叉空间感。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.4s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「奇异吸引子混沌相图」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Strange Attractor Phase (奇异吸引子混沌相图): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N1515/video-123bb6c2.mp4",
+      "title": "奇异吸引子混沌相图 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "粒子",
+      "storyNote": "三维非线性微分方程轨迹在正交视角下缓速自转，呈现双翼混沌轨道与细密能量密度丝线",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.4s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "rho",
+        "label": "分岔参数",
+        "effect": "微调系统混沌程度与双翼张开比例",
+        "example": "28.0"
+      },
+      {
+        "key": "orbitSpeed",
+        "label": "自转角速度",
+        "effect": "控制相空间立体观察转速",
+        "example": "0.35 rad/s"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.4s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「奇异吸引子混沌相图」，固定参数槽位：rho, orbitSpeed。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.4s)",
+        "media": "file:N1515/example-dfdac071.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N1515/variant-e53b2516.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "分岔参数（28.0）",
+      "自转角速度（0.35 rad/s）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:52:50"
+}

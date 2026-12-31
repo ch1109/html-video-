@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "戴针织帽背帆布邮差包圆胖小企鹅信使鹅卵石街角卡通三维",
+      "alt": "卡通三维（W0389）原创示范作品：戴针织帽背帆布邮差包圆胖小企鹅信使鹅卵石街角卡通三维。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "独立动画长片级「卡通三维（Stylized 3D Cartoon）」：一只身材圆胖、头身比夸张可爱、戴着微歪深蓝呢子帽、背着鼓鼓囊囊帆布邮差包的小企鹅信使正快步走过明快阳光的鹅卵石拱廊街角。曲面圆滑干净简化细碎噪点，明亮温暖的全局照明（GI）配柔和浅青天空补光与明快饱和的蓝黄红动画配色，充满生动性格。画幅 3:4 满出血，零文字。\nFeature-animation-grade Stylized 3D Cartoon character render, 3:4 vertical full-bleed. An adorable plump little penguin courier with exaggerated rounded silhouette, wearing a jaunty tilted navy wool cap and an oversized mustard-yellow canvas satchel, briskly waddling across a sunny cobblestone archway corner. Clean smooth simplified stylized geometry free of noisy realism, soft bouncy global illumination with cheerful sky-blue shadow fill and crisp joyful palette, strictly NO text, NO plastic harsh glare.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-266/W0389",
+      "taskId": "F01-266",
+      "file": "example-gemini-a27a01f7.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a27a01f7c552535e3a22c38a49ff16de0c807a1beb98c8075237128f21727c9c",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "圆润夸张剪影与通透全局照明，角色神态鲜活具动画长片水准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "现代三维动画风格的山脚木构小车站，画面中央站着一名戴蓝绿针织帽、围明黄针织围巾的大眼圆润短肢卡通男孩，右手提着棕色旧皮箱，左手插在衣袋里；右侧木长椅上端坐一只大眼圆润的橘白小猫，左侧弯曲铁轨伸向青绿起伏的远山与洁白云朵，整体表面光滑洁净、全局柔光通透且带柔和暖色轮廓光，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3d15a0569d76bc44b94625a312b10c6779e3ed51178cc0a98e4c6e53e70d1922",
-      "at": "2026-12-27T18:55:54"
+      "at": "2026-12-27T18:55:54",
+      "superseded": true,
+      "supersededBy": "F01-266",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

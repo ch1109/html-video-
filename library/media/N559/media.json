@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "方头半透明马克笔北欧彩色木屋运河街角速写",
+      "alt": "马克笔画（W0115）原创示范作品：方头半透明马克笔北欧彩色木屋运河街角速写。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "利落都市速写「马克笔画（Marker Sketch）」：洁净白色马克笔纸面上，一处明快的北欧哥本哈根风格彩色木屋运河街角（赤陶红、芥末黄与淡蓝外墙），**明显呈现半透明方头马克笔宽阔平行扫色笔触、重叠加深处的清爽深色重叠痕（Overlap Bands）与随性利落的黑细线轮廓**，零文字。画幅 3:4 满出血无边框。\nCrisp energetic urban-sketching Marker illustration on bright white bleed-proof marker paper, vertical 3:4 full-bleed. Charming sunlit Nordic waterfront row of colorful gabled wooden townhouses in muted terracotta red, mustard yellow, and soft powder blue reflected gently in canal water. Distinct translucent broad-chisel marker signatures: lively directional parallel stroke bands, authentic slightly darker overlapping pass edges where layers cross, crisp minimal black fineliner edges, and clean white sunlit paper gaps. Strictly no markers visible, no text, no signage, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-125/W0115",
+      "taskId": "F01-125",
+      "file": "example-gemini-b99e4576.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "b99e45768d28ab1cd1a012ecb54141c490d05fd6b0ee9a8433453eff91e3d2f2",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰宽扁色带与重叠加深痕，纯正都市马克笔速写。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "平滑白马克纸平头马克笔画。天空、站台与树丛清晰保留宽阔平头马克笔扫涂形成的平行笔触带与叠笔深色接痕，色块平实通透并辅以利落的细线勾勒结构；左侧木亭长椅上坐着一只橘白猫，背着背包的旅人扶着拉杆箱望向右侧弯曲铁轨与远山松林，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b359412242f23bcabedfeb1d312f6be63bf0dc0fd2c6693eeca58c1a471de1e3",
-      "at": "2026-12-27T18:55:15"
+      "at": "2026-12-27T18:55:15",
+      "superseded": true,
+      "supersededBy": "F01-125",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

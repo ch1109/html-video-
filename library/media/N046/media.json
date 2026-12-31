@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "顶级艺术画册跨页左留白右出血网格俯拍",
+      "alt": "F02 编辑式杂志版式（W0970）原创示范作品：顶级艺术画册跨页左留白右出血网格俯拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高级平面设计实拍：纯浅冷灰亚麻拍摄台面上，垂直正顶俯拍一本完全摊平打开的顶级当代建筑艺术画册跨页——左页保持高达 65% 的纯净高白度负空间留白，仅在左上角与右下角排布精巧的淡灰抽象细线条区块（代表标题与注脚栏位，绝无任何可读字或伪乱码）；右页为整幅满出血的极简清水混凝土光影建筑摄影。直观展示出版物杂志跨页的黄金网格节奏与阅读呼吸感。画幅 3:2 满出血无边框。\nOverhead flat-lay studio photograph of an open minimalist contemporary art monograph spread resting flat on a seamless pale cool-gray matte surface, horizontal 3:2 full-bleed. Crisp center spine crease dividing two balanced pages: the left page showcases refined editorial breathing room with 65% pure bright white negative space accented only by sleek minimal abstract thin pale-gray layout rules and solid tiny tonal placeholder bars (zero readable letters or gibberish); the right page is a dramatic full-bleed black-and-white architectural sunlight-and-shadow photograph. Soft crisp diffused museum daylight casting delicate paper-edge shadows. Strictly NO readable words, NO fake gibberish text, NO watermark, NO hands.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F02-002/W0970",
+      "taskId": "F02-002",
+      "file": "example-gemini-b944a2ae.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "b944a2aec0bc704dbd504f4b44c3a22b16188cd97e14327d6328bca032863d04",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "左页高比例留白网格骨架与右页黑白混凝土摄影出血对比鲜明，零乱码文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "混在一起",
       "alt": "白纸正中是一张湖边山景照片，四周密密麻麻排满深灰粗横条和浅灰细横条，其中多组横条直接压在照片左右两侧和上下边缘，页边几乎没有留白。",
       "tool": "Gemini 图像生成",

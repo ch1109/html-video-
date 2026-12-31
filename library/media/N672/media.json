@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "低机位仰拍阳光水泥滑板碗池腾空滑板手 8mm 球面畸变鱼眼",
+      "alt": "鱼眼摄影（W0378）原创示范作品：低机位仰拍阳光水泥滑板碗池腾空滑板手 8mm 球面畸变鱼眼。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 8mm 对角/圆周鱼眼镜头超广角实拍：摄影师几乎贴地仰拍阳光灿烂的弧形混凝土滑板碗池，前景金属护栏与水泥弧墙被剧烈球面桶形畸变弯曲成包裹整个视野的宏大圆弧，湛蓝晴空与远处椰树向四周弯曲收缩成半球形，自然光学暗角与真实锐利阳光硬影（非廉价假贴图），干净充满生命力。画幅 1:1 满出血（满画幅强畸变或自然圆角暗影），零文字。\nAuthentic 8mm fisheye ultra-wide lens action photograph, 1:1 square full-bleed. Extreme low-angle upward shot from the bottom of a sunlit curved concrete skate bowl; foreground coping rail, concrete walls, distant palm trees, and crisp blue sky dramatically warp into sweeping hemispherical barrel curvature framing the entire horizon. Natural sunlight, crisp hard outdoor shadows, real optical lens aberration toward edges, strictly NO fake circular cutout sticker border, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-251/W0378",
+      "taskId": "F01-251",
+      "file": "example-gemini-702b390b.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "702b390b6f5c856342fcb4552f1ae9744d8b3bc92833ad62d17f07851954d896",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "满画幅强烈半球桶形畸变弯曲椰树与弧墙，动作抓取干脆充满生命力。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "满画幅对角鱼眼镜头拍摄的山脚小车站，强烈球面桶形畸变令上方弧形站棚、左右立柱与站台双侧黄白边线明显向外弯曲成弧，远方山谷地平线呈弧形过渡；前景中心木长椅上端坐的狸花猫与身旁穿粗呢外套、右手扶椅背、左手提旧皮箱的女性旅人急剧放大突出，两侧铁轨与远山迅速缩退，满出血无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "93a5e2a0b1a1707f1e018e10cbe48feea9a5d49ea662f1084b7e66f577bf9755",
-      "at": "2026-12-27T18:55:52"
+      "at": "2026-12-27T18:55:52",
+      "superseded": true,
+      "supersededBy": "F01-251",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

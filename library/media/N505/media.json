@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "碎花壁纸室内与蓝瓷茶壶装饰平面静物",
+      "alt": "纳比派（W0025）原创示范作品：碎花壁纸室内与蓝瓷茶壶装饰平面静物。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "法国纳比派（Les Nabis）装饰性纸板油画：极具私密温暖感的巴黎老公寓角落，满墙橄榄绿与赤陶色碎花壁纸、斜铺红白格纹桌布的木圆桌、一只深钴蓝釉面茶壶与两枚橘子、窗边半掩的碎花帘幕；空间被浮世绘般压缩扁平，物体轮廓与背景花纹温柔融合。画幅 2:3 满出血无边框。\nAuthentic late 19th-century French Les Nabis intimate interior oil-on-cardboard painting (Vuillard/Bonnard sensibility), vertical 2:3 full-bleed. Quiet cozy corner of a Parisian room flattened into lush interlocking decorative patterns: densely patterned olive-and-ochre floral wallpaper, a tilted tabletop draped in terracotta plaid cloth holding a cobalt ceramic teapot, two tangerines, and a folded newspaper shape with zero legible text. Soft velvety matte gouache-like oil pigment, shallow Japanese woodblock-inspired perspective where foreground objects blend harmoniously into background ornament. Strictly no readable letters, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-063/W0025",
+      "taskId": "F01-063",
+      "file": "example-gemini-30236017.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "3023601706e524bbcc220f2539dc83a358e85789ca33d3b5146d38ddb535b95c",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "私密温暖室内压缩透视，碎花壁纸、格纹桌布与蓝瓷茶壶纹样融为一体，零可读伪文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以纳比派挂毯屏风般的繁复碎花纹样与柔和低彩平涂绘制山脚小车站：候车亭屋顶、木框内墙、花砖月台、四周茂密花灌木乃至中左旅人的印花长袍与帽子均铺满细密花卉装饰纹样，人物侧身轮廓平扁化并自然融入碎花底图之中，右手提旧棕色皮箱；长椅上蜷卧一只虎斑猫；采用略高机位斜切构图，右下露出一段铁轨，右上为柔和灰绿、芥黄与暗玫瑰色远山，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "408fe1f4c5147a70a4e25b4dd63903038a4f91b8528a34b5167a37040b13d129",
-      "at": "2026-12-27T18:54:58"
+      "at": "2026-12-27T18:54:58",
+      "superseded": true,
+      "supersededBy": "F01-063",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

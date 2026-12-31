@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "柔焦粉蓝奶油晴空绿丘草坪中央孤立敞开木门与远方巨大淡白星球梦核",
+      "alt": "梦核（W0475）原创示范作品：柔焦粉蓝奶油晴空绿丘草坪中央孤立敞开木门与远方巨大淡白星球梦核。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "温柔迷离的「梦核（Dreamcore）」超现实摄影拼贴感：仿佛儿时午睡醒来的柔软模糊回忆——晴朗奶油粉蓝天空与起伏柔绿积雨云草丘中央，突兀而平静地**孤立着一扇半掩的洁白木框房门**（门框内却是另一片浅蓝暮空），远方地平线淡薄云层后安静悬着一颗**庞大而半透明柔化的乳白气态行星**。柔焦朦胧颗粒、微过曝高光与不可思议的怀旧宁静。画幅 4:3 满出血，零文字。\nPoetic haunting Dreamcore surreal photograph, 4:3 horizontal full-bleed. Soft slightly hazy nostalgic analog snapshot of a lush sunlit rolling green meadow beneath towering creamy pastel-blue cumulus clouds; standing absurdly alone in the center of the grass is one simple painted-white freestanding wooden doorway swinging gently open to a different lilac sky, while a colossal faint translucent pale crescent planet looms silently behind the clouds. Gentle bloom, dreamlike disorientation, serene melancholy, strictly ZERO scary monsters, ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-329/W0475",
+      "taskId": "F01-329",
+      "file": "example-gemini-bf9d7856.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "bf9d7856754a613ae98d24e1ffe6a6e6d88519ab343500f65c8e96bcba05f45f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "绿丘孤立白木门透出暮空与云后巨大淡白行星，梦核诗意满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以柔焦朦胧的粉蓝奶油色调梦核美学呈现山脚乡村小车站：整幅画面笼罩低对比薄雾与柔和粉白光晕，天空粉白积雨云之后悬着一颗巨大的带环淡粉星球，草地与山谷上空超现实悬浮着多扇老旧白色木门与窗框；右侧旧木棚小车站长椅上趴着一只猫，站台边缘身穿浅粉大衣的短发女子背身左手提棕色旧皮箱望向伸入薄雾草野的铁轨与淡绿远山。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5cb5919483b59754d28c38244cccab926b539c5127f3ee056f3cc55ade4ad722",
-      "at": "2026-12-27T15:02:09"
+      "at": "2026-12-27T15:02:09",
+      "superseded": true,
+      "supersededBy": "F01-329",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

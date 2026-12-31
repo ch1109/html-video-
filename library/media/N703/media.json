@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "纯黑空间海量离散微光冰蓝暖白 LiDAR 点云古老松树与岩脊",
+      "alt": "点云艺术（W0534）原创示范作品：纯黑空间海量离散微光冰蓝暖白 LiDAR 点云古老松树与岩脊。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实激光雷达扫描（LiDAR Point Cloud）级「点云艺术」：深邃纯净的哑光曜石黑虚空中，一株苍劲古老的海岸松树与起伏岩石山脊完全由数以百万计离散悬浮、互不相连的微小发光色点构成，点与点之间保留清晰的黑色虚空透视缝隙，近密远疏，颜色随高程由深青蓝自然过渡至浅冰白与微弱暖琥珀。绝对不要变成实心实体贴图表面！画幅 16:9 满出血，零文字。\nAuthentic LiDAR-style 3D Point Cloud generative artwork, 16:9 horizontal full-bleed. Floating inside pure deep matte obsidian space, an ancient gnarled coastal pine tree and terraced cliff ridge are sculpted strictly from millions of discrete glowing micro-dots with visible black void gaps between particles — strictly ZERO solid polygonal surfaces or opaque textures. Points naturally shift in elevation gradient from cool deep cyan-blue to crisp ice-white and sparse soft amber, clean scientific precision, strictly NO text, NO UI grid labels.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-255/W0534",
+      "taskId": "F01-255",
+      "file": "example-gemini-213aa607.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "213aa607eabdd8c93ad9f759f08dcca952be7eeae50be1c9e9666d752d891ccb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "点间清晰黑色虚空缝隙，绝无实心多边形表面，科学美学兼备。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "深黑虚空背景上由海量发光离散三维点云构成的山脚小车站：前景左侧长椅与坐着的猫以及面朝右侧站立、右手提箱的旅人呈暖琥珀金色密集点阵，对侧站台雨棚、双轨铁道、树丛与远山则以冷青蓝与冷白色点阵呈现，向边缘与远处自然稀疏衰减，全图满出血无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3b7cacec8bbbf45541ba41624a537b01a8ff140f66afff162df023a4158ae916",
-      "at": "2026-12-27T18:56:02"
+      "at": "2026-12-27T18:56:02",
+      "superseded": true,
+      "supersededBy": "F01-255",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

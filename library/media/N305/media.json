@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "苏格兰高地暴雨石塔宽方笔刷数字厚涂概念场景",
+      "alt": "数字厚涂（W0293）原创示范作品：苏格兰高地暴雨石塔宽方笔刷数字厚涂概念场景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级电影概念美术宗师 Craig Mullins 精神「数字厚涂（Painterly Digital Impasto Concept Art）」：**彻底撕掉塑料光滑 AI 味！**用极具决断力、粗犷概括的大号方形纹理数字笔刷堆砌出磅礴苍凉的暴风雨前苏格兰高地悬崖——翻滚压低的青灰铅云、冷绿海草与湿褐岩石大块面间，一座孤立斑驳石塔与迎风披风行者背影被一道真实冷白裂云天光劈亮；**远看写实空气透视震撼，近看笔触极其松弛豪迈**。画幅 16:9 满出血。\nMaster-level cinematic digital impasto concept painting (Craig Mullins bold economical brushwork ethos, zero glossy AI polish), horizontal 16:9 full-bleed. Windswept brooding Scottish Highlands cliff overlooking stormy gray Atlantic swells as a dramatic natural break in heavy slate clouds illuminates a weathered lonely stone watchtower and one tiny windswept cloaked traveler. Built fearlessly with broad textured square painterly brushstrokes, decisive planar value masses, subtle dry-brush grain, and zero fussy over-rendered micro-clutter. Breathtaking raw atmospheric realism — strictly NO slick airbrushing, NO neon HDR glow, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-211/W0293",
+      "taskId": "F01-211",
+      "file": "example-gemini-4d81aca2.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "4d81aca2e65b1c7625ee009778f2c52b40287bb0feb8eff6ca34d6150ca8adf9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宽方平笔块面奔放克制，具备大师级数字厚涂质感与阴冷空气感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "无独立黑线稿，全程用厚实不透明的数位扁笔刷直接堆叠块面塑造山脚木构小车站、穿卡其风衣提旧皮箱的旅人、长椅上的花猫与壮阔群山；远山岩面与站台石板可见清晰的数位排刷扫痕与丰富冷暖灰调反光，画面整体平坦无实体油彩凸起阴影。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d95c3ee59e22908b83373433d933cb5fd299acb64a7ae2644d71eea60683774a",
-      "at": "2026-12-27T01:51:40"
+      "at": "2026-12-27T01:51:40",
+      "superseded": true,
+      "supersededBy": "F01-211",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

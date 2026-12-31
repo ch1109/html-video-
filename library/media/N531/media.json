@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "0.05-0.3mm精密针管笔机械甲虫背壳解剖细线画",
+      "alt": "针管笔画（W0073）原创示范作品：0.05-0.3mm精密针管笔机械甲虫背壳解剖细线画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "专业技术针管笔（Technical Fineliner）纯黑防水墨线插画：洁白平滑绘图纸上，一只对称俯视的精妙机械甲虫解剖展开研究，粗细极其均匀锐利的 0.05–0.3mm 黑色线条与精密平行排线勾勒鞘翅齿轮、关节弹簧与精细铆钉，毫无毛笔晕染或笔锋粗细变化，零文字标注。画幅 2:3 满出血无边框。\nUltra-precise technical fineliner pen drawing (0.05mm-0.3mm Micron ink) on smooth bright white Bristol paper, vertical 2:3 full-bleed. Top-down symmetrical cutaway illustration of an intricate clockwork mechanical scarab beetle revealing tiny gears, articulated brass-like springs, and fine wing-case contours drawn strictly with uniform crisp jet-black lines and disciplined fine parallel hatching. Zero brush flare, zero gray wash, zero watercolor, zero text or numbered callouts, no pens visible, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-090/W0073",
+      "taskId": "F01-090",
+      "file": "example-gemini-8b23319c.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "8b23319c1e81816dbc8929dc9fd70f62efe15d3c2306cb8c488cec7068144921",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗细均匀锐利技术针管笔线条与齿轮排线，零晕染零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以等宽纯黑防水针管笔在洁净白纸上精细绘制山谷木石小车站：全图每根黑线粗细高度均匀、起止圆钝利落，绝无压感挑锋或洇墨毛边；右侧木顶石基小车站、左侧铁轨枕木、针叶林与高耸峭壁均通过整齐等距平行排线、局部纯黑实填及天空云朵细密点描表现明暗；中右月台立着一位戴帽穿大衣、左手提旧皮箱的旅人，右侧木长椅上端坐一只猫，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0772a000d294bf77748f73d75bd73779f180276a0950a12bc79560e1253d6447",
-      "at": "2026-12-27T18:55:06"
+      "at": "2026-12-27T18:55:06",
+      "superseded": true,
+      "supersededBy": "F01-090",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

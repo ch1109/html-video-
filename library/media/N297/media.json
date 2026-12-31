@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "大卫唐顿式高定黑墨阔刷礼服与朱红丝带时尚插画",
+      "alt": "时尚插画（W0199）原创示范作品：大卫唐顿式高定黑墨阔刷礼服与朱红丝带时尚插画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "巴黎高定时装周级别「时尚插画（High-Fashion Illustration）」（David Downton / René Gruau 艺术风范）：高白度重磅艺术棉纸上，**极致修长优雅、充满自信抽象韵律的高定女模特侧面剪影——仅用寥寥数笔酣畅淋漓、极具力量的纯黑宽阔水墨飞白刷痕扫出蓬松曳地晚礼服大裙摆，腰际点缀一抹极其惊艳的炽热朱红丝带与优雅纤长颈线**；大片空旷留白散发顶级奢牌气质，零文字。画幅 2:3 满出血无边框。\nHaute-couture luxury Fashion Illustration (René Gruau / David Downton iconic editorial elegance) on crisp bright textured white cotton paper, vertical 2:3 full-bleed. An impossibly elongated poised couture silhouette in dramatic side profile rendered with bold effortless sweeping jet-black Sumi ink brushstrokes defining a billowing sculpted evening gown, minimalist graceful jawline, and one electrifying slash of vivid vermilion-red silk ribbon cinching the waist. Vast exhilarating untouched white negative space commanding luxury editorial poise. Strictly ZERO text, ZERO brand logos, no signature, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-148/W0199",
+      "taskId": "F01-148",
+      "file": "example-gemini-87c019df.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "87c019df07ba01c57c9e4c79016660f47a247748e9bb1cd94053a5fa42289ebd",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "潇洒黑墨阔刷裙摆配一抹朱红丝带，极致高定优雅留白。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "前景左侧站着约九至十头身修长高挑的时尚旅人，身着干练飞白墨线与浅褐淡彩扫出的飘逸长风衣、宽腿裤与礼帽，面部高度极简仅点缀一抹红唇，左手提旧皮箱；旁侧木长椅蹲着简化线条小猫，右后方候车亭与远山以极简水晕概括，四周大面积留白。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "acffc232ca2cab9a4efde0991325f6d554290b6925ab9e451d9f1f400cb1abd3",
-      "at": "2026-12-27T01:51:37"
+      "at": "2026-12-27T01:51:37",
+      "superseded": true,
+      "supersededBy": "F01-148",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暴风雨金色裂隙云层与深暗红砖修道院拱廊全细节平衡 HDR",
+      "alt": "高动态范围影像（W0373）原创示范作品：暴风雨金色裂隙云层与深暗红砖修道院拱廊全细节平衡 HDR。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "典型自然克制（绝不廉价发脏）的高动态范围影像（HDR Imaging）示范：暴雨欲来的壮阔傍晚，厚重乌云裂隙透出强烈天光的同时，极度阴暗的老式红砖修道院拱廊内部每一块砖缝、铁艺长椅与石柱纹路均清晰可见、零死白死黑，高微反差细节饱满且色彩通透，建筑亮暗交界带极轻微光学 HDR 过渡晕。画幅 16:9 满出血，零文字。\nAuthentic high-dynamic-range (HDR) architectural landscape photograph showing full shadow-and-highlight recovery, 16:9 horizontal full-bleed. Stormy dramatic evening sky breaking open above a shadowy vaulted red-brick cloister courtyard. Both blistering bright cloud rims and every intricate brick mortar joint, carved pillar, and iron bench inside the deep dark arcade remain crisply resolved with neither clipped whites nor crushed blacks; rich micro-contrast and faint characteristic luminous halo strictly along high-contrast roof silhouettes, strictly NO muddy radioactive cartoon tone-mapping, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-248/W0373",
+      "taskId": "F01-248",
+      "file": "example-gemini-2066bbf0.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "2066bbf0fa36af99dac6011b9af8399bb491738576c434102d2362ff98bf21f0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "高光云层与拱廊深影砖缝同时纤毫毕现，克制通透绝不廉价发脏。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高动态范围色调映射风格的山脚木构小车站，厚重逆光云天与深暗木棚阴影内的梁架窗棂细节同时清晰可见，几无死白或死黑区域；木墙剥落漆皮、碎石铁轨与远山植被微反差与清晰度偏高，屋檐及树冠与亮天交界处可见淡亮边缘光晕；左侧木长椅上卧着一只橘猫，站台中央一名穿粗呢大衣的灰发旅人侧身面向右侧、右手提着旧皮箱，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "183e8e0f1a4058baadaaa3b83e062930380800e7ce862e0ed69c5afa3661c0e6",
-      "at": "2026-12-27T18:55:51"
+      "at": "2026-12-27T18:55:51",
+      "superseded": true,
+      "supersededBy": "F01-248",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

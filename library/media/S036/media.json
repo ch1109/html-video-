@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "手工素描纸上鹦鹉螺贝壳与亚麻布石墨排线",
+      "alt": "铅笔素描（W0069）原创示范作品：手工素描纸上鹦鹉螺贝壳与亚麻布石墨排线。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "古典学院派石墨铅笔（2H–6B）静物研究素描实拍：天然略带颗粒纹理的象牙白重磅素描纸上，一枚精妙螺旋的切面鹦鹉螺贝壳斜倚在折叠柔软的亚麻布褶皱旁；清晰可见细腻紧密的平行斜排线、明暗交界线反光过渡、暗部压实微微泛出的石墨金属铅光，以及大面积纯净无污的纸面自然留白。画幅 3:4 满出血无边框。\nFine-art academic graphite pencil observational study drawing on textured heavy ivory cotton rag paper, vertical 3:4 full-bleed. A delicate sectioned nautilus shell resting beside softly draped folds of raw linen cloth rendered purely with layered 2H to 6B graphite pencil marks. Crisp visible directional hatching and cross-hatching strokes, delicate luminous reflected light along the core shadow, subtle authentic silvery graphite sheen in the darkest crevices, and clean untouched paper grain acting as bright highlights. Zero digital smudge filters, strictly monochrome neutral graphite tones. Strictly no wooden pencil props, no hand, no text, no signature, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-087/W0069",
+      "taskId": "F01-087",
+      "file": "example-gemini-597373fe.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "597373fe24771e20988d96890e16cde6b43f7b357e0e384714646513e20dc29c",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "重磅棉纸上精妙剖面鹦鹉螺与亚麻褶皱，清晰2H-6B交叉排线与纸纹高光留白，无铅笔道具干扰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "米白纹理纸上的纯铅笔灰素描，铺满全画幅无边框，轮廓由多遍细线叠成并以密集排线刻画明暗：左侧木棚小车站的长椅上坐着一只猫，站台边站着穿大衣提旧箱子的背影人物，铁轨斜向延伸至远处山谷与高耸山峰。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1fb8fba9dead87fadcc4409324160da9fb844ab88b3b989c6be4dc292b0642e8",
-      "at": "2026-12-24T22:55:03"
+      "at": "2026-12-24T22:55:03",
+      "superseded": true,
+      "supersededBy": "F01-087",
+      "supersededAt": "2026-12-29T09:08:58"
     },
     {
       "role": "example",

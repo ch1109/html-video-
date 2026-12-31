@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "笔直移轴校正清水混凝土雪松格栅美术馆蓝调暮光建筑渲染",
+      "alt": "建筑可视化（W0385）原创示范作品：笔直移轴校正清水混凝土雪松格栅美术馆蓝调暮光建筑渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "国际建筑事务所（ArchDaily 级）「建筑可视化（Architectural Visualization）」：一座面向浅水镜池的当代清水混凝土与竖向雪松木格栅艺术馆，严格移轴校正令全部垂直建筑线绝对笔直不倾斜。蓝调暮光天空（Blue Hour）淡蓝映在低反射大玻璃幕墙上，室内柔和暖色画廊灯透出内部书架与极简长椅，水池倒影清澈、绿植自然克制。画幅 3:4 满出血，零文字。\nArchDaily-grade Architectural Visualization 3D Render, 3:4 vertical full-bleed. A serene contemporary art pavilion combining board-formed concrete planes, warm vertical cedar louvers, and floor-to-ceiling low-iron glass framing a quiet shallow reflecting pool at blue hour twilight. Strictly tilt-shift corrected vertical lines perfectly parallel to frame edges, soft interior warm gallery lighting glowing through crisp glazing, restrained ornamental grasses and calm sky reflection, strictly NO text, NO watermark, NO distorted perspective.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-264/W0385",
+      "taskId": "F01-264",
+      "file": "example-gemini-9f7b0c96.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "9f7b0c963e68ede20b172f96215cc22f519a50792d2198038efc10746d878d5e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "垂直线条绝对笔直校正，玻璃幕墙冷暖光影反射达 ArchDaily 水准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "标准建筑可视化风格渲染的现代木构与大玻璃幕墙山脚小车站，所有建筑木柱与幕墙竖框垂直线条笔直平行无仰拍倾斜；整面通透玻璃幕墙清晰映出晴空白云、山林树影与室内暖黄顶灯，站台铺装规整并配景绿植花坛与若干比例人物，前景站台站着一名背背包右手提旧皮箱的旅人，幕墙前木长椅上卧着一只猫，左下铁轨与背后青山清晰可见，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4b0718479f63ef1856d8fdd86e1844332028a121d83c85cb8812b6713e1e4b07",
-      "at": "2026-12-27T18:55:53"
+      "at": "2026-12-27T18:55:53",
+      "superseded": true,
+      "supersededBy": "F01-264",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "烤后软陶微半透明缎面蜡光马卡龙小熊烘焙师甜点软陶三维",
+      "alt": "软陶三维（W0391）原创示范作品：烤后软陶微半透明缎面蜡光马卡龙小熊烘焙师甜点软陶三维。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精致温润的「软陶三维（3D Polymer Clay Style）」：洁白柔和背景上一组圆胖可爱的马卡龙粉彩迷你面包甜点小景——嫩黄小牛角包、淡草莓粉奶油小蛋糕、薄荷绿小茶壶与米白小胖熊烘焙师——表面呈现**烤后聚合物软陶独有的微半透明次表面散射（SSS）与细腻平滑缎面蜡光**（区别于粗糙留粉屑的普通橡皮泥），色彩软糯清新。画幅 1:1 满出血，零文字。\nDelightful 3D Polymer Clay style miniature render, 1:1 square full-bleed. A cozy rounded pastel vignette featuring a chubby cream bear baker beside plump croissants, a blush-pink frosted cupcake, and a mint-green ceramic teapot on a clean bright matte tabletop. Distinct baked polymer-clay material quality showing subtle translucent subsurface scattering, silky smooth satin waxy sheen free of dusty chalkiness or harsh cracks, soft candy-pastel studio lighting, strictly NO text, NO dirty fingerprints.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-267/W0391",
+      "taskId": "F01-267",
+      "file": "example-gemini-79ec7804.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "79ec78042088d8f68eb0747539fd15a91e9beb08a3e60cee01af5e36f52eb55c",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "微半透明 SSS 缎面蜡光质感精准区隔于粗糙橡皮泥，清新细腻。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "烤后软陶质感的马卡龙粉彩三维山脚小车站，粉黄奶白瓦片小屋、薄荷绿木长椅与圆胖花草树木均呈细腻光滑的微半透明缎面蜡光，无干涩泥屑；长椅上蜷睡着一只粉白条纹软陶猫，站台旁站着一名穿粉红外套围黄围巾、右手提米褐软陶皮箱的圆胖小人，弯曲软陶铁轨伸向粉彩远山与蓬松云朵，空白箭头牌零文字，无水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c1f1cad9ba3e79588146510339a0bef59d1ed5186c9f4ec3aaa1b1042b20a049",
-      "at": "2026-12-27T18:55:55"
+      "at": "2026-12-27T18:55:55",
+      "superseded": true,
+      "supersededBy": "F01-267",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

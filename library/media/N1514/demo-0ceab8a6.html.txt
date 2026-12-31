@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F16-P0-09 · Physarum Slime Mold Network</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0D100C;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 1280px; height: 720px;
+    max-width: 100vw; max-height: 100vh;
+    object-fit: contain;
+    display: block;
+    background: #131612;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280, H = 720, DUR = 5.0;
+  const TAU = Math.PI * 2;
+
+  // Deterministic Mulberry32 PRNG
+  let seed = 0x4E8A31D7;
+  function rand() {
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // 1. Place 19 organic food-source anchor nodes (central hub + balanced botanical distribution)
+  const anchors = [
+    { x: 640, y: 365, r: 7.5, primary: true },
+    { x: 472, y: 295, r: 5.5, primary: true },
+    { x: 816, y: 282, r: 5.8, primary: true },
+    { x: 525, y: 492, r: 5.2, primary: true },
+    { x: 785, y: 486, r: 5.4, primary: true },
+    { x: 318, y: 218, r: 4.5, primary: false },
+    { x: 268, y: 392, r: 4.8, primary: false },
+    { x: 364, y: 548, r: 4.4, primary: false },
+    { x: 628, y: 182, r: 4.8, primary: false },
+    { x: 966, y: 206, r: 4.6, primary: false },
+    { x: 1024, y: 368, r: 5.0, primary: false },
+    { x: 942, y: 546, r: 4.5, primary: false },
+    { x: 662, y: 584, r: 4.4, primary: false },
+    { x: 182, y: 274, r: 3.6, primary: false },
+    { x: 218, y: 522, r: 3.5, primary: false },
+    { x: 468, y: 142, r: 3.6, primary: false },
+    { x: 824, y: 148, r: 3.7, primary: false },
+    { x: 1098, y: 266, r: 3.6, primary: false },
+    { x: 1072, y: 498, r: 3.6, primary: false }
+  ];
+
+  // Distance helper
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  // 2. Build Prim's Minimum Spanning Tree (MST) from anchor 0
+  const N = anchors.length;
+  const inTree = new Uint8Array(N);
+  const depth = new Float32Array(N);
+  inTree[0] = 1;
+  depth[0] = 0;
+
+  const edges = [];
+  const edgeSet = new Set();
+  function edgeKey(i, j) { return i < j ? `${i}-${j}` : `${j}-${i}`; }
+
+  for (let step = 0; step < N - 1; step++) {
+    let bestU = -1, bestV = -1, bestD = 1e9;
+    for (let u = 0; u < N; u++) {
+      if (!inTree[u]) continue;
+      for (let v = 0; v < N; v++) {
+        if (inTree[v]) continue;
+        const d = dist(anchors[u], anchors[v]);
+        if (d < bestD) { bestD = d; bestU = u; bestV = v; }
+      }
+    }
+    if (bestV >= 0) {
+      inTree[bestV] = 1;
+      depth[bestV] = depth[bestU] + 1;
+      edgeSet.add(edgeKey(bestU, bestV));
+      edges.push({
+        u: bestU, v: bestV,
+        tier: 0, // MST primary trunk
+        birth: depth[bestU] * 0.34,
+        dur: 0.72,
+        flux: 1.0 - depth[bestU] * 0.14
+      });
+    }
+  }
+
+  // 3. Add secondary anastomosing transport loops (Gabriel-like short redundant connections)
+  for (let i = 0; i < N; i++) {
+    for (let j = i + 1; j < N; j++) {
+      if (edgeSet.has(edgeKey(i, j))) continue;
+      const d = dist(anchors[i], anchors[j]);
+      if (d > 295) continue;
+      // Check Gabriel empty-circle condition loosely
+      let blocked = false;
+      const mx = (anchors[i].x + anchors[j].x) * 0.5;
+      const my = (anchors[i].y + anchors[j].y) * 0.5;
+      const r2 = (d * 0.48) * (d * 0.48);
+      for (let k = 0; k < N; k++) {
+        if (k === i || k === j) continue;
+        const dk2 = (anchors[k].x - mx) ** 2 + (anchors[k].y - my) ** 2;
+        if (dk2 < r2) { blocked = true; break; }
+      }
+      if (!blocked) {
+        edgeSet.add(edgeKey(i, j));
+        const dMin = Math.min(depth[i], depth[j]);
+        edges.push({
+          u: i, v: j,
+          tier: 1, // secondary adaptive loop
+          birth: 1.05 + dMin * 0.28 + rand() * 0.35,
+          dur: 0.85,
+          flux: 0.52 + rand() * 0.25
+        });
+      }
+    }
+  }
+
+  // 4. Precompute organic relaxed multi-strand curves for every edge
+  // Each edge gets a main vein + 2 delicate braided capillary filaments
+  const veins = [];
+  for (let eIdx = 0; eIdx < edges.length; eIdx++) {
+    const e = edges[eIdx];
+    const A = anchors[e.u], B = anchors[e.v];
+    const dx = B.x - A.x, dy = B.y - A.y;
+    const L = Math.hypot(dx, dy);
+    const nx = -dy / L, ny = dx / L;
+
+    // Subtle Steiner-like pull toward canvas center for natural network curvature
+    const midX = (A.x + B.x) * 0.5;
+    const midY = (A.y + B.y) * 0.5;
+    const toCenterDot = ((640 - midX) * nx + (365 - midY) * ny) / (Math.hypot(640 - midX, 365 - midY) + 1);
+    const bend = (toCenterDot * 0.12 + (rand() - 0.5) * 0.14) * L;
+
+    const c1x = A.x + dx * 0.33 + nx * bend * 0.9;
+    const c1y = A.y + dy * 0.33 + ny * bend * 0.9;
+    const c2x = A.x + dx * 0.67 + nx * bend * 0.85;
+    const c2y = A.y + dy * 0.67 + ny * bend * 0.85;
+
+    const strands = [];
+    const numStrands = e.tier === 0 ? 3 : 2;
+    for (let s = 0; s < numStrands; s++) {
+      const offset = s === 0 ? 0 : ((s === 1 ? 1 : -1) * (4.5 + rand() * 6.5));
+      const wob = (rand() - 0.5) * 9;
+      strands.push({
+        ax: A.x, ay: A.y,
+        bx: B.x, by: B.y,
+        c1x: c1x + nx * (offset + wob),
+        c1y: c1y + ny * (offset + wob),
+        c2x: c2x + nx * (offset - wob * 0.8),
+        c2y: c2y + ny * (offset - wob * 0.8),
+        isMain: s === 0
+      });
+    }
+    veins.push({ edge: e, strands, L });
+  }
+
+  // 5. Fine exploratory hyphae radiating from each anchor (subtly growing & pruning)
+  const tendrils = [];
+  for (let i = 0; i < N; i++) {
+    const a = anchors[i];
+    const count = a.primary ? 7 : 4;
+    for (let k = 0; k < count; k++) {
+      const ang = (k / count) * TAU + (rand() - 0.5) * 0.7;
+      const len = 28 + rand() * 48;
+      const bend = (rand() - 0.5) * 26;
+      const ex = a.x + Math.cos(ang) * len;
+      const ey = a.y + Math.sin(ang) * len;
+      const cx = a.x + Math.cos(ang) * len * 0.55 - Math.sin(ang) * bend;
+      const cy = a.y + Math.sin(ang) * len * 0.55 + Math.cos(ang) * bend;
+      tendrils.push({
+        ax: a.x, ay: a.y, cx, cy, ex, ey,
+        birth: depth[i] * 0.35 + rand() * 0.5,
+        phase: rand() * TAU
+      });
+    }
+  }
+
+  // 6. Deterministic nutrient micro-particles streaming along veins
+  const PCOUNT = 420;
+  const particles = [];
+  for (let i = 0; i < PCOUNT; i++) {
+    const vIdx = Math.floor(rand() * veins.length);
+    const v = veins[vIdx];
+    const sIdx = Math.floor(rand() * v.strands.length);
+    particles.push({
+      vIdx, sIdx,
+      p0: rand(),
+      speed: (0.16 + rand() * 0.24) * (rand() > 0.32 ? 1 : -1),
+      size: 1.0 + rand() * 1.4,
+      amber: rand() > 0.62
+    });
+  }
+
+  function easeOutCubic(x) {
+    const c = Math.max(0, Math.min(1, x));
+    return 1 - Math.pow(1 - c, 3);
+  }
+
+  function cubicPt(s, u) {
+    const m = 1 - u;
+    const m2 = m * m, u2 = u * u;
+    const x = m2 * m * s.ax + 3 * m2 * u * s.c1x + 3 * m * u2 * s.c2x + u2 * u * s.bx;
+    const y = m2 * m * s.ay + 3 * m2 * u * s.c1y + 3 * m * u2 * s.c2y + u2 * u * s.by;
+    return [x, y];
+  }
+
+  function drawPartialCubic(s, prog) {
+    const steps = Math.max(2, Math.ceil(prog * 28));
+    ctx.beginPath();
+    ctx.moveTo(s.ax, s.ay);
+    for (let i = 1; i <= steps; i++) {
+      const u = (i / steps) * prog;
+      const [x, y] = cubicPt(s, u);
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  function render(sec) {
+    const t = ((sec % DUR) + DUR) % DUR;
+
+    // Deep olive-charcoal ground (#131612)
+    const bg = ctx.createRadialGradient(640, 365, 50, 640, 365, 760);
+    bg.addColorStop(0, '#1A1E18');
+    bg.addColorStop(1, '#10130F');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle organic botanical measurement hairlines
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232, 226, 210, 0.035)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(640, 365, 190, 0, TAU);
+    ctx.arc(640, 365, 340, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+
+    // 1. Exploratory fine hyphae around anchors
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < tendrils.length; i++) {
+      const td = tendrils[i];
+      const grow = easeOutCubic((t - td.birth) / 0.9);
+      if (grow <= 0.01) continue;
+      // Gentle biological pulsing/retraction after main network establishes
+      const pulse = 0.72 + 0.28 * Math.sin(t * 1.4 + td.phase);
+      const p = grow * pulse;
+      const steps = 10;
+      ctx.beginPath();
+      ctx.moveTo(td.ax, td.ay);
+      for (let s = 1; s <= steps; s++) {
+        const u = (s / steps) * p;
+        const m = 1 - u;
+        const x = m * m * td.ax + 2 * m * u * td.cx + u * u * td.ex;
+        const y = m * m * td.ay + 2 * m * u * td.cy + u * u * td.ey;
+        ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(222, 215, 196, ${(0.14 * grow).toFixed(3)})`;
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 2. Primary MST trunks & secondary Physarum anastomosing veins
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < veins.length; i++) {
+      const v = veins[i];
+      const e = v.edge;
+      const prog = easeOutCubic((t - e.birth) / e.dur);
+      if (prog <= 0.005) continue;
+
+      // Adaptive reinforcement: primary veins gradually thicken as nutrient flow matures
+      const mature = easeOutCubic((t - (e.birth + 0.4)) / 1.8);
+      const breath = 1 + 0.08 * Math.sin(t * 2.1 + i * 0.7);
+
+      for (let sIdx = 0; sIdx < v.strands.length; sIdx++) {
+        const st = v.strands[sIdx];
+        if (st.isMain) {
+          // Soft warm organic sheath
+          ctx.strokeStyle = e.tier === 0
+            ? `rgba(217, 164, 91, ${(0.11 + mature * 0.08).toFixed(3)})`
+            : `rgba(232, 224, 206, ${(0.07 + mature * 0.05).toFixed(3)})`;
+          ctx.lineWidth = (e.tier === 0 ? 5.2 + mature * 2.8 : 2.8 + mature * 1.2) * breath;
+          drawPartialCubic(st, prog);
+
+          // Crisp warm off-white mycelium core
+          ctx.strokeStyle = e.tier === 0
+            ? `rgba(238, 232, 216, ${(0.62 + mature * 0.26).toFixed(3)})`
+            : `rgba(226, 220, 204, ${(0.34 + mature * 0.22).toFixed(3)})`;
+          ctx.lineWidth = (e.tier === 0 ? 1.55 + mature * 0.95 : 0.95 + mature * 0.45) * breath;
+          drawPartialCubic(st, prog);
+        } else {
+          // Braided satellite capillary filaments
+          ctx.strokeStyle = `rgba(230, 224, 208, ${(0.18 + mature * 0.14).toFixed(3)})`;
+          ctx.lineWidth = 0.75;
+          drawPartialCubic(st, prog);
+        }
+      }
+    }
+    ctx.restore();
+
+    // 3. Flowing cytoplasmic micro-particles along established veins
+    ctx.save();
+    for (let i = 0; i < PCOUNT; i++) {
+      const pt = particles[i];
+      const v = veins[pt.vIdx];
+      const prog = easeOutCubic((t - v.edge.birth) / v.edge.dur);
+      if (prog < 0.25) continue;
+
+      const uRaw = (pt.p0 + t * pt.speed) % 1;
+      const u = uRaw < 0 ? uRaw + 1 : uRaw;
+      if (u > prog) continue;
+
+      const st = v.strands[pt.sIdx];
+      const [px, py] = cubicPt(st, u);
+      const edgeFade = Math.sin((u / prog) * Math.PI);
+      const alpha = (0.28 + 0.52 * edgeFade) * Math.min(1, (prog - 0.2) * 2.5);
+
+      ctx.beginPath();
+      ctx.arc(px, py, pt.size, 0, TAU);
+      ctx.fillStyle = pt.amber
+        ? `rgba(226, 176, 102, ${alpha.toFixed(3)})`
+        : `rgba(246, 241, 228, ${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 4. Amber food-source anchor nodes
+    ctx.save();
+    for (let i = 0; i < N; i++) {
+      const a = anchors[i];
+      const appear = easeOutCubic((t - depth[i] * 0.28 + 0.25) / 0.65);
+      const pulse = 1 + 0.08 * Math.sin(t * 2.5 + i * 1.3);
+      const r = a.r * (0.65 + 0.35 * appear) * pulse;
+
+      // Soft amber aura
+      const glow = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, r * 3.4);
+      glow.addColorStop(0, `rgba(217, 164, 91, ${(0.34 * appear).toFixed(3)})`);
+      glow.addColorStop(1, 'rgba(217, 164, 91, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, r * 3.4, 0, TAU);
+      ctx.fill();
+
+      // Delicate ring
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, r + 3.2, 0, TAU);
+      ctx.strokeStyle = `rgba(232, 224, 204, ${(0.22 * appear).toFixed(3)})`;
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+
+      // Node core
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, r * 0.72, 0, TAU);
+      ctx.fillStyle = a.primary ? '#E2AE63' : '#C99B58';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, r * 0.3, 0, TAU);
+      ctx.fillStyle = '#F7F1E3';
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 5. Minimal architectural monograph typography
+    ctx.save();
+    ctx.fillStyle = '#ECE6D8';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+    ctx.fillText('黏菌觅食脉络网络', 56, 66);
+    ctx.fillStyle = 'rgba(236, 230, 216, 0.52)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('PHYSARUM POLYCEPHALUM  ·  ADAPTIVE STEINER / MST TRANSPORT', 56, 86);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(236, 230, 216, 0.52)';
+    ctx.fillText(`ANCHORS: ${N}   ·   VEINS: ${edges.length}   ·   t = ${t.toFixed(2)}s / 5.00s`, W - 56, H - 44);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+  window.__ready = true;
+
+  if (!location.search.includes('export=1')) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DUR;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

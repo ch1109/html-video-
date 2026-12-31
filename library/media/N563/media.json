@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "唐宋泥金勾廓石青重彩与金色云气金碧山水绢本",
+      "alt": "金碧山水（W0125）原创示范作品：唐宋泥金勾廓石青重彩与金色云气金碧山水绢本。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "富丽堂皇的唐宋宫廷「金碧山水（Gold-and-Green Splendor Landscape）」古绢横幅：在浓郁辉煌的矿物石青、孔雀绿与珊瑚朱砂层峦奇峰之上，**所有山石峻峭轮廓线、流云边缘与波浪脊线全部以闪烁细腻光芒的纯泥金线条（Gold Leaf Outline）精工勾勒**，金碧交辉、瑞气缥缈，极具古典仙境般的华贵气场。零文字印章。画幅 16:9 满出血无边框。\nOpulent classical Tang/Song imperial Chinese Jinbi (Gold-and-Green) landscape painting on subtly aged woven silk, horizontal 16:9 full-bleed. Dramatic soaring stylized mountain crags richly saturated in opaque mineral malachite green, deep lapis azurite blue, and warm vermilion accents, where every single rocky contour edge, stylized swirling cloud bank, and curling river wave is luxuriously traced with radiant gleaming burnished gold-leaf ink lines. Breathtaking luminous regal splendor contrasting distinctly against soft un-gilded ink washes. Strictly ZERO calligraphy, ZERO red seal stamps, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-135/W0125",
+      "taskId": "F01-135",
+      "file": "example-gemini-fcf86dbb.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "fcf86dbbac6b8b2cce3392f824fef8c1b767e6663536e0b390b497cd55dd00bc",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "重彩石青峰峦与细腻闪耀泥金勾线云气，华贵仙境。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "古绢金碧山水画。巍峨奇峰以浓丽宝石般的石青、石绿矿物颜料层层敷染，山脊、祥云边缘与松石轮廓施以细密闪亮的泥金勾勒；左下木构小站长椅上卧着一只猫，旅人立于拉杆箱旁望向蜿蜒入谷的弯曲铁轨及右侧石拱桥、飞瀑溪谷，全图无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "37949bf92f405dce2e2132e9773cb50d568ba0cfb84f0093b316b85cc9e1bea1",
-      "at": "2026-12-27T18:55:17"
+      "at": "2026-12-27T18:55:17",
+      "superseded": true,
+      "supersededBy": "F01-135",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

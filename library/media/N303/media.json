@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "芦苇荡惊起三只青鹭掠过薄雾孤舟",
+      "alt": "中国水墨动画（宽幅 21:9）独立原创示范作品：芦苇荡惊起三只青鹭掠过薄雾孤舟",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-013/W0238",
+      "taskId": "F01-013",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/D03/F01-013/images/01.jpg",
+      "prompt": "上美影中国水墨动画宽屏空镜（21:9）：焦墨芦苇孤舟锚定左下，三只青鹭斜飞烟雾留白，多层宣纸透光景深韵味十足，零印章字幕。",
+      "file": "example-gemini-8f2c5921.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "1493:640",
+      "sha": "8f2c59216ebc01ec220fef6da18c5b85156a77fe2aeebbed15a58064f06419db",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "上美影中国水墨动画宽屏空镜（21:9）：焦墨芦苇孤舟锚定左下，三只青鹭斜飞烟雾留白，多层宣纸透光景深韵味十足，零印章字幕。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "大面积干净米白宣纸留白中，以无硬黑轮廓线的淡墨晕染出连绵远山、简朴茅草瓦顶小候车亭、长椅上蜷睡的圆润小猫与提旧皮箱的旅人背侧影，边缘呈现柔和渗墨过渡，仅在草木与皮箱处点染清淡青绿与赭石薄彩，无框无题款无印章。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "04aadc1e861a57ff9160e592aee769440b98a11cf0e2845589ec3b2b5610c8ef",
-      "at": "2026-12-27T01:51:39"
+      "at": "2026-12-27T01:51:39",
+      "superseded": true,
+      "supersededBy": "example-gemini-8f2c5921.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

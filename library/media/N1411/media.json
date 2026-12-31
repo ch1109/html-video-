@@ -1,0 +1,39 @@
+{
+  "id": "N1411",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/通道 · 陶艺工作台静物（绿釉花瓶/枯枝/旧书/茶杯）：伪彩 Cryptomatte ID 通道态 vs 局部独立调光终渲对照",
+      "alt": "严格锁死每根枯枝弧度与静物位置：前态纯平无阴影、精准抗锯齿的独立伪彩 ID 块，后态精确选中翠绿釉面花瓶独立提亮午后侧逆光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for Cryptomatte ID Matte (加密对象遮罩分层提取), identical framing comparing raw/channel/rig stage vs final seamless composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1855/N1411/before",
+      "file": "before-d88a4fdf.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "d88a4fdfc027b555a273943cd2a96e5d3c8330626619c5aa2a33dfaa7dbabe43",
+      "at": "2026-12-30T22:08:00"
+    },
+    {
+      "role": "after",
+      "subject": "终稿/合成 · 陶艺工作台静物（绿釉花瓶/枯枝/旧书/茶杯）：伪彩 Cryptomatte ID 通道态 vs 局部独立调光终渲对照",
+      "alt": "严格锁死每根枯枝弧度与静物位置：前态纯平无阴影、精准抗锯齿的独立伪彩 ID 块，后态精确选中翠绿釉面花瓶独立提亮午后侧逆光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for Cryptomatte ID Matte (加密对象遮罩分层提取), identical framing comparing raw/channel/rig stage vs final seamless composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1855/N1411/after",
+      "file": "after-cbab32d4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "cbab32d48e28944ae8fe133eacd6852ac99bfc0acf6891e9a3899e5e68ea7c2b",
+      "at": "2026-12-30T22:08:00"
+    }
+  ]
+}

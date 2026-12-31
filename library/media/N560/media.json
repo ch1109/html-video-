@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "Copic酒精马克笔丝滑渐变透明香水瓶与橙花静物",
+      "alt": "酒精马克笔画（W0116）原创示范作品：Copic酒精马克笔丝滑渐变透明香水瓶与橙花静物。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "专业产品插画级「酒精马克笔画（Alcohol Marker Rendering）」：光滑重磅马克笔专用白纸上，一只精致几何切面的透明玻璃香水瓶盛着淡淡琥珀金香液，旁置一枝白橙花与叶片；**极致体现酒精性墨水互相融溶无笔痕的丝滑柔顺渐层过渡、晶莹通透的玻璃折射感与最后用白高光笔点睛的锐利高光**，零瓶身文字标签。画幅 2:3 满出血无边框。\nSleek professional Alcohol Marker (Copic style) studio product illustration on smooth bright white marker paper, vertical 2:3 full-bleed. A sculpted faceted crystal glass perfume bottle filled with luminous warm amber-gold fragrance resting beside a fresh white orange-blossom sprig. Seamless silky solvent-blended smooth tonal gradients with zero harsh dry-stroke streaks, vivid luminous translucent glass refractions, clean soft cast shadow, and razor-sharp opaque white gel-pen edge highlights. Strictly ZERO brand labels, ZERO text on bottle, no markers visible, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-126/W0116",
+      "taskId": "F01-126",
+      "file": "example-gemini-39883518.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "398835188f0845f05d5899530479d02d49a57a7e9beffe6d6daf49c672a8a8fe",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "无笔痕丝滑酒精渐层与白高光笔点睛，零品牌文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "平滑马克纸酒精马克笔画。夕阳天空、远山、木构候车亭与站台木板呈现出极其均匀丝滑、毫无叠笔杂纹的酒精染料渐变过渡，层次通透饱满；右侧木亭长椅上坐着一只橘白猫，背着背包围围巾的旅人站在棕色旧皮箱旁望向左侧弯曲铁轨与夕阳松林，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9dd307bbc69e4be011870c2e124fc107cdb5ae7eb4dc4c0c0dce3dde5a5db044",
-      "at": "2026-12-27T18:55:16"
+      "at": "2026-12-27T18:55:16",
+      "superseded": true,
+      "supersededBy": "F01-126",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

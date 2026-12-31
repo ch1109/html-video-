@@ -1,0 +1,66 @@
+{
+  "id": "N1316",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:37:29",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F04-P0 示范资产入库（W1597 标点悬挂与行边光学对齐）",
+  "patch": {
+    "name": "标点悬挂与行边光学对齐",
+    "summary": "将大字引语行首的开引号、连字符等轻量标点微微推出正文左边线之外，令真正有分量的首字母边缘笔直如尺。",
+    "lib": "V04",
+    "sub": "中英搭配",
+    "also": [],
+    "origin": "本机 Gemini App 原创示范",
+    "sourceKey": "GEMINI-F04-P0/W1597/N1316",
+    "prompt": "Editorial typography specification plate for Hanging Punctuation & Optical Margin Alignment (标点悬挂与行边光学对齐): ultra-crisp full-bleed archival flat layout, accurate glyphs and technical callout rules, zero garbled text.",
+    "spec": {
+      "oneLine": "将大字引语行首的开引号、连字符等轻量标点微微推出正文左边线之外，令真正有分量的首字母边缘笔直如尺。",
+      "plain": "将大字引语行首的开引号、连字符等轻量标点微微推出正文左边线之外，令真正有分量的首字母边缘笔直如尺。 引号和句号笔画面积极小；若严格按字框塞进网格内，整条左对齐竖边会在第一行凹出一个刺眼的缺口。",
+      "core": [
+        "在引言、金句和海报大标题中启用光学边距对齐（Hanging Punctuation）。",
+        "把行首开引号完整或七成移出红虚线左边界，确保下方 G/i/a 竖笔刀切般对齐。",
+        "中文段落行尾同样可将逗号、句号悬挂于右边界外约半字宽，让整版右缘利落齐整。"
+      ],
+      "mistakes": [
+        "把标点悬挂开在无页边留白的贴边屏幕盒子里：引号直接被容器裁掉一半。改法：确保外侧留有足够安全边距。",
+        "强行把粗重方括号或实心序号也全数推出：反而破坏左缘稳重。改法：仅悬挂轻体引号与句逗标点。"
+      ],
+      "aliases": [
+        "Hanging Punctuation & Optical Margin Alignment"
+      ],
+      "fit": {
+        "types": "书籍与杂志大字引语、人物纪录片金句卡片、画册正文右缘对齐、极简排版海报左齐"
+      },
+      "unfit": [
+        "窄屏贴边手机按钮或无外边距表格单元格内禁止悬挂防裁切。"
+      ],
+      "detail": {
+        "scale": "在引言、金句和海报大标题中启用光学边距对齐（Hanging Punctuation）。",
+        "measure": "把行首开引号完整或七成移出红虚线左边界，确保下方 G/i/a 竖笔刀切般对齐。",
+        "align": "中文段落行尾同样可将逗号、句号悬挂于右边界外约半字宽，让整版右缘利落齐整。",
+        "fallback": "将大字引语行首的开引号、连字符等轻量标点微微推出正文左边线之外，令真正有分量的首字母边缘笔直如尺。",
+        "license": "将大字引语行首的开引号、连字符等轻量标点微微推出正文左边线之外，令真正有分量的首字母边缘笔直如尺。"
+      },
+      "dims": {
+        "type": "标点悬挂与行边光学对齐 · 在引言、金句和海报大标题中启用光学边距对齐（Hanging Punctuation）。"
+      },
+      "cases": [
+        {
+          "title": "标点悬挂与行边光学对齐标准示范",
+          "scene": "左右两列对照引语 “Good design is as little design as possible.”：左缩进凹歪，右引号悬出令 G/i/a 垂直如尺。",
+          "motion": "静态细看字形骨架与辅助线，配合长短中文对照核验排印稳健度。"
+        }
+      ],
+      "limits": [
+        "窄屏贴边手机按钮或无外边距表格单元格内禁止悬挂防裁切。",
+        "把标点悬挂开在无页边留白的贴边屏幕盒子里：引号直接被容器裁掉一半。改法：确保外侧留有足够安全边距。"
+      ],
+      "en": {
+        "name": "Hanging Punctuation & Optical Margin Alignment"
+      }
+    }
+  }
+}

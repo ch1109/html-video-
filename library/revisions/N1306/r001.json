@@ -1,0 +1,66 @@
+{
+  "id": "N1306",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:28:03",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F03-P0 示范资产入库（W1565 印刷双页中缝避让）",
+  "patch": {
+    "name": "印刷双页中缝避让",
+    "summary": "面向画册、杂志与实体折页的印刷生存红线：在装订中缝两侧各留 15–20mm 物理折陷禁区，并向外预留 3mm 出血防裁白边。",
+    "lib": "V03",
+    "sub": "画幅适配",
+    "also": [],
+    "origin": "本机 Gemini App 原创示范",
+    "sourceKey": "GEMINI-F03-P0/W1565/N1306",
+    "prompt": "Print production specification sheet demonstrating Spread Gutter Safe Zone, 16:9 full-bleed: left AVOID text & portrait face trapped inside red center gutter fold vs right RECOMMENDED layout safely outside 15-20mm dashed gutter safe zone with 3mm bleed lines.",
+    "spec": {
+      "oneLine": "面向画册、杂志与实体折页的印刷生存红线：在装订中缝两侧各留 15–20mm 物理折陷禁区，并向外预留 3mm 出血防裁白边。",
+      "plain": "面向画册、杂志与实体折页的印刷生存红线：在装订中缝两侧各留 15–20mm 物理折陷禁区，并向外预留 3mm 出血防裁白边。 屏幕上双页是绝对平直的一张纸，但胶装书真正摊开时书脊会狠狠吃掉中间两厘米；提前避让才能救下被折断的鼻子、双眼与正文句首。",
+      "core": [
+        "新建双页文档时立刻标出三层彩线：外围 3mm 出血（Bleed）、黑线成品裁切（Trim）、中央 15–20mm 中缝禁区（Gutter）。",
+        "跨页大图允许无缝穿过中缝，但绝不把人脸双眼、鼻梁、细小正文或关键图表数字压进折沟。",
+        "印前输出必做一次实纸对折打样，模拟翻开书本时的真实内弯遮挡量。"
+      ],
+      "mistakes": [
+        "把大合影正中主角的脸刚好对准装订线：翻开书本主角一分为二。改法：将人物整体偏左或偏右移出 20mm 禁区。",
+        "满出血底图只画到成品线忘记加 3mm 出血：裁刀微偏 1mm 就露刺眼白边。改法：所有铺底色块与图片必须外扩 3mm。"
+      ],
+      "aliases": [
+        "Spread Gutter Safe Zone"
+      ],
+      "fit": {
+        "types": "画册与作品集印前排版、杂志跨页人像设计、宣传折页与展板制作、出版物审校规范"
+      },
+      "unfit": [
+        "纯电子屏幕滑动 PDF 若永远以单页竖滚观看无装订折沟，可仅保留常规对称边距。"
+      ],
+      "en": {
+        "name": "Spread Gutter Safe Zone"
+      },
+      "detail": {
+        "path": "中缝禁区：避开人脸双眼与细小正文。",
+        "ratio": "外围出血：底图向外统一扩展 3mm。",
+        "safe": "成品裁切：黑线 Trim 内留文字安全距。",
+        "reframe": "面向画册、杂志与实体折页的印刷生存红线：在装订中缝两侧各留 15–20mm 物理折陷禁区，并向外预留 3mm 出血防裁白边。"
+      },
+      "dims": {
+        "layout": "印刷双页中缝避让 · 新建双页文档时立刻标出三层彩线：外围 3mm 出血（Bleed）、黑线成品裁切（Trim）、中央 15–20mm 中缝禁区（Gutter）。"
+      },
+      "cases": [
+        {
+          "title": "印刷双页中缝避让标准示范",
+          "scene": "屏幕看着平，印出来会折；三色标线一次管住裁切白边与书脊吞字两大印前事故。",
+          "motion": "静止阅读主版面或配合长短中文抗折行对照查看读序重心变化。"
+        }
+      ],
+      "limits": [
+        "纯电子屏幕滑动 PDF 若永远以单页竖滚观看无装订折沟，可仅保留常规对称边距。",
+        "把大合影正中主角的脸刚好对准装订线：翻开书本主角一分为二。改法：将人物整体偏左或偏右移出 20mm 禁区。",
+        "满出血底图只画到成品线忘记加 3mm 出血：裁刀微偏 1mm 就露刺眼白边。改法：所有铺底色块与图片必须外扩 3mm。"
+      ]
+    }
+  }
+}

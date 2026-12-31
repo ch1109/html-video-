@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "中世纪罗曼式羊皮纸手抄本泥金藤蔓与狮纹",
+      "alt": "罗曼式艺术（竖幅 2:3）独立原创示范作品：中世纪罗曼式羊皮纸手抄本泥金藤蔓与狮纹",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-033/W0005",
+      "taskId": "F01-033",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-033/images/01.jpg",
+      "prompt": "中世纪罗曼式羊皮纸手抄本泥金藤蔓与狮纹：群青/朱砂/金箔平涂厚重黑褐勾线，牛犊皮折痕与轻微掉粉极其纯正，零拉丁文字。",
+      "file": "example-gemini-0ecccb26.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "0ecccb26fa3bb948e79202184bf08820d3cdfbe5df331cef2776d9b357e796ee",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "中世纪罗曼式羊皮纸手抄本泥金藤蔓与狮纹：群青/朱砂/金箔平涂厚重黑褐勾线，牛犊皮折痕与轻微掉粉极其纯正，零拉丁文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以罗曼式粗黑轮廓与哑光泥土平涂风格绘制石砌小车站：全图黑褐粗轮廓线醒目，以土黄、砖红、灰蓝与暗绿等朴实哑光色块为主；中左厚重半圆石拱门内立着一位身形墩实、穿连帽土褐短袍的旅人，右手提旧棕色皮箱，动作拘谨带木偶张力；右侧连续半圆拱廊与雕花短石柱下，木长椅上坐着一只虎斑猫；前景为水平铁轨，红瓦屋顶后方层叠着条带状泥土色山峦，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "11b664a17128bc3d5388f5931685cf5f59688cf15d7876ccd1ec113c0161c910",
-      "at": "2026-12-27T18:54:53"
+      "at": "2026-12-27T18:54:53",
+      "superseded": true,
+      "supersededBy": "example-gemini-0ecccb26.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

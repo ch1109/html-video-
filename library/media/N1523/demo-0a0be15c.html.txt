@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F16-P0-18 · Progressive Math Visual Proof</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #E4DFD5;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 1280px; height: 720px;
+    max-width: 100vw; max-height: 100vh;
+    object-fit: contain;
+    display: block;
+    background: #F4F1EA;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280, H = 720, DUR = 5.0;
+  const TAU = Math.PI * 2;
+
+  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function easeOutCubic(x) { const c = clamp01(x); return 1 - Math.pow(1 - c, 3); }
+  function easeInOutCubic(x) {
+    const c = clamp01(x);
+    return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+  }
+
+  // Geometry layout
+  const CX = 310, CY = 392, R = 164;
+  const WAVE_X0 = 566, WAVE_W = 630, WAVE_Y = CY;
+
+  function drawPaperGrid() {
+    ctx.fillStyle = '#F4F1EA';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle fine drafting paper grid
+    ctx.save();
+    ctx.strokeStyle = 'rgba(42, 46, 48, 0.05)';
+    ctx.lineWidth = 1;
+    for (let x = 56; x < W; x += 40) {
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, 44);
+      ctx.lineTo(x + 0.5, H - 44);
+      ctx.stroke();
+    }
+    for (let y = 48; y < H; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(44, y + 0.5);
+      ctx.lineTo(W - 44, y + 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = ((sec % DUR) + DUR) % DUR;
+    drawPaperGrid();
+
+    // Stage timing:
+    // 0.0 - 1.5s: Unfold unit circle, coordinate axes & rotating radius vector
+    // 1.5 - 3.4s: Project horizontal cos(theta) [ink-teal] & vertical sin(theta) [vermilion] + right waveform
+    // 3.4 - 5.0s: Reveal clean monospace identity sin²θ + cos²θ = 1 with live verification
+    const pCircle = easeOutCubic(t / 1.15);
+    const pRadius = easeOutCubic((t - 0.55) / 0.85);
+    const pProj   = easeOutCubic((t - 1.45) / 0.55);
+    const pWave   = clamp01((t - 1.50) / 1.90);
+    const pFormula = easeOutCubic((t - 3.40) / 0.65);
+
+    // Continuous angle theta: sweeps smoothly from 0 -> 2π during wave phase, settling near ~0.72 rad
+    let theta;
+    if (t < 1.5) {
+      theta = easeInOutCubic((t - 0.6) / 0.9) * 0.62;
+    } else if (t < 3.4) {
+      theta = 0.62 + easeInOutCubic((t - 1.5) / 1.9) * TAU;
+    } else {
+      theta = 0.62 + TAU + easeInOutCubic((t - 3.4) / 1.6) * 0.35;
+    }
+
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+    const px = CX + cosT * R;
+    const py = CY - sinT * R;
+
+    // 1. Unit circle coordinate axes
+    ctx.save();
+    const axisSpan = (R + 42) * easeOutCubic(t / 0.7);
+    ctx.strokeStyle = 'rgba(38, 42, 46, 0.36)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(CX - axisSpan, CY + 0.5);
+    ctx.lineTo(CX + axisSpan, CY + 0.5);
+    ctx.moveTo(CX + 0.5, CY - axisSpan);
+    ctx.lineTo(CX + 0.5, CY + axisSpan);
+    ctx.stroke();
+
+    // Unit circle arc
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, -TAU * pCircle, true);
+    ctx.strokeStyle = '#262A2E';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Axis unit tick labels (+1, -1)
+    if (pCircle > 0.7) {
+      ctx.fillStyle = `rgba(38, 42, 46, ${((pCircle - 0.7) / 0.3 * 0.55).toFixed(3)})`;
+      ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.fillText('1', CX + R + 8, CY + 14);
+      ctx.fillText('−1', CX - R - 22, CY + 14);
+      ctx.fillText('1', CX + 8, CY - R - 8);
+    }
+    ctx.restore();
+
+    // 2. Right-triangle projection fill & orthogonal legs (cos θ in ink-teal, sin θ in vermilion)
+    if (pProj > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = pProj;
+
+      // Subtle shaded right triangle
+      ctx.beginPath();
+      ctx.moveTo(CX, CY);
+      ctx.lineTo(px, CY);
+      ctx.lineTo(px, py);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(31, 90, 98, 0.09)';
+      ctx.fill();
+
+      // Right-angle square indicator at (px, CY)
+      const sq = 11;
+      const sxDir = cosT >= 0 ? -1 : 1;
+      const syDir = sinT >= 0 ? -1 : 1;
+      if (Math.abs(cosT * R) > 16 && Math.abs(sinT * R) > 16) {
+        ctx.strokeStyle = 'rgba(38, 42, 46, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px + sxDir * sq, CY);
+        ctx.lineTo(px + sxDir * sq, CY + syDir * sq);
+        ctx.lineTo(px, CY + syDir * sq);
+        ctx.stroke();
+      }
+
+      // Horizontal leg: cos θ (ink-teal #1F5A62)
+      ctx.strokeStyle = '#1F5A62';
+      ctx.lineWidth = 3.0;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(CX, CY);
+      ctx.lineTo(px, CY);
+      ctx.stroke();
+
+      // Vertical leg: sin θ (vermilion #C84330)
+      ctx.strokeStyle = '#C84330';
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      ctx.moveTo(px, CY);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      // Leg labels
+      ctx.font = '600 12px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.fillStyle = '#1F5A62';
+      ctx.textAlign = 'center';
+      ctx.fillText('cos θ', (CX + px) * 0.5, CY + (sinT >= 0 ? 20 : -10));
+
+      ctx.fillStyle = '#C84330';
+      ctx.textAlign = cosT >= 0 ? 'left' : 'right';
+      ctx.fillText('sin θ', px + (cosT >= 0 ? 10 : -10), (CY + py) * 0.5 + 4);
+      ctx.restore();
+    }
+
+    // 3. Rotating unit radius vector r = 1 & angle arc θ
+    if (pRadius > 0.01) {
+      ctx.save();
+      const rx = CX + (px - CX) * pRadius;
+      const ry = CY + (py - CY) * pRadius;
+
+      // Angle arc
+      const modTheta = ((theta % TAU) + TAU) % TAU;
+      ctx.beginPath();
+      ctx.arc(CX, CY, 34, 0, -modTheta, true);
+      ctx.strokeStyle = 'rgba(38, 42, 46, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(38, 42, 46, 0.78)';
+      ctx.font = 'italic 13px Georgia, "Times New Roman", serif';
+      const midA = modTheta * 0.5;
+      ctx.fillText('θ', CX + Math.cos(midA) * 46 - 4, CY - Math.sin(midA) * 46 + 4);
+
+      // Radius vector (hypotenuse = 1)
+      ctx.strokeStyle = '#1D2023';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(CX, CY);
+      ctx.lineTo(rx, ry);
+      ctx.stroke();
+
+      // Label r = 1
+      if (pProj > 0.4) {
+        const mx = (CX + px) * 0.5 - sinT * 14;
+        const my = (CY + py) * 0.5 - cosT * 14;
+        ctx.fillStyle = 'rgba(29, 32, 35, 0.85)';
+        ctx.font = '600 12px ui-monospace, "SF Mono", Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('1', mx, my + 4);
+      }
+
+      // Origin & moving point P
+      ctx.beginPath();
+      ctx.arc(CX, CY, 3.2, 0, TAU);
+      ctx.fillStyle = '#1D2023';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(rx, ry, 5.0, 0, TAU);
+      ctx.fillStyle = '#F4F1EA';
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#C84330';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 4. Right-side real-time synchronized waveform panel (1.5s - 5.0s)
+    if (pProj > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = pProj;
+
+      // Waveform baseline & phase ticks (0, π/2, π, 3π/2, 2π)
+      ctx.strokeStyle = 'rgba(38, 42, 46, 0.30)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(WAVE_X0, WAVE_Y + 0.5);
+      ctx.lineTo(WAVE_X0 + WAVE_W, WAVE_Y + 0.5);
+      ctx.moveTo(WAVE_X0 + 0.5, WAVE_Y - R - 18);
+      ctx.lineTo(WAVE_X0 + 0.5, WAVE_Y + R + 18);
+      ctx.stroke();
+
+      // Horizontal ±1 reference guides
+      ctx.strokeStyle = 'rgba(38, 42, 46, 0.12)';
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      ctx.moveTo(WAVE_X0, WAVE_Y - R); ctx.lineTo(WAVE_X0 + WAVE_W, WAVE_Y - R);
+      ctx.moveTo(WAVE_X0, WAVE_Y + R); ctx.lineTo(WAVE_X0 + WAVE_W, WAVE_Y + R);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const tickLabels = ['0', 'π/2', 'π', '3π/2', '2π'];
+      ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.fillStyle = 'rgba(38, 42, 46, 0.50)';
+      ctx.textAlign = 'center';
+      for (let i = 0; i < tickLabels.length; i++) {
+        const tx = WAVE_X0 + (i / 4) * WAVE_W;
+        ctx.strokeStyle = 'rgba(38, 42, 46, 0.25)';
+        ctx.beginPath();
+        ctx.moveTo(tx + 0.5, WAVE_Y - 5);
+        ctx.lineTo(tx + 0.5, WAVE_Y + 5);
+        ctx.stroke();
+        ctx.fillText(tickLabels[i], tx, WAVE_Y + 22);
+      }
+
+      // Trace wave up to current wave progress (stays full after 3.4s)
+      const waveSpan = Math.min(1, pWave + (t >= 3.4 ? 1 : 0));
+      const drawLen = Math.max(0.001, waveSpan);
+      const steps = Math.max(2, Math.round(drawLen * 220));
+      const curWaveX = WAVE_X0 + drawLen * WAVE_W;
+
+      // Subtle cos(θ) reference curve (ink-teal)
+      ctx.beginPath();
+      for (let s = 0; s <= steps; s++) {
+        const u = (s / steps) * drawLen;
+        const a = 0.62 + u * TAU;
+        const wx = WAVE_X0 + u * WAVE_W;
+        const wy = WAVE_Y - Math.cos(a) * R;
+        if (s === 0) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.strokeStyle = 'rgba(31, 90, 98, 0.48)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Primary sin(θ) waveform (vermilion)
+      ctx.beginPath();
+      for (let s = 0; s <= steps; s++) {
+        const u = (s / steps) * drawLen;
+        const a = 0.62 + u * TAU;
+        const wx = WAVE_X0 + u * WAVE_W;
+        const wy = WAVE_Y - Math.sin(a) * R;
+        if (s === 0) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.strokeStyle = '#C84330';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Horizontal dotted projection line linking moving point P on circle to live wave tip
+      const linkX = t < 3.4 ? curWaveX : WAVE_X0 + (((theta - 0.62) % TAU) / TAU) * WAVE_W;
+      ctx.strokeStyle = 'rgba(200, 67, 48, 0.45)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(linkX, py);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Live wave tip dot
+      ctx.beginPath();
+      ctx.arc(linkX, py, 4.2, 0, TAU);
+      ctx.fillStyle = '#C84330';
+      ctx.fill();
+
+      // Legend tags (no boxes)
+      ctx.textAlign = 'right';
+      ctx.font = '600 11px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.fillStyle = '#C84330';
+      ctx.fillText('— sin θ', WAVE_X0 + WAVE_W, WAVE_Y - R - 14);
+      ctx.fillStyle = '#1F5A62';
+      ctx.fillText('— cos θ', WAVE_X0 + WAVE_W - 76, WAVE_Y - R - 14);
+      ctx.restore();
+    }
+
+    // 5. Final mathematical identity reveal (3.4 - 5.0s): sin²θ + cos²θ = 1
+    if (pFormula > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = pFormula;
+      const fy = 640 + (1 - pFormula) * 14;
+
+      // Subtle hairline divider above formula
+      ctx.strokeStyle = 'rgba(38, 42, 46, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(566, fy - 38);
+      ctx.lineTo(1196, fy - 38);
+      ctx.stroke();
+
+      // Clean monospace identity with color-coded terms
+      ctx.font = '600 28px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.textAlign = 'left';
+      const fx = 566;
+      ctx.fillStyle = '#C84330';
+      ctx.fillText('sin²θ', fx, fy);
+      ctx.fillStyle = '#262A2E';
+      ctx.fillText('+', fx + 102, fy);
+      ctx.fillStyle = '#1F5A62';
+      ctx.fillText('cos²θ', fx + 136, fy);
+      ctx.fillStyle = '#262A2E';
+      ctx.fillText('= 1', fx + 240, fy);
+
+      // Live numerical verification aligned right
+      const s2 = (sinT * sinT).toFixed(3);
+      const c2 = (cosT * cosT).toFixed(3);
+      ctx.textAlign = 'right';
+      ctx.font = '400 13px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.fillStyle = 'rgba(38, 42, 46, 0.68)';
+      ctx.fillText(`${s2} + ${c2} = 1.000`, 1196, fy - 4);
+      ctx.restore();
+    }
+
+    // 6. Editorial monograph header
+    ctx.save();
+    ctx.fillStyle = '#1E2124';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+    ctx.fillText('数学公式渐进视觉演绎', 56, 66);
+    ctx.fillStyle = 'rgba(30, 33, 36, 0.56)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('PROGRESSIVE VISUAL PROOF  ·  PYTHAGOREAN UNIT CIRCLE IDENTITY', 56, 86);
+
+    // Subtle 3-phase step indicator top-right
+    const phaseIdx = t < 1.5 ? 1 : (t < 3.4 ? 2 : 3);
+    const phaseLabel = phaseIdx === 1 ? '01 / UNIT CIRCLE' : (phaseIdx === 2 ? '02 / PROJECTION & WAVE' : '03 / IDENTITY');
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(30, 33, 36, 0.56)';
+    ctx.fillText(`${phaseLabel}   ·   t = ${t.toFixed(2)}s`, W - 56, 72);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+  window.__ready = true;
+
+  if (!location.search.includes('export=1')) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DUR;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "清爽低饱和日系极细棕线平涂夏日海边白自行车与蓝天",
+      "alt": "日系平涂（W0216）原创示范作品：清爽低饱和日系极细棕线平涂夏日海边白自行车与蓝天。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高品味当代日系独立插画「日系平涂（Clean Japanese Flat-Color Illustration）」：极细均匀优雅的深褐线条勾勒轮廓，配合高度克制的纯色大色块与单一干净硬边赛璐璐阴影，描绘盛夏耀眼晴空下海堤护栏旁停靠的一辆白色复古城市自行车、旁置一只淡薄荷色冰饮罐与远方平静湛蓝海面；**清爽通透的昭和/现代日系杂志空气感，绝无油腻发光与塑料渐变**，零文字。画幅 3:4 满出血。\nCrisp airy contemporary Japanese flat-color editorial illustration, vertical 3:4 full-bleed. Bright quiet summer afternoon along a sunlit concrete coastal seawall: a vintage matte-white commuter bicycle leans peacefully against a pale railing beside a simple blank mint-teal soda can, gazing out over a calm flat cerulean sea and clean billowing stylized cumulus clouds. Ultra-clean thin warm-sepia ink outlines enclosing pure flat un-muddy color planes with strictly one crisp hard-edged shadow tone and whisper-subtle paper grain. Zero gradients, zero glossy AI lighting, strictly ZERO Japanese text or vending signage, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-160/W0216",
+      "taskId": "F01-160",
+      "file": "example-gemini-dc918832.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "dc9188328b6a6026c1e9f7a7df4017dafcefd8c40b234deb0c080eca030e707a",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "极细棕线与单层硬边阴影，清爽昭和空气感零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版晴空日系赛璐璐平涂插画：中央站着一位浅米发日系少年，穿灰夹克、卡其围巾与深灰长裤，左手提棕色旧皮箱，轮廓为干净细锐封闭电子线稿，衣物与头发阴影切为整齐硬边阶梯色块；右侧为木质小车站雨棚（配无字木牌）与木长椅，椅上蜷睡着一只三花猫；左侧笔直铁轨通向青绿远山，晴朗蓝天飘着白云。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "2388a9b67a81d89d3f7322187e43315370b89667b80708bd9d57c75957fc4b67",
-      "at": "2026-12-27T18:55:23"
+      "at": "2026-12-27T18:55:23",
+      "superseded": true,
+      "supersededBy": "F01-160",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

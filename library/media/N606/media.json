@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "雨滴防风玻璃与深海科考站冷灰琥珀电影级超写实",
+      "alt": "超写实数字绘画（W0301）原创示范作品：雨滴防风玻璃与深海科考站冷灰琥珀电影级超写实。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "Midjourney v6 / 好莱坞摄影指导级「超写实数字绘画（Photorealistic Cinematic Concept Frame）」：暴雨黄昏时分极近贴拍一扇布满密密麻麻清晰折射雨滴与细微冷雾划痕的厚重深海观测站钢化舷窗，**透过模糊水帘望见远方暴风海面上那座沉稳冰冷的钢铁深海科考站轮廓及几扇极其克制温暖的琥珀工作灯光**；真实 35mm 胶片轻微暗部粒感与克制冷灰/琥珀电影配色，绝无廉价 HDR 过度锐化。画幅 16:9 满出血。\nUltra-realistic cinematic matte-digital concept frame (Roger Deakins / Midjourney v6 natural analog lighting realism), horizontal 16:9 full-bleed. Intimate perspective peering right past a thick storm-lashed steel observation window etched with subtle fine condensation and razor-sharp glistening rain droplets bending light, looking out into moody dusk ocean mist toward a distant brutalist offshore marine research platform glowing sparingly with restrained warm-amber interior lights. Authentic overcast slate-gray and muted amber palette, realistic subtle 35mm film grain — strictly NO flashy HDR bloom, NO AI neon slop, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-219/W0301",
+      "taskId": "F01-219",
+      "file": "example-gemini-eef93e56.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "eef93e56aee00833113f36b869f1ab39c4faeebf58137e61888a9858110e350e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "玻璃水滴折射与克制冷灰琥珀调色真实可信，电影胶片颗粒感恰当。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版黄昏侧逆光超写实数字绘画：中左站着一名穿深灰褐粗花呢大衣的中年男子，右手提着磨损掉漆的旧棕皮箱，皮肤细纹、胡茬、发丝与大衣织物纤维纤毫毕现；右侧旧木车站棚下斑驳木长椅上趴着一只绒毛与胡须根根分明的虎斑猫，眼球映出清晰环境高光；左侧铁轨与松林延伸向云雾缭绕的雪峰远山，画面具有浅景深虚化与强烈冷暖明暗对比。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bd03f3e357213c318629612f05767537c4c50d76ef1b5abfca3dea70686505d0",
-      "at": "2026-12-27T18:55:30"
+      "at": "2026-12-27T18:55:30",
+      "superseded": true,
+      "supersededBy": "F01-219",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

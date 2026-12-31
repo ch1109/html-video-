@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>F07-P0-05 — Inverse Kinematics Analytical Solver</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #111214;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const COLOR = {
+    bg: '#111214',
+    ink: '#F2F1EC',
+    muted: '#8A8C93',
+    hairline: '#2A2C31',
+    grid: '#1C1E22',
+    accent: '#FF6B2B',
+    accentSoft: 'rgba(255, 107, 43, 0.22)'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace';
+
+  // Fixed 2-bone analytical IK geometry (matched scale to F07-P0-04)
+  const BASE = { x: 400, y: 520 };
+  const L1 = 248;
+  const L2 = 216;
+  const MAX_REACH = L1 + L2;
+  const MIN_REACH = Math.abs(L1 - L2);
+
+  // Lissajous figure-8 target path strictly inside [MIN_REACH, MAX_REACH]
+  function targetPos(t) {
+    const u = ((t % DURATION) + DURATION) % DURATION;
+    const phase = (u / DURATION) * Math.PI * 2;
+    return {
+      x: 682 + 114 * Math.sin(phase),
+      y: 356 + 86 * Math.sin(2 * phase)
+    };
+  }
+
+  // Exact closed-form Law of Cosines 2-bone IK solver
+  function solveIK(t) {
+    const u = ((t % DURATION) + DURATION) % DURATION;
+    const tgt = targetPos(u);
+    const dx = tgt.x - BASE.x;
+    const dy = tgt.y - BASE.y;
+    const rawDist = Math.hypot(dx, dy);
+    const d = Math.max(MIN_REACH + 1e-3, Math.min(MAX_REACH - 1e-3, rawDist));
+
+    const baseAngle = Math.atan2(dy, dx);
+    // Shoulder interior angle alpha via Law of Cosines
+    const cosAlpha = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+    const alpha = Math.acos(cosAlpha);
+
+    // Elbow interior angle gamma via Law of Cosines
+    const cosGamma = Math.max(-1, Math.min(1, (L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2)));
+    const gamma = Math.acos(cosGamma);
+
+    // Elbow-up solution (negative y is up in screen space)
+    const theta1 = baseAngle - alpha;
+    const elbowBend = Math.PI - gamma; // signed relative bend from link 1 extension
+    const world2 = theta1 + elbowBend;
+
+    const p0 = { x: BASE.x, y: BASE.y };
+    const p1 = { x: p0.x + L1 * Math.cos(theta1), y: p0.y + L1 * Math.sin(theta1) };
+    const p2 = { x: p1.x + L2 * Math.cos(world2), y: p1.y + L2 * Math.sin(world2) };
+
+    return { u, p0, p1, p2, tgt, d, theta1, elbowBend, world2, gamma };
+  }
+
+  // Pre-sample Lissajous figure-8 curve
+  const LOOP_STEPS = 320;
+  const lissajous = [];
+  for (let i = 0; i <= LOOP_STEPS; i++) {
+    lissajous.push(targetPos((i / LOOP_STEPS) * DURATION));
+  }
+
+  function fmtDeg(r) {
+    const d = (r * 180) / Math.PI;
+    const sign = d >= 0 ? '+' : '−';
+    return `${sign}${Math.abs(d).toFixed(1).padStart(5, ' ')}°`;
+  }
+
+  function drawLink(a, b, wStart, wEnd) {
+    const angle = Math.atan2(b.y - a.y, b.x - a.x);
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+
+    ctx.save();
+    ctx.translate(a.x, a.y);
+    ctx.rotate(angle);
+
+    ctx.beginPath();
+    ctx.moveTo(0, -wStart / 2);
+    ctx.lineTo(len, -wEnd / 2);
+    ctx.lineTo(len, wEnd / 2);
+    ctx.lineTo(0, wStart / 2);
+    ctx.closePath();
+    ctx.fillStyle = '#191B1F';
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    // Precision spine line
+    ctx.beginPath();
+    ctx.moveTo(18, 0);
+    ctx.lineTo(len - 16, 0);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#363940';
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawPivot(p, r) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = COLOR.bg;
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r * 0.34, 0, Math.PI * 2);
+    ctx.fillStyle = COLOR.ink;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBasePlinth() {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(76, BASE.y + 44);
+    ctx.lineTo(840, BASE.y + 44);
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(BASE.x - 58, BASE.y + 44);
+    ctx.lineTo(BASE.x - 36, BASE.y);
+    ctx.lineTo(BASE.x + 36, BASE.y);
+    ctx.lineTo(BASE.x + 58, BASE.y + 44);
+    ctx.closePath();
+    ctx.fillStyle = '#1B1D22';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLissajous(u) {
+    ctx.save();
+    // Full figure-8 guide curve
+    ctx.beginPath();
+    for (let i = 0; i < lissajous.length; i++) {
+      const pt = lissajous[i];
+      if (i === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([5, 6]);
+    ctx.strokeStyle = COLOR.accentSoft;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Glowing active orange trail
+    const TRAIL_SEC = 1.1;
+    const STEPS = 72;
+    for (let i = 0; i < STEPS; i++) {
+      const f0 = i / STEPS;
+      const f1 = (i + 1) / STEPS;
+      const a = targetPos(u - TRAIL_SEC * (1 - f0));
+      const b = targetPos(u - TRAIL_SEC * (1 - f1));
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.lineWidth = 1.2 + f1 * 2.4;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = `rgba(255, 107, 43, ${(f1 * f1 * 0.92).toFixed(3)})`;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawTargetReticle(p) {
+    ctx.save();
+    ctx.strokeStyle = COLOR.accent;
+    ctx.lineWidth = 2;
+
+    // Outer subtle ring
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 17, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 107, 43, 0.42)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Precision crosshair arms
+    ctx.strokeStyle = COLOR.accent;
+    ctx.lineWidth = 2;
+    const g = 7;
+    const arm = 24;
+    ctx.beginPath();
+    ctx.moveTo(p.x - arm, p.y); ctx.lineTo(p.x - g, p.y);
+    ctx.moveTo(p.x + g, p.y);   ctx.lineTo(p.x + arm, p.y);
+    ctx.moveTo(p.x, p.y - arm); ctx.lineTo(p.x, p.y - g);
+    ctx.moveTo(p.x, p.y + g);   ctx.lineTo(p.x, p.y + arm);
+    ctx.stroke();
+
+    // Center locked point
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = COLOR.accent;
+    ctx.fill();
+
+    // Label
+    ctx.fillStyle = COLOR.accent;
+    ctx.font = `600 18px ${FONT_MONO}`;
+    ctx.fillText('IK TARGET', p.x + 28, p.y - 12);
+    ctx.restore();
+  }
+
+  function drawSolverArcs(ik) {
+    ctx.save();
+    // Direct vector line from shoulder to target (distance d)
+    ctx.beginPath();
+    ctx.setLineDash([4, 5]);
+    ctx.moveTo(ik.p0.x, ik.p0.y);
+    ctx.lineTo(ik.p2.x, ik.p2.y);
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(242, 241, 236, 0.22)';
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Shoulder adaptive angle arc from horizontal datum
+    const r1 = 64;
+    ctx.beginPath();
+    ctx.moveTo(ik.p0.x, ik.p0.y);
+    ctx.arc(ik.p0.x, ik.p0.y, r1, 0, ik.theta1, ik.theta1 < 0);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 107, 43, 0.12)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(ik.p0.x, ik.p0.y, r1, 0, ik.theta1, ik.theta1 < 0);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = COLOR.accent;
+    ctx.stroke();
+
+    // Elbow adaptive interior/bend angle arc
+    const r2 = 52;
+    // Reference extension of Link 1
+    ctx.beginPath();
+    ctx.setLineDash([3, 4]);
+    ctx.moveTo(ik.p1.x, ik.p1.y);
+    ctx.lineTo(ik.p1.x + Math.cos(ik.theta1) * (r2 + 28), ik.p1.y + Math.sin(ik.theta1) * (r2 + 28));
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#4A4D56';
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+    ctx.moveTo(ik.p1.x, ik.p1.y);
+    ctx.arc(ik.p1.x, ik.p1.y, r2, ik.theta1, ik.world2, ik.elbowBend < 0);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(242, 241, 236, 0.10)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(ik.p1.x, ik.p1.y, r2, ik.theta1, ik.world2, ik.elbowBend < 0);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawAnnotations(ik) {
+    ctx.save();
+
+    // Top-left header
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText('02 / INVERSE KINEMATICS', 64, 68);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 28px ${FONT_SANS}`;
+    ctx.fillText('ANALYTICAL 2-BONE SOLVER', 64, 104);
+
+    // Top-right timecode
+    ctx.textAlign = 'right';
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText(`${ik.u.toFixed(2)} s / ${DURATION.toFixed(2)} s`, W - 64, 68);
+
+    const barW = 148;
+    const barX = W - 64 - barW;
+    const barY = 82;
+    ctx.fillStyle = COLOR.hairline;
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = COLOR.accent;
+    ctx.fillRect(barX, barY, barW * (ik.u / DURATION), 2);
+    ctx.textAlign = 'left';
+
+    // Joint callouts
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText('SHOULDER', ik.p0.x - 132, ik.p0.y + 6);
+    ctx.fillText('ELBOW', ik.p1.x - 94, ik.p1.y - 18);
+
+    // Right-side Swiss telemetry column (hairline rules, zero boxes)
+    const rx = 928;
+    const rw = 288;
+    let ry = 196;
+
+    const metrics = [
+      { label: 'SHOULDER ANGLE', value: `θ₁  ${fmtDeg(ik.theta1)}`, accent: true },
+      { label: 'ELBOW BEND', value: `θ₂  ${fmtDeg(ik.elbowBend)}`, accent: false },
+      { label: 'TARGET DISTANCE', value: `d   ${ik.d.toFixed(1).padStart(5, ' ')} px`, accent: false }
+    ];
+
+    metrics.forEach((m) => {
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + rw, ry);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = COLOR.hairline;
+      ctx.stroke();
+
+      ctx.fillStyle = m.accent ? COLOR.accent : COLOR.muted;
+      ctx.font = `600 18px ${FONT_MONO}`;
+      ctx.fillText(m.label, rx, ry + 34);
+
+      ctx.fillStyle = COLOR.ink;
+      ctx.font = `500 22px ${FONT_MONO}`;
+      ctx.fillText(m.value, rx, ry + 70);
+
+      ry += 116;
+    });
+
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx + rw, ry);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 18px ${FONT_MONO}`;
+    ctx.fillText('LAW OF COSINES', rx, ry + 36);
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `400 18px ${FONT_SANS}`;
+    ctx.fillText('Closed-form zero-drift lock', rx, ry + 68);
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const ik = solveIK(sec);
+
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle reach envelope arc & architectural registration lines
+    ctx.save();
+    ctx.strokeStyle = COLOR.grid;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(BASE.x, BASE.y, MAX_REACH, -Math.PI * 0.78, 0.08);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(BASE.x, 140);
+    ctx.lineTo(BASE.x, BASE.y + 44);
+    ctx.moveTo(110, BASE.y);
+    ctx.lineTo(840, BASE.y);
+    ctx.stroke();
+    ctx.restore();
+
+    drawLissajous(ik.u);
+    drawBasePlinth();
+    drawSolverArcs(ik);
+
+    // Two analytical links
+    drawLink(ik.p0, ik.p1, 22, 16);
+    drawLink(ik.p1, ik.p2, 16, 11);
+
+    drawPivot(ik.p0, 14);
+    drawPivot(ik.p1, 11);
+    drawTargetReticle(ik.p2);
+
+    drawAnnotations(ik);
+  }
+
+  window.seekTo = function (sec) {
+    const s = Number.isFinite(sec) ? sec : 0;
+    render(s);
+  };
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

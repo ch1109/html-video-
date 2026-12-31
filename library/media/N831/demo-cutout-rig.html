@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F08 剪纸关节层级联动示范 — 骨骼绑定机械飞鹤</title>
+  <style>
+    :root {
+      --bg: #FAFAFB;
+      --surface: #FFFFFF;
+      --border: #E6E7EB;
+      --text: #111113;
+      --muted: #5C5E66;
+      --accent: #0F766E;
+      --accent-soft: #F0FDFA;
+      --shadow: 0 12px 32px rgba(17, 17, 19, 0.06), 0 2px 6px rgba(17, 17, 19, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 20px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .exhibit {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 660px;
+    }
+
+    .telemetry {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-width: 98px;
+      box-shadow: 0 2px 6px rgba(17, 17, 19, 0.02);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .svg-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 38% 32%, #FFFFFF 0%, #F4F2EC 100%);
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+      touch-action: none;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .drag-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .joint-handle {
+      cursor: grab;
+      transition: r 0.12s ease;
+    }
+
+    .joint-handle:hover {
+      fill: #0F766E;
+    }
+
+    .controls-panel {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #F4F5F7;
+      border-color: #D2D5DC;
+    }
+
+    button.primary {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    button.primary:hover {
+      background: #27272A;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent-soft);
+      border-color: #99F6E4;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: #F3F4F6;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .seg button.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(17, 17, 19, 0.08);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .slider-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .slider-top strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .sliders-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="exhibit">
+    <header class="header">
+      <div>
+        <div class="tag">F08 · 剪纸关节层级联动 CUTOUT RIGGING</div>
+        <h1>卡纸骨骼层级示范：关节绑定机械飞鹤</h1>
+        <p class="subtitle">
+          采用多级 SVG 嵌套父子骨架（躯干 → 大臂 → 小臂 → 羽尖，躯干 → 颈部 → 头部）。移动父关节时子部件自动继承旋转与位移，并保持统一方向柔和卡纸层间投影。
+        </p>
+      </div>
+      <div class="telemetry">
+        <div class="stat-pill">
+          <span class="stat-label">循环帧数</span>
+          <span class="stat-value" id="frameCounter">01 / 48</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">采样模式</span>
+          <span class="stat-value" id="rateDisplay">12 fps</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stage-card">
+      <div class="svg-stage" id="svgStage">
+        <svg id="rigSvg" viewBox="0 0 960 540" aria-label="剪纸机械飞鹤骨骼联动舞台">
+          <defs>
+            <!-- Uniform directional paper-layer drop shadow -->
+            <filter id="paperShadow" x="-25%" y="-25%" width="160%" height="160%">
+              <feDropShadow dx="4" dy="7" stdDeviation="4.5" flood-color="#1E1B18" flood-opacity="0.16" />
+            </filter>
+            <filter id="softShadow" x="-25%" y="-25%" width="160%" height="160%">
+              <feDropShadow dx="2" dy="4" stdDeviation="2.8" flood-color="#1E1B18" flood-opacity="0.12" />
+            </filter>
+          </defs>
+
+          <!-- Subtle decorative paper-cut cloud layers in background -->
+          <g id="bgClouds" opacity="0.65">
+            <path d="M90 130 Q125 104 168 118 Q195 96 238 116 Q266 116 276 138 L82 138 Z" fill="#EFECE4" filter="url(#softShadow)" />
+            <path d="M680 412 Q720 384 772 398 Q806 374 858 398 Q888 400 896 420 L672 420 Z" fill="#ECE8DE" filter="url(#softShadow)" />
+            <circle cx="775" cy="112" r="34" fill="#F3E6D0" filter="url(#softShadow)" />
+          </g>
+
+          <!-- HIERARCHICAL CUTOUT CRANE RIG -->
+          <g id="torsoRoot" transform="translate(470, 290)">
+            <!-- FAR WING (behind torso) -->
+            <g id="farWingUpper" transform="translate(12, -16)">
+              <path d="M-12,-14 L92,-46 L108,-18 L18,16 Z" fill="#3D5562" filter="url(#paperShadow)" />
+              <g id="farWingFore" transform="translate(96, -32)">
+                <path d="M-8,-12 L106,-28 L112,2 L2,14 Z" fill="#536E7C" filter="url(#paperShadow)" />
+                <g id="farWingTip" transform="translate(106, -14)">
+                  <path d="M-6,-11 L108,-18 L86,4 L100,10 L-4,12 Z" fill="#2B3E48" filter="url(#paperShadow)" />
+                </g>
+              </g>
+            </g>
+
+            <!-- TUCKED LEGS -->
+            <g id="legUpper" transform="translate(-44, 24)">
+              <path d="M-4,-6 L-76,12 L-72,22 L2,6 Z" fill="#2C3036" filter="url(#softShadow)" />
+              <g id="legLower" transform="translate(-74, 17)">
+                <path d="M-2,-4 L-74,10 L-88,4 L-76,16 L-64,22 L-58,14 L2,4 Z" fill="#23262B" filter="url(#softShadow)" />
+              </g>
+            </g>
+
+            <!-- TAIL FAN -->
+            <g id="tailBase" transform="translate(-74, -4)">
+              <path d="M8,-14 L-76,-28 L-54,-4 L-84,12 L-48,18 L-68,32 L8,14 Z" fill="#272A30" filter="url(#paperShadow)" />
+              <path d="M4,-6 L-44,-14 L-36,4 L-48,14 L4,8 Z" fill="#D8AB5B" />
+            </g>
+
+            <!-- NECK -> HEAD -> BEAK HIERARCHY -->
+            <g id="neckLower" transform="translate(72, -10)">
+              <path d="M-14,-14 L76,-34 L82,-12 L-8,14 Z" fill="#F6F1E7" filter="url(#paperShadow)" />
+              <g id="neckUpper" transform="translate(74, -22)">
+                <path d="M-10,-12 L68,-20 L70,-2 L-6,10 Z" fill="#EDE6D8" filter="url(#paperShadow)" />
+                <g id="headGroup" transform="translate(66, -11)">
+                  <!-- Head & Vermilion Crown -->
+                  <path d="M-12,-14 Q14,-22 30,-8 Q32,8 12,14 Q-10,14 -14,2 Z" fill="#F6F1E7" filter="url(#paperShadow)" />
+                  <path d="M-4,-15 Q10,-22 20,-13 Q8,-9 -4,-15 Z" fill="#C84B31" />
+                  <!-- Beak -->
+                  <path d="M26,-6 L86,-1 L26,7 Z" fill="#D4A24C" filter="url(#softShadow)" />
+                  <!-- Eye -->
+                  <circle cx="14" cy="-3" r="3" fill="#18181B" />
+                </g>
+              </g>
+            </g>
+
+            <!-- TORSO BODY (Center Paper Cutout) -->
+            <path d="M-80,-8 Q-36,-38 30,-32 Q74,-26 86,-8 Q68,26 16,32 Q-42,34 -80,-8 Z" fill="#F6F1E7" filter="url(#paperShadow)" />
+            <path d="M-48,-4 Q-6,-22 44,-12 Q18,16 -36,14 Z" fill="#E9E1D2" />
+            <!-- Decorative mechanical paper gear inlay on torso -->
+            <circle cx="6" cy="-4" r="14" fill="none" stroke="#C84B31" stroke-width="2" stroke-dasharray="4 3" />
+            <circle cx="6" cy="-4" r="5" fill="#D4A24C" />
+
+            <!-- NEAR WING (Foreground Primary Articulated Chain: 大臂 -> 小臂 -> 羽尖) -->
+            <g id="nearWingUpper" transform="translate(6, -6)">
+              <!-- Upper Arm Feather Plate -->
+              <path d="M-20,-16 L-108,-68 L-126,-32 L-18,18 Z" fill="#F2ECE0" filter="url(#paperShadow)" />
+              <path d="M-28,-12 L-96,-50 L-104,-34 L-26,6 Z" fill="#4A6572" opacity="0.85" />
+              <!-- Brass paper fastener pin -->
+              <circle cx="0" cy="0" r="4.5" fill="#D4A24C" stroke="#785A28" stroke-width="1.2" />
+
+              <!-- Forearm (Child of Upper Arm) -->
+              <g id="nearWingFore" transform="translate(-112, -50)">
+                <path d="M10,-16 L-116,-32 L-124,6 L-4,20 Z" fill="#E6DFD1" filter="url(#paperShadow)" />
+                <path d="M-6,-8 L-100,-20 L-104,-4 L-10,8 Z" fill="#C84B31" opacity="0.88" />
+                <circle cx="0" cy="0" r="4" fill="#D4A24C" stroke="#785A28" stroke-width="1.2" />
+
+                <!-- Primary Feathers / Wingtip (Child of Forearm) -->
+                <g id="nearWingTip" transform="translate(-118, -12)">
+                  <path d="M8,-14 L-114,-22 L-88,-2 L-106,8 L-74,16 L-92,26 L6,14 Z" fill="#23262B" filter="url(#paperShadow)" />
+                  <circle cx="0" cy="0" r="3.6" fill="#D4A24C" stroke="#785A28" stroke-width="1.2" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- SKELETON & PIVOT OVERLAY (dynamically positioned from live SVG transforms) -->
+          <g id="skeletonOverlay">
+            <g id="boneLines" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="5 4" fill="none"></g>
+            <g id="jointDots"></g>
+          </g>
+        </svg>
+
+        <div class="drag-hint">提示：在画布上直接拖动绿色关节点，或调节下方滑块，实时验证父子层级联动</div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-row">
+          <div class="btn-group">
+            <button id="playPauseBtn" class="primary">暂停</button>
+            <button id="resetBtn">重置姿态</button>
+            <button id="skeletonBtn" class="toggle-btn active">显示关节点与骨骼：开</button>
+          </div>
+
+          <div class="btn-group">
+            <div class="seg" role="group" aria-label="帧率风格">
+              <button data-fps="12" class="active">12 fps 剪纸定格</button>
+              <button data-fps="24">24 fps 电影</button>
+              <button data-fps="60">60 fps 顺滑</button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-left:4px;">
+              速度 <strong id="speedLabel" style="color:var(--text);min-width:34px;">1.0×</strong>
+              <input id="speedSlider" type="range" min="0.25" max="2.0" step="0.25" value="1.0" style="width:92px;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-box">
+            <div class="slider-top"><span>大臂角度偏移 (父)</span><strong id="valUpper">0°</strong></div>
+            <input id="slUpper" type="range" min="-55" max="55" step="1" value="0" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-top"><span>小臂角度偏移 (子)</span><strong id="valFore">0°</strong></div>
+            <input id="slFore" type="range" min="-60" max="60" step="1" value="0" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-top"><span>羽尖角度偏移 (孙)</span><strong id="valTip">0°</strong></div>
+            <input id="slTip" type="range" min="-60" max="60" step="1" value="0" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-top"><span>颈部俯仰偏移</span><strong id="valNeck">0°</strong></div>
+            <input id="slNeck" type="range" min="-35" max="35" step="1" value="0" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const svg = document.getElementById('rigSvg');
+      const torsoRoot = document.getElementById('torsoRoot');
+      const nearWingUpper = document.getElementById('nearWingUpper');
+      const nearWingFore = document.getElementById('nearWingFore');
+      const nearWingTip = document.getElementById('nearWingTip');
+      const farWingUpper = document.getElementById('farWingUpper');
+      const farWingFore = document.getElementById('farWingFore');
+      const farWingTip = document.getElementById('farWingTip');
+      const neckLower = document.getElementById('neckLower');
+      const neckUpper = document.getElementById('neckUpper');
+      const headGroup = document.getElementById('headGroup');
+      const tailBase = document.getElementById('tailBase');
+      const legUpper = document.getElementById('legUpper');
+      const legLower = document.getElementById('legLower');
+
+      const skeletonOverlay = document.getElementById('skeletonOverlay');
+      const boneLines = document.getElementById('boneLines');
+      const jointDots = document.getElementById('jointDots');
+
+      const frameCounterEl = document.getElementById('frameCounter');
+      const rateDisplayEl = document.getElementById('rateDisplay');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const skeletonBtn = document.getElementById('skeletonBtn');
+      const speedSlider = document.getElementById('speedSlider');
+      const speedLabel = document.getElementById('speedLabel');
+      const fpsButtons = document.querySelectorAll('[data-fps]');
+
+      const slUpper = document.getElementById('slUpper');
+      const slFore = document.getElementById('slFore');
+      const slTip = document.getElementById('slTip');
+      const slNeck = document.getElementById('slNeck');
+      const valUpper = document.getElementById('valUpper');
+      const valFore = document.getElementById('valFore');
+      const valTip = document.getElementById('valTip');
+      const valNeck = document.getElementById('valNeck');
+
+      const CYCLE_FRAMES = 48;
+      let isPlaying = true;
+      let showSkeleton = true;
+      let targetFps = 12;
+      let speed = 1.0;
+      let simTime = 0; // seconds
+      let lastNow = 0;
+      let lastDrawTime = 0;
+
+      // User manual offsets (degrees)
+      const offset = { upper: 0, fore: 0, tip: 0, neck: 0 };
+      let activeDragJoint = null;
+
+      // SVG coordinate helper
+      function clientToSvg(clientX, clientY) {
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const ctm = svg.getScreenCTM();
+        return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
+      }
+
+      // World position of a local point (lx, ly) inside an SVG element
+      function localToSvg(el, lx, ly) {
+        const pt = svg.createSVGPoint();
+        pt.x = lx;
+        pt.y = ly;
+        const m = el.getCTM();
+        const rootM = svg.getCTM();
+        if (!m || !rootM) return { x: 0, y: 0 };
+        const rel = rootM.inverse().multiply(m);
+        return pt.matrixTransform(rel);
+      }
+
+      function applyPose(phase) {
+        const w = phase * Math.PI * 2;
+        const bobY = Math.sin(w - 0.5) * 18;
+        const torsoTilt = Math.cos(w) * 4.5;
+
+        // Hierarchical wave propagation (parent leads, children follow with phase delay)
+        const uAng = Math.sin(w) * 32 + offset.upper;
+        const fAng = Math.sin(w - 0.85) * 28 + offset.fore;
+        const tAng = Math.sin(w - 1.65) * 24 + offset.tip;
+
+        const fuAng = -Math.sin(w + 0.15) * 28;
+        const ffAng = -Math.sin(w - 0.7) * 24;
+        const ftAng = -Math.sin(w - 1.5) * 20;
+
+        const n1Ang = Math.sin(w + 0.4) * 7 + offset.neck;
+        const n2Ang = Math.sin(w - 0.4) * 8 + offset.neck * 0.45;
+        const hAng = -n1Ang * 0.45 - n2Ang * 0.45 + Math.sin(w - 0.9) * 4;
+        const tailAng = -Math.sin(w - 0.6) * 10;
+        const leg1Ang = Math.sin(w - 0.9) * 6;
+        const leg2Ang = Math.sin(w - 1.5) * 8;
+
+        torsoRoot.setAttribute('transform', 'translate(470,' + (290 + bobY).toFixed(2) + ') rotate(' + torsoTilt.toFixed(2) + ')');
+        nearWingUpper.setAttribute('transform', 'translate(6,-6) rotate(' + uAng.toFixed(2) + ')');
+        nearWingFore.setAttribute('transform', 'translate(-112,-50) rotate(' + fAng.toFixed(2) + ')');
+        nearWingTip.setAttribute('transform', 'translate(-118,-12) rotate(' + tAng.toFixed(2) + ')');
+
+        farWingUpper.setAttribute('transform', 'translate(12,-16) rotate(' + fuAng.toFixed(2) + ')');
+        farWingFore.setAttribute('transform', 'translate(96,-32) rotate(' + ffAng.toFixed(2) + ')');
+        farWingTip.setAttribute('transform', 'translate(106,-14) rotate(' + ftAng.toFixed(2) + ')');
+
+        neckLower.setAttribute('transform', 'translate(72,-10) rotate(' + n1Ang.toFixed(2) + ')');
+        neckUpper.setAttribute('transform', 'translate(74,-22) rotate(' + n2Ang.toFixed(2) + ')');
+        headGroup.setAttribute('transform', 'translate(66,-11) rotate(' + hAng.toFixed(2) + ')');
+        tailBase.setAttribute('transform', 'translate(-74,-4) rotate(' + tailAng.toFixed(2) + ')');
+        legUpper.setAttribute('transform', 'translate(-44,24) rotate(' + leg1Ang.toFixed(2) + ')');
+        legLower.setAttribute('transform', 'translate(-74,17) rotate(' + leg2Ang.toFixed(2) + ')');
+
+        drawSkeletonOverlay();
+      }
+
+      function drawSkeletonOverlay() {
+        skeletonOverlay.style.display = showSkeleton ? 'inline' : 'none';
+        if (!showSkeleton) return;
+
+        const pTorso = localToSvg(torsoRoot, 0, 0);
+        const pShoulder = localToSvg(nearWingUpper, 0, 0);
+        const pElbow = localToSvg(nearWingFore, 0, 0);
+        const pWrist = localToSvg(nearWingTip, 0, 0);
+        const pTipEnd = localToSvg(nearWingTip, -96, -8);
+
+        const pNeck1 = localToSvg(neckLower, 0, 0);
+        const pNeck2 = localToSvg(neckUpper, 0, 0);
+        const pHead = localToSvg(headGroup, 14, -2);
+        const pTail = localToSvg(tailBase, -55, 2);
+
+        const segments = [
+          [pTail, pTorso],
+          [pTorso, pNeck1],
+          [pNeck1, pNeck2],
+          [pNeck2, pHead],
+          [pTorso, pShoulder],
+          [pShoulder, pElbow],
+          [pElbow, pWrist],
+          [pWrist, pTipEnd]
+        ];
+
+        let lineHtml = '';
+        for (let i = 0; i < segments.length; i++) {
+          const a = segments[i][0];
+          const b = segments[i][1];
+          lineHtml += '<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" />';
+        }
+        boneLines.innerHTML = lineHtml;
+
+        const joints = [
+          { pt: pTorso, label: '躯干', key: null, r: 5.5 },
+          { pt: pShoulder, label: '大臂(可拖)', key: 'upper', r: 7.5 },
+          { pt: pElbow, label: '小臂(可拖)', key: 'fore', r: 7.5 },
+          { pt: pWrist, label: '羽尖(可拖)', key: 'tip', r: 7.5 },
+          { pt: pNeck1, label: '颈椎(可拖)', key: 'neck', r: 7.0 },
+          { pt: pHead, label: '头', key: null, r: 4.5 }
+        ];
+
+        let dotHtml = '';
+        for (let j = 0; j < joints.length; j++) {
+          const item = joints[j];
+          const fill = item.key ? '#FFFFFF' : '#0F766E';
+          const cls = item.key ? 'joint-handle' : '';
+          const dataAttr = item.key ? ' data-joint="' + item.key + '"' : '';
+          dotHtml += '<circle class="' + cls + '"' + dataAttr + ' cx="' + item.pt.x.toFixed(1) + '" cy="' + item.pt.y.toFixed(1) + '" r="' + item.r + '" fill="' + fill + '" stroke="#0F766E" stroke-width="2.4" />';
+          dotHtml += '<text x="' + (item.pt.x + 10).toFixed(1) + '" y="' + (item.pt.y - 9).toFixed(1) + '" font-size="11" font-weight="600" fill="#0F766E" pointer-events="none">' + item.label + '</text>';
+        }
+        jointDots.innerHTML = dotHtml;
+      }
+
+      function syncSliders() {
+        slUpper.value = Math.round(offset.upper);
+        slFore.value = Math.round(offset.fore);
+        slTip.value = Math.round(offset.tip);
+        slNeck.value = Math.round(offset.neck);
+        valUpper.textContent = Math.round(offset.upper) + '°';
+        valFore.textContent = Math.round(offset.fore) + '°';
+        valTip.textContent = Math.round(offset.tip) + '°';
+        valNeck.textContent = Math.round(offset.neck) + '°';
+      }
+
+      function renderCurrent() {
+        const cycleDur = 2.0; // 2s per cycle at 1.0x
+        const phase = (simTime / cycleDur) % 1;
+        const frameNum = Math.floor(phase * CYCLE_FRAMES) + 1;
+        frameCounterEl.textContent = String(frameNum).padStart(2, '0') + ' / ' + CYCLE_FRAMES;
+        rateDisplayEl.textContent = targetFps + ' fps';
+        playPauseBtn.textContent = isPlaying ? '暂停' : '播放';
+        applyPose(phase);
+      }
+
+      // Direct pointer dragging on joint handles
+      svg.addEventListener('pointerdown', function (e) {
+        const key = e.target && e.target.getAttribute ? e.target.getAttribute('data-joint') : null;
+        if (!key) return;
+        activeDragJoint = { key: key, startY: e.clientY, startVal: offset[key] };
+        isPlaying = false;
+        svg.setPointerCapture(e.pointerId);
+        renderCurrent();
+      });
+
+      svg.addEventListener('pointermove', function (e) {
+        if (!activeDragJoint) return;
+        const dy = e.clientY - activeDragJoint.startY;
+        const k = activeDragJoint.key;
+        const limit = k === 'neck' ? 35 : 55;
+        offset[k] = Math.max(-limit, Math.min(limit, activeDragJoint.startVal + dy * 0.45));
+        syncSliders();
+        renderCurrent();
+      });
+
+      svg.addEventListener('pointerup', function () {
+        activeDragJoint = null;
+      });
+
+      // Sliders
+      function bindSlider(el, key) {
+        el.addEventListener('input', function () {
+          offset[key] = Number(el.value);
+          syncSliders();
+          renderCurrent();
+        });
+      }
+      bindSlider(slUpper, 'upper');
+      bindSlider(slFore, 'fore');
+      bindSlider(slTip, 'tip');
+      bindSlider(slNeck, 'neck');
+
+      playPauseBtn.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        lastNow = performance.now();
+        renderCurrent();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        simTime = 0;
+        offset.upper = 0;
+        offset.fore = 0;
+        offset.tip = 0;
+        offset.neck = 0;
+        syncSliders();
+        renderCurrent();
+      });
+
+      skeletonBtn.addEventListener('click', function () {
+        showSkeleton = !showSkeleton;
+        skeletonBtn.classList.toggle('active', showSkeleton);
+        skeletonBtn.textContent = '显示关节点与骨骼：' + (showSkeleton ? '开' : '关');
+        drawSkeletonOverlay();
+      });
+
+      speedSlider.addEventListener('input', function () {
+        speed = Number(speedSlider.value);
+        speedLabel.textContent = speed.toFixed(2).replace(/0$/, '') + '×';
+      });
+
+      fpsButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          targetFps = Number(btn.getAttribute('data-fps'));
+          fpsButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderCurrent();
+        });
+      });
+
+      function loop(now) {
+        if (!lastNow) lastNow = now;
+        const dt = (now - lastNow) / 1000;
+        lastNow = now;
+
+        if (isPlaying) {
+          simTime += dt * speed;
+          const minInterval = 1000 / targetFps;
+          if (now - lastDrawTime >= minInterval) {
+            lastDrawTime = now;
+            renderCurrent();
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      syncSliders();
+      renderCurrent();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

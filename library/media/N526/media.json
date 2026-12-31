@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "纯几何黑白斜切圆弧与瑞士红方块理性构成",
+      "alt": "国际主义设计风格（W0063）原创示范作品：纯几何黑白斜切圆弧与瑞士红方块理性构成。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1950年代瑞士国际主义设计风格（International Typographic Style / Swiss Style）无字纯几何海报构成：纯净高白度哑光艺术纸底面上，基于严密隐形数学网格非对称排布两道精准利落的纯黑斜切四分之一圆弧、一组渐宽水平细线阶梯与一块比例精确的瑞士正红正方形，极致克制、绝对理性且充满现代秩序呼吸感；零文字零字母。画幅 3:4 满出血无边框。\nAuthentic 1950s Swiss International Style (International Typographic Style) pure geometric graphic composition with strictly zero text, vertical 3:4 full-bleed. Crisp immaculate warm-white matte poster stock divided by an invisible strict mathematical grid: large razor-sharp jet-black intersecting quarter-circle arcs, rhythmically spaced graduated black horizontal bar modules, and one solitary exact square of vivid Swiss signal red providing calibrated asymmetric balance and generous quiet negative space. Subtle flat matte screenprint ink finish. Strictly NO words, NO letters, NO numbers, NO watermark, NO frame or paper mockup.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-082/W0063",
+      "taskId": "F01-082",
+      "file": "example-gemini-f0842df4.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "f0842df4611b087967dcbdc9d4913ffa95813094c21e07654547a939fecb1e27",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "严格数学网格上的纯黑斜切圆弧、渐细水平阶梯条与精准瑞士红正方形，绝对克制理性零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以国际主义设计风格（瑞士风格）严格数学分栏网格与非对称大留白排布重构山脚小车站视觉版面：素白底面上绘有清晰严谨的水平垂直细网格线，左上方保留大片干净呼吸感留白，右侧与左下按网格秩序非对称嵌入四块高对比客观黑白摄影图片——右上为陡峭雪峰、中下为山谷小车站、左下为右手提旧箱立于月台的旅人、右下为长椅上端坐的猫，其间精准穿插瑞士朱红与纯黑矩形色块，全图严格遵守零文字规范，无字母数字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "33c7bd4f2c0019ba4641d69b5fa7bd39db3dd7b643db26b308f00900d1881c5b",
-      "at": "2026-12-27T18:55:04"
+      "at": "2026-12-27T18:55:04",
+      "superseded": true,
+      "supersededBy": "F01-082",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F16-P0-05 · Fourier Epicycles</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0D0C0B;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 1280px; height: 720px;
+    max-width: 100vw; max-height: 100vh;
+    object-fit: contain;
+    display: block;
+    background: #161513;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280, H = 720, DUR = 5.0;
+  const TAU = Math.PI * 2;
+
+  // 1. Sample an elegant closed abstract swift/infinity geometric silhouette (N=256)
+  const N = 256;
+  const samples = [];
+  for (let i = 0; i < N; i++) {
+    const u = (i / N) * TAU;
+    // Sculpted harmonic bird-wing / lemniscate contour
+    const x =
+      230 * Math.cos(u) +
+      72 * Math.cos(2 * u - 0.35) -
+      46 * Math.cos(3 * u + 0.25) +
+      24 * Math.sin(4 * u) +
+      14 * Math.cos(5 * u - 0.6);
+    const y =
+      118 * Math.sin(u) -
+      86 * Math.sin(2 * u + 0.2) +
+      38 * Math.cos(3 * u - 0.4) -
+      22 * Math.sin(4 * u + 0.5) +
+      12 * Math.sin(6 * u);
+    samples.push({ re: x, im: y });
+  }
+
+  // 2. Exact Discrete Fourier Transform
+  const allCoeffs = [];
+  for (let k = -N / 2; k < N / 2; k++) {
+    let re = 0, im = 0;
+    for (let n = 0; n < N; n++) {
+      const phi = (TAU * k * n) / N;
+      const c = Math.cos(phi);
+      const s = Math.sin(phi);
+      re += samples[n].re * c + samples[n].im * s;
+      im += samples[n].im * c - samples[n].re * s;
+    }
+    re /= N;
+    im /= N;
+    const amp = Math.hypot(re, im);
+    const phase = Math.atan2(im, re);
+    allCoeffs.push({ freq: k, re, im, amp, phase });
+  }
+  allCoeffs.sort((a, b) => b.amp - a.amp);
+
+  // Keep top 14 harmonics (excluding DC if near zero, or keep exact 14 rotating epicycles)
+  const epicycles = allCoeffs.filter(c => c.freq !== 0).slice(0, 14);
+  const dc = allCoeffs.find(c => c.freq === 0) || { re: 0, im: 0 };
+
+  const CX = 640, CY = 368;
+
+  // Evaluate epicycle chain at parameter u in [0, TAU]
+  function evalChain(u) {
+    let x = CX + dc.re;
+    let y = CY + dc.im;
+    const joints = [{ x, y, r: 0 }];
+    for (let i = 0; i < epicycles.length; i++) {
+      const ep = epicycles[i];
+      const angle = ep.freq * u + ep.phase;
+      const nx = x + ep.amp * Math.cos(angle);
+      const ny = y + ep.amp * Math.sin(angle);
+      joints.push({ x: nx, y: ny, cx: x, cy: y, r: ep.amp, freq: ep.freq });
+      x = nx;
+      y = ny;
+    }
+    return { x, y, joints };
+  }
+
+  // Precompute dense closed curve for ghost guide and smooth partial drawing
+  const STEPS = 720;
+  const curvePts = new Array(STEPS + 1);
+  for (let i = 0; i <= STEPS; i++) {
+    const u = (i / STEPS) * TAU;
+    const res = evalChain(u);
+    curvePts[i] = { x: res.x, y: res.y };
+  }
+
+  function drawGrid() {
+    // Subtle radial architectural warmth
+    const bg = ctx.createRadialGradient(CX, CY, 60, CX, CY, 760);
+    bg.addColorStop(0, '#1D1B18');
+    bg.addColorStop(1, '#131210');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Fine Swiss drafting hairlines
+    ctx.save();
+    ctx.strokeStyle = 'rgba(238, 232, 220, 0.045)';
+    ctx.lineWidth = 1;
+    for (let x = 80; x < W; x += 80) {
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, 48);
+      ctx.lineTo(x + 0.5, H - 48);
+      ctx.stroke();
+    }
+    for (let y = 80; y < H; y += 80) {
+      ctx.beginPath();
+      ctx.moveTo(48, y + 0.5);
+      ctx.lineTo(W - 48, y + 0.5);
+      ctx.stroke();
+    }
+
+    // Main center axes
+    ctx.strokeStyle = 'rgba(238, 232, 220, 0.09)';
+    ctx.beginPath();
+    ctx.moveTo(72, CY + 0.5);
+    ctx.lineTo(W - 72, CY + 0.5);
+    ctx.moveTo(CX + 0.5, 56);
+    ctx.lineTo(CX + 0.5, H - 56);
+    ctx.stroke();
+
+    // Fine degree calibration ring around origin
+    ctx.strokeStyle = 'rgba(238, 232, 220, 0.07)';
+    ctx.beginPath();
+    ctx.arc(CX, CY, 290, 0, TAU);
+    ctx.stroke();
+    for (let deg = 0; deg < 360; deg += 15) {
+      const rad = (deg * Math.PI) / 180;
+      const len = deg % 45 === 0 ? 10 : 5;
+      ctx.beginPath();
+      ctx.moveTo(CX + Math.cos(rad) * 290, CY + Math.sin(rad) * 290);
+      ctx.lineTo(CX + Math.cos(rad) * (290 + len), CY + Math.sin(rad) * (290 + len));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = ((sec % DUR) + DUR) % DUR;
+    const progress = t / DUR; // [0, 1)
+    const uNow = progress * TAU;
+
+    drawGrid();
+
+    // 1. Delicate ghost preview of the full closed curve
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(curvePts[0].x, curvePts[0].y);
+    for (let i = 1; i <= STEPS; i++) {
+      ctx.lineTo(curvePts[i].x, curvePts[i].y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(238, 232, 220, 0.08)';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Drawn vermilion trajectory up to current progress
+    const curStep = progress * STEPS;
+    const maxIdx = Math.floor(curStep);
+    const frac = curStep - maxIdx;
+    const curState = evalChain(uNow);
+
+    if (curStep > 0.5) {
+      // Soft atmospheric under-glow
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(curvePts[0].x, curvePts[0].y);
+      for (let i = 1; i <= maxIdx; i++) {
+        ctx.lineTo(curvePts[i].x, curvePts[i].y);
+      }
+      ctx.lineTo(curState.x, curState.y);
+      ctx.strokeStyle = 'rgba(210, 75, 54, 0.24)';
+      ctx.lineWidth = 7.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Primary crisp vermilion ink stroke (#D24B36) with subtle progressive fade at start
+      ctx.beginPath();
+      ctx.moveTo(curvePts[0].x, curvePts[0].y);
+      for (let i = 1; i <= maxIdx; i++) {
+        ctx.lineTo(curvePts[i].x, curvePts[i].y);
+      }
+      ctx.lineTo(curState.x, curState.y);
+      ctx.strokeStyle = '#D24B36';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Bright leading-edge filament (last 40 steps)
+      const tailStart = Math.max(0, maxIdx - 42);
+      ctx.beginPath();
+      ctx.moveTo(curvePts[tailStart].x, curvePts[tailStart].y);
+      for (let i = tailStart + 1; i <= maxIdx; i++) {
+        ctx.lineTo(curvePts[i].x, curvePts[i].y);
+      }
+      ctx.lineTo(curState.x, curState.y);
+      ctx.strokeStyle = 'rgba(248, 174, 148, 0.85)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Draw 14 nested epicycle rings + crisp white vector radii
+    const joints = curState.joints;
+    ctx.save();
+    for (let i = 1; i < joints.length; i++) {
+      const j = joints[i];
+      const weight = 1 - (i - 1) / (joints.length - 1);
+
+      // Epicycle circle
+      ctx.beginPath();
+      ctx.arc(j.cx, j.cy, j.r, 0, TAU);
+      ctx.strokeStyle = `rgba(240, 234, 222, ${0.11 + weight * 0.22})`;
+      ctx.lineWidth = i <= 3 ? 1.15 : 0.85;
+      ctx.stroke();
+
+      // Radius vector arm
+      ctx.beginPath();
+      ctx.moveTo(j.cx, j.cy);
+      ctx.lineTo(j.x, j.y);
+      ctx.strokeStyle = `rgba(255, 252, 245, ${0.42 + weight * 0.48})`;
+      ctx.lineWidth = i <= 2 ? 1.45 : 1.0;
+      ctx.stroke();
+
+      // Subtle pivot joint dot
+      ctx.beginPath();
+      ctx.arc(j.cx, j.cy, i === 1 ? 3.2 : 1.9, 0, TAU);
+      ctx.fillStyle = i === 1 ? '#F2ECE0' : 'rgba(242, 236, 224, 0.65)';
+      ctx.fill();
+    }
+
+    // Final drawing nib
+    ctx.beginPath();
+    ctx.arc(curState.x, curState.y, 7.5, 0, TAU);
+    ctx.fillStyle = 'rgba(210, 75, 54, 0.35)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(curState.x, curState.y, 3.6, 0, TAU);
+    ctx.fillStyle = '#FFF6ED';
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#D24B36';
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Restrained left-side harmonic spectrum bars (monograph style, no card border)
+    ctx.save();
+    const specX = 64, specY = 476;
+    ctx.fillStyle = 'rgba(236, 230, 218, 0.48)';
+    ctx.font = '500 10px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('HARMONIC AMPLITUDES  |c_k|', specX, specY - 14);
+    const maxAmp = epicycles[0].amp;
+    for (let i = 0; i < epicycles.length; i++) {
+      const ep = epicycles[i];
+      const by = specY + i * 12;
+      const bw = Math.max(3, (ep.amp / maxAmp) * 108);
+      ctx.fillStyle = 'rgba(236, 230, 218, 0.14)';
+      ctx.fillRect(specX + 34, by, 108, 3);
+      ctx.fillStyle = i < 3 ? '#D24B36' : 'rgba(242, 236, 224, 0.68)';
+      ctx.fillRect(specX + 34, by, bw, 3);
+      ctx.fillStyle = 'rgba(236, 230, 218, 0.45)';
+      const kStr = (ep.freq > 0 ? '+' : '') + ep.freq;
+      ctx.fillText(kStr.padStart(3, ' '), specX, by + 5);
+    }
+    ctx.restore();
+
+    // 5. Minimal architectural monograph headers
+    ctx.save();
+    ctx.fillStyle = '#F0EAE0';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+    ctx.fillText('傅里叶本轮嵌套绘图', 64, 72);
+    ctx.fillStyle = 'rgba(236, 230, 218, 0.48)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('FOURIER EPICYCLES  ·  K = 14 HARMONICS', 64, 93);
+
+    // Bottom-right telemetry
+    const degVal = ((progress * 360) % 360).toFixed(1).padStart(5, '0');
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(236, 230, 218, 0.56)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText(`θ = ${degVal}°   ·   t = ${t.toFixed(2)}s / 5.00s`, W - 64, H - 48);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+  window.__ready = true;
+
+  if (!location.search.includes('export=1')) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DUR;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "包豪斯严格模数网格红圆黑条无字展览版式",
+      "alt": "F02 包豪斯几何版式（W0968）原创示范作品：包豪斯严格模数网格红圆黑条无字展览版式。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "博物馆级包豪斯（Bauhaus）平面网格版式示范构成，严格零文字：温润象牙白哑光重磅海报纸面上，以绝对理性的正交模数网格精密排布——一枚炽热朱红大实心圆盘作为视觉主锚、两根厚重纯黑 L 型结构粗条、一块柠檬黄直角三角、一组等距细黑水平信息分割线（模拟版面文字栏占位韵律而不写字）与克制的钴蓝小矩形。纯粹展示版面主次层级、对齐轴线与负空间张力。画幅 2:3 满出血无边框。\nAuthentic museum-grade Bauhaus modernist graphic layout poster composition with STRICTLY ZERO TEXT, vertical 2:3 full-bleed. Crisp matte off-white heavy archival paper organized on a disciplined orthogonal modular grid: one dominant flat vermilion-red solid circle, bold jet-black structural L-bars dividing asymmetric zones, a crisp cadmium-yellow right triangle, a small cobalt-blue square accent, and rhythmic parallel thin black horizontal hairline bars abstractly implying editorial hierarchy lines without any characters. Authentic subtle flat letterpress ink grain. Strictly NO letters, NO words, NO numbers, NO watermark, NO outer frame mockup.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F02-001/W0968",
+      "taskId": "F02-001",
+      "file": "example-gemini-cff1ecf7.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "cff1ecf7fa7f06d1fb029b44b0d4cf84f080bb89004c86f74718eb59de809be9",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "严谨正交模数网格、三原色视觉锚点与抽象栏位节奏，零文字防乱码，纯正功能版式示范。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "弹钢琴的人",
       "alt": "米白纯色底上，用几何平涂色块拼出侧面坐姿弹琴者与钢琴：左侧蓝色实心圆为头、红色长方形为躯干、黄色三角形交叠红色躯干伸向右侧充当手臂，黑色折角色块与方凳组成坐姿下肢；右侧是大块黑色方形钢琴主体，左沿嵌入黑白细长条琴键，整体居中约占画面宽度七成。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

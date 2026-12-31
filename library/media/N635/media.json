@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "手撕靛蓝群青象牙棉纸毛绒纤维白边层叠雪山海浪画",
+      "alt": "撕纸艺术（W0291）原创示范作品：手撕靛蓝群青象牙棉纸毛绒纤维白边层叠雪山海浪画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极简纯粹实物摄影「撕纸艺术（Torn-Edge Paper Art）」：**绝对不使用剪刀！**完全靠艺术家双手撕裂出的**蓬松洁白毛绒纤维撕裂边缘**，将深靛蓝、群青、灰蓝与纯净象牙白等五六种厚实手工棉纸层层错落叠拼成磅礴大气的层叠远山、翻涌海浪与洁白雪峰；自然柔和侧光细致勾勒每道撕裂白边的立体绒毛与微影，高级空灵零文字。画幅 3:4 满出血。\nFine-art minimalist photograph of authentic Hand-Torn Paper landscape artwork, vertical 3:4 full-bleed. Strictly ZERO scissor cuts anywhere — every sweeping ridge of distant alpine peaks and rolling ocean waves is crafted solely by tearing heavy colored cotton rag papers in deep indigo, muted cerulean, slate gray, and crisp ivory by hand, celebrating gorgeous fuzzy jagged exposed white fibrous paper edges. Layered depth gently revealed by soft directional natural gallery lighting casting delicate organic edge shadows. Serene poetic tactile minimalism, strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-209/W0291",
+      "taskId": "F01-209",
+      "file": "example-gemini-7a1409cb.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "7a1409cb750dae5216aeb20c0ef3131d6ce4c4d8e97889d7b7e9cac3b2bbe361",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "手撕棉纸白纤维毛边极其真实，层叠雪山海浪柔和侧光阴影克制高级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯徒手撕扯染色和纸与构皮纤维纸拼贴而成的撕纸画。背景青蓝与墨绿群山边缘呈自然毛绒锯齿并露出细白纸芯纤维，半透白色薄纸纤维层层搭接营造出如水彩晕染般的山岚雾气；中右侧为撕纸拼成的木屋小车站，左侧木长椅卧着橘白猫，戴帽系蓝围巾的旅人右手提旧箱子站在站台边，弯折铁轨伸向右侧远方。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fb56c57af4c852d72f2595e548775bfa86d8a8d78446673ca4943e72c1643069",
-      "at": "2026-12-27T18:55:40"
+      "at": "2026-12-27T18:55:40",
+      "superseded": true,
+      "supersededBy": "F01-209",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

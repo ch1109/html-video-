@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "生宣写意水墨润叶与朱砂点厾金黄枇杷清供",
+      "alt": "写意画（W0119）原创示范作品：生宣写意水墨润叶与朱砂点厾金黄枇杷清供。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "潇洒逸气的中国传统「写意画（Xieyi Freehand Ink Painting）」生宣立轴：饱含水分与笔锋提按变化的浓淡墨叶几笔潇洒挥就，在生宣上自然晕开鲜活毛边；枝头点厾出数枚圆润可爱的藤黄暖橙枇杷果与焦墨小点果蒂，**意到笔不到、笔墨情趣与大片素净留白相映成趣，零题跋零假印章**。画幅 3:4 满出血无边框。\nAuthentic spirited Chinese Xieyi freehand ink-and-color painting on absorbent raw ivory Xuan paper, vertical 3:4 full-bleed. Expressive hanging branch of golden-amber loquat fruits dabbed spontaneously with vibrant translucent gamboge and ochre dots nestled amidst energetic sweeping charcoal-and-slate wet ink leaves feathering naturally into soft paper fibers. Captures spontaneous calligraphic brushwork energy, graceful negative white space, and poetic minimalism. Strictly ZERO calligraphy characters, ZERO red seal stamps, no outer mounting border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-129/W0119",
+      "taskId": "F01-129",
+      "file": "example-gemini-2161eb40.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "2161eb40412f9ae98a236e2210ef0c6cd54aedb615a52b44c7750a32ef32b25c",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "生宣湿润毛边与点厾朱黄枇杷，潇洒生动零假字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以简练奔放的中国写意水墨画法在生宣上勾点山脚小车站：远山与草木以湿墨浓淡自然晕染、点缀淡淡赭色，屋棚木柱与铁轨用快速劲健的书法化粗细飞白墨线一气呵成，全幅保留大面积纯净宣纸留白；右侧简朴木棚下长椅上坐着一只黑白猫，背身站立的旅人右手握着一只深色立式拉杆箱面向远山，全图无题字落款或印章。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "68fc371552d3a5056b06adc8ef4470e8d7a651a2e673d634d799d7a0c0e5a54a",
-      "at": "2026-12-27T15:02:02"
+      "at": "2026-12-27T15:02:02",
+      "superseded": true,
+      "supersededBy": "F01-129",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "id": "N1394",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 清水混凝土美术馆长廊 → 京都秋日红枫古寺木走廊（柱体追踪遮罩扫屏无缝剪接）",
+      "alt": "前景深灰混凝土承重柱自左向右物理横扫全屏并携微弱青色示踪边缘线，柱后沿无缝揭露出秋意盎然的红枫木回廊。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Roto-Tracked Invisible Cut (追踪遮罩无缝剪接): 清水混凝土美术馆长廊 → 京都秋日红枫古寺木走廊（柱体追踪遮罩扫屏无缝剪接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1815/N1394/video",
+      "file": "video-cfa40773.mp4",
+      "poster": "video-cfa40773.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "cfa40773f87fc772586abbe6423ac6be77408550aa9e007428b6b1ea4a40715a",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 追踪遮罩无缝剪接",
+      "alt": "追踪遮罩无缝剪接前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Roto-Tracked Invisible Cut (追踪遮罩无缝剪接): 清水混凝土美术馆长廊 → 京都秋日红枫古寺木走廊（柱体追踪遮罩扫屏无缝剪接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1815/N1394/a",
+      "file": "a-1eb67ff1.mp4",
+      "poster": "a-1eb67ff1.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "1eb67ff1f96cc19b9902ac7adce6e568ea26bb5e14064395589c7c86aad2b334",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 追踪遮罩无缝剪接",
+      "alt": "追踪遮罩无缝剪接后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Roto-Tracked Invisible Cut (追踪遮罩无缝剪接): 清水混凝土美术馆长廊 → 京都秋日红枫古寺木走廊（柱体追踪遮罩扫屏无缝剪接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1815/N1394/b",
+      "file": "b-566b2c08.mp4",
+      "poster": "b-566b2c08.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "566b2c0825ebf5f05b620b21f2fe2cdb39b06de746d53d1da07e607b167553e1",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

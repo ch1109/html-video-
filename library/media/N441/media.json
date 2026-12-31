@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微黄韩纸上造型稚拙幽默夸张虎鹊松枝五方色平面铺涂韩国民画",
+      "alt": "韩国民画（W0438）原创示范作品：微黄韩纸上造型稚拙幽默夸张虎鹊松枝五方色平面铺涂韩国民画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "朝鲜王朝纯正民俗「韩国民画（Minhwa）」虎鹊图（Hojakdo）：微黄粗纤维韩纸底上，彻底忽略单点透视与写实光影，以**高饱和青、赤、黄、白、黑五方色**平面铺涂——一只圆滚滚、眼神歪斜笑容憨拙滑稽的橘黄黑斑民俗老虎蹲在苍劲简括的青绿古松下，仰头瞪着枝头停驻的一只黑白小喜鹊，童趣稚拙充满幽默生机。画幅 3:4 满出血，零文字印章。\nAuthentic traditional Korean folk painting (Minhwa) on warm textured hanji mulberry paper, 3:4 vertical full-bleed. Classic playful Hojakdo composition completely ignoring Western perspective and shading: a wonderfully quirky plump smiling ochre-and-black striped folk tiger with oversized goofy expressive eyes sitting clumsily beneath simplified curling pine branches looking up at one crisp black-and-white magpie. Flat mineral five-direction obangsaek colors (indigo, vermilion, saffron yellow, white, carbon black), authentic folk charm, strictly ZERO text or red seals.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-304/W0438",
+      "taskId": "F01-304",
+      "file": "example-gemini-0e72dc87.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "0e72dc870be93db0c8d1e3e104cb962255f5ae58182141a20ce212a5e3001d1b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "韩纸五方色憨拙幽默虎鹊图，传统民俗神态活灵活现。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以朝鲜半岛传统韩纸民画（虎鹊图意趣）风格描绘山脚丹青亭台小车站：忽略写实透视与光影，采用青、赤、黄、白、黑五方色配粉绿在粗纹米黄韩纸素底上平涂；亭内木长椅上卧着一只民画风格圆瞪大眼、张嘴憨笑的虎斑猫，身旁立着身穿明黄短袄深蓝裤的传统旅人左手提棕色旧箱子，旁有空白木牌；右侧苍劲松枝上栖着一只肥圆喜鹊，下方堆叠蓝红黄绿夸张奇石，远景为简化祥云青峰。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "96fb1747a2bab5c4a31d6c527aa363960f3b82f538f1763deb19dee2ad17264d",
-      "at": "2026-12-27T15:02:03"
+      "at": "2026-12-27T15:02:03",
+      "superseded": true,
+      "supersededBy": "F01-304",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

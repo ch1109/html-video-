@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "流线复古电动摩托纸本马克笔彩铅工业设计草图",
+      "alt": "工业设计手稿（W0083）原创示范作品：流线复古电动摩托纸本马克笔彩铅工业设计草图。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级汽车/工业设计工作室「手绘草图（Industrial Design Sketch）」：宽幅淡冷灰设计草图纸上，一台 sleek 复古流线型银蓝配琥珀座垫的概念电动摩托动态四分之三透视主草图，伴随大胆利落的透视辅助弧线、高光圆珠笔/白高光笔锋利反光点缀与快节奏冷灰/钴蓝马克笔扫色体积表现，严禁任何可读英文标注文字。画幅 16:9 满出血无边框。\nDynamic authentic industrial-design rendering sketch on wide pale cool-gray marker paper, horizontal 16:9 full-bleed. Hero three-quarter perspective concept sketch of a sleek retro-futuristic streamlined electric motorcycle painted in crisp silver-cobalt body panels with a warm saddle-tan seat. Expressive dark ballpoint construction arcs, sweeping confident ellipse guides for wheels, brisk directional cool-gray and cyan alcohol-marker shading bands, and razor-sharp white gel-pen rim highlights popping across glossy fenders. Strictly ZERO text labels, ZERO callout words, ZERO brand logos, no markers visible, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-100/W0083",
+      "taskId": "F01-100",
+      "file": "example-gemini-295359da.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "295359daeb22d58f18f89ff35a4db6a54175a90a2955444b4dcb2fa92d2ecb65",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "椭圆辅助线、马克笔扫色与白高光笔点睛，纯正汽车工业草图感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暖白色方格工程纸上的靛蓝色铅笔手绘工程草图，用重描轮廓线与规整影线清晰呈现山脚木结构车站的梁架、屋檐、排水管、石基、长椅与道岔铁轨等部件结构关系，长椅上卧着一只猫，站台旁一人提着旧箱子，远山以轻线勾勒，全图无任何标注文字。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5e312da3be5a07af9271fe63a9d45fd7cbb0778012eb15f57e83ae192852cbf0",
-      "at": "2026-12-24T22:54:57"
+      "at": "2026-12-24T22:54:57",
+      "superseded": true,
+      "supersededBy": "F01-100",
+      "supersededAt": "2026-12-29T10:09:48"
     },
     {
       "role": "example",

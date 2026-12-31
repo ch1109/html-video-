@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "黑曜石古镜大厅深绯红长袍枯萎玫瑰与银枝烛台横幅哥特幻想",
+      "alt": "哥特幻想（W0508）原创示范作品：黑曜石古镜大厅深绯红长袍枯萎玫瑰与银枝烛台横幅哥特幻想。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "室内华美戏剧感「哥特幻想（Gothic Fantasy）」（无痛置换 S098 旧小车站，保留原有副图；彻底区隔于 `N462` 教堂外景）：高耸幽暗的石砌古堡拱廊大厅内部，一排排古老细长银质分支烛台垂下晶莹蜡泪映亮深绯红暗纹丝绒垂帘与黑曜石地板，长桌一端静静插着一束微垂的暗红深酒色古董玫瑰与一顶精雕银皇冠，月光从高挑尖拱窗斜斜切入。画幅 16:9 满出血，零文字。\nOpulent theatrical Gothic Fantasy interior painting (distinct horizontal banquet hall from N462 exterior), 16:9 horizontal full-bleed. Inside a shadowed vaulted stone castle hall draped with heavy floor-to-ceiling crimson velvet tapestries; tall tarnished silver candelabras dripping pale wax gleam along a dark obsidian table holding a silver goblet and wilting deep-burgundy antique roses beneath one stark diagonal beam of pale blue moonlight cutting through a high lancet window. Rich poetic decadence, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-354/W0508",
+      "taskId": "F01-354",
+      "file": "example-gemini-a9b84d30.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "a9b84d30f3c2ca6bda0b48266690e570f6b98abcb2513a5923a0c7e950e38b0b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "深绯红丝绒古堡大厅银烛台与王冠，室内哥特华丽质感满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "黑与暗红色主导的哥特式石砌车站立于雾中山脚，连续的尖拱廊柱、高耸尖塔和细长竖线构成建筑轮廓，暗红色枯藤从画面左右边缘与拱门攀爬侵入。全图以烛台与地上簇拥的暖黄蜡烛为唯一亮处，长椅上坐着一只猫，穿黑大衣的人提着旧箱子站在铁轨边。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "44ae3749461fd405445f2d0cceabc288c622df43b8e9fc1515696f25c8a9fc23",
-      "at": "2026-12-24T22:54:53"
+      "at": "2026-12-24T22:54:53",
+      "superseded": true,
+      "supersededBy": "F01-354",
+      "supersededAt": "2026-12-29T14:49:19"
     },
     {
       "role": "example",

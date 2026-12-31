@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>弹幕避让与安全区字幕轨 · Danmaku-Safe Subtitle Track</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0b0a09;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.58);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeInOutCubic(t) {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOutQuint(t) { return 1 - Math.pow(1 - clamp01(t), 5); }
+
+  function roundRectPath(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // Restrained, natural Chinese danmaku strictly confined to upper 38% (y = 32..244)
+  const DANMAKU = [
+    { text: '构图真稳', lane: 0, startX: 1120, speed: 145, alpha: 0.52 },
+    { text: '光比控制太舒服', lane: 1, startX: 1440, speed: 165, alpha: 0.58 },
+    { text: '这段转场绝了', lane: 2, startX: 980, speed: 135, alpha: 0.46 },
+    { text: '墙面纹理保留得很高级', lane: 0, startX: 1680, speed: 155, alpha: 0.50 },
+    { text: '压低三度主光很有胶片味', lane: 3, startX: 1290, speed: 150, alpha: 0.54 },
+    { text: '暗部层次真干净', lane: 1, startX: 840, speed: 130, alpha: 0.44 },
+    { text: '色温克制耐看', lane: 4, startX: 1520, speed: 160, alpha: 0.48 },
+    { text: '构图与景深都在线', lane: 2, startX: 1760, speed: 148, alpha: 0.52 }
+  ];
+
+  function drawDocumentaryScene(t) {
+    // Rich warm-shadow documentary cinematographer studio backdrop
+    const wall = ctx.createLinearGradient(0, 0, W, H);
+    wall.addColorStop(0, '#1B1917');
+    wall.addColorStop(0.45, '#2A2520');
+    wall.addColorStop(1, '#141210');
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle textured plaster wall relief bands (matching subtitle topic: 保留墙面纹理)
+    ctx.save();
+    for (let i = 0; i < 28; i++) {
+      const y = (i * 29) % H;
+      const alpha = 0.014 + (i % 4) * 0.006;
+      ctx.fillStyle = `rgba(232, 214, 188, ${alpha.toFixed(3)})`;
+      ctx.fillRect(0, y, W, 14);
+    }
+    ctx.restore();
+
+    // Soft tungsten key-light beam from upper-left (subtle breathing drift)
+    const drift = Math.sin((t / DURATION) * Math.PI * 2) * 18;
+    const key = ctx.createRadialGradient(340 + drift, 260, 20, 420 + drift, 340, 560);
+    key.addColorStop(0, 'rgba(238, 198, 142, 0.22)');
+    key.addColorStop(0.55, 'rgba(212, 168, 114, 0.08)');
+    key.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = key;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle architectural window mullion shadow on wall
+    ctx.save();
+    ctx.fillStyle = 'rgba(12, 10, 9, 0.24)';
+    ctx.beginPath();
+    ctx.moveTo(760 + drift * 0.4, 0);
+    ctx.lineTo(820 + drift * 0.4, 0);
+    ctx.lineTo(680 + drift * 0.4, H);
+    ctx.lineTo(620 + drift * 0.4, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Painterly silhouette of cinematographer interview subject on right-third (rule of thirds)
+    const sx = 860;
+    const sy = 435 + Math.sin(t * 1.6) * 2.0;
+
+    // Warm rim light behind subject
+    const rim = ctx.createRadialGradient(sx - 55, sy - 60, 12, sx - 25, sy - 20, 210);
+    rim.addColorStop(0, 'rgba(238, 194, 134, 0.19)');
+    rim.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = rim;
+    ctx.fillRect(sx - 260, sy - 260, 520, 520);
+
+    // Subject shoulders
+    const shGrad = ctx.createLinearGradient(sx - 150, sy + 50, sx + 160, sy + 280);
+    shGrad.addColorStop(0, '#2C2723');
+    shGrad.addColorStop(0.6, '#1B1816');
+    shGrad.addColorStop(1, '#100E0D');
+    ctx.fillStyle = shGrad;
+    ctx.beginPath();
+    ctx.moveTo(sx - 165, H);
+    ctx.bezierCurveTo(sx - 155, sy + 92, sx - 82, sy + 46, sx, sy + 42);
+    ctx.bezierCurveTo(sx + 82, sy + 46, sx + 150, sy + 92, sx + 165, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subject head
+    const headGrad = ctx.createRadialGradient(sx - 26, sy - 46, 8, sx, sy - 28, 76);
+    headGrad.addColorStop(0, '#413830');
+    headGrad.addColorStop(0.6, '#231E1B');
+    headGrad.addColorStop(1, '#13110F');
+    ctx.fillStyle = headGrad;
+    ctx.beginPath();
+    ctx.ellipse(sx, sy - 28, 56, 68, -0.04, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Soft tungsten rim highlight on left profile
+    ctx.strokeStyle = 'rgba(244, 212, 166, 0.24)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(sx, sy - 28, 60, Math.PI * 0.72, Math.PI * 1.32);
+    ctx.stroke();
+
+    // Bottom subtle documentary vignette scrim for subtitle & lower-third clarity
+    const scrim = ctx.createLinearGradient(0, H - 230, 0, H);
+    scrim.addColorStop(0, 'rgba(10, 9, 8, 0)');
+    scrim.addColorStop(1, 'rgba(10, 9, 8, 0.76)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, H - 230, W, 230);
+  }
+
+  function drawDanmakuBand(t) {
+    // Upper 38% boundary = 720 * 0.38 = 273.6px
+    const bandBottom = Math.round(H * 0.38);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, bandBottom);
+    ctx.clip();
+
+    // Very subtle top-right indicator of danmaku zone boundary (editorial restraint)
+    ctx.setLineDash([4, 6]);
+    ctx.strokeStyle = 'rgba(245, 240, 232, 0.09)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(48, bandBottom - 1);
+    ctx.lineTo(W - 48, bandBottom - 1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(245, 240, 232, 0.26)';
+    ctx.font = `500 10.5px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('DANMAKU ZONE · TOP 38%', W - 48, bandBottom - 6);
+
+    // Draw drifting comments deterministically
+    const laneYs = [46, 90, 134, 178, 222];
+    ctx.font = `400 19px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    for (let i = 0; i < DANMAKU.length; i++) {
+      const d = DANMAKU[i];
+      const x = d.startX - d.speed * t;
+      const y = laneYs[d.lane];
+      // Soft edge fade near left/right screen borders
+      const fadeL = clamp01((x + 180) / 140);
+      const fadeR = clamp01((W - x + 40) / 120);
+      const a = d.alpha * fadeL * fadeR;
+      if (a <= 0.01) continue;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 1;
+      ctx.fillStyle = `rgba(247, 243, 236, ${a.toFixed(3)})`;
+      ctx.fillText(d.text, x, y);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawLowerThirdAndSubtitle(t) {
+    // 0 - 2.4s: Normal bottom subtitle
+    // 2.4 - 5.0s: Lower-third ("李维 · 摄影指导") rises smoothly,
+    //             and main subtitle glides upward to clear safe spacing above lower-third (zero overlap!)
+    const lift = easeInOutCubic((t - 2.35) / 0.48);
+
+    // 1. Main Subtitle Track
+    // Rests at y = 648 normally, smoothly elevates to y = 524 when lower-third rises (clear of lower-third top y=582 AND danmaku bottom y=274)
+    const subY = lerp(648, 524, lift);
+    const subText = '我们把主光压低了三度，保留墙面纹理';
+
+    ctx.save();
+    ctx.font = `600 25px ${FONT_SANS}`;
+    const textW = ctx.measureText(subText).width;
+    const pillPadX = 24;
+    const pillW = textW + pillPadX * 2;
+    const pillH = 48;
+    const pillX = Math.round((W - pillW) * 0.5);
+    const pillY = Math.round(subY - pillH * 0.5);
+
+    // Subtle high-legibility broadcast scrim behind subtitle
+    roundRectPath(pillX, pillY, pillW, pillH, 4);
+    ctx.fillStyle = 'rgba(14, 13, 12, 0.62)';
+    ctx.fill();
+    ctx.strokeStyle = `rgba(242, 236, 224, ${(0.08 + 0.08 * lift).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = '#F7F4EE';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = 1;
+    ctx.fillText(subText, W * 0.5, subY + 1);
+    ctx.restore();
+
+    // 2. Lower-Third Name Bar ("李维 · 摄影指导") rising at 2.4s
+    if (lift > 0.002) {
+      const ltX = 64;
+      const ltBaseY = 594;
+      const ltY = lerp(ltBaseY + 34, ltBaseY, lift);
+      const ltW = 292;
+      const ltH = 74;
+
+      ctx.save();
+      ctx.globalAlpha = clamp01(lift * 1.15);
+
+      // Clip mask for crisp broadcast reveal
+      ctx.beginPath();
+      ctx.rect(ltX - 4, ltBaseY - 4, ltW + 16, ltH + 12);
+      ctx.clip();
+
+      // Frosted editorial dark plate
+      roundRectPath(ltX, ltY, ltW, ltH, 4);
+      ctx.fillStyle = 'rgba(18, 17, 16, 0.84)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(242, 236, 224, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Crisp warm-vermilion/gold vertical broadcast bar
+      ctx.fillStyle = '#D98C3B';
+      ctx.fillRect(ltX, ltY + 12, 3.5, ltH - 24);
+
+      // Name & role
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#F7F4EE';
+      ctx.font = `600 21px ${FONT_SANS}`;
+      ctx.fillText('李维', ltX + 22, ltY + 26);
+
+      ctx.fillStyle = 'rgba(217, 140, 59, 0.92)';
+      ctx.font = `500 14px ${FONT_SANS}`;
+      ctx.fillText('·  摄影指导', ltX + 74, ltY + 27);
+
+      ctx.fillStyle = 'rgba(242, 236, 224, 0.48)';
+      ctx.font = `500 11px ${FONT_MONO}`;
+      ctx.fillText('DIRECTOR OF PHOTOGRAPHY', ltX + 22, ltY + 52);
+
+      ctx.restore();
+    }
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    ctx.clearRect(0, 0, W, H);
+    drawDocumentaryScene(t);
+    drawDanmakuBand(t);
+    drawLowerThirdAndSubtitle(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

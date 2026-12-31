@@ -1,0 +1,43 @@
+{
+  "id": "N1503",
+  "items": [
+    {
+      "role": "video",
+      "subject": "横向长卷编年叙事片",
+      "alt": "连贯无缝水平画卷随视差缓移推进，并在年代节点平稳微推细读",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Horizontal Scroll Chronicle (横向长卷编年叙事片): 1280x720 30fps 8.0s demonstrating 4-act timeline (长卷左端起幅, 中景视差横移, 关键节点缓推, 右端收束全览).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2082/N1503/video",
+      "file": "video-36edd685.mp4",
+      "poster": "video-36edd685.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "36edd685971b7dfc83dd4f287d50f674304a5fc144e79b7a67557a8a2a6b3d1e",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "横向长卷编年叙事片 · ACT I 主幕帧",
+      "alt": "连贯无缝水平画卷随视差缓移推进，并在年代节点平稳微推细读",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Horizontal Scroll Chronicle (横向长卷编年叙事片): 1280x720 30fps 8.0s demonstrating 4-act timeline (长卷左端起幅, 中景视差横移, 关键节点缓推, 右端收束全览).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2082/N1503/cover",
+      "file": "example-2d7b0426.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "2d7b042634dbee55675c9919d962b338349316baa228802cfa1af9d355097954",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

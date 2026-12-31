@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "纯黑白针尖墨点疏密塑形博物猫头鹰羽毛点描",
+      "alt": "点描（W0080）原创示范作品：纯黑白针尖墨点疏密塑形博物猫头鹰羽毛点描。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精致自然博物志「点描（Stippling）」纯黑墨点画：纯净白卡纸上，一只目光深邃静立的仓鸮（Barn Owl）侧面肖像，**画面 100% 仅由数以万计大小一致、疏密分布极度精确的纯黑针尖墨点构成**，绝对不含任何一根连续线条，蓬松羽毛质感、深邃眼窝与柔和立体起伏全凭墨点密度呈现。画幅 3:4 满出血无边框。\nMasterful scientific natural-history ink stippling (point-dot) illustration on smooth bright white card paper, vertical 3:4 full-bleed. Close portrait of a perched barn owl rendered 100% exclusively from tens of thousands of tiny crisp individual round jet-black ink dots spaced tightly in dark shadows and sparsely across luminous sunlit facial discs and plumage. Strictly ZERO continuous lines, ZERO outlines, ZERO hatching strokes, ZERO gray wash — pure dot-density mastery. Strictly no text, no pens visible, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-097/W0080",
+      "taskId": "F01-097",
+      "file": "example-gemini-74971080.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "7497108061a5c1739ce327473d8da7d255e007521455c5c31b316d3879a07ef1",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "数万针尖纯黑墨点疏密塑出仓鸮羽毛体积感，零连续线条零灰涂。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "白纸纯黑单色点描画作。全图完全由无数彼此独立的细小黑点堆叠出明暗过渡：远山、松林、木构候车亭阴影与铁轨枕木处点距极密近黑，天空与站台受光面点距逐渐拉大并留白。左侧木长椅上蜷卧着一只猫，中部站台上戴帽穿外套的旅人右手提着旧皮箱望向笔直延伸的直铁轨，过渡颗粒均匀柔和，无排线与文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "84495b80b32eaee90f238bd9ca58878d3752696656487beafc4c8813a51a6d25",
-      "at": "2026-12-27T18:55:08"
+      "at": "2026-12-27T18:55:08",
+      "superseded": true,
+      "supersededBy": "F01-097",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "主体保留排线背景水溶晕开翡翠翠鸟与紫鸢尾",
+      "alt": "水溶性彩铅（W0108）原创示范作品：主体保留排线背景水溶晕开翡翠翠鸟与紫鸢尾。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具辨识度的「水溶性彩铅（Watercolor Pencil）」作品：重磅水彩纸上，一只停驻在紫蓝鸢尾花茎上的鲜艳翡翠蓝橘胸翠鸟；**精妙展现干湿双态对照——翠鸟羽毛与近处花瓣刻意保留清晰锐利的彩色铅笔干笔线条排线，而远端叶片与背景天空则用清水画笔局部溶开化为轻盈朦胧的透明水彩薄雾**。画幅 3:2 满出血无边框。\nAuthentic watercolor-pencil (water-soluble colored pencil) illustration clearly revealing its dual dry-and-wet nature on heavy textured cotton paper, horizontal 3:2 full-bleed. A vivid turquoise-and-amber kingfisher perched gracefully upon a violet iris stem. Deliberate contrast: the bird's crisp plumage and foreground petals retain distinct fine dry colored-pencil stroke texture, while outer leaf shadows and surrounding sky wash softly dissolve with clear water strokes into luminous airy transparent watercolor mist. Strictly no pencils or brushes visible, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-118/W0108",
+      "taskId": "F01-118",
+      "file": "example-gemini-a7bbc95c.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "a7bbc95c0c9bc5b2dd3adf189e028c2a9449f4d5011649a8bc23c7a43da342be",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "主体干笔排线清晰锐利、背景水溶晕成轻雾，干湿双态绝佳示范。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "粗纹水彩纸水溶性彩铅画。清晰呈现干湿双媒介过渡：木构候车亭、长椅、橘纹猫、背着背包右手提棕色旧皮箱的旅人以及铁轨枕木保留干爽细腻的彩铅排线与蜡质颗粒；天空、远处薄雾山峦与外围树丛则经清水刷晕化成通透柔和的水彩淡染，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "dbd63f9e6aa8d6b19fbb76064f5ca3e6344e70d393c185e4c784cbc02e878359",
-      "at": "2026-12-27T18:55:14"
+      "at": "2026-12-27T18:55:14",
+      "superseded": true,
+      "supersededBy": "F01-118",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

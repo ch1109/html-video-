@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "黑白经典网点纸Screentone漫画戴飞行风镜柴犬驾驶双翼机",
+      "alt": "半调网点漫画（W0236）原创示范作品：黑白经典网点纸Screentone漫画戴飞行风镜柴犬驾驶双翼机。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典日本/欧美手工剪贴「半调网点漫画（Screentone Halftone Manga Panel）」：干净亮白漫画原稿纸上，**完全依靠疏密大小精准排布的纯黑圆点网点纸（Screentone Dots）与平行斜线贴膜塑造出极其清爽立体、极具印刷复古感的灰阶层次**，绝无平滑涂抹灰调！刻画一只神气专注、戴复古黄铜皮革飞行风镜的柴犬驾驶敞篷双翼机掠过漫画云团的近景特写，零拟声词文字。画幅 1:1 满出血。\nClassic authentic black-and-white manga Screentone halftone art panel on crisp smooth Bristol paper, square 1:1 full-bleed. Charismatic close-up of a determined Shiba Inu dog wearing vintage aviator leather cap and round goggles piloting an open-cockpit biplane above billowing stylized clouds. Strictly crisp jet-black ink linework shaded EXCLUSIVELY using authentic distinct geometric black dot-screen halftone patterns and parallel diagonal screen-tone overlays of varying densities — ZERO smooth digital airbrush gray gradients. Clean crisp printmaking clarity, strictly NO katakana sound effects, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-175/W0236",
+      "taskId": "F01-175",
+      "file": "example-gemini-ecea4b8c.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "ecea4b8ce0c25145880b031a0010a771477b6ac6b42f85e5fd082048087a02cf",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "全靠硬边黑白网点贴膜塑出灰阶层次，清脆复古零拟声词。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版泛黄旧新闻纸底 2×2 四格半调网点彩色漫画，全图零文字零气泡，天空、山坡、墙面与人物阴影均由整齐等距的四色 Ben-Day 印刷小圆点阵铺成，辅以粗细鲜明的黑墨线轮廓：四格严格保持穿墨绿外套、黄围巾、右手提 1 只旧棕皮箱的青年旅人与长椅橘猫跨格一致——左上走近红顶车站，右上站于棚下月台，左下与长椅橘猫同向远望，右下冒白烟的黑蒸汽火车驶入山谷月台。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9935261065c374d65657b62c3cd63a2bd936f60861dae3ef5f93ca9e087f6ae3",
-      "at": "2026-12-27T18:55:28"
+      "at": "2026-12-27T18:55:28",
+      "superseded": true,
+      "supersededBy": "F01-175",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

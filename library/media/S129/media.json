@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "晴空白云间大小层次棱面悬空岩石底哑光草皮古树瀑布漂浮空岛",
+      "alt": "漂浮空岛（UNLINKED）原创示范作品：晴空白云间大小层次棱面悬空岩石底哑光草皮古树瀑布漂浮空岛。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」，完整保留 `S129` 原有 2 张有效副图！宫崎骏《天空之城》级清朗明快「漂浮空岛（Floating Sky Island）」：澄澈高远的蔚蓝晴空与洁白蓬松积云之间，一座主岛与三四块高低错落的小碎岛静静悬浮——**岛底粗糙嶙峋的棱面灰色悬浮岩石根部清晰垂落垂藤与断根**，岛顶覆着柔和哑光翠绿草皮、一棵茂密古老风吹圆冠大树与一泓化作白雾飘散进云霄的清澈飞瀑，清爽明朗富有幻想生机。画幅 3:4 满出血，零文字。\nCrisp airy stylized Floating Sky Island environment illustration, 3:4 vertical full-bleed (strictly ZERO station!). High above drifting fluffy white cumulus clouds against clear luminous sky-blue expanse floats a tiered archipelago of one grand sky island flanked by smaller hovering rock islets — sharply faceted weathered gray stone undersides clearly dangling trailing vines and exposed roots beneath lush matte emerald meadow tops, one ancient sweeping windblown tree, and a slender sparkling waterfall dissolving into mist far below. Strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-386/UNLINKED",
+      "taskId": "F01-386",
+      "file": "example-gemini-a48c98be.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a48c98bece3e4b138e6f319f98a7390a04010831728cd8df77ee9a00cff6a9ca",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "云端漂浮石岛古树残拱瀑布垂落，清澈奇幻空气透视极佳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "天蓝白云的高空中悬浮着大小成层次的多座空岛，岛顶覆着绿草和树木，下方悬空的棱面岩石、垂落树根与飞瀑清楚可见。画面下方山脚草地旁有一座木质小车站与弯曲铁轨，长椅上坐着一只三花猫，一人提着旧箱子站在站台边。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ecf81ecfebd46d96d0dcee5f9623647810a1e39dd397900e482774a7e4712275",
-      "at": "2026-12-24T22:54:48"
+      "at": "2026-12-24T22:54:48",
+      "superseded": true,
+      "supersededBy": "F01-386",
+      "supersededAt": "2026-12-29T14:51:12"
     },
     {
       "role": "example",

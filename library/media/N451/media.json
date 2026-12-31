@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "2004 暮色港湾老轿车与路灯竖直高光拖尾 CCD 数码直出",
+      "alt": "CCD 数码相机（W0366）原创示范作品：2004 暮色港湾老轿车与路灯竖直高光拖尾 CCD 数码直出。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 2004 年早期小型 CCD 传感器数码相机直出：暮色港湾边缘停着几辆旧银色轿车与亮着暖灯的渡轮码头，高反差路灯点光源因 CCD 电荷溢出垂直向上下拉出极细锐利的纯白亮线拖尾（Vertical Smear），整体阴影微偏浓润青紫，边缘略带早期机内硬锐化白边与细碎数码噪点。画幅 4:3 满出血，零文字日期。\nAuthentic early-2000s compact CCD digital camera photograph, 4:3 full-bleed. Quiet blue-hour harbor promenade with parked older silver sedans and glowing pier lights reflecting on damp asphalt. Characteristic bright vertical CCD highlight smear streaks shooting straight up and down from intense bare streetlamp bulbs, dense nostalgic cyan-violet shadows, slight primitive in-camera sharpening halos and fine luminance grain, strictly NO date stamp, NO readable text, NO modern smartphone HDR.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-243/W0366",
+      "taskId": "F01-243",
+      "file": "example-gemini-df95c0a4.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "df95c0a4719dd8725f9c59d209cfffb5594fa40f6afcbe2e9878052496103923",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "路灯处精准出现真实垂直电荷溢出亮线拖尾（Vertical Smear），年代感满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "模拟早期 CCD 卡片数码相机傍晚直出质感拍摄山脚小车站：前景路灯高光处向上下贯通画面拉出一道笔直亮白微泛粉紫的典型 CCD 竖直光柱拖尾，右侧远处路灯亦现细竖拖尾；整体蓝紫暮色偏浓郁冷闷、夹杂细碎数码噪点与轻微机内锐化边缘；左侧木棚前长椅卧着一只猫，中左穿深色大衣的男子右手提旧皮箱立于月台，右下角完全纯净无日期水印。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "00f5ea8b62d4752887fda835888da85ea30d1191994e62bb8db6d4738ab4d71a",
-      "at": "2026-12-27T15:02:07"
+      "at": "2026-12-27T15:02:07",
+      "superseded": true,
+      "supersededBy": "F01-243",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

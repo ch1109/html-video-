@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>多人圆桌连线宫格框 · Roundtable Grid Frame</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0c0e10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOutQuint(t) { return 1 - Math.pow(1 - clamp01(t), 5); }
+  function easeInOutCubic(t) {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // Four scholars in 2x2 roundtable grid
+  const GUESTS = [
+    {
+      id: 0,
+      name: '陈默',
+      city: '北京',
+      role: '电影摄影与光学研究',
+      initial: '陈',
+      bgTop: '#24292E',
+      bgBottom: '#161A1E',
+      keyColor: 'rgba(214, 178, 138, 0.22)',
+      rimColor: 'rgba(148, 172, 194, 0.22)',
+      shoulderW: 196,
+      headR: 48,
+      headTilt: -0.03,
+      seed: 1.1
+    },
+    {
+      id: 1,
+      name: '林舒',
+      city: '上海',
+      role: '虚拟制片与实时渲染',
+      initial: '林',
+      bgTop: '#282524',
+      bgBottom: '#171515',
+      keyColor: 'rgba(222, 184, 152, 0.24)',
+      rimColor: 'rgba(196, 166, 146, 0.20)',
+      shoulderW: 176,
+      headR: 45,
+      headTilt: 0.025,
+      seed: 2.7
+    },
+    {
+      id: 2,
+      name: '顾远',
+      city: '深圳',
+      role: '影像硬件与色彩科学',
+      initial: '顾',
+      bgTop: '#20272B',
+      bgBottom: '#13181B',
+      keyColor: 'rgba(182, 198, 208, 0.22)',
+      rimColor: 'rgba(212, 182, 148, 0.18)',
+      shoulderW: 204,
+      headR: 49,
+      headTilt: 0.015,
+      seed: 4.3
+    },
+    {
+      id: 3,
+      name: '周澈',
+      city: '成都',
+      role: '纪录片剪辑与声音设计',
+      initial: '周',
+      bgTop: '#252622',
+      bgBottom: '#151613',
+      keyColor: 'rgba(206, 192, 162, 0.20)',
+      rimColor: 'rgba(164, 178, 168, 0.18)',
+      shoulderW: 186,
+      headR: 46,
+      headTilt: -0.02,
+      seed: 5.9
+    }
+  ];
+
+  // Speaker activity weight [0..1] for each panel at time t
+  // 0-1.7s: Guest 0 (陈默)
+  // 1.7-3.4s: Guest 1 (林舒)
+  // 3.4-5.0s: Guest 2 (顾远)
+  function getSpeakerWeights(t) {
+    const trans = 0.28;
+    const t1 = 1.7;
+    const t2 = 3.4;
+    let w0 = 0, w1 = 0, w2 = 0, w3 = 0;
+
+    if (t < t1 - trans * 0.5) {
+      w0 = 1;
+    } else if (t < t1 + trans * 0.5) {
+      const p = easeInOutCubic((t - (t1 - trans * 0.5)) / trans);
+      w0 = 1 - p;
+      w1 = p;
+    } else if (t < t2 - trans * 0.5) {
+      w1 = 1;
+    } else if (t < t2 + trans * 0.5) {
+      const p = easeInOutCubic((t - (t2 - trans * 0.5)) / trans);
+      w1 = 1 - p;
+      w2 = p;
+    } else {
+      w2 = 1;
+    }
+    return [w0, w1, w2, w3];
+  }
+
+  function drawBackdrop(t) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#131619');
+    g.addColorStop(1, '#0D0F12');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm studio radial wash
+    const rg = ctx.createRadialGradient(W * 0.5, H * 0.45, 60, W * 0.5, H * 0.5, 760);
+    rg.addColorStop(0, 'rgba(235, 224, 206, 0.035)');
+    rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Minimalist Swiss top hairline
+    ctx.strokeStyle = 'rgba(242, 239, 233, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(44, 72);
+    ctx.lineTo(W - 44, 72);
+    ctx.stroke();
+  }
+
+  function drawHeader(t) {
+    const intro = easeOutQuint(clamp01(t / 0.35));
+    const yOff = lerp(-6, 0, intro);
+
+    ctx.save();
+    ctx.translate(0, yOff);
+    ctx.globalAlpha = lerp(0.85, 1, intro);
+
+    // Vermilion live broadcast square indicator
+    const pulse = 0.72 + 0.28 * Math.sin(t * Math.PI * 2.2);
+    ctx.fillStyle = `rgba(217, 56, 41, ${pulse.toFixed(3)})`;
+    ctx.fillRect(44, 34, 8, 8);
+
+    // Topic label
+    ctx.fillStyle = '#F2EFE9';
+    ctx.font = `600 18px ${FONT_SANS}`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText('圆桌观察', 62, 38.5);
+
+    // Subtle separator dot
+    ctx.fillStyle = 'rgba(217, 56, 41, 0.85)';
+    ctx.beginPath();
+    ctx.arc(146, 38.5, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtitle topic
+    ctx.fillStyle = 'rgba(242, 239, 233, 0.78)';
+    ctx.font = `400 17px ${FONT_SANS}`;
+    ctx.fillText('影像工业的未来五年', 160, 38.5);
+
+    // Right side: restrained studio metadata (timecode + 4-way link label)
+    const secStr = t.toFixed(2).padStart(5, '0');
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(242, 239, 233, 0.42)';
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText(`LIVE LINK · 04 CH   00:00:${secStr}`, W - 44, 38.5);
+
+    ctx.restore();
+  }
+
+  function drawAbstractGuestPortrait(g, x, y, w, h, activeWeight, t) {
+    ctx.save();
+    roundRectPath(x, y, w, h, 4);
+    ctx.clip();
+
+    // Studio background gradient
+    const bg = ctx.createLinearGradient(x, y, x, y + h);
+    bg.addColorStop(0, g.bgTop);
+    bg.addColorStop(1, g.bgBottom);
+    ctx.fillStyle = bg;
+    ctx.fillRect(x, y, w, h);
+
+    // Architectural studio window light / soft bokeh background
+    const cx = x + w * 0.5;
+    const cy = y + h * 0.47;
+    const drift = Math.sin(t * 0.9 + g.seed) * 6;
+
+    // Soft studio key light halo behind subject
+    const keyGrad = ctx.createRadialGradient(
+      cx - 60 + drift, cy - 30, 12,
+      cx - 30 + drift, cy - 10, w * 0.52
+    );
+    keyGrad.addColorStop(0, g.keyColor);
+    keyGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = keyGrad;
+    ctx.fillRect(x, y, w, h);
+
+    // Subtle vertical studio acoustic slats in background
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.028)';
+    ctx.lineWidth = 1;
+    for (let sx = x + 36; sx < x + w; sx += 44) {
+      ctx.beginPath();
+      ctx.moveTo(sx, y);
+      ctx.lineTo(sx, y + h);
+      ctx.stroke();
+    }
+
+    // Subtle speaking micro-motion (gentle head breath / nod when active)
+    const speakBob = activeWeight * Math.sin(t * 5.2 + g.seed) * 2.2;
+    const idleBob = Math.sin(t * 1.4 + g.seed) * 0.9;
+    const py = cy + speakBob + idleBob;
+
+    // Rim light halo on right edge of silhouette
+    const rimGrad = ctx.createRadialGradient(cx + 42, py - 22, 8, cx + 28, py, 145);
+    rimGrad.addColorStop(0, g.rimColor);
+    rimGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rimGrad;
+    ctx.fillRect(x, y, w, h);
+
+    // Abstract soft-focus silhouette (shoulders + neck + head)
+    ctx.save();
+    ctx.translate(cx, py);
+    ctx.rotate(g.headTilt + activeWeight * Math.sin(t * 3.1 + g.seed) * 0.012);
+
+    // Shoulders & torso
+    const shGrad = ctx.createLinearGradient(-g.shoulderW * 0.5, 40, g.shoulderW * 0.5, 165);
+    shGrad.addColorStop(0, '#2B3036');
+    shGrad.addColorStop(0.55, '#1D2126');
+    shGrad.addColorStop(1, '#121518');
+    ctx.fillStyle = shGrad;
+    ctx.beginPath();
+    ctx.moveTo(-g.shoulderW * 0.58, 175);
+    ctx.bezierCurveTo(-g.shoulderW * 0.54, 72, -g.shoulderW * 0.28, 48, 0, 46);
+    ctx.bezierCurveTo(g.shoulderW * 0.28, 48, g.shoulderW * 0.54, 72, g.shoulderW * 0.58, 175);
+    ctx.closePath();
+    ctx.fill();
+
+    // Soft rim highlight on shoulder contour
+    ctx.strokeStyle = `rgba(242, 239, 233, ${(0.08 + activeWeight * 0.08).toFixed(3)})`;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(-g.shoulderW * 0.48, 115);
+    ctx.quadraticCurveTo(-g.shoulderW * 0.26, 52, 0, 47);
+    ctx.quadraticCurveTo(g.shoulderW * 0.26, 52, g.shoulderW * 0.48, 115);
+    ctx.stroke();
+
+    // Neck
+    ctx.fillStyle = '#1B1F24';
+    ctx.fillRect(-15, 22, 30, 32);
+
+    // Head oval
+    const headGrad = ctx.createRadialGradient(-14, -18, 6, 0, -4, g.headR * 1.25);
+    headGrad.addColorStop(0, '#363C42');
+    headGrad.addColorStop(0.65, '#202429');
+    headGrad.addColorStop(1, '#14171B');
+    ctx.fillStyle = headGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, -8, g.headR * 0.86, g.headR * 1.06, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Delicate key-light crescent on head
+    ctx.strokeStyle = `rgba(242, 232, 214, ${(0.12 + activeWeight * 0.14).toFixed(3)})`;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(0, -8, g.headR * 0.94, -Math.PI * 0.82, -Math.PI * 0.18);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Subtle surname emblem badge (top-right inside pane)
+    const badgeX = x + w - 42;
+    const badgeY = y + 28;
+    ctx.beginPath();
+    ctx.arc(badgeX, badgeY, 16, 0, Math.PI * 2);
+    ctx.fillStyle = activeWeight > 0.5
+      ? `rgba(217, 56, 41, ${(0.18 + 0.12 * activeWeight).toFixed(3)})`
+      : 'rgba(242, 239, 233, 0.06)';
+    ctx.fill();
+    ctx.strokeStyle = activeWeight > 0.5
+      ? `rgba(217, 56, 41, ${(0.55 + 0.35 * activeWeight).toFixed(3)})`
+      : 'rgba(242, 239, 233, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = '#F2EFE9';
+    ctx.font = `500 13px ${FONT_SANS}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(g.initial, badgeX, badgeY + 0.5);
+
+    // Bottom subtle scrim for name legibility
+    const scrim = ctx.createLinearGradient(x, y + h - 76, x, y + h);
+    scrim.addColorStop(0, 'rgba(12, 14, 17, 0)');
+    scrim.addColorStop(1, 'rgba(12, 14, 17, 0.78)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(x, y + h - 76, w, 76);
+
+    // Dim inactive panes gently to 82% (18% dark veil)
+    const dimAlpha = (1 - activeWeight) * 0.18;
+    if (dimAlpha > 0.002) {
+      ctx.fillStyle = `rgba(10, 12, 14, ${dimAlpha.toFixed(3)})`;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    // Guest name & city editorial tag (bottom-left)
+    const tagX = x + 20;
+    const tagY = y + h - 22;
+
+    // Small vertical accent bar when active
+    if (activeWeight > 0.02) {
+      ctx.fillStyle = `rgba(217, 56, 41, ${activeWeight.toFixed(3)})`;
+      ctx.fillRect(tagX, tagY - 12, 3, 22);
+    }
+    const textOffset = activeWeight * 10;
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = `rgba(242, 239, 233, ${(0.76 + 0.24 * activeWeight).toFixed(3)})`;
+    ctx.font = `600 16px ${FONT_SANS}`;
+    ctx.fillText(`${g.name} · ${g.city}`, tagX + textOffset, tagY - 3);
+
+    ctx.fillStyle = `rgba(242, 239, 233, ${(0.38 + 0.18 * activeWeight).toFixed(3)})`;
+    ctx.font = `400 11.5px ${FONT_SANS}`;
+    ctx.fillText(g.role, tagX + textOffset, tagY + 13);
+
+    // Voice waveform bars (bottom-right) — subtle micro-jump when speaking
+    const barCount = 7;
+    const barW = 2.5;
+    const barGap = 4;
+    const totalBarW = barCount * barW + (barCount - 1) * barGap;
+    const bxStart = x + w - 22 - totalBarW;
+    const byCenter = y + h - 22;
+
+    for (let i = 0; i < barCount; i++) {
+      const phase = t * (8.5 + (i % 3) * 2.1) + g.seed * 3 + i * 1.15;
+      const env = 0.35 + 0.65 * Math.abs(Math.sin(phase) * Math.cos(phase * 0.47 + i));
+      const idleH = 3;
+      const speakH = 4 + env * 16;
+      const bh = lerp(idleH, speakH, activeWeight);
+
+      ctx.fillStyle = activeWeight > 0.05
+        ? `rgba(217, 56, 41, ${(0.25 + 0.72 * activeWeight).toFixed(3)})`
+        : 'rgba(242, 239, 233, 0.18)';
+      ctx.fillRect(bxStart + i * (barW + barGap), byCenter - bh * 0.5, barW, bh);
+    }
+
+    ctx.restore();
+
+    // Outer hairline border (all panes)
+    roundRectPath(x, y, w, h, 4);
+    ctx.strokeStyle = 'rgba(242, 239, 233, 0.10)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Active speaker vermilion 2.5px focus frame
+    if (activeWeight > 0.01) {
+      ctx.save();
+      roundRectPath(x + 1.25, y + 1.25, w - 2.5, h - 2.5, 4);
+      ctx.strokeStyle = `rgba(217, 56, 41, ${activeWeight.toFixed(3)})`;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    ctx.clearRect(0, 0, W, H);
+
+    drawBackdrop(t);
+    drawHeader(t);
+
+    // 2x2 Swiss grid layout
+    const padX = 44;
+    const topY = 92;
+    const botPad = 36;
+    const gap = 16;
+    const cellW = (W - padX * 2 - gap) / 2;
+    const cellH = (H - topY - botPad - gap) / 2;
+
+    const weights = getSpeakerWeights(t);
+
+    for (let i = 0; i < 4; i++) {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const x = padX + col * (cellW + gap);
+      const y = topY + row * (cellH + gap);
+      drawAbstractGuestPortrait(GUESTS[i], x, y, cellW, cellH, weights[i], t);
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

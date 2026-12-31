@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-01 — Exponential &amp; Cubic Bézier Easing</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #F7F6F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    width: 1280px;
+    height: 720px;
+    display: block;
+    background: #F7F6F2;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).has("export");
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace';
+
+  const C_BG = "#F7F6F2";
+  const C_INK = "#111113";
+  const C_MUTED = "#86857E";
+  const C_RULE = "#DAD7CE";
+  const C_LIGHT = "#EAE8E1";
+  const C_ACCENT = "#D94228";
+
+  // Exact cubic-bezier(x1, y1, x2, y2) solver via Newton-Raphson + bisection fallback
+  function cubicBezier(x1, y1, x2, y2) {
+    function sampleX(s) {
+      return ((1 - 3 * x2 + 3 * x1) * s + (3 * x2 - 6 * x1)) * s * s + 3 * x1 * s;
+    }
+    function sampleY(s) {
+      return ((1 - 3 * y2 + 3 * y1) * s + (3 * y2 - 6 * y1)) * s * s + 3 * y1 * s;
+    }
+    function sampleDerivX(s) {
+      return (3 * (1 - 3 * x2 + 3 * x1) * s + 2 * (3 * x2 - 6 * x1)) * s + 3 * x1;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let s = x;
+      for (let i = 0; i < 8; i++) {
+        const dx = sampleX(s) - x;
+        if (Math.abs(dx) < 1e-7) break;
+        const d = sampleDerivX(s);
+        if (Math.abs(d) < 1e-6) break;
+        s -= dx / d;
+      }
+      if (s < 0 || s > 1) {
+        let lo = 0, hi = 1;
+        s = x;
+        for (let i = 0; i < 16; i++) {
+          const val = sampleX(s);
+          if (val < x) lo = s;
+          else hi = s;
+          s = 0.5 * (lo + hi);
+        }
+      }
+      return sampleY(s);
+    };
+  }
+
+  const easeLinear = (u) => u;
+  const easeOutExpo = (u) => (u >= 1 ? 1 : u <= 0 ? 0 : 1 - Math.pow(2, -10 * u));
+  const easeBackOvershoot = cubicBezier(0.34, 1.56, 0.64, 1.0);
+  const easeInOutCubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+  const TRACKS = [
+    {
+      label: "LINEAR",
+      sub: "f(t) = t",
+      color: "#7A7972",
+      fn: easeLinear,
+      maxVal: 1.0
+    },
+    {
+      label: "EASE OUT EXPO",
+      sub: "1 − 2⁻¹⁰ᵗ",
+      color: C_INK,
+      fn: easeOutExpo,
+      maxVal: 1.0
+    },
+    {
+      label: "BACK OVERSHOOT",
+      sub: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      color: C_ACCENT,
+      fn: easeBackOvershoot,
+      maxVal: 1.24
+    }
+  ];
+
+  // Phase timing over 0..4.0s:
+  // 0.0..0.2 hold start | 0.2..2.2 forward | 2.2..2.8 hold end | 2.8..3.8 return | 3.8..4.0 hold start
+  function getPhase(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    if (t < 0.2) {
+      return { phase: "HOLD", u: 0, returning: false, curveU: 0, t };
+    } else if (t < 2.2) {
+      const u = (t - 0.2) / 2.0;
+      return { phase: "FORWARD", u, returning: false, curveU: u, t };
+    } else if (t < 2.8) {
+      return { phase: "SETTLED", u: 1, returning: false, curveU: 1, t };
+    } else if (t < 3.8) {
+      const r = (t - 2.8) / 1.0;
+      const back = 1 - easeInOutCubic(r);
+      return { phase: "RETURN", u: back, returning: true, curveU: back, t };
+    }
+    return { phase: "HOLD", u: 0, returning: false, curveU: 0, t };
+  }
+
+  function render(sec) {
+    const st = getPhase(sec);
+
+    // Clear canvas
+    ctx.fillStyle = C_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top Swiss Header
+    const padX = 76;
+    ctx.fillStyle = C_INK;
+    ctx.font = `600 21px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("01  /  EXPONENTIAL & CUBIC BÉZIER EASING", padX, 54);
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    ctx.fillText(`${st.phase}   ${st.t.toFixed(2)}s / 4.00s`, W - padX, 54);
+
+    // Header rule
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, 82);
+    ctx.lineTo(W - padX, 82);
+    ctx.stroke();
+
+    // Upper section: 3 synchronized horizontal race tracks
+    const trackX0 = 336;
+    const trackX1 = 1096;
+    const trackSpan = trackX1 - trackX0;
+    const trackYs = [152, 232, 312];
+
+    // Vertical start & finish guide lines
+    ctx.save();
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(trackX0, 114);
+    ctx.lineTo(trackX0, 350);
+    ctx.stroke();
+
+    ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = "#BDBBB2";
+    ctx.beginPath();
+    ctx.moveTo(trackX1, 114);
+    ctx.lineTo(trackX1, 350);
+    ctx.stroke();
+    ctx.restore();
+
+    // Start & Finish tiny axis labels
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `500 14px ${FONT_MONO}`;
+    ctx.textAlign = "center";
+    ctx.fillText("0.0", trackX0, 102);
+    ctx.fillText("1.0 TARGET", trackX1, 102);
+
+    TRACKS.forEach((tr, idx) => {
+      const y = trackYs[idx];
+      const disp = st.returning ? st.u : tr.fn(st.u);
+      const px = trackX0 + disp * trackSpan;
+
+      // Label on left
+      ctx.fillStyle = idx === 2 ? C_ACCENT : C_INK;
+      ctx.font = `600 19px ${FONT_SANS}`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(tr.label, padX, y);
+
+      // Rail line
+      ctx.strokeStyle = C_LIGHT;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(trackX0, y);
+      ctx.lineTo(W - padX, y);
+      ctx.stroke();
+
+      // Active progress stroke
+      ctx.strokeStyle = tr.color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(trackX0, y);
+      ctx.lineTo(px, y);
+      ctx.stroke();
+
+      // Overshoot highlight band on track 3 when disp > 1.0
+      if (idx === 2 && disp > 1.001) {
+        ctx.fillStyle = "rgba(217, 66, 40, 0.12)";
+        ctx.fillRect(trackX1, y - 10, px - trackX1, 20);
+      }
+
+      // End markers on rail
+      ctx.fillStyle = C_RULE;
+      ctx.beginPath();
+      ctx.arc(trackX0, y, 3.5, 0, Math.PI * 2);
+      ctx.arc(trackX1, y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Moving puck
+      ctx.fillStyle = tr.color;
+      ctx.beginPath();
+      ctx.arc(px, y, 15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp inner pinpoint
+      ctx.fillStyle = C_BG;
+      ctx.beginPath();
+      ctx.arc(px, y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Mid divider
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, 384);
+    ctx.lineTo(W - padX, 384);
+    ctx.stroke();
+
+    // Lower section: 3 synchronized Time-Displacement curves
+    const colGap = 48;
+    const totalW = W - padX * 2;
+    const boxW = (totalW - colGap * 2) / 3;
+    const boxTop = 438;
+    const boxH = 216;
+
+    TRACKS.forEach((tr, idx) => {
+      const bx = padX + idx * (boxW + colGap);
+      const gx0 = bx + 14;
+      const gx1 = bx + boxW - 14;
+      const gyBottom = boxTop + boxH - 22;
+      const gyTopVal1 = boxTop + 42; // leave clean headroom above 1.0 for overshoot
+      const gw = gx1 - gx0;
+      const gh = gyBottom - gyTopVal1;
+
+      // Graph title
+      ctx.fillStyle = idx === 2 ? C_ACCENT : C_INK;
+      ctx.font = `600 18px ${FONT_SANS}`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(tr.label, bx, 412);
+
+      // Axes frame
+      ctx.strokeStyle = C_RULE;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(gx0, boxTop + 8);
+      ctx.lineTo(gx0, gyBottom);
+      ctx.lineTo(gx1, gyBottom);
+      ctx.stroke();
+
+      // Dashed y = 1.0 line
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#C9C6BC";
+      ctx.beginPath();
+      ctx.moveTo(gx0, gyTopVal1);
+      ctx.lineTo(gx1, gyTopVal1);
+      ctx.stroke();
+      ctx.restore();
+
+      // Full ghost reference curve
+      const steps = 120;
+      ctx.strokeStyle = "#DFDDD5";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const val = tr.fn(u);
+        const cx = gx0 + u * gw;
+        const cy = gyBottom - val * gh;
+        if (i === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+
+      // Traced live curve
+      const activeU = st.curveU;
+      ctx.strokeStyle = tr.color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const activeSteps = Math.max(1, Math.round(steps * activeU));
+      for (let i = 0; i <= activeSteps; i++) {
+        const u = (i / steps);
+        const val = tr.fn(u);
+        const cx = gx0 + u * gw;
+        const cy = gyBottom - val * gh;
+        if (i === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+
+      // Current tangent-point cursor
+      const curVal = tr.fn(activeU);
+      const curX = gx0 + activeU * gw;
+      const curY = gyBottom - curVal * gh;
+
+      // Crosshair projections
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = idx === 2 ? "rgba(217,66,40,0.45)" : "rgba(17,17,19,0.28)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(curX, gyBottom);
+      ctx.lineTo(curX, curY);
+      ctx.lineTo(gx0, curY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Cursor dot
+      ctx.fillStyle = tr.color;
+      ctx.beginPath();
+      ctx.arc(curX, curY, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = C_BG;
+      ctx.beginPath();
+      ctx.arc(curX, curY, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sub formula caption
+      ctx.fillStyle = C_MUTED;
+      ctx.font = `500 15px ${FONT_MONO}`;
+      ctx.textAlign = "left";
+      ctx.fillText(tr.sub, bx, boxTop + boxH + 14);
+    });
+  }
+
+  window.seekTo = function (sec) {
+    render(typeof sec === "number" && isFinite(sec) ? sec : 0);
+  };
+
+  if (IS_EXPORT) {
+    window.seekTo(0);
+  } else {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

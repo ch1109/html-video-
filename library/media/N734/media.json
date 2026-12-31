@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "锐利平淡日常写实公寓阳台晒衣绳上晾着一条发光透明大鲸鱼云魔幻现实主义",
+      "alt": "魔幻现实主义（W0507）原创示范作品：锐利平淡日常写实公寓阳台晒衣绳上晾着一条发光透明大鲸鱼云魔幻现实主义。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "加西亚·马尔克斯精神「魔幻现实主义（Magic Realism）」精细写实绘画：以极其冷静、清晰锐利的日常写实笔触与柔和午后普通阳光，描绘一栋南美风格褪色淡蓝灰泥老旧住宅平静的内院石阶与铁艺阳台——**唯独在再寻常不过的晒衣绳夹子上，安静地飘荡着一团宛如真实半透明云雾折成、被太阳微照的微小银白飞鱼/小月亮挂件**（无夸张光效、所有人仿佛习以为常）。冷静日常中悄然渗出的奇迹诗意！画幅 3:2 满出血，零文字。\nQuiet poetic Magic Realism fine-art painting, 3:2 horizontal full-bleed. Rendered in razor-sharp serene everyday photographic realism under calm overcast daylight: an ordinary faded pastel-blue Latin American courtyard terrace with terracotta pots, tiled steps, and an open window; resting impossibly yet matter-of-factly among simple white bedsheets pinned to a clothesline is one translucent soft floating miniature cloud-whale gently tethered by a single clothespin, casting no dramatic glow — purely uncanny calm wonder embedded silently in mundane life. Strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-352/W0507",
+      "taskId": "F01-352",
+      "file": "example-gemini-fabd6f36.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "fabd6f364ad6e96434cd78c47804ca3f3a57aab11f267cc5292294b72eb37c5f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "淡蓝灰泥内院晒衣绳夹着云雾白鲸，诗意非凡魔幻现实主义神作。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "锐利清晰写实笔触绘制的魔幻现实主义山脚乡村木质小车站，全图沐浴在冷静明澈的寻常午后日光下：朴素风化的浅色木板车站廊下长椅上蜷睡着一只虎斑猫，穿日常深色夹克背双肩包的旅人面朝右平静站立、右手提棕色旧皮箱，碎石铁轨延伸向远处青翠群山；然而就在清晰无雾的蓝天与屋顶上方，一群泛着暖金光泽的写实锦鲤正悄无声息地排阵游过半空，全图克制平稳且无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d9c6452fb904de641bb8cebaaf3e6d19113bec925c963ab051129cec47681055",
-      "at": "2026-12-27T18:56:15"
+      "at": "2026-12-27T18:56:15",
+      "superseded": true,
+      "supersededBy": "F01-352",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

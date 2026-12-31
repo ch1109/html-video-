@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "湿润透明水彩晕染维多利亚柔和旧书感清晨雾中天鹅湖泊与藤萝石拱小桥",
+      "alt": "复古欧洲童话水彩绘本（UNLINKED）原创示范作品：湿润透明水彩晕染维多利亚柔和旧书感清晨雾中天鹅湖泊与藤萝石拱小桥。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」，且与 `N373` 竖幅猫头鹰彻底区分画幅与题材！「复古欧洲童话水彩绘本」横幅跨页：温润微黄旧书冷压棉纸上，**极其湿润轻盈的透明水彩湿画法晕染与柔和维多利亚淡雅配色（浅鼠尾草绿、雾粉、淡天蓝与暖赭）**，描绘清晨宁静薄雾湖面上两只优雅洁白大天鹅缓缓游向长满紫藤与野蔷薇的古老矮石拱桥，远方山坡若隐若现小尖顶村舍，满纸诗意呼吸感。画幅 16:9 满出血，零文字。\nDelicate wide-spread vintage European fairytale watercolor book illustration on soft aged cold-press cotton paper, 16:9 horizontal full-bleed (clearly distinct wide landscape from N373). Luminous wet-on-wet translucent watercolor blooms in hushed Victorian storybook palette of misty sky blue, pale sage green, dusty blush rose, and antique cream: two serene white swans gliding across a quiet morning lake beneath a weeping willow and low stone arch bridge draped in wisteria vines, faint distant village turrets in mist. Strictly ZERO text, ZERO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-376/UNLINKED",
+      "taskId": "F01-376",
+      "file": "example-gemini-6ed29df8.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "6ed29df8186fb881933f71211df3d0463e371f5337d97be45f28ccf83ead5d98",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晨湿画法水彩湖面双天鹅与紫藤蔷薇石拱桥，纸纹水痕自然。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "米白微泛黄水彩纸面上，中左侧是一座圆润六边形带烟囱与青苔瓦顶的童话木屋小车站，左侧秋叶树下木长椅上蜷睡一只圆润三花猫；木屋门前木质月台上站着一名矮小圆润、戴宽檐帽与围巾的旅人，朝右望向弯道铁轨，右手提棕色旧皮箱；右侧与远景丘陵树丛以湿润透明水彩自然晕染出薄雾层次，纸面可见柔和浅淡干结水痕。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6945581fcb7fa0dee4cda962b94c03d2e58d6628e3fcbc1d9005e9965d3b0d99",
-      "at": "2026-12-27T14:13:53"
+      "at": "2026-12-27T14:13:53",
+      "superseded": true,
+      "supersededBy": "F01-376",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

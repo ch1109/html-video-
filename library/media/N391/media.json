@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "高山蓝莲花全株解剖与显微种子科学插画",
+      "alt": "植物学插画（竖幅 2:3）独立原创示范作品：高山蓝莲花全株解剖与显微种子科学插画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-010/W0179",
+      "taskId": "F01-010",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/C04/F01-010/images/01.jpg",
+      "prompt": "19 世纪植物学科学图鉴：高山蓝莲花全株、地下须根剖面与子房/花药/种子显微切片并置，羊皮纸点染精细且严格零拉丁文字标签。",
+      "file": "example-gemini-662b761f.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "662b761fc9c09a43af04bb8d6eeb895d6aeabaa73ea8609e4a887e22badd2ff1",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "19 世纪植物学科学图鉴：高山蓝莲花全株、地下须根剖面与子房/花药/种子显微切片并置，羊皮纸点染精细且严格零拉丁文字标签。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "高山野山茶",
       "alt": "干净象牙米白素纸底上，中左侧写实描绘一株开花的高山野山茶枝条，主花呈重瓣粉红、中央金黄花蕊纤毫毕现，枝上带两枚未开粉绿花蕾、清晰锯齿叶缘与网状叶脉；右侧与底部整齐并列单瓣粉花瓣、花蕾纵剖面、褐色四裂果实、四室横剖果壳、四粒褐色种子及一段带横切面的木质根茎。各解剖件旁仅用极细纯黑水平引线配小实心圆点指向结构，柔和均匀水彩写实照明，全图无任何文字、字母、数字或水印。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "aff7bc488163ba3b476adb5538d9c562b32db17b7c22d753ed9780ea2c112a4f",
-      "at": "2026-12-27T15:01:44"
+      "at": "2026-12-27T15:01:44",
+      "superseded": true,
+      "supersededBy": "example-gemini-662b761f.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

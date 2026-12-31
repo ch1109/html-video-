@@ -1,0 +1,39 @@
+{
+  "id": "N1527",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "声画跨界过渡与声桥融合",
+      "alt": "从窄带单声道收音机声在 3 秒内平滑展宽滤波频带与立体声场，无缝绽放为宽阔全频配乐",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Diegetic-to-Non-Diegetic Bridge (声画跨界过渡与声桥融合): 从窄带单声道收音机声在 3 秒内平滑展宽滤波频带与立体声场，无缝绽放为宽阔全频配乐 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2158/N1527/audio",
+      "file": "audio-e4d5ad19.wav",
+      "type": "audio",
+      "seconds": 7.0,
+      "lufs": -11.8,
+      "qualityScore": 96,
+      "sha": "e4d5ad191f1509772e6030d59aa3b6690946a810d4d000df0ce4ffa977277d9e",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "声画跨界过渡与声桥融合 · 声学频谱波形图",
+      "alt": "从窄带单声道收音机声在 3 秒内平滑展宽滤波频带与立体声场，无缝绽放为宽阔全频配乐（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Diegetic-to-Non-Diegetic Bridge (声画跨界过渡与声桥融合): 从窄带单声道收音机声在 3 秒内平滑展宽滤波频带与立体声场，无缝绽放为宽阔全频配乐 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2158/N1527/spectrogram",
+      "file": "example-3882f312.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "3882f3120e0fe5e99d0067a1774df0886019ab5bd0dc1e1ae6378c428a5809b6",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

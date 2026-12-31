@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "莫兰迪暮色山坡小天文台雾感干燥数字粉彩",
+      "alt": "数字粉彩（W0297）原创示范作品：莫兰迪暮色山坡小天文台雾感干燥数字粉彩。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "温柔安静、如绒面纸本般轻盈的「数字粉彩（Digital Soft Pastel Illustration）」：带有明显精细干粉笔刷粗糙浮粉颗粒与低对比莫兰迪色温——雾蓝、灰紫粉、淡燕麦与深鼠尾草绿；描绘宁静黄昏暮色山坡顶上一座亮起微弱柔和暖光圆窗的圆顶小天文台与几缕轻柔漂浮粉彩云絮；**干爽柔和粉质肌理，绝无塑料光滑质感**，零文字。画幅 4:3 满出血。\nGentle quiet digital soft-pastel illustration with unmistakable dry chalky tooth grain, horizontal 4:3 full-bleed. Peaceful twilight hillside meadow rising smoothly toward a tiny solitary domed astronomical observatory glowing softly from one small warm amber window beneath drifting rosy-lavender and dusty-blue dusk clouds. Low-contrast harmonious Morandi palette rendered strictly with velvety powdery dry-pastel digital strokes allowing subtle coarse-paper speckle to breathe softly throughout. Strictly NO glossy plastic airbrush smoothness, NO neon colors, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-215/W0297",
+      "taskId": "F01-215",
+      "file": "example-gemini-e76d3b95.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "e76d3b953c93952221551dba738797bcfa945152fcfc3d8a44b037fc31c59c8b",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "干燥粉彩颗粒与低饱和暮色山峦过渡柔润，无 AI 糖水柔光。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版柔和马卡龙色调数字仿粉彩插画：全幅呈低饱和奶油白、淡粉桃、淡紫与浅草绿的哑光绒雾颗粒质感，底层覆以均匀细砂纸纹贴图，画面整洁无真实浮粉脏污；左侧为浅木色小车站雨棚与长椅，椅上坐着一只望向右方的浅灰猫；中左月台上站着背向镜头、穿米粉大衣与围巾的短发旅人，右手提棕色旧皮箱；右侧弧形铁轨穿过泛粉光草地伸向雾蒙蒙的浅紫与暖桃色远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3a86fae15b48300a235f1fa2bca1d7c0358cfc0b9df3275a2302ea5980eebbe3",
-      "at": "2026-12-27T18:55:29"
+      "at": "2026-12-27T18:55:29",
+      "superseded": true,
+      "supersededBy": "F01-215",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

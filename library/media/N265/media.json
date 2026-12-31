@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "微距斜光下的木匠刨花与铜油壶厚涂静物",
+      "alt": "厚涂油画（方幅 1:1）独立原创示范作品：微距斜光下的木匠刨花与铜油壶厚涂静物",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-007/W0098",
+      "taskId": "F01-007",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/B03/F01-007/images/01.jpg",
+      "prompt": "微距厚涂油画静物：刮刀堆脊极富雕塑浮雕感，低角度硬侧光放大每道松木刨花、氧化铜绿油壶与钢凿颜料阴影，触觉震撼。",
+      "file": "example-gemini-2cd23515.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "2cd23515549da2e1cca6443cde7e9f2d4aab9266e8d3d96ece81f965552954fa",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "微距厚涂油画静物：刮刀堆脊极富雕塑浮雕感，低角度硬侧光放大每道松木刨花、氧化铜绿油壶与钢凿颜料阴影，触觉震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "菜场里的鱼摊",
       "alt": "粗麻画布四角微露棕黄底色，三条银蓝色海鱼斜排在白蓝厚涂的碎冰块上，占画面约三分之二，鱼身由一道道明显凸起的宽刮刀笔触堆出；右下方摆着两只厚涂暖黄色切开柠檬，上方背景用大片浓暗紫色刮刀笔触铺底，侧光把每块颜料的凸起棱边和细小投影照得清清楚楚。",
       "tool": "image_gen:generate_image",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4718f93f71ccb1d4f4f670944de85699318ac8630ec8a18581db4cd88a3dd097",
-      "at": "2026-12-25T15:27:06"
+      "at": "2026-12-25T15:27:06",
+      "superseded": true,
+      "supersededBy": "example-gemini-2cd23515.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c2be633dd163e5703789f19781f3160335bcfd46c6161ef1c19394eb781bd211",
-      "at": "2026-12-25T15:27:07"
+      "at": "2026-12-25T15:27:07",
+      "superseded": true,
+      "supersededBy": "example-gemini-2cd23515.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "现代编辑风无描边几何扁平创意工作室商业插画",
+      "alt": "扁平商业插画（W0150）原创示范作品：现代编辑风无描边几何扁平创意工作室商业插画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级国际杂志《The New Yorker》/《Monocle》编辑审美「扁平商业插画（Flat Editorial Commercial Illustration）」：极其利落优雅、**无黑色描边的简洁几何色块构成，仅辅以克制的极细腻干粉颗粒噪点肌理增加高级温度**；展现阳光洒满的现代设计创意工作室一隅——硕大绿叶龟背竹、极简意式咖啡机、几何桌面摆件与两位自然协作的简化人物侧影；明快鼠尾草绿、珊瑚橙、钴蓝与奶油白配色，零文字。画幅 16:9 满出血无边框。\nRefined contemporary flat editorial commercial vector-style illustration (Monocle / Kinfolk magazine design polish), horizontal 16:9 full-bleed. Bright cheerful creative design studio corner composed cleanly of crisp un-outlined flat geometric shapes subtly enriched with ultra-fine delicate stippled grain noise: oversized stylized monstera leaves, a sleek terracotta espresso machine, clean architectural desk props, and two gracefully simplified geometric designers collaborating effortlessly over abstract color swatches. Sophisticated restrained palette of sage green, coral-terracotta, deep cobalt, warm mustard, and crisp cream. Strictly ZERO text, no logos, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-146/W0150",
+      "taskId": "F01-146",
+      "file": "example-gemini-ea824023.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "ea8240239828b510ab124a2e1c8810f4afa58754b2abef91dd736decca21d12c",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "无描边几何色块叠加细微噪点，清爽现代零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯色块无描边的扁平风景插画：青绿色天空飘着两朵圆润白蓝云，远处重叠着青绿山丘，前景是大片土黄色地面与深灰铁轨；木棚小车站的站台长椅上蜷着一只浅黄猫，站台中央一名身穿珊瑚红长衣、提着珊瑚红旧箱子的人正在等车，造型圆润概括。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "dfffb38a9bbb3c6130ca8fc5886b0d4f2f742661ef71556ac6887028cfc261b6",
-      "at": "2026-12-24T22:54:59"
+      "at": "2026-12-24T22:54:59",
+      "superseded": true,
+      "supersededBy": "F01-146",
+      "supersededAt": "2026-12-29T10:24:05"
     },
     {
       "role": "example",

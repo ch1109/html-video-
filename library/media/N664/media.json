@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "白石拱桥与炽红洋红树林靛黑晴空 Aerochrome 近红外假色摄影",
+      "alt": "红外摄影（W0363）原创示范作品：白石拱桥与炽红洋红树林靛黑晴空 Aerochrome 近红外假色摄影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实近红外假色胶片实拍（Kodak Aerochrome 红外风貌）：晴朗盛夏的古老白色石拱小桥掩映在繁茂树林与溪畔草坪间，在不可见近红外波段下，全部树叶与草坡绽放出炽烈超现实的洋红、绯红与珊瑚粉，晴朗天空压成极深沉的靛青近黑，衬托洁白明亮的石桥与倒映在黑蓝水面上的红叶。画幅 3:2 满出血，零文字。\nAuthentic false-color near-infrared film photograph in the style of Kodak Aerochrome, 3:2 horizontal full-bleed. A serene weathered white stone footbridge nestled beside dense riverside woodland and rolling meadow under crisp clear summer sun. Infrared wood-effect turns all living foliage and grass into vivid incandescent crimson, magenta, and coral pink against a strikingly deep dark indigo sky and glassy cobalt stream, crisp analog film grain, strictly NO fake Instagram hue shift, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-240/W0363",
+      "taskId": "F01-240",
+      "file": "example-gemini-88379dfa.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "88379dfadc4224b8092f158c29f4e6527d34ce5034c2626c5d789313e5e622b9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "典型近红外树叶绯红配深靛黑晴空，石桥与水面反射干净锐利。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "假色近红外摄影呈现的山脚木构小车站，山林、灌木与铁道旁草丛全部转为炽红与洋红色，晴空沉为极深靛青近黑并飘浮洁白云朵；左侧木站棚下长椅上卧着一只猫，站台中央一名穿米色风衣的旅人侧身面向右侧、右手提着棕色旧皮箱，肤色偏苍白光滑，建筑与铁轨呈中性灰褐且锐利清晰，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "485a5f117de6e1e8e9a7952102a99f15ef02c7d8411445ddaa49060430de8147",
-      "at": "2026-12-27T18:55:49"
+      "at": "2026-12-27T18:55:49",
+      "superseded": true,
+      "supersededBy": "F01-240",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

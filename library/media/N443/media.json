@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "19世纪巴黎平版石印画晨雾铸铁温室与园丁柔和蜡笔粒感",
+      "alt": "石版画（W0252）原创示范作品：19世纪巴黎平版石印画晨雾铸铁温室与园丁柔和蜡笔粒感。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "19世纪晚期法国巴黎收藏级「石版画（Stone Lithograph）」原印质感：微暖石印棉纸上，**彻底区别于木刻刀痕——呈现出油性石印蜡笔在细腻石灰石板颗粒上摩擦留下的极其温柔沙砾状明暗肌理**；描绘清晨淡雾中优雅高挑的维多利亚铸铁玻璃植物温室与提着铜水壶修剪蕨叶的园丁背影，深沉暖炭灰配合极其克制淡雅的浅橄榄绿石印双套色，零文字。画幅 3:4 满出血。\nAuthentic late 19th-century Parisian two-color Stone Lithograph print on soft textured cream rag paper, vertical 3:4 full-bleed. Serene misty morning inside an ornate cast-iron Victorian botanical conservatory where a solitary gardener in apron waters lush ferns with a brass watering can beneath arching iron ribs. Unmistakable stone-lithograph materiality: velvety sandy-grain greasy crayon shading texture drawn directly on porous limestone — soft feathered tonal edges with ZERO harsh woodcut chisel gouges. Restrained muted charcoal-gray ink paired sparingly with pale sage-olive tint stone. Strictly NO text, NO watermark, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-183/W0252",
+      "taskId": "F01-183",
+      "file": "example-gemini-85d220c4.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "85d220c43e226209d845c92d6f7f52292bb9d434ea39cb0db8210e006788bcb1",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "石灰石板蜡笔沙砾肌理配淡橄榄双套色，与木刻区隔清晰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以复古彩色石版画技法印制山脚木石小车站：油性蜡笔在颗粒石面留下的软糯粉状笔触贯穿全图，天空、远山树林与月台暗部呈平滑细腻的灰青与暖褐渐晕，毫无木刻硬刀口或铜版凹压边；整体采用低饱和灰绿、赭红、米黄复古套色；左侧站房檐下长椅卧着一只虎斑猫，中左戴鸭舌帽的旅人右手提旧皮箱面向弯曲伸入青绿山谷的双轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3933661d2c1f41367c89bc2d955f4396c0bfdd790ad131e74f9b3ff15f512d8c",
-      "at": "2026-12-27T15:02:04"
+      "at": "2026-12-27T15:02:04",
+      "superseded": true,
+      "supersededBy": "F01-183",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

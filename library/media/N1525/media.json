@@ -1,0 +1,39 @@
+{
+  "id": "N1525",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "超低频下潜落点",
+      "alt": "前半段纯正弦 140Hz→32Hz 超低频下潜，后半段叠加受控二次谐波增强中小扬声器可听度",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Sub-Bass Drop & Harmonics (超低频下潜落点): 前半段纯正弦 140Hz→32Hz 超低频下潜，后半段叠加受控二次谐波增强中小扬声器可听度 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2152/N1525/audio",
+      "file": "audio-504ffaf3.wav",
+      "type": "audio",
+      "seconds": 6.4,
+      "lufs": -12.6,
+      "qualityScore": 96,
+      "sha": "504ffaf35d4b0846acece978865cd9191cded4f0e1f4471ccce2ddc5453eb3cf",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "超低频下潜落点 · 声学频谱波形图",
+      "alt": "前半段纯正弦 140Hz→32Hz 超低频下潜，后半段叠加受控二次谐波增强中小扬声器可听度（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Sub-Bass Drop & Harmonics (超低频下潜落点): 前半段纯正弦 140Hz→32Hz 超低频下潜，后半段叠加受控二次谐波增强中小扬声器可听度 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2152/N1525/spectrogram",
+      "file": "example-83b212b1.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "83b212b178793547e68570a27e201cdbb79e36d77a8fc702e801dd262300fb42",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

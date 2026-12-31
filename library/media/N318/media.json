@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "维多利亚雾气砖墙港黄铜铆钉飞艇外露齿轮压力表古金蒸汽朋克",
+      "alt": "蒸汽朋克（W0491）原创示范作品：维多利亚雾气砖墙港黄铜铆钉飞艇外露齿轮压力表古金蒸汽朋克。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精工写实电影概念级「蒸汽朋克（Steampunk）」：微雾笼罩的维多利亚红砖悬空船坞内，一艘庞大优雅的**黄铜与红铜铆接船壳蒸汽飞艇**正在缓缓充气停泊，艇侧外露精密黄铜齿轮组、交错红铜高压蒸汽管、厚重圆形无字压力表与喷吐温暖白汽的烟囱，整幅沉浸在怀旧深褐、铜锈绿与古金暖调中。画幅 16:9 满出血，零文字招牌。\nCinematic finely crafted Steampunk concept-art photograph, 16:9 horizontal full-bleed. Inside a misty Victorian red-brick sky-dock gantry, a grand airship built of riveted burnished brass and weathered copper plates hovers moored beside glowing gaslamps; exterior hull bristles with exposed interlocking brass clockwork gears, thick copper pressure pipes, blank glass pressure dials, and billowing plumes of warm white steam. Rich nostalgic sepia-bronze, tarnished verdigris, and antique gold palette, strictly NO plastic CGI gloss, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-342/W0491",
+      "taskId": "F01-342",
+      "file": "example-gemini-13731fa7.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "13731fa7ec0d50c3643baa37ac8847250025378172d075978223a2f62774b576",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "维多利亚红砖船坞黄铜铜绿铆接飞艇，蒸汽朋克材质考究。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "怀旧棕褐、深煤灰与古铜金暖调的维多利亚蒸汽朋克小车站插画，红砖与铆接铁板墙体嵌满外露黄铜齿轮、粗大铜质排汽管道与喷吐白雾的炽热锅炉，压力表盘仅保留指针无数字；站台中央旅人戴黄铜风镜礼帽、穿暗革大衣配怀表链提铜角旧皮箱，左侧铸铁木长椅坐着狸花猫，右侧停靠冒烟蒸汽机车，后方矗立白雪群峰。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "476ff7ebed5269f81d346f3eb402e35a56f69421e2b3079999c346b2334c2e30",
-      "at": "2026-12-27T01:51:45"
+      "at": "2026-12-27T01:51:45",
+      "superseded": true,
+      "supersededBy": "F01-342",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

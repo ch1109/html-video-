@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "金箔螺旋生命之树与孔雀蓝几何镶嵌装饰画",
+      "alt": "维也纳分离派（W0062）原创示范作品：金箔螺旋生命之树与孔雀蓝几何镶嵌装饰画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "20世纪初维也纳分离派（Vienna Secession）华丽平面装饰壁画：哑光深象牙与温暖古铜背景上，一棵对称舒展的金色螺旋卷曲生命之树枝干伸向四角，枝间镶嵌着精密排布的方格黑檀、拉丝金箔三角形、孔雀蓝绿釉彩圆点与优雅红宝石螺旋漩涡，将高度平面化的几何秩序与手工艺金箔奢华完美融合。画幅 2:3 满出血无边框。\nAuthentic early 1900s Vienna Secession decorative panel artwork (Secessionist golden-phase mosaic sensibility), vertical 2:3 full-bleed. Graceful symmetrically swirling gilded branches of a stylized Tree of Life unfurling across a softly aged ivory-and-bronze ground, inlaid with disciplined geometric mosaic clusters of hammered gold leaf, matte ebony rectangles, turquoise-peacock enamel circles, coral spiral accents, and delicate pearlescent dots. Rich tactile gilded metallic sheen juxtaposed with flat stylized ornament. Strictly no human figure, no text, no watermark, no outer picture frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-081/W0062",
+      "taskId": "F01-081",
+      "file": "example-gemini-9c423df9.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "9c423df99db8946b4f93a017d5d2c4f32ef428a41d6fd31aa17312ff72ff1e47",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "对称螺旋金箔生命之树嵌黑檀方格与孔雀蓝釉圆，手工艺金属奢华与平面几何秩序完美融合。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以维也纳分离派华丽金箔拼贴与几何镶嵌平面装饰风格绘制山脚小车站：画面左右两侧矗立由黑白棋盘格、三角块与金色月桂叶圆环构成的修长垂直柱状边框，顶部天空满铺闪亮金箔拼块；中左女性旅人的面部与双手采用柔和细腻的写实立体描绘，右手提旧棕色皮箱，身躯完全嵌入满布金色螺旋、黑白棋盘格与彩色马赛克小方块的扁平长袍中；中右几何镶嵌木长椅上趴着一只身披金色螺旋与方格纹样的虎斑猫，背景为金褐镶嵌小车站与金色三角马赛克群山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "cbfc6ce49de530f419fb746b053ebf1a9c53bf5f282d7fb661b2f168c2290ff5",
-      "at": "2026-12-27T18:55:04"
+      "at": "2026-12-27T18:55:04",
+      "superseded": true,
+      "supersededBy": "F01-081",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

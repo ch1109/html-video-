@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "清冷天光下粗凿点痕天然花岗岩青灰斑晶与古老苔痕沉稳石雕狮子局部",
+      "alt": "石雕（W0555）原创示范作品：清冷天光下粗凿点痕天然花岗岩青灰斑晶与古老苔痕沉稳石雕狮子局部。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "厚重古老实物摄影「石雕（Stone Carving）」：清冷阴天室外庭院自然光下，近距离特写一座由整块浅青灰天然花岗岩打凿而成的古典沉稳石刻飞翼或卷云兽首局部——清晰展现**岩石内天然石英云母矿物斑晶、沉重深沉的天然石脉纹理、以及石匠手工敲击留下的细密锐利凿点麻面肌理**，背阴凹缝间自然栖生微量干燥淡绿地衣，沉稳刚硬永恒感十足。画幅 4:3 满出血，零文字。\nAuthentic museum outdoor close-up photograph of carved monumental granite Stone Carving relief, 4:3 horizontal full-bleed. Cool overcast daylight raking across a noble weathered classical carved lion-mane curl and scroll volute hewn from solid pale blue-gray granite; clearly visible sparkling natural mineral flecks, stony veins, fine hand-pecked point-chisel dimple textures across unpolished faces, and whisper-thin flecks of dry pale lichen nestled in deep recessed shadows. Unyielding heavy stone weight, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-366/W0555",
+      "taskId": "F01-366",
+      "file": "example-gemini-6a2e63f0.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "6a2e63f00268cf725cd92776fa06b93d5b32d8677d85c5f50ee0a8d1c1d93beb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "风化花岗岩浮雕狮头卷草纹附着真实地衣青苔，凿纹极其自然。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "由冷灰色天然花岗岩与石灰岩整块雕凿而成的山脚小车站石雕实拍图：背景岩壁与群山保留粗糙密集的点凿锤痕与天然岩脉裂理，石质小车站、石轨枕、厚实石长椅及俯卧蜷睡其上的石猫与近乎正面微偏右站立、右手提石箱的鸭舌帽旅人均为冷灰颗粒岩质，整体体量沉稳厚重、边角敦实无纤细悬挑，侧光照出清晰的矿物斑晶颗粒与冷硬岩面质感，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8b83d2fb43db2e1b1cf2893b97366897d2c2ac524ffc47ae518c8c220b5f0050",
-      "at": "2026-12-27T18:56:18"
+      "at": "2026-12-27T18:56:18",
+      "superseded": true,
+      "supersededBy": "F01-366",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

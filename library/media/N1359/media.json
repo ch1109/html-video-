@@ -1,0 +1,27 @@
+{
+  "id": "N1359",
+  "items": [
+    {
+      "role": "video",
+      "subject": "正向动力学层级继承",
+      "alt": "纯白画册底三节工业机械臂（PARENT·J1 → CHILD·J2 → CHILD·J3），实时演示局部角叠加传递与朱红末端轨迹弧。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Forward Kinematics (FK) Hierarchy (正向动力学层级继承) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P0/W1742/N1359/video",
+      "file": "video-ecc1cb94.mp4",
+      "poster": "video-ecc1cb94.jpg",
+      "code": "video-ecc1cb94.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "ecc1cb9423b9488dca7c30155bd76d9e9b895219c25e64c9969f44c0b0807331",
+      "at": "2026-12-30T21:31:48"
+    }
+  ]
+}

@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "仿生学 Voronoi 多孔素白哑光骨瓷薄壁结构微距实拍",
+      "alt": "Voronoi 图形（W0528）：密排不规则凸多边形胞腔孔洞无缝切分曲面薄壁骨瓷雕塑，柔侧光雕刻多层内腔阴影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "仿生学 Voronoi 多孔陶瓷薄壁结构特写，温润哑光骨瓷质感与错落胞腔孔洞，柔侧光显壁厚阴影，4:3 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N701",
+      "taskId": "W10-N701",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-4/images/N701.jpg",
+      "file": "example-gemini-5a314958.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "1.33",
+      "sha": "5a31495840ef0febeb138c4720a77b3362030064fd622f5df76bbfd54b6a2a3e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "骨瓷微孔颗粒与薄壁嵌套深影极其逼真，彻底摆脱冷冰冰电子贴图。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:42:05"
+    },
+    {
+      "role": "example",
       "subject": "多边形Voronoi胞格切分",
       "alt": "整张 16:9 画面被密密麻麻、互不重叠的不规则凸多边形 Voronoi 胞格无接缝切分铺满，胞格大小随多个疏密中心自然过渡，大多数顶点呈三线交汇的有机蜂巢龟裂结构，胞格内部由中心向外渐填柔和青绿、碧蓝与暖琥珀石釉色，黑色边界线锐利清晰如蜻蜓翅脉，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "262f5b25ae9f5876618e1ca9eac5b1e53f2e677c1ea60dd8581d01aa64e2d922",
-      "at": "2026-12-27T18:56:01"
+      "at": "2026-12-27T18:56:01",
+      "superseded": true
     }
   ]
 }

@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗野主义清水混凝土图书馆悬挑天井仰拍",
+      "alt": "建筑摄影（宽幅 16:6）独立原创示范作品：粗野主义清水混凝土图书馆悬挑天井仰拍",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-021/W0342",
+      "taskId": "F01-021",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/G01/F01-021/images/01.jpg",
+      "prompt": "超宽幅 21:9 移轴建筑摄影：粗野主义清水混凝土图书馆悬挑天井与一线深湛晴空，木模纹与对拉孔真实，光影几何切割震撼。",
+      "file": "example-gemini-a31b9baf.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "1493:640",
+      "sha": "a31b9baf8e0af201ddf02dacbd732e3ffd1e3e1a5cb814e1338c90c1b9c2c9f8",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "超宽幅 21:9 移轴建筑摄影：粗野主义清水混凝土图书馆悬挑天井与一线深湛晴空，木模纹与对拉孔真实，光影几何切割震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "移轴建筑摄影风格正面平视构图，极简清水混凝土与深灰钢柱平顶小车站水平居中展开，所有垂直立柱与墙边线严格笔直平行无汇聚歪斜；大景深下前景碎石铁轨、站台立面与后方雪顶群山前后通透锐利，站台左侧立着提旧皮箱的旅人，右侧木长椅坐着一只狸花猫。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f80783cb3e419e6a3aa19bae31b8af5e122f672dc345aedf6ee7b579ac91430b",
-      "at": "2026-12-27T01:51:41"
+      "at": "2026-12-27T01:51:41",
+      "superseded": true,
+      "supersededBy": "example-gemini-a31b9baf.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

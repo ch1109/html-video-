@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "沿对角主轴悬浮展开的复古意式八角铝制摩卡壶爆炸分解图",
+      "alt": "爆炸分解图（W0191）：顶盖旋钮、八角上壶、金属滤网、密封圈、粉槽与下壶严格按物理顺序沿虚线轴线等距悬浮。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "沿对角主轴悬浮展开的复古意式摩卡壶爆炸结构图，铝制八角壶身、胶圈、滤网与旋钮，柔和工程灰底 4:3 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N394",
+      "taskId": "W10-N394",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-2/images/N394.jpg",
+      "file": "example-gemini-d4eb28b2.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "1.33",
+      "sha": "d4eb28b28109306bb52dde5c23fe357bd20a22e1bd44bcd6dbbfbf29d17a7db4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "全部 7 个核心部件装配顺序 100% 物理正确，虚线轴导轨清晰干净，零编号乱码。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:44"
+    },
+    {
+      "role": "example",
       "subject": "黄铜怀表分解",
       "alt": "纯净浅冷灰白底上，一只复古黄铜机械怀表的 9 组核心构件沿一条左下至右上的细黑点画装配中轴线均匀拉开悬浮，所有圆形构件保持统一等距椭圆透视倾角：从左下到右上严格按真实装配先后依次为带细刻度纹的拉丝黄铜底盖、嵌紫红宝石轴承的钢灰主夹板、带细齿的黄铜发条盒、咬合黄铜钢灰齿轮组与摆轮、仅绘纯短黑刻度与空白小秒盘无任何数字的白色表盘、位于白色表盘右上方（正面）且严格贴合表盘椭圆透视平面倾斜的三根黑色雕花指针、带表冠与吊环的黄铜中框表壳、透明弧形玻璃表镜及黄铜前表环。全图无文字数字、无零件序号与水印。",
       "tool": "Gemini 生图",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "0464de5f53aaa9185da596af298545969a888fc1def5040076feb44bc2fd1aaa",
-      "at": "2026-12-27T15:01:44"
+      "at": "2026-12-27T15:01:44",
+      "superseded": true
     }
   ]
 }

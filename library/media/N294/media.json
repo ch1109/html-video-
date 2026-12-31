@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "纽约客式讽刺漫画蘸水钢笔排线机械鸟与蒲公英跷跷板",
+      "alt": "政治漫画（W0174）原创示范作品：纽约客式讽刺漫画蘸水钢笔排线机械鸟与蒲公英跷跷板。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《纽约客》/19世纪杜米埃式经典「编辑讽刺漫画（Editorial Political Cartoon）」：米白微黄重磅版画纸上，极富幽默讽刺张力的粗犷蘸水钢笔交叉排线与克制淡灰绿水彩晕染；画面为一架悬在半空即将倾斜的木跷跷板——左端站着一只极其沉重、戴黑色高礼帽与燕尾服的庞大铁皮发条机械鸟，右端却仅有一株极细小迎风颤抖的野蒲公英稳稳压住平衡。**绝佳纯视觉隐喻，严格零文字零标注气泡**。画幅 3:4 满出血。\nClassic New Yorker / Honoré Daumier inspired editorial satirical ink cartoon on faintly aged cream rag paper, vertical 3:4 full-bleed. Expressive witty dip-pen black ink cross-hatching accented sparingly with muted slate-gray and sage watercolor washes. Pure visual metaphor with zero words: a wooden seesaw balanced precariously across a small stone pivot — on the left crouches an absurdly pompous oversized brass clockwork mechanical bird wearing a black top hat and tailored tailcoat, effortlessly counterbalanced on the right by one tiny delicate wild dandelion stem. Sharp ironic hand-drawn editorial character, strictly NO captions, NO speech bubbles, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-155/W0174",
+      "taskId": "F01-155",
+      "file": "example-gemini-1e2af090.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "1e2af090dcd34d49c6bc6aa46011142494fb321e0a2842e8edb2d937f940af2d",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "发条机械鸟与小蒲公英反差视觉隐喻绝妙，零文字零气泡。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "传统报刊社论漫画风格，采用粗细有致的黑色钢笔墨线、密集交叉排线与简明淡彩套色；画面中央虚构大鼻子旅人头大身小、弯腰瞪眼盯着空铁轨，手提不成比例的巨型旧皮箱（贴满无字几何色块贴纸），右侧长椅上胖猫捂嘴眯眼偷笑，形成强烈幽默讽刺反差，全程无任何文字标签或对白气泡。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6c01c551740b3cf26b6125f609d6453f757e7d8f0c1377965931724254b23221",
-      "at": "2026-12-27T01:51:36"
+      "at": "2026-12-27T01:51:36",
+      "superseded": true,
+      "supersededBy": "F01-155",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

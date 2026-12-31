@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "蛇形螺旋大理石阶梯与冷粉翡翠光影长廊",
+      "alt": "风格主义（竖幅 2:3）独立原创示范作品：蛇形螺旋大理石阶梯与冷粉翡翠光影长廊",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-037/W0009",
+      "taskId": "F01-037",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-037/images/01.jpg",
+      "prompt": "风格主义蛇形螺旋大理石阶梯：夸张拉长空间与飘扬粉白丝绸，酸粉/翡翠绿/珍珠灰/深群青诡谲舞台配色极其精准。",
+      "file": "example-gemini-4cfff744.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "4cfff74451f7673e3cfd8bd1ec2aa8b73c221f3e7240a02d3373452bcff17b42",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "风格主义蛇形螺旋大理石阶梯：夸张拉长空间与飘扬粉白丝绸，酸粉/翡翠绿/珍珠灰/深群青诡谲舞台配色极其精准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以风格主义夸张修长形体与酸冷撞色油画描绘峡谷小车站：画面最左边缘立着一位颈项、躯干与修长手指明显拉长、头部偏小的女性旅人，身体呈 S 形螺旋拧转并侧首回望，双手提着一只破旧皮箱，衣裙为反光刺眼的粉红、酸黄、冷绿与橘红丝绸撞色；她身旁木长椅上坐着一只虎斑猫，后方石木候车棚与弯向右侧峡谷深处的铁轨透视陡峭拥挤，背景陡峭岩山上方翻涌紫灰与酸黄云层，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a51e6b05e9ef1889ed02615ca53bd695dfcd053689f057034eb5adb986fdfccf",
-      "at": "2026-12-27T18:54:54"
+      "at": "2026-12-27T18:54:54",
+      "superseded": true,
+      "supersededBy": "example-gemini-4cfff744.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

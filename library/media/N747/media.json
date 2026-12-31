@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "青石板市集微光琥珀金褐色半透明圆润晶亮硬糖浆镂空游龙糖画粘细竹签",
+      "alt": "糖画（W0561）原创示范作品：青石板市集微光琥珀金褐色半透明圆润晶亮硬糖浆镂空游龙糖画粘细竹签。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "充满童年庙会回忆的非遗「糖画（Sugar Painting）」微距实物摄影：温润哑光青灰石板台面旁，一只逆光微举的透明琥珀金褐色手工糖画——**完全由熔化熬煮的纯天然麦芽硬糖浆趁热快速浇铸成粗细连贯变化、圆润立体晶莹反光的镂空翩翩凤鸟（或游龙）造型**，底部牢牢凝固贴附在一根纤细原色竹签之上，阳光穿透糖丝绽放极其诱人的焦糖琥珀宝石光泽。画幅 3:4 满出血，零文字。\nMouthwatering tactile macro photograph of authentic Chinese traditional hand-poured Sugar Painting (tanghua), 3:4 vertical full-bleed. Gently backlit against a softly blurred dusky dark-slate street market background, a delicate translucent golden-amber hard caramel sugar phoenix sculpture is poured from continuous sweeping ribbons of glossy melted syrup tapering thick-to-thin with smoothly rounded sparkling glass-like edges, firmly fused onto a slender natural bamboo skewer catching warm honey specular highlights, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-370/W0561",
+      "taskId": "F01-370",
+      "file": "example-gemini-f8166c5f.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "f8166c5f5596b238cc1689fdafec6c2b967bd157b9d947026ee9080728dfcdb9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "琥珀半透明麦芽糖凤凰与纤细糖丝迎光闪烁，老街虚化极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "深灰天然石板上的传统民间琥珀色糖画山脚小车站微距实拍图：全部由温热琥珀金褐色半透明硬糖浆连续浇铸而成，外轮廓为圆鼓晶亮的粗糖线，山脊、屋顶与树冠内部交织细密镂空糖丝，底部斜压粘附一根细长天然竹签；糖丝清晰勾勒出带翘檐的小车站亭、左侧长椅上蜷卧的小猫、背身略偏右侧头站立、右手提旧箱的旅人、铁轨与起伏远山，受光面闪耀糖浆高光，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1fc3f5fa64fad1cd4a485d5900325709ab89acb9d242ee1df80f97c8ba20ade9",
-      "at": "2026-12-27T18:56:20"
+      "at": "2026-12-27T18:56:20",
+      "superseded": true,
+      "supersededBy": "F01-370",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

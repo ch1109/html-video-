@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "维米尔式北向柔和散射大窗光陶艺双手与湿陶瓶",
+      "alt": "F12 柔和窗光（W0992）原创示范作品：维米尔式北向柔和散射大窗光陶艺双手与湿陶瓶。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "电影摄影级「柔和窗光（Soft Window Light）」实拍摄影：幽静深胡桃木老陶艺作坊内，画面左侧一扇看不见窗框边界的宽阔北向阴天散射大窗倾泻下**如丝绸般柔润均匀、几乎完全无锐利阴影硬边的自然冷暖过渡窗光**，温柔包裹着一双沾满湿陶泥的专注双手与拉坯机上旋转成型的哑光陶瓶，暗部深邃透气绝不死黑，真实中画幅胶片颗粒质感。画幅 3:4 满出血无边框。\nFine-art editorial photograph demonstrating classic Vermeer-like Soft Window Light, vertical 3:4 full-bleed. Inside a serene dimly shadowed dark-timber pottery studio, vast diffused overcast northern daylight pours generously from an off-camera side window, delicately sculpting an artisan's clay-dusted hands gently shaping a smooth matte wet ceramic vase spinning on a wheel. Silky feather-soft light-to-shadow roll-off with zero harsh shadow edges, rich breathable dark wood shadows, authentic organic texture. Strictly no window glare, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F12-001/W0992",
+      "taskId": "F12-001",
+      "file": "example-gemini-12b3b69b.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "12b3b69ba9438f909822797a3916dbd68995824a12b087a21cd9337869f8e183",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "大面积柔和散射窗光如丝滑过渡，双手拉坯陶土质感极其温润自然。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "理发店的老师傅",
       "alt": "老旧理发店内，白发老师傅低头握剃刀给闭眼的客人刮后颈，两人位于画面中偏左，左侧木窗射入自然光，墙面斑驳，右边缘切到半把旧棕色理发椅。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

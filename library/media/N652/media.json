@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "满铺无留白土红靛蓝矿彩火焰云纹草木侧身皮影舞者巴厘岛卡马桑传统绘画",
+      "alt": "巴厘岛传统绘画（W0455）原创示范作品：满铺无留白土红靛蓝矿彩火焰云纹草木侧身皮影舞者巴厘岛卡马桑传统绘画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "印尼巴厘岛纯正卡马桑村（Kamasan）传统布画「巴厘岛传统绘画」：粗糙微黄棉麻画布整幅**满铺极密几乎零留白**的平面叙事构图，纤细乌黑轮廓线条精细描绘戴高耸金冠、穿金边沙龙长裙的皮影般侧身尖脸神灵舞者，置身于层叠起伏的卷焰云纹（Patra）、热带棕榈芭蕉与波涛间，采用纯朴温润的天然土红、靛蓝、赭石、墨黑矿彩。画幅 3:2 满出血，零文字。\nAuthentic traditional Balinese Kamasan narrative painting on aged textured cotton cloth, 3:2 horizontal full-bleed. Dense horror-vacui all-over flat tapestry composition with minimal blank space: slender expressive profile figures resembling wayang shadow puppets in gold-trimmed sarongs and towering tiered crowns surrounded by rhythmic swirling flame-cloud motifs, stylized jungle foliage, and decorative river waves. Natural earthy mineral pigments of brick terracotta, muted indigo, warm ochre, cream, and carbon black outlines, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-312/W0455",
+      "taskId": "F01-312",
+      "file": "example-gemini-2b03454c.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "2b03454cc530267de55b2d4ec3e78c77f9c05eeece2aedc013305a078e7f8b0f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "巴厘岛卡马桑满铺无留白矿彩叙事布画，细节震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "满铺几乎无留白的巴厘岛传统布画。均匀细黑墨线配赭红、土黄、靛蓝、深绿与骨白矿彩平涂，上部天空排满波浪火焰状红褐层叠卷云，四周塞满繁茂芭蕉棕榈与螺旋岩纹山峰；中景巴厘雕花木亭小站棚内雕花长椅上坐着一只带卷草花纹的猫，头戴金冠、身着金边沙龙的皮影风侧身旅人左手提旧箱子站于站台，弯折铁轨横穿前景。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "7c030863bc9cc6f9772bbb01eb61f27086fd46c6c3a609adbe0d34b442e56bb5",
-      "at": "2026-12-27T18:55:45"
+      "at": "2026-12-27T18:55:45",
+      "superseded": true,
+      "supersededBy": "F01-312",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

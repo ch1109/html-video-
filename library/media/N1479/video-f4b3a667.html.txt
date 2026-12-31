@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>横转竖安全区重构底框 · 16:9-to-9:16 Safe Reframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #E8E4DC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 72px rgba(24, 22, 18, 0.16);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOutQuint(t) { return 1 - Math.pow(1 - clamp01(t), 5); }
+  function easeInOutCubic(t) {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // Draw live 16:9 architectural facade daylight/shadow motion inside a rect
+  function drawArchitecturalViewport(x, y, w, h, t, isBlurred) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+
+    // Sky gradient (warm afternoon architectural daylight)
+    const sky = ctx.createLinearGradient(x, y, x + w, y + h);
+    sky.addColorStop(0, isBlurred ? '#C5BEB2' : '#B9C8D4');
+    sky.addColorStop(0.55, isBlurred ? '#A99F91' : '#D9D3C7');
+    sky.addColorStop(1, isBlurred ? '#7E766B' : '#9E9486');
+    ctx.fillStyle = sky;
+    ctx.fillRect(x, y, w, h);
+
+    // Animated sunlight sweep angle
+    const sunShift = Math.sin((t / DURATION) * Math.PI * 2) * 0.5 + 0.5;
+    const sunX = lerp(x + w * 0.12, x + w * 0.88, sunShift);
+
+    // Warm sunbeam wash
+    const sunGlow = ctx.createRadialGradient(sunX, y + h * 0.15, 10, sunX, y + h * 0.35, w * 0.75);
+    sunGlow.addColorStop(0, isBlurred ? 'rgba(252, 238, 210, 0.38)' : 'rgba(255, 244, 218, 0.52)');
+    sunGlow.addColorStop(1, 'rgba(255, 244, 218, 0)');
+    ctx.fillStyle = sunGlow;
+    ctx.fillRect(x, y, w, h);
+
+    if (isBlurred) {
+      // Soft abstract architectural light blocks for extended blurred backdrop
+      ctx.fillStyle = 'rgba(72, 68, 62, 0.32)';
+      ctx.fillRect(x - 10, y + h * 0.18, w * 0.42, h * 0.65);
+      ctx.fillStyle = 'rgba(218, 206, 188, 0.25)';
+      ctx.fillRect(x + w * 0.45, y + h * 0.08, w * 0.58, h * 0.78);
+      ctx.fillStyle = 'rgba(42, 46, 52, 0.36)';
+      ctx.fillRect(x, y + h * 0.62, w, h * 0.42);
+      ctx.restore();
+      return;
+    }
+
+    // Crisp minimalist brutalist/modernist architectural facade (vertical lines corrected — tilt-shift!)
+    // Left tower facade
+    const b1x = x + w * 0.08;
+    const b1w = w * 0.34;
+    const b1Grad = ctx.createLinearGradient(b1x, y, b1x + b1w, y);
+    b1Grad.addColorStop(0, '#5D6166');
+    b1Grad.addColorStop(1, '#3F4348');
+    ctx.fillStyle = b1Grad;
+    ctx.fillRect(b1x, y + h * 0.14, b1w, h * 0.86);
+
+    // Sunlit side of left tower
+    ctx.fillStyle = '#CFC7B9';
+    ctx.fillRect(b1x + b1w, y + h * 0.14, w * 0.12, h * 0.86);
+
+    // Right modernist colonnade tower
+    const b2x = x + w * 0.58;
+    const b2w = w * 0.36;
+    const b2Grad = ctx.createLinearGradient(b2x, y, b2x + b2w, y + h);
+    b2Grad.addColorStop(0, '#DDD5C7');
+    b2Grad.addColorStop(1, '#B6ACA0');
+    ctx.fillStyle = b2Grad;
+    ctx.fillRect(b2x, y + h * 0.06, b2w, h * 0.94);
+
+    // Window grid on right building
+    ctx.fillStyle = 'rgba(46, 54, 62, 0.68)';
+    const cols = 4;
+    const rows = 5;
+    const pad = w * 0.025;
+    const cw = (b2w - pad * (cols + 1)) / cols;
+    const ch = (h * 0.82 - pad * (rows + 1)) / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const wx = b2x + pad + c * (cw + pad);
+        const wy = y + h * 0.12 + pad + r * (ch + pad);
+        ctx.fillRect(wx, wy, cw, ch);
+      }
+    }
+
+    // Dynamic diagonal sunlight shadow sweeping smoothly across facade
+    const shadowOffset = lerp(-w * 0.25, w * 0.38, sunShift);
+    ctx.fillStyle = 'rgba(28, 34, 40, 0.22)';
+    ctx.beginPath();
+    ctx.moveTo(x + shadowOffset, y);
+    ctx.lineTo(x + shadowOffset + w * 0.42, y);
+    ctx.lineTo(x + shadowOffset + w * 0.12, y + h);
+    ctx.lineTo(x + shadowOffset - w * 0.30, y + h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle crisp vertical optical alignment hairlines
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    ctx.moveTo(b1x + b1w, y + h * 0.14);
+    ctx.lineTo(b1x + b1w, y + h);
+    ctx.moveTo(b2x, y + h * 0.06);
+    ctx.lineTo(b2x, y + h);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawGalleryBackdrop() {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#F5F3EE');
+    bg.addColorStop(1, '#EAE6DD');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Center vertical divider hairline
+    ctx.strokeStyle = 'rgba(24, 24, 24, 0.10)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5, 48);
+    ctx.lineTo(W * 0.5, H - 48);
+    ctx.stroke();
+  }
+
+  function drawLeftBadExample(t) {
+    const cx = W * 0.25;
+    const frameW = 306;
+    const frameH = 544; // Exact 9:16
+    const fx = Math.round(cx - frameW * 0.5);
+    const fy = 114;
+
+    // Header badge: 反例 · 裸黑边直裁
+    ctx.save();
+    ctx.fillStyle = '#B83A2D';
+    ctx.fillRect(fx, 62, 10, 10);
+    ctx.fillStyle = '#181818';
+    ctx.font = `600 18px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('反例 · 裸黑边直裁', fx + 18, 67.5);
+
+    ctx.fillStyle = '#757068';
+    ctx.font = `400 12.5px ${FONT_SANS}`;
+    ctx.fillText('上下 68% 无效死黑 · 主体压扁孤立', fx + 18, 89);
+    ctx.restore();
+
+    // Soft gallery drop shadow
+    ctx.save();
+    ctx.shadowColor = 'rgba(20, 18, 15, 0.14)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 12;
+    roundRectPath(fx, fy, frameW, frameH, 12);
+    ctx.fillStyle = '#0A0A0B';
+    ctx.fill();
+    ctx.restore();
+
+    // Clip to 9:16 frame
+    ctx.save();
+    roundRectPath(fx, fy, frameW, frameH, 12);
+    ctx.clip();
+
+    // Dead black fill
+    ctx.fillStyle = '#09090B';
+    ctx.fillRect(fx, fy, frameW, frameH);
+
+    // Cramped 16:9 viewport squeezed in middle (slightly squashed vertically to show bad framing)
+    const vw = frameW;
+    const vh = Math.round(vw * 9 / 16); // 172px
+    const vy = Math.round(fy + (frameH - vh) * 0.5);
+    drawArchitecturalViewport(fx, vy, vw, vh, t, false);
+
+    // Subtle diagnostic hatching on dead black zones
+    ctx.strokeStyle = 'rgba(184, 58, 45, 0.16)';
+    ctx.lineWidth = 1;
+    for (let d = -frameW; d < frameW + 200; d += 18) {
+      // Top dead zone
+      ctx.beginPath();
+      ctx.moveTo(fx + d, fy);
+      ctx.lineTo(fx + d - 180, vy);
+      ctx.stroke();
+      // Bottom dead zone
+      ctx.beginPath();
+      ctx.moveTo(fx + d, vy + vh);
+      ctx.lineTo(fx + d - 180, fy + frameH);
+      ctx.stroke();
+    }
+
+    // Minimal muted labels inside dead black zones
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('DEAD LETTERBOX · 34%', fx + frameW * 0.5, fy + (vy - fy) * 0.5);
+    ctx.fillText('DEAD LETTERBOX · 34%', fx + frameW * 0.5, vy + vh + (fy + frameH - (vy + vh)) * 0.5);
+
+    ctx.restore();
+
+    // Crisp outer frame stroke
+    roundRectPath(fx, fy, frameW, frameH, 12);
+    ctx.strokeStyle = 'rgba(24, 24, 24, 0.16)';
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+  }
+
+  function drawRightGoodExample(t) {
+    const cx = W * 0.75;
+    const frameW = 306;
+    const frameH = 544; // Exact 9:16
+    const fx = Math.round(cx - frameW * 0.5);
+    const fy = 114;
+
+    const reveal = easeOutQuint(clamp01(t / 0.65));
+
+    // Header badge: 正例 · 重构底框
+    ctx.save();
+    ctx.fillStyle = '#1F6E54';
+    ctx.fillRect(fx, 62, 10, 10);
+    ctx.fillStyle = '#181818';
+    ctx.font = `600 18px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('正例 · 重构底框', fx + 18, 67.5);
+
+    ctx.fillStyle = '#57534C';
+    ctx.font = `400 12.5px ${FONT_SANS}`;
+    ctx.fillText('柔焦延伸底框 · 安全区主标题 + 双行高可读字幕', fx + 18, 89);
+    ctx.restore();
+
+    // Soft gallery drop shadow
+    ctx.save();
+    ctx.shadowColor = 'rgba(20, 18, 15, 0.16)';
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 12;
+    roundRectPath(fx, fy, frameW, frameH, 12);
+    ctx.fillStyle = '#1E1D1B';
+    ctx.fill();
+    ctx.restore();
+
+    // Clip to 9:16 frame
+    ctx.save();
+    roundRectPath(fx, fy, frameW, frameH, 12);
+    ctx.clip();
+
+    // 1. Blurred extended background filling entire 9:16 frame
+    drawArchitecturalViewport(fx, fy, frameW, frameH, t, true);
+
+    // Subtle dark atmospheric glass veil over extended background
+    const veil = ctx.createLinearGradient(fx, fy, fx, fy + frameH);
+    veil.addColorStop(0, 'rgba(20, 22, 24, 0.72)');
+    veil.addColorStop(0.28, 'rgba(20, 22, 24, 0.48)');
+    veil.addColorStop(0.72, 'rgba(20, 22, 24, 0.56)');
+    veil.addColorStop(1, 'rgba(14, 16, 18, 0.86)');
+    ctx.fillStyle = veil;
+    ctx.fillRect(fx, fy, frameW, frameH);
+
+    // Safe-zone geometry
+    const rightAvoidW = 54; // Right interactive icon avoidance strip
+    const safeLeft = fx + 18;
+    const safeRight = fx + frameW - rightAvoidW - 10;
+    const safeW = safeRight - safeLeft;
+
+    // 2. Top main title band (inside top safe zone)
+    const titleY = fy + 62 + lerp(10, 0, reveal);
+    ctx.save();
+    ctx.globalAlpha = lerp(0.4, 1, reveal);
+
+    // Editorial small kicker
+    ctx.fillStyle = '#D9B07E';
+    ctx.fillRect(safeLeft, titleY - 22, 22, 2.5);
+    ctx.font = `500 10.5px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('OPTICS BRIEF · 01', safeLeft + 30, titleY - 20.5);
+
+    // Main title: 三分钟读懂移轴光学
+    ctx.fillStyle = '#F7F4EE';
+    ctx.font = `700 21px ${FONT_SANS}`;
+    ctx.fillText('三分钟读懂移轴光学', safeLeft, titleY + 6);
+
+    ctx.fillStyle = 'rgba(247, 244, 238, 0.62)';
+    ctx.font = `400 11.5px ${FONT_SANS}`;
+    ctx.fillText('建筑摄影透视校正实战解析', safeLeft, titleY + 30);
+    ctx.restore();
+
+    // 3. Crisp 16:9 core viewport in center
+    const vw = frameW - 20;
+    const vh = Math.round(vw * 9 / 16); // 161px
+    const vx = fx + 10;
+    const vy = fy + 168;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 6;
+    roundRectPath(vx, vy, vw, vh, 4);
+    ctx.fillStyle = '#000';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    roundRectPath(vx, vy, vw, vh, 4);
+    ctx.clip();
+    drawArchitecturalViewport(vx, vy, vw, vh, t, false);
+    ctx.restore();
+
+    roundRectPath(vx, vy, vw, vh, 4);
+    ctx.strokeStyle = 'rgba(247, 244, 238, 0.24)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // 4. High-legibility 2-line subtitle in lower safe zone (strictly left of rightAvoidW)
+    const subY = vy + vh + 58;
+    const subAlpha = easeOutQuint(clamp01((t - 0.25) / 0.45));
+    const subLine = t < 2.5
+      ? ['移轴镜头通过平行偏移光轴，', '让高层建筑垂直线保持笔直。']
+      : ['无需后期拉伸裁切像素，', '即可完整保留画面边缘锐度。'];
+
+    ctx.save();
+    ctx.globalAlpha = lerp(0.5, 1, subAlpha);
+    // Subtle dark pill backdrop for broadcast legibility
+    roundRectPath(safeLeft - 6, subY - 18, safeW + 8, 56, 4);
+    ctx.fillStyle = 'rgba(12, 14, 16, 0.56)';
+    ctx.fill();
+
+    ctx.fillStyle = '#F7F4EE';
+    ctx.font = `500 14.5px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(subLine[0], safeLeft + 4, subY - 1);
+    ctx.fillText(subLine[1], safeLeft + 4, subY + 21);
+    ctx.restore();
+
+    // 5. Right-side interactive icon avoidance zone (dashed guide)
+    const avoidX = fx + frameW - rightAvoidW;
+    ctx.save();
+    ctx.fillStyle = 'rgba(31, 110, 84, 0.14)';
+    ctx.fillRect(avoidX, fy + 260, rightAvoidW, frameH - 280);
+
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(116, 214, 178, 0.72)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(avoidX, fy + 260);
+    ctx.lineTo(avoidX, fy + frameH - 20);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Minimalist monochrome placeholder icons inside right avoidance strip
+    const iconCX = avoidX + rightAvoidW * 0.5;
+    const iconYs = [fy + 336, fy + 388, fy + 440, fy + 492];
+    ctx.strokeStyle = 'rgba(247, 244, 238, 0.45)';
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < iconYs.length; i++) {
+      ctx.beginPath();
+      ctx.arc(iconCX, iconYs[i], 11, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.restore();
+
+    // Crisp outer frame stroke
+    roundRectPath(fx, fy, frameW, frameH, 12);
+    ctx.strokeStyle = 'rgba(24, 24, 24, 0.18)';
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+
+    // External callout annotation pointing to right avoidance strip
+    const callX = fx + frameW + 18;
+    const callY = fy + 372;
+    ctx.save();
+    ctx.strokeStyle = '#1F6E54';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(fx + frameW - 6, callY);
+    ctx.lineTo(callX - 4, callY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#1F6E54';
+    ctx.beginPath();
+    ctx.arc(fx + frameW - 6, callY, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = `600 12.5px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('右侧交互', callX + 2, callY - 8);
+    ctx.fillText('图标避让带', callX + 2, callY + 10);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    ctx.clearRect(0, 0, W, H);
+    drawGalleryBackdrop();
+    drawLeftBadExample(t);
+    drawRightGoodExample(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

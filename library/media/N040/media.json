@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "晨雾松林中笔直纵深木质栈桥强透视引导",
+      "alt": "F03 引导线（W0777）原创示范作品：晨雾松林中笔直纵深木质栈桥强透视引导。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典自然摄影示范「引导线构图」：低机位贴近一座被晨露打湿的修长原木栈桥中央拍摄，湿润木板接缝、两侧纤细钢索护栏与等距木柱化作**多组极其强烈的透视斜线，从画面底部两角锐利汇聚并笔直穿透乳白晨雾，把观众视线死死牵引向远方幽深松林尽头的明亮微光消失点**；冷青灰松针与深褐湿木质感真实克制。画幅 3:2 满出血无边框。\nEvocative fine-art nature photograph unmistakably demonstrating strong leading lines composition, horizontal 3:2 full-bleed. Low-angle view standing centered over a long straight rain-damp timber boardwalk vanishing straight into luminous pale morning mist and a dense dark evergreen forest. Wet parallel wooden deck planks, crisp repeating timber railings, and taut steel cables radiate powerfully from the bottom corners, converging cleanly toward a bright foggy vanishing point deep inside the woods. Cool restrained palette of damp cedar brown, muted moss green, and silvery fog. Sharp foreground wood grain. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F03-003/W0777",
+      "taskId": "F03-003",
+      "file": "example-gemini-cdfda590.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "cdfda5901cccc81450075aafd1a2d96568080178d87b736bcd52c37aa3206ebf",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "湿木板缝隙与双侧钢索护栏强烈汇聚向远方晨雾消失点，视线牵引力极强。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "普通拍法",
       "alt": "阴天灰绿色湖面旁，从岸边侧面横拍整座旧木栈桥，栈桥水平横穿画面中段，尽头的旧木小屋缩在最右侧边缘，前景杂草和开阔水面分散了注意力，小屋并不起眼。",
       "tool": "Gemini 生图",

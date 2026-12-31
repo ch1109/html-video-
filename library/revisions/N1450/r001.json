@@ -1,0 +1,66 @@
+{
+  "id": "N1450",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T22:42:36",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F12-P0 灯光与调色单变量对照入库（W1954 片场色彩决策表与监看管理）",
+  "patch": {
+    "name": "片场色彩决策表与监看管理",
+    "summary": "在拍摄现场使用标准化四参数色彩决策表（ASC-CDL：Slope/Offset/Power/Saturation）配合全片统一 Show LUT，让导演、摄影与后期实时共享最终影调意图。",
+    "lib": "C05",
+    "sub": "暗部",
+    "also": [],
+    "origin": "本机 Gemini App 原创布光/调色双图对照",
+    "sourceKey": "GEMINI-F12-P0/W1954/N1450",
+    "prompt": "Pixel-aligned lighting and DI color grading before/after pair for On-Set CDL & Show LUT Monitoring (片场色彩决策表与监看管理): identical framing comparing baseline vs controlled result.",
+    "spec": {
+      "oneLine": "在拍摄现场使用标准化四参数色彩决策表（ASC-CDL：Slope/Offset/Power/Saturation）配合全片统一 Show LUT，让导演、摄影与后期实时共享最终影调意图。",
+      "plain": "在拍摄现场使用标准化四参数色彩决策表（ASC-CDL：Slope/Offset/Power/Saturation）配合全片统一 Show LUT，让导演、摄影与后期实时共享最终影调意图。 严格锁死侦探背影与雨夜广场：前态整体平淡偏冷青灰缺少主次情绪，后态暗部沉入克制幽蓝石板影调、街灯与湿地泛出醇厚琥珀暖光。",
+      "core": [
+        "仅用无损、可跨软件 1:1 复现的四组数学参数在片场微调场次曝光与冷暖倾向。",
+        "将中性技术母带（Log）与创意 Show LUT 严格分离录制，确保后期调色室拥有最大余量。",
+        "通过幽蓝石板暗部与琥珀街灯暖光的克制对撞，提前在片场验证布光光比是否到位。"
+      ],
+      "mistakes": [
+        "直接把风格 LUT 永久烧录进摄影机原片素材：后期发现过暗过偏彻底无法挽救。",
+        "片场监看屏亮度色准未校准：回到调色室发现整场戏严重欠曝偏色。"
+      ],
+      "aliases": [
+        "On-Set CDL & Show LUT Monitoring"
+      ],
+      "fit": {
+        "types": "影视布光设计、静物广告摄影、DI 数字中间片调色教学"
+      },
+      "unfit": [
+        "不适合无需光影与影调控制的纯平面报表界面。"
+      ],
+      "detail": {
+        "ref": "仅用无损、可跨软件 1:1 复现的四组数学参数在片场微调场次曝光与冷暖倾向。",
+        "order": "将中性技术母带（Log）与创意 Show LUT 严格分离录制，确保后期调色室拥有最大余量。",
+        "protect": "通过幽蓝石板暗部与琥珀街灯暖光的克制对撞，提前在片场验证布光光比是否到位。",
+        "limit": "在拍摄现场使用标准化四参数色彩决策表（ASC-CDL：Slope/Offset/Power/Saturation）配合全片统一 Show LUT，让导演、摄影与后期实时共享最终影调意图。"
+      },
+      "dims": {
+        "color": "片场色彩决策表与监看管理 · 仅用无损、可跨软件 1:1 复现的四组数学参数在片场微调场次曝光与冷暖倾向。",
+        "material": "片场色彩决策表与监看管理 · 将中性技术母带（Log）与创意 Show LUT 严格分离录制，确保后期调色室拥有最大余量。"
+      },
+      "cases": [
+        {
+          "title": "片场色彩决策表与监看管理单变量对照",
+          "scene": "严格锁死侦探背影与雨夜广场：前态整体平淡偏冷青灰缺少主次情绪，后态暗部沉入克制幽蓝石板影调、街灯与湿地泛出醇厚琥珀暖光。",
+          "motion": "左右拖动 Before/After 滑杆直观对比未控光/未还原与专业终稿的物理影调差异。"
+        }
+      ],
+      "limits": [
+        "请勿用后期强行加暗角或烧录 LUT 替代规范片场控光与色彩管理。",
+        "直接把风格 LUT 永久烧录进摄影机原片素材：后期发现过暗过偏彻底无法挽救。"
+      ],
+      "en": {
+        "name": "On-Set CDL & Show LUT Monitoring"
+      }
+    }
+  }
+}

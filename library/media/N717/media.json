@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "低画质失真黄昏空旷居民楼楼梯间粗贴半透明浮空凝视眼睛怪核拼贴",
+      "alt": "怪核（W0476）原创示范作品：低画质失真黄昏空旷居民楼楼梯间粗贴半透明浮空凝视眼睛怪核拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "克制但不血腥的纯正互联网亚文化「怪核（Weirdcore）」实验视觉：仿佛 2003 年低像素旧手机意外拍下并多次压缩失真的寂静黄昏空荡居民楼绿色走廊与一扇关闭铁门，阴影微偏病态浊青黄，画面上方半空**用略带粗糙边缘的数字剪贴方式悬置着一枚孤立、失真泛白却平静凝视镜头的写实灰白人眼**与一道细红箭头轮廓（零文字零恐怖血腥），营造奇妙而真实的异样不适感。画幅 4:3 满出血。\nAuthentic eerie non-violent Weirdcore lo-fi internet art collage, 4:3 horizontal full-bleed. Low-resolution heavily JPEG-compressed grainy snapshot of an empty dimly lit muted olive-green apartment stairwell corridor at dusk with flat uncanny perspective; crudely cut-and-pasted floating silently inside the upper dim shadows is one isolated desaturated realistic human eye gazing calmly outward alongside one tiny stark flat red geometric arrow symbol. Unsettling liminal nostalgia and amateur archival artifacts, strictly ZERO gore, ZERO text or words.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-330/W0476",
+      "taskId": "F01-330",
+      "file": "example-gemini-15b38859.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "15b3885971aa2b4b1921301fca5339d03cf4f3097da89fcba2100ff93c89d5eb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "低像素浊绿楼梯间粗贴凝视眼睛与红箭头，怪核质感极准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "刻意低画质、高噪点且泛诡异青灰偏色的阴郁山脚锈迹小车站闪光快照：左侧生锈波纹铁皮候车亭木长椅上端坐一只直视镜头的虎斑猫，穿深灰大衣、右手提旧皮箱的旅人面部被一颗粗糙抠图贴上的写实眼球遮盖；右侧阴雾群山与空旷铁轨上空突兀剪贴着粗糙纯黄简笔笑脸、低像素浮空写实眼睛与醒目大红色箭头，整体业余失衡且无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "235655bd23aed763d0225e15131c0f2b62bb25bd22e9ffc50ee1b0d6ace8cc0b",
-      "at": "2026-12-27T18:56:08"
+      "at": "2026-12-27T18:56:08",
+      "superseded": true,
+      "supersededBy": "F01-330",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

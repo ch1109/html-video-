@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "未来主义疾驰赛车动势残影与速度斜线油画",
+      "alt": "未来主义（宽幅 21:9）独立原创示范作品：未来主义疾驰赛车动势残影与速度斜线油画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-053/W0030",
+      "taskId": "F01-053",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A03/F01-053/images/01.jpg",
+      "prompt": "意大利未来主义宽幅赛车动势（21:9）：流线赛车撕裂成数十道斜切速度光线与交叠残影，黄红钴蓝极具机械疾驰动能，无赛车编号。",
+      "file": "example-gemini-546c50dd.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "1493:640",
+      "sha": "546c50dd2b0a141e96f03e5b29e8a351b42a36ab44fe4f9619b9be9907269ead",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "意大利未来主义宽幅赛车动势（21:9）：流线赛车撕裂成数十道斜切速度光线与交叠残影，黄红钴蓝极具机械疾驰动能，无赛车编号。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以未来主义高速动能画风呈现蒸汽列车出山进站的山脚小车站：右侧厚重铁灰色蒸汽机车携金属机械连杆、浓烟与高亮黄橙车灯光束呼啸冲出；左侧月台上右手提旧皮箱前行的戴帽旅人身后拖出三四层连续重叠的运动残影，左下长椅上的虎斑猫周身亦有细密震颤残影；大量锐利斜向与放射状红橙、明黄及蓝白力线穿透车站顶棚、列车与远山。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b6a834af55c8dd3d7e639edd5003c685aae2d3a9bb964d0b73de62a63917200b",
-      "at": "2026-12-27T15:01:58"
+      "at": "2026-12-27T15:01:58",
+      "superseded": true,
+      "supersededBy": "example-gemini-546c50dd.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

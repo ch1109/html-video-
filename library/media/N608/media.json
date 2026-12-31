@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "灯塔扫光与巨浪帆船复古拜耳抖动单色 1-bit 像素画",
+      "alt": "1-bit 像素艺术（W0319）原创示范作品：灯塔扫光与巨浪帆船复古拜耳抖动单色 1-bit 像素画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯粹硬核经典 Macintosh / 《奥伯拉丁的回归》级 **1-bit 像素艺术（Strict 1-Bit Dithered Pixel Art）**：**严格全画仅仅使用 2 种绝对纯色——深碳纯黑 #111111 与淡暖纸白 #EAE6DC（零第三种颜色、零平滑灰度渐变！）**；完全依靠极其精密锐利的手工像素抖动点阵（Atkinson / Bayer Dithering）与粗大硬边清晰方格像素刻画大雾夜海中的古典双桅帆船与悬崖灯塔，像素边缘如刀切般锐利！画幅 1:1 满出血。\nAuthentic crisp 1-bit pixel art masterpiece (Return of the Obra Dinn / classic 1984 Macintosh monochrome aesthetic), square 1:1 full-bleed. STRICTLY TWO FLAT COLORS ONLY — pure deep charcoal black and pale vintage off-white paper ivory — with ZERO intermediate gray shades and ZERO anti-aliasing blur. Rendered using authentic sharp crisp square pixels and deliberate classic Bayer/Atkinson ordered dithering matrices depicting a mysterious tall-masted wooden sailing ship drifting through thick fog beneath a dramatic cliffside lighthouse beam. Razor-sharp hard pixel grid edges, strictly NO text, NO UI border, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-222/W0319",
+      "taskId": "F01-222",
+      "file": "example-gemini-fd2c950c.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "fd2c950cecd7c8954e199d3d4eb8de8d47d4b36fa863f9f32b8cbf5d9b2f4295",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "典型单色拜耳网点抖动构图极具辨识度；诚实备注原 JPEG 压缩带微量灰阶像素。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯黑与纯白双色构成的 1-bit 像素画。左侧为木质斜顶小站棚，最右侧立着无字空白站牌，中央穿礼帽和大衣的旅人右手提着旧箱子面朝铁轨方向站立，右侧木长椅上蜷卧着一只猫，下方笔直铁轨横贯画面，远处连绵山峦与云层全部以棋盘格及散点抖动像素表现明暗层次。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d386e9d128b990005dac7e172199658efa0b8989b3d812015e11e69950480ccd",
-      "at": "2026-12-27T18:55:31"
+      "at": "2026-12-27T18:55:31",
+      "superseded": true,
+      "supersededBy": "F01-222",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

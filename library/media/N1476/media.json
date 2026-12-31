@@ -1,0 +1,61 @@
+{
+  "id": "N1476",
+  "items": [
+    {
+      "role": "video",
+      "subject": "远程连线嘉宾名牌",
+      "alt": "左右双分屏暖米灰主播与冷青灰远程嘉宾，亮起 2px 朱红发言细框并滑入三层高对比名牌",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Remote Guest Lower-Third (远程连线嘉宾名牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2022/N1476/video",
+      "file": "video-3d4d5091.mp4",
+      "poster": "video-3d4d5091.jpg",
+      "code": "video-3d4d5091.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "3d4d5091a09ac5d20db69f914cba1de4345c95c80d9b0ca358d1839e1f6c8677",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 远程连线嘉宾名牌",
+      "alt": "左右双分屏暖米灰主播与冷青灰远程嘉宾，亮起 2px 朱红发言细框并滑入三层高对比名牌",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Remote Guest Lower-Third (远程连线嘉宾名牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2022/N1476/kf1",
+      "file": "kf1-3d4d5091.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "7edfd246eada27b6b2d5b39c19d334494ab95bd2a396c4d73ea25664fea9d212",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 远程连线嘉宾名牌",
+      "alt": "左右双分屏暖米灰主播与冷青灰远程嘉宾，亮起 2px 朱红发言细框并滑入三层高对比名牌",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Remote Guest Lower-Third (远程连线嘉宾名牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2022/N1476/kf2",
+      "file": "kf2-3d4d5091.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "ab87e96364f7d571433f6d3902ae6cbc66df73de71dfec2e15e9f8ecd6627f5d",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

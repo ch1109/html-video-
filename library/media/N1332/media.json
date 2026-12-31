@@ -1,0 +1,39 @@
+{
+  "id": "N1332",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 棋盘格展台四球：IOR=1.00 无折射参考态 vs 水/亚克力/玻璃/钻石递增折射与菲涅尔对照",
+      "alt": "严格锁死棋盘格背景、白色展台、四颗同尺寸球体坐标与四枚英文标签：前态为 IOR=1.00 无畸变透明轮廓球（棋盘格笔直穿过），后态逐级激活 1.33 WATER / 1.49 ACRYLIC / 1.50 GLASS / 2.42 DIAMOND 递增折射压缩、菲涅尔掠射亮环与钻石火彩焦散。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for IOR Refraction & Fresnel Reflection Matrix (常用介质折射率与菲涅尔反射), identical checkerboard backdrop and sphere framing comparing IOR 1.00 baseline vs physical IOR 1.33/1.49/1.50/2.42.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1682/N1332/before",
+      "file": "before-b72549ac.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "b72549aca32226ae48c5a33fc3d55ac54cedaa8456ba2be1469481dc66bc1af4",
+      "at": "2026-12-30T20:50:58"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 棋盘格展台四球：IOR=1.00 无折射参考态 vs 水/亚克力/玻璃/钻石递增折射与菲涅尔对照",
+      "alt": "严格锁死棋盘格背景、白色展台、四颗同尺寸球体坐标与四枚英文标签：前态为 IOR=1.00 无畸变透明轮廓球（棋盘格笔直穿过），后态逐级激活 1.33 WATER / 1.49 ACRYLIC / 1.50 GLASS / 2.42 DIAMOND 递增折射压缩、菲涅尔掠射亮环与钻石火彩焦散。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for IOR Refraction & Fresnel Reflection Matrix (常用介质折射率与菲涅尔反射), identical checkerboard backdrop and sphere framing comparing IOR 1.00 baseline vs physical IOR 1.33/1.49/1.50/2.42.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1682/N1332/after",
+      "file": "after-8584ceb0.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "8584ceb086f5dfa072f5a4c26abe365dcbbcd9c2d392a62d38e2fa2b993dab56",
+      "at": "2026-12-30T20:50:58"
+    }
+  ]
+}

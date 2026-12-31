@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "新艺术运动鸢尾花鞭线铁艺拱门与彩绘玻璃装饰画",
+      "alt": "新艺术运动（竖幅 2:3）独立原创示范作品：新艺术运动鸢尾花鞭线铁艺拱门与彩绘玻璃装饰画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-056/W0059",
+      "taskId": "F01-056",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A05/F01-056/images/01.jpg",
+      "prompt": "新艺术运动鸢尾花鞭线石版装饰画：流畅有机铁艺藤线缠绕灰紫鸢尾与柔金同心日轮，粉橄榄淡雅复古，零人物陈词滥调与文字。",
+      "file": "example-gemini-44a59c58.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "44a59c58661d05c5b909f629dca5ba38a4312dc43c66ceaed340bfbb3e4553fc",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "新艺术运动鸢尾花鞭线石版装饰画：流畅有机铁艺藤线缠绕灰紫鸢尾与柔金同心日轮，粉橄榄淡雅复古，零人物陈词滥调与文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "四周由柔美不对称的 S 形长鞭植物藤蔓、鸢尾、睡莲与蜻蜓编织成圆拱花叶边框；框内为精致细线勾勒的铁艺拱棚小车站，长发随风飘逸的女子提着旧皮箱立于月台，雕花长椅上坐着一只猫，弯曲铁轨伸向粉绿、奶油暖黄与藕紫交织的柔和远山。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4a0ac3b144e1823554adfa52029ec0a64daa9713a454ee9ec25af2d46e079403",
-      "at": "2026-12-27T01:51:34"
+      "at": "2026-12-27T01:51:34",
+      "superseded": true,
+      "supersededBy": "example-gemini-44a59c58.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

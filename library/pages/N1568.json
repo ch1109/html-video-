@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1568",
+  "enName": "Duotone Photography Poster",
+  "definition": "将高反差黑白摄影的暗部映射为单一深冷色（群青），亮部映射为单一高饱和暖色（朱红），兼具胶片锐度与印刷经济性。",
+  "fitTasks": [
+    "主视觉招贴设计",
+    "展览与刊物封面",
+    "品牌识别规范板",
+    "长短中文排印对照"
+  ],
+  "fitLimit": "不适合堆叠海量小字表格与复杂实时交互表单。",
+  "whyItWorks": "大提琴演奏者侧影纪实摄影经群青暗部与暖朱红高光双色阶映射，顶栏米白 DUOTONE CONCERT 09",
+  "howToMake": [
+    "严格只用 2 种主油墨映射全图影调，绝不偷混第三种杂色。",
+    "挑选轮廓清晰、光比鲜明的人物或建筑摄影作为映射底片。",
+    "顶栏米白标题直接借深暗部背景获得极高对比与清爽留白。"
+  ],
+  "commonPitfalls": [
+    "挑一张灰蒙蒙平光照片强行双色映射：整张脸糊成一片泥色。",
+    "文字叠在最亮朱红高光区上：对比度塌陷完全看不清。"
+  ],
+  "coreTraits": [
+    {
+      "label": "主语法",
+      "text": "严格只用 2 种主油墨映射全图影调，绝不偷混第三种杂色。"
+    },
+    {
+      "label": "质感控制",
+      "text": "挑选轮廓清晰、光比鲜明的人物或建筑摄影作为映射底片。"
+    },
+    {
+      "label": "排印层级",
+      "text": "顶栏米白标题直接借深暗部背景获得极高对比与清爽留白。"
+    }
+  ],
+  "generalPromptZh": "设计一张「双色调摄影海报」满出血无白边印刷级海报：严格只用 2 种主油墨映射全图影调，绝不偷混第三种杂色。 挑选轮廓清晰、光比鲜明的人物或建筑摄影作为映射底片。 顶栏米白标题直接借深暗部背景获得极高对比与清爽留白。，严禁伪字乱码、画框模拟与第三方商标。",
+  "generalPromptEn": "Full-bleed archival print poster in Duotone Photography Poster (双色调摄影海报) style: authentic paper/ink grain, razor-sharp accurate typography, disciplined negative space, zero borders, zero mockups, zero garbled text.",
+  "cases": [
+    {
+      "id": "poster",
+      "media": "file:N1568/example-61289c86.webp",
+      "title": "双色调摄影海报 · 真排印示范",
+      "shortTitle": "真排印",
+      "topicTag": "商业设计",
+      "storyNote": "大提琴演奏者侧影纪实摄影经群青暗部与暖朱红高光双色阶映射，顶栏米白 DUOTONE CONCERT 09",
+      "highlights": "群青暗部托起朱红高光"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V02 · 双色调摄影海报",
+      "title": "群青暗部托起朱红高光",
+      "longTitle": "在双色调摄影海报顶部深青安全带清晰排列长中文演出名称",
+      "lead": "双墨对撞提炼出比彩色更凝聚的情绪力量，印刷质感历久弥新。",
+      "stat": "2K+",
+      "statLabel": "满出血原生排印分辨率",
+      "imageNote": "大提琴演奏者侧影纪实摄影经群青暗部与暖朱红高光双色阶映射，顶栏米白 DUOTONE CONCERT 09",
+      "items": [
+        {
+          "label": "网格特征",
+          "value": "严格只用 2 种主油墨映射全图影调，绝不偷混第三种杂色。"
+        },
+        {
+          "label": "对比策略",
+          "value": "挑选轮廓清晰、光比鲜明的人物或建筑摄影作为映射底片。"
+        },
+        {
+          "label": "层级收口",
+          "value": "顶栏米白标题直接借深暗部背景获得极高对比与清爽留白。"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-grid",
+        "name": "双色调摄影海报正例",
+        "hint": "主标题居安全留白带，主体与辅标层次分明，长中文折行后仍不挤占视觉重心。",
+        "order": [
+          {
+            "step": 1,
+            "label": "锚定核心主标",
+            "x": 28.0,
+            "y": 18.0
+          },
+          {
+            "step": 2,
+            "label": "锁定主视觉焦点",
+            "x": 52.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫辅助细标",
+            "x": 30.0,
+            "y": 82.0
+          }
+        ]
+      },
+      {
+        "id": "cluttered-counter",
+        "name": "杂乱平铺反例",
+        "hint": "把过多小字卖点与装饰角标平均撒满四角，主体被淹没且眼球无序跳转。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被满屏零碎元素分散",
+            "x": 76.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "勉强辨认被遮挡主体",
+            "x": 48.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头翻找主题落款",
+            "x": 24.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T00:08:56"
+}

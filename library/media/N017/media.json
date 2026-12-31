@@ -3,6 +3,48 @@
   "items": [
     {
       "role": "before",
+      "subject": "自然光东亚人像原片（干净数码）",
+      "alt": "胶片颗粒与褪色像素对齐实拍母图对照：基于 Gemini App 自然光窗边人像原片做抬黑负片褪色与有机颗粒处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 01-portrait-daylight.jpg 生成像素级 100% 对齐的 before 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N017/before",
+      "file": "before-plate-8b83d561.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "8b83d561597e071fac5acffd8e0ea61d59a7c81485b0aabc2f5f938b918b0887",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "after",
+      "subject": "胶片颗粒与褪色（抬黑曲线 · 有机颗粒）",
+      "alt": "胶片颗粒与褪色像素对齐实拍母图对照：基于 Gemini App 自然光窗边人像原片做抬黑负片褪色与有机颗粒处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 01-portrait-daylight.jpg 生成像素级 100% 对齐的 after 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N017/after",
+      "file": "after-plate-a68c71fb.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "a68c71fbcf794b8c508b6ac3c7a09714c4f46bfb5121b55b2b410b7a087a792e",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "before",
       "subject": "数码",
       "alt": "家庭野餐远景写实摄影，一家四口背影坐在大橡树下野餐布上，现代数码色彩干净锐利、对比扎实、无颗粒无漏光。",
       "tool": "Gemini 生图",
@@ -15,7 +57,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0baab16040d967cca8e229f01bf96948b19c0cc88a868be31da4b022d3329bd4",
-      "at": "2026-12-24T23:54:29"
+      "at": "2026-12-24T23:54:29",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N017",
+      "supersededAt": "2026-12-29T17:44:41"
     },
     {
       "role": "after",
@@ -31,7 +76,10 @@
       "width": 1344,
       "height": 756,
       "sha": "14647bfd7a418f05d50eeee0241b1992ae924437722bae5ea76488dd96fecb92",
-      "at": "2026-12-24T23:54:30"
+      "at": "2026-12-24T23:54:30",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N017",
+      "supersededAt": "2026-12-29T17:44:41"
     }
   ]
 }

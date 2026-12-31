@@ -1,0 +1,62 @@
+{
+  "id": "N1400",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 深蓝夜色立交桥冷白车流光轨 → 昏暗木质剧场跃起朱红舞裙舞者（P-frame 宏块像素拖拽熔融）",
+      "alt": "模拟移除新镜 I-frame 关键帧后的编码错位：16×16 宏块顺右上运动矢量将冷蓝车流像素撕扯拖拽，熔化显露出红裙舞者的跃动躯体。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Datamoshing Transition (帧间数据熔融转场): 深蓝夜色立交桥冷白车流光轨 → 昏暗木质剧场跃起朱红舞裙舞者（P-frame 宏块像素拖拽熔融）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1832/N1400/video",
+      "file": "video-f2af61ef.mp4",
+      "poster": "video-f2af61ef.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 98,
+      "sha": "f2af61efcfe54cb2a1a0cb1fdffe7e2923015b1e9ec6ec12b2a1f998210cff50",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 帧间数据熔融转场",
+      "alt": "帧间数据熔融转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Datamoshing Transition (帧间数据熔融转场): 深蓝夜色立交桥冷白车流光轨 → 昏暗木质剧场跃起朱红舞裙舞者（P-frame 宏块像素拖拽熔融）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1832/N1400/a",
+      "file": "a-03b62262.mp4",
+      "poster": "a-03b62262.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 98,
+      "sha": "03b62262270d2cc186de838194b9a4127b949a25b2f181fb2a26f096896dc033",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 帧间数据熔融转场",
+      "alt": "帧间数据熔融转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Datamoshing Transition (帧间数据熔融转场): 深蓝夜色立交桥冷白车流光轨 → 昏暗木质剧场跃起朱红舞裙舞者（P-frame 宏块像素拖拽熔融）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1832/N1400/b",
+      "file": "b-d3fee6d0.mp4",
+      "poster": "b-d3fee6d0.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 98,
+      "sha": "d3fee6d0c0d4ea6310e1bcf22b225d3f7dd0f6300e3b11665e1e2283687566f6",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-12 — FLIP Layout Transitions</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #F7F6F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    width: 1280px;
+    height: 720px;
+    display: block;
+    background: #F7F6F2;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).has("export");
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace';
+
+  const C_BG = "#F7F6F2";
+  const C_INK = "#111113";
+  const C_MUTED = "#84837C";
+  const C_RULE = "#DAD7CE";
+
+  // 8 Swiss geometric color-block cards (zero thick borders)
+  const CARDS = [
+    { id: "01", bg: "#18191C", fg: "#F7F6F2", accent: "#D94228", focus: true,  arc: -1 },
+    { id: "02", bg: "#E7E4DC", fg: "#18191C", accent: "#8C8A82", focus: false, arc:  1 },
+    { id: "03", bg: "#D94228", fg: "#F7F6F2", accent: "#F7F6F2", focus: true,  arc: -1 },
+    { id: "04", bg: "#DDD9CE", fg: "#18191C", accent: "#8C8A82", focus: false, arc:  1 },
+    { id: "05", bg: "#E4E1D8", fg: "#18191C", accent: "#8C8A82", focus: false, arc: -1 },
+    { id: "06", bg: "#2552B8", fg: "#F7F6F2", accent: "#F7F6F2", focus: true,  arc:  1 },
+    { id: "07", bg: "#EAE7DF", fg: "#18191C", accent: "#8C8A82", focus: false, arc: -1 },
+    { id: "08", bg: "#2B2D32", fg: "#F7F6F2", accent: "#5CA4FF", focus: true,  arc:  1 }
+  ];
+
+  function easeInOutQuart(u) {
+    return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
+  }
+
+  // Compute exact target rects {x, y, w, h, alpha} for each of the 3 layouts
+  function buildLayouts() {
+    // Layout A: 4x2 Horizontal Grid
+    const layoutA = [];
+    {
+      const cols = 4, rows = 2, gap = 22;
+      const cw = 216, ch = 192;
+      const totalW = cols * cw + (cols - 1) * gap;
+      const totalH = rows * ch + (rows - 1) * gap;
+      const x0 = (W - totalW) / 2;
+      const y0 = 152 + (516 - totalH) / 2;
+      for (let i = 0; i < 8; i++) {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        layoutA.push({
+          x: x0 + c * (cw + gap),
+          y: y0 + r * (ch + gap),
+          w: cw,
+          h: ch,
+          alpha: 1
+        });
+      }
+    }
+
+    // Layout B: 2x4 Vertical Narrow Column
+    const layoutB = [];
+    {
+      const cols = 2, rows = 4, gap = 16;
+      const cw = 246, ch = 114;
+      const totalW = cols * cw + (cols - 1) * gap;
+      const totalH = rows * ch + (rows - 1) * gap;
+      const x0 = (W - totalW) / 2;
+      const y0 = 134 + (546 - totalH) / 2;
+      for (let i = 0; i < 8; i++) {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        layoutB.push({
+          x: x0 + c * (cw + gap),
+          y: y0 + r * (ch + gap),
+          w: cw,
+          h: ch,
+          alpha: 1
+        });
+      }
+    }
+
+    // Layout C: Filtered 4 Focus Cards (01, 03, 06, 08 enlarged 2x2; others scaled & faded out)
+    const layoutC = [];
+    {
+      const cols = 2, rows = 2, gap = 26;
+      const cw = 368, ch = 224;
+      const totalW = cols * cw + (cols - 1) * gap;
+      const totalH = rows * ch + (rows - 1) * gap;
+      const x0 = (W - totalW) / 2;
+      const y0 = 144 + (526 - totalH) / 2;
+      let focusIdx = 0;
+      for (let i = 0; i < 8; i++) {
+        if (CARDS[i].focus) {
+          const c = focusIdx % 2;
+          const r = Math.floor(focusIdx / 2);
+          layoutC.push({
+            x: x0 + c * (cw + gap),
+            y: y0 + r * (ch + gap),
+            w: cw,
+            h: ch,
+            alpha: 1
+          });
+          focusIdx++;
+        } else {
+          // Collapse gently toward their Layout B center while fading out
+          const b = layoutB[i];
+          const s = 0.72;
+          layoutC.push({
+            x: b.x + (b.w * (1 - s)) / 2,
+            y: b.y + (b.h * (1 - s)) / 2,
+            w: b.w * s,
+            h: b.h * s,
+            alpha: 0
+          });
+        }
+      }
+    }
+
+    return [layoutA, layoutB, layoutC];
+  }
+
+  const LAYOUTS = buildLayouts();
+
+  // Seamless 4.0s FLIP timeline:
+  // 0.00..0.52 Hold A | 0.52..1.32 A->B | 1.32..1.84 Hold B | 1.84..2.64 B->C | 2.64..3.16 Hold C | 3.16..3.96 C->A | 3.96..4.00 Hold A
+  function getFlipState(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    if (t < 0.52) return { from: 0, to: 0, p: 0, mode: 0, t };
+    if (t < 1.32) return { from: 0, to: 1, p: easeInOutQuart((t - 0.52) / 0.80), mode: 1, t };
+    if (t < 1.84) return { from: 1, to: 1, p: 0, mode: 1, t };
+    if (t < 2.64) return { from: 1, to: 2, p: easeInOutQuart((t - 1.84) / 0.80), mode: 2, t };
+    if (t < 3.16) return { from: 2, to: 2, p: 0, mode: 2, t };
+    if (t < 3.96) return { from: 2, to: 0, p: easeInOutQuart((t - 3.16) / 0.80), mode: 0, t };
+    return { from: 0, to: 0, p: 0, mode: 0, t };
+  }
+
+  function drawCard(card, rect, isFocusMode) {
+    if (rect.alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = rect.alpha;
+
+    const { x, y, w, h } = rect;
+    const r = 6;
+
+    // Rounded Swiss geometric card fill
+    ctx.fillStyle = card.bg;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Minimalist top-left index number
+    const fontSize = Math.max(20, Math.min(34, Math.round(h * 0.20)));
+    ctx.fillStyle = card.fg;
+    ctx.font = `600 ${fontSize}px ${FONT_MONO}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText(card.id, x + 22, y + 18);
+
+    // Subtle geometric accent dot/bar in bottom-right
+    const dotSize = Math.max(6, Math.min(10, Math.round(h * 0.055)));
+    ctx.fillStyle = card.accent;
+    ctx.beginPath();
+    ctx.arc(x + w - 24, y + h - 24, dotSize, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clean hairline bar inside card proportional to width
+    ctx.fillStyle = card.fg;
+    ctx.globalAlpha = rect.alpha * 0.22;
+    ctx.fillRect(x + 22, y + h - 26, Math.max(28, w * 0.34), 3);
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const st = getFlipState(sec);
+
+    ctx.fillStyle = C_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    const padX = 76;
+
+    // Header
+    ctx.fillStyle = C_INK;
+    ctx.font = `600 21px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("12  /  FLIP LAYOUT TRANSITIONS", padX, 52);
+
+    // Minimal layout state indicator (no SaaS buttons)
+    const modeNames = ["4×2 GRID", "2×4 COLUMN", "FOCUS 4×"];
+    let curRight = W - padX;
+    ctx.font = `600 18px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    for (let m = 2; m >= 0; m--) {
+      const label = modeNames[m];
+      const active = st.mode === m;
+      ctx.fillStyle = active ? (m === 2 ? "#D94228" : C_INK) : "#B5B2A8";
+      ctx.fillText(label, curRight, 52);
+      const tw = ctx.measureText(label).width;
+      if (active) {
+        ctx.fillStyle = m === 2 ? "#D94228" : C_INK;
+        ctx.fillRect(curRight - tw, 66, tw, 2);
+      }
+      curRight -= tw + 28;
+    }
+
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, 82);
+    ctx.lineTo(W - padX, 82);
+    ctx.stroke();
+
+    // Compute interpolated FLIP rects with smooth perpendicular arc curve
+    const fromL = LAYOUTS[st.from];
+    const toL = LAYOUTS[st.to];
+    const p = st.p;
+    const arcLift = Math.sin(p * Math.PI); // 0 at ends, 1 at midpoint
+
+    // Draw fading non-focus cards underneath focus cards
+    const drawOrder = [1, 3, 4, 6, 0, 2, 5, 7];
+
+    drawOrder.forEach((idx) => {
+      const a = fromL[idx];
+      const b = toL[idx];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+
+      // Gentle perpendicular quadratic curve offset during flight
+      let ox = 0, oy = 0;
+      if (dist > 4 && arcLift > 0.001) {
+        const nx = -dy / dist;
+        const ny = dx / dist;
+        const mag = Math.min(44, dist * 0.14) * CARDS[idx].arc * arcLift;
+        ox = nx * mag;
+        oy = ny * mag;
+      }
+
+      const rect = {
+        x: a.x + dx * p + ox,
+        y: a.y + dy * p + oy,
+        w: a.w + (b.w - a.w) * p,
+        h: a.h + (b.h - a.h) * p,
+        alpha: a.alpha + (b.alpha - a.alpha) * p
+      };
+
+      drawCard(CARDS[idx], rect, st.mode === 2);
+    });
+  }
+
+  window.seekTo = function (sec) {
+    render(typeof sec === "number" && isFinite(sec) ? sec : 0);
+  };
+
+  if (IS_EXPORT) {
+    window.seekTo(0);
+  } else {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

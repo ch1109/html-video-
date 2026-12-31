@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗糙白纸明显透纹颗粒蜡笔画红白灯塔海浪海鸥",
+      "alt": "蜡笔画（W0113）原创示范作品：粗糙白纸明显透纹颗粒蜡笔画红白灯塔海浪海鸥。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "朴拙纯真充满手作童趣的「蜡笔画（Wax Crayon Drawing）」：厚重略粗糙的白图画纸上，一座可爱的红白条纹海岛灯塔、活泼翻卷的蓝青色波浪线条、亮黄太阳与几只简练海鸥；**清晰可见普通石蜡笔用力涂画时在纸面凹谷留下的大量白色粗糙颗粒肌理、略显拙朴的蜡质叠色与微硬结块**。画幅 4:3 满出血无边框。\nCharming innocent naive Wax Crayon illustration on rough toothed white drawing paper, horizontal 4:3 full-bleed. Playful storybook scene featuring a cheerful red-and-white striped coastal lighthouse, looping cobalt and cerulean ocean waves, a glowing sunshine-yellow sky orb, and simple swooping white seagulls. Authentic hard-paraffin crayon texture showing heavy uneven wax buildup across paper ridges, abundant uncolored white paper-grain speckles peeking through strokes, and earnest handmade charm. Strictly no crayons visible, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-123/W0113",
+      "taskId": "F01-123",
+      "file": "example-gemini-d55f2eef.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "d55f2eef3c090f586bd5d172a706b070d96c97c1c99913d626235f3187332b4c",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实石蜡粗笔触与明显白纸颗粒透纹，童真鲜明。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "白纸底上的儿童蜡笔画，笔触粗重重叠且涂色留有白缝，比例稚拙：背景是绿蜡笔涂出的群山和黄色太阳，左侧是红色木棚小车站，中间紫色长椅上坐着一只黄色小猫，右侧蓝衣服小孩提着紫色旧箱子，前景横穿蓝色铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6daf29981edf02f8dd5931fe7be23d0c8c99ac29f9ec42e003361cd4729679eb",
-      "at": "2026-12-24T22:55:01"
+      "at": "2026-12-24T22:55:01",
+      "superseded": true,
+      "supersededBy": "F01-123",
+      "supersededAt": "2026-12-29T10:24:05"
     },
     {
       "role": "example",

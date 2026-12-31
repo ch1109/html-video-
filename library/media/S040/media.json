@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "全徒手粗撕彩纸纤维毛边海浪红瓦海港与白帆拼贴画",
+      "alt": "撕纸拼贴（W0278）：靛蓝牛皮纸海浪、赭红瓦屋顶与白色棉纸帆影均保留不规则白色撕裂毛边与叠纸微影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "手工粗撕彩纸拼贴海港剪影，靛蓝牛皮纸海浪、赭红瓦屋顶与白色棉纸毛边纤维外露，真实纸层微投影，4:5 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/S040",
+      "taskId": "W10-S040",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-2/images/S040.jpg",
+      "file": "example-gemini-e011b225.webp",
+      "type": "image",
+      "width": 895,
+      "height": 1120,
+      "aspectRatio": "0.80",
+      "sha": "e011b22558d80405abf596fd9e86f44af89d466e6e8e56d7a64de9df320c4365",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "每层纸均无剪刀直边、纤维毛边逼真触手可及，海港色彩层次极其动人。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:44"
+    },
+    {
+      "role": "example",
       "subject": "撕纸的早餐",
       "alt": "正上方实拍牛皮纸底面上的手工撕纸拼贴：居中是一只四角贴着半透明美纹胶带的蓝色手撕圆纸盘，露出白色毛边纸芯，盘内叠放绿色皱纹纸生菜、三片红纸番茄、白纸配橙黄蛋黄的煎蛋和一片棕色瓦楞纸吐司，右侧斜摆一把灰纸叉子，各层纸片下方都有清晰真实小投影。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "933b93ebdd207f602ffda7ac045f7b00cda6269245334dfa14361c2c80b9f1d8",
-      "at": "2026-12-25T11:06:01"
+      "at": "2026-12-25T11:06:01",
+      "superseded": true
     },
     {
       "role": "example",
@@ -31,7 +58,8 @@
       "width": 1344,
       "height": 756,
       "sha": "46bef782a2432b201c784de6dba3c60c9da3f58a63f776c3e1f40a5c59168702",
-      "at": "2026-12-25T11:06:02"
+      "at": "2026-12-25T11:06:02",
+      "superseded": true
     },
     {
       "role": "example",
@@ -47,7 +75,8 @@
       "width": 1344,
       "height": 756,
       "sha": "eef488fe1b4de9a5aea6c37da54ed78cbf9e095651ad6de7ccc0718980b0ed2a",
-      "at": "2026-12-27T18:54:51"
+      "at": "2026-12-27T18:54:51",
+      "superseded": true
     }
   ]
 }

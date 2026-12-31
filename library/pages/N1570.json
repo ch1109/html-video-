@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1570",
+  "enName": "Broadsheet Newspaper Grid",
+  "definition": "依托微黄新闻纸、经典报头、通栏主标题与严格六窄栏细竖线切分，在有限面积里承载超高密度资讯而条理井然。",
+  "fitTasks": [
+    "书籍与刊物编辑版式",
+    "商业分析数据可视化",
+    "长短中文排印对照",
+    "报告图表美学标杆"
+  ],
+  "fitLimit": "不适合脱离网格基线或省略数据口径的粗糙拼贴。",
+  "whyItWorks": "微黄新闻纸整版样张：报头 THE ARCHIVE / ISSUE 12，通栏主标 CITY IN MOTION 与六窄栏排线",
+  "howToMake": [
+    "顶部报头与双细横线划清刊期身份，下方通栏主标锁死头版焦点。",
+    "严格等宽划分 6 个窄栏并配极细竖线，避免跨栏视线串行。",
+    "配以 1 张高反差黑白半调新闻照片破开密集文本块。"
+  ],
+  "commonPitfalls": [
+    "行距栏距挤得贴在一起零呼吸：一眼压抑令人窒息。",
+    "混用四五种花哨无衬线彩色大标题：丧失权威大报气质。"
+  ],
+  "coreTraits": [
+    {
+      "label": "结构骨架",
+      "text": "顶部报头与双细横线划清刊期身份，下方通栏主标锁死头版焦点。"
+    },
+    {
+      "label": "编码克制",
+      "text": "严格等宽划分 6 个窄栏并配极细竖线，避免跨栏视线串行。"
+    },
+    {
+      "label": "读图收口",
+      "text": "配以 1 张高反差黑白半调新闻照片破开密集文本块。"
+    }
+  ],
+  "generalPromptZh": "制作「报纸通栏高密度版式」瑞士编辑出版级满出血示范：顶部报头与双细横线划清刊期身份，下方通栏主标锁死头版焦点。 严格等宽划分 6 个窄栏并配极细竖线，避免跨栏视线串行。 配以 1 张高反差黑白半调新闻照片破开密集文本块。，严禁伪字乱码、多余外框与刺眼荧光色。",
+  "generalPromptEn": "Full-bleed Swiss editorial Broadsheet Newspaper Grid (报纸通栏高密度版式) plate: archival ivory paper tone, crisp accurate labels, disciplined minimal grid, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "plate",
+      "media": "file:N1570/example-05be73a1.webp",
+      "title": "报纸通栏高密度版式 · 出版级示范",
+      "shortTitle": "示范图版",
+      "topicTag": "编辑设计",
+      "storyNote": "微黄新闻纸整版样张：报头 THE ARCHIVE / ISSUE 12，通栏主标 CITY IN MOTION 与六窄栏排线",
+      "highlights": "六窄栏细线承载高密度资讯"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V02 · 报纸通栏高密度版式",
+      "title": "六窄栏细线承载高密度资讯",
+      "longTitle": "在微黄新闻纸通栏大报版式下稳妥控制长中文头版标题换行与六栏对齐",
+      "lead": "极细分割线与窄栏节奏，是消化海量文字的百年经典解法。",
+      "stat": "2K+",
+      "statLabel": "出版级原生分辨率",
+      "imageNote": "微黄新闻纸整版样张：报头 THE ARCHIVE / ISSUE 12，通栏主标 CITY IN MOTION 与六窄栏排线",
+      "items": [
+        {
+          "label": "骨架规则",
+          "value": "顶部报头与双细横线划清刊期身份，下方通栏主标锁死头版焦点"
+        },
+        {
+          "label": "视觉编码",
+          "value": "严格等宽划分 6 个窄栏并配极细竖线，避免跨栏视线串行。"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "行距栏距挤得贴在一起零呼吸：一眼压抑令人窒息。"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "editorial-clean",
+        "name": "报纸通栏高密度版式正例",
+        "hint": "主标与核心图表各占独立呼吸区，长中文折行自然不压坐标与重点标签。",
+        "order": [
+          {
+            "step": 1,
+            "label": "读顶部主题与口径",
+            "x": 26.0,
+            "y": 16.0
+          },
+          {
+            "step": 2,
+            "label": "扫核心版面或数据趋势",
+            "x": 52.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "核对基准刻度与落款",
+            "x": 76.0,
+            "y": 82.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-box",
+        "name": "杂乱粗框反例",
+        "hint": "添加多余边框、高饱和彩虹色和右下独立图例，眼球往返搜寻费力。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被刺眼色块抢先拉走",
+            "x": 50.0,
+            "y": 50.0
+          },
+          {
+            "step": 2,
+            "label": "翻找角落独立图例",
+            "x": 80.0,
+            "y": 82.0
+          },
+          {
+            "step": 3,
+            "label": "最后才补读顶部标题",
+            "x": 24.0,
+            "y": 18.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T00:18:23"
+}

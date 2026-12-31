@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深炭蓝底银白细锐三角四边面透明镂空鹦鹉螺几何线框拓扑",
+      "alt": "线框艺术（W0535）原创示范作品：深炭蓝底银白细锐三角四边面透明镂空鹦鹉螺几何线框拓扑。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯粹精密的「线框艺术（Wireframe Art）」三维拓扑视觉：哑光深炭黑蓝底色上，一座古典折纸感贝壳与鹦鹉螺螺旋几何雕塑被完全剥离实体蒙皮与光影贴图，仅由极度细锐均匀、前后透明贯穿可见背面拓扑结构的冰白与淡青色三角/四边面网格棱边精准勾勒，具备优雅深邃的空间纵深。画幅 4:3 满出血，零文字。\nPure architectural Wireframe 3D topology artwork, 4:3 horizontal full-bleed. Set against a flat matte deep charcoal-navy void, a graceful spiral nautilus shell and folded geometric monument are completely stripped of opaque surfaces, shading, and textures — constructed exclusively from crisp ultra-thin glowing silver-white and pale cyan triangular and quad mesh edges where rear structural lines remain cleanly visible through the transparent hollow volume. Strictly NO solid fills, NO glowing sci-fi HUD clutter, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-256/W0535",
+      "taskId": "F01-256",
+      "file": "example-gemini-5c6e4143.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "5c6e4143395b7218b98f6f18863264d892ba38b2cae85171a9bfbe3a939ec890",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "零实体蒙皮，前后贯穿镂空网面清晰精准，空间纵深惊艳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯黑背景上由发光青绿色细锐三维多边形线框网格构成的镂空小车站场景：旅人站立面朝左侧、左手提旧箱，右侧长椅上坐着一只面向左侧的猫，左侧铁轨蜿蜒伸向远处，后方站台与群山全由透明三角与四边面拓扑网格线条勾勒，前后棱线互相透视可见，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "41c41d5a2310b7d8493d61d239ce73a23f6fd7cb1b7696127126097d58746a98",
-      "at": "2026-12-27T18:56:02"
+      "at": "2026-12-27T18:56:02",
+      "superseded": true,
+      "supersededBy": "F01-256",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

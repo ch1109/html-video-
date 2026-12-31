@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "莫兰迪北窗柔光哑光灰陶水壶与带霜青李亚麻桌布静物实拍",
+      "alt": "静物摄影（W0340）：柔和宽缓漫射北窗光包裹粗陶釉面微瑕与李子自然白霜，低饱和沉静典雅。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "莫兰迪式自然窗光静物实拍，哑光灰陶壶、两枚带霜青李与旧亚麻桌布，柔润漫射侧光与釉面微瑕，4:5 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N118",
+      "taskId": "W10-N118",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-2/images/N118.jpg",
+      "file": "example-gemini-46c7f0e6.webp",
+      "type": "image",
+      "width": 895,
+      "height": 1120,
+      "aspectRatio": "0.80",
+      "sha": "46c7f0e67acd046b7964b71df82e6aa4e4313755af448514b7464f5cd7611159",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "陶瓷窑变斑点、亚麻褶皱与果皮天然白霜光影如暗房大师实拍。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:44"
+    },
+    {
+      "role": "example",
       "subject": "梨与锡壶",
       "alt": "深灰褐墙前的旧木桌上，左后方立着带凹痕的暗灰锡壶，中间揉皱亚麻布上放两只青黄梨，右前方单独横躺一只梨，窗光从左侧来，右侧明显暗下去。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "eb0f88c70b0484a4d77e48187a9f8a3638c6000917f79ad672e5c00d6323d493",
-      "at": "2026-12-25T09:15:22"
+      "at": "2026-12-25T09:15:22",
+      "superseded": true
     },
     {
       "role": "example",
@@ -31,7 +58,8 @@
       "width": 1344,
       "height": 756,
       "sha": "0b50583c81e68c88850c307dcd0d283443c1656b9f251d78134b20c5b345f874",
-      "at": "2026-12-25T09:15:22"
+      "at": "2026-12-25T09:15:22",
+      "superseded": true
     }
   ]
 }

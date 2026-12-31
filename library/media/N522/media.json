@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "混凝土桥墩狂野派抽象喷漆箭头彩带宽幅",
+      "alt": "涂鸦艺术（W0054）原创示范作品：混凝土桥墩狂野派抽象喷漆箭头彩带宽幅。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "宽幅城市混凝土高架桥墩立面真实摄影：一幅极富能量感的纯抽象狂野样式（Wildstyle-inspired）街头喷漆涂鸦——由无数交织穿插的电青、品红、明黄与纯黑立体箭头、金属光泽折带、厚重黑色外轮廓与白色高光飞溅点构成，真实展现喷罐雾化过渡、滴漆与粗糙灰色水泥墙面肌理；严格纯抽象图形化，绝无任何可读字母、单词或伪乱码。画幅 21:9 满出血无边框。\nUltra-wide documentary photograph of an energetic pure-abstract Wildstyle-inspired urban graffiti mural across a raw gray concrete bridge underpass wall, panoramic 21:9 full-bleed. Dynamic interlocking three-dimensional geometric ribbons, sharp sweeping directional arrows, beveled neon cyan, magenta, chrome-silver, and acid-lime spray-painted forms tied together by bold crisp jet-black outlines, glossy white sparkle highlights, authentic aerosol fade overspray, and subtle paint drips over weathered pitted concrete texture. Strictly abstract interlocking shapes with ZERO readable letters, ZERO words, ZERO gibberish characters, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-079/W0054",
+      "taskId": "F01-079",
+      "file": "example-gemini-a2cb9855.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "a2cb9855f07cf9478a9c956515f39cdcb75dd606f5757fe641aa3d5641d73843",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯抽象立体交织箭头彩带与喷罐雾化滴漆，在真实混凝土桥墩宽幅上极富爆发力，严格零可读字母与乱码。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "户外写实街拍的山脚废弃红砖小车站，整面斑驳红灰砖墙与封窗木板被纯抽象动感街头喷漆几何图案覆盖：由粗黑描边交叉折线箭头、放射星芒爆闪、彩虹波纹圆弧、棱面菱形与彩漆自然滴流构成，高饱和粉、青、黄、橙撞色鲜明，全墙及两侧边缘 100% 零字母造型与零草写 tag 签名。左下旧铸铁木长椅上趴卧一只虎斑猫，右侧月台站立一位面向右侧、右手提旧棕色皮箱的虚构旅人，弯曲铁轨延伸向远处青绿群山，零文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fc47d560855baea6d37847f9f73dfc181f3d052186ada8a118605afbcaf3893b",
-      "at": "2026-12-27T18:55:03"
+      "at": "2026-12-27T18:55:03",
+      "superseded": true,
+      "supersededBy": "F01-079",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

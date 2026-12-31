@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "自然木桌柔和窗光下摊开手工立体书弹起古堡纸桥旋转树",
+      "alt": "立体书（W0287）原创示范作品：自然木桌柔和窗光下摊开手工立体书弹起古堡纸桥旋转树。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "温暖真实的手工微距摄影「立体书（Handcrafted Pop-Up Book）」：柔和清晨自然窗光照耀的温润胡桃木桌面上，一本厚实精致、刚刚完全摊开 180° 的精装无字插画立体书中央，**奇迹般层层折叠弹起一座精巧复杂的多层古堡塔楼、拱形吊桥与立体层次分明的森林松树**；**清晰真实展现每一道纸张 V 型折槽、粘贴插片卡扣、书页堆叠厚边与自然浅景深**，彻底清零小车站与文字乱码。画幅 3:2 满出血。\nAuthentic natural-light editorial photograph of an open handcrafted Pop-Up Book resting on a warm solid walnut table, horizontal 3:2 full-bleed. Rising astonishingly upward from the 180-degree center crease unfolds an intricate multi-tiered layered cardstock castle complete with slender arched paper bridge, tiny folding turret towers, and overlapping die-cut pine woods in muted fairy-tale mineral tones. Macro camera clearly reveals genuine physical V-fold hinges, hidden paper glue tabs, thick stacked deckled page edges, and soft natural window depth-of-field shadows. Strictly NO readable printed words, NO train or station, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-205/W0287",
+      "taskId": "F01-205",
+      "file": "example-gemini-1e007a29.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "1e007a29a9364dfa184d730286d13788eeec8c37e82666d45fda8240e0e06ab4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实V型折槽、纸片插扣与书页厚度，清零小车站零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "温暖木桌面上摊开一本厚重的硬皮立体书，暖色柔光照亮从书页中缝与页面立起的多层厚卡纸结构：后层为群山与白云，中层为坡地、松树与木屋小车站，前层是带长椅猫、提箱人与铁轨的立体站台，纸片断面厚度与阴影清晰可见。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c3f369d12d43ec984b6ff61a305e547cb259d4aa0ff882093de9649e8e152963",
-      "at": "2026-12-24T22:54:35"
+      "at": "2026-12-24T22:54:35",
+      "superseded": true,
+      "supersededBy": "F01-205",
+      "supersededAt": "2026-12-29T11:49:52"
     },
     {
       "role": "example",

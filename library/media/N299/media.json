@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "35mm胶片物理高光Halation暖红柔光溢出雨夜影院",
+      "alt": "F10 高亮柔光溢出（W0871）原创示范作品：35mm胶片物理高光Halation暖红柔光溢出雨夜影院。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实电影 35mm 胶片物理光学「高亮柔光溢出（Bloom / Halation）」实拍示范：雨后深夜湿润的都市复古街角，**一盏复古电影院门廊暖金玻璃壁灯与湿漉漉柏油路面反射出的车灯锐利高光边缘，自然晕开极其标志性的柔和奶油金光晕（Bloom）与胶片乳剂层特有的微妙暖橙红光晕渗边（Halation）**，暗部依旧扎实锐利深沉，绝非廉价全场模糊滤镜，彻底告别小车站。画幅 16:9 满出血无边框。\nAuthentic 35mm analog motion-picture film still clearly showcasing genuine optical Highlight Bloom and warm red-orange Halation (CineStill 800T aesthetic), horizontal 16:9 full-bleed. Rain-slicked late-night vintage street corner beside a warmly glowing glass-canopy theater entrance (zero readable marquee words). Crisp dark shadows remain richly defined while intense practical warm tungsten sconces, wet asphalt pinpoint specular streaks, and distant bare streetlights emit silky natural creamy bloom glows rimmed gently with characteristic faint crimson-amber film halation fringes. Strictly NO full-image blur fog, NO train or station, NO readable text, NO watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F10-001/W0871",
+      "taskId": "F10-001",
+      "file": "example-gemini-ec8a1d4a.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "ec8a1d4a1eb8871b015c3aa4b5e31fb14ebcb2c4991818adc4249f3644dc3051",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实CineStill 800T光学Bloom与暖红Halation光晕，清零F10唯一纯静态小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高通透度现代数字动画画面，零胶片颗粒；洁净平滑的二维数字线稿与清爽硬影塑造背双肩包、提旧箱子等车的少年及长椅上的小猫，暖金逆光穿过山间薄雾与候车亭，画面左上与右下叠有彩虹数码镜头光斑与柔光辉光，将人物与背景紧密融合。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "61c837b890ebca90696c2ee377a5f9723b14aae634e67f7702d61b394cb57a52",
-      "at": "2026-12-27T01:51:38"
+      "at": "2026-12-27T01:51:38",
+      "superseded": true,
+      "supersededBy": "F10-001",
+      "supersededAt": "2026-12-29T10:38:16"
     }
   ]
 }

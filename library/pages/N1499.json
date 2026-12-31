@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1499",
+  "enName": "Poetic Mood Documentary",
+  "definition": "抽离直白旁白与因果说教，纯借光影明暗呼应、构图几何韵律、慢速运镜与音乐通感编织情绪流动的视觉乐章。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "无旁白纯靠晨雾光影、几何倒影与慢速运镜构建情绪乐章",
+  "howToMake": [
+    "先选定统领全篇的影调母题（如雾蓝与暖木晨光）。",
+    "相邻镜头优先靠形状、光斑或动势相似性完成柔和过渡。",
+    "让音乐呼吸节拍与画面留白长度严丝合缝咬合。"
+  ],
+  "commonPitfalls": [
+    "盲目拼接毫无关联的漂亮空镜：沦为散漫无神的壁纸合集。",
+    "硬塞生硬说教旁白解释画面：彻底毁掉留白通感余韵。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "光影构图确立 → 缓移呼吸展开 → 影调通感呼应 → 余波静默落幕"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「诗意氛围纪录片」整片风格：围绕四幕节奏（光影构图确立 → 缓移呼吸展开 → 影调通感呼应 → 余波静默落幕）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Poetic Mood Documentary visual structure: 4-act pacing (光影构图确立, 缓移呼吸展开, 影调通感呼应, 余波静默落幕), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1499/video-493fd144.mp4",
+      "title": "诗意氛围纪录片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "生活记录",
+      "storyNote": "无旁白纯靠晨雾光影、几何倒影与慢速运镜构建情绪乐章",
+      "highlights": "光影构图确立 → 缓移呼吸展开 → 影调通感呼应 → 余波静默落幕",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "光影构图确立"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "缓移呼吸展开"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "影调通感呼应"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "余波静默落幕"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

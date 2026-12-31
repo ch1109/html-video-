@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "北欧独立绘本低饱和彩铅排线秋日苔藓林间抱松果小熊",
+      "alt": "彩铅绘本（W0143）原创示范作品：北欧独立绘本低饱和彩铅排线秋日苔藓林间抱松果小熊。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "北欧独立小众出版「彩铅绘本」跨页实拍质感：温暖粗糙的淡米色艺术纸面上，清晰可见克制细密的彩色铅笔斜排线肌理与纸纹留白；低饱和鼠尾草绿、暖锈褐与灰蓝秋日苔藓森林里，一只圆润呆萌穿着褪色毛衣的小棕熊抱紧一枚大松果走在落叶小径旁，非对称留白构图，**去糖水感、无数字柔光晕**，零文字。画幅 3:2 满出血。\nIndependent Nordic picture-book double-page colored-pencil illustration, horizontal 3:2 full-bleed. On tactile toothy warm cream cotton paper, delicate visible layered colored-pencil hatching builds a quiet autumn mossy birch forest in muted sage green, faded rust ochre, and dusty slate blue. Slightly off-center, a gentle small brown bear wearing a worn knit cardigan hugs a large pinecone along a leaf-scattered path. Restraint, analog grain, quiet literary mood, raw paper breathing — strictly NO glossy airbrushed AI look, NO overly sweet neon glow, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-151/W0143",
+      "taskId": "F01-151",
+      "file": "example-gemini-229b1f51.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "229b1f517d8de9d5f676f86aa558cf749f32bb508df938bd83842936f22a109e",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗纹纸清晰彩铅斜排线与克制北欧秋色，温柔无糖水感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版彩铅绘本跨页构图：左侧约三分之一为干净米白纸底留白（零文字），右侧约三分之二以柔和彩铅排线描绘木质小车站与弧形铁轨；穿棕色风衣、围巾、戴鸭舌帽的旅人站在木月台边缘面向左侧，左手提棕色旧皮箱；右侧木长椅上坐着一只面向左侧的虎斑猫；中远景为松树野花与淡青黄绿叠色山峦，全幅布满细腻彩铅笔触与纸纹颗粒。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f75b9b3fb17e6894e123a33a74709fc24c7ee4b1075737c50fa4f81130ec6916",
-      "at": "2026-12-27T18:55:19"
+      "at": "2026-12-27T18:55:19",
+      "superseded": true,
+      "supersededBy": "F01-151",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

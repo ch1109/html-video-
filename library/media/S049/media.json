@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "透光暖白棉布幕布上镂空彩绘兽皮武将骑马交错竹签背光皮影艺术",
+      "alt": "皮影艺术（W0423）原创示范作品：透光暖白棉布幕布上镂空彩绘兽皮武将骑马交错竹签背光皮影艺术。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "非遗级真实背光「皮影艺术（Shadow Puppetry）」实拍（无痛置换 S049 旧小车站，保留全部原有副图）：温暖乳白棉布透光影戏幕布后，一尊以**半透明茜草红、翠绿、明黄矿物彩绘熟牛皮**雕琢出极其繁复镂空鱼鳞甲与云纹的古代武将剪影正跃马挥戟，四肢关节处清晰可见细小铜铆钉连接点与操控用的修长竹签阴影，背光源透出温润琥珀皮质纹理。严禁文字！画幅 16:9 满出血。\nAuthentic backlit Chinese Shadow Puppetry (piyingxi) theater photograph, 16:9 horizontal full-bleed. Pressed tightly against a warm glowing translucent ivory cotton screen from behind, an intricately hand-carved translucent stained rawhide warrior figure on a prancing horse glows like stained glass in crimson, emerald, saffron yellow, and dark ink outlines. Tiny metal joint rivets connecting articulated shoulders/elbows and slender dark bamboo manipulation rods cast crisp real shadows against the softly textured illuminated cloth, strictly ZERO text or frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-293/W0423",
+      "taskId": "F01-293",
+      "file": "example-gemini-30acd266.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "30acd26624db0df70037cdb09081e0d4583f3dbeb545aa8b0971aaa3c7d340ca",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "透光熟牛皮武将与真实铜铆钉竹签投影，非遗感极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "中间明亮、四周发暗的暖橙黄织布幕布上，平贴着深红与墨绿半透明兽皮镂空剪影：远景山峦与云纹透出细密镂空亮点，左侧深红木构站棚下侧面平贴的提箱人正走向右侧长椅上的猫，底部横铺镂空铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9ff8d3bc40e1dbe9ebb81b8e5dd581f6bbb8f8a127168c4257361ce8b14a517f",
-      "at": "2026-12-24T22:54:40"
+      "at": "2026-12-24T22:54:40",
+      "superseded": true,
+      "supersededBy": "F01-293",
+      "supersededAt": "2026-12-29T14:28:20"
     },
     {
       "role": "example",

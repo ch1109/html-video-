@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "泛黄新闻纸周日无字三格默剧漫画大猫偷够晾衣绳小鱼",
+      "alt": "美式报纸漫画（W0228）原创示范作品：泛黄新闻纸周日无字三格默剧漫画大猫偷够晾衣绳小鱼。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典《花生漫画》/《加菲》年代「美式报纸连环漫画（Vintage Sunday Newspaper Comic Strip）」三格无字默剧宽条：泛黄粗糙带极微弱印刷网点的老报纸宽条上，细洁柔和的纯黑细白细线划出严格等大的 **左/中/右三个幽默分格**，以灵活松弛的手绘毛笔墨线配清淡淡蓝黄水彩，讲述一只圆胖橘斑猫的搞笑三幕：1格仰望晾衣绳风干小鱼→2格踮脚拼命抓空→3格整只猫滑落卡进竹篮只露出尾巴。**严禁任何对话框与文字**。画幅 21:9 满出血。\nCharming classic mid-century American Sunday newspaper comic strip formatted cleanly as strictly 3 equal horizontal side-by-side silent pantomime panels on softly aged off-white newsprint paper, panoramic 21:9 full-bleed. Lively economical black brush-ink outlines tinted with light vintage pale-blue, ochre, and warm terracotta watercolor fills telling a wordless visual gag: left panel shows a plump tabby cat gazing eagerly up at a clothesline holding a dried fish; middle panel shows the cat leaping comically high and missing mid-air; right panel shows the cat tumbled upside-down inside a wicker laundry basket with only its tail sticking out. Strictly ZERO speech bubbles, ZERO captions, ZERO letters, NO newspaper header.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-168/W0228",
+      "taskId": "F01-168",
+      "file": "example-gemini-b3a1fe12.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "b3a1fe128882f35787c912718bdc6fa2e76f6c7dfb8697813fb35f38bb5f31d8",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "三格等宽幽默默剧分镜极其传神，泛黄新闻纸质感且零对话框。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版泛黄新闻纸底三格等高美式报纸连环漫画，黑框规整、淡雅有限彩印、零文字零气泡：三格内主角统一穿亮蓝短夹克、棕色长裤、戴米黄圆帽，右手始终只提 1 只棕色旧方箱，长椅上始终是一只橘白虎斑猫。左格一人一猫呆站木站月台发呆等车；中格旅人弯腰左手搭凉棚焦急远眺右侧，橘猫同步伸颈翘尾张望；右格旅人张大嘴左手掩口打哈欠，橘猫仰躺长椅大张嘴同步打哈欠，幽默感十足。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "393133b226c7fcd42e284946ad641912b22aeab6b3e1b7cd221838ee6850a7c4",
-      "at": "2026-12-27T18:55:26"
+      "at": "2026-12-27T18:55:26",
+      "superseded": true,
+      "supersededBy": "F01-168",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

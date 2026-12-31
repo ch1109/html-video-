@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1669",
+  "enName": "CJK Center Space & Gravity",
+  "definition": "决定一款中文字体性格与现代感的三大隐形骨架参数：中宫宽窄决定舒展或复古，重心高低决定俊朗或稳重，字面率决定松紧呼吸。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "暖白棉纸三联米字格解剖板，同字「国」精准对比 OPEN CENTER 宽中宫、TIGHT CENTER 紧中宫与 HIGH GRAVITY 高重心",
+  "howToMake": [
+    "观察中心交叉点附近留白：宽中宫显得现代开阔、易读；紧中宫显得修长古典、富书卷气。",
+    "高重心字体（腰线偏上）气质轻盈挺拔，低重心则显敦厚稳重。",
+    "混排中英文时优先让两者中宫开度与重心视觉高度大致呼应。"
+  ],
+  "commonPitfalls": [
+    "把高重心紧中宫古风体硬凑进满框大字卡片：整行字像飘在空中抓不住地。",
+    "忽视字面率差异将 96% 撑框字与 75% 瘦小字混用：视觉大小严重失调。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "观察中心交叉点附近留白：宽中宫显得现代开阔、易读；紧中宫显得修长古典、富书卷气。"
+    },
+    {
+      "label": "排印法则",
+      "text": "高重心字体（腰线偏上）气质轻盈挺拔，低重心则显敦厚稳重。"
+    },
+    {
+      "label": "校验要点",
+      "text": "混排中英文时优先让两者中宫开度与重心视觉高度大致呼应。"
+    }
+  ],
+  "generalPromptZh": "制作「中宫、重心与字面率调控」博物馆级满出血字体标本对照板：观察中心交叉点附近留白：宽中宫显得现代开阔、易读；紧中宫显得修长古典、富书卷气。 高重心字体（腰线偏上）气质轻盈挺拔，低重心则显敦厚稳重。 混排中英文时优先让两者中宫开度与重心视觉高度大致呼应。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for CJK Center Space & Gravity (中宫、重心与字面率调控): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1669/example-d761cd53.webp",
+      "title": "中宫、重心与字面率调控 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "排印系统",
+      "storyNote": "暖白棉纸三联米字格解剖板，同字「国」精准对比 OPEN CENTER 宽中宫、TIGHT CENTER 紧中宫与 HIGH GRAVITY 高重心",
+      "highlights": "三组骨架参数决定字格"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 中宫、重心与字面率调控",
+      "title": "三组骨架参数决定字格",
+      "longTitle": "在「国」字中宫与重心三联米字格对照板底部排布长中文调校建议",
+      "lead": "同是一个字号，动一毫米中宫与重心，整篇版面的时代气质便彻底改变。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "暖白棉纸三联米字格解剖板，同字「国」精准对比 OPEN CENTER 宽中宫、TIGHT CENTER 紧中宫与 HIGH GRAVITY 高重心",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "观察中心交叉点附近留白：宽中宫显得现代开阔、易读；紧中宫"
+        },
+        {
+          "label": "排印法则",
+          "value": "高重心字体（腰线偏上）气质轻盈挺拔，低重心则显敦厚稳重。"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "把高重心紧中宫古风体硬凑进满框大字卡片：整行字像飘在空中"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "中宫、重心与字面率调正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T07:55:34"
+}

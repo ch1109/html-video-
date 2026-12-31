@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "Art Deco 黑曜石与烫金放射扇形剧院电梯铜门",
+      "alt": "装饰艺术运动（竖幅 2:3）独立原创示范作品：Art Deco 黑曜石与烫金放射扇形剧院电梯铜门",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-057/W0060",
+      "taskId": "F01-057",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A05/F01-057/images/01.jpg",
+      "prompt": "Art Deco 装饰艺术黑曜石烫金电梯铜门：对称阶梯山形与放射太阳扇形拉丝黄铜嵌翡翠绿珐琅，黄金时代奢华感十足，无楼层数字。",
+      "file": "example-gemini-4bd3b9df.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "4bd3b9df8f9e483e160eb485956e3a96bbd694b543915a13645cf2b1b946d9ac",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "Art Deco 装饰艺术黑曜石烫金电梯铜门：对称阶梯山形与放射太阳扇形拉丝黄铜嵌翡翠绿珐琅，黄金时代奢华感十足，无楼层数字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用严格中轴对称构图，中央阶梯金字塔屋顶与巨型放射扇形金芒构成奢华装饰艺术风小车站，背后天空射出硬朗金色太阳光线与几何折面山峰；黑漆、抛光黄铜与翡翠绿大理石质感冷硬闪亮，前景左侧几何长椅坐着一只猫，穿大衣戴礼帽的旅人提着旧皮箱立于铁轨前。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d427619284f84fe7a5634c7bbc986349b50febbcc0db4ebc62252525d141c69b",
-      "at": "2026-12-27T01:51:34"
+      "at": "2026-12-27T01:51:34",
+      "superseded": true,
+      "supersededBy": "example-gemini-4bd3b9df.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "30 秒慢门冰岛冷灰火山黑礁锐利不动配丝绸白雾海浪与斜云轨",
+      "alt": "长曝光（W0381）原创示范作品：30 秒慢门冰岛冷灰火山黑礁锐利不动配丝绸白雾海浪与斜云轨。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实装有 ND 减光镜 30 秒慢门长曝光风光摄影：黎明静谧的冰岛风格冷灰海岸，前景几块湿漉漉黑色玄武岩礁石与远处孤独白石灯柱锐利坚硬如雕，翻涌的北大西洋海浪被漫长曝光彻底抚平雾化成轻盈柔滑的乳白丝绸棉絮，阴沉低云拉出静谧斜向流线。克制银灰冷蓝调性，极高摄影画册完成度。画幅 21:9 宽银幕满出血，零文字。\nAuthentic 30-second ND-filter long-exposure fine-art seascape photograph, 21:9 ultrawide full-bleed. Dramatic cold-dawn coastal rocks of dark wet volcanic basalt remaining razor-sharp and motionless while rushing ocean tides blur into luminous silky white mist swirling around their bases; overcast slate clouds streak smoothly across the horizon in long diagonal ribbons. Restrained monochrome-leaning slate blue and silver palette, museum-grade print crispness, strictly NO neon lights, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-253/W0381",
+      "taskId": "F01-253",
+      "file": "example-gemini-6a28b66d.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "6a28b66d57b1e35801798ed83047e9d3b42721d577b0f67becfa73909ff8baf8",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "礁石刀锋锐利与丝绸海浪动静反差极强，银灰冷蓝调性大师级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "蓝调黄昏山脚小车站实拍长曝光摄影。左侧暖灯木构候车棚、长椅上面向右端坐的狸花猫、站台白线边静止背影右手提旧棕色皮箱的男子以及远处青暗山脉均保持高度锐利；中右方唯一连续弯向右下角的地面双轨铁轨上，疾驰列车拖出红白与暖黄光轨丝带，光轨 100% 紧贴双轨走向延伸至画幅底边，无脱轨腾空现象；更右侧谷地山涧溪流呈丝绸乳白雾化，暮云拉出斜向柔和拖影，零文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "800bbab045ec518814e47252d4463487771ece163942a0d0cd64e3820e779bb7",
-      "at": "2026-12-27T18:55:52"
+      "at": "2026-12-27T18:55:52",
+      "superseded": true,
+      "supersededBy": "F01-253",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

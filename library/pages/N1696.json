@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1696",
+  "enName": "Inline Icon & Color Palette Alignment",
+  "definition": "把行内矢量图标、多色符号字体（COLR）与正文文字精准对齐同一视觉基线与光学中心，并随深浅主题自动切换协调调色盘。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "上下双行淡青基线规范板：上行浅底 LIGHT THEME 与下行深底 DARK THEME 下 Audio + 几何波形圆图标 + Ready 基线齐平且随主题换色",
+  "howToMake": [
+    "开启行内图标光学垂直居中与基线微调，杜绝符号明显偏高或压沉下坠。",
+    "借助 `font-palette` 语义调色盘让图标在浅底与深底模式下同时满足 WCAG AA 对比度。",
+    "保持图标线条粗细与相邻文字主干字重呼应一致，融为统一排印家族。"
+  ],
+  "commonPitfalls": [
+    "直接塞进高饱和默认彩色大图标砸进冷静黑字行里：像强行贴了枚廉价塑料贴纸。",
+    "深色模式下图标仍保持深灰不变：直接隐身融进黑背景里看不见。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "开启行内图标光学垂直居中与基线微调，杜绝符号明显偏高或压沉下坠。"
+    },
+    {
+      "label": "排印法则",
+      "text": "借助 `font-palette` 语义调色盘让图标在浅底与深底模式下同时满足 WCAG AA 对比度。"
+    },
+    {
+      "label": "校验要点",
+      "text": "保持图标线条粗细与相邻文字主干字重呼应一致，融为统一排印家族。"
+    }
+  ],
+  "generalPromptZh": "制作「彩色Emoji与图标字体排印」博物馆级满出血字体标本对照板：开启行内图标光学垂直居中与基线微调，杜绝符号明显偏高或压沉下坠。 借助 `font-palette` 语义调色盘让图标在浅底与深底模式下同时满足 WCAG AA 对比度。 保持图标线条粗细与相邻文字主干字重呼应一致，融为统一排印家族。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Inline Icon & Color Palette Alignment (彩色Emoji与图标字体排印): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1696/example-6d4b9537.webp",
+      "title": "彩色Emoji与图标字体排印 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "可变字体",
+      "storyNote": "上下双行淡青基线规范板：上行浅底 LIGHT THEME 与下行深底 DARK THEME 下 Audio + 几何波形圆图标 + Ready 基线齐平且随主题换色",
+      "highlights": "同基线齐平随主题换色"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 彩色Emoji与图标字体排印",
+      "title": "同基线齐平随主题换色",
+      "longTitle": "在深浅主题行内图标基线校准规范板上排布长中文对齐与对比准则",
+      "lead": "图标不是贴在句子里的贴画，它本来就是这套字体家族里的一个字母。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "上下双行淡青基线规范板：上行浅底 LIGHT THEME 与下行深底 DARK THEME 下 Audio + 几何波形圆图标 + Ready 基线齐平且随",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "开启行内图标光学垂直居中与基线微调，杜绝符号明显偏高或压"
+        },
+        {
+          "label": "排印法则",
+          "value": "借助 `font-palette` 语义调色盘让图标在浅"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "直接塞进高饱和默认彩色大图标砸进冷静黑字行里：像强行贴了"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "彩色Emoji与图标正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T08:04:08"
+}

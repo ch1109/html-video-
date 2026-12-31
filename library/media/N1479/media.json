@@ -1,0 +1,61 @@
+{
+  "id": "N1479",
+  "items": [
+    {
+      "role": "video",
+      "subject": "横转竖安全区重构底框",
+      "alt": "左右并置对比裸黑边直裁反例与带柔焦延伸底框、安全区顶标题和双行字幕的正例重构方案",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for 16:9-to-9:16 Safe Reframe (横转竖安全区重构底框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2030/N1479/video",
+      "file": "video-f4b3a667.mp4",
+      "poster": "video-f4b3a667.jpg",
+      "code": "video-f4b3a667.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "f4b3a66716665a752c16a69b9bec6729d623f61d7a0745fe1cad1a6c653233ef",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 横转竖安全区重构底框",
+      "alt": "左右并置对比裸黑边直裁反例与带柔焦延伸底框、安全区顶标题和双行字幕的正例重构方案",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for 16:9-to-9:16 Safe Reframe (横转竖安全区重构底框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2030/N1479/kf1",
+      "file": "kf1-f4b3a667.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "3d125d6d2cd3c1f56af309633fb367390c74a1482d607f2fd44e79395b97df62",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 横转竖安全区重构底框",
+      "alt": "左右并置对比裸黑边直裁反例与带柔焦延伸底框、安全区顶标题和双行字幕的正例重构方案",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for 16:9-to-9:16 Safe Reframe (横转竖安全区重构底框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2030/N1479/kf2",
+      "file": "kf2-f4b3a667.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "a7c8828af66b354744076ad7dc47c84434bb91e5492738edbad37f6ee09d5c2c",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

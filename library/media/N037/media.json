@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "绝对轴对称古典穹顶图书馆大理石中庭正拍",
+      "alt": "F03 居中对称（W0773）原创示范作品：绝对轴对称古典穹顶图书馆大理石中庭正拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "完美建筑纪实摄影示范「居中对称构图」：机位严格置于中轴线与人眼水平高度正对拍摄一座宏大典雅的古典弧形图书馆中庭——左右两侧对称排开的深胡桃木弧形书廊、等大拱形高窗、中心黑白菱格大理石地板中缝与正中央悬垂的黄铜球形吊灯形成毫厘不差的绝对左右镜像对齐，柔和均匀天光，极致平衡与庄严秩序感。画幅 1:1 满出血无边框。\nArchitectural fine-art photograph exemplifying absolute centered axial symmetry, square 1:1 full-bleed. Shot strictly straight-on at dead-center eye level inside a grand classical circular library atrium: perfectly mirrored left and right curving dark-walnut book galleries, arched clerestory windows, symmetrical brass railings, a dead-center marble checkerboard floor axis line, and a single spherical brass chandelier aligned exactly on the vertical centerline beneath an airy pale dome. Soft balanced diffused daylight, sharp crisp lens geometry with zero tilt or keystoning. Strictly no people, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F03-001/W0773",
+      "taskId": "F03-001",
+      "file": "example-gemini-9e44dc9a.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "9e44dc9a54217f539a900e3947299fe3a6c21df11604a596af95c3d9d798c58b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "严格中轴镜像对齐书廊、棋盘大理石与穹顶吊灯，教科书级居中对称构图示范。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "普通拍法",
       "alt": "米白色墙面与水磨石地板的长走廊，镜头站在走廊左侧斜拍，左侧大面积空墙占据画面一半以上，尽头的蓝色门被挤在右侧偏边位置，天花板三盏圆灯斜向远去。",
       "tool": "Gemini 生图",

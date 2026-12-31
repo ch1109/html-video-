@@ -1,0 +1,39 @@
+{
+  "id": "N1529",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "近讲效应与麦距低频塑形",
+      "alt": "同一段模拟人声在 10cm 贴麦浑厚低频、25cm 黄金均衡麦距与 50cm 远距带空间反射三档对比",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Proximity Effect & Mic Distance (近讲效应与麦距低频塑形): 同一段模拟人声在 10cm 贴麦浑厚低频、25cm 黄金均衡麦距与 50cm 远距带空间反射三档对比 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2163/N1529/audio",
+      "file": "audio-1f3b60f8.wav",
+      "type": "audio",
+      "seconds": 7.5,
+      "lufs": -14.4,
+      "qualityScore": 96,
+      "sha": "1f3b60f826c1056b9efc5ef76c11b936e69445c61c92f03a89294f988630328a",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "近讲效应与麦距低频塑形 · 声学频谱波形图",
+      "alt": "同一段模拟人声在 10cm 贴麦浑厚低频、25cm 黄金均衡麦距与 50cm 远距带空间反射三档对比（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Proximity Effect & Mic Distance (近讲效应与麦距低频塑形): 同一段模拟人声在 10cm 贴麦浑厚低频、25cm 黄金均衡麦距与 50cm 远距带空间反射三档对比 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2163/N1529/spectrogram",
+      "file": "example-26cfb93e.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "26cfb93efe05a23bfc8b456ce674139775a3af73735ca13408af7e75a31923dd",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

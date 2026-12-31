@@ -1,0 +1,61 @@
+{
+  "id": "N1477",
+  "items": [
+    {
+      "role": "video",
+      "subject": "竖屏上下分栏包装框",
+      "alt": "9:16 竖屏上下双窗联动播放暖琥珀与冷深海动态波纹，中央腰线分割并标示右侧底部 UI 避让区",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Vertical Split-Screen Frame (竖屏上下分栏包装框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2027/N1477/video",
+      "file": "video-b5d8f322.mp4",
+      "poster": "video-b5d8f322.jpg",
+      "code": "video-b5d8f322.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "b5d8f322b85e3fca7de411676c4d49e5828a1e5c4a82fc6781b04199a8d4c6de",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 竖屏上下分栏包装框",
+      "alt": "9:16 竖屏上下双窗联动播放暖琥珀与冷深海动态波纹，中央腰线分割并标示右侧底部 UI 避让区",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Vertical Split-Screen Frame (竖屏上下分栏包装框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2027/N1477/kf1",
+      "file": "kf1-b5d8f322.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "069de8b4359fda0c74a47a76bc59bac6ffc901eba8253abcb32773405f961624",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 竖屏上下分栏包装框",
+      "alt": "9:16 竖屏上下双窗联动播放暖琥珀与冷深海动态波纹，中央腰线分割并标示右侧底部 UI 避让区",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Vertical Split-Screen Frame (竖屏上下分栏包装框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2027/N1477/kf2",
+      "file": "kf2-b5d8f322.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "6f436c85fe1e06868307c72fb658284e00441ac51c85fe276e08a61b669f5b83",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

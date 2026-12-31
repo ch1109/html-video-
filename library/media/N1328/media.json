@@ -1,0 +1,39 @@
+{
+  "id": "N1328",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 四张界面信息卡：低对比度不可读反例 vs 达标 AA/AAA 对比度正例对照",
+      "alt": "严格锁死四张卡片外框与文本排版：前态浅灰/浅蓝/浅黄/灰紫弱对比难以辨读，后态拉足明度差并标注 AA/AAA 示意分级通过状态。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for WCAG Luminance Contrast Threshold (无障碍明度对比度红线), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1637/N1328/before",
+      "file": "before-3594304d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 97,
+      "sha": "3594304d0610c63645fdea56108e5edd609a35a3eb691b5aef07285192b4ec96",
+      "at": "2026-12-30T20:44:45"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 四张界面信息卡：低对比度不可读反例 vs 达标 AA/AAA 对比度正例对照",
+      "alt": "严格锁死四张卡片外框与文本排版：前态浅灰/浅蓝/浅黄/灰紫弱对比难以辨读，后态拉足明度差并标注 AA/AAA 示意分级通过状态。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for WCAG Luminance Contrast Threshold (无障碍明度对比度红线), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1637/N1328/after",
+      "file": "after-06703d94.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 97,
+      "sha": "06703d9430dc9258d143dbcd90246dbf95e8476f9b0e7f7d0dbd7bddd40022f3",
+      "at": "2026-12-30T20:44:45"
+    }
+  ]
+}

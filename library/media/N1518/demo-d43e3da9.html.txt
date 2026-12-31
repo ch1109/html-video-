@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F16-P0-13 · 无限空间重复距离场</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #1a1917;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.50);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+
+  // Offscreen 320x180 CPU raymarch buffer smoothly upscaled to 1280x720
+  const BW = 320;
+  const BH = 180;
+  const bufCanvas = document.createElement("canvas");
+  bufCanvas.width = BW;
+  bufCanvas.height = BH;
+  const bCtx = bufCanvas.getContext("2d");
+  const imgData = bCtx.createImageData(BW, BH);
+  const pixels = imgData.data;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Subtle architectural film grain
+  const grainCanvas = document.createElement("canvas");
+  grainCanvas.width = 160;
+  grainCanvas.height = 160;
+  const gCtx = grainCanvas.getContext("2d");
+  const gImg = gCtx.createImageData(160, 160);
+  const gRng = mulberry32(213104);
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 128 + (gRng() - 0.5) * 32;
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v - 2;
+    gImg.data[i + 3] = 8;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+  // Domain repetition helper: mod(v + 0.5*c, c) - 0.5*c
+  function modRep(v, c) {
+    return ((v + c * 0.5) % c + c) % c - c * 0.5;
+  }
+
+  // Rounded box SDF
+  function sdBox(px, py, pz, bx, by, bz) {
+    const qx = Math.abs(px) - bx;
+    const qy = Math.abs(py) - by;
+    const qz = Math.abs(pz) - bz;
+    const ox = qx > 0 ? qx : 0;
+    const oy = qy > 0 ? qy : 0;
+    const oz = qz > 0 ? qz : 0;
+    const inside = Math.min(Math.max(qx, Math.max(qy, qz)), 0);
+    return Math.hypot(ox, oy, oz) + inside;
+  }
+
+  // Infinite Brutalist Architectural Colonnade & Archway Matrix SDF
+  const CELL_X = 4.2;
+  const CELL_Z = 4.2;
+
+  function mapScene(px, py, pz) {
+    // 1. Calm concrete floor plane at y = -1.6
+    const dFloor = py + 1.6;
+
+    // 2. Infinite X/Z domain repetition for colonnade bays
+    const rx = modRep(px, CELL_X);
+    const rz = modRep(pz, CELL_Z);
+
+    // Square beveled concrete column at bay corners (shifted by half-cell so center aisle is open)
+    const cx = modRep(px + CELL_X * 0.5, CELL_X);
+    const cz = modRep(pz + CELL_Z * 0.5, CELL_Z);
+    const dCol = sdBox(cx, py - 0.5, cz, 0.34, 2.2, 0.34) - 0.03;
+
+    // Column plinth base
+    const dPlinth = sdBox(cx, py + 1.44, cz, 0.46, 0.16, 0.46) - 0.015;
+
+    // Overhead concrete arch spandrel wall along X at each Z bay
+    const dBeamX = sdBox(rx, py - 1.92, cz, CELL_X * 0.5, 0.78, 0.30);
+    const dArchCutX = 1.48 - Math.hypot(rx, py - 1.12); // Archway void cutout
+    const dArchX = Math.max(dBeamX, dArchCutX);
+
+    // Overhead longitudinal arch beam along Z at each X bay
+    const dBeamZ = sdBox(cx, py - 1.92, rz, 0.30, 0.78, CELL_Z * 0.5);
+    const dArchCutZ = 1.48 - Math.hypot(rz, py - 1.12);
+    const dArchZ = Math.max(dBeamZ, dArchCutZ);
+
+    // Coffered ceiling slab
+    const dCeil = 2.68 - py;
+
+    let d = dFloor;
+    if (dCol < d) d = dCol;
+    if (dPlinth < d) d = dPlinth;
+    if (dArchX < d) d = dArchX;
+    if (dArchZ < d) d = dArchZ;
+    if (dCeil < d) d = dCeil;
+    return d;
+  }
+
+  function calcNormal(px, py, pz) {
+    const e = 0.008;
+    const dx = mapScene(px + e, py, pz) - mapScene(px - e, py, pz);
+    const dy = mapScene(px, py + e, pz) - mapScene(px, py - e, pz);
+    const dz = mapScene(px, py, pz + e) - mapScene(px, py, pz - e);
+    const len = Math.hypot(dx, dy, dz) || 1;
+    return [dx / len, dy / len, dz / len];
+  }
+
+  // Normalized warm architectural sunlight direction
+  const LD_LEN = Math.hypot(-0.55, 0.72, -0.42);
+  const LX = -0.55 / LD_LEN;
+  const LY =  0.72 / LD_LEN;
+  const LZ = -0.42 / LD_LEN;
+
+  // Warm atmospheric mist color (#BEB8AD)
+  const FOG_R = 190, FOG_G = 184, FOG_B = 173;
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    const u = t / DURATION;
+
+    // Seamless constant-velocity forward glide along Z across exactly 1 architectural bay (CELL_Z)
+    const camX = 0.0;
+    const camY = -0.18;
+    const camZ = u * CELL_Z;
+
+    const aspect = BW / BH;
+    const fovScale = 0.78;
+    const MAX_DIST = 34.0;
+    const MAX_STEPS = 44;
+
+    let ptr = 0;
+    for (let py = 0; py < BH; py++) {
+      const sy = (1 - (py + 0.5) / BH * 2) * fovScale;
+      for (let px = 0; px < BW; px++) {
+        const sx = ((px + 0.5) / BW * 2 - 1) * aspect * fovScale;
+        const rLen = Math.hypot(sx, sy, 1.0);
+        const rdx = sx / rLen;
+        const rdy = sy / rLen;
+        const rdz = 1.0 / rLen;
+
+        let dist = 0.0;
+        let hit = false;
+        let stepCount = 0;
+
+        for (let s = 0; s < MAX_STEPS; s++) {
+          const hx = camX + rdx * dist;
+          const hy = camY + rdy * dist;
+          const hz = camZ + rdz * dist;
+          const d = mapScene(hx, hy, hz);
+          if (d < 0.006) {
+            hit = true;
+            stepCount = s;
+            break;
+          }
+          dist += d * 0.96;
+          if (dist > MAX_DIST) break;
+        }
+
+        let r = FOG_R, g = FOG_G, b = FOG_B;
+
+        if (hit) {
+          const hx = camX + rdx * dist;
+          const hy = camY + rdy * dist;
+          const hz = camZ + rdz * dist;
+          const n = calcNormal(hx, hy, hz);
+
+          // Diffuse architectural key light + warm bounce fill
+          const ndl = Math.max(0, n[0] * LX + n[1] * LY + n[2] * LZ);
+          const hemi = 0.5 + 0.5 * n[1];
+
+          // Cheap 2-tap ambient occlusion + step-density crevice shading
+          const ao1 = Math.max(0, Math.min(1, mapScene(hx + n[0] * 0.22, hy + n[1] * 0.22, hz + n[2] * 0.22) / 0.22));
+          const ao2 = Math.max(0, Math.min(1, mapScene(hx + n[0] * 0.55, hy + n[1] * 0.55, hz + n[2] * 0.55) / 0.55));
+          const ao = (0.35 + 0.65 * (ao1 * 0.55 + ao2 * 0.45)) * (1.0 - stepCount * 0.007);
+
+          // Subtle architectural floor joint tone variation
+          const isFloor = hy < -1.55;
+          const baseTone = isFloor ? 0.84 : 0.96;
+
+          const light = (0.28 + 0.62 * ndl + 0.22 * hemi) * ao * baseTone;
+
+          // Warm architectural concrete palette
+          let cr = 214 * light + 12 * (1 - ao);
+          let cg = 208 * light + 10 * (1 - ao);
+          let cb = 197 * light +  8 * (1 - ao);
+
+          // Exponential atmospheric depth perspective mist
+          const fog = 1.0 - Math.exp(-dist * dist * 0.0052);
+          r = cr * (1 - fog) + FOG_R * fog;
+          g = cg * (1 - fog) + FOG_G * fog;
+          b = cb * (1 - fog) + FOG_B * fog;
+        }
+
+        pixels[ptr++] = r > 255 ? 255 : (r < 0 ? 0 : r);
+        pixels[ptr++] = g > 255 ? 255 : (g < 0 ? 0 : g);
+        pixels[ptr++] = b > 255 ? 255 : (b < 0 ? 0 : b);
+        pixels[ptr++] = 255;
+      }
+    }
+
+    bCtx.putImageData(imgData, 0, 0);
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bufCanvas, 0, 0, W, H);
+
+    // Subtle film grain & gentle framing vignette
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, 260, W * 0.5, H * 0.5, 840);
+    vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+    vig.addColorStop(1, "rgba(28, 26, 23, 0.34)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Minimalist architectural colophon
+    ctx.fillStyle = "rgba(38, 35, 31, 0.62)";
+    ctx.font = "500 11px " + FONT_MONO;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("INFINITE SDF DOMAIN REPETITION · MOD(P, 4.2) · Z = " + camZ.toFixed(2) + "m", 44, H - 24);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  if (!location.search.includes("export=1")) {
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

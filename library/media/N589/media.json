@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1960s白银时代杰克科比式黑色能量点阵星云宇航员无字画",
+      "alt": "美式白银时代漫画（W0224）原创示范作品：1960s白银时代杰克科比式黑色能量点阵星云宇航员无字画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1960年代杰克·科比（Jack Kirby）精神「美式白银时代漫画（Silver Age Comic）」复古纸本无字封面构图：夸张震撼的强广角透视动势、极其标志性的密集纯黑圆形能量气泡点阵（Kirby Krackle）、锐利几何化的太空服宇航员腾跃于明亮褪色青紫与金黄交织的奇异复古科幻星云机械遗迹之上；**真实粗颗粒老印刷网点与泛旧纸张感，严格零标题零字母**。画幅 3:4 满出血。\nAuthentic 1960s American Silver Age sci-fi comic book vintage printed splash art (Jack Kirby kinetic energy spirit) with STRICTLY ZERO TEXT, vertical 3:4 full-bleed. Explosive dynamic foreshortened perspective of a retro bulky-helmeted astronaut leaping triumphantly across colossal geometric alien monoliths bursting with iconic dense black ink energy dot clusters (Kirby Krackle). Genuine aged coarse halftone Ben-Day dot printing on off-white pulp paper with vintage saturated cyan, faded magenta, mustard yellow, and heavy crisp black brushwork. Strictly NO words, NO logos, NO speech balloons, NO price box, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-165/W0224",
+      "taskId": "F01-165",
+      "file": "example-gemini-db9565ae.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "db9565aea7e0dfcfea98e81fa58177ea22ca70680b42d51475a4ec6928efc814",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "标志性黑色能量气泡点阵与复古网点纸感，动势爆炸零标题。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版美式白银时代彩色漫画风单幅：右侧木质车站月台上，一名穿翻领卡其风衣、身形修长矫健的男子以动感跨步姿态侧望左前方，右手提棕色旧皮箱，衣摆随风扬起；右侧铁艺木长椅上端坐一只面向左侧的灰猫；左侧铁轨弧形延伸向紫蓝与明黄受光的尖峭山峰，天际线后方炸开青蓝与明黄放射能量圆点群与速度线，全幅布满清晰四色 Ben-Day 印刷圆点网阵与黑墨排线。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "63092f08331a9cfabf3140a867dfc8e0d637a23c08ca4fec885082504b31a8dc",
-      "at": "2026-12-27T18:55:25"
+      "at": "2026-12-27T18:55:25",
+      "superseded": true,
+      "supersededBy": "F01-165",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "id": "N1349",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 三层极简清水混凝土别墅微缩模型：闭合外立面态 vs 直角剖切显露三层楼梯与家具对照",
+      "alt": "严格锁死别墅体量、台座绿篱与等距视角：前态完整闭合外立面，后态沿前角干净切开并以深炭灰填充楼板墙厚截面，显露底层客厅书架、二层挑空楼梯井与三层工作室。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Section Box & Architectural Cutaway (实时剖切盒与多层建筑剖视), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1714/N1349/before",
+      "file": "before-7a5b2545.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "7a5b2545a3ea976d1f45e27831767f67f9f418e1c4c6ddc27ab77c6e32f3e0fe",
+      "at": "2026-12-30T21:15:42"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 三层极简清水混凝土别墅微缩模型：闭合外立面态 vs 直角剖切显露三层楼梯与家具对照",
+      "alt": "严格锁死别墅体量、台座绿篱与等距视角：前态完整闭合外立面，后态沿前角干净切开并以深炭灰填充楼板墙厚截面，显露底层客厅书架、二层挑空楼梯井与三层工作室。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Section Box & Architectural Cutaway (实时剖切盒与多层建筑剖视), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1714/N1349/after",
+      "file": "after-801ee9a0.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "801ee9a0a33bd452098196217cae0e3d23074f1e186c55763d924adba5889ca2",
+      "at": "2026-12-30T21:15:42"
+    }
+  ]
+}

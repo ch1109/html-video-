@@ -1,0 +1,56 @@
+{
+  "id": "N1448",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准 · 海崖夕阳红风衣女子与深绿敞篷车：未管理直套硬切爆色态 vs 规范场景线性色彩管线终稿对照",
+      "alt": "严格锁死海崖女子、红风衣与敞篷车机位：前态夕阳硬截断为刺眼死白黄块、红风衣溢出荧光橘断层、暗部死黑；后态高光柔顺丝滑、红衣布纹饱满、绿漆通透。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Standard Color Management Pipeline (Scene-Referred) (电影学院标准色彩管理管线): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1952/N1448/before",
+      "file": "before-e3bdede6.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "e3bdede6a8ca83b85bb3fc45cfdf6daa2f2bd205845fee0026d849684db7f856",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "after",
+      "subject": "终稿 · 海崖夕阳红风衣女子与深绿敞篷车：未管理直套硬切爆色态 vs 规范场景线性色彩管线终稿对照",
+      "alt": "严格锁死海崖女子、红风衣与敞篷车机位：前态夕阳硬截断为刺眼死白黄块、红风衣溢出荧光橘断层、暗部死黑；后态高光柔顺丝滑、红衣布纹饱满、绿漆通透。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Standard Color Management Pipeline (Scene-Referred) (电影学院标准色彩管理管线): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1952/N1448/after",
+      "file": "after-fe8b4cf4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "fe8b4cf4b2baa321791489981fe72711fda354a655a0a6665240d9545be3037c",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "example",
+      "subject": "成片 · 电影学院标准色彩管理管线",
+      "alt": "严格锁死海崖女子、红风衣与敞篷车机位：前态夕阳硬截断为刺眼死白黄块、红风衣溢出荧光橘断层、暗部死黑；后态高光柔顺丝滑、红衣布纹饱满、绿漆通透。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Standard Color Management Pipeline (Scene-Referred) (电影学院标准色彩管理管线): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1952/N1448/example",
+      "file": "after-fe8b4cf4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "fe8b4cf4b2baa321791489981fe72711fda354a655a0a6665240d9545be3037c",
+      "at": "2026-12-30T22:54:30"
+    }
+  ]
+}

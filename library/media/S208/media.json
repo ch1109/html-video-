@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "三层复古天文台与制表工坊轴测剖面透视",
+      "alt": "F06 轴测剖屋（W1274）原创示范作品：三层复古天文台与制表工坊轴测剖面透视。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精密3D建筑轴测剖面透视（Architectural Cutaway）渲染：纯净极浅暖灰背景上，一栋独立三层高的石砌圆顶复古天文台兼钟表工坊被整齐利落地纵剖切开正面外墙，**截面墙壁边缘涂抹干净醒目的纯白厚切口**；清晰分层呈现：一层石库地下室巨大的咬合黄铜齿轮与摆钟，二层制表匠的木质绘图桌、放大镜与星图抽屉，顶层打开的铜绿色圆顶与修长黄铜折射望远镜指向星空。画幅 3:4 满出血无边框。\nDetailed 3D architectural isometric cutaway cross-section rendering on a pristine pale warm-gray background, vertical 3:4 full-bleed. A slender three-story vintage stone observatory and clockmaker's tower sliced cleanly open vertically with crisp thick clean-white architectural section cut edges revealing all stacked floors simultaneously: ground-floor stone cellar housing gleaming interlocking brass clockwork gears and pendulum, middle-floor warm study filled with drafting desk, celestial globe, and miniature wall drawers, and top-floor open patina-copper dome revealing a long polished brass refractor telescope. Crisp daylight studio illumination, remarkable spatial clarity. Strictly zero trains, zero station, zero text or labels, zero watermark, zero frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F06-005/W1274",
+      "taskId": "F06-005",
+      "file": "example-gemini-53e2539e.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "53e2539ecaf67136c929926dfee1f3229e6ea7437b5549f3647f636930baf1f8",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "洁净纯白切口纵剖三层空间，齿轮地下室、制表书房与黄铜望远镜铜顶清晰可读，清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "山脚铁轨旁的米木色双层车站以轴测剖面打开，可同时看清所有房间：红墙候车室、绿墙办公区、蓝墙行李储藏室、黄墙卧室、青墙书房和橙色阁楼，块体清晰且具三面明暗。室外木站台上一人提着旧箱子站立，右侧长椅上坐着一只猫，背景为绿色山脉。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "27f0036f2080f80c8684cb945efae61638028471297832f33d091984514b1242",
-      "at": "2026-12-24T22:54:48"
+      "at": "2026-12-24T22:54:48",
+      "superseded": true,
+      "supersededBy": "F06-005",
+      "supersededAt": "2026-12-29T09:16:14"
     },
     {
       "role": "example",

@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "深炭黑终端屏幕纯等宽绿白标点密度字符排布海岬灯塔与海浪 ASCII 艺术",
+      "alt": "ASCII 艺术（W0533）：纯粹由对齐整齐的等宽鼠尾草绿与柔白标点字符（@#%*+=-:.）构成灯塔光束与翻涌浪卷，零乱码单词。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "深炭黑终端屏幕纯粹由等宽绿白 ASCII 字符排布的海浪与灯塔轮廓，16:9 无乱码词无边框。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/S089",
+      "taskId": "W10-S089",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-4/images/S089.jpg",
+      "file": "example-gemini-0a4fc21a.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1.78",
+      "sha": "0a4fc21a79704d78dd7a6b6a7a67325da4e2e7f3ba4873eb246a6ba35ea18820",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "字符列对齐极整齐，海浪卷曲弧度密度层次惊艳，无损护边零乱码英文。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:42:05"
+    },
+    {
+      "role": "example",
       "subject": "暗黑底纯等宽 ASCII 字符网格光环行星图",
       "alt": "近黑底上完全无实心色块与描边，仅以行列对齐的银白等宽 ASCII 符号构成立体光环行星，高光密排 @#% 、暗部渐稀为 :-. 符号。",
       "tool": "Gemini Image Generation",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "33f9fa6666a6db68030f9f5a57586aad44578d5815156a03289fee82e612a0a9",
-      "at": "2026-12-27T19:03:38"
+      "at": "2026-12-27T19:03:38",
+      "superseded": true
     },
     {
       "role": "example",
@@ -31,7 +58,8 @@
       "width": 1344,
       "height": 756,
       "sha": "bf18af462b02e7064893c5bb0a469461e9ba63d7a304a1467c2fbd1b4e537662",
-      "at": "2026-12-27T19:03:38"
+      "at": "2026-12-27T19:03:38",
+      "superseded": true
     }
   ]
 }

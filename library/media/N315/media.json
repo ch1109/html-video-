@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "浓烈朱红藏红花橙靛蓝平涂季风雨云孔雀亭台装饰边印度细密画",
+      "alt": "印度细密画（W0441）原创示范作品：浓烈朱红藏红花橙靛蓝平涂季风雨云孔雀亭台装饰边印度细密画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "拉贾斯坦邦传统宫廷「印度细密画（Indian Miniature Painting）」：微厚手工纸面四周饰一道鲜艳纯净朱红平面窄边内框，内里以**浓烈高饱和藏红花橙、靛蓝、孔雀绿与象牙白平面铺涂**，描绘白大理石莲花水池亭台旁两只长尾开屏蓝孔雀与斜洒细密银白雨丝的螺旋深蓝季风云团，人物侧面剪影修长杏眼精致优雅，草木极富几何装饰韵律。画幅 3:4 满出血，零文字。\nAuthentic traditional Rajasthani Indian Miniature Painting (pahari/rajput gouache on handmade paper), 3:4 vertical full-bleed. Rich saturated flat opaque mineral pigments of vermilion red, saffron orange, deep indigo, emerald green, and crisp ivory; a slender serene lady in bright profile with elongated almond eye standing beside a white marble garden pavilion watching dancing blue peacocks under swirling cobalt monsoon clouds streaked with delicate diagonal silver rain lines, rhythmic stylized banana palms and ornate red border stripe, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-305/W0441",
+      "taskId": "F01-305",
+      "file": "example-gemini-0fe98b29.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "0fe98b29ea0a70731d2268ac05341c332d74f406080adeaa711ba0c89a4cd9b2",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "浓艳拉贾斯坦细密画亭台孔雀与银丝季风雨云，无文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "外圈围醒目纯朱红底配金色花卉纹宽边框，画面以高饱和朱红、藏红花橙、明黄与深靛蓝平涂呈现无投影装饰空间：中央为圆顶拱券小车站，右侧旅人作严格正侧面轮廓配修长上挑杏眼、身着藏红花橙长袍提旧皮箱，左侧雕花长椅坐着橘猫，两侧饰韵律化芭蕉树、底部平铺莲花池、顶部翻涌深靛蓝漩涡雨云与金色闪电及彩绘群山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f8e368991d12f28f0e90ba7ec3f14de040bb0dc5ba36945ce61ef5a147f20c16",
-      "at": "2026-12-27T01:51:44"
+      "at": "2026-12-27T01:51:44",
+      "superseded": true,
+      "supersededBy": "F01-305",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

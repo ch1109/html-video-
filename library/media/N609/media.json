@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暮蓝海岸雨后石阶木屋暖黄灯笼积水倒影 Hi-Bit 像素画",
+      "alt": "高精度像素艺术（W0322）原创示范作品：暮蓝海岸雨后石阶木屋暖黄灯笼积水倒影 Hi-Bit 像素画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级当代独立像素大师（Waneella / 《风来之国》/ 《武士零》级）**高精度像素艺术（Hi-Bit Pixel Art）**：令人惊艳的精细手工逐像素光影控制与湿润水面波纹反射，描绘黄昏微雨过后极其宁静的亚洲滨海石阶小巷——木格老书店檐下悬垂几盏温暖橙红小纸灯笼，雨湿青石板上碎裂映照出迷离冷蓝暮天与温暖灯影；**严格保持锐利可见的手工像素方格颗粒，零乱码假招牌字**。画幅 16:9 满出血。\nStunning modern indie-game Hi-Bit Pixel Art scene (Waneella / Eastward masterwork craftsmanship), horizontal 16:9 full-bleed. Quiet nostalgic coastal Asian alley just after twilight rain: weathered dark-timber eaves sheltering blank warm paper lanterns, potted ferns, and bicycle silhouettes lining damp stone steps that mirror intricate crisp pixel reflections of cool twilight blue sky and warm amber lantern glow. Extraordinary atmospheric lighting built purely from razor-sharp visible handcrafted pixels — strictly ZERO readable or gibberish shop signs, NO blurry photo filter, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-226/W0322",
+      "taskId": "F01-226",
+      "file": "example-gemini-3d824ccc.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "3d824ccc574ddcaa9d504ea788b15cae56f1d1c5a0ec619c52565456f70624a0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "电线杆、湿润青石反光与纸灯笼暖色辉映堪比顶级独立像素大作，零糊边。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暮色晚霞中的高精度手绘像素艺术山脚木质小车站。全图斜向屋檐、弯曲铁轨、信号灯、电线杆与远山轮廓均呈现清晰整齐、一眼可辨的直角方形像素阶梯锯齿与手工像素簇，晚霞云层采用经典像素抖动网格过渡；右侧木构候车棚悬挂着两盏暖黄像素站灯，棚下木长椅上蜷卧一只橘白花猫，站台边戴帽围巾的旅人面朝左、左手提旧棕色像素皮箱等车，远方层叠蓝紫像素群山，零文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c8bd5037c5b2d03a55c0c19c73e9964c5d1367ae8301814da336b84d0d816988",
-      "at": "2026-12-27T18:55:31"
+      "at": "2026-12-27T18:55:31",
+      "superseded": true,
+      "supersededBy": "F01-226",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

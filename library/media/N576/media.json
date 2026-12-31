@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "雾气港口码头穿旧毛衣小孩仰望缓缓游过石堤的透明云鲸",
+      "alt": "无字绘本（W0149）原创示范作品：雾气港口码头穿旧毛衣小孩仰望缓缓游过石堤的透明云鲸。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "陈志勇（Shaun Tan）电影级「无字绘本（Wordless Picture Book）」油画粉彩综合质感跨页：大雾氤氲、带柔和历史做旧颗粒的旧港口混凝土堤岸边缘，一个身量微小穿褪色针织毛衣的小孩静静仰望；一头宛如半透明晨雾凝结而成的巨大柔和白鲸悄无声息滑过灰色码头上空，**完全依赖克制的比例尺、空气雾霭与静默情绪讲故事**，零文字零廉价霓虹发光。画幅 16:9 满出血。\nPoetic wordless narrative picture-book painting (Shaun Tan literary sensibility, muted fine oil-and-graphite-on-paper texture), horizontal 16:9 full-bleed. Quiet foggy dawn beside a weathered old concrete harbor jetty: a tiny solitary child in a faded knit sweater stands near the edge looking quietly upward as an immense, translucent pale-ivory whale made gently of misty sea clouds glides silently overhead past dull harbor cranes. Muted slate gray, weathered ochre, and pearly white atmosphere with rich subtle analog grain and fine painterly brushwork — strictly NO cheesy glowing cyan magic particles, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-153/W0149",
+      "taskId": "F01-153",
+      "file": "example-gemini-d6d3b2fa.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "d6d3b2fac0952521dcc52452c3f6ae141c063daca09682d87c6b6e7fce7f93ee",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "陈志勇式电影诗意空间比例，零文字零廉价发光粒子。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版 2×2 等大四格无字绘本连环分镜，水彩淡彩与细线手绘质感，全图零文字零气泡：左上格远景，穿深蓝风衣、戴米黄礼帽的旅人右手提 1 只旧棕色方皮箱走近铁轨对面的木棚小车站，长椅上坐着一只橘白虎斑猫；右上格中景，旅人坐上长椅、右手扶着身旁旧棕箱，微笑看向右侧的橘白猫；左下格远山起白雾，旅人起身右手提棕箱望向铁轨，橘白猫竖尾同行；右下格背影中景，旅人提箱与橘白猫并肩立于月台，望向雾中亮灯驶来的火车。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b3038b7f0d981d7209b58f0efcb69b165eee695b9edef43cbe9266b2805cb13f",
-      "at": "2026-12-27T18:55:21"
+      "at": "2026-12-27T18:55:21",
+      "superseded": true,
+      "supersededBy": "F01-153",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

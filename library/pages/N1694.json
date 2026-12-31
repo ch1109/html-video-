@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1694",
+  "enName": "Monospace Typewriter vs Slab",
+  "definition": "承袭机械打字机击打纸带传统的等宽粗衬线体：无论是极窄 `i` 还是极宽 `m` 均占据完全相等水平格宽，自带档案调查与手稿纪实气息。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "象牙白棉纸上下双行虚线槽格对比：上行 MONOSPACE i l m w 占等宽槽格，下行 PROPORTIONAL i l m w 随胖瘦自然贴合",
+  "howToMake": [
+    "通过虚线等宽槽格直观辨识：窄字 `i / l` 两侧留白充裕且衬脚略宽补偿视觉空洞。",
+    "极其适合用作案件档案日期、调查笔录、剧本对白与技术日志抬头。",
+    "搭配微微泛黄米白档案纸与淡炭黑墨色，立刻生发出客观冷静的记录质感。"
+  ],
+  "commonPitfalls": [
+    "用打字机等宽体排印长篇现代杂志抒情正文：窄字母旁裂隙太多极累眼睛。",
+    "误把比例粗衬线当成打字机字体：代码/表格垂直对齐全错乱。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "通过虚线等宽槽格直观辨识：窄字 `i / l` 两侧留白充裕且衬脚略宽补偿视觉空洞。"
+    },
+    {
+      "label": "排印法则",
+      "text": "极其适合用作案件档案日期、调查笔录、剧本对白与技术日志抬头。"
+    },
+    {
+      "label": "校验要点",
+      "text": "搭配微微泛黄米白档案纸与淡炭黑墨色，立刻生发出客观冷静的记录质感。"
+    }
+  ],
+  "generalPromptZh": "制作「机械打字机等宽衬线体」博物馆级满出血字体标本对照板：通过虚线等宽槽格直观辨识：窄字 `i / l` 两侧留白充裕且衬脚略宽补偿视觉空洞。 极其适合用作案件档案日期、调查笔录、剧本对白与技术日志抬头。 搭配微微泛黄米白档案纸与淡炭黑墨色，立刻生发出客观冷静的记录质感。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Monospace Typewriter vs Slab (机械打字机等宽衬线体): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1694/example-9c56b8a2.webp",
+      "title": "机械打字机等宽衬线体 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "字体气质",
+      "storyNote": "象牙白棉纸上下双行虚线槽格对比：上行 MONOSPACE i l m w 占等宽槽格，下行 PROPORTIONAL i l m w 随胖瘦自然贴合",
+      "highlights": "等宽槽格写出档案秩序"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 机械打字机等宽衬线体",
+      "title": "等宽槽格写出档案秩序",
+      "longTitle": "在打字机等宽与比例粗衬线 i l m w 槽宽对比板下排布长中文用法",
+      "lead": "每一键敲下去都是同样一格距离，这种笨拙的诚实反而最具纪录分量。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "象牙白棉纸上下双行虚线槽格对比：上行 MONOSPACE i l m w 占等宽槽格，下行 PROPORTIONAL i l m w 随胖瘦自然贴合",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "通过虚线等宽槽格直观辨识：窄字 `i / l` 两侧留白"
+        },
+        {
+          "label": "排印法则",
+          "value": "极其适合用作案件档案日期、调查笔录、剧本对白与技术日志抬"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "用打字机等宽体排印长篇现代杂志抒情正文：窄字母旁裂隙太多"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "机械打字机等宽衬线体正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T08:04:08"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1530",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "过载削波波形重建",
+      "alt": "前半段平顶硬削波制造刺耳奇次谐波劈裂，后半段经样条插值重建恢复圆润波峰并留足安全余量",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for De-Clipping Waveform Repair (过载削波波形重建): 前半段平顶硬削波制造刺耳奇次谐波劈裂，后半段经样条插值重建恢复圆润波峰并留足安全余量 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2164/N1530/audio",
+      "file": "audio-f4781f04.wav",
+      "type": "audio",
+      "seconds": 6.8,
+      "lufs": -12.9,
+      "qualityScore": 96,
+      "sha": "f4781f043dbb8d11ddc266e361c49cb062fddb174358c716fd6ecac4360fe13e",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "过载削波波形重建 · 声学频谱波形图",
+      "alt": "前半段平顶硬削波制造刺耳奇次谐波劈裂，后半段经样条插值重建恢复圆润波峰并留足安全余量（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for De-Clipping Waveform Repair (过载削波波形重建): 前半段平顶硬削波制造刺耳奇次谐波劈裂，后半段经样条插值重建恢复圆润波峰并留足安全余量 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2164/N1530/spectrogram",
+      "file": "example-3b01bd2d.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "3b01bd2d142e71a904c12abd6467ea90da5d61e658c4ce9b37bb42b3393f94ec",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

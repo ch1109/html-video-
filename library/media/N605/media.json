@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "木质船舱伏案年轻航海制图师手绘块面半写实肖像",
+      "alt": "半写实绘画（W0300）原创示范作品：木质船舱伏案年轻航海制图师手绘块面半写实肖像。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《双城之战 Arcane》/顶级电影美术级「半写实绘画（Semi-Realistic Stylized Concept Painting）」：**在极其真实的解剖骨骼光影与优雅概括的手绘笔触平面之间达到绝佳平衡**！昏暗木质船舱内暖黄煤油灯照亮一位穿磨损旧帆布工装、眉眼沉静坚毅的年轻女性航海制图师，她俯身细致端详桌上泛绿铜锈的古老天球仪与星图卷轴；**保留克制笔刷切面与自然毛孔质感，绝非平滑塑料 3D 渲染或假网红脸**。画幅 3:4 满出血。\nPrestige stylized semi-realistic cinematic character painting (Arcane / Fortiche painterly plane mastery, strictly original character), vertical 3:4 full-bleed. Inside a moody dim oak ship cabin illuminated warmly from one low brass oil lamp, a focused weathered young female celestial cartographer wearing a worn indigo canvas work jacket leans quietly over an antique verdigris brass armillary sphere and blank unrolled sea charts. Realistic confident anatomy sculpted cleanly through expressive visible planar matte brushstrokes and painterly hard-soft edge transitions — strictly NO plastic airbrushed influencer face, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-218/W0300",
+      "taskId": "F01-218",
+      "file": "example-gemini-a5337d10.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a5337d1080a819be25513b1c548a04becfd99cbe19fdfe0ea18d3b55e6a393b2",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "棱角分明的手绘笔触与自然骨相极具独立动画厚重感，绝无网红磨皮脸。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版半写实数字厚涂插画：中左木质小车站雨棚下站着一位中分棕发年轻女子，身穿厚实棕色毛呢大衣与浅褐围巾，右手提棕色旧皮箱，面部具备立体颧骨与鼻梁光影，同时双眼略大、肤面柔滑无粗糙毛孔；左侧木长椅上坐着一只橘白虎斑猫；右侧双股铁轨在薄雾中弯向青绿远山，全幅保留温润绘画笔触，介于写实与插画之间。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "cf1480d7ab64ec30a4219c0d8d97a3a85065a776f54fdc95c714a2d8ce4fdbb9",
-      "at": "2026-12-27T18:55:30"
+      "at": "2026-12-27T18:55:30",
+      "superseded": true,
+      "supersededBy": "F01-218",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "大雾石拱桥与暖灯苔藓瞭望塔 PS1 复古低面数三维场景",
+      "alt": "早期主机三维美术（W0326）原创示范作品：大雾石拱桥与暖灯苔藓瞭望塔 PS1 复古低面数三维场景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极其纯正复古怀旧的 **1997年 PS1 / N64 早期主机低模三维美术（Early Console Low-Poly 3D Aesthetic）**：明显可见低面数棱角分明的几何多边形轮廓、**完全无过滤马赛克颗粒感极强的低分辨率像素化老贴图（Nearest-Neighbor Pixelated Textures）**、浓郁柔和的复古冷灰距离景深雾气（Distance Fog）与微弱仿色抖动噪点，呈现苍白迷雾中的古老石拱桥与亮着暖黄微光的小古塔；极具独立游戏美学，零文字。画幅 4:3 满出血。\nAuthentic nostalgic 1997 PlayStation 1 / PS1 era low-poly 3D game environment screenshot aesthetic, horizontal 4:3 full-bleed. Angular low-polygon chunky stone arched bridge crossing pale murky water toward a solitary moss-covered watchtower glowing gently from one square lantern window. Unmistakable vintage hardware signatures: raw crunchy nearest-neighbor unfiltered pixelated low-resolution textures, subtle vertex shading, heavy soft cool-gray atmospheric distance fog, and faint retro color dithering grain. Haunting liminal indie charm — strictly NO smooth modern PBR lighting, NO HUD text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-228/W0326",
+      "taskId": "F01-228",
+      "file": "example-gemini-0c81026a.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "0c81026ad6071304659d0b57cb529bfdfc57f39652fdf8539403cf294a15d30e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "原汁原味 PS1 最近邻低清石纹、片状松树与浓重顶点雾气氛围，年代特征满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "复古早期主机低多边形三维风格画面。左侧瓦楞顶木质候车棚与棱角分明的方块灰猫、低面数旅人皆贴有锯齿状低分辨率像素贴图，旅人右手提着棕色箱子站在昏黄站灯下，右侧直轨与尖棱多边形山丘很快隐没在厚重不透明的灰雾背景之中。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0f245f0c4f82310e8a375e83ca493934629f809bececedfcd3c6f61f11e25c88",
-      "at": "2026-12-27T18:55:32"
+      "at": "2026-12-27T18:55:32",
+      "superseded": true,
+      "supersededBy": "F01-228",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

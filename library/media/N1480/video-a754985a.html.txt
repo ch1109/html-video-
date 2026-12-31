@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>面包屑层级路径导视条 · Breadcrumb Navigation Bar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0b131b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeInOutCubic(t) {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOutQuint(t) { return 1 - Math.pow(1 - clamp01(t), 5); }
+
+  function roundRectPath(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // Transition windows:
+  // 0.0 - 1.8s: 01 光学基础 / 02 焦段与透视 / 24mm 广角畸变
+  // 1.8 - 3.4s: 01 光学基础 / 02 焦段与透视 / 50mm 自然视角
+  // 3.4 - 5.0s: 01 光学基础 / 03 景深控制   / 沙姆定律倾角
+  function getStageProgress(t) {
+    const dur = 0.42;
+    const p1 = easeInOutCubic((t - 1.65) / dur); // 0 -> 1 around 1.8s
+    const p2 = easeInOutCubic((t - 3.25) / dur); // 0 -> 1 around 3.4s
+    return { p1, p2 };
+  }
+
+  function drawSlateWaveBackdrop(t) {
+    // Deep slate-blue documentary canvas
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0F1B26');
+    bg.addColorStop(0.55, '#152534');
+    bg.addColorStop(1, '#0E1822');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle radial optical vignette
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.54, 120, W * 0.5, H * 0.54, 720);
+    vig.addColorStop(0, 'rgba(130, 174, 206, 0.075)');
+    vig.addColorStop(1, 'rgba(5, 10, 16, 0.35)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Delicate dynamic sine wave contours (deterministic function of t)
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 9; i++) {
+      const baseY = 180 + i * 56;
+      const alpha = 0.032 + (i % 3) * 0.012;
+      ctx.strokeStyle = `rgba(196, 218, 236, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 24) {
+        const wave = Math.sin(x * 0.0042 + t * 0.9 + i * 0.7) * 14
+                   + Math.cos(x * 0.0021 - t * 0.55 + i) * 8;
+        const y = baseY + wave;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawOpticalDiagram(t, p1, p2) {
+    const cx = W * 0.5;
+    const cy = H * 0.56;
+
+    // Optical parameters morph smoothly across the 3 segments
+    const spread = lerp(lerp(135, 76, p1), 62, p2);     // Ray convergence angle
+    const lensTilt = lerp(0, 0.28, p2);                  // Scheimpflug tilt in phase 3
+    const focalX = lerp(lerp(195, 250, p1), 220, p2);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Delicate concentric optical rings
+    ctx.strokeStyle = 'rgba(210, 226, 240, 0.075)';
+    ctx.lineWidth = 1;
+    for (const r of [90, 165, 240]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Horizontal optical axis
+    ctx.setLineDash([5, 6]);
+    ctx.strokeStyle = 'rgba(210, 226, 240, 0.16)';
+    ctx.beginPath();
+    ctx.moveTo(-420, 0);
+    ctx.lineTo(420, 0);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Sensor plane on left
+    ctx.strokeStyle = 'rgba(210, 226, 240, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-250, -96);
+    ctx.lineTo(-250, 96);
+    ctx.stroke();
+
+    // Tilting lens element in center
+    ctx.save();
+    ctx.rotate(lensTilt);
+    ctx.strokeStyle = 'rgba(232, 240, 246, 0.42)';
+    ctx.fillStyle = 'rgba(160, 198, 224, 0.06)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 20, 126, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Lens plane dashed line (visible more in Scheimpflug phase 3)
+    if (p2 > 0.02) {
+      ctx.setLineDash([3, 5]);
+      ctx.strokeStyle = `rgba(224, 178, 108, ${(0.45 * p2).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(0, -190);
+      ctx.lineTo(0, 190);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+
+    // Optical light rays from sensor through lens to focal plane
+    const rayOffsets = [-68, -34, 0, 34, 68];
+    const pulse = 0.72 + 0.28 * Math.sin(t * 2.2);
+    for (let i = 0; i < rayOffsets.length; i++) {
+      const ry = rayOffsets[i];
+      const ly = ry * (spread / 100);
+      const fy = p2 > 0.01 ? lerp(0, ry * 0.45, p2) : 0;
+      const fx = focalX + (p2 > 0.01 ? ry * 0.55 * p2 : 0);
+
+      ctx.strokeStyle = i === 2
+        ? `rgba(224, 178, 108, ${(0.34 * pulse).toFixed(3)})`
+        : 'rgba(196, 220, 238, 0.16)';
+      ctx.lineWidth = i === 2 ? 1.4 : 1;
+      ctx.beginPath();
+      ctx.moveTo(-250, ry);
+      ctx.lineTo(0, ly);
+      ctx.lineTo(fx, fy);
+      ctx.stroke();
+    }
+
+    // Focal point / tilted plane indicator
+    ctx.fillStyle = '#E0B26C';
+    ctx.beginPath();
+    ctx.arc(focalX, 0, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle Scheimpflug focal plane line in phase 3
+    if (p2 > 0.02) {
+      ctx.strokeStyle = `rgba(224, 178, 108, ${(0.55 * p2).toFixed(3)})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(focalX - 48 * p2, -88);
+      ctx.lineTo(focalX + 48 * p2, 88);
+      ctx.stroke();
+    }
+
+    // Subtle technical scale caption at bottom center
+    const caption = p2 > 0.5
+      ? 'SCHEIMPFLUG PRINCIPLE · PLANE OF FOCUS TILT'
+      : p1 > 0.5
+        ? 'FOCAL LENGTH 50MM · NATURAL PERSPECTIVE'
+        : 'FOCAL LENGTH 24MM · WIDE-ANGLE CONVERGENCE';
+    ctx.fillStyle = 'rgba(210, 226, 240, 0.30)';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(caption, 0, 228);
+
+    ctx.restore();
+  }
+
+  function drawVerticalSwapText(textOut, textIn, progress, x, y, w, h, font, color) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x - 4, y - h * 0.5, w + 8, h);
+    ctx.clip();
+
+    ctx.font = font;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const travel = 20;
+
+    if (progress < 0.999) {
+      ctx.globalAlpha = 1 - progress;
+      ctx.fillStyle = color;
+      ctx.fillText(textOut, x, y - travel * progress);
+    }
+    if (progress > 0.001) {
+      ctx.globalAlpha = progress;
+      ctx.fillStyle = color;
+      ctx.fillText(textIn, x, y + travel * (1 - progress));
+    }
+    ctx.restore();
+  }
+
+  function drawBreadcrumbBar(t, p1, p2) {
+    const bx = 56;
+    const by = 42;
+    const bh = 42;
+    const cy = by + bh * 0.5;
+
+    const fontMuted = `500 14.5px ${FONT_SANS}`;
+    const fontActive = `600 14.5px ${FONT_SANS}`;
+
+    // Measure exact widths for crisp Swiss spacing
+    ctx.font = fontMuted;
+    const rootText = '01 光学基础';
+    const rootW = ctx.measureText(rootText).width;
+
+    const p2A = '02 焦段与透视';
+    const p2B = '03 景深控制';
+    const parentW = lerp(ctx.measureText(p2A).width, ctx.measureText(p2B).width, p2);
+
+    ctx.font = fontActive;
+    const leaf1 = '24mm 广角畸变';
+    const leaf2 = '50mm 自然视角';
+    const leaf3 = '沙姆定律倾角';
+    const leafW12 = lerp(ctx.measureText(leaf1).width, ctx.measureText(leaf2).width, p1);
+    const leafW = lerp(leafW12, ctx.measureText(leaf3).width, p2);
+
+    const sepGap = 28;
+    const padL = 20;
+    const padR = 20;
+    const pillPadX = 12;
+
+    const totalW = padL + rootW + sepGap + parentW + sepGap + leafW + pillPadX * 2 + padR - 8;
+
+    // Translucent frosted broadcast bar container
+    ctx.save();
+    roundRectPath(bx, by, totalW, bh, 6);
+    ctx.fillStyle = 'rgba(13, 24, 34, 0.72)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(214, 228, 240, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Left vertical gold accent hairline
+    ctx.fillStyle = '#E0B26C';
+    ctx.fillRect(bx, by + 10, 2.5, bh - 20);
+
+    // Level 1: 01 光学基础
+    let curX = bx + padL;
+    ctx.font = fontMuted;
+    ctx.fillStyle = 'rgba(224, 234, 242, 0.56)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(rootText, curX, cy + 0.5);
+    curX += rootW;
+
+    // Slash 1
+    ctx.fillStyle = 'rgba(224, 234, 242, 0.28)';
+    ctx.font = `400 13px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('/', curX + sepGap * 0.5, cy + 0.5);
+    curX += sepGap;
+
+    // Level 2: 02 焦段与透视 -> 03 景深控制 (vertical slide swap at p2)
+    drawVerticalSwapText(
+      p2A, p2B, p2,
+      curX, cy + 0.5, Math.max(ctx.measureText(p2A).width, ctx.measureText(p2B).width) + 20, 26,
+      fontMuted, 'rgba(224, 234, 242, 0.72)'
+    );
+    curX += parentW;
+
+    // Slash 2
+    ctx.fillStyle = 'rgba(224, 234, 242, 0.28)';
+    ctx.font = `400 13px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('/', curX + sepGap * 0.5, cy + 0.5);
+    curX += sepGap;
+
+    // Level 3 highlighted active leaf pill
+    const pillX = curX - 4;
+    const pillY = by + 7;
+    const pillW = leafW + pillPadX * 2;
+    const pillH = bh - 14;
+    roundRectPath(pillX, pillY, pillW, pillH, 4);
+    ctx.fillStyle = 'rgba(224, 178, 108, 0.16)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(224, 178, 108, 0.42)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Leaf text swap: 1 -> 2 at p1, 2 -> 3 at p2
+    const textX = pillX + pillPadX;
+    if (p2 <= 0.001) {
+      drawVerticalSwapText(leaf1, leaf2, p1, textX, cy + 0.5, leafW + 24, 24, fontActive, '#F5EFE4');
+    } else {
+      drawVerticalSwapText(leaf2, leaf3, p2, textX, cy + 0.5, leafW + 24, 24, fontActive, '#F5EFE4');
+    }
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    ctx.clearRect(0, 0, W, H);
+
+    const { p1, p2 } = getStageProgress(t);
+    drawSlateWaveBackdrop(t);
+    drawOpticalDiagram(t, p1, p2);
+    drawBreadcrumbBar(t, p1, p2);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

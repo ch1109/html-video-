@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "阴天泥泞秋收田野与粗糙麻布背影写生",
+      "alt": "自然主义（W0017）原创示范作品：阴天泥泞秋收田野与粗糙麻布背影写生。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "19世纪欧洲自然主义（Naturalism）油画：阴沉灰白无戏剧光的天空下，刚翻耕的湿冷泥泞田野上，两位弯腰捡拾残留土豆的普通农夫背影，磨损褪色的粗麻布衣褶、沾泥木靴与枯黄野草纤毫毕现，色彩克制偏土褐、冷灰与橄榄暗绿，绝无浪漫滤镜或黄金逆光。画幅 3:2 满出血无边框。\nAuthentic 19th-century European Naturalism oil-on-canvas painting (Bastien-Lepage / Courbet spirit, strictly original composition), horizontal 3:2 full-bleed. Under a flat overcast silver-gray sky with zero dramatic sunset glow, two ordinary rural field workers seen from a quiet side-back angle gather damp potatoes in a muddy autumn furrow. Unidealized honest textures of damp heavy loam, worn linen aprons, patched wool coats, and matted weeds. Restrained earthy palette of umber, wet slate gray, muted ochre, and dull olive green. Direct natural observation, crisp brushwork in foreground softening naturally in mist. Strictly no text, no watermark, no frame, no romanticized golden-hour lighting, no train or station.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-059/W0017",
+      "taskId": "F01-059",
+      "file": "example-gemini-699e0c82.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "699e0c82d310155f9b4e2efb7aff877d67f5a29f7d0960bc29e7100e5e44a8cb",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "阴天银灰平光与粗粝泥土麻布质感忠实克制，彻底去除浪漫美化，完美体现19世纪自然主义。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以自然主义客观平实、贴近户外光学观测的平滑油画技法描绘阴天微湿的山谷小车站：右侧旧木候车亭前，一位穿粗花呢三件套与平顶帽的普通中年男子自然站立，右手插袋、左手提旧棕皮箱，姿态松弛平淡如日常抓拍；右侧木长椅上卧着一只虎斑猫；湿润石板月台、铁轨旁秋日枯草蕨类与笼罩薄雾的灰绿褐远山均以平滑克制的笔触与低饱和散射天光忠实还原，无戏剧聚光，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "76f65a431f5c94fdbd95b1ddda29f4e18cb44ea8610fd07b7aa253cad1680dc5",
-      "at": "2026-12-27T18:54:56"
+      "at": "2026-12-27T18:54:56",
+      "superseded": true,
+      "supersededBy": "F01-059",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

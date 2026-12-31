@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "独立活字印刷作坊双层等距切面剖视图",
+      "alt": "等距插画（方幅 1:1）独立原创示范作品：独立活字印刷作坊双层等距切面剖视图",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-011/W0163",
+      "taskId": "F01-011",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/C02/F01-011/images/01.jpg",
+      "prompt": "编辑级 30° 正等距建筑剖面插画：双层活字印刷作坊（铸铁手压机、晾纸线、铅字柜、两位工匠），暖陶红鼠尾草绿配色温润，零文字招牌。",
+      "file": "example-gemini-efa5f21c.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "efa5f21c1900d272070840e60f189fa677a6b8d197e345d2f34cb30c74249588",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "编辑级 30° 正等距建筑剖面插画：双层活字印刷作坊（铸铁手压机、晾纸线、铅字柜、两位工匠），暖陶红鼠尾草绿配色温润，零文字招牌。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版 30 度等距平行轴测插画：双线平行铁轨自左下斜向右上笔直穿过画面且永不汇聚，中央坐落砖红屋顶木石小车站（侧墙挂无字白色圆钟）；月台左侧长椅上蜷卧一只橘猫，穿棕色大衣、戴鸭舌帽的旅人站在月台偏左段、右手提棕色旧皮箱；后方为阶梯状岩壁山坡、蜿蜒山路、松树林与右上角瀑布木桥，建筑屋顶与左右立面呈现清晰三面明暗色阶。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a1e16dadd56b1809e21491043466e1fd5e05ceb10d2cfce8e741046600979423",
-      "at": "2026-12-27T18:55:21"
+      "at": "2026-12-27T18:55:21",
+      "superseded": true,
+      "supersededBy": "example-gemini-efa5f21c.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

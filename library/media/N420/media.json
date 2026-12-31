@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "洛可可粉彩镀金沙龙拱窗与轻盈玫瑰瓷瓶",
+      "alt": "洛可可艺术（竖幅 3:4）独立原创示范作品：洛可可粉彩镀金沙龙拱窗与轻盈玫瑰瓷瓶",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-039/W0011",
+      "taskId": "F01-039",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-039/images/01.jpg",
+      "prompt": "法国洛可可粉彩镀金沙龙拱窗：柔和奶油白与贝壳卷草金线护墙板配婴儿蓝纱帘与玫瑰瓷瓶，轻盈羽毛笔触极具宫廷雅韵。",
+      "file": "example-gemini-73230754.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "864:1152",
+      "sha": "732307543d6b80e30cb8466c854e0ef80848f47c93fa7c53cd0cb7a760016827",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "法国洛可可粉彩镀金沙龙拱窗：柔和奶油白与贝壳卷草金线护墙板配婴儿蓝纱帘与玫瑰瓷瓶，轻盈羽毛笔触极具宫廷雅韵。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以轻盈甜美的洛可可宫廷花园画风呈现山脚小车站：整体配色为粉红、薄荷绿、天蓝、奶油白与香槟金，光线明亮蓬松且无深黑阴影；左侧凉亭式小车站满布香槟金不对称贝壳浮雕、玫瑰花环与藤蔓饰纹；身穿天蓝粉红丝绸礼服、戴三角帽的贵族男子立于月台右手提棕色旧皮箱，左侧薄荷绿烫金弧形长椅上坐着一只棕白猫，铁轨弯过雕花拱桥通往柔淡远山与粉色云朵。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "21a664ccb19cf283332711d1e4fcd889b1149b7c5bdc51ab500ddc1d08d6ca46",
-      "at": "2026-12-27T15:01:56"
+      "at": "2026-12-27T15:01:56",
+      "superseded": true,
+      "supersededBy": "example-gemini-73230754.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "id": "N1498",
+  "items": [
+    {
+      "role": "video",
+      "subject": "解释型权威旁白纪录片",
+      "alt": "沉稳实拍远景与档案细节并置推进，形成工整清晰的论述章节感",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Expository Documentary (解释型权威旁白纪录片): 1280x720 30fps 8.0s demonstrating 4-act timeline (旁白开篇定调, 档案实拍佐证, 局部细节细读, 段落留白收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2071/N1498/video",
+      "file": "video-510797c7.mp4",
+      "poster": "video-510797c7.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "510797c75cffa678a4a885f506fca09901f706900670d0b061548a2c026a3d03",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "解释型权威旁白纪录片 · ACT I 主幕帧",
+      "alt": "沉稳实拍远景与档案细节并置推进，形成工整清晰的论述章节感",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Expository Documentary (解释型权威旁白纪录片): 1280x720 30fps 8.0s demonstrating 4-act timeline (旁白开篇定调, 档案实拍佐证, 局部细节细读, 段落留白收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2071/N1498/cover",
+      "file": "example-3589d54a.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3589d54ad025787f83ba376a2c775e9cb811583620f5ba597f5831d83f1862a5",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

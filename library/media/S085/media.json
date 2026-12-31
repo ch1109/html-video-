@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "黑白高反差几何波纹错视隧道",
+      "alt": "欧普艺术（方幅 1:1）独立原创示范作品：黑白高反差几何波纹错视隧道",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-002/W0042",
+      "taskId": "F01-002",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A04/F01-002/images/01.jpg",
+      "prompt": "Bridget Riley 式欧普艺术丝网版画：偏左上方涡旋焦点制造强烈空间起伏错视，严格纯黑暖白二值零灰雾渐变，边缘锋利如刀切。",
+      "file": "example-gemini-f9c9000f.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "f9c9000f96affdab1bf3cc7b21e8c34e2b33e6066f2bce3e3dd6f91643522044",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "Bridget Riley 式欧普艺术丝网版画：偏左上方涡旋焦点制造强烈空间起伏错视，严格纯黑暖白二值零灰雾渐变，边缘锋利如刀切。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "条纹里的脸",
       "alt": "纯黑与纯白构成的等宽水平条纹铺满整幅画面，中央区域的黑白条纹向上下弯曲并随起伏变窄变宽，直接勾勒出一张闭眼正面人脸的额头、眉眼、鼻梁、嘴唇与下巴，四周恢复笔直横纹，全图无灰色阴影与多余描线。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a7b3021b7c22c1ff12d578400443256454376cc0d6f9f2bc7d645c0503a8c0e1",
-      "at": "2026-12-25T11:05:58"
+      "at": "2026-12-25T11:05:58",
+      "superseded": true,
+      "supersededBy": "example-gemini-f9c9000f.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "41492af48b3db8cd9d5d782c35bd70feb441f8730bfb0da23f3d76a5e66ed3d5",
-      "at": "2026-12-25T11:05:59"
+      "at": "2026-12-25T11:05:59",
+      "superseded": true,
+      "supersededBy": "example-gemini-f9c9000f.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -47,7 +80,10 @@
       "width": 1344,
       "height": 756,
       "sha": "40fcb1a3b70d202d5d69a81f8657516ee58a51bd988601cb54a164a0d5fe539a",
-      "at": "2026-12-27T14:14:06"
+      "at": "2026-12-27T14:14:06",
+      "superseded": true,
+      "supersededBy": "example-gemini-f9c9000f.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

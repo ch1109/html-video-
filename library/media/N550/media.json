@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "极柔滑隐匿笔触当代静物手工瓷杯与半颗无花果",
+      "alt": "细腻写实油画（W0102）原创示范作品：极柔滑隐匿笔触当代静物手工瓷杯与半颗无花果。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "宁静诗意当代「细腻写实油画（Smooth Fine-Detail Realism Oil）」平滑木板画：浅灰晨光下亚麻台布上的一只温润哑光乳白手工釉面茶杯与一把切开的深紫红无花果，露出湿润琥珀籽实；**极度克制隐匿的极细笔触过渡、毫无粗犷堆砌或刷痕，呈现出如天鹅绒与晨雾般温润细腻的静谧光影呼吸**。画幅 3:4 满出血无边框。\nExquisite contemporary smooth-finish realism oil-on-gessoed-panel still life, vertical 3:4 full-bleed. Quiet cool morning light across a soft folded flax linen napkin holding a delicate handmade matte-cream ceramic teacup beside a freshly halved ripe deep-violet fig glistening with jewel-like ruby seeds. Completely seamless invisible blended brushwork with zero impasto ridges, velvety delicate tonal transitions, tender quiet intimacy distinct from clinical photography. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-112/W0102",
+      "taskId": "F01-112",
+      "file": "example-gemini-4edad725.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "4edad725440be9a8f704521ade6d61d4d1a601afb511e96e9bad487cfff2d602",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "极度柔滑隐匿笔触与温润静谧晨光，区分于冷硬数码摄影感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "平滑板面细腻写实油画。全图彻底抹平可见刷痕，木板纹理、锈蚀铁皮屋顶、铁轨金属反光、毛呢外套织纹、旧皮箱细节与狸花猫毛发均刻画得锐利清晰，明暗过渡细密均匀且保留传统油画温润色调；左侧木构小站与长椅上卧着狸花猫，中部旅人右手提旧皮箱望向右侧铁轨与松林远山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b3acc4504c82e2370100e1736ec814b0eee5ebeedc2faf9a10a3e0ec5071e0b7",
-      "at": "2026-12-27T18:55:12"
+      "at": "2026-12-27T18:55:12",
+      "superseded": true,
+      "supersededBy": "F01-112",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

@@ -3,6 +3,59 @@
   "items": [
     {
       "role": "example",
+      "subject": "1940s 泛黄新闻纸红黄钴蓝原色平涂本戴网点红色双翼机飞跃峡谷黄金时代漫画",
+      "alt": "美式黄金时代漫画（W0223）原创示范作品：1940s 泛黄新闻纸红黄钴蓝原色平涂本戴网点红色双翼机飞跃峡谷黄金时代漫画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "100% 回归明朗昂扬的「美式黄金时代漫画（1940s Golden Age American Comics）」原汁原味封面美学（**彻底重绘替换此前偏阴暗雨夜黑色电影感的版本！**）：泛黄粗糙的 1940 年代廉价新闻纸印面，粗黑利落钢笔墨线与大胆简洁的实黑区块，配高纯度复古原色红、亮明黄、钴蓝生硬四色平涂与肉眼清晰可见的本戴圆点（Ben-Day Dots）。画面描绘一架明艳复古的红色双翼螺旋桨飞机在壮阔暖橙峡谷与碧蓝晴空蓬松白云间俯冲拉起，翼尖划出动感白烟，极具乐观勇敢的复古连环画冒险黄金时代气息！**严禁雨夜、严禁黑色侦探、严禁任何书名号文字气泡或假字**。画幅 3:4 满出血。\nJoyful sunlit 1940s Golden Age American comic book illustration printed on raw aged yellowed pulp newsprint, 3:4 vertical full-bleed (strictly NO dark noir rain or trench-coat detectives!). Bold expressive hand-inked black outlines with crisp solid black accents, vintage four-color flat process printing using primary vermilion red, bright canary yellow, and cobalt blue with prominent visible Ben-Day halftone dots and slight charming ink plate misregistration. Subject: a daring vintage bright-red open-cockpit biplane soaring triumphantly through fluffy white clouds above sunlit sandstone canyon cliffs, dynamic curving slipstream trails, pure optimistic Golden Age adventure energy, strictly ZERO text, ZERO title logos, ZERO speech bubbles.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-283/W0223",
+      "taskId": "F01-283",
+      "file": "example-gemini-598abed4.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "598abed439db643f5e6ed6088c35d0a9f9c932c32e9464e373830943692495f1",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "精准修复第八轮语义微瑕：阳光明朗 1940s 原色本戴网点与粗黑墨线，零雨夜黑色电影感、零气泡乱码。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
+      "subject": "1940s黄金时代粗糙新闻纸大号本戴网点雨夜侦探无字漫画",
+      "alt": "美式黄金时代漫画（W0223）原创示范作品：1940s黄金时代粗糙新闻纸大号本戴网点雨夜侦探无字漫画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1940年代美国黄金时代（Golden Age Comic）老旧纸本印刷整页无字画：极其真实泛黄脆弱的酸性廉价新闻纸肌理、肉眼清晰可辨的大号粗颗粒 CMYK 四色「本戴网点（Ben-Day Dots）」、果断粗重的毛笔蘸墨黑线与略微套印错位的复古红黄蓝平涂；暴雨夜色中一位戴软呢帽穿风衣的经典黑色侦探背影立在孤灯石柱旁，**严禁出现任何对话框、拟声词或英文字母**。画幅 2:3 满出血。\nAuthentic 1940s American Golden Age comic book vintage printed full-page artwork with STRICTLY ZERO TEXT, vertical 2:3 full-bleed. Scanned aged brittle yellowed newsprint paper stock clearly showing coarse oversized CMYK Ben-Day halftone dots, slight vintage printing-plate color misregistration, bold confident brushed India-ink shadows, and muted faded primary spot inks (brick red, slate blue, ochre yellow). Dramatic rainy night street corner where a classic fedora-wearing trenchcoat detective stands silently beneath a glowing lone streetlamp reflecting on wet cobblestones. Strictly NO speech bubbles, NO captions, NO letters, NO comic title banner, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-164/W0223",
+      "taskId": "F01-164",
+      "file": "example-gemini-5edbfd84.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "5edbfd84996dbb54f94830f76a3e1384cfd733c8f59793c1a37c968d78500a20",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗糙泛黄酸性新闻纸与大号本戴网点极具年代真实感，零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41",
+      "superseded": true,
+      "supersededBy": "F01-283",
+      "supersededAt": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "泛黄粗糙新闻纸底色配 2×2 等大规则黑框四格矩形分格，粗黑外轮廓、大块实黑阴影与高对比红黄蓝有限四色网点平涂。四格严格锁定同一名戴亮黄色礼帽、穿亮蓝色长风衣、打正红色领带且右手仅提 1 只旧棕色方形皮箱的男士与长椅上的橘黑条纹虎斑猫：左上远景走向山脚木车站、右上踏上月台与长椅虎斑猫对视、左下近景立于长椅旁等车、右下背影与虎斑猫共望远山铁轨；全图零对白气泡与文字。",
       "tool": "Gemini APP",
@@ -15,7 +68,10 @@
       "width": 1344,
       "height": 756,
       "sha": "46000bb9674418854dbad97aa4c605a63ef79dd008786ee62b913a662c94ecec",
-      "at": "2026-12-27T01:51:38"
+      "at": "2026-12-27T01:51:38",
+      "superseded": true,
+      "supersededBy": "F01-164",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

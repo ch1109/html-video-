@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "斜俯视木桌陶罐、蓝布与向日葵浓厚旋转笔触",
+      "alt": "后印象主义（方幅 1:1）独立原创示范作品：斜俯视木桌陶罐、蓝布与向日葵浓厚旋转笔触",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-047/W0021",
+      "taskId": "F01-047",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A02/F01-047/images/01.jpg",
+      "prompt": "后印象主义方幅静物：粗陶罐向日葵、钴蓝褶皱亚麻布与两枚青梨，斜向短促厚笔触构成极强互补色节奏。",
+      "file": "example-gemini-616c2eee.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "616c2eee410a1255f2acc2b2995e93b162bb6eff42ace7cb6fc04e9ec605dd4c",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "后印象主义方幅静物：粗陶罐向日葵、钴蓝褶皱亚麻布与两枚青梨，斜向短促厚笔触构成极强互补色节奏。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以后印象主义厚涂油画风格表现山脚木质小车站：远山由主观浓郁的钴蓝、紫罗兰、赭橙与翠绿几何切面色块构成，天空布满暖金、淡青与蓝色的旋涡方向笔触；左侧木屋车站、木栏杆、长椅、花猫及戴帽穿风衣的旅人（右手提棕色旧皮箱面向铁轨）均以清晰深色轮廓线勾边并带有厚实肌理笔触，双轨向右弯曲延伸入山谷。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b7ba3efc6356ca667190b2967e4aa12e5b9b9c13c479b0e3ae7473a9c3180793",
-      "at": "2026-12-27T15:01:56"
+      "at": "2026-12-27T15:01:56",
+      "superseded": true,
+      "supersededBy": "example-gemini-616c2eee.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

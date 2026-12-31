@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "鲁迅新兴木刻珂勒惠支级强力黑白刀痕暴风海浪渔民",
+      "alt": "木刻版画（W0247）原创示范作品：鲁迅新兴木刻珂勒惠支级强力黑白刀痕暴风海浪渔民。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "传世新兴木刻（Lu Xun / Käthe Kollwitz 力量感）手工「木刻版画（Woodcut Relief Print）」原拓扫描：粗犷坚韧的梨木版天然木纹背景与极具力量感的锐利三角刀/圆刀雕刻白痕，表现狂暴漆黑巨浪中咬紧牙关紧握木舵奋力搏击风浪的渔民与木船轮廓；**纯粹硬核黑白块面与真实手工拓印墨色轻微不均颗粒，彻底告别 AI 线条糊化**，零文字零小车站。画幅 2:3 满出血。\nMonumental authentic hand-carved black-and-white Woodcut relief print (expressionist woodblock power, Kollwitz / Chinese modern woodcut spirit), vertical 2:3 full-bleed. Dramatic fierce battle against towering black storm waves where a resolute weathered fisherman grips a heavy wooden rudder aboard a pitching boat. Brutal expressive gouge marks, angular chisel-cut white foam highlights carving sharply out of dense matte jet-black oil ink, authentic faint horizontal wood-grain chatter printing unevenly onto slightly fibrous off-white mulberry paper. Strictly monochrome black and paper ivory, ZERO train or station, ZERO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-179/W0247",
+      "taskId": "F01-179",
+      "file": "example-gemini-aa217b78.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "aa217b7865b332a54d505ce3134c04a0ef4ef457810cfc753805898869d9cee8",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "天然木纹横底与刚劲圆/三角刀白痕，纯正木刻力量零AI感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯黑与米白为主的木刻版画，保留明显刀刻线条与油墨颗粒，背景群山与阴影采用大面积实黑并借线条走向刻画天空与山坡光感；画面左侧木棚车站里长椅上坐着一只猫，提箱人立在站台旁，唯独檐下悬挂的一盏灯笼点出醒目朱红。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8578c43cb12d93442966e588039302cfbc7ba4c1e728ddfae2db94f6b0555455",
-      "at": "2026-12-24T22:54:36"
+      "at": "2026-12-24T22:54:36",
+      "superseded": true,
+      "supersededBy": "F01-179",
+      "supersededAt": "2026-12-29T11:49:52"
     },
     {
       "role": "example",

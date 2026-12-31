@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "真实树皮峡谷麻绳吊桥与微光黏土菇手工微缩沙盘实拍",
+      "alt": "微缩场景美术（W0331）原创示范作品：真实树皮峡谷麻绳吊桥与微光黏土菇手工微缩沙盘实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《Fantasian》/顶级定格微缩艺术电影级「微缩场景美术（Practical Miniature Diorama Art）」实拍：浅景深微距电影镜头下，一座手工用心搭建的精致袖珍森林苔藓岩洞场景——**清晰可触的真实干苔藓绒毛、手工粘贴的小卵石山壁、细麻绳捆绑的微型木板吊桥与几簇在幽蓝阴影下散发极其柔和克制暖微光的袖珍蘑菇**；真实摄影棚冷暖布光与自然微距虚化，彻底远离廉价 AI 塑料荧光感。画幅 3:2 满出血。\nAuthentic macro cinema photograph of a meticulously crafted practical handmade miniature diorama set (Fantasian / Laika physical model-making wonder), horizontal 3:2 full-bleed. Inside a serene mossy miniature rocky forest cavern built with real dried lichen, hand-carved textured bark cliffs, a tiny rope-bound driftwood suspension bridge, and delicate clusters of subtly glowing soft-amber fairy mushrooms peeking beside tiny damp pebbles. Natural miniature-scale shallow depth of field, honest dusty warm-versus-cool studio stage lighting — strictly NO garish digital neon AI haze, NO plastic sheen, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-230/W0331",
+      "taskId": "F01-230",
+      "file": "example-gemini-b995b07c.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "b995b07c2966afddca890f90355daa2e22fc0d0703a0bd1d8434c7551084f79f",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "微距实拍景深真实，树皮纹理、驯鹿苔与细麻绳绳结极具手作可信度。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "悬浮于柔和暖桃色背景上的方形微缩地形岛屿。切面整齐的土层与树根托起模块化石砖站台与红瓦亮窗小站房，微缩岩山下方开有弧形隧道，站台信号灯旁圆润玩具风旅人左手提着棕色旧箱子，棚边长椅上坐着一只橘猫，高位俯视视角配合微浅边缘虚化突出掌中关卡感。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fdd77547caf0127e159df1f9e148afa7f6f96e9a49d79769e47e89736f894b07",
-      "at": "2026-12-27T18:55:32"
+      "at": "2026-12-27T18:55:32",
+      "superseded": true,
+      "supersededBy": "F01-230",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

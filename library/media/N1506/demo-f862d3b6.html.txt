@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F16-P0-01 · 波函数坍缩约束拼图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #e5e0d7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 20px 60px rgba(24, 22, 18, 0.18);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const COLS = 16;
+  const ROWS = 9;
+  const TILE = 72;
+  const GRID_W = COLS * TILE; // 1152
+  const GRID_H = ROWS * TILE; // 648
+  const OX = (W - GRID_W) / 2; // 64
+  const OY = (H - GRID_H) / 2; // 36
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  // Deterministic PRNG (Mulberry32)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Exact cubic-bezier(0.22, 1, 0.36, 1)
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    function sx(t) { return ((ax * t + bx) * t + cx) * t; }
+    function sy(t) { return ((ay * t + by) * t + cy) * t; }
+    function dx(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const err = sx(t) - x;
+        const d = dx(t);
+        if (Math.abs(err) < 1e-6 || Math.abs(d) < 1e-6) break;
+        t = Math.max(0, Math.min(1, t - err / d));
+      }
+      return sy(t);
+    };
+  }
+  const easeOut = cubicBezier(0.22, 1, 0.36, 1);
+
+  // Subtle deterministic paper grain
+  const grainCanvas = document.createElement("canvas");
+  grainCanvas.width = 160;
+  grainCanvas.height = 160;
+  const gCtx = grainCanvas.getContext("2d");
+  const gImg = gCtx.createImageData(160, 160);
+  const gRng = mulberry32(202601);
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 128 + (gRng() - 0.5) * 40;
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v - 2;
+    gImg.data[i + 2] = v - 5;
+    gImg.data[i + 3] = 9;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+  // Architectural tileset bitmask: N=1, E=2, S=4, W=8 (zero dead-end degree-1 tiles)
+  const ALL_TILES = [0, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15];
+  const TILE_WEIGHTS = {
+    0: 1.5,
+    3: 2.8, 6: 2.8, 12: 2.8, 9: 2.8,
+    5: 2.2, 10: 2.2,
+    7: 1.3, 14: 1.3, 13: 1.3, 11: 1.3,
+    15: 0.9
+  };
+
+  // Real Wave Function Collapse solver with AC-3 propagation & deterministic seed
+  function solveWFC(seed) {
+    const rng = mulberry32(seed);
+    const total = COLS * ROWS;
+    const domains = [];
+    for (let i = 0; i < total; i++) {
+      const r = Math.floor(i / COLS);
+      const c = i % COLS;
+      // Enforce closed outer boundary (zero open paths hitting perimeter)
+      const allowed = ALL_TILES.filter(mask => {
+        if (r === 0 && (mask & 1)) return false;
+        if (c === COLS - 1 && (mask & 2)) return false;
+        if (r === ROWS - 1 && (mask & 4)) return false;
+        if (c === 0 && (mask & 8)) return false;
+        return true;
+      });
+      domains.push(allowed);
+    }
+
+    const collapsed = new Int8Array(total).fill(-1);
+    const collapseOrder = [];
+    const entropyHistory = []; // Snapshot of entropy counts at each step
+
+    function propagate(queue) {
+      while (queue.length > 0) {
+        const idx = queue.shift();
+        const r = Math.floor(idx / COLS);
+        const c = idx % COLS;
+        const curDom = domains[idx];
+
+        const neighbors = [
+          { nr: r - 1, nc: c, bit: 1, opp: 4 },
+          { nr: r, nc: c + 1, bit: 2, opp: 8 },
+          { nr: r + 1, nc: c, bit: 4, opp: 1 },
+          { nr: r, nc: c - 1, bit: 8, opp: 2 }
+        ];
+
+        for (const nb of neighbors) {
+          if (nb.nr < 0 || nb.nr >= ROWS || nb.nc < 0 || nb.nc >= COLS) continue;
+          const nIdx = nb.nr * COLS + nb.nc;
+          let canZero = false;
+          let canOne = false;
+          for (let k = 0; k < curDom.length; k++) {
+            if (curDom[k] & nb.bit) canOne = true;
+            else canZero = true;
+          }
+          const nDom = domains[nIdx];
+          const filtered = nDom.filter(m => {
+            const hasOpp = (m & nb.opp) !== 0;
+            return hasOpp ? canOne : canZero;
+          });
+          if (filtered.length === 0) return false;
+          if (filtered.length < nDom.length) {
+            domains[nIdx] = filtered;
+            queue.push(nIdx);
+          }
+        }
+      }
+      return true;
+    }
+
+    // Initial boundary propagation
+    const initQ = [];
+    for (let i = 0; i < total; i++) initQ.push(i);
+    propagate(initQ);
+
+    // Seed center tile with a courtyard cross (15) to guarantee rich architecture
+    const centerIdx = Math.floor(ROWS / 2) * COLS + Math.floor(COLS / 2);
+
+    for (let step = 0; step < total; step++) {
+      // Capture current entropy counts for all cells
+      const entSnap = new Uint8Array(total);
+      for (let i = 0; i < total; i++) entSnap[i] = domains[i].length;
+      entropyHistory.push(entSnap);
+
+      let chosen = -1;
+      if (step === 0) {
+        chosen = centerIdx;
+      } else {
+        let bestScore = Infinity;
+        for (let i = 0; i < total; i++) {
+          if (collapsed[i] !== -1) continue;
+          const r = Math.floor(i / COLS);
+          const c = i % COLS;
+          const dist = Math.hypot(c - (COLS - 1) * 0.5, r - (ROWS - 1) * 0.5);
+          // Minimum entropy first, broken gracefully by ripple distance from center + tiny PRNG jitter
+          const score = domains[i].length * 10 + dist * 0.55 + rng() * 0.25;
+          if (score < bestScore) {
+            bestScore = score;
+            chosen = i;
+          }
+        }
+      }
+
+      const dom = domains[chosen];
+      let tile;
+      if (step === 0 && dom.includes(15)) {
+        tile = 15;
+      } else {
+        // Weighted deterministic selection
+        let sumW = 0;
+        for (const t of dom) sumW += (TILE_WEIGHTS[t] || 1);
+        let pick = rng() * sumW;
+        tile = dom[dom.length - 1];
+        for (const t of dom) {
+          pick -= (TILE_WEIGHTS[t] || 1);
+          if (pick <= 0) { tile = t; break; }
+        }
+      }
+
+      collapsed[chosen] = tile;
+      domains[chosen] = [tile];
+      collapseOrder.push({ idx: chosen, tile });
+      if (!propagate([chosen])) return null;
+    }
+
+    return { collapseOrder, entropyHistory };
+  }
+
+  let wfcResult = null;
+  for (let attempt = 0; attempt < 24; attempt++) {
+    wfcResult = solveWFC(2102 + attempt * 97);
+    if (wfcResult) break;
+  }
+
+  // Draw one architectural plan tile centered at (cx, cy) with size s
+  function drawArchTile(cx, cy, s, mask, lockAnim) {
+    const half = s * 0.5;
+    const roadHalf = s * 0.135; // Architectural corridor half-width
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Subtle tile lock settle scale
+    const sc = 0.92 + 0.08 * lockAnim;
+    ctx.scale(sc, sc);
+    ctx.globalAlpha = Math.min(1, lockAnim * 1.4);
+
+    // Subtle tile boundary hairline
+    ctx.strokeStyle = "rgba(28, 27, 25, 0.055)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-half + 0.5, -half + 0.5, s - 1, s - 1);
+
+    const N = (mask & 1) !== 0;
+    const E = (mask & 2) !== 0;
+    const S = (mask & 4) !== 0;
+    const W_ = (mask & 8) !== 0;
+    const deg = (N ? 1 : 0) + (E ? 1 : 0) + (S ? 1 : 0) + (W_ ? 1 : 0);
+
+    if (deg === 0) {
+      // Quiet stone garden block: delicate architectural hatch + corner register
+      ctx.fillStyle = "rgba(28, 27, 25, 0.032)";
+      ctx.fillRect(-half + 8, -half + 8, s - 16, s - 16);
+      ctx.strokeStyle = "rgba(28, 27, 25, 0.14)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-half + 8.5, -half + 8.5, s - 17, s - 17);
+      // Small diagonal stone mark
+      ctx.beginPath();
+      ctx.moveTo(-4, 0); ctx.lineTo(4, 0);
+      ctx.moveTo(0, -4); ctx.lineTo(0, 4);
+      ctx.strokeStyle = "rgba(28, 27, 25, 0.18)";
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    // Helper: draw double-walled architectural path along a path function
+    function strokeCorridor(buildPath) {
+      // Warm stone infill beneath ink lines
+      ctx.save();
+      buildPath();
+      ctx.strokeStyle = "#E7E2D8";
+      ctx.lineWidth = roadHalf * 2;
+      ctx.lineCap = "butt";
+      ctx.stroke();
+
+      // Outer architectural ink walls (double-edge via wide stroke + inner mask)
+      buildPath();
+      ctx.strokeStyle = "#1C1B19";
+      ctx.lineWidth = roadHalf * 2 + 2.8;
+      ctx.stroke();
+
+      buildPath();
+      ctx.strokeStyle = "#EDE9E0";
+      ctx.lineWidth = roadHalf * 2 - 1.2;
+      ctx.stroke();
+
+      // Delicate dashed architectural centerline
+      buildPath();
+      ctx.strokeStyle = "rgba(28, 27, 25, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // Curved corner pair (deg === 2 and perpendicular)
+    if (deg === 2 && ((N && E) || (E && S) || (S && W_) || (W_ && N))) {
+      strokeCorridor(() => {
+        ctx.beginPath();
+        if (N && E) ctx.arc(half, -half, half, Math.PI * 0.5, Math.PI, false);
+        else if (E && S) ctx.arc(half, half, half, Math.PI, Math.PI * 1.5, false);
+        else if (S && W_) ctx.arc(-half, half, half, Math.PI * 1.5, Math.PI * 2, false);
+        else if (W_ && N) ctx.arc(-half, -half, half, 0, Math.PI * 0.5, false);
+      });
+    } else if (deg === 2) {
+      // Straight corridor
+      strokeCorridor(() => {
+        ctx.beginPath();
+        if (N && S) { ctx.moveTo(0, -half); ctx.lineTo(0, half); }
+        else { ctx.moveTo(-half, 0); ctx.lineTo(half, 0); }
+      });
+    } else {
+      // T-junction (deg === 3) or Cross courtyard (deg === 4)
+      // Draw arms first
+      ctx.save();
+      const arms = () => {
+        ctx.beginPath();
+        if (N) { ctx.moveTo(0, -half); ctx.lineTo(0, 0); }
+        if (E) { ctx.moveTo(half, 0); ctx.lineTo(0, 0); }
+        if (S) { ctx.moveTo(0, half); ctx.lineTo(0, 0); }
+        if (W_) { ctx.moveTo(-half, 0); ctx.lineTo(0, 0); }
+      };
+      // Outer walls
+      arms();
+      ctx.strokeStyle = "#1C1B19";
+      ctx.lineWidth = roadHalf * 2 + 2.8;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Inner infill
+      arms();
+      ctx.strokeStyle = "#EDE9E0";
+      ctx.lineWidth = roadHalf * 2 - 1.2;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Centerline
+      arms();
+      ctx.strokeStyle = "rgba(28, 27, 25, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Courtyard ring / node focal ornament
+      if (deg === 4) {
+        // Vermilion circular courtyard pavilion ring
+        ctx.beginPath();
+        ctx.arc(0, 0, roadHalf * 1.48, 0, Math.PI * 2);
+        ctx.fillStyle = "#F2EFE9";
+        ctx.fill();
+        ctx.strokeStyle = "#C8432B";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, roadHalf * 0.52, 0, Math.PI * 2);
+        ctx.fillStyle = "#C8432B";
+        ctx.fill();
+      } else {
+        // T-junction architectural pivot circle
+        ctx.beginPath();
+        ctx.arc(0, 0, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#1C1B19";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, 8.2, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(200, 67, 43, 0.72)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  // Draw uncollapsed cell showing candidate entropy dot matrix
+  function drawEntropyCell(cx, cy, s, entropyCount) {
+    const half = s * 0.5;
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    ctx.strokeStyle = "rgba(28, 27, 25, 0.065)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-half + 0.5, -half + 0.5, s - 1, s - 1);
+
+    // 4x3 candidate entropy dot matrix (12 possible states)
+    const cols = 4, rows = 3;
+    const spX = 9, spY = 9;
+    const startX = -((cols - 1) * spX) * 0.5;
+    const startY = -((rows - 1) * spY) * 0.5;
+
+    for (let k = 0; k < 12; k++) {
+      const r = Math.floor(k / cols);
+      const c = k % cols;
+      const active = k < entropyCount;
+      ctx.fillStyle = active
+        ? (entropyCount <= 3 ? "rgba(200, 67, 43, 0.42)" : "rgba(28, 27, 25, 0.22)")
+        : "rgba(28, 27, 25, 0.045)";
+      ctx.beginPath();
+      ctx.arc(startX + c * spX, startY + r * spY, active ? 1.8 : 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+
+    // Warm rice-paper background
+    ctx.fillStyle = "#F2EFE9";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle paper grain
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer architectural frame rule
+    ctx.strokeStyle = "rgba(28, 27, 25, 0.22)";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(OX - 0.5, OY - 0.5, GRID_W + 1, GRID_H + 1);
+
+    const total = COLS * ROWS; // 144
+    // Collapse completes across 0.0 .. 4.05s, last tile finishes settling by 4.25s
+    const collapseDur = 4.02;
+    const exactSteps = Math.min(total, (t / collapseDur) * total);
+    const completedCount = Math.floor(exactSteps);
+
+    const entSnap = completedCount < total
+      ? wfcResult.entropyHistory[completedCount]
+      : null;
+
+    // Build lookup of collapsed tiles at time t
+    const collapsedAt = new Float32Array(total).fill(-1);
+    const tileVal = new Int8Array(total).fill(-1);
+    for (let s = 0; s < completedCount; s++) {
+      const item = wfcResult.collapseOrder[s];
+      collapsedAt[item.idx] = (s / total) * collapseDur;
+      tileVal[item.idx] = item.tile;
+    }
+
+    for (let i = 0; i < total; i++) {
+      const r = Math.floor(i / COLS);
+      const c = i % COLS;
+      const cx = OX + c * TILE + TILE * 0.5;
+      const cy = OY + r * TILE + TILE * 0.5;
+
+      if (tileVal[i] !== -1) {
+        const age = t - collapsedAt[i];
+        const anim = easeOut(Math.max(0, Math.min(1, age / 0.22)));
+        drawArchTile(cx, cy, TILE, tileVal[i], anim);
+
+        // Brief vermilion lock pulse on newly collapsed tile
+        if (age >= 0 && age < 0.26) {
+          const p = age / 0.26;
+          ctx.save();
+          ctx.strokeStyle = "rgba(200, 67, 43, " + ((1 - p) * 0.55).toFixed(3) + ")";
+          ctx.lineWidth = 1.5;
+          const pad = 2 + p * 6;
+          ctx.strokeRect(cx - TILE * 0.5 + pad, cy - TILE * 0.5 + pad, TILE - pad * 2, TILE - pad * 2);
+          ctx.restore();
+        }
+      } else {
+        drawEntropyCell(cx, cy, TILE, entSnap ? entSnap[i] : 1);
+      }
+    }
+
+    // Minimalist gallery colophon strip in bottom margin
+    ctx.fillStyle = "rgba(28, 27, 25, 0.52)";
+    ctx.font = "500 11px " + FONT_MONO;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("WAVE FUNCTION COLLAPSE · 16×9 ARCHITECTURAL PLAN", OX, H - 18);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = completedCount === total ? "#C8432B" : "rgba(28, 27, 25, 0.58)";
+    ctx.fillText(
+      "LOCKED " + String(completedCount).padStart(3, "0") + " / 144",
+      OX + GRID_W,
+      H - 18
+    );
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  if (!location.search.includes("export=1")) {
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

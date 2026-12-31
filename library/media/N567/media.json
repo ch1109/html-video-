@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "生宣湿淡墨中浓焦墨破入自然羽化烟雨松崖",
+      "alt": "破墨（W0130）原创示范作品：生宣湿淡墨中浓焦墨破入自然羽化烟雨松崖。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "生动传神的纯水墨技法「破墨（Pomo Broken-Ink Technique）」宣纸示范：先于高吸水生宣上铺设大面积极其湿润柔和的淡灰水墨山崖与雨云，**趁水墨尚未干透之时，果断将浓烈如漆的焦墨线条与粗点直接破入湿底中**，墨水分相撞推挤产生极其惊艳的羽状渗化边缘、深浅交错的冰裂晕纹与氤氲苍松意境，零色彩零印章文字。画幅 3:4 满出血无边框。\nAuthentic Chinese monochrome Broken-Ink (Pomo) technique demonstration painting on highly absorbent raw Xuan paper, vertical 3:4 full-bleed. Misty rain-soaked cliffside pines where broad wet pools of pale translucent silver-gray ink are decisively broken open while still glistening wet by sharp strikes and dots of rich concentrated jet-black ink. Captivating organic chemical ink blooms, dramatic feathering dark-into-light capillary edges, translucent wet pushback halos, and vivid atmospheric mist. Strictly pure monochrome black ink on warm fibrous paper, ZERO color, ZERO text, ZERO red seals, no scroll border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-138/W0130",
+      "taskId": "F01-138",
+      "file": "example-gemini-08c257ef.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "08c257efac56a5ae0a35f54711b8e4db59009e350c67d52bf18361e3a80b59b4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "湿淡墨底破入浓焦墨产生的真实羽化毛边与雾气层次。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "生宣纸破墨水墨画。全图无任何硬边封闭轮廓线，完全依靠浓墨、淡墨与清水趁湿互相冲撞渗破形成自然水花晕边与干湿层次；山峦、松林、左侧木构候车亭、长椅上坐着的墨猫、站立旅人与拉杆箱以及弯曲铁轨均在湿润破墨交融中成形，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0615d39d741d7de805599d9396b4f3acb6d293bd35c9527f6e0cdfc42c03244a",
-      "at": "2026-12-27T18:55:18"
+      "at": "2026-12-27T18:55:18",
+      "superseded": true,
+      "supersededBy": "F01-138",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

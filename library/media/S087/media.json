@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "复古柯达色温蔚蓝空海滩敞开木窗涌出夜空星云与悬停白瓷壶",
+      "alt": "超现实拼贴（W0274）原创示范作品：复古柯达色温蔚蓝空海滩敞开木窗涌出夜空星云与悬停白瓷壶。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高品味当代「超现实拼贴（Surrealist Analog Collage）」画作：哑光略泛褪色的 1960s 柯达彩色老杂志纸质底面上，空无一人的湛蓝海水与浅金空旷沙滩中央矗立着一扇精准剪贴的敞开古典木窗框，**窗洞内部却豁然涌出深邃璀璨的午夜深蓝银河星云与一把悄无声息悬停半空的复古纯白瓷茶壶**；锐利干爽剪刀直边与复古印本哑光噪点，彻底清零小车站，零文字。画幅 3:4 满出血。\nGallery-quality vintage Surrealist Analog Collage crafted from matte faded 1960s Kodachrome magazine clippings, vertical 3:4 full-bleed. Along an empty sunlit pale-gold beach overlooking calm pale cerulean ocean sits an isolated crisp-cut open antique wooden window frame — yet inside the window opening unfurls an immense velvety midnight starfield nebula cradling a quietly floating vintage white porcelain teapot. Authentic dry matte printed-paper clipping edges, subtle faded retro color shifts, poetic dreamlike stillness. Strictly NO train or station, NO glossy digital glow, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-197/W0274",
+      "taskId": "F01-197",
+      "file": "example-gemini-22b67518.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "22b67518a02c95a7e96ea568216513034133030d04b58af474de156e9b299406",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "干爽老杂志哑光剪贴与梦幻错置，清零小车站零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "带统一纸张颗粒与撕剪纸边缘的超现实拼贴画面，上方是暖橙黄色撕纸天空，下方是青绿色层次地面与远山。画面大小关系明显颠倒：一只巨型虎斑猫端坐在巨大的木长椅上，旁边提箱等车的人物与候车亭却十分微小，铁轨上驶来的火车被替换成一条带轮子和烟囱的铜色机械鱼。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1e0ab8257d641b97e4b098da93f42fc275762eff98d0ac4baf94bb0f1660a258",
-      "at": "2026-12-24T22:54:56"
+      "at": "2026-12-24T22:54:56",
+      "superseded": true,
+      "supersededBy": "F01-197",
+      "supersededAt": "2026-12-29T11:49:52"
     },
     {
       "role": "example",

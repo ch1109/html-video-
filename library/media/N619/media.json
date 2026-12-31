@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "实验凹压单版画海岸孤石与潮水幽灵残影墨色扩散",
+      "alt": "单版画（W0258）原创示范作品：实验凹压单版画海岸孤石与潮水幽灵残影墨色扩散。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "画廊当代唯一孤本「单版画（Monotype Print）」实拍：湿润微皱的重磅版画棉纸上，艺术家在光滑金属板上以滚筒抹拭并刮划出抽象孤寂的海岸黑色礁石与灰色海雾后一次压印而成的独一无二画面；**极致呈现不可复制的油墨挤压毛糙颗粒、微弱织物抹布擦痕（Reticulation）与迷人的淡灰「幽灵残影（Ghost Print）」扩散肌理**，零文字。画幅 3:4 满出血。\nGallery-grade one-of-a-kind experimental Monotype print pulled directly from an inked metal plate onto damp textured rag paper, vertical 3:4 full-bleed. Evocative semi-abstract windswept rocky coastal outcrop dissolving gracefully into pale misty horizon fog rendered in deep slate black, cool muted teal-gray, and raw warm paper ground. Unmistakable monotype signatures: accidental velvety ink reticulation patterns, sweeping wiped-rag ghosts, textured roller drag marks, and organically squished delicate edge beads unique to a single press run. Strictly NO text, NO watermark, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-187/W0258",
+      "taskId": "F01-187",
+      "file": "example-gemini-221bdda6.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "221bdda6b352e25b0c980711d4b3bd12ac4b129546e41dec375224b2fea1390c",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "不可复制的压印油墨挤压与抹布幽灵残影，艺术张力极佳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以单次转印油墨肌理呈现的单版画风景。深青蓝与墨绿远山坡面布满油墨受压挤出的树枝状偶然斑驳纹，天空与站台地面可见湿墨板上直接擦抹留出的明亮高光，左侧木质小站棚、长椅坐猫、背对镜头右手提棕色旧箱子的旅人与右侧双股铁轨边缘松散晕散，全无刻刀硬线。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b4a36d23d19357f1a976064c61fea3486465c35fc354d39d3b6f86409fe20c05",
-      "at": "2026-12-27T18:55:34"
+      "at": "2026-12-27T18:55:34",
+      "superseded": true,
+      "supersededBy": "F01-187",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

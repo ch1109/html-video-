@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "细黑墨线真实胶片微颗粒黄昏高架桥下自动贩卖机暖光 90 年代复古赛璐璐动画截帧",
+      "alt": "90 年代复古赛璐璐动画（UNLINKED）原创示范作品：细黑墨线真实胶片微颗粒黄昏高架桥下自动贩卖机暖光 90 年代复古赛璐璐动画截帧。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！今敏/新海诚前辈时代经典「90 年代复古赛璐璐动画」真实翻拍赛璐璐胶片截帧：带微微柔和 35mm 电影胶片颗粒与极其克制的暗部蓝紫光晕，黄昏暮色苍茫的日本住宅区天桥转角，两台泛着温暖橘黄与淡白背光的**无字复古饮料自动贩卖机**安静亮在水泥墙下，微斜电线切割琥珀粉晚霞天空，清晰细黑墨线与赛璐璐分层硬阴影极具年代韵味。画幅 4:3 满出血，零文字招牌。\nAuthentic 1990s hand-painted Japanese cel animation film still, 4:3 horizontal full-bleed (strictly ZERO station, ZERO anime cliché face!). Real 35mm animation-camera grain, delicate slightly imperfect thin black ink outlines, painted watercolor-gouache sky backdrop fading from deep dusk indigo to dusty peach-rose crossed by silhouetted utility wires; quiet suburban overpass corner lit gently by two glowing blank unbranded retro vending machines casting flat cel-shaded warm light across damp pavement. Pure wistful 1994 anime nostalgia, strictly ZERO Japanese text or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-382/UNLINKED",
+      "taskId": "F01-382",
+      "file": "example-gemini-37a4b240.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "37a4b2404e417e2ab5e3bb75c9e49c04d0cb63d65a228eea3f85beee554d5739",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "90 年代赛璐璐黄昏街角双贩卖机冷暖辉光，零乱码字符纯正手绘。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "黄昏时分的木构山脚小车站月台，画面偏右一名戴深色棒球帽、穿宽大卡其风衣的青年侧身朝左望向弯道铁轨，左手提旧棕色皮箱；右侧木长椅上揣手伏卧一只眯眼三花猫；远处是染着暖橘粉晚霞与淡紫云朵的群山、电线杆与田野。前景人物与猫采用干净均匀的细黑墨线与一两层硬边哑光赛璐璐平涂阴影，后方为柔和手绘水粉风景，整幅覆盖轻微 35mm 模拟胶片颗粒与复古偏色。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "49d984f3fe34dbb5b57a68b0a72aac40989400b9728e29adb73aeb8c68e1b17d",
-      "at": "2026-12-27T14:13:54"
+      "at": "2026-12-27T14:13:54",
+      "superseded": true,
+      "supersededBy": "F01-382",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

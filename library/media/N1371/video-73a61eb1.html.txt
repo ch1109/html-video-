@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-16 — Interruptible Spring vs Locked Animation</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #F7F6F2;
+    color: #141413;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #F7F6F2;
+    overflow: hidden;
+  }
+  .header {
+    position: absolute;
+    top: 42px;
+    left: 88px;
+    right: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #6B6962;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #0891B2;
+    display: inline-block;
+  }
+  .timecode {
+    color: #141413;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  svg#scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    display: block;
+  }
+  .footer {
+    position: absolute;
+    bottom: 40px;
+    left: 88px;
+    right: 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    color: #6B6962;
+    letter-spacing: 0.05em;
+  }
+  .footer-status {
+    color: #141413;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: rgba(20, 20, 19, 0.12);
+  }
+  .progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: #0891B2;
+  }
+  .interrupt-tick {
+    position: absolute;
+    top: -6px;
+    left: 21.25%; /* 0.85 / 4.00 */
+    width: 2px;
+    height: 14px;
+    background: #D9381E;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="header">
+    <div class="header-left">
+      <span class="dot"></span>
+      <span>01 / INTERRUPTIBLE MOTION · VELOCITY INHERITANCE</span>
+    </div>
+    <div>F07-P0-16 &nbsp;·&nbsp; <span class="timecode" id="timecode">0.00s / 4.00s</span></div>
+  </div>
+
+  <svg id="scene" viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <!-- Subtle vertical alignment guides for the 4 tab centers (x = 228, 502.67, 777.33, 1052) -->
+    <g stroke="rgba(20,20,19,0.06)" stroke-width="1" stroke-dasharray="4 6">
+      <line x1="228" y1="126" x2="228" y2="594" />
+      <line x1="502.7" y1="126" x2="502.7" y2="594" />
+      <line x1="777.3" y1="126" x2="777.3" y2="594" />
+      <line x1="1052" y1="126" x2="1052" y2="594" />
+    </g>
+
+    <!-- Target command banner -->
+    <text x="88" y="132" font-size="18" font-weight="600" letter-spacing="1.6" fill="#6B6962">INPUT SEQUENCE:</text>
+    <text id="cmdReadout" x="284" y="132" font-size="18" font-weight="700" letter-spacing="1.2" fill="#141413">TAB 01  →  TAB 04  →  REDIRECT TAB 02 @ 0.85s</text>
+    <text id="interruptBadge" x="1192" y="132" text-anchor="end" font-size="18" font-weight="700" letter-spacing="1.5" fill="#D9381E" opacity="0">⚡ INTERRUPT @ 0.85s</text>
+
+    <!-- ================= TOP TRACK: LOCKED / JANK ================= -->
+    <g>
+      <text x="88" y="200" font-size="20" font-weight="700" letter-spacing="1.8" fill="#D9381E">✕  LOCKED / JANK</text>
+      <text x="1192" y="200" text-anchor="end" font-size="18" font-weight="500" fill="#8A877E" id="topState">BLOCKS INPUT UNTIL COMPLETION · HARD SNAP</text>
+
+      <!-- Track baseline -->
+      <line x1="88" y1="292" x2="1192" y2="292" stroke="rgba(20,20,19,0.16)" stroke-width="2" />
+
+      <!-- Tab labels -->
+      <g font-size="20" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#8A877E">
+        <text id="tTab0" x="228" y="256">TAB 01</text>
+        <text id="tTab1" x="502.7" y="256">TAB 02</text>
+        <text id="tTab2" x="777.3" y="256">TAB 03</text>
+        <text id="tTab3" x="1052" y="256">TAB 04</text>
+      </g>
+
+      <!-- Vermilion warning jump arc when locked track snaps back from TAB 04 to TAB 02 -->
+      <path id="jankArc" d="M 1052 284 Q 777.3 196 502.7 284" fill="none" stroke="#D9381E" stroke-width="2.5" stroke-dasharray="6 6" opacity="0" />
+      <text id="jankLabel" x="777.3" y="226" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="1.5" fill="#D9381E" opacity="0">HARD SNAP RESET</text>
+
+      <!-- Top indicator bar -->
+      <rect id="topBar" x="128" y="286" width="200" height="8" fill="#D9381E" />
+    </g>
+
+    <!-- Center divider hairline -->
+    <line x1="88" y1="364" x2="1192" y2="364" stroke="rgba(20,20,19,0.10)" stroke-width="1" />
+
+    <!-- ================= BOTTOM TRACK: INTERRUPTIBLE SPRING ================= -->
+    <g>
+      <text x="88" y="428" font-size="20" font-weight="700" letter-spacing="1.8" fill="#141413">✓  INTERRUPTIBLE SPRING</text>
+      <text x="1192" y="428" text-anchor="end" font-size="18" font-weight="500" fill="#0E7490" id="botVel">VELOCITY: +0.00 tab/s</text>
+
+      <!-- Track baseline -->
+      <line x1="88" y1="520" x2="1192" y2="520" stroke="rgba(20,20,19,0.16)" stroke-width="2" />
+
+      <!-- Tab labels -->
+      <g font-size="20" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#8A877E">
+        <text id="bTab0" x="228" y="484">TAB 01</text>
+        <text id="bTab1" x="502.7" y="484">TAB 02</text>
+        <text id="bTab2" x="777.3" y="484">TAB 03</text>
+        <text id="bTab3" x="1052" y="484">TAB 04</text>
+      </g>
+
+      <!-- Cyan-teal ghost motion trail for spring indicator -->
+      <g id="springTrail"></g>
+
+      <!-- Smooth turnaround curve callout at redirect apex -->
+      <circle id="apexDot" cx="777" cy="524" r="5" fill="#0891B2" opacity="0" />
+      <text id="apexLabel" x="777" y="562" text-anchor="middle" font-size="18" font-weight="600" letter-spacing="1.2" fill="#0E7490" opacity="0">SMOOTH VELOCITY REDIRECT</text>
+
+      <!-- Bottom crisp dark ink indicator bar -->
+      <rect id="botBar" x="128" y="514" width="200" height="8" fill="#141413" />
+    </g>
+  </svg>
+
+  <div class="footer">
+    <div class="footer-meta">
+      <span>CRITICALLY DAMPED SPRING · CONTINUOUS POSITION &amp; VELOCITY</span>
+      <span class="footer-status" id="footerStatus">IDLE · TAB 01</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+      <div class="interrupt-tick"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+  const TAB_X = [228, 502.67, 777.33, 1052];
+  const BAR_W = 200;
+
+  // Critically damped spring analytical solution:
+  // x(dt) = target + (x0 + (v0 + w * x0) * dt) * exp(-w * dt)
+  // v(dt) = (v0 - w * (v0 + w * x0) * dt) * exp(-w * dt)
+  const OMEGA = 7.2;
+  function springEval(startX, startV, targetX, dt) {
+    if (dt <= 0) return { x: startX, v: startV };
+    const x0 = startX - targetX;
+    const e = Math.exp(-OMEGA * dt);
+    const c = startV + OMEGA * x0;
+    const x = targetX + (x0 + c * dt) * e;
+    const v = (startV - OMEGA * c * dt) * e;
+    return { x, v };
+  }
+
+  // Pure analytical spring state at any time t in [0, 4.0]
+  // 0.00..0.30: at 0
+  // 0.30..0.85: spring toward 3 (TAB 04)
+  // 0.85..2.85: INTERRUPT! inherits exact (x, v) at 0.85s and redirects to 1 (TAB 02)
+  // 2.85..4.00: inherits exact (x, v) at 2.85s and returns smoothly to 0 (TAB 01)
+  const S_AT_085 = springEval(0, 0, 3, 0.85 - 0.30);
+  const S_AT_285 = springEval(S_AT_085.x, S_AT_085.v, 1, 2.85 - 0.85);
+
+  function evalSpringTrack(t) {
+    if (t <= 0.30) return { x: 0, v: 0 };
+    if (t <= 0.85) return springEval(0, 0, 3, t - 0.30);
+    if (t <= 2.85) return springEval(S_AT_085.x, S_AT_085.v, 1, t - 0.85);
+    return springEval(S_AT_285.x, S_AT_285.v, 0, t - 2.85);
+  }
+
+  function clamp01(x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  }
+  function easeInOutCubic(u) {
+    const t = clamp01(u);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  // Top locked/jank track:
+  // 0.30..1.35: locked easing all the way to TAB 04 (ignores interrupt at 0.85!)
+  // 1.35..1.55: stalls awkwardly at TAB 04
+  // 1.55: HARD JANK SNAP instantly to TAB 02!
+  // 2.85..3.55: linear/rigid move back to TAB 01
+  function evalLockedTrack(t) {
+    if (t <= 0.30) return { x: 0, phase: 'idle' };
+    if (t <= 1.35) return { x: 3 * easeInOutCubic((t - 0.30) / 1.05), phase: 'locked' };
+    if (t < 1.55)  return { x: 3, phase: 'stuck' };
+    if (t < 2.85)  return { x: 1, phase: t < 2.25 ? 'snapped' : 'settled' };
+    if (t <= 3.55) return { x: 1 - easeInOutCubic((t - 2.85) / 0.70), phase: 'return' };
+    return { x: 0, phase: 'idle' };
+  }
+
+  function tabIdxToPx(idx) {
+    const clamped = Math.max(0, Math.min(3, idx));
+    const i0 = Math.floor(clamped);
+    const i1 = Math.min(3, i0 + 1);
+    const frac = clamped - i0;
+    return TAB_X[i0] + (TAB_X[i1] - TAB_X[i0]) * frac;
+  }
+
+  // Create 8 cyan-teal ghost trail bars for bottom spring track
+  const TRAIL_COUNT = 8;
+  const trailGroup = document.getElementById('springTrail');
+  const trailEls = [];
+  for (let i = 0; i < TRAIL_COUNT; i++) {
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('y', '514');
+    r.setAttribute('width', String(BAR_W));
+    r.setAttribute('height', '8');
+    r.setAttribute('fill', '#0891B2');
+    trailGroup.appendChild(r);
+    trailEls.push(r);
+  }
+
+  const topBar = document.getElementById('topBar');
+  const botBar = document.getElementById('botBar');
+  const jankArc = document.getElementById('jankArc');
+  const jankLabel = document.getElementById('jankLabel');
+  const interruptBadge = document.getElementById('interruptBadge');
+  const apexDot = document.getElementById('apexDot');
+  const apexLabel = document.getElementById('apexLabel');
+  const botVel = document.getElementById('botVel');
+  const topState = document.getElementById('topState');
+  const timecodeEl = document.getElementById('timecode');
+  const footerStatus = document.getElementById('footerStatus');
+  const progressFill = document.getElementById('progressFill');
+
+  const tTabs = [0, 1, 2, 3].map((i) => document.getElementById('tTab' + i));
+  const bTabs = [0, 1, 2, 3].map((i) => document.getElementById('bTab' + i));
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    timecodeEl.textContent = t.toFixed(2) + 's / 4.00s';
+    progressFill.style.width = ((t / DURATION) * 100).toFixed(3) + '%';
+
+    // Interrupt badge pulse around 0.85s..1.95s
+    if (t >= 0.85 && t <= 2.10) {
+      const fadeIn = clamp01((t - 0.85) / 0.12);
+      const fadeOut = 1 - clamp01((t - 1.75) / 0.35);
+      interruptBadge.setAttribute('opacity', (fadeIn * fadeOut).toFixed(3));
+    } else {
+      interruptBadge.setAttribute('opacity', '0');
+    }
+
+    // 1) Top track: LOCKED / JANK
+    const locked = evalLockedTrack(t);
+    const topCenter = tabIdxToPx(locked.x);
+    topBar.setAttribute('x', (topCenter - BAR_W / 2).toFixed(2));
+
+    const topNearest = Math.round(locked.x);
+    for (let i = 0; i < 4; i++) {
+      tTabs[i].setAttribute('fill', i === topNearest ? '#141413' : '#9B988F');
+    }
+
+    if (locked.phase === 'locked') {
+      topState.textContent = t >= 0.85 ? 'INPUT IGNORED · STILL LOCKED TO TAB 04' : 'LOCKED TRANSITION → TAB 04';
+    } else if (locked.phase === 'stuck') {
+      topState.textContent = 'STALLED AT WRONG TARGET (TAB 04)';
+    } else if (locked.phase === 'snapped') {
+      topState.textContent = 'JANK! INSTANT TELEPORT RESET → TAB 02';
+    } else {
+      topState.textContent = 'BLOCKS INPUT UNTIL COMPLETION · HARD SNAP';
+    }
+
+    // Show vermilion warning arc when snap happens (1.50..2.35s)
+    if (t >= 1.50 && t <= 2.40) {
+      const aIn = clamp01((t - 1.50) / 0.10);
+      const aOut = 1 - clamp01((t - 2.05) / 0.35);
+      const op = (aIn * aOut).toFixed(3);
+      jankArc.setAttribute('opacity', op);
+      jankLabel.setAttribute('opacity', op);
+    } else {
+      jankArc.setAttribute('opacity', '0');
+      jankLabel.setAttribute('opacity', '0');
+    }
+
+    // 2) Bottom track: INTERRUPTIBLE SPRING
+    const sp = evalSpringTrack(t);
+    const botCenter = tabIdxToPx(sp.x);
+    botBar.setAttribute('x', (botCenter - BAR_W / 2).toFixed(2));
+
+    const botNearest = Math.round(sp.x);
+    for (let i = 0; i < 4; i++) {
+      bTabs[i].setAttribute('fill', i === botNearest ? '#141413' : '#9B988F');
+    }
+
+    const vSign = sp.v >= 0 ? '+' : '';
+    botVel.textContent = `VELOCITY: ${vSign}${sp.v.toFixed(2)} tab/s`;
+
+    // Cyan ghost trail sampled analytically at t - k * 0.032s
+    for (let k = 0; k < TRAIL_COUNT; k++) {
+      const ht = Math.max(0, t - (k + 1) * 0.032);
+      const hsp = evalSpringTrack(ht);
+      const hCenter = tabIdxToPx(hsp.x);
+      const dist = Math.abs(hCenter - botCenter);
+      const speedVis = clamp01(dist / 22);
+      const op = ((1 - (k + 1) / (TRAIL_COUNT + 1)) * 0.32 * speedVis).toFixed(3);
+      trailEls[k].setAttribute('x', (hCenter - BAR_W / 2).toFixed(2));
+      trailEls[k].setAttribute('opacity', op);
+    }
+
+    // Smooth turnaround apex callout (0.90..2.15s)
+    const apexCenter = tabIdxToPx(S_AT_085.x + 0.14);
+    apexDot.setAttribute('cx', apexCenter.toFixed(1));
+    apexLabel.setAttribute('x', apexCenter.toFixed(1));
+    if (t >= 0.88 && t <= 2.20) {
+      const pIn = clamp01((t - 0.88) / 0.15);
+      const pOut = 1 - clamp01((t - 1.85) / 0.35);
+      const op = (pIn * pOut).toFixed(3);
+      apexDot.setAttribute('opacity', op);
+      apexLabel.setAttribute('opacity', op);
+    } else {
+      apexDot.setAttribute('opacity', '0');
+      apexLabel.setAttribute('opacity', '0');
+    }
+
+    // Footer status
+    if (t < 0.30) {
+      footerStatus.textContent = 'HOLD · TAB 01';
+    } else if (t < 0.85) {
+      footerStatus.textContent = 'DISPATCH · TAB 01 → TAB 04';
+    } else if (t < 2.25) {
+      footerStatus.textContent = 'MID-FLIGHT INTERRUPT → TAB 02';
+    } else if (t < 2.85) {
+      footerStatus.textContent = 'SETTLED · TAB 02';
+    } else {
+      footerStatus.textContent = 'RETURN · TAB 02 → TAB 01';
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+  window.render = window.seekTo;
+  window.__ready = true;
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsedSec = ((ts - startTs) / 1000) % DURATION;
+      render(elapsedSec);
+      requestAnimationFrame(loop);
+    }
+    render(0);
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

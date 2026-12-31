@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F16-P0-03 · Differential Line Growth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #E2DED5;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 1280px; height: 720px;
+    max-width: 100vw; max-height: 100vh;
+    object-fit: contain;
+    display: block;
+    background: #F2EFE9;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280, H = 720, DUR = 5.0;
+  const TAU = Math.PI * 2;
+  const CX = 640, CY = 368;
+
+  // Deterministic Mulberry32 PRNG
+  let seed = 0x3C6EF372;
+  function rand() {
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // Precompute subtle warm ivory paper fiber backdrop onto an offscreen canvas once
+  const paperCanvas = document.createElement('canvas');
+  paperCanvas.width = W;
+  paperCanvas.height = H;
+  const pctx = paperCanvas.getContext('2d');
+  (function buildPaper() {
+    const bg = pctx.createRadialGradient(CX, CY, 80, CX, CY, 780);
+    bg.addColorStop(0, '#F5F2EC');
+    bg.addColorStop(1, '#EBE7DF');
+    pctx.fillStyle = bg;
+    pctx.fillRect(0, 0, W, H);
+
+    // Fine deterministic cotton-paper mineral specks & delicate fibers
+    for (let i = 0; i < 2400; i++) {
+      const x = rand() * W;
+      const y = rand() * H;
+      const r = 0.4 + rand() * 0.9;
+      const dark = rand() > 0.35;
+      pctx.fillStyle = dark
+        ? `rgba(88, 82, 72, ${(0.025 + rand() * 0.045).toFixed(3)})`
+        : `rgba(255, 253, 248, ${(0.14 + rand() * 0.16).toFixed(3)})`;
+      pctx.fillRect(x, y, r, r);
+    }
+    pctx.lineWidth = 0.6;
+    for (let i = 0; i < 260; i++) {
+      const x = rand() * W;
+      const y = rand() * H;
+      const len = 6 + rand() * 14;
+      const ang = rand() * TAU;
+      pctx.strokeStyle = `rgba(110, 102, 88, ${(0.025 + rand() * 0.035).toFixed(3)})`;
+      pctx.beginPath();
+      pctx.moveTo(x, y);
+      pctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+      pctx.stroke();
+    }
+
+    // Ultra-faint museum print double-line frame
+    pctx.strokeStyle = 'rgba(34, 32, 28, 0.12)';
+    pctx.lineWidth = 1;
+    pctx.strokeRect(28.5, 28.5, W - 57, H - 57);
+    pctx.strokeStyle = 'rgba(34, 32, 28, 0.06)';
+    pctx.strokeRect(34.5, 34.5, W - 69, H - 69);
+  })();
+
+  // Differential Line Growth parameters
+  const TOTAL_FRAMES = 140;
+  const INIT_NODES = 48;
+  const INIT_R = 90;
+  const REP_RADIUS = 34;
+  const REP_R2 = REP_RADIUS * REP_RADIUS;
+  const SPRING_DIST = 10;
+  const SPLIT_LEN = 16;
+  const MAX_NODES = 420;
+  const SUBSTEPS = 4;
+
+  // Initialize 48-node closed curve around radius 90px with organic multi-lobe seed perturbation
+  let nodes = [];
+  for (let i = 0; i < INIT_NODES; i++) {
+    const ang = (i / INIT_NODES) * TAU;
+    const lobe =
+      1.0 +
+      0.12 * Math.cos(3 * ang + 0.4) +
+      0.08 * Math.sin(5 * ang - 0.8) +
+      0.05 * Math.cos(7 * ang + 1.2) +
+      (rand() - 0.5) * 0.05;
+    const rx = INIT_R * 1.15 * lobe;
+    const ry = INIT_R * 0.95 * lobe;
+    nodes.push({
+      x: CX + Math.cos(ang) * rx,
+      y: CY + Math.sin(ang) * ry
+    });
+  }
+
+  function cloneSnapshot(arr) {
+    const out = new Float32Array(arr.length * 2);
+    for (let i = 0; i < arr.length; i++) {
+      out[i * 2] = arr[i].x;
+      out[i * 2 + 1] = arr[i].y;
+    }
+    return out;
+  }
+
+  // Spatial hash grid for fast O(N) repulsion
+  const CELL = REP_RADIUS;
+  function stepPhysics(stepIdx) {
+    const n = nodes.length;
+    const fx = new Float32Array(n);
+    const fy = new Float32Array(n);
+
+    // Build spatial hash
+    const grid = new Map();
+    for (let i = 0; i < n; i++) {
+      const gx = Math.floor(nodes[i].x / CELL);
+      const gy = Math.floor(nodes[i].y / CELL);
+      const key = (gx + 500) * 2000 + (gy + 500);
+      let bucket = grid.get(key);
+      if (!bucket) {
+        bucket = [];
+        grid.set(key, bucket);
+      }
+      bucket.push(i);
+    }
+
+    // 1. Pairwise repulsion within 34px radius
+    for (let i = 0; i < n; i++) {
+      const pi = nodes[i];
+      const gx = Math.floor(pi.x / CELL);
+      const gy = Math.floor(pi.y / CELL);
+      for (let ox = -1; ox <= 1; ox++) {
+        for (let oy = -1; oy <= 1; oy++) {
+          const bucket = grid.get((gx + ox + 500) * 2000 + (gy + oy + 500));
+          if (!bucket) continue;
+          for (let b = 0; b < bucket.length; b++) {
+            const j = bucket[b];
+            if (j <= i) continue;
+            const pj = nodes[j];
+            const dx = pi.x - pj.x;
+            const dy = pi.y - pj.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < REP_R2 && d2 > 1e-6) {
+              const d = Math.sqrt(d2);
+              const invD = 1 / d;
+              const u = 1 - d / REP_RADIUS;
+              const isAdj = (j === i + 1) || (i === 0 && j === n - 1);
+              const strength = isAdj ? 1.15 : 3.85;
+              const mag = u * u * strength;
+              const rx = dx * invD * mag;
+              const ry = dy * invD * mag;
+              fx[i] += rx; fy[i] += ry;
+              fx[j] -= rx; fy[j] -= ry;
+            }
+          }
+        }
+      }
+    }
+
+    // 2. Spring attraction (target 10px), gentle smoothing, & soft elliptical gallery bounds
+    for (let i = 0; i < n; i++) {
+      const prev = nodes[(i - 1 + n) % n];
+      const cur = nodes[i];
+      const next = nodes[(i + 1) % n];
+
+      // Spring to prev
+      const dx1 = prev.x - cur.x, dy1 = prev.y - cur.y;
+      const d1 = Math.hypot(dx1, dy1) + 1e-6;
+      if (d1 > SPRING_DIST) {
+        const pull = (d1 - SPRING_DIST) * 0.16;
+        fx[i] += (dx1 / d1) * pull;
+        fy[i] += (dy1 / d1) * pull;
+      }
+
+      // Spring to next
+      const dx2 = next.x - cur.x, dy2 = next.y - cur.y;
+      const d2 = Math.hypot(dx2, dy2) + 1e-6;
+      if (d2 > SPRING_DIST) {
+        const pull = (d2 - SPRING_DIST) * 0.16;
+        fx[i] += (dx2 / d2) * pull;
+        fy[i] += (dy2 / d2) * pull;
+      }
+
+      // Gentle Laplacian relaxation for silky botanical curvature
+      const mx = (prev.x + next.x) * 0.5;
+      const my = (prev.y + next.y) * 0.5;
+      fx[i] += (mx - cur.x) * 0.11;
+      fy[i] += (my - cur.y) * 0.11;
+
+      // Soft elliptical gallery containment (target ~600x420px organic coral silhouette)
+      const rdx = cur.x - CX;
+      const rdy = cur.y - CY;
+      const rDist = Math.hypot(rdx, rdy) + 1e-6;
+      const normEllip = Math.hypot(rdx / 320, rdy / 216);
+      if (normEllip < 0.85) {
+        // Subtle outward growth drift to encourage wide coral branching
+        const expand = (0.85 - normEllip) * 0.42;
+        fx[i] += (rdx / rDist) * expand;
+        fy[i] += (rdy / rDist) * expand;
+      } else if (normEllip > 1.0) {
+        const pushBack = (normEllip - 1.0) * 5.2;
+        fx[i] -= (rdx / rDist) * pushBack;
+        fy[i] -= (rdy / rDist) * pushBack;
+      }
+    }
+
+    // 3. Apply clamped displacement for stability
+    const MAX_STEP = 2.8;
+    for (let i = 0; i < n; i++) {
+      let vx = fx[i], vy = fy[i];
+      const mag = Math.hypot(vx, vy);
+      if (mag > MAX_STEP) {
+        vx = (vx / mag) * MAX_STEP;
+        vy = (vy / mag) * MAX_STEP;
+      }
+      nodes[i].x += vx;
+      nodes[i].y += vy;
+    }
+  }
+
+  function splitEdges(stepIdx) {
+    if (nodes.length >= MAX_NODES) return;
+    const n = nodes.length;
+    const edgeLens = new Float32Array(n);
+    const toSplit = new Uint8Array(n);
+    let splitCount = 0;
+
+    // 1. Mandatory split for any edge exceeding SPLIT_LEN (16px)
+    for (let i = 0; i < n; i++) {
+      const a = nodes[i];
+      const b = nodes[(i + 1) % n];
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      edgeLens[i] = len;
+      if (len > SPLIT_LEN && n + splitCount < MAX_NODES) {
+        toSplit[i] = 1;
+        splitCount++;
+      }
+    }
+
+    // 2. Active biological budding: also split top longest edges (> 9px) to sustain lush differential buckling
+    const targetNew = stepIdx < 80 ? 4 : 2;
+    if (splitCount < targetNew && n + splitCount < MAX_NODES) {
+      const candidates = [];
+      for (let i = 0; i < n; i++) {
+        if (!toSplit[i] && edgeLens[i] > 9.0) {
+          const a = nodes[i];
+          const b = nodes[(i + 1) % n];
+          const mx = (a.x + b.x) * 0.5 - CX;
+          const my = (a.y + b.y) * 0.5 - CY;
+          const score = edgeLens[i] + Math.hypot(mx, my) * 0.015 + rand() * 1.8;
+          candidates.push({ i, score });
+        }
+      }
+      candidates.sort((u, v) => v.score - u.score);
+      for (let k = 0; k < candidates.length && splitCount < targetNew && n + splitCount < MAX_NODES; k++) {
+        toSplit[candidates[k].i] = 1;
+        splitCount++;
+      }
+    }
+
+    if (splitCount === 0) return;
+
+    const nextNodes = [];
+    for (let i = 0; i < n; i++) {
+      const a = nodes[i];
+      const b = nodes[(i + 1) % n];
+      nextNodes.push(a);
+      if (toSplit[i]) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = edgeLens[i] + 1e-6;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const jitter = (rand() - 0.5) * 2.2;
+        nextNodes.push({
+          x: (a.x + b.x) * 0.5 + nx * jitter,
+          y: (a.y + b.y) * 0.5 + ny * jitter
+        });
+      }
+    }
+    nodes = nextNodes;
+  }
+
+  // Precompute all 140 differential growth snapshots at load time
+  const snapshots = new Array(TOTAL_FRAMES);
+  snapshots[0] = cloneSnapshot(nodes);
+  for (let f = 1; f < TOTAL_FRAMES; f++) {
+    splitEdges(f);
+    for (let s = 0; s < SUBSTEPS; s++) {
+      stepPhysics(f);
+    }
+    snapshots[f] = cloneSnapshot(nodes);
+  }
+
+  // Smooth closed Catmull-Rom spline path builder
+  function traceClosedSpline(pts, offsetX, offsetY) {
+    const n = pts.length / 2;
+    if (n < 3) return;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const p0x = pts[((i - 1 + n) % n) * 2] + offsetX;
+      const p0y = pts[((i - 1 + n) % n) * 2 + 1] + offsetY;
+      const p1x = pts[i * 2] + offsetX;
+      const p1y = pts[i * 2 + 1] + offsetY;
+      const p2x = pts[((i + 1) % n) * 2] + offsetX;
+      const p2y = pts[((i + 1) % n) * 2 + 1] + offsetY;
+      const p3x = pts[((i + 2) % n) * 2] + offsetX;
+      const p3y = pts[((i + 2) % n) * 2 + 1] + offsetY;
+
+      if (i === 0) ctx.moveTo(p1x, p1y);
+      const cp1x = p1x + (p2x - p0x) / 6;
+      const cp1y = p1y + (p2y - p0y) / 6;
+      const cp2x = p2x - (p3x - p1x) / 6;
+      const cp2y = p2y - (p3y - p1y) / 6;
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2x, p2y);
+    }
+    ctx.closePath();
+  }
+
+  function render(sec) {
+    const t = ((sec % DUR) + DUR) % DUR;
+    const frameFloat = (t / DUR) * (TOTAL_FRAMES - 1);
+    const frameIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(frameFloat)));
+    const curPts = snapshots[frameIdx];
+    const nodeCount = curPts.length / 2;
+
+    // 1. Warm ivory textured cotton paper backdrop + double-line border
+    ctx.drawImage(paperCanvas, 0, 0);
+
+    // Subtle botanical center crosshair guide
+    ctx.save();
+    ctx.strokeStyle = 'rgba(32, 30, 26, 0.06)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(CX - 340, CY + 0.5); ctx.lineTo(CX + 340, CY + 0.5);
+    ctx.moveTo(CX + 0.5, CY - 235); ctx.lineTo(CX + 0.5, CY + 235);
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Historical growth-ring ghost contours (t-6 and t-3 snapshots) showing organic expansion tension
+    if (frameIdx >= 6) {
+      ctx.save();
+      traceClosedSpline(snapshots[frameIdx - 6], 0, 0);
+      ctx.strokeStyle = 'rgba(64, 60, 54, 0.14)';
+      ctx.lineWidth = 1.0;
+      ctx.setLineDash([3, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+    if (frameIdx >= 3) {
+      ctx.save();
+      traceClosedSpline(snapshots[frameIdx - 3], 0, 0);
+      ctx.strokeStyle = 'rgba(48, 45, 40, 0.24)';
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Soft warm beige-ivory drop shadow & interior botanical wash
+    ctx.save();
+    traceClosedSpline(curPts, 5, 7);
+    ctx.fillStyle = 'rgba(148, 136, 118, 0.18)';
+    ctx.fill();
+
+    traceClosedSpline(curPts, 0, 0);
+    const fillGrad = ctx.createRadialGradient(CX - 30, CY - 30, 20, CX, CY, 340);
+    fillGrad.addColorStop(0, 'rgba(248, 245, 239, 0.92)');
+    fillGrad.addColorStop(1, 'rgba(234, 228, 217, 0.86)');
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+
+    // 4. Primary ink-black 2.0px organic contour
+    ctx.strokeStyle = '#191816';
+    ctx.lineWidth = 2.0;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. Minimal gallery monograph typography
+    ctx.save();
+    ctx.fillStyle = '#1C1B18';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+    ctx.fillText('差分生长有机边缘', 58, 70);
+    ctx.fillStyle = 'rgba(28, 27, 24, 0.56)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('DIFFERENTIAL LINE GROWTH  ·  REPULSION 34px  ·  SPLIT 16px', 58, 90);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(28, 27, 24, 0.58)';
+    ctx.fillText(`NODES: ${String(nodeCount).padStart(3, '0')} / ${MAX_NODES}   ·   STEP ${String(frameIdx).padStart(3, '0')}/139   ·   t = ${t.toFixed(2)}s`, W - 58, H - 50);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+  window.__ready = true;
+
+  if (!location.search.includes('export=1')) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DUR;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

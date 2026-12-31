@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "硬边光滑混凝土工业筒仓与钢架水塔几何仰拍",
+      "alt": "精确主义（W0037）原创示范作品：硬边光滑混凝土工业筒仓与钢架水塔几何仰拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "美国1920年代精确主义（Precisionism，查尔斯·希勒/德穆斯精神）油画：仰视一组巍峨耸立的圆柱形米白混凝土谷物筒仓与红褐色方正砖墙厂房，剔除一切灰尘、杂物与工人，表面光滑洁净如打磨陶瓷，阳光在几何柱面上切出刀锋般绝对锐利的冷青蓝与暖象牙色明暗交界线，天空呈现无云平滑钴蓝渐变。画幅 2:3 满出血无边框。\nAuthentic 1920s American Precisionist oil painting, vertical 2:3 full-bleed. Heroic low-angle view of towering cylindrical white concrete grain silos intersecting clean rectilinear rust-red factory blocks and diagonal black steel conveyor chutes. Every trace of dirt, wear, smoke, and people is purged into pristine razor-sharp hard-edge geometric planes with smooth ceramic-like tonal transitions. Stark crisp sunlight divides each cylinder into luminous warm ivory and cool slate-blue shadows against an immaculate cloudless cerulean sky. Quiet monumental industrial serenity. Strictly no text, no company logos, no rust grime, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-069/W0037",
+      "taskId": "F01-069",
+      "file": "example-gemini-315fb8ac.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "315fb8ac51b614a5b992c135e2069bcebf3d4588f02abe2a42716f8833d5d727",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "刀锋般锐利工业圆柱筒仓与砖红厂房几何块面，洁净无杂物无人，冷青蓝与暖象牙光影极其高级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以精确主义刀切般锐利平滑的几何块面绘制美式现代工业小车站：左侧为锈红与洁白块面构成的几何站房，中央耸立一座钢灰金属水塔，远景为锯齿屋顶厂房、烟囱、筒仓与铁桥；晴蓝天空被斜向几何光束利落分割，所有建筑表面如喷涂般平滑且不见笔触污痕；中左月台上站着一个轮廓几何简化的背影戴帽旅人，右手提旧箱，左侧简洁石长椅上坐着一只猫，背景为棱面分明的几何山峰，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "520d0bc3c7dd8e68e4a4282ae24f22225ad7772be1a9e2a94c0bd1f05f7f5b75",
-      "at": "2026-12-27T18:54:59"
+      "at": "2026-12-27T18:54:59",
+      "superseded": true,
+      "supersededBy": "F01-069",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

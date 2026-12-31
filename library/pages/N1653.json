@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1653",
+  "enName": "Deep / Limited / Flat Space",
+  "definition": "借鉴经典空间建构三分法（深空间、有限空间、扁平空间）：通过调节景片与镜头平行度及灭点强弱，精准设定全片视觉真实感与舞台感。",
+  "fitTasks": [
+    "视频分镜与画面构图",
+    "静物与建筑摄影取景",
+    "对照式视觉重心校验",
+    "长短标题排布与留白"
+  ],
+  "fitLimit": "不适合无视主体轮廓分离度与边距平衡的拼凑摆拍。",
+  "whyItWorks": "横版三联极简建筑空间对比板：左格 DEEP 强透视深长廊，中格 LIMITED 三片平行景片层叠，右格 FLAT 零纵深贴面",
+  "howToMake": [
+    "DEEP（深空间）用斜墙与强透视直线拉向远方消失点，塑造写实沉浸。",
+    "LIMITED（有限空间）用 2–3 层平行于镜头的平立面造出舞台皮影层次。",
+    "FLAT（扁平空间）把所有物体压在同一垂直色块平面上强化抽象秩序。"
+  ],
+  "commonPitfalls": [
+    "三格之间随意混换完全无关的配色与场景：读者无法聚焦透视差异。",
+    "在有限空间里硬插强斜向公路破坏平行层叠：立刻窜回深空间。"
+  ],
+  "coreTraits": [
+    {
+      "label": "视线路径",
+      "text": "DEEP（深空间）用斜墙与强透视直线拉向远方消失点，塑造写实沉浸。"
+    },
+    {
+      "label": "重心秩序",
+      "text": "LIMITED（有限空间）用 2–3 层平行于镜头的平立面造出舞台皮影层次。"
+    },
+    {
+      "label": "对照校验",
+      "text": "FLAT（扁平空间）把所有物体压在同一垂直色块平面上强化抽象秩序。"
+    }
+  ],
+  "generalPromptZh": "制作「有限空间层叠」出版级满出血构图示范：DEEP（深空间）用斜墙与强透视直线拉向远方消失点，塑造写实沉浸。 LIMITED（有限空间）用 2–3 层平行于镜头的平立面造出舞台皮影层次。 FLAT（扁平空间）把所有物体压在同一垂直色块平面上强化抽象秩序。，严禁外白框、塑料磨皮与伪字乱码。",
+  "generalPromptEn": "Full-bleed museum-grade composition reference plate for Deep / Limited / Flat Space (有限空间层叠): authentic optical lens geometry, natural film grain, precise visual balance, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "plate",
+      "media": "file:N1653/example-52cf4058.webp",
+      "title": "有限空间层叠 · 构图示范",
+      "shortTitle": "示范图版",
+      "topicTag": "空间",
+      "storyNote": "横版三联极简建筑空间对比板：左格 DEEP 强透视深长廊，中格 LIMITED 三片平行景片层叠，右格 FLAT 零纵深贴面",
+      "highlights": "三档纵深定出全片语感"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V03 · 有限空间层叠",
+      "title": "三档纵深定出全片语感",
+      "longTitle": "在 DEEP/LIMITED/FLAT 三联建筑空间对照板底端排布长中文定义",
+      "lead": "越写实的叙事越依赖深空间，越风格化的表达越擅长压缩平面。",
+      "stat": "2K+",
+      "statLabel": "实拍/图版原生分辨率",
+      "imageNote": "横版三联极简建筑空间对比板：左格 DEEP 强透视深长廊，中格 LIMITED 三片平行景片层叠，右格 FLAT 零纵深贴面",
+      "items": [
+        {
+          "label": "视线路径",
+          "value": "DEEP（深空间）用斜墙与强透视直线拉向远方消失点，塑造"
+        },
+        {
+          "label": "重心秩序",
+          "value": "LIMITED（有限空间）用 2–3 层平行于镜头的平立"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "三格之间随意混换完全无关的配色与场景：读者无法聚焦透视差"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "有限空间层叠正例",
+        "hint": "视觉支点与呼吸留白各安其位，长中文标题落位后仍不压迫核心主体。",
+        "order": [
+          {
+            "step": 1,
+            "label": "锚定主体视觉支点",
+            "x": 32.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "沿引导线扫过重心",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "落入留白阅读注释",
+            "x": 74.0,
+            "y": 78.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "失衡杂乱反例",
+        "hint": "轴线倾斜、主体挤边且满屏无关装饰，目光来回乱跳无从安放。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被边缘杂物抢夺视线",
+            "x": 82.0,
+            "y": 20.0
+          },
+          {
+            "step": 2,
+            "label": "迷失在歪斜无序背景",
+            "x": 46.0,
+            "y": 52.0
+          },
+          {
+            "step": 3,
+            "label": "艰难搜寻标题落款",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T01:22:32"
+}

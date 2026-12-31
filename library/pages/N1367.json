@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "N1367",
+  "enName": "FLIP Layout Animation & Seamless Reflow",
+  "definition": "采用 First-Last-Invert-Play 策略在状态切换前记录起止几何坐标，只用 GPU 加速 transform 位移与缩放补间，保证 60fps 丝滑重排。",
+  "fitTasks": [
+    "产品动效与界面规范",
+    "动态图形教学示范",
+    "交互状态原型评审",
+    "片头包装节奏参考"
+  ],
+  "fitLimit": "不适合强写实实拍光影镜头或高前庭敏感无降级场合。",
+  "whyItWorks": "纯白画册底 8 枚编号瑞士卡片在 4×2 网格、2×4 双栏与筛选 4 张聚焦三种布局间沿流畅曲线无缝飞行重排，零闪烁跳变。",
+  "howToMake": [
+    "明确展示 4×2 GRID / 2×4 COLUMN / FOCUS 4× 三态切换与当前激活态指示线。",
+    "同时驱动位置 translate 与宽高缩放，让卡片大小变化连续不撕裂文字。",
+    "筛选隐藏的卡片原地柔和缩隐，留下的核心卡片平滑扩展占据焦点空间。"
+  ],
+  "commonPitfalls": [
+    "直接改 display/grid-template 属性导致元素瞬移闪烁：用户彻底丢失空间方位记忆。",
+    "逐帧动画改写 top/left/width/height：触发频繁重排导致掉帧卡顿。"
+  ],
+  "by": "f07-p0-curator",
+  "at": "2026-12-30T21:31:48"
+}

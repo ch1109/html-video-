@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "墨比斯级法比漫画细腻针管清线沙漠风帆飞艇与古灯塔",
+      "alt": "法比漫画（W0232）原创示范作品：墨比斯级法比漫画细腻针管清线沙漠风帆飞艇与古灯塔。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "欧洲比利时/法国经典「法比漫画（Bande Dessinée / Ligne Claire-Moebius）」收藏级画册整页：极度匀细精准、干净无阴影脏污的均匀纯黑针管线稿，描绘宏大寂静的异域粉赭色沙漠峡谷上空，一艘优雅修长的白帆木骨风帆飞艇缓缓驶过孤立的古老石砌圆顶灯塔；施以**极其通透克制、淡如晨雾的淡薰衣草紫、沙赭、粉蓝与浅青水彩平涂**，宽广宏阔的欧洲艺术漫画气场，零文字。画幅 3:4 满出血。\nPrestige Franco-Belgian Bande Dessinée art-book plate (Moebius / François Schuiten elevated architectural sci-fi sensibility), vertical 3:4 full-bleed. Razor-clean uniform fine black ink contours outlining an immense serene alien desert canyon where an elegant slender wooden-ribbed wind-sail airship drifts peacefully past a weathered monolithic ancient stone lighthouse tower rising from pale dunes. Exquisite luminous flat pastel-mineral watercolor washes of soft dusty lavender, warm sand ochre, pale turquoise sky, and muted coral. Pure serene European graphic grandeur — strictly NO heavy American comic hatching, NO text, NO speech bubbles, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-171/W0232",
+      "taskId": "F01-171",
+      "file": "example-gemini-4d7fcff9.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "4d7fcff974a37ebbb088c96f97cb17d01ecc1482fe88cfe4aedc16755488ec2b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "匀细清线与淡紫沙赭通透水彩，宏阔静谧欧洲画册感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版大开本规整 2×2 四格法比彩色漫画页，柔和协调欧式彩印色板、扎实石砌欧式小车站建筑与优雅弹性墨线，全图零文字零气泡：四格跨格统一为穿驼色风衣、戴红贝雷帽、右手只提 1 只旧绿皮箱的圆润卡通旅人与一只黑猫；左上远景旅人走近石砌山脚小站，右上旅人在铁艺雨棚与无字圆钟下停步看长椅黑猫，左下人猫共望弯轨远山，右下冒烟欧式火车沿山谷驶入月台。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c991f0d3a17568ea8635153a18057d8a58245f4328dbe9d4e29f1a0aad1f8bf3",
-      "at": "2026-12-27T18:55:27"
+      "at": "2026-12-27T18:55:27",
+      "superseded": true,
+      "supersededBy": "F01-171",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

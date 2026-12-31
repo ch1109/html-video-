@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F14-P0-12 物体轮廓锁定追踪框 · Object Tracking Reticle</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #141618;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Helvetica Neue", -apple-system, sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function makeBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const sampleX = t => ((ax * t + bx) * t + cx) * t;
+    const sampleY = t => ((ay * t + by) * t + cy) * t;
+    const sampleDerivX = t => (3 * ax * t + 2 * bx) * t + cx;
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const err = sampleX(t) - x;
+        if (Math.abs(err) < 1e-5) break;
+        const d = sampleDerivX(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= err / d;
+      }
+      return sampleY(Math.max(0, Math.min(1, t)));
+    };
+  }
+  const easeAccel = makeBezier(0.32, 0.08, 0.45, 1.0);
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  // Deterministic asphalt grain texture
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gctx = grainCanvas.getContext('2d');
+  const gImg = gctx.createImageData(256, 256);
+  let seed = 7712349;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = Math.floor(rand() * 255);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v;
+    gImg.data[i + 3] = 15;
+  }
+  gctx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  // Cubic Bezier vehicle trajectory curving smoothly through the intersection
+  const P0 = { x: 110,  y: 448 };
+  const P1 = { x: 520,  y: 448 };
+  const P2 = { x: 696,  y: 420 };
+  const P3 = { x: 742,  y: 84  };
+
+  function evalCurve(u) {
+    const m = 1 - u;
+    const x = m*m*m*P0.x + 3*m*m*u*P1.x + 3*m*u*u*P2.x + u*u*u*P3.x;
+    const y = m*m*m*P0.y + 3*m*m*u*P1.y + 3*m*u*u*P2.y + u*u*u*P3.y;
+    const dx = 3*m*m*(P1.x - P0.x) + 6*m*u*(P2.x - P1.x) + 3*u*u*(P3.x - P2.x);
+    const dy = 3*m*m*(P1.y - P0.y) + 6*m*u*(P2.y - P1.y) + 3*u*u*(P3.y - P2.y);
+    return { x, y, angle: Math.atan2(dy, dx), speedNorm: Math.hypot(dx, dy) };
+  }
+
+  // Draw aerial urban intersection road network & minimalist architectural rooftops
+  function drawAerialCity(c) {
+    // Cool slate asphalt base
+    c.fillStyle = '#3C4147';
+    c.fillRect(0, 0, W, H);
+
+    // Sidewalk concrete blocks (4 city quadrants around intersection centered at 670, 380)
+    const blocks = [
+      { x: 0,   y: 0,   w: 520, h: 260 }, // Top-left
+      { x: 820, y: 0,   w: 460, h: 260 }, // Top-right
+      { x: 0,   y: 500, w: 520, h: 220 }, // Bottom-left
+      { x: 820, y: 500, w: 460, h: 220 }  // Bottom-right
+    ];
+
+    blocks.forEach(b => {
+      // Sidewalk curb
+      c.fillStyle = '#8F9499';
+      c.fillRect(b.x, b.y, b.w, b.h);
+      c.strokeStyle = '#6B7076';
+      c.lineWidth = 2;
+      c.strokeRect(b.x, b.y, b.w, b.h);
+    });
+
+    // Architectural rooftop volumes with crisp directional cast shadows
+    const roofs = [
+      { x: 40,  y: 26,  w: 420, h: 190, col: '#B8BDC2', inner: '#9EA4AA' },
+      { x: 874, y: 30,  w: 360, h: 184, col: '#ADB3B8', inner: '#949AA1' },
+      { x: 56,  y: 546, w: 410, h: 150, col: '#B2B7BC', inner: '#989EA4' },
+      { x: 872, y: 546, w: 366, h: 150, col: '#A8AEB4', inner: '#8E949B' }
+    ];
+    roofs.forEach(r => {
+      // Cast shadow toward bottom-right
+      c.fillStyle = 'rgba(20, 24, 28, 0.30)';
+      c.fillRect(r.x + 18, r.y + 18, r.w, r.h);
+      // Rooftop deck
+      c.fillStyle = r.col;
+      c.fillRect(r.x, r.y, r.w, r.h);
+      // Inner recessed roof mechanical court
+      c.fillStyle = r.inner;
+      c.fillRect(r.x + 28, r.y + 26, r.w - 56, r.h - 52);
+      c.strokeStyle = 'rgba(30, 34, 38, 0.25)';
+      c.lineWidth = 1;
+      c.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+    });
+
+    // Road lane markings: center double lines & dashed lane dividers
+    c.strokeStyle = 'rgba(232, 224, 198, 0.55)';
+    c.lineWidth = 2;
+    // Horizontal center divider (left & right of intersection)
+    c.beginPath();
+    c.moveTo(0, 378); c.lineTo(486, 378);
+    c.moveTo(0, 383); c.lineTo(486, 383);
+    c.moveTo(854, 378); c.lineTo(W, 378);
+    c.moveTo(854, 383); c.lineTo(W, 383);
+    // Vertical center divider (top & bottom)
+    c.moveTo(668, 0); c.lineTo(668, 226);
+    c.moveTo(673, 0); c.lineTo(673, 226);
+    c.moveTo(668, 534); c.lineTo(668, H);
+    c.moveTo(673, 534); c.lineTo(673, H);
+    c.stroke();
+
+    // Dashed lane lines
+    c.strokeStyle = 'rgba(240, 242, 245, 0.35)';
+    c.lineWidth = 1.5;
+    c.setLineDash([16, 16]);
+    c.beginPath();
+    c.moveTo(0, 320); c.lineTo(480, 320);
+    c.moveTo(0, 442); c.lineTo(480, 442);
+    c.moveTo(860, 320); c.lineTo(W, 320);
+    c.moveTo(860, 442); c.lineTo(W, 442);
+    c.moveTo(596, 0); c.lineTo(596, 220);
+    c.moveTo(744, 0); c.lineTo(744, 220);
+    c.moveTo(596, 540); c.lineTo(596, H);
+    c.moveTo(744, 540); c.lineTo(744, H);
+    c.stroke();
+    c.setLineDash([]);
+
+    // Zebra crosswalk stripes on 4 sides of intersection
+    c.fillStyle = 'rgba(240, 242, 245, 0.50)';
+    for (let y = 276; y <= 472; y += 22) {
+      c.fillRect(496, y, 24, 10);
+      c.fillRect(820, y, 24, 10);
+    }
+    for (let x = 536; x <= 792; x += 22) {
+      c.fillRect(x, 236, 10, 24);
+      c.fillRect(x, 500, 10, 24);
+    }
+
+    // Subtle projected path trail dotted curve
+    c.strokeStyle = 'rgba(214, 58, 38, 0.28)';
+    c.lineWidth = 1.4;
+    c.setLineDash([4, 6]);
+    c.beginPath();
+    c.moveTo(P0.x, P0.y);
+    c.bezierCurveTo(P1.x, P1.y, P2.x, P2.y, P3.x, P3.y);
+    c.stroke();
+    c.setLineDash([]);
+  }
+
+  // Draw abstract deep-navy test vehicle centered at (0,0), pointing +X
+  function drawVehicle(c) {
+    // Ground drop shadow
+    c.fillStyle = 'rgba(12, 16, 20, 0.42)';
+    c.beginPath();
+    c.roundRect(-36, -15, 76, 36, 9);
+    c.fill();
+
+    // Main deep-navy aerodynamic chassis
+    const bodyG = c.createLinearGradient(-38, -17, 38, 17);
+    bodyG.addColorStop(0, '#162A42');
+    bodyG.addColorStop(0.5, '#224268');
+    bodyG.addColorStop(1, '#122236');
+    c.fillStyle = bodyG;
+    c.beginPath();
+    c.roundRect(-38, -17, 76, 34, 9);
+    c.fill();
+
+    // Front & rear dark-tinted windshields
+    c.fillStyle = '#0D151F';
+    c.beginPath();
+    c.roundRect(-22, -13, 44, 26, 5);
+    c.fill();
+
+    // Roof panel with subtle specular sheen
+    c.fillStyle = '#2B4E78';
+    c.beginPath();
+    c.roundRect(-14, -10.5, 24, 21, 3);
+    c.fill();
+
+    // Subtle warm-white headlights & vermilion taillights
+    c.fillStyle = 'rgba(255, 248, 224, 0.90)';
+    c.fillRect(35, -13, 3, 6);
+    c.fillRect(35, 7, 3, 6);
+    c.fillStyle = 'rgba(220, 62, 42, 0.85)';
+    c.fillRect(-38, -12, 2.5, 5);
+    c.fillRect(-38, 7, 2.5, 5);
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    // 1. Aerial city road backdrop
+    drawAerialCity(ctx);
+
+    // 2. Vehicle position & tangent rotation along smooth Bezier curve
+    const u = easeAccel(clamp01(t / DURATION));
+    const pose = evalCurve(u);
+
+    // Draw vehicle + rotating four-corner L-bracket tracking reticle
+    ctx.save();
+    ctx.translate(pose.x, pose.y);
+    ctx.rotate(pose.angle);
+
+    drawVehicle(ctx);
+
+    // High-contrast 2px vermilion four-corner L-bracket reticle locked to vehicle
+    const bw = 54, bh = 32, arm = 14;
+    ctx.strokeStyle = '#D63A26';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    // Top-left
+    ctx.moveTo(-bw, -bh + arm); ctx.lineTo(-bw, -bh); ctx.lineTo(-bw + arm, -bh);
+    // Top-right
+    ctx.moveTo(bw - arm, -bh); ctx.lineTo(bw, -bh); ctx.lineTo(bw, -bh + arm);
+    // Bottom-right
+    ctx.moveTo(bw, bh - arm); ctx.lineTo(bw, bh); ctx.lineTo(bw - arm, bh);
+    // Bottom-left
+    ctx.moveTo(-bw + arm, bh); ctx.lineTo(-bw, bh); ctx.lineTo(-bw, bh - arm);
+    ctx.stroke();
+
+    // Subtle center target crosshair
+    ctx.strokeStyle = 'rgba(214, 58, 38, 0.65)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-6, 0); ctx.lineTo(6, 0);
+    ctx.moveTo(0, -6); ctx.lineTo(0, 6);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // 3. Angled hairline leader + Swiss Telemetry Floating Readout
+    const boxW = 216, boxH = 82;
+    // Keep telemetry card comfortably inside frame on upper-right of target
+    const elbowX = pose.x + 76;
+    const elbowY = pose.y - 68;
+    const boxX = Math.min(W - boxW - 44, elbowX + 24);
+    const boxY = Math.max(44, elbowY - 20);
+
+    ctx.save();
+    // Leader polyline
+    ctx.strokeStyle = '#D63A26';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(pose.x + 32, pose.y - 24);
+    ctx.lineTo(elbowX, elbowY);
+    ctx.lineTo(boxX, elbowY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#D63A26';
+    ctx.beginPath();
+    ctx.arc(pose.x + 32, pose.y - 24, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp high-contrast Swiss telemetry badge
+    ctx.fillStyle = 'rgba(20, 22, 26, 0.90)';
+    ctx.fillRect(boxX, boxY, boxW, boxH);
+    ctx.fillStyle = '#D63A26';
+    ctx.fillRect(boxX, boxY, 3, boxH);
+
+    // Real-time deterministic speed readout (peaks cleanly around 64.2 km/h mid-run)
+    const spd = 48.2 + 24.6 * Math.sin(clamp01(t / DURATION) * Math.PI * 0.72);
+    const conf = (0.98 + 0.01 * Math.abs(Math.cos(t * 2.4))).toFixed(2);
+
+    ctx.fillStyle = '#F4F1EA';
+    ctx.font = `600 16px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(`SPD ${spd.toFixed(1)} km/h`, boxX + 14, boxY + 12);
+
+    ctx.fillStyle = '#D63A26';
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.fillText(`LOCK · ${conf}`, boxX + 14, boxY + 38);
+
+    ctx.fillStyle = 'rgba(244, 241, 234, 0.62)';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(`XY ${String(Math.round(pose.x)).padStart(4, '0')}, ${String(Math.round(pose.y)).padStart(3, '0')}`, boxX + 14, boxY + 58);
+    ctx.restore();
+
+    // 4. Minimalist aerial camera HUD header & footer
+    ctx.save();
+    ctx.fillStyle = 'rgba(244, 241, 234, 0.72)';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('AERIAL CAM-02  //  OPTICAL OBJECT TRACKING', 44, 28);
+    ctx.textAlign = 'right';
+    ctx.fillText(`ALT 140M  //  TC 00:00:0${Math.floor(t)}:${String(Math.floor((t % 1) * 30)).padStart(2, '0')}`, W - 44, 28);
+    ctx.restore();
+
+    // Subtle asphalt/film grain pass
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  let startTs = null;
+  function loop(ts) {
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

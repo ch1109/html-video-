@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "米白厚棉纸上无字票角、干压尤加利、格纹和纸胶带与圆印环手账拼贴",
+      "alt": "手账拼贴（W0279）：正俯拍手工质感手账拼贴，自然组合空白齿孔车票、干压植物、格纹胶带与小幅海岸照，零假手写字。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "米色厚棉纸手账拼贴俯拍，无乱码复古票角、干压尤加利叶、半透明格纹和纸胶带、邮戳印痕与小幅胶片照，3:4 零假字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/S041",
+      "taskId": "W10-S041",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-2/images/S041.jpg",
+      "file": "example-gemini-0627d5dc.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "0.75",
+      "sha": "0627d5dce64f5771384deab5f29187799fb2ea87a34a6ce3a9bd9b5b9e8eb7de",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "留白呼吸温润克制，空白圆印环与胶带半透明质感极真，完全杜绝伪英文手写字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:44"
+    },
+    {
+      "role": "example",
       "subject": "暖米白点阵纸上的秋日咖啡拍立得与浅黄便签手账",
       "alt": "均匀分布浅褐小圆点的暖米白纸面上，左侧反倾贴大白边咖啡红叶照片配半透明条纹和纸胶带，右上反向微倾浅黄空白勾选便签，无文字。",
       "tool": "Gemini Image Generation",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "f4809f65d5d80b9f7a367e75c15a2d89531d8790ee1351848c202c4d387eb79f",
-      "at": "2026-12-27T19:03:36"
+      "at": "2026-12-27T19:03:36",
+      "superseded": true
     },
     {
       "role": "example",
@@ -31,7 +58,8 @@
       "width": 1344,
       "height": 756,
       "sha": "9dddc3463fcb26f296cfef84ec116d5429d7dc0c2e5cf0c228b9f33cf63764be",
-      "at": "2026-12-27T19:03:36"
+      "at": "2026-12-27T19:03:36",
+      "superseded": true
     }
   ]
 }

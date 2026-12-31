@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "传统熟宣高古游丝铁线白描水仙清供与太湖石",
+      "alt": "白描（W0076）原创示范作品：传统熟宣高古游丝铁线白描水仙清供与太湖石。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "中国传统纯正白描（Baimiao Ink Outline）熟宣立轴：温润微黄熟宣纸上，仅用纤细劲挺、起收有度、连绵如春蚕吐丝的纯墨线条精准勾勒一盆清雅盛放的凌波水仙与镂空玲珑太湖石，**绝对零晕染、零光影明暗、零设色、零印章文字**，仅凭线条的疏密穿插与提按顿挫展现骨法清韵。画幅 2:3 满出血无边框。\nAuthentic classical Chinese Baimiao pure ink-outline painting on smooth slightly aged ivory sized Xuan paper, vertical 2:3 full-bleed. Elegant minimalist still life of blooming narcissus flowers beside a sculptural porous Taihu scholar's rock drawn exclusively with crisp flowing calligraphic fine-ink contour lines (iron-wire and gossamer stroke discipline). Strictly ZERO shading, ZERO wash, ZERO watercolor, ZERO color, ZERO red seal stamps, ZERO calligraphy text, pure crisp black ink lines against luminous untouched paper. No outer scroll frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-093/W0076",
+      "taskId": "F01-093",
+      "file": "example-gemini-c970f0ee.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "c970f0ee9701fee7f6a0694a258b869148a1cd9f269810272964ce309c741474",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯墨线铁线游丝白描，零渲染零阴影零伪印章，清雅至极。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以中国传统毛笔白描技法在温润洁净的宣纸上勾勒山脚传统木构小车站：全图纯用黑墨线刻画，零设色、零大块水墨晕染阴影，保留大面积素净宣纸天空与地面留白；毛笔墨线提按顿挫、起收锋弹性分明，左侧苍松翠竹、弯轨、右侧瓦顶木柱候车亭、中景着素袍左手提旧箱的旅人、亭内长椅上端坐的猫与远处重峦叠嶂，全部依靠疏密穿插、刚柔相济的传统线描交代结构，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8502b9a6e5294bffd6e6e6db971b89dc771774ed4110a25597f85a7a96a94194",
-      "at": "2026-12-27T18:55:07"
+      "at": "2026-12-27T18:55:07",
+      "superseded": true,
+      "supersededBy": "F01-093",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

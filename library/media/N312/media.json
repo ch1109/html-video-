@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "晴空海岸公路红色复古踏板摩托与风力机硬边两档赛璐璐渲染",
+      "alt": "赛璐璐渲染（W0405）原创示范作品：晴空海岸公路红色复古踏板摩托与风力机硬边两档赛璐璐渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "教科书级「赛璐璐渲染（Cel Shading / Toon Shader）」三维场景（独立与 `S135` 彻底区分题材构图）：晴空碧蓝海岸悬崖公路边，一辆造型硬朗的复古红色踏板摩托车停靠在白护栏旁，远方山坡几座白色风力发电机缓慢伫立。三维形体**彻底放弃平滑渐变过渡阴影，光影被着色器精准硬切成亮面与冷蓝暗面两三档锐利平涂色块**，全物配均匀克制的深炭黑外轮廓线。画幅 16:9 满出血，零文字。\nTextbook stylized Cel-Shaded 3D render (hard-edged toon shader), 16:9 horizontal full-bleed. A crisp sunny coastal cliffside road where a boxy vintage red motor scooter parks beside white guardrails facing distant white wind turbines under drifting flat clouds. Strictly ZERO soft gradient shading — 3D lighting on metal, cliffs, and foliage snaps sharply into two crisp flat stepped value bands (bright lit tone and clean cool shadow tone), neatly bounded by uniform dark ink outlines, vibrant clean palette, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-273/W0405",
+      "taskId": "F01-273",
+      "file": "example-gemini-4fbb28fe.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "4fbb28fe74e29478c800d9b9bd1629d04289b3a63938eca20c772396ac9403b0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "光影硬切两档平涂色块配均匀轮廓线，零模糊渐变（与 S135 彻底区隔）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "规整三维透视精度的赛璐璐卡通渲染画面，所有木构屋檐、铁轨枕木、信号灯与人物均带均匀利落的深色外轮廓线；光照被硬切为两三档平坦纯色阴影色块（如站台地面的明暗斜影与山体色阶），无连续平滑灰阶渐变，左侧木长椅坐着橘白猫，中央旅人背双肩包提旧棕色皮箱望向远方翠绿层山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "550636047d71e72c8c5a534e5e7bf3717dd526f04049490738e142eef2a8ac4c",
-      "at": "2026-12-27T01:51:42"
+      "at": "2026-12-27T01:51:42",
+      "superseded": true,
+      "supersededBy": "F01-273",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

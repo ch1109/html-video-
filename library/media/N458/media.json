@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深夜空无一人均质冷绿荧光灯照亮无尽米黄瓷砖空商场长廊阈限空间",
+      "alt": "阈限空间（W0477）原创示范作品：深夜空无一人均质冷绿荧光灯照亮无尽米黄瓷砖空商场长廊阈限空间。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "教科书级「阈限空间（Liminal Space）」摄影：深夜打烊后**绝对空无一人**的 1990 年代风格老式室内商业廊道（或空旷室内泳池走廊），两侧是干净淡米黄哑光瓷砖与拉下的灰白卷帘门，头顶均匀单一排列的微偏青绿老式荧光灯管照亮无限向远处收敛的光滑反光地面。没有人物、没有怪物、没有故事动作，只有令人屏幕前屏息的停滞、似曾相识与巨大空旷寂静。画幅 16:9 满出血，零文字招牌。\nAuthentic deeply atmospheric Liminal Space architectural photograph, 16:9 horizontal full-bleed. Completely empty, eerily still late-night 1990s indoor shopping mall corridor stretching far away toward a softly lit turn — blank closed pastel shutters, muted beige tiled columns, and long symmetrical rows of slightly greenish-white overhead fluorescent ceiling lights reflecting flatly on waxed linoleum floors. Pure arrested silence and uncanny déjà vu, natural subtle dim-camera grain, strictly ZERO people, ZERO monsters, ZERO store signs or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-331/W0477",
+      "taskId": "F01-331",
+      "file": "example-gemini-afc62cf0.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "afc62cf08fa8269ffe4f97f60b8afcd96c4c161f31d5549607dc7a17dea46781",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "深夜空旷 90s 卷帘商场长廊与冷绿荧光灯，阈限空间典范。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以冷峻写实摄影风呈现凌晨空荡停滞的阈限空间小车站：严格中轴对称的旧铁架雨棚长廊与湿润灰地砖无限纵深延伸，顶部一排整齐重复的冷白日光灯管在清晨青灰微光中发出单一均匀的冷光，毫无超现实浮空元素；宽阔空荡的站台除最远端一个孤寂的提旧箱背影与前景右侧长椅上静坐的虎斑猫外空无一人，站廊两侧远方可见低沉朦胧的青灰山影。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1db7484402fe9bda184ab10e0e30c2e47e419c2ea1fba6d85eafc7e3093f7771",
-      "at": "2026-12-27T15:02:09"
+      "at": "2026-12-27T15:02:09",
+      "superseded": true,
+      "supersededBy": "F01-331",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "庞贝第二风格建筑错视壁画柱廊与庭院",
+      "alt": "古罗马艺术（横幅 3:2）独立原创示范作品：庞贝第二风格建筑错视壁画柱廊与庭院",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-031/W0003",
+      "taskId": "F01-031",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-031/images/01.jpg",
+      "prompt": "古罗马庞贝第二风格建筑错视湿壁画：庞贝朱砂红框开科林斯柱廊远望柏树喷泉，石灰裂纹与微褪色质感逼真，严禁文字涂鸦。",
+      "file": "example-gemini-15f7840f.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "15f7840f46e2b2430a4c10e66b1084403645599989437470b4337eaa8132d18b",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古罗马庞贝第二风格建筑错视湿壁画：庞贝朱砂红框开科林斯柱廊远望柏树喷泉，石灰裂纹与微褪色质感逼真，严禁文字涂鸦。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以古罗马庞贝红湿壁画与细碎石块马赛克风格描绘山脚拱廊小车站：中左立着一位披深褐斗篷与米色短袍的中年旅人，右手提旧皮箱，面部额纹、眼角皱纹与瘦削骨相写实；左侧红褐湿壁画墙面绘有立柱下的宴饮场景与喷泉柏树庭院；中景石雕长椅上坐着一只灰褐虎斑猫，地面铺满几何纹彩色马赛克，右侧多层科林斯柱圆拱与藻井穹顶通向远处阳光下的山谷与山峰，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c58fc1f8fd3523d40c243f92eb15fb56d7259e8429d8e4e804de4641f77fadf5",
-      "at": "2026-12-27T18:54:53"
+      "at": "2026-12-27T18:54:53",
+      "superseded": true,
+      "supersededBy": "example-gemini-15f7840f.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

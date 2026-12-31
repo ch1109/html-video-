@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "古典多立克石柱断片与半透明亚克力拱门并置",
+      "alt": "后现代主义设计（W0066）原创示范作品：古典多立克石柱断片与半透明亚克力拱门并置。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1980年代后现代主义设计（Postmodernism）概念建筑静物摄影：安静浅灰展厅台面上，一截精致雕刻的白色古典多立克凹槽石柱断片被戏剧性倒置，与一扇亮冰蓝半透明荧光边缘亚克力现代圆拱门、粉桃色阶梯几何底座产生强烈时空错置与材料碰撞，锐利建筑摄影侧光折射通透色彩投影。画幅 3:4 满出血无边框。\nConceptual architectural still-life photograph embodying 1980s Postmodernist design irony, vertical 3:4 full-bleed. Inside a crisp pale-gray minimalist gallery set, a fluted classical white marble Doric column capital fragment stands inverted next to a luminous translucent cyan acrylic arch and a dusty-peach stepped geometric pedestal. Witty collision of ancient historical signifiers with sleek modern synthetic plastics, sharp crisp studio side-lighting projecting tinted cyan translucent caustic shadows across the floor. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-084/W0066",
+      "taskId": "F01-084",
+      "file": "example-gemini-71658d3b.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "71658d3b6f91bbcf67737fec68b0faa4bc837284c8cedeba0183d5f1c67fbb2f",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古典白大理石断柱与冰蓝半透明亚克力拱门、粉桃阶梯并置，通透折射蓝光阴影，戏谑碰撞极具设计感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以后现代主义戏谑拼贴与孟菲斯跳跃配色设计山脚小车站：站房正面矗立四根卡通化粉红与玫红古典罗马柱，上方顶着一道中央刻意裂开错位的亮黄三角山墙，墙面混搭水磨石块、黑白条纹砖、彩色波纹塑料雨棚与盘绕柱身的蓝黄金属管；左下水磨石围栏旁设有一张青粉黄拼色波点斜纹几何长椅，上面卧着一只虎斑猫；中右月台立着一位穿风衣、右手提旧皮箱的旅人，背景为彩色阶梯金字塔状几何山体，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bebf56cd39f1e9e815ad3db4f9327cdf48e93f2fbcaf0c638569e3c0daf4869d",
-      "at": "2026-12-27T18:55:05"
+      "at": "2026-12-27T18:55:05",
+      "superseded": true,
+      "supersededBy": "F01-084",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

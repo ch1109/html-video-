@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "敦煌飞天衣带与莲花宝盖藻井岩彩局部",
+      "alt": "敦煌壁画（竖幅 3:4）独立原创示范作品：敦煌飞天衣带与莲花宝盖藻井岩彩局部",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-023/W0415",
+      "taskId": "F01-023",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/I01/F01-023/images/01.jpg",
+      "prompt": "盛唐敦煌莫高窟矿物岩彩壁画局部：莲花藻井下两位飞天飘带灵动，青金/石绿/朱砂氧化斑驳与麦草土壁裂纹真实，无动漫化倾向。",
+      "file": "example-gemini-4854a0f5.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "864:1152",
+      "sha": "4854a0f540a528837e08446fe7137e0bbce224db43ade892cd956909ed7271a0",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "盛唐敦煌莫高窟矿物岩彩壁画局部：莲花藻井下两位飞天飘带灵动，青金/石绿/朱砂氧化斑驳与麦草土壁裂纹真实，无动漫化倾向。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "斑驳开裂、局部剥落的土黄色古代泥壁墙面上，以土红、石青与石绿矿物色绘出群山、流云与木棚小车站：站台长椅上趴着一只猫，提旧箱子的人衣袂间飘起长而连续的土红飘带，铁轨向山谷蜿蜒。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6421a369b34364e3050d7896495f5fc7c96b3c7d7af1cb6337add21423e5f45f",
-      "at": "2026-12-24T22:54:40"
+      "at": "2026-12-24T22:54:40",
+      "superseded": true,
+      "supersededBy": "example-gemini-4854a0f5.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f26a7c0794cf147c60b8913b73869a7b0b109a3572b4e910ddb2a7e47cf77f72",
-      "at": "2026-12-24T22:54:40"
+      "at": "2026-12-24T22:54:40",
+      "superseded": true,
+      "supersededBy": "example-gemini-4854a0f5.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -47,7 +80,10 @@
       "width": 1344,
       "height": 756,
       "sha": "72489179e074a536f3f35e924daf9c09b95516cb7e8c38743a6366c64c3e1521",
-      "at": "2026-12-27T14:13:58"
+      "at": "2026-12-27T14:13:58",
+      "superseded": true,
+      "supersededBy": "example-gemini-4854a0f5.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

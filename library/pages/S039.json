@@ -42,28 +42,28 @@
   "cases": [
     {
       "id": "case-1",
-      "media": "file:S039/example-1d2cc537.webp",
-      "title": "山脚小车站的多层卡纸景深",
-      "shortTitle": "卡纸小车站",
-      "storyNote": "开阔横幅构图，至少七层单色哑光卡纸由浅橙黄天空与凹刻圆日逐层加深：远山、橘红山脊、砖红松林、深红站棚与站房、灰紫站台上的长椅坐猫与提箱人、紫灰铁轨与枕木，以及最前景深紫草叶。每层边缘硬朗并带柔和投影，四角无文字和水印。",
+      "media": "file:S039/example-gemini-9a6c89a2.webp",
+      "title": "深海珊瑚礁七层背光纸雕箱",
+      "shortTitle": "深海珊瑚礁",
+      "storyNote": "微距实拍七层手工雕切卡纸组成的深海珊瑚礁纸雕箱，由深靛蓝前景逐层过渡至冰白与暖白背光深处。每层哑光纸片硬边镂空，清晰露出纤维毛边与阶梯式层间阴影，满出血无外木框、无文字水印。",
       "segments": [],
       "traits": [
         {
           "dim": "color",
-          "label": "浅橙黄到深紫七阶递进",
-          "value": "从远山浅橙黄平滑过渡至砖红松林、灰紫站台与前景深紫草叶，无单层杂色。",
+          "label": "深靛至冰白七阶递进",
+          "value": "前景深靛蓝海藻与珊瑚逐层褪浅至中景海蓝与深处冰白背光层，单层内部保持纯色无杂渐变。",
           "scope": ""
         },
         {
           "dim": "material",
-          "label": "细微纸纤维与层间软影",
-          "value": "每层表面可见轻微卡纸颗粒，站棚、树梢和铁轨边缘都投出一致的柔和阴影。",
+          "label": "真实纸纤维与背光透晕",
+          "value": "微距清晰可见手工刀刻毛边与卡纸纤维，暖白背光自后向前穿过镂空孔洞形成自然光晕。",
           "scope": ""
         },
         {
           "dim": "layout",
-          "label": "对角铁轨拉开纵深",
-          "value": "前景铁轨由左下斜向延伸至右方，把提箱人、站棚和远山串联成清晰前中后景。",
+          "label": "隧道式镂空拉开纵深",
+          "value": "七层对称与有机珊瑚剪影由外向内层层收拢，把视线引导至中心透亮的深海光井。",
           "scope": ""
         }
       ]
@@ -122,7 +122,7 @@
   "nearStyles": [
     {
       "id": "near-s044",
-      "media": "file:S044/example-6703cd47.webp",
+      "media": "file:S044/example-gemini-dd5431ac.webp",
       "title": "折纸",
       "shortTitle": "折纸",
       "diffSummary": "折纸强调同一张方纸沿折线翻折成三维造型（如纸鹤）；剪纸层叠是多张平面剪影前后叠成舞台，靠层间阴影与视差出纵深。",
@@ -132,7 +132,7 @@
     },
     {
       "id": "near-s043",
-      "media": "file:S043/example-aaea1568.webp",
+      "media": "file:S043/example-gemini-66fa123b.webp",
       "title": "毛毡布艺",
       "shortTitle": "毛毡布艺",
       "diffSummary": "毛毡布艺有毛茸边缘和白色缝线；剪纸层叠是硬朗平滑的卡纸切边和干净的层间投影。",
@@ -142,7 +142,7 @@
     },
     {
       "id": "near-s053",
-      "media": "file:S053/example-89a03fb1.webp",
+      "media": "file:S053/example-gemini-bd6e871e.webp",
       "title": "浮世绘",
       "shortTitle": "浮世绘",
       "diffSummary": "浮世绘靠黑线轮廓和大块装饰色浪花推进平面韵律；剪纸层叠没有描边黑线，靠单层纯色落差和柔和阴影区分前后。",

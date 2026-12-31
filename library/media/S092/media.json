@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "午夜蓝柔珊瑚薰衣草薄荷青丝绸极光网状流体渐变",
+      "alt": "F05 多点网状流体渐变（W0849）原创示范作品：午夜蓝柔珊瑚薰衣草薄荷青丝绸极光网状流体渐变。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代数字视觉顶级美学「多点网状流体渐变（Fluid Mesh Gradient）」：满幅无任何硬边几何图形或线条，**由深午夜靛蓝、柔暖珊瑚橘、雾霭薰衣草紫与清透薄荷青四组主色锚点如丝绸极光般顺滑有机地交织融合扭曲流动**；表面刻意覆盖极其细腻几乎不可察觉的微胶片细粒防数字断层（Zero Banding），高级感与氛围张力极佳。画幅 16:9 满出血无边框。\nUltra-refined contemporary digital abstract Fluid Mesh Gradient artwork, horizontal 16:9 full-bleed. Seamless organic silk-like aurora contours flowing softly across the frame where deep midnight indigo, luminous soft coral-peach, misty lavender violet, and translucent mint-cyan color anchors blend effortlessly into velvety chromatic transitions. Subtle imperceptible micro-fine film dithering grain prevents any digital color banding. Serene atmospheric depth ideal for high-end creative visual systems. Strictly ZERO harsh shapes, ZERO icons, ZERO text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F05-007/W0849",
+      "taskId": "F05-007",
+      "file": "example-gemini-10b9aa84.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "10b9aa84537024d26dcc951d2546e144f2925d95715e1c229038d211aa67823b",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "多锚点顺滑丝绸流动渐变，零色带断层零多余元素。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "日出的海雾",
       "alt": "纯抽象无具象物体的柔和流体渐变画面：珊瑚橙从左下方漫开，右上方是清透雾蓝，中段以温润淡桃色平滑衔接，色团之间完全没有清晰边界，整张覆盖细腻均匀的胶片微颗粒，色彩干净通透不发灰。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

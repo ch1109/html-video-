@@ -1,0 +1,56 @@
+{
+  "id": "N1435",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/基准 · 木质餐桌斜列静物：常规平行焦面浅景深态 vs 沙姆定律对角倾斜焦面斜带全清态对照",
+      "alt": "严格锁死咖啡杯、黄铜烛台、摊开旧书与右上白瓷花瓶位置：前态按前后距离平行虚化，后态沿左下至右上斜线同时锋利合焦，左上窗帘与右下空桌柔和融化。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Selective Tilt Focus Plane (Scheimpflug Principle) (选择性倾斜焦平面): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1913/N1435/before",
+      "file": "before-07203ab4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 96,
+      "sha": "07203ab42c5dc74b15d5e8f1a03017c31b7da3903d44beec7660aa498aad5091",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "after",
+      "subject": "后态/终稿 · 木质餐桌斜列静物：常规平行焦面浅景深态 vs 沙姆定律对角倾斜焦面斜带全清态对照",
+      "alt": "严格锁死咖啡杯、黄铜烛台、摊开旧书与右上白瓷花瓶位置：前态按前后距离平行虚化，后态沿左下至右上斜线同时锋利合焦，左上窗帘与右下空桌柔和融化。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Selective Tilt Focus Plane (Scheimpflug Principle) (选择性倾斜焦平面): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1913/N1435/after",
+      "file": "after-d9df5790.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 96,
+      "sha": "d9df579056ce832e011cff3c358d941d2f914140c2cd9e0b9d0507c4c2ddb5ed",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "example",
+      "subject": "成片示范 · 选择性倾斜焦平面",
+      "alt": "严格锁死咖啡杯、黄铜烛台、摊开旧书与右上白瓷花瓶位置：前态按前后距离平行虚化，后态沿左下至右上斜线同时锋利合焦，左上窗帘与右下空桌柔和融化。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Selective Tilt Focus Plane (Scheimpflug Principle) (选择性倾斜焦平面): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1913/N1435/example",
+      "file": "after-d9df5790.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 96,
+      "sha": "d9df579056ce832e011cff3c358d941d2f914140c2cd9e0b9d0507c4c2ddb5ed",
+      "at": "2026-12-30T22:47:46"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高审美韩式叙事彩漫都市傍晚天台薄雾风衣远望剪影",
+      "alt": "韩式条漫（W0244）原创示范作品：高审美韩式叙事彩漫都市傍晚天台薄雾风衣远望剪影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级高审美韩式现代情感叙事条漫（Prestige Korean Webtoon Key Visual）单幅竖构图：修长匀称克制的人物比例、极其清爽干净的微细黑线配层次分明的电影级傍晚冷蓝暮霭与远景柔和微暖窗光，一位穿深卡其长风衣独自倚靠高楼天台玻璃栏杆静静远眺黄昏都市灯海的优雅侧背影；**克制高级、清爽通透，彻底杜绝油腻反光和网红 AI 磨皮**，零气泡零韩文。画幅 2:3 满出血。\nElevated prestige contemporary Korean Webtoon editorial key illustration, vertical 2:3 full-bleed. Quiet poetic dusk rooftop overlooking an expansive misty twilight city skyline speckled with restrained distant warm window dots. Slender realistically proportioned young adult seen in peaceful three-quarter back view leaning slightly against a rooftop steel rail in a crisp long tailored beige trench coat stirred gently by evening breeze. Clean delicate thin ink contours, refined atmospheric cel-and-soft-light layering, cool steel-blue dusk balanced with whisper-soft horizon apricot. Strictly NO glossy greasy AI skin, NO speech bubbles, NO Hangul or English text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-178/W0244",
+      "taskId": "F01-178",
+      "file": "example-gemini-f2420fba.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "f2420fba532a7a33a8eb8e3b15366f0deeb582ece00c80a08641c0d0b8b409a6",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "修长克制比例与清爽暮霭光感，杜绝油腻磨皮零气泡韩文。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版三栏竖向条漫分镜排版，画格之间留有宽大纯白垂直间隙，全图零文字零气泡：三格均采用细匀数字勾线、平滑赛璐璐渐变、柔亮暖阳光晕与飘落樱花瓣装饰，人物始终为修长低马尾黑发、穿驼色风衣与深灰长裤、左、中格右手提 1 只棕色旧皮箱（右格侧身朝左换为左手提箱）：左格背影走向樱花木棚车站与长椅熟睡三花猫，中格走近长椅轻抚椅背微笑望向仰头三花猫，右格与长椅三花猫同望向夕阳远山与弧形铁轨。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c20a6c9ded047b856b8c5aa17eaa228b87f29ab994aa0251c9efe35ddf467dac",
-      "at": "2026-12-27T18:55:24"
+      "at": "2026-12-27T18:55:24",
+      "superseded": true,
+      "supersededBy": "F01-178",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

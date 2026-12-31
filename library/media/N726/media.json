@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深黑银灰底液态镀铬尖刺流线蝴蝶结锐利电子网格荧光青绿点缀 Cyber Y2K",
+      "alt": "Cyber Y2K（W0488）原创示范作品：深黑银灰底液态镀铬尖刺流线蝴蝶结锐利电子网格荧光青绿点缀 Cyber Y2K。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "冷峻暗调先锋时尚「Cyber Y2K」三维视觉（精准区隔于明亮冰蓝乐观 Y2K）：深邃哑光曜石黑与冷银灰背景中，一座极具锐利工业攻击性的**镜面液态镀铬流线部落金属蝴蝶翅环（Tribal Liquid Chrome）**悬停在细锐的荧光酸青绿透视电子网格与细微金属微粒之上，冷酷锋利如 2000 年代东京地下电子唱片封套。画幅 3:4 满出血，零文字。\nSleek cold avant-garde Cyber Y2K 3D graphic render (clearly darker and sharper than pastel Y2K), 3:4 vertical full-bleed. Against a deep matte obsidian-black and cool gunmetal void, a razor-sharp sculpted liquid-chrome tribal metallic cybernetic wing emblem hovers above crisp glowing acid-cyan perspective electronic wireframe rings and sparse sparkling silver shards. High-contrast mirror reflections, futuristic late-1999 Tokyo club aesthetic, strictly ZERO text or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-340/W0488",
+      "taskId": "F01-340",
+      "file": "example-gemini-cdf983a0.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "cdf983a0a51149a6d7345c14cef49f239561f2b24e5df5bb0a36cda582facd85",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "冷黑背景液态镀铬部落翅环与酸青绿线框环，锐利纯正 Cyber Y2K。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "深黑与石墨银灰暗调主导的 Cyber Y2K 山脚小车站：流线金属弧顶站棚、立柱与栏杆缠绕锐利液态镀铬金属尖刺藤蔓，墙面、地面与铁轨亮起冷峻荧光绿和冰蓝电路纹及矩阵线框网格，远山也由青绿数字线框勾勒；穿黑色连帽机能风衣、戴银框窄墨镜的旅人面朝右站立、右手提拉丝金属箱，左侧镀铬长椅上趴着一只灰猫，全图冷硬暗调且无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3b7c1acb74c297a70ed7074b73b29f72c2311864d649a2fe0dd791469be02e9d",
-      "at": "2026-12-27T18:56:12"
+      "at": "2026-12-27T18:56:12",
+      "superseded": true,
+      "supersededBy": "F01-340",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

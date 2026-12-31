@@ -3,6 +3,59 @@
   "items": [
     {
       "role": "example",
+      "subject": "纯黑白高反差狂放手工辐射速度线配一抹猩红飘带少年短跑冲刺热血漫画",
+      "alt": "热血漫画（W0235）原创示范作品：纯黑白高反差狂放手工辐射速度线配一抹猩红飘带少年短跑冲刺热血漫画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "100% 贴合 `S095 热血漫画` 标题与动态规格（**彻底重绘替换此前偏静止黑白雨夜黑色侦探的版本！**）：纯白漫画原稿纸底，狂放尖锐、疏密剧烈变化的手工蘸水笔墨线与密集冲向画面中央的**黑白楔形辐射速度线**，配粗糙干笔网点与飞扬尘土。画面中央一位神情燃烧极度专注的少年短跑运动员低伏前倾如离弦之箭般极速爆发冲刺，整幅画 **99% 严格纯黑白高反差，唯独额前迎风猎猎狂甩的那一条细长头带/飘带为极具冲击力的高纯度猩红色**！**严禁出现任何拟声词汉字、日文假名或对话框乱码**。画幅 16:9 满出血。\nExplosive kinetic shonen action manga illustration (热血漫画), 16:9 horizontal full-bleed (strictly NO noir detective alleys!). Pure crisp white manga manuscript paper electrified by aggressive hand-drawn black dip-pen wedge speed lines radiating violently inward, raw ink splatter, and crisp screentone grit. Subject: a determined young sprinter bursting forward off the starting track in an intense dynamic leaning dash throwing up streaks of dust — 99% stark high-contrast black-and-white ink with ONLY ONE blazing crimson-red headband trailing fiercely backward in the wind as the sole color accent, overwhelming athletic momentum, strictly ZERO text, ZERO Japanese/Chinese sound effects, ZERO speech bubbles.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-284/W0235",
+      "taskId": "F01-284",
+      "file": "example-gemini-85e8fc94.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "85e8fc9435a6805ddac41c4acf74f52d52b0b358d37a2106ddb483ec44681660",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "精准修复第八轮语义微瑕：狂放黑白辐射速度线与唯一猩红飘带冲线爆发，100% 契合热血漫画标题与规格。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
+      "subject": "宽银幕黑白木刻感黑色漫画暴雨窄巷车灯与一抹猩红领带",
+      "alt": "黑色漫画（W0235）原创示范作品：宽银幕黑白木刻感黑色漫画暴雨窄巷车灯与一抹猩红领带。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "电影宽银幕「黑色漫画（Noir Comic Widescreen Panel）」：粗犷锐利的黑白高反差硬墨飞白与大面积死黑阴影主导全画，**唯独保留极其克制点睛的一抹纯正猩红（Spot Crimson）**——暴雨如注的午夜窄巷里，一台老式黑色美式轿车雪白刺眼的双束头灯划破浓黑暗影，映亮巷中一名背立行者微扬的鲜红丝绸领带与飞溅水花；彻底告别小车站，零文字。画幅 16:9 满出血。\nWidescreen cinematic Noir Comic panel illustration, horizontal 16:9 full-bleed. Fierce brutal high-contrast monochrome black-and-white brush-ink shadows and razor-white negative highlights punctuated ONLY by one tiny razor-sharp accent of vivid crimson red: inside a pitch-black rain-drenched narrow brick alley, blazing white twin headlights of a parked vintage 1940s sedan cut sharply through pouring ink-slash rain illuminating a solitary silhouetted man's whipping scarlet silk tie. Raw expressive ink splatter grain, strictly NO train or station, NO text, NO speech bubbles, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-174/W0235",
+      "taskId": "F01-174",
+      "file": "example-gemini-054069fc.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "054069fc1b68e979c36aac1c3255eadcadd2614129d0361334c060075cd85f64",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "硬核黑白飞白墨色仅点缀猩红领带，电影宽银幕张力满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41",
+      "superseded": true,
+      "supersededBy": "F01-284",
+      "supersededAt": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "满版黑白漫画风格，以锐利墨线和网点表现山脚木质小车站、铁轨、远山与长椅上的猫，四周向中央辐射出密集的黑色速度线聚焦到站台人物身上。全图除旅人颈间迎风飘起的红色围巾外，其余均为黑白灰与纸白留白。",
       "tool": "Gemini 生图",
@@ -15,7 +68,10 @@
       "width": 1344,
       "height": 756,
       "sha": "308db9e5f09da024c2ec8ecd9c0ca1a5e995586346f557b3f3b54f9ad2c9f9ae",
-      "at": "2026-12-24T22:54:51"
+      "at": "2026-12-24T22:54:51",
+      "superseded": true,
+      "supersededBy": "F01-174",
+      "supersededAt": "2026-12-29T11:32:41"
     },
     {
       "role": "example",

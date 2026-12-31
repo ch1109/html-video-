@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "自然侧光下青灰窑变冰裂开片流釉坚挺拉坯旋纹手工粗瓷茶碗陶瓷实拍",
+      "alt": "陶瓷（W0553）原创示范作品：自然侧光下青灰窑变冰裂开片流釉坚挺拉坯旋纹手工粗瓷茶碗陶瓷实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "日本民艺/宋瓷神韵实物摄影「陶瓷（Ceramic Art）」：深灰粗糙麻石台面上，一只历经 1300℃ 高温柴烧出窑的厚重坚挺手工茶碗，底部裸露粗粝铁褐色火石红胎土与明显**水平拉坯手指旋纹**，上半部覆以温润厚重、自然垂流结珠的**青灰窑变天青釉与极其细密优雅的天然冰裂开片纹**，柔和窗光折射晶莹温润的陶瓷釉泽。画幅 3:4 满出血，零文字落款。\nMuseum-grade macro studio photograph of authentic kiln-fired handmade Ceramic Art stoneware chawan bowl, 3:4 vertical full-bleed. Resting on weathered dark slate rock under soft overcast side window light: sturdy wheel-thrown vessel displaying subtle crisp horizontal throwing rings and raw unglazed iron-speckled clay foot transitioning into lush thick poured celadon-ash glaze pooling with natural crystalline drips and delicate hairline crackle (ice-crackle crazing). Luminous tranquil ceramic depth, strictly NO text or maker stamps.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-364/W0553",
+      "taskId": "F01-364",
+      "file": "example-gemini-9c9569b9.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "9c9569b902e19579d9208afb967e649588e418931fdf4d2c7d6c321af710f8e6",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗陶胎体露足与青釉冰裂纹厚釉垂滴，自然光陶器质感真实至极。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以高温窑烧光亮釉面陶瓷微缩雕塑呈现山脚小车站：胎体坚实不透光，底板切面与山脚露胎处清晰可见粗糙烧结陶土颗粒；屋顶瓦片、群山与月台覆满窑变青绿、赭褐与乳白玻璃质亮釉，斜光下反射出锐利硬高光，檐口与山坡挂有饱满流釉垂滴及细密冰裂开片纹，站房右侧小丘呈现清晰的拉坯同心圆旋纹；中右釉面陶人右手提棕箱立于月台，旁侧陶瓷长椅上卧着一只亮釉猫。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e7ecd6d97ddd3381e3d9375395fe7da7db14277d672731a55675fcab1cbce9cd",
-      "at": "2026-12-27T15:02:11"
+      "at": "2026-12-27T15:02:11",
+      "superseded": true,
+      "supersededBy": "F01-364",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

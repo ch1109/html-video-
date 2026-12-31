@@ -1,0 +1,61 @@
+{
+  "id": "N1489",
+  "items": [
+    {
+      "role": "video",
+      "subject": "直播弹幕精选上屏卡",
+      "alt": "暗暖演播室背景左下角弹性滑入高对比精选提问卡，支持几何头像徽标与两条评论平滑轮换",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Highlighted Live Comment Card (直播弹幕精选上屏卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2050/N1489/video",
+      "file": "video-05ceb5b9.mp4",
+      "poster": "video-05ceb5b9.jpg",
+      "code": "video-05ceb5b9.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "05ceb5b97ba327f6c17d708cd884b624fdd689ca66463276469c7e267412d794",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 直播弹幕精选上屏卡",
+      "alt": "暗暖演播室背景左下角弹性滑入高对比精选提问卡，支持几何头像徽标与两条评论平滑轮换",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Highlighted Live Comment Card (直播弹幕精选上屏卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2050/N1489/kf1",
+      "file": "kf1-05ceb5b9.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "20cc22d0612db79b83c06cdbb7ac8cf1f1d13562b8314645834a1c90b3a6b437",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 直播弹幕精选上屏卡",
+      "alt": "暗暖演播室背景左下角弹性滑入高对比精选提问卡，支持几何头像徽标与两条评论平滑轮换",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Highlighted Live Comment Card (直播弹幕精选上屏卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2050/N1489/kf2",
+      "file": "kf2-05ceb5b9.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "31f5a20df34060131b48894e99f4e98921bef7ad4d8f744cb239e4a99801852a",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

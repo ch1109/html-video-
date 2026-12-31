@@ -1,0 +1,63 @@
+{
+  "id": "N1402",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 暖黄音乐厅大提琴手按弦拉奏 → 清冷清晨高山冷杉公路旅行车远去（48kHz 琴声余韵延续托底）",
+      "alt": "1.84s 画面已早早切至清冷寂静的高山盘山公路与远行车辆，但温暖低沉的大提琴长音与泛音却一路延展至 3.8s 方才缓缓消散。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for L-Cut (Audio Post-Lap Transition) (声音延续出画的声画错位转场): 暖黄音乐厅大提琴手按弦拉奏 → 清冷清晨高山冷杉公路旅行车远去（48kHz 琴声余韵延续托底）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1837/N1402/video",
+      "file": "video-8b027837.mp4",
+      "poster": "video-8b027837.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "8b027837862fa48fcb203799ed071152b333ba0edc239de75323d104caa0089d",
+      "at": "2026-12-30T22:03:21",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 声音延续出画的声画错位转场",
+      "alt": "声音延续出画的声画错位转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for L-Cut (Audio Post-Lap Transition) (声音延续出画的声画错位转场): 暖黄音乐厅大提琴手按弦拉奏 → 清冷清晨高山冷杉公路旅行车远去（48kHz 琴声余韵延续托底）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1837/N1402/a",
+      "file": "a-645ee70f.mp4",
+      "poster": "a-645ee70f.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "645ee70f417db15f9080efbe4e10fe05a401f7366ec0dd845222830caaf09b41",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 声音延续出画的声画错位转场",
+      "alt": "声音延续出画的声画错位转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for L-Cut (Audio Post-Lap Transition) (声音延续出画的声画错位转场): 暖黄音乐厅大提琴手按弦拉奏 → 清冷清晨高山冷杉公路旅行车远去（48kHz 琴声余韵延续托底）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1837/N1402/b",
+      "file": "b-5e66c5f4.mp4",
+      "poster": "b-5e66c5f4.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "5e66c5f40a0daf8cdf3bb68bf684ab8ac8d2c5e3ba6caa3be96b8fe29fe2305a",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

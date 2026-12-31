@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1980s碳粉复印机玻璃板直扫干蕨叶玻璃瓶钥匙高反差艺术",
+      "alt": "复印机影像（W0265）原创示范作品：1980s碳粉复印机玻璃板直扫干蕨叶玻璃瓶钥匙高反差艺术。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1980年代先锋独立杂志「复印机影像（Xerox / Photocopy Art）」实验扫描：直接将真实干枯蕨类植物叶、一只小玻璃药瓶与两把复古旧金属钥匙平压在老式碳粉复印机玻璃上直接扫描而成——**呈现标志性的极致高反差死黑白对比、边缘景深迅速沉入浓黑、极其粗粝的散落碳粉噪点粒、水平扫描细微拖影与真实物理压平畸变感**，零文字。画幅 3:4 满出血。\nAuthentic raw 1980s analog Xerox photocopy machine glass-bed scan art (Copy Art), vertical 3:4 full-bleed. Pressed directly flat onto the bright scanner glass: delicate dried fern fronds, a small vintage glass apothecary bottle, and two antique iron skeleton keys rendered in brutal gritty high-contrast monochrome black-and-white toner. Unmistakable analog photocopy signatures: crisp white objects fading abruptly into crushed velvety-black depth just millimeters off the glass, fine scattered toner dust speckles, subtle faint vertical scanner streak lines, and raw unpolished punk-zine texture. Strictly NO text, NO watermark, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-191/W0265",
+      "taskId": "F01-191",
+      "file": "example-gemini-2d1346ee.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "2d1346ee77b837eb72045876396dbfc1a2cd338f150e1d1d48d4f804724d4b96",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "死黑白对比、扫描条纹与散落碳粉粒，模拟失真极真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "极端高反差黑白静电碳粉复印影像。天空坍缩为布满灰雾脏点与纵向扫描细划痕的惨白底面，群山与树林压成粗硬死黑块面；右侧为旧木质候车棚，左侧站台木长椅上端坐着一只虎斑猫，背身穿大衣的旅人右手提旧箱子站在铁轨旁，双股铁轨斜向延伸至远方山谷。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "53e4724c6c1eab1de526dcc434803f806188dac414a9b5753ea4359f4beb99f5",
-      "at": "2026-12-27T18:55:35"
+      "at": "2026-12-27T18:55:35",
+      "superseded": true,
+      "supersededBy": "F01-191",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

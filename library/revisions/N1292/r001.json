@@ -1,0 +1,68 @@
+{
+  "id": "N1292",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:19:57",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F02-P0-B2 示范资产入库（W1509 设计系统与令牌规范）",
+  "patch": {
+    "name": "设计系统与令牌规范",
+    "summary": "把颜色、字阶、间距、圆角与交互状态抽离为分层语义化变量（Tokens），充当设计与代码之间的单一事实源。",
+    "lib": "V02",
+    "sub": "数字设计",
+    "also": [],
+    "origin": "本机 Gemini App 原创示范",
+    "sourceKey": "GEMINI-F02-P0-B2/W1509/N1292",
+    "prompt": "Engineering-grade Design System & Token Architecture specification sheet, 16:9 full-bleed flat orthographic layout on #FAFAFB with 1px #E5E7EB dividers: 4 quadrants displaying Color Scale & Semantic tokens, Type & Spacing Scale, 4-state Component Matrix, and Corner Radius & Light/Dark tiles.",
+    "spec": {
+      "oneLine": "把颜色、字阶、间距、圆角与交互状态抽离为分层语义化变量（Tokens），充当设计与代码之间的单一事实源。",
+      "plain": "把颜色、字阶、间距、圆角与交互状态抽离为分层语义化变量（Tokens），充当设计与代码之间的单一事实源。 直接写死散落的十六进制色号和像素值会导致团队越改越乱；引入“原语 → 语义 → 组件”三层映射后，一键换肤或改暗房模式严丝合缝。",
+      "core": [
+        "严格分离原语色阶（Neutral 50–900）与语义令牌（如 --bg-surface、--accent-brand），禁止组件直接硬编码裸色值。",
+        "成体系列出字阶阶梯、4/8/16/24/32px 间距标尺以及圆角梯度，消除凭肉眼微调的任意像素。",
+        "每个交互组件必须一次画全 Default / Hover / Focus / Disabled 四种真实状态，确保键盘聚焦环与禁用对比度可核验。"
+      ],
+      "mistakes": [
+        "只画一张漂亮的静默按钮集合，漏掉聚焦环与禁用态：开发上线后键盘操作无反馈。改法：补全四态对照矩阵。",
+        "把语义名起成具体颜色名（如 --blue-button）：换主题时词不达意。改法：一律按用途命名（如 --accent-primary）。"
+      ],
+      "aliases": [
+        "Design System & Token Architecture"
+      ],
+      "fit": {
+        "types": "中大型软件工程规范、多品牌换肤主题架构、AI 生成前端约束、团队协作交付手册"
+      },
+      "unfit": [
+        "一次性单张活动海报无需构建完整三层令牌工程，精简主辅色比例即可。"
+      ],
+      "en": {
+        "name": "Design System & Token Architecture"
+      },
+      "detail": {
+        "grid": "变量链路：Primitives → Semantic → UI。",
+        "contrast": "状态矩阵：默认 / 悬停 / 聚焦 / 禁用。",
+        "hierarchy": "标尺约束：4–32px 等比间距与字阶梯。",
+        "order": "把颜色、字阶、间距、圆角与交互状态抽离为分层语义化变量（Tokens），充当设计与代码之间的单一事实源。"
+      },
+      "dims": {
+        "layout": "设计系统与令牌规范 · 严格分离原语色阶（Neutral 50–900）与语义令牌（如 --bg-surface、--accent-brand），禁止组件直接硬编码裸色值。",
+        "type": "设计系统与令牌规范 · 成体系列出字阶阶梯、4/8/16/24/32px 间距标尺以及圆角梯度，消除凭肉眼微调的任意像素。",
+        "color": "设计系统与令牌规范 · 每个交互组件必须一次画全 Default / Hover / Focus / Disabled 四种真实状态，确保键盘聚焦环与禁用对比度可核验。"
+      },
+      "cases": [
+        {
+          "title": "设计系统与令牌规范标准示范",
+          "scene": "顶部一条流水线交代原语→语义→组件，下方四象限一次查全颜色、排印、状态与圆角规则。",
+          "motion": "静止阅读主版面或配合长短中文抗折行对照查看读序重心变化。"
+        }
+      ],
+      "limits": [
+        "一次性单张活动海报无需构建完整三层令牌工程，精简主辅色比例即可。",
+        "只画一张漂亮的静默按钮集合，漏掉聚焦环与禁用态：开发上线后键盘操作无反馈。改法：补全四态对照矩阵。",
+        "把语义名起成具体颜色名（如 --blue-button）：换主题时词不达意。改法：一律按用途命名（如 --accent-primary）。"
+      ]
+    }
+  }
+}

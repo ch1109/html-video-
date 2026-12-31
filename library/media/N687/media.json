@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "多层哑光折痕卡纸裁切立体热气球与松林山峦纸艺三维",
+      "alt": "纸艺三维（W0404）原创示范作品：多层哑光折痕卡纸裁切立体热气球与松林山峦纸艺三维。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "明净立体的「纸艺三维（3D Papercraft Style）」数字渲染：由厚实哑光彩色特种卡纸经精密折痕折叠与多层裁切拼贴而成的垂直立体场景——淡蓝渐白纸云层峦之间，一只多面折纸珊瑚红与芥末黄热气球缓缓升起，下衬层叠翠绿松林与折面小纸山。清楚可见每层卡纸**均匀的浅白色纸板切边厚度、轻微哑光纸纹肌理与层间紧密锐利的接触阴影**。画幅 3:4 满出血，零文字。\nCrisp tactile 3D Papercraft style render, 3:4 vertical full-bleed. A charming vertical landscape built entirely from crisp folded and stacked layers of matte heavy cardstock: a faceted coral-red and ochre folded-paper hot-air balloon floating amidst crisp cloud cutouts above tiered sage-green pine forests and polygonal paper ridges. Uniform clean paper edge thickness, subtle fine matte fiber grain, sharp tight shadows between overlapping cut layers, cheerful gallery daylight, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-272/W0404",
+      "taskId": "F01-272",
+      "file": "example-gemini-0a00b8ed.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "0a00b8ed2002048501e8189104edb72f9662a4bf3898c6efffb6bc7bab8e3846",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "均匀浅白纸板切边厚度与紧贴投影，层次清爽立体。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "数字三维多层彩色卡纸裁切与折叠构成的山脚小车站场景，层叠蓝紫远山、多层白纸剪云、折面松树、红瓦木棚小车站（悬空白饰牌）、栅栏与花草均由整齐裁切卡纸构成，每片纸边缘露出利落均匀的切边厚度并带有细腻哑光纸纹与柔和层叠投影；站台左侧木长椅上蜷睡着一只橘白纸艺猫，中央戴帽穿红衣围蓝围巾的纸艺旅人面向右侧、右手提旧皮箱，前方为立体卡纸铁轨，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3f16d3c27d15a5ae52c0c8212a689d2e5b03f66501d328f8bde6b847fb1dafa0",
-      "at": "2026-12-27T18:55:56"
+      "at": "2026-12-27T18:55:56",
+      "superseded": true,
+      "supersededBy": "F01-272",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

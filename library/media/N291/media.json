@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1900年代英式古典水彩墨线刺猬野蔷薇树篱绘本",
+      "alt": "复古英国儿童绘本（W0134）原创示范作品：1900年代英式古典水彩墨线刺猬野蔷薇树篱绘本。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "充满怀旧诗意的「复古英国儿童绘本（Vintage British Picture Book）」插画：1900 年代比阿特丽克斯·波特黄金时期水彩与棕褐细钢笔墨线韵味——一只身穿优雅手工粗花呢小马甲、系浅蓝围巾的小刺猬，提着装满黑莓的小藤篮欢快走在盛开野蔷薇与常春藤的英式乡间苔藓树篱下；温润淡淡植物水彩、温柔圆角边缘与微暖古纸肌理，零文字。画幅 3:4 满出血无边框。\nCharming authentic 1900s vintage British children's picture-book watercolor and fine sepia-ink illustration (Beatrix Potter golden-age storybook sensibility), vertical 3:4 full-bleed. An endearing small hedgehog wearing a tiny tailored moss-tweed waistcoat and soft cornflower scarf carries a woven wicker basket brimming with wild blackberries along a sunlit mossy English hedgerow lush with blooming pink briar roses, ferns, and toadstools. Delicate transparent antique botanical watercolor washes over fine brown ink linework on warm cream cotton rag paper. Strictly ZERO text, no book border, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-141/W0134",
+      "taskId": "F01-141",
+      "file": "example-gemini-c611ab63.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "c611ab63ecbf66daa6eb6e07c79d8875ecd4ef479097a380df8b0b291f3a21cd",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "比阿特丽克斯·波特式温润水彩棕墨线，可爱自然零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以细密连贯的黑色钢笔墨线勾勒石板月台、木构瓦顶乡间小车站、秋意老树、穿英式披风大衣提旧皮箱的旅人，以及围围巾坐于长椅的橘白猫和穿马甲拄拐杖的拟人小刺猬；全图罩染柔和低饱和橄榄绿、枯黄与赭褐透明水彩，纸面呈复古微黄底色。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "7eae1f46a00e85022e387bc6c9643bca0cafdfd0eb8407cbcd52c2906deb8c02",
-      "at": "2026-12-27T01:51:35"
+      "at": "2026-12-27T01:51:35",
+      "superseded": true,
+      "supersededBy": "F01-141",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

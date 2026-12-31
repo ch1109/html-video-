@@ -1,0 +1,39 @@
+{
+  "id": "N1416",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/通道 · 工业陈列室复古机械天文仪：纯冷灰白漫反射灰模（Diffuse Albedo）态 vs 线性多通道重建终渲对照",
+      "alt": "严格锁死每颗齿轮齿廓与机位：前态仅保留无高光无折射冷灰漫反射结构，后态线性叠合黄铜金属高光、黑曜石倒影与磨砂玻璃暖琥珀自发光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for AOV Multi-Pass Beauty Rebuild (多通道分层渲染重建合成), identical framing comparing raw/channel/rig stage vs final seamless composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1865/N1416/before",
+      "file": "before-3dff3d63.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "3dff3d63dcab306cc303d3100d6d3ce0aea805af1af5e542f95fe720ef4992af",
+      "at": "2026-12-30T22:08:00"
+    },
+    {
+      "role": "after",
+      "subject": "终稿/合成 · 工业陈列室复古机械天文仪：纯冷灰白漫反射灰模（Diffuse Albedo）态 vs 线性多通道重建终渲对照",
+      "alt": "严格锁死每颗齿轮齿廓与机位：前态仅保留无高光无折射冷灰漫反射结构，后态线性叠合黄铜金属高光、黑曜石倒影与磨砂玻璃暖琥珀自发光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for AOV Multi-Pass Beauty Rebuild (多通道分层渲染重建合成), identical framing comparing raw/channel/rig stage vs final seamless composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1865/N1416/after",
+      "file": "after-a2d91529.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "a2d91529722dd196d64d555ee8996acc2c2187572f76d10f091b2389a598cd66",
+      "at": "2026-12-30T22:08:00"
+    }
+  ]
+}

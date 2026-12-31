@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "原色牛皮瓦楞纸板侧露波浪夹层手工微缩街区温暖透光小窗",
+      "alt": "纸板场景（W0289）原创示范作品：原色牛皮瓦楞纸板侧露波浪夹层手工微缩街区温暖透光小窗。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "独立动画剧场级手工微缩实拍「纸板场景（Corrugated Cardboard Diorama）」：**整座精致迷人的微型老街建筑群、台阶、电线杆与屋顶水塔 100% 由原色未漂白牛皮瓦楞纸板手工裁切搭建**，清晰无比地暴露出侧边极其可爱的**波浪形瓦楞夹层切口纹理**与微微毛糙的手工美工刀切割边；微距夜戏灯光透过镂空纸窗散发温柔温暖的琥珀微光，充满令人心动的电影手工质感。画幅 16:9 满出血。\nMagical cinematic macro photograph of an indie-film miniature diorama constructed 100% from raw brown Corrugated Cardboard, horizontal 16:9 full-bleed. A charming cozy twilight alleyway of tiny stacked townhouses, sloped roofs, ladders, and arched doorways hand-cut cleanly from rough kraft cardboard — unmistakably exposing raw wavy corrugated flute edges, crisp X-Acto cut corners, tiny paper creases, and subtle hot-glue craft touches. Warm amber practical miniature LED light glows gently out from tiny punched window panes against soft cool dusk studio backdrop. Raw tactile charm, strictly NO CG plastic, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-207/W0289",
+      "taskId": "F01-207",
+      "file": "example-gemini-0d42cb24.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "0d42cb246d43fecb72bd6f6e13a1fa1feb27242445c4e705ff082464743dc095",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰波浪瓦楞夹层切口与暖黄透光小窗，手作映画感炸裂。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暖侧光近拍的原色瓦楞纸板微缩场景。整套布景采用未涂漆的哑光牛皮纸原色厚瓦楞板切拼插接，屋檐、站台边缘、长椅与铁轨枕木断面清楚露出空心波浪夹层，铁轨接点可见细小晶莹热熔胶珠；左侧为瓦楞纸候车棚，右侧长椅坐着纸板剪影猫，一旁纸板小人左手提着纸板箱，背景层叠立起波浪纹瓦楞纸群山与松树。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b1af7ba2ebfecc714a3b2d03fc4523013e51846f363b6379df248c1c1165932f",
-      "at": "2026-12-27T18:55:39"
+      "at": "2026-12-27T18:55:39",
+      "superseded": true,
+      "supersededBy": "F01-207",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "id": "N1443",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准 · 暗灰幕布工装衬衫男子微侧肖像：宽光受光面朝镜态 vs 窄光暗面朝镜雕塑骨相态对照",
+      "alt": "严格锁死男子五官与姿态：前态受光宽面正对镜头显得饱满宽阔，后态主光压至远离镜头的窄侧，近镜半颊沉入深暗阴影立现削瘦骨相。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Broad vs Short Lighting Facial Modeling (宽光与窄光面部塑形): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1936/N1443/before",
+      "file": "before-d668377e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "d668377e5680d7423d1bba721168df3be85c60fbdf25074d17d76a1acae1f513",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "after",
+      "subject": "终稿 · 暗灰幕布工装衬衫男子微侧肖像：宽光受光面朝镜态 vs 窄光暗面朝镜雕塑骨相态对照",
+      "alt": "严格锁死男子五官与姿态：前态受光宽面正对镜头显得饱满宽阔，后态主光压至远离镜头的窄侧，近镜半颊沉入深暗阴影立现削瘦骨相。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Broad vs Short Lighting Facial Modeling (宽光与窄光面部塑形): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1936/N1443/after",
+      "file": "after-57baeff7.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "57baeff70b82ba1376613977abe2bcc7ee3efc737893e143d129016584e866ca",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "example",
+      "subject": "成片 · 宽光与窄光面部塑形",
+      "alt": "严格锁死男子五官与姿态：前态受光宽面正对镜头显得饱满宽阔，后态主光压至远离镜头的窄侧，近镜半颊沉入深暗阴影立现削瘦骨相。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Broad vs Short Lighting Facial Modeling (宽光与窄光面部塑形): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1936/N1443/example",
+      "file": "after-57baeff7.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "57baeff70b82ba1376613977abe2bcc7ee3efc737893e143d129016584e866ca",
+      "at": "2026-12-30T22:54:30"
+    }
+  ]
+}

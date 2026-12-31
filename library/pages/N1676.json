@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1676",
+  "enName": "OpenType Ligatures (OFF vs ON)",
+  "definition": "通过 OpenType 标准连字特性把 `fi / fl / ff` 等易碰撞相邻字符融合成单一优雅字形，瞬间消除古典衬线体微距排印瑕疵。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "暖象牙白上下双行微距标本板：上行 LIGATURE OFF 淡朱红圈标 fi/fl 碰撞，下行 LIGATURE ON 无缝优雅融合",
+  "howToMake": [
+    "放大检查 `f` 的弯钩与 `i` 圆点、`l` 竖干：若发生硬碰重叠立刻开启 `liga` 连字。",
+    "正文默认开启标准连字；极宽字距追踪（Tracking）标题场景则须关闭以防间距失衡。",
+    "谨慎适量选用花饰替代字形（`swsh`），每组标题仅点缀 1 处收尾即可。"
+  ],
+  "commonPitfalls": [
+    "给已拉开 +0.5em 宽字距的大标题强开连字：`fi` 贴死而其余字母全散开极其怪异。",
+    "整段文字滥用浮夸花饰替代字：画面花哨失读。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "放大检查 `f` 的弯钩与 `i` 圆点、`l` 竖干：若发生硬碰重叠立刻开启 `liga` 连字。"
+    },
+    {
+      "label": "排印法则",
+      "text": "正文默认开启标准连字；极宽字距追踪（Tracking）标题场景则须关闭以防间距失衡。"
+    },
+    {
+      "label": "校验要点",
+      "text": "谨慎适量选用花饰替代字形（`swsh`），每组标题仅点缀 1 处收尾即可。"
+    }
+  ],
+  "generalPromptZh": "制作「标准连字、花饰与替代字形」博物馆级满出血字体标本对照板：放大检查 `f` 的弯钩与 `i` 圆点、`l` 竖干：若发生硬碰重叠立刻开启 `liga` 连字。 正文默认开启标准连字；极宽字距追踪（Tracking）标题场景则须关闭以防间距失衡。 谨慎适量选用花饰替代字形（`swsh`），每组标题仅点缀 1 处收尾即可。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for OpenType Ligatures (OFF vs ON) (标准连字、花饰与替代字形): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1676/example-005c5e60.webp",
+      "title": "标准连字、花饰与替代字形 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "排印系统",
+      "storyNote": "暖象牙白上下双行微距标本板：上行 LIGATURE OFF 淡朱红圈标 fi/fl 碰撞，下行 LIGATURE ON 无缝优雅融合",
+      "highlights": "一处细微连字消除碰撞"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 标准连字、花饰与替代字形",
+      "title": "一处细微连字消除碰撞",
+      "longTitle": "在 OpenType fi/fl 连字开关前后对照板底端排布长中文使用边界",
+      "lead": "好的排印细节从不大喊大叫，只在放大镜下静静显露分寸。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "暖象牙白上下双行微距标本板：上行 LIGATURE OFF 淡朱红圈标 fi/fl 碰撞，下行 LIGATURE ON 无缝优雅融合",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "放大检查 `f` 的弯钩与 `i` 圆点、`l` 竖干："
+        },
+        {
+          "label": "排印法则",
+          "value": "正文默认开启标准连字；极宽字距追踪（Tracking）标"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "给已拉开 +0.5em 宽字距的大标题强开连字：`fi`"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "标准连字、花饰与替代正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T07:57:11"
+}

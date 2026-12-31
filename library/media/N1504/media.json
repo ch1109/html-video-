@@ -1,0 +1,43 @@
+{
+  "id": "N1504",
+  "items": [
+    {
+      "role": "video",
+      "subject": "一镜到底连续叙事短片",
+      "alt": "无切镜连续空间穿透跟拍，通过景别远近与光比转换完成情绪递进",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for One-Take Continuous Shot (一镜到底连续叙事短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (跟拍入场建立, 空间连续穿透, 冲突自然叠加, 不停歇出口).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2097/N1504/video",
+      "file": "video-33fb55b8.mp4",
+      "poster": "video-33fb55b8.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "33fb55b8c4f37cee8fa1406dda50dc9eec1301fb48cb5dd0960f9e076fca91fd",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "一镜到底连续叙事短片 · ACT I 主幕帧",
+      "alt": "无切镜连续空间穿透跟拍，通过景别远近与光比转换完成情绪递进",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for One-Take Continuous Shot (一镜到底连续叙事短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (跟拍入场建立, 空间连续穿透, 冲突自然叠加, 不停歇出口).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2097/N1504/cover",
+      "file": "example-d8af84fe.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "d8af84fe6cbb699127ec3423386699a97121fc22c11163b51e8d5681412c90cd",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

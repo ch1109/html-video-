@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "阴雨重钢铆接油污机甲履带与螺旋桨双翼运输机橄榄绿柴油朋克",
+      "alt": "柴油朋克（W0492）原创示范作品：阴雨重钢铆接油污机甲履带与螺旋桨双翼运输机橄榄绿柴油朋克。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "冷峻硬核两战间美学「柴油朋克（Dieselpunk）」宽银幕（精准区隔于维多利亚黄铜蒸汽朋克）：阴沉多云冷雨机场跑道上，一座由**厚重发黑防锈生铁、粗大铆接钢板与油污排气管**拼成的复古巨型重型螺旋桨运输机缓缓滑行，旁侧停着一辆粗犷军用橄榄绿半履带牵引车，黑烟翻滚，色调沉重铁锈褐、烟黑与军用灰绿。画幅 21:9 满出血，零文字涂装。\nGritty authentic interwar Dieselpunk cinematic matte painting, 21:9 ultrawide full-bleed (distinctly heavy greasy steel, ZERO brass clockwork!). On a rain-slicked concrete airfield beneath brooding overcast storm clouds sits a colossal riveted dark-steel Art-Deco diesel flying-wing cargo plane with twin blackened exhaust stacks belching faint oily smoke beside an olive-drab armored half-track truck. Heavy industrial palette of gunmetal soot, rust brown, military olive, and damp slate gray, strictly ZERO decals, ZERO numbers or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-343/W0492",
+      "taskId": "F01-343",
+      "file": "example-gemini-b45926a1.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "b45926a17d69fe86c22963ae41a7ed8bde0e6757dd5b85a49381761cba8a6c77",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "冷雨重钢铆接飞翼运输机与军绿半履带车，柴油朋克厚重感极强。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以两战间重钢机械与粗粝军工风塑造柴油朋克山谷小车站：左侧厚重油污灰钢板铆接站房伸出多根黑烟排气管，栏杆涂有斑驳无字黄黑警示斜纹；右侧铁轨停着敦实铆接的橄榄绿重钢柴油机车（滚滚黑烟升腾）及一旁的履带装甲车，峡谷阴沉天空掠过一架四发螺旋桨飞机；月台中央穿磨损毛领皮飞行夹克戴防风护目镜的旅人右手提旧皮箱，左下木长椅上趴着一只虎斑猫。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "997b7bb5d4951b86ed668b71ec9826f2c7054777893b54f9a33046ba74be055d",
-      "at": "2026-12-27T15:02:09"
+      "at": "2026-12-27T15:02:09",
+      "superseded": true,
+      "supersededBy": "F01-343",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

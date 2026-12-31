@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "布列塔尼红土坡与深蓝海岸粗线平涂",
+      "alt": "综合主义（W0024）原创示范作品：布列塔尼红土坡与深蓝海岸粗线平涂。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高更式阿旺桥派综合主义（Synthetism / Cloisonnism）油画：俯瞰布列塔尼朱红山坡、明黄麦田与深海靛蓝色湾岸，一棵简化扭曲的暗青苹果树与两名穿白头巾农妇背影以粗重深普鲁士蓝轮廓线勾边，内部施以大胆非自然的纯色大面积平涂，放弃三维明暗渐变。画幅 3:4 满出血无边框。\nAuthentic Post-Impressionist Synthetism (Pont-Aven / Cloisonnism) oil painting, vertical 3:4 full-bleed. High horizon overlooking dramatic Brittany coastal cliffs painted in bold unnatural flat planes of vermilion-red soil, golden mustard fields, emerald turf, and deep ultramarine sea, anchored by a gnarled silhouetted pine and two simplified Breton peasant women in crisp white coifs seen from behind. Heavy dark Prussian-blue and charcoal contour outlines enclose broad unshaded flat color zones resembling cloisonne enamel. Slight matte canvas grain, zero academic perspective shading. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-062/W0024",
+      "taskId": "F01-062",
+      "file": "example-gemini-84abf399.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "84abf39928105c8962b79a975306cd3a1be8cfea9e86b0bbf1a02c994c73a510",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗重深蓝轮廓线包裹朱红土坡、明黄田野与靛蓝海岸大面积平涂，典型阿旺桥派综合主义视觉特征。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以综合主义粗重黑蓝轮廓线与浓艳主观纯色平涂绘制山脚小车站：所有景物均被粗黑轮廓线明确包裹切割，色块内部平坦少渐变，大幅简化细节；地面与月台涂成炽烈大红色配群青阴影，天空为浓烈鲜橙色并勾出蓝边云带，山峦与树木采用芥末黄、群青蓝与紫红等主观色；中左立着一位穿深蓝大衣戴礼帽、右手提旧皮箱的旅人，左侧蓝长椅上趴着一只橘白猫，前景铁轨斜贯画面，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "06d3a06a99a184fcec10ab90fd2eb8aa37041ea096b5f53d16091dd9c34abe1e",
-      "at": "2026-12-27T18:54:57"
+      "at": "2026-12-27T18:54:57",
+      "superseded": true,
+      "supersededBy": "F01-062",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

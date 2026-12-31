@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "罪恶之城级极端纯黑白无灰调百叶窗切光雨夜侦探背影",
+      "alt": "黑色漫画（W0235）原创示范作品：罪恶之城级极端纯黑白无灰调百叶窗切光雨夜侦探背影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "弗兰克·米勒《罪恶之城》级极端硬核「黑色漫画（Noir Comic）」：**全画严格只使用 100% 死黑纯墨块与 100% 纯白锐利留白（绝对零灰阶过渡、零模糊）**，倾泻而下的尖锐斜向暴雨白线劈开如深渊般的黑夜巷道，百叶窗式的硬边光栅冷酷切割在一名立领风衣侦探的侧面剪影与湿润石阶上，极致冷冽表达主义黑白视觉冲击，零文字。画幅 3:4 满出血。\nExtreme high-contrast stark Noir Comic art page (Frank Miller Sin City pure two-tone aesthetic), vertical 3:4 full-bleed. Strictly 100% pitch-black solid India ink masses colliding violently against razor-sharp 100% pure white untouched negative space — ZERO gray midtones, ZERO gradients. Slashing crisp diagonal white rain streaks tear across a menacing nocturnal alleyway slicing harsh Venetian-blind light bars over a sharp silhouetted detective turning up his trench coat collar beside iron fire-escape stairs. Brutal graphic elegance — strictly NO words, NO speech balloons, NO red accents here, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-173/W0235",
+      "taskId": "F01-173",
+      "file": "example-gemini-a8c44d4a.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a8c44d4a599b99b5daa24760ad82f665f19ec2198b2396d06ffb3916c98f5128",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "严格100%死黑纯白零灰调，锐利雨线与百叶窗阴影极度震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "强烈高反差黑白黑色漫画雨夜场景，大面积浓黑实墨色块压出漆黑远山与雨夜天空，密集斜雨丝划破黑幕；候车亭顶单盏硬聚光灯打下锐利留白，照亮穿风衣戴礼帽、手提旧皮箱的旅人剪影（仅唇间烟头一点猩红点缀）及湿滑长椅上的黑猫，地面水洼倒映锋利黑白反光。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e4af685248d1aa00c6336c9ac70c250e35616e88b660b89a79daabe8819ae973",
-      "at": "2026-12-27T01:51:39"
+      "at": "2026-12-27T01:51:39",
+      "superseded": true,
+      "supersededBy": "F01-173",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

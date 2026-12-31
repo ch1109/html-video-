@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微距实拍温润白釉开片钴蓝深浅晕散缠枝莲海水纹青花瓷瓶颈部局部",
+      "alt": "青花瓷纹样（W0425）原创示范作品：微距实拍温润白釉开片钴蓝深浅晕散缠枝莲海水纹青花瓷瓶颈部局部。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "故宫器物微距级「青花瓷纹样（Blue-and-White Porcelain）」实拍（无痛置换 S051 旧小车站，保留原有副图）：纯净柔和散射光微距特写一只古典景德镇明代风格青花大梅瓶腹部弧面——温润如玉、带轻微釉下气泡光泽的洁白瓷釉之下，以苏麻离青钴料绘制出浓淡晕散自然、偶带铁锈斑沉着结晶的**缠枝莲纹、卷草回纹与下方翻卷海水江崖带状纹样**，呈现极致的釉下彩通透层次。画幅 3:4 满出血，零文字款识。\nMuseum-grade macro studio photograph of authentic Ming-style Blue-and-White porcelain surface pattern, 3:4 vertical full-bleed. Cropped closely across the curving shoulder and body of a luminous milky-white glazed Jingdezhen porcelain vase; rich underglaze cobalt blue brushwork with natural feathered watercolor pooling and delicate iron-fleck stippling forms flowing bands of interlocking lotus scrolls, ruyi cloud collars, and rolling stylized sea waves. Soft specular ceramic glaze reflection, strictly ZERO reign marks, ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-295/W0425",
+      "taskId": "F01-295",
+      "file": "example-gemini-20dd5b65.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "20dd5b65104dc4e05f7772ad96690479f6055bee6a66d90516ea8bad8fb108a3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "明式苏麻离青自然晕散铁锈斑缠枝莲，釉面通透如馆藏。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "一只带柔和釉面光泽的冷白长方青花瓷盘，盘沿环绕钴蓝如意云纹，盘心仅用深浅两三档钴蓝绘出远山、松石、铁轨、飞檐小车站、提旧箱子等车的人以及长椅上的猫，全部纹样限定在瓷盘器形内。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "48e364ee72b86acc567384b21a98dfa9b8e80cf4d01df03e9e9920ff10d6bd2f",
-      "at": "2026-12-24T22:55:08"
+      "at": "2026-12-24T22:55:08",
+      "superseded": true,
+      "supersededBy": "F01-295",
+      "supersededAt": "2026-12-29T14:28:20"
     },
     {
       "role": "example",

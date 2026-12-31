@@ -1,0 +1,56 @@
+{
+  "id": "N1436",
+  "items": [
+    {
+      "role": "before",
+      "subject": "对照基准 · 黄昏咖啡馆窗边逆光女子侧颜：数码裸镜干硬锐利直出 vs 1/4 黑柔滤镜奶油光晕与黑位微提对照",
+      "alt": "严格锁死女子五官姿态与窗外串灯：前态灯光边缘干硬锐利，后态暖黄串灯与发丝逆光自然晕开细腻奶油光晕且眼神保持焦实。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Optical Diffusion Filter Bloom (1/4 Black Pro-Mist) (柔焦滤镜光学散晕): 加装 1/4 黑柔物理扩散滤镜，对比数码裸镜干硬灯泡边缘与高光温润奶油光晕（Halation Bloom）。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1915/N1436/before",
+      "file": "before-692c0891.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "692c0891b1e08198b28121457138952fd64876490235801dd4357df65fe14e2e",
+      "at": "2026-12-30T22:32:56"
+    },
+    {
+      "role": "after",
+      "subject": "标准光学 · 黄昏咖啡馆窗边逆光女子侧颜：数码裸镜干硬锐利直出 vs 1/4 黑柔滤镜奶油光晕与黑位微提对照",
+      "alt": "严格锁死女子五官姿态与窗外串灯：前态灯光边缘干硬锐利，后态暖黄串灯与发丝逆光自然晕开细腻奶油光晕且眼神保持焦实。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Optical Diffusion Filter Bloom (1/4 Black Pro-Mist) (柔焦滤镜光学散晕): 加装 1/4 黑柔物理扩散滤镜，对比数码裸镜干硬灯泡边缘与高光温润奶油光晕（Halation Bloom）。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1915/N1436/after",
+      "file": "after-59f20ea5.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "59f20ea5778975703aa5af560c5bcfb9ae5cfc32a62f3d67810c592dfb346ab3",
+      "at": "2026-12-30T22:32:56"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 柔焦滤镜光学散晕",
+      "alt": "严格锁死女子五官姿态与窗外串灯：前态灯光边缘干硬锐利，后态暖黄串灯与发丝逆光自然晕开细腻奶油光晕且眼神保持焦实。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Optical Diffusion Filter Bloom (1/4 Black Pro-Mist) (柔焦滤镜光学散晕): 加装 1/4 黑柔物理扩散滤镜，对比数码裸镜干硬灯泡边缘与高光温润奶油光晕（Halation Bloom）。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1915/N1436/example",
+      "file": "after-59f20ea5.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "59f20ea5778975703aa5af560c5bcfb9ae5cfc32a62f3d67810c592dfb346ab3",
+      "at": "2026-12-30T22:32:56"
+    }
+  ]
+}

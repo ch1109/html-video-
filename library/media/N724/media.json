@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "九十年代末千禧网页荧光边框像素星光小窗爱心按钮纯图形拼贴 Webcore",
+      "alt": "Webcore（W0486）原创示范作品：九十年代末千禧网页荧光边框像素星光小窗爱心按钮纯图形拼贴 Webcore。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "复古高能量互联网亚文化「Webcore」纯视觉拼贴（**严格零文字乱码零假对话框字母！**）：浅青蓝微噪网格底布上，刻意层叠拼贴着 1999–2004 年早期个人主页纯图形元素——亮品红与酸绿像素花边边框、空白淡灰立体小弹窗、闪亮红白像素小爱心、8-bit 飞翔蓝蝴蝶、像素五角星闪光与彩虹渐变水平进度条。锐利像素边缘零模糊！画幅 1:1 满出血，零文字。\nAuthentic chaotic-cute late-1990s/early-2000s Webcore digital collage artwork, 1:1 square full-bleed (strictly ZERO readable text, ZERO fake words, ZERO gibberish letters inside windows!). Bright sky-cyan faint checkered retro web grid background densely layered with crisp overlapping blank beveled pastel-gray popup window frames, sparkling pixel five-point stars, glossy floating pixel red hearts, tiny pixelated blue butterflies, shiny CD-ROM disc shine, and rainbow beveled loading bars. Crisp sharp unblurred retro pixel edges, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-338/W0486",
+      "taskId": "F01-338",
+      "file": "example-gemini-be7051d8.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "be7051d8573195e589d7fb915ab3850166d35d587030ad14599ec46018e6fd22",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "空白千禧弹窗光盘与像素星心蝶拼贴，锐利零假字 Webcore。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "深蓝紫荧光粉青透视网格底色上的 Webcore 复古千禧网络拼贴。中央主弹窗内清楚呈现薄暮山脚木质小车站实景：深蓝紫远山、亮着暖灯的候车亭、右侧长椅上的虎斑猫，以及侧身面朝左、左手提旧棕皮箱站立的虚构旅人；四周级联叠拼大量 90 年代灰色立体空弹窗、彩虹色块进度条、像素白云、十字星光与白色鼠标箭头光标，全部弹窗的蓝紫渐变标题栏、正文区、底部按钮与右上角小方格均为 100% 纯空白色块，零 X 符号与零文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3b1f5d4c50ffa97826328961ef9ed3004c52bb82e134a5802dcf3daac8738f80",
-      "at": "2026-12-27T18:56:11"
+      "at": "2026-12-27T18:56:11",
+      "superseded": true,
+      "supersededBy": "F01-338",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

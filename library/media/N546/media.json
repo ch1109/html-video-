@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "荷兰黄金时代暗室银盘青葡萄剥皮橙古典油画",
+      "alt": "古典写实油画（W0095）原创示范作品：荷兰黄金时代暗室银盘青葡萄剥皮橙古典油画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "17世纪荷兰黄金时代「古典写实油画（Classical Realism Oil Painting）」：幽暗深沉褐黑背景上，一束优雅柔和左上窗光照亮古老橡木桌角——一只闪耀细腻高光的古典锡银高脚果盘、透光晶莹的带露珠青葡萄串、螺旋削皮露出白瓤的橙子与半满白葡萄酒玻璃高脚杯；丝滑细腻层层罩染过渡与轻微百年油漆冰裂纹。画幅 3:4 满出血无边框。\nMuseum-grade 17th-century Dutch Golden Age Classical Realism oil-on-canvas still life, vertical 3:4 full-bleed. Out of a deep warm-umber shadowed interior, calm directional window light illuminates a polished antique pewter platter, translucent green grapes dusted with natural bloom, a bright spirally peeled orange revealing pith and glossy zest, and a delicate half-full fluted glass goblet on a worn oak ledge. Exquisite smooth academic modeling, crisp specular catchlights, subtle authentic aged varnish craquelure. Strictly no text, no signature, no museum frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-108/W0095",
+      "taskId": "F01-108",
+      "file": "example-gemini-0c41b535.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "0c41b535dcedf0ca617b320299b8e49a9aeba6f4ae98a440caf5b20424eca2e2",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "丝滑透明过渡、露珠青葡萄、削皮橙与古典漆裂纹，博物馆级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "细亚麻布古典写实油画。晚霞暖光斜照山间小站，左侧石砌木构站房暗部呈现沉稳透明的棕褐琥珀底调，受光云霞与林木采用更厚实明亮的油彩笔触；戴礼帽穿深色毛呢大衣的旅人右手提旧皮箱立于木质站台，左侧木长椅上伏着一只狸花猫，右侧双股铁轨伸向秋色山林，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "41084a3938e11280641e7141d65253f22bc1d9239ebce9a9ba46aee5a6aa3400",
-      "at": "2026-12-27T18:55:11"
+      "at": "2026-12-27T18:55:11",
+      "superseded": true,
+      "supersededBy": "F01-108",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

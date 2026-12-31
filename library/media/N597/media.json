@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗粝炭笔与墨水淡灰水洗冬日雪夜孤身提琴手欧洲图像小说",
+      "alt": "欧洲图像小说（W0234）原创示范作品：粗粝炭笔与墨水淡灰水洗冬日雪夜孤身提琴手欧洲图像小说。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具文学沉郁美学的独立出版「欧洲图像小说（European Literary Graphic Novel）」单页艺术：粗糙微暖米灰棉纸上，富有情绪颗粒感的**干涩炭笔扫擦、松散毛笔黑墨线与大片深浅灰调透明水墨水洗（Ink Wash）**；描绘飘着细碎鹅毛大雪的冬夜欧洲石板广场边缘，一名穿厚重长羊毛大衣背着旧小提琴盒的孤独背影静静走向昏黄模糊的街角微光；深沉克制、充满电影诗意，零文字。画幅 2:3 满出血。\nLiterary independent European Graphic Novel art plate (Lorenzo Mattotti / Craig Thompson moody ink-and-wash sensibility), vertical 2:3 full-bleed. Evocative quiet snowy winter evening across an empty old European cobblestone square: a solitary figure in a heavy dark wool overcoat carrying an antique violin case walks slowly toward a faint hazy warm doorway glow through gently drifting hand-flecked snowflakes. Expressive gritty charcoal grain, loose calligraphic brush-ink lines, and layered smoky monochrome gray ink washes on heavy textured cotton stock. Deep poetic restraint — strictly NO text, NO speech bubbles, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-172/W0234",
+      "taskId": "F01-172",
+      "file": "example-gemini-191d1210.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "191d12102916284f778121a1a5134ee89112ac973083f7b5c5d45b67848257dd",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "文学感粗粝炭笔淡灰水洗，雪夜孤影充满电影诗意。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版自由跨页分镜欧洲图像小说页，低饱和灰绿、暖褐与雾灰钢笔淡彩水彩手绘质感，全图零文字旁白框与零气泡：左上为无边框跨页山谷雾景中的孤寂小车站与弧形铁轨；左下为无边框背影中景，穿长风衣戴帽旅人右手提棕色旧皮箱立于雨后月台；中下嵌入一幅黑框静景特写，湿润木棚长椅上蜷坐一只虎斑猫；右侧为无边框竖幅落叶湿月台与弯轨远景。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c7c1366b164ab88639e552abbce98d95fc2d172fbb95de81fecaf2ba13f88736",
-      "at": "2026-12-27T18:55:27"
+      "at": "2026-12-27T18:55:27",
+      "superseded": true,
+      "supersededBy": "F01-172",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

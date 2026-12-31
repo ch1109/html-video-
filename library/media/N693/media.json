@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "纯白底深炭灰精确外轮廓与折角交界线几何茶具描边渲染",
+      "alt": "描边渲染（W0412）原创示范作品：纯白底深炭灰精确外轮廓与折角交界线几何茶具描边渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极致克制利落的「描边渲染（Contour Outline NPR 3D Render）」：纯洁柔和白底之上，一套原创现代几何感陶瓷茶壶、滤茶碗与两只小杯整齐错落排布。着色器**彻底去除复杂阴影与贴图肌理**，仅以优雅精准且粗细微变的深炭灰线条精确提取三维物体的**外轮廓、折角棱线与结构交界线**，内部仅留极素白底色，清爽极具当代建筑图解气质。画幅 4:3 满出血，零文字。\nUltra-clean minimalist Contour Outline NPR 3D render, 4:3 horizontal full-bleed. An arranged still life of modern geometric ceramic teapot, pouring strainer, and two small handleless cups on pure matte off-white. Zero heavy shading, zero textures, zero gradients — forms are articulated solely through razor-sharp crisp dark charcoal lines tracing outer silhouettes, crisp crease bevels, and exact surface intersection seams over pure calm paper white, architectural monograph clarity, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-280/W0412",
+      "taskId": "F01-280",
+      "file": "example-gemini-4feaa9eb.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "4feaa9ebae20a6cf342a19aff80213ba1a91247f391963ae169d68a689b7a631",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "零阴影零贴图，仅靠精密轮廓棱线表达空间，建筑图解级清爽。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "建筑三维轮廓描边渲染的山脚小车站，精确提取站房、栏杆、路灯、双轨铁道与连绵山峰的外轮廓线、折角棱线与结构交接线，外框线略粗、内部瓦楞与门窗结构线较细，形体内部保持素白与极简无渐变淡灰平涂，几乎无阴影块面且背面被遮挡线条干净消隐；左侧长椅上坐着一只面向右侧的猫，站棚前站立一名侧身朝右、右手提旧皮箱的旅人，左前吊牌空白无字，无水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "96f5a5149fb5db3148a1634db2f66f1981ffdedbc9f8ab87483283819e26fdf3",
-      "at": "2026-12-27T18:55:58"
+      "at": "2026-12-27T18:55:58",
+      "superseded": true,
+      "supersededBy": "F01-280",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

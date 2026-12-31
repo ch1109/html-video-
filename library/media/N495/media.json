@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "秩序严整的多立克神庙廊柱与大理石雕塑光影",
+      "alt": "新古典主义（横幅 16:9）独立原创示范作品：秩序严整的多立克神庙廊柱与大理石雕塑光影",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-040/W0012",
+      "taskId": "F01-040",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-040/images/01.jpg",
+      "prompt": "新古典主义冷静秩序神庙廊柱：水平多立克列柱与理智斜影，大理石台座垂布雕塑感极强，克制灰白石板与微赭调。",
+      "file": "example-gemini-6ddd09ec.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1344:756",
+      "sha": "6ddd09ec35c9c0f51e492feb5613f7327ce160da9cb636ec91dd57be44504840",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "新古典主义冷静秩序神庙廊柱：水平多立克列柱与理智斜影，大理石台座垂布雕塑感极强，克制灰白石板与微赭调。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以新古典主义平滑克制的古典油画风格绘制对称柱廊小车站：画面严格水平对称，中央为四柱多立克柱廊与三角山墙石砌站房，左右对称延展等距柱廊；中左站立一位身披米白短袍与深红托加长袍的青年旅人，右手提旧棕色皮箱，侧脸挺拔庄严；右侧雕花古典石长椅上端坐一只虎斑猫；前景为水平铁轨，背景左右对称耸立青灰岩山与柏树，光线清冷均匀、轮廓如雕塑般锐利且几乎不见笔触，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e432f7e5b4f01b9c6cef650ca295266668e894bb215460fb9eadc0dc7d788eb0",
-      "at": "2026-12-27T18:54:54"
+      "at": "2026-12-27T18:54:54",
+      "superseded": true,
+      "supersededBy": "example-gemini-6ddd09ec.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

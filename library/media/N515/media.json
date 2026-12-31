@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "钴蓝、镉黄与象牙白刀切般锐利斜切哑光硬边几何丙烯画",
+      "alt": "硬边绘画（W0045）：凯利式纯平哑光三大原色几何斜切色块，零渐变零阴影，保留微弱细亚麻布纹。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "凯利式硬边几何丙烯画，刀切般锐利纯净的钴蓝/镉黄/象牙白斜切色块，哑光零渐变，1:1 零文字画框。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N515",
+      "taskId": "W10-N515",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N515.jpg",
+      "file": "example-gemini-006e0b18.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1.00",
+      "sha": "006e0b1843250a2455b967c92ba7f4e939aa005294df3d0607537c1f57533d14",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "边缘锐利纯粹、比例失衡中见均衡，细亚麻微纹消除数码矢量死板感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "硬边几何撞色",
       "alt": "以硬边绘画如胶带遮挡般锋利的几何分界呈现四大块不透明平涂纯色：画布以一条正中垂直线、右上方水平线及左下方精准四分之一圆弧干脆切分，左侧为钴蓝与左下正红扇面，右侧上方为明黄矩形、下方为大块纯白；所有色块内部完全均匀平涂，零渐变、零晕染、零手绘笔触，亦无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "33883372ea0e8d876e000c17a34e9d5a062ac7b0fa8917b6d82b122f4ace8458",
-      "at": "2026-12-27T18:55:01"
+      "at": "2026-12-27T18:55:01",
+      "superseded": true
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1498",
+  "enName": "Expository Documentary",
+  "definition": "以结构清晰的沉稳旁白作主骨架，依次配以实拍景别、历史档案与局部细节佐证论点，形成严谨可靠的论述节奏。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "沉稳实拍远景与档案细节并置推进，形成工整清晰的论述章节感",
+  "howToMake": [
+    "每一段旁白严格对应明确视觉证据，杜绝纯空洞抽象废话。",
+    "善用章节点题卡与 1–2 秒画面留白让观众消化信息。",
+    "配乐压在人声下方低频托底，让出中频清晰通道。"
+  ],
+  "commonPitfalls": [
+    "旁白与画面各说各话互相打架：加剧观众认知负担。",
+    "全程密不透风灌输概念：缺少章节呼吸容易疲劳走神。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "旁白开篇定调 → 档案实拍佐证 → 局部细节细读 → 段落留白收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「解释型权威旁白纪录片」整片风格：围绕四幕节奏（旁白开篇定调 → 档案实拍佐证 → 局部细节细读 → 段落留白收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Expository Documentary visual structure: 4-act pacing (旁白开篇定调, 档案实拍佐证, 局部细节细读, 段落留白收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1498/video-510797c7.mp4",
+      "title": "解释型权威旁白纪录片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "知识科普",
+      "storyNote": "沉稳实拍远景与档案细节并置推进，形成工整清晰的论述章节感",
+      "highlights": "旁白开篇定调 → 档案实拍佐证 → 局部细节细读 → 段落留白收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "旁白开篇定调"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "档案实拍佐证"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "局部细节细读"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "段落留白收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

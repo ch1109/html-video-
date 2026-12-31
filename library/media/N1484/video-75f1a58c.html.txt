@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F14-P0-11 聚光压暗区域聚焦框 · Spotlight Focus Mask</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #121212;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Helvetica Neue", -apple-system, sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function makeBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const sampleX = t => ((ax * t + bx) * t + cx) * t;
+    const sampleY = t => ((ay * t + by) * t + cy) * t;
+    const sampleDerivX = t => (3 * ax * t + 2 * bx) * t + cx;
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const err = sampleX(t) - x;
+        if (Math.abs(err) < 1e-5) break;
+        const d = sampleDerivX(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= err / d;
+      }
+      return sampleY(Math.max(0, Math.min(1, t)));
+    };
+  }
+  const easeOut = makeBezier(0.22, 1, 0.36, 1);
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const prog = (t, a, b) => clamp01((t - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Helper: rounded rect path
+  function roundRectPath(c, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    c.moveTo(x + rr, y);
+    c.lineTo(x + w - rr, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + rr);
+    c.lineTo(x + w, y + h - rr);
+    c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    c.lineTo(x + rr, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rr);
+    c.lineTo(x, y + rr);
+    c.quadraticCurveTo(x, y, x + rr, y);
+    c.closePath();
+  }
+
+  // Draw crisp minimalist Swiss architectural floorplan base layer
+  function drawFloorplan(c) {
+    // Soft warm drafting paper background
+    const bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#F1EEE7');
+    bg.addColorStop(1, '#E6E2D9');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
+
+    // Subtle millimeter grid
+    c.strokeStyle = 'rgba(28, 27, 25, 0.055)';
+    c.lineWidth = 1;
+    for (let x = 40; x < W; x += 40) {
+      c.beginPath(); c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, H); c.stroke();
+    }
+    for (let y = 40; y < H; y += 40) {
+      c.beginPath(); c.moveTo(0, y + 0.5); c.lineTo(W, y + 0.5); c.stroke();
+    }
+
+    // Outer architectural perimeter walls
+    const bx = 112, by = 88, bw = 1056, bh = 544;
+    c.strokeStyle = '#242320';
+    c.lineWidth = 4;
+    c.strokeRect(bx, by, bw, bh);
+
+    // Interior partition walls
+    c.lineWidth = 2.5;
+    c.beginPath();
+    // Vertical divider separating Zone A (left) and Zone B (right)
+    c.moveTo(640, by);
+    c.lineTo(640, 412);
+    // Horizontal divider above Zone C (bottom acoustic studio)
+    c.moveTo(bx, 412);
+    c.lineTo(bx + bw, 412);
+    c.stroke();
+
+    // Zone A (Top-Left): South Daylight Facade details (window mullions + sunlit rays)
+    c.fillStyle = 'rgba(218, 178, 114, 0.16)';
+    c.fillRect(140, 112, 472, 274);
+    // Glazing mullions along top wall
+    c.strokeStyle = '#242320';
+    c.lineWidth = 1.5;
+    for (let x = 160; x <= 600; x += 44) {
+      c.beginPath();
+      c.moveTo(x, by - 4);
+      c.lineTo(x, by + 16);
+      c.stroke();
+    }
+    // Sunlit angled hatch lines
+    c.strokeStyle = 'rgba(186, 134, 62, 0.35)';
+    c.lineWidth = 1;
+    for (let i = 0; i < 10; i++) {
+      c.beginPath();
+      c.moveTo(180 + i * 44, by + 16);
+      c.lineTo(140 + i * 44, by + 120);
+      c.stroke();
+    }
+    // Drafting table / gallery bench wireframe
+    c.strokeStyle = '#242320';
+    c.lineWidth = 1.4;
+    c.strokeRect(216, 226, 240, 88);
+    c.fillStyle = '#242320';
+    c.font = `500 12px ${FONT_MONO}`;
+    c.textAlign = 'left';
+    c.textBaseline = 'top';
+    c.fillText('ZONE A · 48.2 m²  //  LUX 820', 148, 356);
+
+    // Zone B (Top-Right): Central Courtyard (reflective pool + minimalist tree circles)
+    c.fillStyle = 'rgba(132, 166, 178, 0.18)';
+    c.fillRect(724, 152, 272, 176);
+    c.strokeStyle = '#385866';
+    c.lineWidth = 1.4;
+    c.strokeRect(724, 152, 272, 176);
+    // Concentric architectural courtyard canopy circles
+    const trees = [[792, 212, 34], [932, 268, 28], [1068, 198, 24]];
+    trees.forEach(([tx, ty, tr]) => {
+      c.strokeStyle = '#2F463B';
+      c.beginPath(); c.arc(tx, ty, tr, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(tx, ty, tr * 0.45, 0, Math.PI * 2); c.stroke();
+    });
+    c.fillStyle = '#242320';
+    c.fillText('ZONE B · 54.0 m²  //  OPEN ATRIUM', 672, 356);
+
+    // Zone C (Bottom): Acoustic Isolation Layer (double-wall baffle hatching + studio room)
+    c.fillStyle = 'rgba(84, 82, 78, 0.10)';
+    c.fillRect(140, 440, 1000, 164);
+    // Acoustic sawtooth baffle ribs along inner walls
+    c.strokeStyle = '#242320';
+    c.lineWidth = 1.2;
+    c.beginPath();
+    for (let x = 160; x < 1120; x += 24) {
+      c.moveTo(x, 440);
+      c.lineTo(x + 12, 456);
+      c.lineTo(x + 24, 440);
+    }
+    c.stroke();
+    // Soundstage isolation chamber inner box
+    c.lineWidth = 1.8;
+    c.strokeRect(240, 474, 800, 104);
+    // Diagonal acoustic insulation hatch inside left/right buffer walls
+    c.strokeStyle = 'rgba(36, 35, 32, 0.25)';
+    c.lineWidth = 1;
+    for (let y = 474; y <= 570; y += 12) {
+      c.beginPath(); c.moveTo(150, y); c.lineTo(230, y + 12); c.stroke();
+      c.beginPath(); c.moveTo(1050, y); c.lineTo(1130, y + 12); c.stroke();
+    }
+    c.fillStyle = '#242320';
+    c.fillText('ZONE C · 62.5 m²  //  STC-68 ACOUSTIC ISOLATION', 256, 518);
+
+    // Top & bottom architectural dimension rulers
+    c.fillStyle = 'rgba(36, 35, 32, 0.56)';
+    c.font = `500 11px ${FONT_MONO}`;
+    c.textAlign = 'left';
+    c.fillText('ARCH PLAN 04 // LEVEL 01 — SCALE 1:100', bx, 56);
+    c.textAlign = 'right';
+    c.fillText('0m —— 2m —— 4m —— 6m —— 8m', bx + bw, 56);
+  }
+
+  // Three target spotlight focus regions
+  const targets = [
+    { x: 126, y: 100, w: 502, h: 300, label: 'A · 采光南立面', code: '01 / 03' },
+    { x: 652, y: 100, w: 504, h: 300, label: 'B · 中央庭院',   code: '02 / 03' },
+    { x: 126, y: 424, w: 1028, h: 196, label: 'C · 声学隔层',  code: '03 / 03' }
+  ];
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    // 1. Render crisp architectural floorplan base
+    drawFloorplan(ctx);
+
+    // 2. Compute smooth interpolated spotlight cutout rect
+    let rx, ry, rw, rh, activeIdx, labelAlpha;
+    if (t < 1.7) {
+      rx = targets[0].x; ry = targets[0].y; rw = targets[0].w; rh = targets[0].h;
+      activeIdx = 0;
+      labelAlpha = easeOut(prog(t, 0.08, 0.45)) * (1 - easeOut(prog(t, 1.50, 1.70)));
+    } else if (t < 3.4) {
+      const m = easeOut(prog(t, 1.70, 2.35));
+      rx = lerp(targets[0].x, targets[1].x, m);
+      ry = lerp(targets[0].y, targets[1].y, m);
+      rw = lerp(targets[0].w, targets[1].w, m);
+      rh = lerp(targets[0].h, targets[1].h, m);
+      activeIdx = 1;
+      labelAlpha = easeOut(prog(t, 1.95, 2.40)) * (1 - easeOut(prog(t, 3.20, 3.40)));
+    } else {
+      const m = easeOut(prog(t, 3.40, 4.05));
+      rx = lerp(targets[1].x, targets[2].x, m);
+      ry = lerp(targets[1].y, targets[2].y, m);
+      rw = lerp(targets[1].w, targets[2].w, m);
+      rh = lerp(targets[1].h, targets[2].h, m);
+      activeIdx = 2;
+      labelAlpha = easeOut(prog(t, 3.65, 4.10)) * (1 - easeOut(prog(t, 4.82, 5.00)));
+    }
+
+    // 3. Overlay 62% deep charcoal dim mask with rounded-rect spotlight cutout (evenodd)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, H);
+    roundRectPath(ctx, rx, ry, rw, rh, 12);
+    ctx.fillStyle = 'rgba(18, 18, 20, 0.62)';
+    ctx.fill('evenodd');
+
+    // Crisp restrained 1.5px spotlight rim stroke
+    ctx.beginPath();
+    roundRectPath(ctx, rx, ry, rw, rh, 12);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Subtle vermilion corner registration brackets
+    const bLen = 14;
+    ctx.strokeStyle = '#D14933';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(rx - 4, ry + bLen); ctx.lineTo(rx - 4, ry - 4); ctx.lineTo(rx + bLen, ry - 4);
+    ctx.moveTo(rx + rw - bLen, ry + rh + 4); ctx.lineTo(rx + rw + 4, ry + rh + 4); ctx.lineTo(rx + rw + 4, ry + rh - bLen);
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. High-contrast floating Swiss callout pill attached cleanly to top-left of spotlight
+    if (labelAlpha > 0.001) {
+      const info = targets[activeIdx];
+      ctx.save();
+      ctx.globalAlpha = labelAlpha;
+      const tagW = 248, tagH = 38;
+      const tagX = rx + 16;
+      const tagY = ry + 16;
+
+      ctx.fillStyle = '#18181A';
+      ctx.fillRect(tagX, tagY, tagW, tagH);
+      ctx.fillStyle = '#D14933';
+      ctx.fillRect(tagX, tagY, 4, tagH);
+
+      ctx.fillStyle = '#F5F2EB';
+      ctx.font = `600 16px ${FONT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(info.label, tagX + 16, tagY + tagH / 2 + 0.5);
+
+      ctx.fillStyle = 'rgba(245, 242, 235, 0.55)';
+      ctx.font = `500 11px ${FONT_MONO}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(info.code, tagX + tagW - 14, tagY + tagH / 2 + 0.5);
+      ctx.restore();
+    }
+
+    // Bottom HUD sequence indicator
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 242, 235, 0.55)';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('SPOTLIGHT FOCUS MASK  //  62% DIMMING OVERLAY', 112, 684);
+    ctx.textAlign = 'right';
+    ctx.fillText(`ACTIVE REGION: ${targets[activeIdx].code}`, 1168, 684);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  let startTs = null;
+  function loop(ts) {
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

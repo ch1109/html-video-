@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1950年代加州阳光胡桃木细腿边柜客厅",
+      "alt": "中世纪现代主义（W0068）原创示范作品：1950年代加州阳光胡桃木细腿边柜客厅。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1950年代加州棕榈泉中世纪现代主义（Mid-Century Modern）室内实拍摄影：简洁低矮的平板屋顶客厅内，温润深褐胡桃木细锥腿长边柜上摆放一只乳白陶瓷花瓶与枯枝，旁置一张流畅弧形芥末黄羊毛扶手椅；大幅无框落地玻璃窗外洒入利落明快的斜午后阳光与几片修长棕榈树影，米白水磨石地坪映照温暖几何光斑。画幅 16:9 满出血无边框。\nAuthentic architectural interior photograph of a 1950s Palm Springs Mid-Century Modern living room, horizontal 16:9 full-bleed. Sleek low-slung walnut credenza with tapered splayed legs holding a single matte ivory ceramic vase, paired beside an organic curved mustard-ochre wool lounge chair and sculptural minimal brass floor lamp. Floor-to-ceiling sliding glass walls frame a crisp arid garden terrace and palm tree silhouette casting sharp warm-afternoon geometric light beams across pale polished terrazzo flooring. Calm honest natural light, refined timeless proportion. Strictly no text, no logos, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-086/W0068",
+      "taskId": "F01-086",
+      "file": "example-gemini-3c95b834.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "3c95b834ffb7d6cda529cd2c929c9dc7663303e4a05de3814be089d3cc416a59",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "胡桃木细锥腿边柜、芥末黄弧形扶手椅、水磨石地坪与棕榈落地玻璃光影，纯正加州中世纪现代韵味。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以 1950–1960 年代中世纪现代主义建筑与复古明快插画风格描绘山脚小车站：低矮舒展的斜檐胡桃木梁与大面落地玻璃构筑出通透站房，墙面饰有芥末黄、橄榄绿、焦糖橙与鸭蛋青配色的回旋镖、原子星芒与肾形有机几何图案，并配有黄铜圆球壁灯；站前低矮胡桃木长椅带四条向外张开的纤细锥形斜腿，一只虎斑猫安睡其上；中右月台立着一位穿 1960 年代米色复古风衣、右手提旧皮箱的女性旅人，远处复古色块山峦上方挂着一枚原子星芒太阳，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "19d7d2e4e835d4d1becd0ecdf6e7e7a0e25ecc1422bcd7cde905ea574e10682d",
-      "at": "2026-12-27T18:55:05"
+      "at": "2026-12-27T18:55:05",
+      "superseded": true,
+      "supersededBy": "F01-086",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "id": "N1393",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 黄昏荒漠公路浅蓝复古轿车 → 暴雨夜湿润石板老巷（16mm 焦化起泡烧穿换场）",
+      "alt": "多八度有机噪声模拟 16mm 片门灼烧穿孔，炽热暖橙熔边与炭化黑环沿不规则气泡向外扩张，瞬间烧穿露出夜雨冷暖反差老巷。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Film Burn & Celluloid Blister Transition (胶片烧灼与焦化起泡换场): 黄昏荒漠公路浅蓝复古轿车 → 暴雨夜湿润石板老巷（16mm 焦化起泡烧穿换场）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1813/N1393/video",
+      "file": "video-2f91e16b.mp4",
+      "poster": "video-2f91e16b.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 98,
+      "sha": "2f91e16b5b283e8c49fc97ccd425398f883240c7e90c650e784cc6c4d489387b",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 胶片烧灼与焦化起泡换场",
+      "alt": "胶片烧灼与焦化起泡换场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Film Burn & Celluloid Blister Transition (胶片烧灼与焦化起泡换场): 黄昏荒漠公路浅蓝复古轿车 → 暴雨夜湿润石板老巷（16mm 焦化起泡烧穿换场）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1813/N1393/a",
+      "file": "a-d6a372f6.mp4",
+      "poster": "a-d6a372f6.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 98,
+      "sha": "d6a372f68d2e50c79239e7dbd2f785681b59bbf13c475ec3002bd815a886a69b",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 胶片烧灼与焦化起泡换场",
+      "alt": "胶片烧灼与焦化起泡换场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Film Burn & Celluloid Blister Transition (胶片烧灼与焦化起泡换场): 黄昏荒漠公路浅蓝复古轿车 → 暴雨夜湿润石板老巷（16mm 焦化起泡烧穿换场）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1813/N1393/b",
+      "file": "b-25fadebd.mp4",
+      "poster": "b-25fadebd.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 98,
+      "sha": "25fadebdc51cf6782a4f5eab487cf4025cba85ad1dfabc347eea767905e3aea9",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

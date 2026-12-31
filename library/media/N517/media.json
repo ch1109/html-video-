@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "半透玻璃杯冰块冷凝水珠与红柚果肉微距",
+      "alt": "超写实主义（W0047）原创示范作品：半透玻璃杯冰块冷凝水珠与红柚果肉微距。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代超写实主义（Hyperrealism）极致精度画作：深炭灰纯净背景下，一只重底无花纹晶莹玻璃杯特写，杯中悬浮半融裂纹方冰、细腻气泡与饱满绯红葡萄柚切瓣，杯壁外密布大小悬殊、折射真实倒影的晶亮冷凝水珠，连果肉半透明囊衣纤维与极细水膜表面张力都被放大到超越肉眼极限的惊人清晰度。画幅 3:4 满出血无边框。\nExtreme contemporary Hyperrealist artwork surpassing natural human visual acuity, vertical 3:4 full-bleed. Dramatic macro close-up of a heavy thick-walled crystal drinking glass on a dark slate surface, holding fractured translucent ice cubes, suspended micro-bubbles, and a freshly sliced ruby-red grapefruit wedge immersed in chilled water. Outer glass glistens with dozens of sharply distinct condensation droplets, each acting as a microscopic lens with pinpoint highlights and authentic light refraction. Every translucent citrus juice vesicle, inner rind fiber, and glass caustics rendered with obsessive lifelike precision. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-074/W0047",
+      "taskId": "F01-074",
+      "file": "example-gemini-b7b44a8f.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "b7b44a8f9859eca601568929b294eae553c0ccae9e5b2362665943f47a171d9c",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "晶莹杯壁折射冰块气泡与红柚果肉囊衣纤毫毕现，微距水珠表面张力超越肉眼极限，无瑕疵。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以超写实主义超微距全焦锐利技法与强烈戏剧暖冷布光描绘雨后山谷小车站：中左近景立着一位穿粗花呢大衣的中年男子，右手提满布划痕与细密雨滴的旧皮箱，面部皮肤毛孔、灰白胡茬、眼角皱纹与粗糙毛呢纤维纤毫毕现；右侧近景湿润木长椅上端坐一只虎斑猫，每根白色胡须、绒毛与木板表面晶莹水珠均超锐利呈现；中景木顶候车亭亮起暖黄顶灯，远处悬崖瀑布与暮光雪峰同样保持超高清晰度，整体立体感超过常规单镜头实拍，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e7ea35d18180378794da8e578dc29df40636090987a0397bf22a3a84408f237b",
-      "at": "2026-12-27T18:55:01"
+      "at": "2026-12-27T18:55:01",
+      "superseded": true,
+      "supersededBy": "F01-074",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

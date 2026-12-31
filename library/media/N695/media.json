@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "宽厚凸起虚拟油彩堆棱侧光反光山谷石拱桥油画笔触渲染",
+      "alt": "油画笔触渲染（W0414）原创示范作品：宽厚凸起虚拟油彩堆棱侧光反光山谷石拱桥油画笔触渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具立体堆塑感的「油画笔触渲染（Impasto Oil Brushstroke 3D Render）」：严谨准确透视的阳光山谷单孔石拱桥与翠绿松柏倒映清溪。整幅三维模型表面铺满了**厚重凸起、带明显立体法线高低棱脊的宽幅虚拟油画笔触颜料块**，侧斜自然光甚至能在每一道凸起笔脊顶部折射出极其细腻真实的油彩堆棱高光与隐约可见的粗纹画布底。画幅 3:2 满出血，零文字。\nRich tactile Impasto Oil Brushstroke NPR 3D render, 3:2 horizontal full-bleed. A sunlit mountain valley stone arch bridge framed by dark cypresses reflecting over a winding turquoise stream. Underlying crisp 3D spatial geometry is thickly plastered in raised sculpted virtual oil-paint ridges and heavy palette-knife slabs; raking side sunlight catches real physical relief micro-highlights strictly along the raised pigment edges over subtle coarse linen canvas tooth, strictly NO blurry smeared filter look, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-282/W0414",
+      "taskId": "F01-282",
+      "file": "example-gemini-a0617aa8.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "a0617aa8686c45a496bf2cf8fdcb6d11e01e6026d6ce6b7f838432e5e4bc1256",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "厚重颜料堆棱带真实斜光微高光与粗麻布底，立体感震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "厚堆立体笔脊法线感十足的三维油画笔触渲染山脚小车站，霞光云层、群山、木构候车亭与石板站台表面铺满宽厚凸起的虚拟油彩笔脊，斜光下颜料棱脊泛出微亮湿润油光并透出细密亚麻画布编织纹，同时双轨铁道与建筑透视光影严密规整；右侧长椅上端坐着一只面向左侧的狸花猫，站台中央一名戴报童帽、围围巾的旅人侧身面向左侧、左手提着棕色旧皮箱，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f2e24549a7882ab62290089e2f9b94e4a0ae9c5f0bd84fdd9255c9e7efa35f79",
-      "at": "2026-12-27T18:55:59"
+      "at": "2026-12-27T18:55:59",
+      "superseded": true,
+      "supersededBy": "F01-282",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

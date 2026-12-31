@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "柔和斜侧光温润淡蜂蜜黄蜂蜡微半透明蜡光雕刻海马与微熔滴痕蜡雕",
+      "alt": "蜡雕（W0562）原创示范作品：柔和斜侧光温润淡蜂蜜黄蜂蜡微半透明蜡光雕刻海马与微熔滴痕蜡雕。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "杜莎与珠宝原型工坊质感「蜡雕（Wax Sculpture）」微距实拍：素暗灰石台面上安静伫立着一座小巧精致的**天然淡蜂蜜金黄蜂蜡雕塑**（一只优雅盘卷的小海马半身原型），表面在柔和侧光下呈现极其独特温润的**轻微半透明次表面蜡光（Subsurface Wax Glow）**，刻刀斜切倒角面细腻柔和，底座边缘自然保留两三颗凝固的**圆润微熔滴蜡泪痕**。画幅 1:1 满出血，零文字。\nTactile studio macro photograph of a genuine hand-carved beeswax Wax Sculpture, 1:1 square full-bleed. Resting on a calm matte dark-gray stone block in soft raking side daylight stands a finely sculpted small seahorse bust carved from warm pale-honey natural beeswax — unmistakable velvety muted translucent subsurface wax glow, smooth slightly soft carved knife bevels, delicate recessed tool textures, and authentic solidified tiny melted wax drips clinging softly near the base. Strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-371/W0562",
+      "taskId": "F01-371",
+      "file": "example-gemini-b1d1181f.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "b1d1181f9a083c710d2507f91b2ba9e9cc2386b0a92dff4f9d8c3c4eaba34679",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "天然蜂蜡雕刻海马的次表面透光蜡质与微细刀痕，逼真温润。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "乳白蜜蜡黄与暖肤色调天然蜂蜡手工雕琢的微缩山脚小车站实拍图：背景群山、松树、铁轨、站房、屋檐下长椅蜷卧的小猫与面朝左站立、左手提蜡制旧箱的旅人全由温润半透明蜡材塑成；侧逆光下山脊、树尖与人物边缘透出柔和温暖的蜡质次表面透光晕，屋檐边缘挂着几滴细小微熔蜡滴，表面可见细腻刮刻与指抚柔化肌理，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "179bf37b68b256078867eafddafcccc1aa6645440b7f806d86d679c1d754b49a",
-      "at": "2026-12-27T18:56:21"
+      "at": "2026-12-27T18:56:21",
+      "superseded": true,
+      "supersededBy": "F01-371",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

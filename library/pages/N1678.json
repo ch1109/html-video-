@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1678",
+  "enName": "CJK Regional Forms (SC/TC/JP)",
+  "definition": "精准识别并尊重大中华与日本三地共用 Unicode 码位却不同写法的字形骨相差异（如 `直/骨/角/刃`），避免多语种混排错配异地字形。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "暖白三列字符比较板：同字「直」对比 SC 简体、TC 繁体与 JP 日文新字体左下微钩差异，淡朱红细圈标注",
+  "howToMake": [
+    "在 HTML 与排版引擎中准确声明 `lang='zh-Hans' / 'zh-Hant' / 'ja'` 触发地区字形。",
+    "混排中日韩文时统一视感字面率与标点居中/偏下规范。",
+    "逐字检查高频异形字（如 `直/海/真/骨`），杜绝字幕里冒出别国字形。"
+  ],
+  "commonPitfalls": [
+    "中文繁简字幕误挂日文主字体：一半字笔形怪异被母语观众一眼挑错。",
+    "忽略中英文基线高度微差导致英文字母看起来偏高或偏沉。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "在 HTML 与排版引擎中准确声明 `lang='zh-Hans' / 'zh-Hant' / 'ja'` 触发地区字形。"
+    },
+    {
+      "label": "排印法则",
+      "text": "混排中日韩文时统一视感字面率与标点居中/偏下规范。"
+    },
+    {
+      "label": "校验要点",
+      "text": "逐字检查高频异形字（如 `直/海/真/骨`），杜绝字幕里冒出别国字形。"
+    }
+  ],
+  "generalPromptZh": "制作「东亚中日韩多语种混排」博物馆级满出血字体标本对照板：在 HTML 与排版引擎中准确声明 `lang='zh-Hans' / 'zh-Hant' / 'ja'` 触发地区字形。 混排中日韩文时统一视感字面率与标点居中/偏下规范。 逐字检查高频异形字（如 `直/海/真/骨`），杜绝字幕里冒出别国字形。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for CJK Regional Forms (SC/TC/JP) (东亚中日韩多语种混排): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1678/example-9a94c702.webp",
+      "title": "东亚中日韩多语种混排 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "中英搭配",
+      "storyNote": "暖白三列字符比较板：同字「直」对比 SC 简体、TC 繁体与 JP 日文新字体左下微钩差异，淡朱红细圈标注",
+      "highlights": "认准地区字形避免错配"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 东亚中日韩多语种混排",
+      "title": "认准地区字形避免错配",
+      "longTitle": "在 SC/TC/JP 三地「直」字笔形比较展板底部排布长中文多语规范",
+      "lead": "尊重每一个地区的书写记忆，是多语种排印最基本的专业礼貌。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "暖白三列字符比较板：同字「直」对比 SC 简体、TC 繁体与 JP 日文新字体左下微钩差异，淡朱红细圈标注",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "在 HTML 与排版引擎中准确声明 `lang='zh-"
+        },
+        {
+          "label": "排印法则",
+          "value": "混排中日韩文时统一视感字面率与标点居中/偏下规范。"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "中文繁简字幕误挂日文主字体：一半字笔形怪异被母语观众一眼"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "东亚中日韩多语种混排正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T07:57:11"
+}

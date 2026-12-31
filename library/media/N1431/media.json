@@ -1,0 +1,56 @@
+{
+  "id": "N1431",
+  "items": [
+    {
+      "role": "before",
+      "subject": "对照基准 · 胡桃木咖啡吧台手冲微观：100mm 长焦微距后景糊成色块 vs 24mm 探针贴粉穿梭前中后皆清对照",
+      "alt": "同一手冲滤杯、玻璃壶与研磨咖啡粉：前态仅前景粉粒清晰且背景融化，后态镜头紧贴咖啡粉穿行，连后方阳光木格窗也锐利可见。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Probe Lens Pass-Through (24mm Macro) (探针镜头穿梭): 对比 100mm 长焦微距浅景深平面虚化与 24mm 广角探针镜头贴桌面超深广角纵深穿梭。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1908/N1431/before",
+      "file": "before-8e71edfc.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "8e71edfccd5e74d299198c0687e9c2d31b075bb73263d506d356437006eb1338",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "after",
+      "subject": "标准光学 · 胡桃木咖啡吧台手冲微观：100mm 长焦微距后景糊成色块 vs 24mm 探针贴粉穿梭前中后皆清对照",
+      "alt": "同一手冲滤杯、玻璃壶与研磨咖啡粉：前态仅前景粉粒清晰且背景融化，后态镜头紧贴咖啡粉穿行，连后方阳光木格窗也锐利可见。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Probe Lens Pass-Through (24mm Macro) (探针镜头穿梭): 对比 100mm 长焦微距浅景深平面虚化与 24mm 广角探针镜头贴桌面超深广角纵深穿梭。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1908/N1431/after",
+      "file": "after-019a6a02.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "019a6a02cfd4d50b506245a9f4f0b19883d8b4222984beb65b089407dd8c0866",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 探针镜头穿梭",
+      "alt": "同一手冲滤杯、玻璃壶与研磨咖啡粉：前态仅前景粉粒清晰且背景融化，后态镜头紧贴咖啡粉穿行，连后方阳光木格窗也锐利可见。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Probe Lens Pass-Through (24mm Macro) (探针镜头穿梭): 对比 100mm 长焦微距浅景深平面虚化与 24mm 广角探针镜头贴桌面超深广角纵深穿梭。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1908/N1431/example",
+      "file": "after-019a6a02.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "019a6a02cfd4d50b506245a9f4f0b19883d8b4222984beb65b089407dd8c0866",
+      "at": "2026-12-30T22:27:54"
+    }
+  ]
+}

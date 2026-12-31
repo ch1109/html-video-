@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "浅暖灰石台上天然和纸折成几何狐狸飞鹤与多面体微距实拍",
+      "alt": "折纸艺术（W0284）原创示范作品：浅暖灰石台上天然和纸折成几何狐狸飞鹤与多面体微距实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "日式工艺美学微距静物摄影「折纸艺术（Artisanal Washi Origami）」：极净浅暖灰微孔洞石台面上，错落静置着三只完全用真实天然未漂白及淡靛青/朱砂染色和纸（Washi Paper）折叠而成的精致折纸作品——灵巧几何赤狐、轻盈飞鹤与精巧八面体；**极其清晰可见纸张纤维毛孔、多次反复折压产生的真实微白折脊与安静优雅的柔和窗光阴影**，彻底清零小车站。画幅 4:3 满出血。\nSerene macro fine-art still-life photograph showcasing authentic artisanal Japanese Washi Origami, horizontal 4:3 full-bleed. Resting asymmetrically on a pale matte honed travertine stone plinth are three exquisitely folded sculptural paper objects: a terracotta-red geometric fox, a crisp ivory crane, and a muted indigo modular polyhedron. Sharp natural optics clearly expose organic long mulberry paper fibers, taut crisp slightly pale fold creases, and soft subtle shadows cast by diffused morning window light. Strictly NO train or station, NO glossy plastic paper, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-203/W0284",
+      "taskId": "F01-203",
+      "file": "example-gemini-dd5431ac.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "dd5431ac5c639136e48a8fadde07bd9c4e9ea8ad27a142f55bbbbb4ca4389c52",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "天然和纸长纤维与反复压折微白折脊，清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "浅灰米色背景上摆放着由纯红色无花纹纸折成的小车站立体模型：后方是棱角分明的多面折纸群山，前方平展的折纸站台与铁轨上立着红色折纸站棚、提箱人和长椅上的猫，各折面明暗层次分明，底部带有柔和投影。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "06b5b64e99731eeb138abf0cd8d4f38fa47b7f629d323bc47ffa3f46933c340c",
-      "at": "2026-12-24T22:54:34"
+      "at": "2026-12-24T22:54:34",
+      "superseded": true,
+      "supersededBy": "F01-203",
+      "supersededAt": "2026-12-29T11:49:52"
     },
     {
       "role": "example",

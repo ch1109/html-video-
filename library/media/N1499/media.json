@@ -1,0 +1,43 @@
+{
+  "id": "N1499",
+  "items": [
+    {
+      "role": "video",
+      "subject": "诗意氛围纪录片",
+      "alt": "无旁白纯靠晨雾光影、几何倒影与慢速运镜构建情绪乐章",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Poetic Mood Documentary (诗意氛围纪录片): 1280x720 30fps 8.0s demonstrating 4-act timeline (光影构图确立, 缓移呼吸展开, 影调通感呼应, 余波静默落幕).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2073/N1499/video",
+      "file": "video-493fd144.mp4",
+      "poster": "video-493fd144.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "493fd1445c93277babd1eb33472bc357ead423c9e74c4adea9a3f08a568f1c4a",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "诗意氛围纪录片 · ACT I 主幕帧",
+      "alt": "无旁白纯靠晨雾光影、几何倒影与慢速运镜构建情绪乐章",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Poetic Mood Documentary (诗意氛围纪录片): 1280x720 30fps 8.0s demonstrating 4-act timeline (光影构图确立, 缓移呼吸展开, 影调通感呼应, 余波静默落幕).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2073/N1499/cover",
+      "file": "example-37bbbe50.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "37bbbe50d136023198c47b7368c238cac41f7e02e9afa1abd4cc83426eaa6419",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

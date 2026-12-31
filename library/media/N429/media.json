@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "黑白斑马纹底座明黄圆锥与水磨石陈设静物",
+      "alt": "孟菲斯设计（W0065）原创示范作品：黑白斑马纹底座明黄圆锥与水磨石陈设静物。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1980年代意大利孟菲斯集团（Memphis Design）摄影棚静物实拍：纯淡粉灰背景前，一组充满游戏感与反功能张力的几何器物雕塑——黑白锯齿斑马纹圆台、彩屑水磨石立方底座、高饱和明黄漆面圆锥、薄荷绿阶梯拱块与一颗悬浮感珊瑚粉高光圆球，硬朗清爽摄影棚柔光投射锐利短影。画幅 1:1 满出血无边框。\nCrisp studio still-life photograph inspired by 1980s Italian Memphis Group postmodern design, square 1:1 full-bleed. Playful architectural tabletop assemblage of colorful geometric laminate objects resting on a pale soft-gray seamless backdrop: a bold black-and-white squiggle-patterned plinth, a speckled terrazzo block, a bright sunshine-yellow glossy cone, a mint-green stepped zigzag arch, and a coral-pink lacquered sphere balanced asymmetrically. Crisp bright even studio lighting casting clean short soft-edged shadows, genuine laminate plastic and matte terrazzo surface textures. Strictly no text, no logos, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-083/W0065",
+      "taskId": "F01-083",
+      "file": "example-gemini-5a3fbf7a.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "5a3fbf7acc81d184967a6e31effca3fa7f3224948736ec78c530defa22da6321",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "波浪斑马纹台座、彩屑水磨石、明黄圆锥、薄荷阶梯拱块与珊瑚粉圆球，经典1980s孟菲斯俏皮美学。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以 1980 年代孟菲斯设计风格构建鲜艳俏皮的山脚小车站：亮粉、薄荷绿、电光蓝与嫩黄糖果色撞色铺满画面，小车站由错落彩色几何积木块、半圆拱门、波浪屋檐与黑白波浪条纹立柱拼装而成；月台地面满布彩色碎点水磨石纹理，左下亮粉配蓝色圆柱扶手长椅上坐着一只三花猫，站棚下戴帽穿粉绿外套的旅人右手提旧皮箱，背后连绵远山填满黑白锯齿纹、斜网格与短碎点装饰。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f776834e485338c1238f315dd15802b5133a6ec3081748363c295edfe36982cf",
-      "at": "2026-12-27T15:01:59"
+      "at": "2026-12-27T15:01:59",
+      "superseded": true,
+      "supersededBy": "F01-083",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

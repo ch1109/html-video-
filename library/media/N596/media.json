@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "高山气象观测站露台检修风速仪",
+      "alt": "清线风格（横幅 3:2）独立原创示范作品：高山气象观测站露台检修风速仪",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-012/W0233",
+      "taskId": "F01-012",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/D02/F01-012/images/01.jpg",
+      "prompt": "法比清线风格（Ligne Claire）：高山气象站露台检修风速仪与橙色几何圆顶，全图等粗黑线与平涂色块极其精准，零对白泡与渐层杂污。",
+      "file": "example-gemini-22c88d52.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "22c88d522ca3750fa1f89d3538cf3194d9985351f55f225008f4c820b73b9744",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "法比清线风格（Ligne Claire）：高山气象站露台检修风速仪与橙色几何圆顶，全图等粗黑线与平涂色块极其精准，零对白泡与渐层杂污。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版经典欧陆清线风格单幅：画面中每个人物、建筑砖石、铁轨石碴与远山均由粗细均匀、连贯干净的黑墨线勾出，暗处绝不排线、色块纯色平涂无渐变；右侧为透视严谨的红瓦米墙绿百叶窗欧式小车站，月台上站着卡通简化五官、穿卡其大衣戴鸭舌帽、左手提棕色旧皮箱的旅人，右前方铸铁木长椅上卧着一只虎斑猫；左侧双股铁轨笔直延伸至陡峭岩山脚下。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ddf8db852504fb420dfd41bf1e4440ce658c6c1c1990598972a81e7fe507297b",
-      "at": "2026-12-27T18:55:27"
+      "at": "2026-12-27T18:55:27",
+      "superseded": true,
+      "supersededBy": "example-gemini-22c88d52.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

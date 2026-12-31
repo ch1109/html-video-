@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "低调深影枯扭黑树浓雾破败古堡残破盔甲暗血红月晕暗黑幻想概念画",
+      "alt": "暗黑幻想（W0505）原创示范作品：低调深影枯扭黑树浓雾破败古堡残破盔甲暗血红月晕暗黑幻想概念画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《黑暗之魂》/《艾尔登法环》概念原画级「暗黑幻想（Dark Fantasy）」：极其克制深邃的低调深影压暗画面，枯扭锋利的焦黑古树林穿过厚重冷灰地面浓雾，远方孤零零矗立着一座残缺崩裂的石构古堡尖塔，前景一块潮湿黑岩上静静倚靠着一具**风化锈迹斑斑、布满剑痕的残破骑士铁盔与断裂长剑**，天际透出一丝沉郁幽暗的暗血红微光。绝不滥用紫色发光特效！画幅 3:4 满出血，零文字。\nPainterly museum-grade Dark Fantasy concept art (Soulsborne atmosphere), 3:4 vertical full-bleed. Low-key brooding darkness framed by gnarled dead black oaks rising from heavy pale-ash ground fog toward a shattered crumbling stone citadel perched high on jagged crags; in the quiet foreground against wet lichen rock rests a battle-scarred rusted knight's helm beside a notched broken sword. Somber earthy palette of soot charcoal, withered umber, cold ash gray, and one restrained hint of dried crimson twilight, strictly NO cheesy neon magic effects, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-351/W0505",
+      "taskId": "F01-351",
+      "file": "example-gemini-7e459d6b.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "7e459d6b0f05c7d9ba6a322b97060ac7f55677b77f549aae8944035ef7610b56",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "灰雾枯树古堡与锈铁骑士盔断剑，冷峻克制暗黑幻想。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "炭黑、灰褐、锈铁与暗血红低饱和低调配色的暗黑幻想废墟小车站油画：厚重阴暗的灰雾吞没锯齿深山与山巅破败古堡，两侧石拱站体坍塌残破，锈蚀铁棚与枯死扭曲的黑树缠绕其间；身披斑驳磨损暗铁铠甲与暗红残破斗篷的旅人背身站立、右手提包铁旧箱，左侧布满裂痕与青苔的破旧石长椅上坐着一只黑猫，生锈铁轨没入浓雾深处，全图阴郁压抑且无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9311143a6b16917cc9f5fa643aeebd83f14bd60ca682fec68ed5dc687abe8168",
-      "at": "2026-12-27T18:56:15"
+      "at": "2026-12-27T18:56:15",
+      "superseded": true,
+      "supersededBy": "F01-351",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

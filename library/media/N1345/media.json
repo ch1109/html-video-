@@ -1,0 +1,39 @@
+{
+  "id": "N1345",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 康奈尔盒微室（红左墙/蓝右墙/白柱/白球）：仅直接光死黑态 vs 多重路径追踪全局光照对照",
+      "alt": "严格锁死红蓝左右墙、顶窗光口、白方柱与白球位置：前态顶棚与物体背光陷入死黑、零色彩溢出；后态间接反弹光唤醒全屋，白柱左泛朱砂暖红、白球右泛钴蓝冷溢。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Unbiased Path Tracing & Global Illumination (无偏路径追踪与渲染方程积分), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1700/N1345/before",
+      "file": "before-4db4c99b.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "4db4c99b30970ec67d51217a2c57195116189778f32c823de07086f15a241f84",
+      "at": "2026-12-30T21:13:31"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 康奈尔盒微室（红左墙/蓝右墙/白柱/白球）：仅直接光死黑态 vs 多重路径追踪全局光照对照",
+      "alt": "严格锁死红蓝左右墙、顶窗光口、白方柱与白球位置：前态顶棚与物体背光陷入死黑、零色彩溢出；后态间接反弹光唤醒全屋，白柱左泛朱砂暖红、白球右泛钴蓝冷溢。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Unbiased Path Tracing & Global Illumination (无偏路径追踪与渲染方程积分), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1700/N1345/after",
+      "file": "after-a14a91f1.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "a14a91f1ecc8e406f369b092c6ec534f65941abcea88c79f2c7124dfbe6b4548",
+      "at": "2026-12-30T21:13:31"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "空荡复古木质保龄球馆红蓝右渗与底边雪花噪波带 VHS 磁带帧",
+      "alt": "VHS 录像带（W0369）原创示范作品：空荡复古木质保龄球馆红蓝右渗与底边雪花噪波带 VHS 磁带帧。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 1980 年代老旧家用 VHS 模拟录像带翻录单帧（替换旧小车站，绝不影响 T05 双图）：空荡安静的复古木质保龄球球道尽头亮着暖黄与淡青荧光灯，画面发软糊化低解析度，所有亮边与瓶柱轮廓明显红向右青向左横向色度渗出偏移，底部横贯一道真实颤动失真的白色雪花噪波条纹带与微细横向扫描纹。严禁出现 PLAY 字幕或任何文字乱码！画幅 4:3 满出血。\nAuthentic 1980s degraded analog VHS home-video still, 4:3 full-bleed. Empty retro wooden bowling alley lanes dimly lit by warm amber and muted cyan overhead fixtures with neat bowling pins at the far end. Soft smeared low-resolution analog sharpness, pronounced horizontal chroma bleed with red shifting right and cyan shifting left along vertical pin edges, subtle horizontal scanlines, and one authentic distorted white snow tracking-noise band running across the very bottom edge, faded dusty colors, strictly ZERO PLAY text, ZERO timestamps, ZERO letters or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-245/W0369",
+      "taskId": "F01-245",
+      "file": "example-gemini-a87fc877.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "a87fc877e46ee7395bff8c1b8934c602d80063391b2c1bb4c9849f26df2bfaae",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "软化模拟画质、色度微偏与底部真实磁迹雪花白带，零 PLAY 乱码（保留 T05 双图）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "从旧录像带翻录的低画质电视画面，整体严重模糊失焦，树叶、木棚木纹、衣物布料和人脸全糊成色块，呈现褪色的灰蓝与土橙色调；全屏布满横向扫描线，人物、手提旧箱子、木棚柱子与长椅边缘都有明显的红右青左重影错位，画面下方横贯一条宽大的白色雪花噪声带，但仍能清楚认出站台上提箱的人、左侧长椅上的橘猫、旧站棚与远处山峦。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "151fb1917165223360c73ec2a528857efb4e6097b8a6c983f77c0d2c11e6f21d",
-      "at": "2026-12-24T23:54:26"
+      "at": "2026-12-24T23:54:26",
+      "superseded": true,
+      "supersededBy": "F01-245",
+      "supersededAt": "2026-12-29T13:01:09"
     },
     {
       "role": "example",

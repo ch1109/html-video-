@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F16-P0-17 · Data Sculpture & Generative Ribbon</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #121417;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 1280px; height: 720px;
+    max-width: 100vw; max-height: 100vh;
+    object-fit: contain;
+    display: block;
+    background: #191C20;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280, H = 720, DUR = 5.0;
+  const TAU = Math.PI * 2;
+
+  const RIBBONS = 42;
+  const SAMPLES = 136;
+
+  // Parametric 3D topographic elevation heightfield for gallery data sculpture
+  function elevation(u, v, phase) {
+    // u in [-1, 1] (width), v in [-1, 1] (depth)
+    const twist = 0.35 * Math.sin(phase + v * 1.4);
+    const ut = u * Math.cos(twist) - v * Math.sin(twist) * 0.35;
+    const vt = v * Math.cos(twist) + u * Math.sin(twist) * 0.35;
+
+    // Two sculptural mountain-like Gaussian data peaks drifting gracefully
+    const p1x = -0.28 + 0.14 * Math.cos(phase);
+    const p1y = -0.10 + 0.12 * Math.sin(phase);
+    const g1 = Math.exp(-((ut - p1x) ** 2 * 4.2 + (vt - p1y) ** 2 * 3.6)) * 1.05;
+
+    const p2x = 0.34 - 0.12 * Math.sin(phase);
+    const p2y = 0.16 + 0.10 * Math.cos(phase);
+    const g2 = Math.exp(-((ut - p2x) ** 2 * 4.8 + (vt - p2y) ** 2 * 4.0)) * 0.88;
+
+    // Continuous harmonic strata waves
+    const wave =
+      0.22 * Math.sin(ut * 4.6 + phase) * Math.cos(vt * 2.8 - phase * 0.5) +
+      0.11 * Math.cos(ut * 7.8 - vt * 4.2 + phase) +
+      0.06 * Math.sin(ut * 11.5 + phase * 2);
+
+    // Smooth museum plinth edge taper so sculpture floats cleanly inside canvas
+    const envX = Math.pow(Math.max(0, 1 - u * u), 0.72);
+    const envZ = Math.pow(Math.max(0, 1 - v * v * 0.82), 0.55);
+
+    return (g1 + g2 + wave * 0.75 + 0.12) * envX * envZ;
+  }
+
+  // Isometric-perspective 3D projection
+  function project(u, y, v, yaw) {
+    const x3 = u * 440;
+    const z3 = v * 285;
+    const y3 = y * 195;
+
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const rx = x3 * cy - z3 * sy;
+    const rz = x3 * sy + z3 * cy;
+
+    // Subtle elevation pitch (31 deg)
+    const pitch = 0.54;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const py = y3 * cp - rz * sp;
+    const pz = y3 * sp + rz * cp;
+
+    const camDist = 1150;
+    const persp = camDist / (camDist + pz);
+    return {
+      sx: W * 0.5 + rx * persp,
+      sy: H * 0.585 - py * persp,
+      persp
+    };
+  }
+
+  function render(sec) {
+    const t = ((sec % DUR) + DUR) % DUR;
+    const phase = (t / DUR) * TAU;
+    const yaw = 0.28 + 0.11 * Math.sin(phase);
+
+    // Warm slate-gray dark gallery stage
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 60, W * 0.5, H * 0.5, 790);
+    bg.addColorStop(0, '#23272C');
+    bg.addColorStop(0.65, '#191C20');
+    bg.addColorStop(1, '#121418');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Delicate architectural floor baseline grid behind sculpture
+    ctx.save();
+    ctx.strokeStyle = 'rgba(230, 224, 214, 0.045)';
+    ctx.lineWidth = 1;
+    for (let i = -4; i <= 4; i++) {
+      const a = project(i * 0.25, -0.02, -1.05, yaw);
+      const b = project(i * 0.25, -0.02, 1.05, yaw);
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(b.sx, b.sy);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Render 42 ribbons from back (v = -1) to front (v = +1) with painter's occlusion
+    const pts = new Array(SAMPLES + 1);
+    for (let rIdx = 0; rIdx < RIBBONS; rIdx++) {
+      const vf = rIdx / (RIBBONS - 1); // 0 (back) -> 1 (front)
+      const v = vf * 2 - 1;
+
+      let maxH = 0;
+      for (let s = 0; s <= SAMPLES; s++) {
+        const u = (s / SAMPLES) * 2 - 1;
+        const h = elevation(u, v, phase);
+        if (h > maxH) maxH = h;
+        const p = project(u, h, v, yaw);
+        pts[s] = { sx: p.sx, sy: p.sy, h };
+      }
+
+      // Soft translucent slate curtain under each ribbon for clean 3D depth occlusion
+      const baseLeft = project(-1, -0.04, v, yaw);
+      const baseRight = project(1, -0.04, v, yaw);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(baseLeft.sx, baseLeft.sy);
+      for (let s = 0; s <= SAMPLES; s++) {
+        ctx.lineTo(pts[s].sx, pts[s].sy);
+      }
+      ctx.lineTo(baseRight.sx, baseRight.sy);
+      ctx.closePath();
+
+      const fillGrad = ctx.createLinearGradient(0, H * 0.22, 0, H * 0.78);
+      fillGrad.addColorStop(0, `rgba(35, 39, 44, ${(0.58 + vf * 0.24).toFixed(3)})`);
+      fillGrad.addColorStop(1, `rgba(22, 25, 29, ${(0.82 + vf * 0.14).toFixed(3)})`);
+      ctx.fillStyle = fillGrad;
+      ctx.fill();
+
+      // Primary contour ribbon stroke: warm silver-gray -> soft ivory -> amber ridge highlight
+      const strokeGrad = ctx.createLinearGradient(pts[0].sx, 0, pts[SAMPLES].sx, 0);
+      const frontWeight = 0.35 + 0.65 * vf;
+
+      // Sample 5 stops along the ribbon for peak-responsive warm amber highlights
+      for (let k = 0; k <= 6; k++) {
+        const stopPos = k / 6;
+        const sIdx = Math.round(stopPos * SAMPLES);
+        const hNorm = Math.min(1, Math.max(0, pts[sIdx].h / 1.05));
+        // Warm silver-gray (148,152,156) -> warm ivory (228,223,213) -> restrained amber (216,164,96)
+        let cr, cg, cb;
+        if (hNorm < 0.55) {
+          const m = hNorm / 0.55;
+          cr = 132 + (222 - 132) * m;
+          cg = 136 + (217 - 136) * m;
+          cb = 142 + (206 - 142) * m;
+        } else {
+          const m = (hNorm - 0.55) / 0.45;
+          cr = 222 + (218 - 222) * m;
+          cg = 217 + (166 - 217) * m;
+          cb = 206 + (98 - 206) * m;
+        }
+        const alpha = (0.20 + hNorm * 0.68) * frontWeight;
+        strokeGrad.addColorStop(stopPos, `rgba(${Math.round(cr)}, ${Math.round(cg)}, ${Math.round(cb)}, ${alpha.toFixed(3)})`);
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(pts[0].sx, pts[0].sy);
+      for (let s = 1; s <= SAMPLES; s++) {
+        ctx.lineTo(pts[s].sx, pts[s].sy);
+      }
+      ctx.strokeStyle = strokeGrad;
+      ctx.lineWidth = (rIdx % 5 === 0 ? 1.75 : 1.05) * (0.7 + 0.35 * vf);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Minimal gallery monograph typography
+    ctx.save();
+    ctx.fillStyle = '#EAE5DC';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+    ctx.fillText('沉浸数据雕塑与数据艺术', 56, 66);
+    ctx.fillStyle = 'rgba(234, 229, 220, 0.52)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('DATA SCULPTURE  ·  42 PARAMETRIC ISO-ELEVATION RIBBONS', 56, 86);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(234, 229, 220, 0.50)';
+    ctx.fillText(`STRATA: ${RIBBONS}   ·   YAW ${(yaw * 57.2958).toFixed(1)}°   ·   t = ${t.toFixed(2)}s`, W - 56, H - 44);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+  window.__ready = true;
+
+  if (!location.search.includes('export=1')) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DUR;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

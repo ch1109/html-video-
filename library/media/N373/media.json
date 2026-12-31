@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "亚瑟拉克汉姆级细密排线透明水彩新艺术藤蔓拱框穿斗篷提灯猫头鹰邮差森林古宅",
+      "alt": "复古欧洲童话绘本（UNLINKED）原创示范作品：亚瑟拉克汉姆级细密排线透明水彩新艺术藤蔓拱框穿斗篷提灯猫头鹰邮差森林古宅。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！独立大师级「复古欧洲童话绘本」插画（致敬 Arthur Rackham 黄金时代绘本）：泛黄细腻古典书页棉纸上，**纤细优雅的钢笔交叉排线与温润通透的橄榄绿、暗赭金、淡靛蓝透明水彩薄染**，外缘自然绕以新艺术风格盘根错节的橡树藤蔓与常春藤拱框，描绘一只戴绒毛圆帽、手提微光黄铜灯笼的小猫头鹰邮差站在爬满苔藓的尖顶童话木屋石阶前。**严格零文字零书名！**画幅 3:4 满出血。\nGolden-age European fairytale book illustration reminiscent of Arthur Rackham on warm aged cream cotton paper, 3:4 vertical full-bleed (strictly ZERO station, ZERO text!). Exquisite delicate fine black dip-pen cross-hatching washed softly in translucent antique watercolor tones of mossy olive, muted ochre gold, dusty indigo, and warm sepia. Naturally entwined Art-Nouveau twisting oak vines and ivy frame a charming cloaked owl postman holding a tiny glowing brass lantern outside a mossy gabled woodland cottage door, strictly NO title, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-375/UNLINKED",
+      "taskId": "F01-375",
+      "file": "example-gemini-3da4c4b5.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "3da4c4b518323d486896e2c5c4545f1a690d0b2e89e35408f3cb2859797fe6b5",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古典欧洲钢笔排线水彩绘本猫头鹰邮差与苔藓尖顶木屋，零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "淡米黄旧纸底色上以细密蘸水钢笔交叉排线配透明水彩罩染绘制山脚木亭小车站。画面偏左木结构候车亭旁站着一名戴鸭舌帽、围格纹围巾、穿褐呢大衣的旅人，背侧面向右侧弯道铁轨，右手提一只棕色皮箱；左侧雕花铁艺木长椅上团卧一只闭眼虎斑猫；右侧铁轨蜿蜒伸向远处淡蓝丘陵、柳树、小石桥与蓬松云朵；四周左右与上缘自然缠绕蓝紫色鸢尾花、红果与 S 形纤细藤蔓植物饰框。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4ac5681b0a7a1d50143f915c26be06e27c0092f58982306c5d79e14c31d67551",
-      "at": "2026-12-27T14:13:53"
+      "at": "2026-12-27T14:13:53",
+      "superseded": true,
+      "supersededBy": "F01-375",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

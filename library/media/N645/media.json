@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "云母微闪矿物岩绘具浅青白紫藤垂蔓与月夜静水哑光质感日本画",
+      "alt": "日本画（W0434）原创示范作品：云母微闪矿物岩绘具浅青白紫藤垂蔓与月夜静水哑光质感日本画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代京都美学「日本画（Nihonga）」原作质感：细腻厚重的日本手工和纸上，使用天然矿物粉碎研磨的**岩绘具（Iwa-enogu）**、蛤粉胡粉与微量银箔层层薄涂，呈现温润厚重、细看略带天然矿物晶体**柔和微弱星点闪光粒感**的哑光表面——清冷薄雾夜空中一枝雅致浅紫白垂落紫藤与数片墨青叶子悬于幽暗寂静水面之上，大片沉静呼吸留白。画幅 2:3 满出血，零文字印章。\nAuthentic contemporary Kyoto Nihonga painting on textured heavy Japanese washi paper, 2:3 vertical full-bleed. Painted exclusively with crushed natural mineral pigments (iwa-enogu), oyster-shell gofun white, sumi ink, and whispered touches of tarnished silver leaf, creating a deeply velvety matte surface shimmering subtly with tiny natural stone-crystal granules. Subject: a serene drooping cluster of pale lavender-white wisteria blossoms and muted indigo leaves suspended over still pale-slate moonlight water amidst generous calm negative space, strictly ZERO seals or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-301/W0434",
+      "taskId": "F01-301",
+      "file": "example-gemini-91dd164d.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "91dd164dcf0f6402885b49282985cee4a33b07a375905eceaef06b34bc73f3f3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "岩绘具矿物颗粒微闪紫藤与银箔月夜水面，哑光沉静。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "绘制于温润微糙和纸上的传统日本画岩绘具作品。群山以厚重哑光且带微细矿物颗粒的青黛、苔绿与灰白胡粉层层晕染，山腰横贯古朴金箔云带并散落细金箔点；左侧柔墨勾勒的木质小站棚内长椅卧着一只虎斑猫，背身穿褐大衣的旅人右手提旧箱子静立站台，铁轨与芒草弯入清寂雾霭山谷。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5406c3194946a7d5856aa0339684b04058af129d8c014cd06c39bdb25d5a578e",
-      "at": "2026-12-27T18:55:43"
+      "at": "2026-12-27T18:55:43",
+      "superseded": true,
+      "supersededBy": "F01-301",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

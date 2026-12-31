@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "海崖赤红古堡弯月与阶梯云带有限色板 8-bit 像素画",
+      "alt": "8-bit 像素艺术（W0320）原创示范作品：海崖赤红古堡弯月与阶梯云带有限色板 8-bit 像素画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1980年代黄金红白机 NES 风格纯正 **8-bit 像素艺术（Authentic 8-Bit Pixel Art）**：清晰硕大锐利的硬边方格像素网格，**严格遵守复古有限低饱和色盘（深藏青、亮青、砖红、暖白与淡金，绝不超过 12 色）**；描绘静谧新月夜空下悬崖海岸上耸立的复古像素石砌古堡与层次分明的像素海浪；**绝对严禁平滑抗锯齿、现代光晕与文字血条 UI，彻底清零小车站**。画幅 4:3 满出血。\nAuthentic classic 1980s NES-era 8-bit pixel art landscape scene, horizontal 4:3 full-bleed. Bold unmistakably large crisp hard-edged square pixel blocks with strictly NO anti-aliasing blur and a tight vintage limited palette (deep navy, crisp cyan, muted brick red, pale ivory, and soft gold). Depicts a dramatic coastal cliff castle silhouetted beneath a retro pixel crescent moon and glowing stars above stepped stylized ocean waves. Pure classic game-art nostalgia — strictly NO train or station, NO modern glow filters, NO score HUD or text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-224/W0320",
+      "taskId": "F01-224",
+      "file": "example-gemini-9312dd60.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "9312dd60ced79b742d37093a78ede0e71084dfd57c858a3e4238b87f7e1ce654",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯正 NES/EGA 四色组限色块面与横向抖动云带，零多余 HUD 与模糊滤镜。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "硬边大方格组成的 8 位像素画，无渐变和抗锯齿，每种物体只用两三种实色：深蓝夜空与白蓝云块下是青绿像素远山，前景铺满绿色砖地与横向铁轨，站棚下长椅坐着一只橘白猫，站棚外站着提旧箱子的像素旅人。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "366e7aeb92f2b43164455ccc3a353a48af499a34b78ecac2cc309b11135869b8",
-      "at": "2026-12-24T22:55:15"
+      "at": "2026-12-24T22:55:15",
+      "superseded": true,
+      "supersededBy": "F01-224",
+      "supersededAt": "2026-12-29T12:03:25"
     },
     {
       "role": "example",

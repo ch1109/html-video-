@@ -1,0 +1,67 @@
+{
+  "id": "N1369",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T21:31:48",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F07-P0 管线 4 60fps HTML 动效样片入库（W1761 交互状态机与条件过渡混合）",
+  "patch": {
+    "name": "交互状态机与条件过渡混合",
+    "summary": "把所有异步界面状态与过渡条件显式收敛为有限状态机，确保无论多快连续操作都不会出现逻辑冲突、卡死或样式重叠。",
+    "lib": "M06",
+    "sub": "点击",
+    "also": [],
+    "origin": "本机 Gemini App 原创零外链 HTML 动效样片",
+    "sourceKey": "GEMINI-F07-P0/W1761/N1369",
+    "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Interactive State Machine & Transitions (交互状态机与条件过渡混合) with window.seekTo(sec).",
+    "spec": {
+      "oneLine": "把所有异步界面状态与过渡条件显式收敛为有限状态机，确保无论多快连续操作都不会出现逻辑冲突、卡死或样式重叠。",
+      "plain": "把所有异步界面状态与过渡条件显式收敛为有限状态机，确保无论多快连续操作都不会出现逻辑冲突、卡死或样式重叠。 深石墨展台左半 4 节点有向状态图（IDLE→HOVER→ACTIVE→SUCCESS）连线脉冲流动，右半主控圆环随状态无缝混合形变。",
+      "core": [
+        "左边用有向箭头图高亮当前触发转移线与脉冲光点，右边主控圆环实时映射微缩放与进度环。",
+        "所有视觉过渡时长与阻尼系数绑定状态转移边，而非零散堆叠布尔值 if/else。",
+        "底部清晰标注实时状态名、缩放倍率与进度百分比。"
+      ],
+      "mistakes": [
+        "靠五六个互相打架的布尔标记位（isLoading/isDone/isHover）控动画：连点两下立刻卡死错位。",
+        "缺少明确的终止/复位转移边：成功态一直悬停无法回退初始态。"
+      ],
+      "aliases": [
+        "Interactive State Machine & Transitions"
+      ],
+      "fit": {
+        "types": "产品动效规范、动态图形样片、交互状态示范、设计评审参考"
+      },
+      "unfit": [
+        "不适合需要重度电影写实光影粒子实拍的镜头。"
+      ],
+      "detail": {
+        "trigger": "左边用有向箭头图高亮当前触发转移线与脉冲光点，右边主控圆环实时映射微缩放与进度环。",
+        "state": "所有视觉过渡时长与阻尼系数绑定状态转移边，而非零散堆叠布尔值 if/else。",
+        "cancel": "底部清晰标注实时状态名、缩放倍率与进度百分比。",
+        "still": "把所有异步界面状态与过渡条件显式收敛为有限状态机，确保无论多快连续操作都不会出现逻辑冲突、卡死或样式重叠。"
+      },
+      "dims": {
+        "motion": "交互状态机与条件过渡混合 · 左边用有向箭头图高亮当前触发转移线与脉冲光点，右边主控圆环实时映射微缩放与进度环。",
+        "transition": "交互状态机与条件过渡混合 · 所有视觉过渡时长与阻尼系数绑定状态转移边，而非零散堆叠布尔值 if/else。",
+        "layout": "交互状态机与条件过渡混合 · 底部清晰标注实时状态名、缩放倍率与进度百分比。"
+      },
+      "cases": [
+        {
+          "title": "交互状态机与条件过渡混合 4s 动态样片",
+          "scene": "深石墨展台左半 4 节点有向状态图（IDLE→HOVER→ACTIVE→SUCCESS）连线脉冲流动，右半主控圆环随状态无缝混合形变。",
+          "motion": "基于确定性 window.seekTo(sec) 0–4.0s 无缝循环演示。"
+        }
+      ],
+      "limits": [
+        "请勿在未留静止阅读窗的文本场景中高速循环闪动。",
+        "靠五六个互相打架的布尔标记位（isLoading/isDone/isHover）控动画：连点两下立刻卡死错位。"
+      ],
+      "en": {
+        "name": "Interactive State Machine & Transitions"
+      }
+    }
+  }
+}

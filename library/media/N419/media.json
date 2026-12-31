@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "佛罗伦萨透视石柱回廊与午后柔光静物油画",
+      "alt": "文艺复兴（横幅 3:2）独立原创示范作品：佛罗伦萨透视石柱回廊与午后柔光静物油画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-035/W0007",
+      "taskId": "F01-035",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-035/images/01.jpg",
+      "prompt": "意大利盛期文艺复兴单点透视石柱回廊：远山 sfumato 空气透视柔和，前景青铜壶与半剖石榴光影和谐，古漆细开片真实。",
+      "file": "example-gemini-fa0fa52f.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "fa0fa52f9cb7c593b1b8a975cbfb6eb3e581fd4461245243a2a866b63bdd06d7",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "意大利盛期文艺复兴单点透视石柱回廊：远山 sfumato 空气透视柔和，前景青铜壶与半剖石榴光影和谐，古漆细开片真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用意大利文艺复兴古典油画技法与严谨单点透视绘制山谷小车站：左侧拱券石柱廊、月台地砖、中央铁轨与右侧木顶候车棚直线齐收于画面中央山谷灭点；中左立着一位披红赭垂坠长袍、解剖比例自然精准且面部带柔和晕涂明暗的青年，右手提旧皮箱，与左侧雕花石长椅上趴卧的虎斑猫形成稳固三角形平衡，远山层叠渐淡发蓝呈现清晰空气透视。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5857ecbfb063f3026fc955a6c1996f53de7ad50e0910d38319a0bb7e7edc1196",
-      "at": "2026-12-27T15:01:56"
+      "at": "2026-12-27T15:01:56",
+      "superseded": true,
+      "supersededBy": "example-gemini-fa0fa52f.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "600g纯棉纸无字古董木活字几何星形朱红黑深凹压痕实拍",
+      "alt": "活字印刷（W0264）原创示范作品：600g纯棉纸无字古董木活字几何星形朱红黑深凹压痕实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "奢华工艺实物斜光微距实拍——无字复古「活版凸版印刷（Deep Deboss Letterpress）」：极其厚实松软蓬松的 600g 象牙纯棉纸面上，**由古老木活字与铜版几何装饰花边、厚实黑圆、朱砂红八角星形与粗细线框用力压印出的极其深邃真实的物理凹陷压槽（Deep Deboss Impression）**；柔和斜侧自然光精确凸显纸面起伏凹影与哑光厚墨颗粒，严格零字母零数字。画幅 2:3 满出血。\nTactile macro studio photograph of an authentic deep-deboss antique Letterpress print with STRICTLY ZERO TEXT, vertical 2:3 full-bleed. Thick pillowy 600gsm deckled warm-ivory cotton paper punched sharply with vintage wood-block geometric printing ornaments: crisp jet-black architectural stripes, solid vermilion-red geometric stars, and minimalist circular border rules stamped deep into the plush fibers. Low grazing directional window light sculpts unmistakable physical sunken letterpress impression shadows and rich matte dry oil-ink tooth. Strictly NO letters, NO words, NO numbers, NO props, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-190/W0264",
+      "taskId": "F01-190",
+      "file": "example-gemini-fd71ccaa.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "fd71ccaa0c89e8ba93d95e7482824a3390262aa50d1c167f2c18deba47ac05d5",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "600g棉纸物理深凹压痕在斜侧光下无比立体真实，零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "厚实米白棉纸上以深藏青与砖红双专色压印的凸版活字风格插画。四角环绕无字几何装饰角花，线条与色块明显凹陷进松软纸纤维并伴随微深的挤墨边缘；左侧木质站棚下长椅卧着一只猫，戴鸭舌帽的旅人右手提旧箱子站在站台边，右侧弯折铁轨通往红黑双色松林与雪峰。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "84cf9f3a737f0d468910a73b536dbca36d61050a55cfe13361a01dd653e5a819",
-      "at": "2026-12-27T18:55:35"
+      "at": "2026-12-27T18:55:35",
+      "superseded": true,
+      "supersededBy": "F01-190",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

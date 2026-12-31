@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1659",
+  "enName": "Humanist Sans Apertures",
+  "definition": "保留古典手写人文笔势与开放舒展字怀（Aperture）的无衬线字体，让 `a / e / s / c` 在极小字号与远距离标牌上依然一眼分明。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "浅米灰三列字体字怀解剖对比板，超大炭黑 a e s 配淡朱红弧线对比 HUMANIST 开放字怀、NEO-GROTESQUE 半闭合与 GEOMETRIC 纯圆",
+  "howToMake": [
+    "重点对比 `a / e / s` 缺口开放度：人文体最舒朗，新怪诞半收紧，几何体趋近正圆。",
+    "机场导视、字幕与小屏界面优先选开放字怀人文无衬线体，显著降低误读率。",
+    "观察双层 `a` 与细微笔画粗细调校，辨别是否自带温润书写节奏。"
+  ],
+  "commonPitfalls": [
+    "在 10px 界面小字或高速动态字幕里硬用闭合度极高的几何体：`e/o/c` 瞬间糊成同形圆饼。",
+    "忽略中英文灰度协调，强行用极粗几何英文字配偏细中文宋体。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "重点对比 `a / e / s` 缺口开放度：人文体最舒朗，新怪诞半收紧，几何体趋近正圆。"
+    },
+    {
+      "label": "排印法则",
+      "text": "机场导视、字幕与小屏界面优先选开放字怀人文无衬线体，显著降低误读率。"
+    },
+    {
+      "label": "校验要点",
+      "text": "观察双层 `a` 与细微笔画粗细调校，辨别是否自带温润书写节奏。"
+    }
+  ],
+  "generalPromptZh": "制作「人文无衬线体」博物馆级满出血字体标本对照板：重点对比 `a / e / s` 缺口开放度：人文体最舒朗，新怪诞半收紧，几何体趋近正圆。 机场导视、字幕与小屏界面优先选开放字怀人文无衬线体，显著降低误读率。 观察双层 `a` 与细微笔画粗细调校，辨别是否自带温润书写节奏。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Humanist Sans Apertures (人文无衬线体): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1659/example-8d741f1d.webp",
+      "title": "人文无衬线体 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "字体气质",
+      "storyNote": "浅米灰三列字体字怀解剖对比板，超大炭黑 a e s 配淡朱红弧线对比 HUMANIST 开放字怀、NEO-GROTESQUE 半闭合与 GEOMETRIC 纯圆",
+      "highlights": "开放字怀守住小字辨识"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 人文无衬线体",
+      "title": "开放字怀守住小字辨识",
+      "longTitle": "在三类无衬线 a e s 字怀开口对比板下方稳妥排列长中文选型建议",
+      "lead": "真正决定小字清晰度的不是有多圆，而是开口处留出的那一口气。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "浅米灰三列字体字怀解剖对比板，超大炭黑 a e s 配淡朱红弧线对比 HUMANIST 开放字怀、NEO-GROTESQUE 半闭合与 GEOMETRIC ",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "重点对比 `a / e / s` 缺口开放度：人文体最舒"
+        },
+        {
+          "label": "排印法则",
+          "value": "机场导视、字幕与小屏界面优先选开放字怀人文无衬线体，显著"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "在 10px 界面小字或高速动态字幕里硬用闭合度极高的几"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "人文无衬线体正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T01:34:28"
+}

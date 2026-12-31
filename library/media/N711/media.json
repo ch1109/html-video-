@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粉蓝樱桃红明黄糖果撞色喷笔原子星芒回旋镖无字复古家用咖啡壶 1950 年代广告",
+      "alt": "1950 年代复古广告（W0462）原创示范作品：粉蓝樱桃红明黄糖果撞色喷笔原子星芒回旋镖无字复古家用咖啡壶 1950 年代广告。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "战后明快乐观的「1950 年代复古广告（1950s Mid-Century Vintage Print Ad）」插画（**零文字零商标！**）：淡淡做旧奶油杂志印面上，鲜亮可爱的**粉湖蓝、樱桃红与明黄糖果撞色**，柔和空气喷笔（Airbrush）加半调圆点质感绘出一台镀铬流线型复古家用滴滤咖啡壶与冒热气的明黄瓷杯，周围跳跃着标志性的**中世纪原子星芒（Starbursts）、抽象回旋镖色块与几何圆点**。画幅 3:4 满出血，零文字。\nJoyful 1950s Mid-Century Modern vintage print advertisement illustration on softly aged cream magazine stock, 3:4 vertical full-bleed (strictly ZERO copy, ZERO brand names, ZERO letters!). Cheerful candy palette of robin's-egg pastel aqua, cherry red, and sunny butter yellow with crisp halftone dots and smooth retro airbrush sheen depicting a gleaming chrome mid-century stovetop coffee pot beside a cheerful yellow cup, floating amidst iconic atomic starbursts, kidney-bean shapes, and boomerangs. Strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-319/W0462",
+      "taskId": "F01-319",
+      "file": "example-gemini-6475b0c5.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "6475b0c5209d71429fd4161f03eb00743fdeed5a1f159c210153a0730dde9add",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "镀铬复古咖啡壶配中世纪原子星芒回旋镖撞色，零文字广告。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "薄荷青、粉蓝、樱桃红与明黄糖果撞色的 1950 年代战后商业广告喷笔水粉插画：穿樱桃红大衣戴白手套与圆帽的微笑女旅人右手提双色旧皮箱、左手轻抬走过站台，左侧黄色长椅上坐着一只橘猫，薄荷绿红顶小车站位于左后方，右侧红米双色柴油列车驶来，远山连绵；四周点缀无字原子星芒、青色回旋镖与红黄青斜切菱形装饰，全图零文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "01ebf3f6f7bd8162f7fd18fbdd91b9c62735b02678e9d641f2ee164eb4205a93",
-      "at": "2026-12-27T18:56:05"
+      "at": "2026-12-27T18:56:05",
+      "superseded": true,
+      "supersededBy": "F01-319",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

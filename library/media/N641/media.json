@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "精细墨线印底手工彩绘开脸红润童子手捧桃莲杨柳青年画",
+      "alt": "杨柳青年画（W0421）原创示范作品：精细墨线印底手工彩绘开脸红润童子手捧桃莲杨柳青年画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "天津「杨柳青年画」半印半画绝技示范：细腻微黄宣纸上以精细工整木版墨线印底，再施**极其柔和秀雅的手工彩绘晕染**：一位憨态可掬、面颊开脸粉嫩白里透红晕的古代发髻童子身着淡桃红石青锦袄，双手开心捧着鲜嫩大寿桃与盛开白粉莲花，衣褶与荷叶过渡温润细腻，尽显北方皇家近畿年画的清雅工细（零文字零假印）。画幅 3:4 满出血。\nAuthentic Yangliuqing woodblock-and-hand-painted New Year print on fine aged cream paper, 3:4 vertical full-bleed. Delicate crisp carved ink linework completed with lush soft manual watercolor shading (ban-yin ban-hua): a cheerful chubby traditional child with rosy hand-blushed cheeks wearing an ornate celadon and blush-pink embroidered jacket, gently cradling a ripe pink peach and blooming lotus blossom. Refined soft pastel-mineral gradations clearly gentler and more detailed than bold folk prints, strictly ZERO text or red seals.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-291/W0421",
+      "taskId": "F01-291",
+      "file": "example-gemini-3278b7eb.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "3278b7ebde586da2a225665deef6a1258679d42e623c81db8ef029c3caf47a96",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "杨柳青半印半画柔雅开脸童子捧桃莲，与粗犷年画区隔鲜明。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "木版细墨线轮廓搭配手工柔彩晕染的杨柳青年画风格小车站。四角以粉嫩工笔荷花、花苞、荷叶与垂柳围合，中景起翘飞檐木站棚挂着红灯笼，戴暖耳棉帽、穿红底团花棉袄、开脸粉嫩带红晕的旅人右手提旧皮箱微笑站立，左侧长椅卧着一只圆润眯眼三花猫，弯折铁轨通往青绿晕染远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ee50ca046e4a7e85172030c57d5ea10d63bdeeb3fb817421019dd1c69e2ded54",
-      "at": "2026-12-27T18:55:42"
+      "at": "2026-12-27T18:55:42",
+      "superseded": true,
+      "supersededBy": "F01-291",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

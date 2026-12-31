@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "文艺复兴红赭粉笔与棕墨马匹前肢骨骼与浅层肌群素描",
+      "alt": "解剖学插画（W0183）：泛暖手工棉纸上古典学术排线并列呈现马匹前肢骨骼结构与肌肉走向，零伪拉丁手写笔记。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "达芬奇/维萨里式红赭粉笔与棕墨手稿，古典马匹前肢骨骼与浅层肌群侧面素描，泛暖手工棉纸 2:3 零假字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N579",
+      "taskId": "W10-N579",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N579.jpg",
+      "file": "example-gemini-2f2b82d5.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "0.67",
+      "sha": "2f2b82d5a3e8e1c04dc7da5092a468eb7b3806e025830cebc21c7208b0e51cbb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "左骨右肌对照极具大师手稿韵味，红赭排线自然克制且无任何假笔记文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "前臂骨骼与肌腱解剖插画",
       "alt": "纯白底面上横向等距并列四幅从浅至深逐层剥离的人体前臂与手部解剖图：最左为表层肌群与腕部白色肌腱，左二将表层肌肉向两侧翻开并用细针牵拉暴露血管与黄色神经，右二剥露深层肌束与肘关节及部分骨骼，最右呈现完整尺骨、桡骨、腕骨与指骨骨架；各图两侧配细直无字引线与圆点，零任何文字或拉丁学名。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "ec2f44b129feaac90db234648aece3573e0a8a35fc6c14a888076d516f964696",
-      "at": "2026-12-27T18:55:22"
+      "at": "2026-12-27T18:55:22",
+      "superseded": true
     }
   ]
 }

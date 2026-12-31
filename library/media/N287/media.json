@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "塞纳河畔杨树碎光与波光帆影外光油画",
+      "alt": "印象主义（横幅 3:2）独立原创示范作品：塞纳河畔杨树碎光与波光帆影外光油画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-046/W0019",
+      "taskId": "F01-046",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A02/F01-046/images/01.jpg",
+      "prompt": "法国印象派塞纳河畔外光油画：明亮并置短笔触捕捉杨树、花草与河面碎光帆影，蓝紫冷影与暖黄高光零死黑。",
+      "file": "example-gemini-10f693e7.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "10f693e769559cf84277e34289806b3e8c2c0eb42f6729dfbf91313647992011",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "法国印象派塞纳河畔外光油画：明亮并置短笔触捕捉杨树、花草与河面碎光帆影，蓝紫冷影与暖黄高光零死黑。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "全图由大量松散短碎的油画并置笔触铺成，阳光透过左侧大树在木质小车站与月台上洒下碎金光斑，阴影呈现柔和的蓝紫色调而非纯黑；戴帽旅人提着旧箱子站在站亭旁，木长椅上趴着一只花猫，铁轨旁小溪映出碎色反光，远处山峦笼罩在淡紫蓝空气光色中。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6124fac70f4254047253b7a391e7bbcda988ced6726e9298826dab1beb90b3d0",
-      "at": "2026-12-27T01:51:33"
+      "at": "2026-12-27T01:51:33",
+      "superseded": true,
+      "supersededBy": "example-gemini-10f693e7.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

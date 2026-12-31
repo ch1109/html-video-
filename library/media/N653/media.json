@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗糙水泥灰泥巨幅墙面厚重赤陶赭黄深蓝史诗劳作收获墨西哥壁画",
+      "alt": "墨西哥壁画（W0447）原创示范作品：粗糙水泥灰泥巨幅墙面厚重赤陶赭黄深蓝史诗劳作收获墨西哥壁画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "迭戈·里维拉史诗精神「墨西哥壁画（Mexican Muralism）」：粗糙干燥的巨幅公共建筑灰泥湿壁画质感，赤陶红、温暖赭黄、钴青深蓝与石灰白粗犷厚重色块，**人物体块结实圆润壮硕、轮廓刚毅粗朗**，密挤排布群像生动叙事乡村丰收劳作、搬运巨大金黄玉米与盛开向日葵的热烈力量感，充满人文土地温度。严禁口号横幅假字！画幅 16:9 满出血。\nMonumental authentic Mexican Muralism fresco painted on rough plaster wall, 16:9 horizontal full-bleed. Inspired by Diego Rivera's sculptural warmth: bold dense crowd composition of sturdy, solidly rounded farm workers gathering abundant golden corn sheaves, woven baskets of tropical fruit, and towering calla lilies against warm sunlit volcanic hills. Bold coarse outlines, earthy terracotta red, raw ochre yellow, deep cobalt blue, and chalky lime-white fresco texture, strictly ZERO slogans, ZERO text or banners.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-308/W0447",
+      "taskId": "F01-308",
+      "file": "example-gemini-0b99022d.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "0b99022d1537f069d73f2b9293471614b38625293e6d943fc2149665c0796b3f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "里维拉级结实圆润群像丰收湿壁画，土地力量感饱满。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "绘制于粗糙灰泥墙面上的墨西哥公共壁画风格小车站群像。斜向延伸的铁轨携喷烟蒸汽机车将画面沿强烈对角线拉开，周围密挤着肩背麻袋、搬运木箱与候车的粗壮劳作群像；前景右侧宽肩厚实的草帽旅人右手提旧皮箱立于石砖站台，右侧木棚下厚重木长椅坐着一只灰猫，远处高耸赤陶与橄榄绿火山山脉配龙舌兰。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f5a5c72e34481dd745d693aeb45c71a638bd673c5c14d1954a311a423b287129",
-      "at": "2026-12-27T18:55:46"
+      "at": "2026-12-27T18:55:46",
+      "superseded": true,
+      "supersededBy": "F01-308",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

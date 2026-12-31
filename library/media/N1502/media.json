@@ -1,0 +1,43 @@
+{
+  "id": "N1502",
+  "items": [
+    {
+      "role": "video",
+      "subject": "混合媒介实拍叠绘片",
+      "alt": "真实质感实拍底片上叠加克制粗笔触逐帧手绘线条与动能标记",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Mixed-Media Rotoscope Collage (混合媒介实拍叠绘片): 1280x720 30fps 8.0s demonstrating 4-act timeline (实拍动作建立, 叠绘动能介入, 质感对冲爆发, 混媒落版收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2081/N1502/video",
+      "file": "video-51006d81.mp4",
+      "poster": "video-51006d81.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "51006d8110456f1845762c5148e8cac7bb1e92ec217cb2a818c2e9153396ff20",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "混合媒介实拍叠绘片 · ACT I 主幕帧",
+      "alt": "真实质感实拍底片上叠加克制粗笔触逐帧手绘线条与动能标记",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Mixed-Media Rotoscope Collage (混合媒介实拍叠绘片): 1280x720 30fps 8.0s demonstrating 4-act timeline (实拍动作建立, 叠绘动能介入, 质感对冲爆发, 混媒落版收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2081/N1502/cover",
+      "file": "example-9e55eb37.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "9e55eb37537fd1aad645ffe75e9abfc4575173bb5223356a51504e04d7f5759d",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

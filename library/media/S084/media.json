@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "巨幅无具象行动绘画黑色甩泼与赭黄钴蓝肌理",
+      "alt": "抽象表现主义（横幅 16:9）独立原创示范作品：巨幅无具象行动绘画黑色甩泼与赭黄钴蓝肌理",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-051/W0028",
+      "taskId": "F01-051",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A03/F01-051/images/01.jpg",
+      "prompt": "巨幅无具象行动绘画：黑漆甩泼滴溅、朱砂钴蓝赭黄厚重刮刀冲撞原色亚麻画布，纯正抽象表现主义身体感与能量。",
+      "file": "example-gemini-b6016cb0.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1344:756",
+      "sha": "b6016cb0e02ccce2c6627c62a6bc96ac8984ae8c4c1a4179f421f4e86fdcebab",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "巨幅无具象行动绘画：黑漆甩泼滴溅、朱砂钴蓝赭黄厚重刮刀冲撞原色亚麻画布，纯正抽象表现主义身体感与能量。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "粗纹亚麻画布上的厚涂抽象表现主义绘画，以红、蓝、黄、黑四色奔放叠加，充满突兀的颜料泼洒、不规则飞点与垂直滴流。厚重笔触与色块交错间勾勒出山脚候车棚、铁轨、远山、提箱人物和长椅上小猫的剪影形态。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "69e17967004f5c8e9d265c1ebb92380b2667c07df80c0b6962e73d3e14b03b09",
-      "at": "2026-12-24T22:54:56"
+      "at": "2026-12-24T22:54:56",
+      "superseded": true,
+      "supersededBy": "example-gemini-b6016cb0.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "014a443fb0656cf2933dc2fcc664796206bd39b0e6d1ce756c02d5931f02029b",
-      "at": "2026-12-24T22:54:57"
+      "at": "2026-12-24T22:54:57",
+      "superseded": true,
+      "supersededBy": "example-gemini-b6016cb0.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     },
     {
       "role": "example",
@@ -47,7 +80,10 @@
       "width": 1344,
       "height": 756,
       "sha": "dc536fb5e9e3dcea4ba614c22fb40766b56e8049841014ccc714208366236f60",
-      "at": "2026-12-27T14:14:06"
+      "at": "2026-12-27T14:14:06",
+      "superseded": true,
+      "supersededBy": "example-gemini-b6016cb0.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "竖幅宣纸孤石修竹与苔点文人水墨清供",
+      "alt": "文人画（竖幅 2:3）独立原创示范作品：竖幅宣纸孤石修竹与苔点文人水墨清供",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-049/W0127",
+      "taskId": "F01-049",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/B05/F01-049/images/01.jpg",
+      "prompt": "明清文人画竖幅宣纸孤石修竹：彻底取代旧小车站 N564！干笔太湖石与个字疏竹浓淡相生，逾半幅空白宣纸气韵孤高，零文字印章。",
+      "file": "example-gemini-29afdfcf.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "29afdfcfafa74d3d208aa36bfcac8e4be45c46db1fffc8467973b3224a5a3c72",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "明清文人画竖幅宣纸孤石修竹：彻底取代旧小车站 N564！干笔太湖石与个字疏竹浓淡相生，逾半幅空白宣纸气韵孤高，零文字印章。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "古旧宣纸文人画。整幅画面过半面积留作纯白空茫的云雾宣纸，左下角仅以疏朗清雅的焦墨淡赭勾勒一株苍松、数竿墨竹与简朴木构小站，长椅上蜷着一只小猫，孤身旅人右手提旧皮箱立于站台，铁轨缓缓隐入淡墨远山与留白之中，严格无题诗、无汉字、无印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f42d8859f0a2fc5617d3f97da854bbe4b59871a2eb51191ab23c5a56a201f30d",
-      "at": "2026-12-27T18:55:17"
+      "at": "2026-12-27T18:55:17",
+      "superseded": true,
+      "supersededBy": "example-gemini-29afdfcf.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

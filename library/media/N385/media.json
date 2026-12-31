@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "浅青灰无缝底悬浮斜方切片低多边形切面灯塔沙滩港口红帆船等距游戏场景",
+      "alt": "低多边形等距游戏场景（UNLINKED）原创示范作品：浅青灰无缝底悬浮斜方切片低多边形切面灯塔沙滩港口红帆船等距游戏场景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！《纪念碑谷》/独立策略游戏级「低多边形等距游戏场景（Low-Poly Isometric Game Island）」：纯净柔和浅青灰无缝背景中央，规整悬浮着一块严格无灭点斜方正交切片微缩海岛——清晰锐利的**硬边平直三角切面（Flat-Shaded Low-Poly）**构成层叠米白悬崖岩石、松翠块面松树、迷你红白条纹灯塔与清透淡蓝半透明海水面上飘着的一艘小小白色几何三角帆船，清爽干净零噪点。画幅 1:1 满出血，零文字。\nCrisp minimalist Low-Poly Isometric 3D game-island diorama render, 1:1 square full-bleed (strictly ZERO train station!). Centered floating against a serene pale mist-cyan seamless studio backdrop, a neat diamond-shaped orthographic cutaway island slice crafted purely from clean unsmoothed flat-shaded geometric triangular facets: terraced warm sandstone cliffs, crisp faceted pine trees, a charming tiny red-and-white striped lighthouse, sandy cove, and clear turquoise water block carrying one miniature white triangular sailboat. Clean modern indie-game daylight polish, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-384/UNLINKED",
+      "taskId": "F01-384",
+      "file": "example-gemini-cc471a64.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "cc471a64218872a08e35f08866f83e79016d5684652f5276f7f142b7ae3be7eb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰低多边形等距切面灯塔海岸小岛与透明水体剖面，秩序满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "柔和浅青灰渐变底中央悬浮一块斜方切片微缩浮岛，底部裸露分层棕色土石多边形剖面。小岛采用严格等距正交视角，一条短铁轨沿左下至右上斜向穿过站台，站台旁立着低多边形木候车棚、无字空白木牌与小路灯；棚前站着右手提棕色方块皮箱的几何小人，棚内木长椅上蜷卧一只折面橘猫，后方耸立由宽大清晰三角形切面拼成的绿色山峰与圆锥松树。全图纯色配柔和环境遮蔽阴影，整幅锐利清晰无文字水印。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "786d340b134a85a060ca4cb07930d422c20a55e4186cf82ed7441584ead2316e",
-      "at": "2026-12-27T14:13:51"
+      "at": "2026-12-27T14:13:51",
+      "superseded": true,
+      "supersededBy": "F01-384",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

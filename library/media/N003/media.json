@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "冰岛黑沙滩低海平线与右三分点孤立白灯标",
+      "alt": "F03 三分构图（W0774）原创示范作品：冰岛黑沙滩低海平线与右三分点孤立白灯标。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "大师级风光摄影示范「三分构图」：辽阔安静的冰岛火山黑沙滩海岸线，**水平海平线精准压在画面下方三分之一处**，上方三分之二交给层叠流动的淡冷灰海雾阴云；**唯一视觉主体——一座纤细孤立的白色木质海岸风向标塔，精准落在右侧纵向三分线的交汇节点上**；左上方极大舒缓的安静天海空间形成极佳平衡张力。真实中画幅冷调自然摄影质感。画幅 16:9 满出血无边框。\nFine-art minimalist landscape photograph cleanly demonstrating the rule of thirds composition, horizontal 16:9 full-bleed. Vast tranquil Icelandic black volcanic sand shoreline at soft overcast dawn: the crisp dark ocean horizon aligns precisely along the lower horizontal third line, leaving two-thirds of the frame to calm layered pearl-gray storm clouds; the sole focal subject — a slender solitary white coastal wooden beacon tower — stands crisply placed right on the lower-right rule-of-thirds intersection point. Expansive quiet sky breathing room to the left and above. Authentic crisp medium-format analog realism, natural restrained slate-and-ivory tones. Strictly no grid overlay lines drawn on image, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F03-002/W0774",
+      "taskId": "F03-002",
+      "file": "example-gemini-648e8a76.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "648e8a76bcbd8b85a14e6836b90c00e6d75b48d34ba359da6c0cd20387ec893d",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "海平线精准压下三分线，白色灯标落右下三分交叉点，零网格辅助线干扰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "横版",
       "alt": "横版 16:9 写实照片：海边木栈道上撑红伞的穿深色外套人物站在右侧三分线上，面朝左侧大片阴天海面，海平线位于上三分之一处。",
       "tool": "Gemini 生图",

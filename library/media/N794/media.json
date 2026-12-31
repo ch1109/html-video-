@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "精密中画幅机械胶片相机等轴测悬浮爆炸分解图",
+      "alt": "F02 结构剖解爆炸图（W0983）原创示范作品：精密中画幅机械胶片相机等轴测悬浮爆炸分解图。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "工业设计博物馆级等轴测结构剖解爆炸图（Exploded View Diagram），零文字标注：极净中性浅冷灰摄影棚无缝背景下，一台经典的复古银黑机械中画幅胶片相机沿着清晰笔直的对角中轴线优雅悬浮分离展开——前组蓝膜玻璃光学镜片、黄铜快门叶片环、精密齿轮咬合组、对焦磨砂屏、金属机身主壳、反光板与皮革背盖各自间距精准，展现极致机械逻辑与真实金属/玻璃/荔枝皮材质。画幅 3:4 满出血无边框。\nPrecision industrial-design 3D studio exploded-view diagram of a classic vintage mechanical medium-format film camera, vertical 3:4 full-bleed on a seamless clean pale cool-gray backdrop. Every intricate internal assembly floats cleanly suspended in exact spaced alignment along a crisp diagonal axis: curved blue-coated optical glass lens elements, brushed brass shutter iris blades, machined steel gear trains, prism viewfinder glass, black anodized metal chassis body, mirror chamber, and pebbled leatherette film back. Razor-sharp technical studio lighting, authentic brushed aluminum, brass, optical glass, and leather textures. Strictly NO labels, NO callout text, NO numbers, NO arrows with words, NO brand logos, NO watermark.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F02-006/W0983",
+      "taskId": "F02-006",
+      "file": "example-gemini-819949cd.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "819949cdb522fe485c98193d0e9cf7a931544b883520059d0064863e440f8346",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "中画幅相机镜片组、黄铜齿轮与机身沿对角轴精准展开，金属玻璃材质工业级，零文字标注。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "两节电池复古手电筒轴向爆炸拆解",
       "alt": "浅灰白方格技术绘图底面上，一支复古橄榄绿铝制手电筒沿约 30 度斜向点画中心轴线从左下至右上等距拆解为 7 个不重叠组件，依次为透明玻璃圆镜片、银色反光碗与灯珠、黄铜灯头压环、橄榄绿滚花筒身、两节无字深蓝圆柱电池、压缩金属弹簧与滚花尾盖，每件各引出一条细黑无字折线引线与圆点。",
       "tool": "Gemini APP",

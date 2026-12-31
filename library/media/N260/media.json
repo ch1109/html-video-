@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "1990s 35mm 彩负机顶直闪夜街红电话亭旁捧花路人街拍",
+      "alt": "胶片直闪（W0356）：机顶硬闪陡亮前景捧花路人并在红电话亭旁甩出窄黑硬影，暗部自然泛微青绿且高光柔滚降。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1990s 35mm 彩色负片机顶直闪街拍，夜路边复古红电话亭旁手拿鲜花路人侧影，暖绿偏色粗颗粒前景硬影，3:2 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N260",
+      "taskId": "W10-N260",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-2/images/N260.jpg",
+      "file": "example-gemini-423ee750.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1.50",
+      "sha": "423ee750b8893f9db27bb79b0707b019ec1a1569306098f8cd8024f1779ab042",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "高光柔和滚降与自然绿偏颗粒极其地道，与冷硬数码直闪形成清晰光学对比。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:44"
+    },
+    {
+      "role": "example",
       "subject": "夜市边吃面的人",
       "alt": "一名穿深色外套的年轻男子坐在昏暗路边摊木桌前，手端白碗用筷子挑着面条正吸进嘴里，抬眼直视镜头略带意外。正面硬闪光照亮他的脸和双手，脸颊和鼻梁有轻微反光，头和肩膀后方的木板上紧贴着清晰硬影，头顶露出一块红色篷布，右侧整条街道几乎全黑，画面带有明显颗粒感且取景略微歪斜。",
       "tool": "image_gen:generate_image",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "3cbd95aa304315bcea8c6bb21b68490a7a1c83bd9be45cdc890873ff0095c87a",
-      "at": "2026-12-25T15:27:01"
+      "at": "2026-12-25T15:27:01",
+      "superseded": true
     },
     {
       "role": "example",
@@ -31,7 +58,8 @@
       "width": 1344,
       "height": 756,
       "sha": "8fb71b6cccc50c290fe6127d5a0b50ddf406a7343dcc46d027715734cb803106",
-      "at": "2026-12-25T15:27:02"
+      "at": "2026-12-25T15:27:02",
+      "superseded": true
     }
   ]
 }

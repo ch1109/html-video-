@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1988年35mm胶片翻拍手绘赛璐璐黄昏天台短发少年定格",
+      "alt": "传统赛璐璐动画（W0206）原创示范作品：1988年35mm胶片翻拍手绘赛璐璐黄昏天台短发少年定格。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1988年经典日本剧场版 35mm 赛璐璐电影真实胶片扫描定格帧（Analog Cel Animation Still）：**极其迷人的真实物理赛璐璐工艺特征**——手绘赛璐璐透明胶片人物（黄昏铁丝网天台靠栏吹风的短发少年背侧影，穿藏青校服外套与白衬衫）与细腻手绘不透明广告彩水粉黄昏云景背景之间存在极其微妙的真实物理层影差与温润复古丙烯漆面；整帧覆以真实的 35mm 胶片轻微粗颗粒、柔和胶片乳剂高光晕与复古暖紫橙暮色，**彻底告别现代廉价数码发光与 AI 磨皮**。画幅 16:9 满出血。\nAuthentic 1988 vintage Japanese theatrical anime film cel frame scanned directly from 35mm analog film stock, horizontal 16:9 full-bleed. Quiet nostalgic golden-dusk rooftop scene overlooking distant suburban tiled rooftops and telegraph wires: a slim short-haired teenage boy seen in contemplative three-quarter profile leaning by a chain-link fence as wind ruffles his hair and white shirt collar. Unmistakable real physical cel-animation craft: crisp hand-inked charcoal-brown painted cel outlines with matte solid acetate paint, faint subtle physical drop-shadow separation over a lush hand-painted gouache sunset cloud background, authentic 35mm film grain, subtle halation glow, muted retro magenta-amber twilight tones. Strictly NO modern glossy digital glow, NO AI smooth skin, NO subtitles, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-158/W0206",
+      "taskId": "F01-158",
+      "file": "example-gemini-8a05fb99.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "8a05fb99576a586c1555e16dc93674a02708f0ad241c33da0a889d7a96b4635b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实35mm胶片颗粒与温润赛璐璐色漆，告别现代廉价HDR光晕。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "经典手绘赛璐璐动画质感：前景提着棕皮箱等车的少年与长椅上三花猫采用清晰黑墨细线与不透明哑光平涂硬影，与后方笔触温润细腻的手绘水粉青山、木结构小车站及铁轨背景形成鲜明层次分离，整幅带柔和模拟胶片颗粒感。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "76174ffde39b33ba237bfc0311bff531e10e58c02033fe81cdbd553adc820f40",
-      "at": "2026-12-27T01:51:37"
+      "at": "2026-12-27T01:51:37",
+      "superseded": true,
+      "supersededBy": "F01-158",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "生宣石青朱砂藤黄与浓墨冲融当代荷塘彩墨画",
+      "alt": "彩墨画（W0093）原创示范作品：生宣石青朱砂藤黄与浓墨冲融当代荷塘彩墨画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "生机磅礴当代「彩墨画（Color Ink Painting）」：高吸水生宣纸面上，**饱和度极高的矿物石青、孔雀石绿、炽热朱砂、藤黄与浓重焦墨大胆并置冲融渗化**，自由恣意地展现出盛夏波光粼粼、荷叶翻卷、红莲绽放的浓郁荷塘景象，既有传统宣纸笔墨渗透，又具震撼的当代色彩表现力，零印章文字。画幅 1:1 满出血无边框。\nVibrant contemporary Chinese Color-Ink (Caimo) painting on absorbent raw Xuan paper, square 1:1 full-bleed. Lush luminous summer lotus pond bursting with bold flowing mineral pigments — rich azurite blue, malachite emerald, luminous gamboge yellow, and vivid cinnabar crimson blossoms — fusing dramatically directly into expressive wet jet-black Chinese ink strokes across soft fibrous paper bleeding edges. Harmonious balance of Eastern ink rhythm and fearless contemporary chromatic intensity. Strictly ZERO calligraphy text, ZERO red seal stamps, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-106/W0093",
+      "taskId": "F01-106",
+      "file": "example-gemini-1c2531ba.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "1c2531ba725d909fd40c71075a320ab531c8378d9daee227a8f71383f729bc70",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "饱满矿物重彩石青朱砂与浓墨大胆冲融生宣渗化，生命力极强。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "宣纸现代彩墨画。高饱和度的石青、石绿、朱砂红与金赭彩料与豪放焦墨在湿润宣纸上强烈碰撞渗化，色彩与墨色分庭抗礼；左侧蜿蜒铁轨与苍松峻岭被浓郁彩墨渲染，右侧木构候车亭下站立一位身旁放着行李箱的旅人，长椅上蜷卧着一只橘白猫，全图无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "7cd866386ef704b5c881be10fef162449a20baa451f83875b8c788c1911635de",
-      "at": "2026-12-27T18:55:10"
+      "at": "2026-12-27T18:55:10",
+      "superseded": true,
+      "supersededBy": "F01-106",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

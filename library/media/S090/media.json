@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "象牙白骨瓷与深墨绿凹槽自相似螺旋数学分形微距雕塑",
+      "alt": "分形艺术（W0521）：摆脱荧光紫粉旧套路，以温润哑光骨瓷质感呈现精密嵌套无限自相似螺旋褶皱。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "雕塑级象牙白与深墨绿数学分形微距，精密自相似螺旋褶皱呈陶瓷质感，严禁廉价荧光紫粉，1:1 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/S090",
+      "taskId": "W10-S090",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-3/images/S090.jpg",
+      "file": "example-gemini-be1d67cf.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1.00",
+      "sha": "be1d67cfab92e6c30e89d7f936db98bdb194d2e92eeee12705a91802146211f0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "把数学自相似美学升华为博物馆级骨瓷艺术品，侧光景深极优雅。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:45"
+    },
+    {
+      "role": "example",
       "subject": "旋进去的鹦鹉螺",
       "alt": "铺满画面的剖开鹦鹉螺分形结构，每个弧形腔室内部都精确嵌套着一只完整缩小的鹦鹉螺，小螺腔里再逐层生出更小的螺壳，整体按稳定对数螺线旋向画面右侧三分之一的发光中心，色彩从外围深蓝平滑过渡到中段青绿，最终汇聚成暖金色核心。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "892136817f3d6d34d211aeb749cbbcd56c9fb624b5f1354d96fa25d76da08d59",
-      "at": "2026-12-25T11:06:07"
+      "at": "2026-12-25T11:06:07",
+      "superseded": true
     },
     {
       "role": "example",
@@ -31,7 +58,8 @@
       "width": 1344,
       "height": 756,
       "sha": "058b98784c4271469468e0fa2cc6e70d7a8d835208f642b778771f035f3f161f",
-      "at": "2026-12-25T11:06:08"
+      "at": "2026-12-25T11:06:08",
+      "superseded": true
     },
     {
       "role": "example",
@@ -47,7 +75,8 @@
       "width": 1344,
       "height": 756,
       "sha": "e945d0ff2e7c87242449ce2abc0de88dc8091b4bc2aef8f2771c0ad4d30c4e8b",
-      "at": "2026-12-27T14:14:07"
+      "at": "2026-12-27T14:14:07",
+      "superseded": true
     }
   ]
 }

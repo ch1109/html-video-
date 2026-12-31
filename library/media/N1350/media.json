@@ -1,0 +1,39 @@
+{
+  "id": "N1350",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 欧式拱廊庭院关卡：1 米米格灰盒白盒原型 vs 电影级路径追踪成品场景对照",
+      "alt": "严格锁死每一级台阶、双层拱门、中央水池与远景钟楼剪影：前态带 1 米米格线的纯灰基础几何体块，后态转为暖阳风化石砖拱廊、清澈水池与攀藤橄榄树成品。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Greybox & Whitebox Level Blockout (灰盒白盒关卡空间原型), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1717/N1350/before",
+      "file": "before-7748e8c4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "7748e8c4e807fa1a13858a0645f67a823cf8a6621015433372b30c99b1366138",
+      "at": "2026-12-30T21:15:42"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 欧式拱廊庭院关卡：1 米米格灰盒白盒原型 vs 电影级路径追踪成品场景对照",
+      "alt": "严格锁死每一级台阶、双层拱门、中央水池与远景钟楼剪影：前态带 1 米米格线的纯灰基础几何体块，后态转为暖阳风化石砖拱廊、清澈水池与攀藤橄榄树成品。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Greybox & Whitebox Level Blockout (灰盒白盒关卡空间原型), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1717/N1350/after",
+      "file": "after-cb77b490.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "cb77b490f29f9908c3bb2b02d2070966880c4ccaf4ab38c560c5433c77e4d3bc",
+      "at": "2026-12-30T21:15:42"
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F08 逐帧手绘动画示范 — 飞鸟、纸船与跃起水滴</title>
+  <style>
+    :root {
+      --bg: #FAFAFB;
+      --surface: #FFFFFF;
+      --border: #E6E7EB;
+      --text: #111113;
+      --muted: #5C5E66;
+      --accent: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --onion-prev: #2563EB;
+      --onion-next: #D97706;
+      --shadow: 0 12px 32px rgba(17, 17, 19, 0.06), 0 2px 6px rgba(17, 17, 19, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 20px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .exhibit {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 640px;
+    }
+
+    .telemetry {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      min-width: 96px;
+      box-shadow: 0 2px 6px rgba(17, 17, 19, 0.02);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #FCFBF8;
+      border-bottom: 1px solid var(--border);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-badge {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .dot.paused { background: #A1A1AA; }
+
+    .controls-panel {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      background: #F4F5F7;
+      border-color: #D2D5DC;
+    }
+
+    button.primary {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    button.primary:hover {
+      background: #27272A;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: #F3F4F6;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .seg button.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(17, 17, 19, 0.08);
+    }
+
+    .toggle-btn.active {
+      background: var(--accent-soft);
+      border-color: #BFDBFE;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+    }
+
+    .frame-cell {
+      padding: 8px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      position: relative;
+    }
+
+    .frame-cell:hover {
+      border-color: #CBD5E1;
+      color: var(--text);
+    }
+
+    .frame-cell.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 650;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);
+    }
+
+    .frame-cell.prev-onion {
+      border-color: rgba(37, 99, 235, 0.45);
+      background: rgba(37, 99, 235, 0.07);
+    }
+
+    .frame-cell.next-onion {
+      border-color: rgba(217, 119, 6, 0.45);
+      background: rgba(217, 119, 6, 0.07);
+    }
+
+    .legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="exhibit">
+    <header class="header">
+      <div>
+        <div class="tag">F08 · 逐帧手绘动画 FRAME-BY-FRAME</div>
+        <h1>手绘墨线逐帧循环：飞鸟、纸船与跃起水滴</h1>
+        <p class="subtitle">
+          共 12 张独立关键帧循环绘制。逐帧动画通过每帧独立重绘轮廓与姿态产生生命感，开启「洋葱皮」可观察前后帧运动弧线，开启「沸腾线」可体验纸面手绘笔触的轻微颤动。
+        </p>
+      </div>
+      <div class="telemetry">
+        <div class="stat-pill">
+          <span class="stat-label">当前关键帧</span>
+          <span class="stat-value" id="frameCounter">01 / 12</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">播放帧率</span>
+          <span class="stat-value" id="fpsDisplay">12 fps</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stage-card">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="960" height="540"></canvas>
+        <div class="canvas-badge">
+          <span class="dot" id="statusDot"></span>
+          <span id="poseLabel">帧 01 · 振翅高点 / 水滴蓄势</span>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-row">
+          <div class="btn-group">
+            <button id="playPauseBtn" class="primary">暂停</button>
+            <button id="resetBtn">重置</button>
+            <button id="prevBtn">上一帧</button>
+            <button id="nextBtn">下一帧</button>
+          </div>
+
+          <div class="btn-group">
+            <div class="seg" role="group" aria-label="帧率切换">
+              <button data-fps="6">6 fps</button>
+              <button data-fps="12" class="active">12 fps</button>
+              <button data-fps="24">24 fps</button>
+            </div>
+            <button id="boilingBtn" class="toggle-btn active">沸腾线微颤：开</button>
+            <button id="onionBtn" class="toggle-btn active">洋葱皮残影：开</button>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+
+        <div class="legend">
+          <div class="legend-items">
+            <span class="swatch"><i style="background:#1A1A1E"></i>当前帧墨线</span>
+            <span class="swatch"><i style="background:rgba(37,99,235,0.45)"></i>洋葱皮前 2 帧（蓝）</span>
+            <span class="swatch"><i style="background:rgba(217,119,6,0.45)"></i>洋葱皮后 1 帧（琥珀）</span>
+          </div>
+          <span>点击下方帧号或按左右方向键可逐帧检视</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const frameCounterEl = document.getElementById('frameCounter');
+      const fpsDisplayEl = document.getElementById('fpsDisplay');
+      const poseLabelEl = document.getElementById('poseLabel');
+      const statusDotEl = document.getElementById('statusDot');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const boilingBtn = document.getElementById('boilingBtn');
+      const onionBtn = document.getElementById('onionBtn');
+      const timelineEl = document.getElementById('timeline');
+      const fpsButtons = document.querySelectorAll('[data-fps]');
+
+      const TOTAL_FRAMES = 12;
+      let currentFrame = 0;
+      let boilStep = 0;
+      let fps = 12;
+      let isPlaying = true;
+      let showBoiling = true;
+      let showOnion = true;
+      let lastTick = 0;
+
+      // Deterministic pseudo-random hash (no Math.random)
+      function hash(seed) {
+        const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+        return x - Math.floor(x);
+      }
+
+      function jitter(seed, amp) {
+        if (!showBoiling) return 0;
+        return (hash(seed) * 2 - 1) * amp;
+      }
+
+      // 12 hand-crafted keyframe pose definitions
+      const KEYFRAMES = [
+        { label: '振翅高点 · 水滴蓄势', bodyY: -22, bodyTilt: -0.06, w1: [-52, -74], w2: [-14, -56], wTip: [-88, -112], bwTip: [28, -94], tail: [72, 6], boatY: 0, boatRot: -0.04, drop: { phase: 'crest', x: 356, y: 392, sx: 1.25, sy: 0.72, alpha: 0.85 }, splash: 0 },
+        { label: '蓄力下压 · 水滴跃出', bodyY: -18, bodyTilt: 0.02, w1: [-28, -46], w2: [4, -26], wTip: [-58, -68], bwTip: [46, -54], tail: [74, 2], boatY: -4, boatRot: -0.01, drop: { phase: 'rise', x: 372, y: 348, sx: 0.72, sy: 1.42, alpha: 1 }, splash: 0.25 },
+        { label: '全力下扑 · 水滴升空', bodyY: -6, bodyTilt: 0.08, w1: [-8, 12], w2: [14, 18], wTip: [-32, 34], bwTip: [52, 8], tail: [76, -8], boatY: -7, boatRot: 0.03, drop: { phase: 'rise', x: 394, y: 292, sx: 0.78, sy: 1.32, alpha: 1 }, splash: 0.55 },
+        { label: '羽翼极低 · 纸船昂首', bodyY: 10, bodyTilt: 0.11, w1: [8, 56], w2: [24, 42], wTip: [-6, 98], bwTip: [56, 52], tail: [74, -14], boatY: -9, boatRot: 0.055, drop: { phase: 'apex', x: 422, y: 248, sx: 0.92, sy: 1.12, alpha: 1 }, splash: 0.85 },
+        { label: '气流托举 · 水滴悬停', bodyY: 16, bodyTilt: 0.05, w1: [16, 48], w2: [30, 32], wTip: [14, 84], bwTip: [50, 44], tail: [70, -10], boatY: -6, boatRot: 0.04, drop: { phase: 'apex', x: 452, y: 230, sx: 1.04, sy: 0.98, alpha: 1 }, splash: 0 },
+        { label: '收翼回折 · 弧线转折', bodyY: 12, bodyTilt: -0.02, w1: [2, 18], w2: [20, 10], wTip: [28, 36], bwTip: [38, 16], tail: [68, -2], boatY: -2, boatRot: 0.015, drop: { phase: 'fall', x: 482, y: 246, sx: 0.94, sy: 1.08, alpha: 1 }, splash: 0 },
+        { label: '肘部上提 · 水滴加速', bodyY: 2, bodyTilt: -0.08, w1: [-18, -16], w2: [4, -12], wTip: [16, -4], bwTip: [24, -14], tail: [70, 8], boatY: 3, boatRot: -0.02, drop: { phase: 'fall', x: 508, y: 286, sx: 0.78, sy: 1.34, alpha: 1 }, splash: 0 },
+        { label: '羽尖拖曳 · 纸船入谷', bodyY: -10, bodyTilt: -0.11, w1: [-36, -44], w2: [-8, -32], wTip: [-18, -28], bwTip: [12, -40], tail: [74, 14], boatY: 6, boatRot: -0.045, drop: { phase: 'fall', x: 530, y: 344, sx: 0.7, sy: 1.46, alpha: 1 }, splash: 0 },
+        { label: '舒展上扬 · 落水刹那', bodyY: -19, bodyTilt: -0.09, w1: [-48, -64], w2: [-14, -46], wTip: [-54, -76], bwTip: [14, -68], tail: [76, 12], boatY: 5, boatRot: -0.035, drop: { phase: 'hit', x: 546, y: 390, sx: 1.48, sy: 0.56, alpha: 0.95 }, splash: 0.15 },
+        { label: '羽翼舒展 · 涟漪扩散', bodyY: -24, bodyTilt: -0.05, w1: [-56, -78], w2: [-18, -58], wTip: [-80, -106], bwTip: [22, -88], tail: [74, 8], boatY: 2, boatRot: -0.015, drop: { phase: 'ripple', x: 546, y: 396, sx: 1.8, sy: 0.4, alpha: 0.6 }, splash: 0.5 },
+        { label: '滑翔滞空 · 水花微散', bodyY: -25, bodyTilt: -0.04, w1: [-58, -80], w2: [-18, -60], wTip: [-92, -118], bwTip: [26, -98], tail: [72, 6], boatY: 0, boatRot: -0.01, drop: { phase: 'ripple', x: 546, y: 398, sx: 2.2, sy: 0.3, alpha: 0.3 }, splash: 0.85 },
+        { label: '微沉预备 · 循环衔接', bodyY: -24, bodyTilt: -0.05, w1: [-55, -77], w2: [-16, -58], wTip: [-90, -115], bwTip: [28, -96], tail: [72, 6], boatY: 1, boatRot: -0.025, drop: { phase: 'crest', x: 356, y: 396, sx: 1.1, sy: 0.8, alpha: 0.4 }, splash: 0 }
+      ];
+
+      // Pre-render subtle deterministic paper grain texture
+      const paperCanvas = document.createElement('canvas');
+      paperCanvas.width = 960;
+      paperCanvas.height = 540;
+      const pctx = paperCanvas.getContext('2d');
+      pctx.fillStyle = '#FCFBF8';
+      pctx.fillRect(0, 0, 960, 540);
+      for (let i = 0; i < 4200; i++) {
+        const px = hash(i * 1.37) * 960;
+        const py = hash(i * 2.91 + 17) * 540;
+        const a = 0.015 + hash(i * 4.13) * 0.028;
+        pctx.fillStyle = hash(i * 7.1) > 0.5 ? 'rgba(90, 82, 70, ' + a + ')' : 'rgba(255, 255, 255, ' + (a * 1.4) + ')';
+        pctx.fillRect(px, py, 1.5, 1.5);
+      }
+      // Subtle animation pegbar holes at top edge (authentic 2D light-table reference)
+      pctx.strokeStyle = 'rgba(17, 17, 19, 0.08)';
+      pctx.lineWidth = 1.2;
+      [340, 480, 620].forEach(function (hx, idx) {
+        pctx.beginPath();
+        if (idx === 1) {
+          pctx.arc(hx, 22, 6, 0, Math.PI * 2);
+        } else {
+          pctx.roundRect(hx - 14, 17, 28, 10, 5);
+        }
+        pctx.stroke();
+      });
+
+      // Helper: draw hand-inked quadratic curve with subtle boiling wobble
+      function inkPath(points, closePath, seedBase, strokeColor, lineWidth, fillColor) {
+        ctx.beginPath();
+        const pts = points.map(function (pt, idx) {
+          return [
+            pt[0] + jitter(seedBase + idx * 13.7, 1.35),
+            pt[1] + jitter(seedBase + idx * 19.3 + 5, 1.35)
+          ];
+        });
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1];
+          const curr = pts[i];
+          const mx = (prev[0] + curr[0]) * 0.5;
+          const my = (prev[1] + curr[1]) * 0.5;
+          ctx.quadraticCurveTo(prev[0], prev[1], mx, my);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last[0], last[1]);
+        if (closePath) ctx.closePath();
+        if (fillColor) {
+          ctx.fillStyle = fillColor;
+          ctx.fill();
+        }
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = lineWidth;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
+
+      function drawSceneFrame(frameIdx, mode, alpha) {
+        const pose = KEYFRAMES[frameIdx];
+        const seed = (frameIdx + 1) * 100 + boilStep * 17;
+        const isMain = mode === 'main';
+        const inkColor = isMain
+          ? '#1A1A1E'
+          : (mode === 'prev' ? '#2563EB' : '#D97706');
+        const accentColor = isMain ? '#1D4ED8' : inkColor;
+        const fillPaper = isMain ? '#FFFDF9' : null;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // 1. Subtle motion arc guide (only on main frame when onion skin is enabled)
+        if (isMain && showOnion) {
+          ctx.save();
+          ctx.setLineDash([4, 6]);
+          ctx.strokeStyle = 'rgba(29, 78, 216, 0.22)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(356, 392);
+          ctx.quadraticCurveTo(452, 195, 546, 392);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2. Flying Swallow / Songbird (upper left-center)
+        const bx = 468 + Math.sin((frameIdx / TOTAL_FRAMES) * Math.PI * 2) * 10;
+        const by = 178 + pose.bodyY;
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(pose.bodyTilt);
+
+        // Far wing (behind body)
+        inkPath([
+          [-6, -8],
+          [pose.bwTip[0] * 0.5, pose.bwTip[1] * 0.55],
+          [pose.bwTip[0], pose.bwTip[1]],
+          [pose.bwTip[0] * 0.72 + 18, pose.bwTip[1] * 0.45 + 10],
+          [16, -2]
+        ], true, seed + 10, inkColor, 2.2, isMain ? '#F3F4F6' : null);
+
+        // Tail feathers (forked swallow tail)
+        inkPath([
+          [28, -2],
+          [pose.tail[0], pose.tail[1] - 11],
+          [pose.tail[0] - 18, pose.tail[1] + 1],
+          [pose.tail[0] - 4, pose.tail[1] + 14],
+          [26, 8]
+        ], true, seed + 25, inkColor, 2.3, fillPaper);
+
+        // Bird torso & head
+        inkPath([
+          [-44, -4],
+          [-32, -18],
+          [-8, -16],
+          [28, -6],
+          [34, 5],
+          [8, 16],
+          [-24, 12],
+          [-44, -4]
+        ], true, seed + 40, inkColor, 2.6, fillPaper);
+
+        // Beak
+        inkPath([
+          [-42, -5],
+          [-58, -2],
+          [-41, 2]
+        ], true, seed + 55, inkColor, 2.2, isMain ? '#1D4ED8' : null);
+
+        // Eye dot
+        ctx.beginPath();
+        ctx.arc(-30 + jitter(seed + 60, 0.7), -7 + jitter(seed + 61, 0.7), 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = inkColor;
+        ctx.fill();
+
+        // Near wing (expressive articulated primary feathers)
+        inkPath([
+          [-14, -4],
+          [pose.w1[0], pose.w1[1]],
+          [pose.wTip[0], pose.wTip[1]],
+          [pose.wTip[0] * 0.65 + 20, pose.wTip[1] * 0.65 + 14],
+          [pose.w2[0], pose.w2[1]],
+          [18, 4]
+        ], true, seed + 70, inkColor, 2.7, fillPaper);
+
+        // Inner wing feather line strokes
+        if (isMain) {
+          inkPath([
+            [pose.w1[0] * 0.6, pose.w1[1] * 0.6],
+            [pose.wTip[0] * 0.78 + 8, pose.wTip[1] * 0.78 + 8]
+          ], false, seed + 88, 'rgba(26, 26, 30, 0.55)', 1.4, null);
+        }
+
+        ctx.restore();
+
+        // 3. Leaping Water Droplet (middle-lower arc)
+        const d = pose.drop;
+        if (d.alpha > 0.05) {
+          ctx.save();
+          ctx.globalAlpha = alpha * d.alpha;
+          ctx.translate(d.x, d.y);
+          const tilt = d.phase === 'rise' ? -0.35 : (d.phase === 'fall' ? 0.38 : 0);
+          ctx.rotate(tilt);
+          ctx.scale(d.sx, d.sy);
+          inkPath([
+            [0, -16],
+            [11, -1],
+            [10, 11],
+            [0, 15],
+            [-10, 11],
+            [-11, -1],
+            [0, -16]
+          ], true, seed + 120, accentColor, 2.3, isMain ? 'rgba(29, 78, 216, 0.14)' : null);
+          ctx.restore();
+        }
+
+        // Splash crown & concentric ripple
+        if (pose.splash > 0) {
+          const sx = pose.drop.phase === 'rise' || pose.drop.phase === 'apex' ? 356 : 546;
+          const sy = 398;
+          const r = 12 + pose.splash * 44;
+          ctx.save();
+          ctx.globalAlpha = alpha * (1 - pose.splash * 0.75);
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, r, r * 0.24, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = accentColor;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Tiny secondary splash beads
+          for (let k = -1; k <= 1; k += 2) {
+            const dx = sx + k * (14 + pose.splash * 26);
+            const dy = sy - (1 - pose.splash) * 24 - 4;
+            ctx.beginPath();
+            ctx.arc(dx, dy, 2.4, 0, Math.PI * 2);
+            ctx.fillStyle = accentColor;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 4. Origami Paper Boat (right-lower riding the wave)
+        const boatX = 685;
+        const boatY = 382 + pose.boatY;
+        ctx.save();
+        ctx.translate(boatX, boatY);
+        ctx.rotate(pose.boatRot);
+
+        // Hull
+        inkPath([
+          [-62, -6],
+          [-42, 20],
+          [42, 20],
+          [64, -8],
+          [0, 2],
+          [-62, -6]
+        ], true, seed + 160, inkColor, 2.5, fillPaper);
+
+        // Center sail pyramid
+        inkPath([
+          [-28, -2],
+          [2, -52],
+          [30, -3],
+          [0, 2],
+          [-28, -2]
+        ], true, seed + 180, inkColor, 2.5, isMain ? '#F5F7FA' : null);
+
+        // Center crease line
+        inkPath([
+          [2, -52],
+          [0, 2]
+        ], false, seed + 195, inkColor, 1.6, null);
+
+        ctx.restore();
+
+        // 5. Rolling Hand-Inked Water Waves (full width, phase-shifted across 12 frames)
+        if (isMain) {
+          const phase = (frameIdx / TOTAL_FRAMES) * Math.PI * 2;
+          for (let layer = 0; layer < 2; layer++) {
+            const baseY = 402 + layer * 24;
+            const wavePts = [];
+            for (let x = 64; x <= 896; x += 32) {
+              const y = baseY + Math.sin(x * 0.018 - phase + layer * 1.4) * (7 - layer * 2);
+              wavePts.push([x, y]);
+            }
+            inkPath(
+              wavePts,
+              false,
+              seed + 220 + layer * 40,
+              layer === 0 ? '#1A1A1E' : 'rgba(29, 78, 216, 0.32)',
+              layer === 0 ? 2.4 : 1.7,
+              null
+            );
+          }
+
+          // Distant ink horizon accent strokes
+          inkPath([[110, 366], [235, 366]], false, seed + 300, 'rgba(26, 26, 30, 0.16)', 1.3, null);
+          inkPath([[760, 362], [855, 362]], false, seed + 315, 'rgba(26, 26, 30, 0.16)', 1.3, null);
+        }
+
+        ctx.restore();
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(paperCanvas, 0, 0);
+
+        if (showOnion) {
+          const prev2 = (currentFrame - 2 + TOTAL_FRAMES) % TOTAL_FRAMES;
+          const prev1 = (currentFrame - 1 + TOTAL_FRAMES) % TOTAL_FRAMES;
+          const next1 = (currentFrame + 1) % TOTAL_FRAMES;
+          drawSceneFrame(prev2, 'prev', 0.14);
+          drawSceneFrame(prev1, 'prev', 0.28);
+          drawSceneFrame(next1, 'next', 0.22);
+        }
+
+        drawSceneFrame(currentFrame, 'main', 1.0);
+        updateUI();
+      }
+
+      function updateUI() {
+        const numStr = String(currentFrame + 1).padStart(2, '0');
+        frameCounterEl.textContent = numStr + ' / ' + TOTAL_FRAMES;
+        fpsDisplayEl.textContent = fps + ' fps';
+        poseLabelEl.textContent = '帧 ' + numStr + ' · ' + KEYFRAMES[currentFrame].label;
+        statusDotEl.className = isPlaying ? 'dot' : 'dot paused';
+        playPauseBtn.textContent = isPlaying ? '暂停' : '播放';
+
+        const prev1 = (currentFrame - 1 + TOTAL_FRAMES) % TOTAL_FRAMES;
+        const prev2 = (currentFrame - 2 + TOTAL_FRAMES) % TOTAL_FRAMES;
+        const next1 = (currentFrame + 1) % TOTAL_FRAMES;
+
+        const cells = timelineEl.children;
+        for (let i = 0; i < cells.length; i++) {
+          let cls = 'frame-cell';
+          if (i === currentFrame) cls += ' active';
+          else if (showOnion && (i === prev1 || i === prev2)) cls += ' prev-onion';
+          else if (showOnion && i === next1) cls += ' next-onion';
+          cells[i].className = cls;
+        }
+      }
+
+      // Build 12-frame interactive timeline
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'frame-cell';
+        cell.textContent = String(i + 1).padStart(2, '0');
+        cell.addEventListener('click', (function (idx) {
+          return function () {
+            isPlaying = false;
+            currentFrame = idx;
+            boilStep++;
+            render();
+          };
+        })(i));
+        timelineEl.appendChild(cell);
+      }
+
+      playPauseBtn.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        lastTick = performance.now();
+        updateUI();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        currentFrame = 0;
+        boilStep = 0;
+        lastTick = performance.now();
+        render();
+      });
+
+      prevBtn.addEventListener('click', function () {
+        isPlaying = false;
+        currentFrame = (currentFrame - 1 + TOTAL_FRAMES) % TOTAL_FRAMES;
+        boilStep++;
+        render();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        isPlaying = false;
+        currentFrame = (currentFrame + 1) % TOTAL_FRAMES;
+        boilStep++;
+        render();
+      });
+
+      boilingBtn.addEventListener('click', function () {
+        showBoiling = !showBoiling;
+        boilingBtn.classList.toggle('active', showBoiling);
+        boilingBtn.textContent = '沸腾线微颤：' + (showBoiling ? '开' : '关');
+        render();
+      });
+
+      onionBtn.addEventListener('click', function () {
+        showOnion = !showOnion;
+        onionBtn.classList.toggle('active', showOnion);
+        onionBtn.textContent = '洋葱皮残影：' + (showOnion ? '开' : '关');
+        render();
+      });
+
+      fpsButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          fps = Number(btn.getAttribute('data-fps'));
+          fpsButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          updateUI();
+        });
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          isPlaying = false;
+          currentFrame = (currentFrame + 1) % TOTAL_FRAMES;
+          boilStep++;
+          render();
+        } else if (e.key === 'ArrowLeft') {
+          isPlaying = false;
+          currentFrame = (currentFrame - 1 + TOTAL_FRAMES) % TOTAL_FRAMES;
+          boilStep++;
+          render();
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          isPlaying = !isPlaying;
+          lastTick = performance.now();
+          updateUI();
+        }
+      });
+
+      function loop(now) {
+        if (isPlaying) {
+          const interval = 1000 / fps;
+          if (now - lastTick >= interval) {
+            lastTick = now - ((now - lastTick) % interval);
+            currentFrame = (currentFrame + 1) % TOTAL_FRAMES;
+            boilStep++;
+            render();
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      render();
+      lastTick = performance.now();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

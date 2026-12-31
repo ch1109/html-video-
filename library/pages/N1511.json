@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N1511",
+  "enName": "Fractional Brownian Motion",
+  "definition": "将多层不同频率与衰减振幅的基础噪声逐层累加（Octaves），构造出自然山脉、海面与大理石般的多尺度细节。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "多倍频程平滑梯度噪声按倍频递增与振幅衰减叠加，呈现实体地形等高线与云雾纹理",
+  "howToMake": [
+    "约定基准频率与 lacunarity（约 2.0）、persistence（约 0.5）。",
+    "每层叠加施加小角度旋转矩阵打破水平垂直网格伪影。",
+    "用平滑等高带或微光照法线凸显多尺度层次而非刺眼白噪。"
+  ],
+  "commonPitfalls": [
+    "振幅衰减系数接近 1.0：高频炸裂退化成雪花砂纸。",
+    "未做每层偏移打散，所有波峰全挤在原点形成对称花瓣。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.4s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「分形布朗多频噪声」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Fractional Brownian Motion (分形布朗多频噪声): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N1511/video-dadc3568.mp4",
+      "title": "分形布朗多频噪声 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "图形",
+      "storyNote": "多倍频程平滑梯度噪声按倍频递增与振幅衰减叠加，呈现实体地形等高线与云雾纹理",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.4s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "octaves",
+        "label": "叠加层数",
+        "effect": "决定纹理微细节丰富程度",
+        "example": "6"
+      },
+      {
+        "key": "persistence",
+        "label": "振幅衰减",
+        "effect": "调节宏观起伏与高频粗糙度比例",
+        "example": "0.52"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.4s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「分形布朗多频噪声」，固定参数槽位：octaves, persistence。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.4s)",
+        "media": "file:N1511/example-72c9ab8c.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N1511/variant-fc59e585.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "叠加层数（6）",
+      "振幅衰减（0.52）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:52:50"
+}

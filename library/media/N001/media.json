@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1910年代英式古书淡彩雨中撑伞穿过石墙花园的獾先生",
+      "alt": "复古英国儿童绘本（W0134）原创示范作品：1910年代英式古书淡彩雨中撑伞穿过石墙花园的獾先生。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1910年代伦敦古董儿童书扫描质感：微黄老棉纸、真实淡褪水彩与略显颤抖的手绘棕褐墨线，雨雾中穿旧呢大衣撑油纸伞穿过青苔石墙花园的獾先生；保留老石版书微弱颗粒、墨晕与纸张纤维，**拒绝现代平滑数码插画感与AI磨皮光泽**，零文字零边框。画幅 3:4 满出血。\nAuthentic scanned 1910s antique British children's book illustration, vertical 3:4 full-bleed. Soft slightly faded botanical watercolor and fine sepia dip-pen ink on aged yellowed cotton rag paper showing genuine vintage lithograph grain and tiny imperfect ink bleeds. A dignified badger wearing a worn tweed coat carries a waxed paper umbrella through a misty rain-dampened English stone-wall garden lush with foxgloves and damp moss. Subtle asymmetric storybook framing, quiet natural overcast light, heirloom tactile imperfection — strictly NO glossy modern digital CG sheen, NO AI plastic polish, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-149/W0134",
+      "taskId": "F01-149",
+      "file": "example-gemini-ea5311c5.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "ea5311c50a073e8777a0126124c5f86d16cf9d730994e7392beeff5e6923735e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "微黄老棉纸微瑕与淡褪植物水彩，纯正古书气质零AI光泽。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "山脚下的乡村小车站与延伸向远方的铁轨，前景站台和长椅上卧着一只猫，中景一名身穿暖赭色外套、手提旧皮箱的人站立等车，远景是低对比度的灰蓝色连绵群山；整体为低饱和冷色调哑光纸面颗粒，仅人物外套与皮箱处带小面积暖色。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bcda98e6694e946005d82358d2e9fc74172bd88251cd62b452c09bbfed7fac76",
-      "at": "2026-12-24T21:04:12"
+      "at": "2026-12-24T21:04:12",
+      "superseded": true,
+      "supersededBy": "F01-149",
+      "supersededAt": "2026-12-29T11:32:41"
     },
     {
       "role": "example",

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-18 — Brutalist Hard-Cut Kinetic Impact</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0B0B0C;
+    color: #F7F6F2;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial Black", "Arial", "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Razor-sharp brutalist perimeter & registration rules */
+  .frame-top, .frame-bot {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    z-index: 4;
+  }
+  .frame-top {
+    top: 40px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid currentColor;
+  }
+  .frame-bot {
+    bottom: 40px;
+    padding-top: 14px;
+    border-top: 2px solid currentColor;
+  }
+  .timecode {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Brutalist structural slash / crosshair bars */
+  .cross-h {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    top: 50%;
+    height: 2px;
+    opacity: 0.18;
+    background: currentColor;
+    z-index: 1;
+  }
+  .cross-v {
+    position: absolute;
+    top: 96px;
+    bottom: 96px;
+    left: 50%;
+    width: 2px;
+    opacity: 0.18;
+    background: currentColor;
+    z-index: 1;
+  }
+
+  /* High-impact accent slab */
+  .impact-bar {
+    position: absolute;
+    left: 64px;
+    height: 16px;
+    z-index: 2;
+  }
+
+  /* Ultra-bold display word */
+  .hero-wrap {
+    position: relative;
+    z-index: 3;
+    width: 1152px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-word {
+    display: inline-block;
+    font-size: 196px;
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+    will-change: transform, letter-spacing;
+  }
+
+  /* 8-beat step indicator blocks */
+  .beat-strip {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .beat-pip {
+    width: 24px;
+    height: 10px;
+    border: 2px solid currentColor;
+  }
+  .beat-pip.active {
+    background: currentColor;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="cross-h"></div>
+  <div class="cross-v"></div>
+  <div class="impact-bar" id="impactBar"></div>
+
+  <div class="frame-top">
+    <span>03 / BRUTALIST HARD-CUT KINETICS</span>
+    <span class="timecode" id="timecode">0.00s / 4.00s</span>
+  </div>
+
+  <div class="hero-wrap">
+    <div class="hero-word" id="heroWord">STRIKE</div>
+  </div>
+
+  <div class="frame-bot">
+    <span id="beatLabel">BEAT 01 / 08 · SLAM IMPACT</span>
+    <div class="beat-strip" id="beatStrip"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+  const BEATS = 8; // 0.50s per beat
+
+  const C_BLACK = '#0B0B0C';
+  const C_WHITE = '#F7F6F2';
+  const C_RED   = '#E0281C';
+
+  // 8 brutalist hard-cut beats across 4.0s
+  // Alternating instant inversions across Black / White / Red with slam-scale & extreme tracking tension
+  const SEQUENCE = [
+    { word: 'STRIKE', bg: C_BLACK, fg: C_WHITE, accent: C_RED,   mode: 'slam',    tag: 'SLAM IMPACT' },
+    { word: 'STRIKE', bg: C_RED,   fg: C_BLACK, accent: C_WHITE, mode: 'expand',  tag: 'INVERSE EXPAND' },
+    { word: 'CUT',    bg: C_WHITE, fg: C_BLACK, accent: C_RED,   mode: 'slam',    tag: 'HARD CUT' },
+    { word: 'CUT',    bg: C_BLACK, fg: C_RED,   accent: C_WHITE, mode: 'compress',tag: 'TENSION LOCK' },
+    { word: 'HALT',   bg: C_WHITE, fg: C_BLACK, accent: C_BLACK, mode: 'halt',    tag: 'DEAD STOP' },
+    { word: 'HALT',   bg: C_RED,   fg: C_WHITE, accent: C_BLACK, mode: 'expand',  tag: 'RED INVERSION' },
+    { word: 'IMPACT', bg: C_BLACK, fg: C_WHITE, accent: C_RED,   mode: 'slam',    tag: 'KINETIC DROP' },
+    { word: 'IMPACT', bg: C_WHITE, fg: C_RED,   accent: C_BLACK, mode: 'compress',tag: 'SNAP RELEASE' }
+  ];
+
+  const stageEl = document.getElementById('stage');
+  const heroWordEl = document.getElementById('heroWord');
+  const impactBarEl = document.getElementById('impactBar');
+  const timecodeEl = document.getElementById('timecode');
+  const beatLabelEl = document.getElementById('beatLabel');
+  const beatStripEl = document.getElementById('beatStrip');
+
+  const pipEls = [];
+  for (let i = 0; i < BEATS; i++) {
+    const pip = document.createElement('div');
+    pip.className = 'beat-pip';
+    beatStripEl.appendChild(pip);
+    pipEls.push(pip);
+  }
+
+  function clamp01(x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  }
+  function easeOutExpo(u) {
+    const t = clamp01(u);
+    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const beatDur = DURATION / BEATS; // 0.5s
+    const beatIdx = Math.floor(t / beatDur) % BEATS;
+    const local = (t - beatIdx * beatDur) / beatDur; // 0..1 within beat
+
+    const b = SEQUENCE[beatIdx];
+
+    // Hard-cut full-canvas inversion (instantaneous, zero crossfade!)
+    stageEl.style.background = b.bg;
+    stageEl.style.color = b.fg;
+    heroWordEl.textContent = b.word;
+
+    timecodeEl.textContent = t.toFixed(2) + 's / 4.00s';
+    beatLabelEl.textContent = `BEAT 0${beatIdx + 1} / 08 · ${b.tag}`;
+
+    for (let i = 0; i < BEATS; i++) {
+      pipEls[i].className = i === beatIdx ? 'beat-pip active' : 'beat-pip';
+    }
+
+    // Brutalist kinetic curve: ultra-fast 0..0.32 snap, then razor-still dead-stop hold 0.32..1.00
+    const snap = easeOutExpo(clamp01(local / 0.34));
+
+    let scaleX = 1.0;
+    let scaleY = 1.0;
+    let trackingEm = -0.04;
+    let shiftY = 0;
+
+    if (b.mode === 'slam') {
+      // Oversized slam down into dead stop
+      const s = 1.28 - 0.28 * snap;
+      scaleX = s;
+      scaleY = s;
+      trackingEm = -0.08 + 0.04 * snap;
+    } else if (b.mode === 'expand') {
+      // Extreme horizontal tracking snap outward
+      scaleX = 0.94 + 0.06 * snap;
+      scaleY = 1.04 - 0.04 * snap;
+      trackingEm = -0.06 + 0.14 * snap;
+    } else if (b.mode === 'compress') {
+      // Extreme tracking crush inward
+      scaleX = 1.06 - 0.06 * snap;
+      scaleY = 0.96 + 0.04 * snap;
+      trackingEm = 0.12 - 0.17 * snap;
+    } else {
+      // Dead-stop micro-jolt halt
+      shiftY = (1 - snap) * -18;
+      trackingEm = 0.02;
+    }
+
+    heroWordEl.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+    heroWordEl.style.letterSpacing = trackingEm.toFixed(4) + 'em';
+
+    // Brutalist accent bar alternating top/bottom of hero word, snapping width cleanly
+    const barTop = beatIdx % 2 === 0 ? 156 : 548;
+    const barW = Math.round(1152 * (0.18 + 0.82 * snap));
+    impactBarEl.style.top = barTop + 'px';
+    impactBarEl.style.width = barW + 'px';
+    impactBarEl.style.background = b.accent;
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+  window.render = window.seekTo;
+  window.__ready = true;
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsedSec = ((ts - startTs) / 1000) % DURATION;
+      render(elapsedSec);
+      requestAnimationFrame(loop);
+    }
+    render(0);
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

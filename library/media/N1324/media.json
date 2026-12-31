@@ -1,0 +1,39 @@
+{
+  "id": "N1324",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 三组嵌套方块：中性灰阶前态 vs 明暗/冷暖/互补三大伊顿色彩对比对照",
+      "alt": "严格锁死三组嵌套方块与底部标签坐标：前态为同构中性灰阶方块，后态分别激活明暗（黑白）、冷暖（蓝橙）与互补（绿红）三大色彩对比。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Itten's Seven Color Contrasts (伊顿七大色彩对比), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1624/N1324/before",
+      "file": "before-0ccadfea.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "0ccadfea42d27482d7ee9b5007237be8608535eca9801a3e5e2f767e28b6a7c0",
+      "at": "2026-12-30T20:44:45"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 三组嵌套方块：中性灰阶前态 vs 明暗/冷暖/互补三大伊顿色彩对比对照",
+      "alt": "严格锁死三组嵌套方块与底部标签坐标：前态为同构中性灰阶方块，后态分别激活明暗（黑白）、冷暖（蓝橙）与互补（绿红）三大色彩对比。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Itten's Seven Color Contrasts (伊顿七大色彩对比), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1624/N1324/after",
+      "file": "after-5e688ed3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "5e688ed30c63a2714ad7db08d5a263aa0e7248213f706ea1cbef592a49b9a04c",
+      "at": "2026-12-30T20:44:45"
+    }
+  ]
+}

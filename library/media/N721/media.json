@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "幽深冷绿薄雾巨杉林间青苔蕨类倒木与粗针织毛衣背影森林核实拍",
+      "alt": "森林核（W0481）原创示范作品：幽深冷绿薄雾巨杉林间青苔蕨类倒木与粗针织毛衣背影森林核实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "潮湿沉静的「森林核（Forestcore）」胶片纪实（精准区隔于暖甜奶油田园核！）：阴天厚重冷雾笼罩高耸巍峨的西北太平洋温带雨林巨杉与幽暗深棕树干，林下厚实湿润的深苔藓与大片墨绿剑蕨覆盖腐木，画面中远处一位穿燕麦色粗棒针织毛衣、背帆布旧包的静默背影沿着松针土径缓缓走入幽绿雾气。冷深松绿与潮湿深褐调性。画幅 3:4 满出血，零文字。\nMoody atmospheric Forestcore film photograph (clearly deeper and cooler than sunny cottagecore), 3:4 vertical full-bleed. Overcast mist weaving silently between towering ancient dark-bark evergreens inside a damp temperate rainforest floor carpeted in deep emerald moss, lush sword ferns, and fallen lichen logs; one tiny quiet distant figure in a chunky knit charcoal-oatmeal sweater walks softly down the damp needle trail. Rich wet earth palette of pine green, peat brown, and misty slate gray, organic grain, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-335/W0481",
+      "taskId": "F01-335",
+      "file": "example-gemini-b77a9d19.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "b77a9d1957e26843d753d3dc0c526572e3671031803e69bbe2f100dafaa778d5",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "冷雾巨杉蕨类苔藓林间针织背影，与田园核冷暖对比鲜明。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "松针深绿、潮湿苔绿、树皮深棕与阴雾灰主调的森林核荒野林间小车站：覆满青苔的原木候车棚隐匿在高大针叶林与浓雾之间，前景散落苔藓巨石、蕨类植物、松果、落叶与长满野生蘑菇的倒伏朽木；穿深色户外外套的旅人面朝右站立、右手提旧皮箱，棚内原木长椅上端坐一只虎斑猫，铁轨伸向云雾缭绕的深林群山，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "18945eda1eb338f64d3aa29293fbd2ca5712d8a10f6f8f18db4a66789f16d474",
-      "at": "2026-12-27T18:56:09"
+      "at": "2026-12-27T18:56:09",
+      "superseded": true,
+      "supersededBy": "F01-335",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

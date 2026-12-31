@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "湿接湿暴风雨靛蓝云层与金橙落日海面水彩晕染",
+      "alt": "湿画法（W0090）原创示范作品：湿接湿暴风雨靛蓝云层与金橙落日海面水彩晕染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "教科书级水彩「湿画法（Wet-on-Wet Watercolor）」：饱含水分的 300g 重磅阿诗纯棉纸上，深邃靛蓝暴风雨乌云与炽热金橙珊瑚色黄昏海平面在完全湿润的纸面上自然碰撞流动、自由扩散融合，**呈现出极度柔软羽化、毫无任何生硬边界的有机水痕烟雾感、颜料天然沉淀颗粒（Granulation）与通透发光白纸底色**。画幅 16:9 满出血无边框。\nMasterful Wet-on-Wet pure transparent watercolor seascape on heavily textured 300gsm Arches cold-press cotton paper, horizontal 16:9 full-bleed. Sweeping moody dusk sky of deep Prussian indigo storm clouds melting organically into radiant amber, burnt sienna, and luminous coral horizon above shimmering open water. Unmistakable wet-on-wet signatures: utterly soft feathered seamless pigment diffusion, zero hard drawn outlines, authentic natural mineral pigment granulation settling into paper valleys, luminous glowing blooms, and untouched glowing white paper highlights. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-103/W0090",
+      "taskId": "F01-103",
+      "file": "example-gemini-1987c579.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "1987c579d720d34a0d64d198921620505fdcea7958408c0679597042e4f2bd9a",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "极度柔软羽化无生硬边界的湿接湿水彩扩散与矿物沉淀颗粒。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "棉纸湿画法透明水彩。从前景到远景无任何硬边深色描边，靛蓝、淡紫、暖赭与灰绿颜料在湿润纸面上自由羽化渗开，天空与树丛可见自然回流水花纹理；云雾般的远山、木构候车亭、右手提棕色旧箱的站立旅人以及右侧长椅上的橘猫均以柔焦水彩晕染成形，地面带柔和倒影，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "755e831cece7d74acf06446d525a5cb0fcf7541e31843f0575077a6f73932661",
-      "at": "2026-12-27T18:55:09"
+      "at": "2026-12-27T18:55:09",
+      "superseded": true,
+      "supersededBy": "F01-103",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

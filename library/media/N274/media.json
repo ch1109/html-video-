@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "海风侵蚀铁船壳多层青绿与铁锈红龟裂卷漆微距",
+      "alt": "F05 开裂剥落旧漆（W0858）原创示范作品：海风侵蚀铁船壳多层青绿与铁锈红龟裂卷漆微距。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实工业风化材质摄影示范「开裂剥落旧漆」：垂直近拍一艘历经数十年海风盐蚀的复古渔船钢质船壳局部——**厚重的青绿色面漆、浅蓝旧层与深红铅底漆层层龟裂翘曲翻卷，露出下方斑驳粗糙的暗橘铁锈与冷灰钢板**；极低斜射硬侧光在每一片翘起的油漆碎皮边缘拉出立体细阴影，清晰展现时间剥蚀与多材质粗糙度反差。画幅 3:4 满出血无边框。\nAuthentic fine-art material macro photograph of weathered flaking paint on an aged maritime steel ship hull, vertical 3:4 full-bleed. Layers of thick faded seafoam-teal, pale slate-blue, and ochre marine enamel paint cracked, blistered, and curled upward in crisp organic flakes, exposing rough pitted burnt-rust iron oxide and raw gray steel underneath alongside faint rounded rivet heads. Sharp raking afternoon sunlight casts crisp microscopic drop shadows beneath every lifted curled paint chip, accentuating real physical thickness and matte chalky decay. Strictly no text, no ship lettering, no numbers, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F05-003/W0858",
+      "taskId": "F05-003",
+      "file": "example-gemini-dfa24748.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "dfa247486652635903e5d0c68a77e08bb1dcb5d00826b3d8485f7c97a6324416",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "多层油漆翘曲剥落厚度与铆钉铁锈粗糙度反差极强，斜硬侧光立体感惊人。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "旧船的船头",
       "alt": "搁在灰色碎石海滩上的旧木船船头特写，船头占画面右侧约三分之二，正中挂着一只锈红铁环，左侧是虚化的灰海滩与海面。船体木板最外层是褪色青绿漆，布满细裂纹并一片片翘起，侧光在翘边下压出细长阴影，剥落处依次露出奶黄旧漆、铁锈红和灰褐木纹，全图无文字标志。",
       "tool": "image_gen:generate_image",

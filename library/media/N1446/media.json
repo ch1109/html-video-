@@ -1,0 +1,56 @@
+{
+  "id": "N1446",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/基准 · 复古客厅蓝西装钢琴家半身肖像：未控溢光墙面灰平态 vs 黑旗斜切背景光带+负补光立体塑形对照",
+      "alt": "严格锁死钢琴家西装与客厅护墙板：前态侧光无拘束反射至暗侧脸颊发平，后态黑旗斜切墙面光带并在暗侧施加负补光，雕出醇厚骨相。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and DI color grading before/after pair for Flags, Cutters & Spill Control (旗板切光与黑布溢光控制): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1943/N1446/before",
+      "file": "before-3b8e0565.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "3b8e0565f7f96bc3030c6b3252b1dd19a850e50fdb2895bf4baf6152df4c8c31",
+      "at": "2026-12-30T22:42:36"
+    },
+    {
+      "role": "after",
+      "subject": "后态/终稿 · 复古客厅蓝西装钢琴家半身肖像：未控溢光墙面灰平态 vs 黑旗斜切背景光带+负补光立体塑形对照",
+      "alt": "严格锁死钢琴家西装与客厅护墙板：前态侧光无拘束反射至暗侧脸颊发平，后态黑旗斜切墙面光带并在暗侧施加负补光，雕出醇厚骨相。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and DI color grading before/after pair for Flags, Cutters & Spill Control (旗板切光与黑布溢光控制): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1943/N1446/after",
+      "file": "after-6b741b28.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "6b741b280f54269ff1905eb1f5467b4cee52e68156511450cbabb17a0d63dc2c",
+      "at": "2026-12-30T22:42:36"
+    },
+    {
+      "role": "example",
+      "subject": "终稿成片 · 旗板切光与黑布溢光控制",
+      "alt": "严格锁死钢琴家西装与客厅护墙板：前态侧光无拘束反射至暗侧脸颊发平，后态黑旗斜切墙面光带并在暗侧施加负补光，雕出醇厚骨相。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and DI color grading before/after pair for Flags, Cutters & Spill Control (旗板切光与黑布溢光控制): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1943/N1446/example",
+      "file": "after-6b741b28.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "6b741b280f54269ff1905eb1f5467b4cee52e68156511450cbabb17a0d63dc2c",
+      "at": "2026-12-30T22:42:36"
+    }
+  ]
+}

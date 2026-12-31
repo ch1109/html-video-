@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微暖亚麻纸手绘水彩2.5头身背旧皮工具包小小钟表匠学徒",
+      "alt": "Q 版动漫（W0222）原创示范作品：微暖亚麻纸手绘水彩2.5头身背旧皮工具包小小钟表匠学徒。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精致有手作温度的 2.5 头身「Q 版动漫（Artisanal Chibi Character Design）」纸本插画：干净微暖米白粗纹纸底上，一位可爱伶俐但不甜腻的 2.5 头身小小钟表匠学徒——戴略显宽大的圆框黄铜护目镜、深靛蓝帆布工装背带裤、身后背着装满小齿轮与木尺的旧棕色皮革工具包，神态专注灵动；**以干爽水彩与细钢笔线绘制，克制复古色调，彻底杜绝廉价 3D 盲盒塑料光泽**，零文字。画幅 1:1 满出血。\nCharming handcrafted 2.5-head-tall Chibi character design illustration painted in fine sepia ink and matte watercolor on warm textured cream cotton paper, square 1:1 full-bleed. An endearing spirited miniature clockmaker apprentice wearing oversized brass round goggles pushed up on a messy dark hair tuft, muted indigo canvas overalls, and a bulky vintage stitched leather backpack overflowing with tiny brass gears and wooden rulers. Airy hand-painted washes, lively organic ink linework, warm tasteful earthy palette with generous soft blank paper backdrop. Strictly NO glossy 3D vinyl toy CG look, NO neon colors, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-163/W0222",
+      "taskId": "F01-163",
+      "file": "example-gemini-7f3210bd.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "7f3210bdd6c23d80d846482b0522cd0b86638964ef95af24ae7d49871a5f6b56",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "手作水彩细线与复古暖棕靛蓝，杜绝盲盒塑料3D光泽。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版 Q 版二头身萌系动漫插画：画面中央站着约两头半身高的 Q 版圆头小旅人，戴毛球贝雷帽、穿灰蓝牛角扣大衣与红纹围巾，圆鼓脸颊带红晕、大圆眼含星光亮斑、仅以一条小弧线画嘴，右手提棕色旧皮箱；左侧长青苔木屋檐下的木长椅上端坐一只大圆眼三花猫；右侧铁轨旁立着无字木牌，延伸向翠绿田野与晴空青山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1aad36c093b50018989f39e11427b9395b46899e1877f8e6b6d8dfeef01cc79e",
-      "at": "2026-12-27T18:55:24"
+      "at": "2026-12-27T18:55:24",
+      "superseded": true,
+      "supersededBy": "F01-163",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

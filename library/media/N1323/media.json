@@ -1,0 +1,39 @@
+{
+  "id": "N1323",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 三层山峦与圆日飞鸟：同明度红绿颤振反例 vs 深浅明度解耦正例对照",
+      "alt": "严格锁死三只飞鸟、圆日与山峦轮廓线：前态亮绿底撞同明度正红边缘颤振刺眼，后态压深暗森林绿托起亮象牙圆日与飞鸟。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Hue, Value & Chroma Decoupling (固有色明度与彩度解耦), identical framing and geometry with controlled color-variable transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1622/N1323/before",
+      "file": "before-81b26374.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "81b26374484222eac7614f8b2eae173838dcef2b0466edd5b28b31010e6e1019",
+      "at": "2026-12-30T20:38:51"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 三层山峦与圆日飞鸟：同明度红绿颤振反例 vs 深浅明度解耦正例对照",
+      "alt": "严格锁死三只飞鸟、圆日与山峦轮廓线：前态亮绿底撞同明度正红边缘颤振刺眼，后态压深暗森林绿托起亮象牙圆日与飞鸟。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Hue, Value & Chroma Decoupling (固有色明度与彩度解耦), identical framing and geometry with controlled color-variable transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1622/N1323/after",
+      "file": "after-422a6649.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "422a66494997a3694f759c2a0f775a0d7823680ca4b6e453e89d87331dfcc594",
+      "at": "2026-12-30T20:38:51"
+    }
+  ]
+}

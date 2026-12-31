@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-03 — Motion Blur, Smear Frame &amp; Ghost Trail</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #F7F6F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    width: 1280px;
+    height: 720px;
+    display: block;
+    background: #F7F6F2;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).has("export");
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace';
+
+  const C_BG = "#F7F6F2";
+  const C_INK = "#111113";
+  const C_MUTED = "#84837C";
+  const C_RULE = "#DAD7CE";
+  const C_ACCENT = "#2552B8";
+
+  // High-velocity quintic easeInOut for crisp high-speed launches
+  function easeInOutQuint(u) {
+    return u < 0.5
+      ? 16 * u * u * u * u * u
+      : 1 - Math.pow(-2 * u + 2, 5) / 2;
+  }
+
+  // Deterministic 2 full round-trips over 4.0s (4 crisp launches of 1.0s each)
+  function posAt(rawSec) {
+    const t = ((rawSec % DURATION) + DURATION) % DURATION;
+    const leg = Math.floor(t); // 0, 1, 2, 3
+    const local = t - leg;     // 0..1
+    const pad = 0.08;
+    let u = 0;
+    if (local <= pad) {
+      u = 0;
+    } else if (local >= 1 - pad) {
+      u = 1;
+    } else {
+      u = easeInOutQuint((local - pad) / (1 - 2 * pad));
+    }
+    return leg % 2 === 0 ? u : 1 - u;
+  }
+
+  function velAt(rawSec) {
+    const eps = 0.002;
+    return (posAt(rawSec + eps) - posAt(rawSec - eps)) / (2 * eps);
+  }
+
+  function drawCapsuleSmear(cx, cy, radius, vel) {
+    const speed = Math.abs(vel);
+    const dir = vel >= 0 ? 1 : -1;
+    // Stretch proportionally to velocity, squash vertically slightly for volume preservation
+    const stretch = Math.min(132, speed * 38);
+    const ry = radius * Math.max(0.76, 1 - speed * 0.065);
+    const rxFront = radius;
+    const tailLen = stretch;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (dir < 0) ctx.scale(-1, 1);
+
+    // Sleek aerodynamic teardrop-capsule smear body trailing behind direction of motion
+    ctx.fillStyle = C_INK;
+    ctx.beginPath();
+    ctx.arc(0, 0, ry, -Math.PI / 2, Math.PI / 2, false);
+    const tailX = -tailLen;
+    const tailR = Math.max(ry * 0.55, ry - speed * 2.4);
+    ctx.bezierCurveTo(
+      -tailLen * 0.35, ry * 0.96,
+      tailX + tailR * 0.5, tailR,
+      tailX, tailR
+    );
+    ctx.arc(tailX, 0, tailR, Math.PI / 2, -Math.PI / 2, false);
+    ctx.bezierCurveTo(
+      tailX + tailR * 0.5, -tailR,
+      -tailLen * 0.35, -ry * 0.96,
+      0, -ry
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle crisp velocity highlight streak inside smear when moving fast
+    if (speed > 0.6) {
+      const alpha = Math.min(0.32, (speed - 0.6) * 0.12);
+      ctx.strokeStyle = `rgba(247, 246, 242, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-4, -ry * 0.34);
+      ctx.lineTo(-tailLen * 0.72, -tailR * 0.34);
+      ctx.moveTo(-6, ry * 0.34);
+      ctx.lineTo(-tailLen * 0.58, ry * 0.34);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const p = posAt(t);
+    const v = velAt(t);
+    const absV = Math.abs(v);
+
+    ctx.fillStyle = C_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    const padX = 76;
+
+    // Header
+    ctx.fillStyle = C_INK;
+    ctx.font = `600 21px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("03  /  MOTION BLUR, SMEAR & GHOST TRAIL", padX, 54);
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    ctx.fillText(`|v| ${absV.toFixed(2)}   ·   ${t.toFixed(2)}s / 4.00s`, W - padX, 54);
+
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, 82);
+    ctx.lineTo(W - padX, 82);
+    ctx.stroke();
+
+    // 3 generously spaced horizontal tracks
+    const trackX0 = 336;
+    const trackX1 = W - 104;
+    const trackSpan = trackX1 - trackX0;
+    const rowYs = [204, 386, 568];
+    const R = 24;
+
+    // Vertical end-stop hairlines
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(trackX0, 128);
+    ctx.lineTo(trackX0, 642);
+    ctx.moveTo(trackX1, 128);
+    ctx.lineTo(trackX1, 642);
+    ctx.stroke();
+
+    const rows = [
+      { title: "NO BLUR", sub: "Rigid hard edge", accent: false },
+      { title: "SMEAR FRAME", sub: "Velocity-vector stretch", accent: false },
+      { title: "GHOST TRAIL", sub: "Multi-phase echo decay", accent: true }
+    ];
+
+    rows.forEach((row, idx) => {
+      const y = rowYs[idx];
+
+      // Subtle row separator above rows 2 & 3
+      if (idx > 0) {
+        ctx.strokeStyle = "#E8E6DE";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, y - 91);
+        ctx.lineTo(W - padX, y - 91);
+        ctx.stroke();
+      }
+
+      // Row titles
+      ctx.fillStyle = row.accent ? C_ACCENT : C_INK;
+      ctx.font = `600 20px ${FONT_SANS}`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(row.title, padX, y - 10);
+
+      ctx.fillStyle = C_MUTED;
+      ctx.font = `500 16px ${FONT_SANS}`;
+      ctx.fillText(row.sub, padX, y + 16);
+
+      // Center rail hairline
+      ctx.strokeStyle = "#E5E2D9";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(trackX0, y);
+      ctx.lineTo(trackX1, y);
+      ctx.stroke();
+
+      // End ticks
+      ctx.fillStyle = "#C4C1B8";
+      ctx.beginPath();
+      ctx.arc(trackX0, y, 4, 0, Math.PI * 2);
+      ctx.arc(trackX1, y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    const curX = trackX0 + p * trackSpan;
+
+    // Row 1: NO BLUR (rigid hard-edged sphere)
+    ctx.fillStyle = C_INK;
+    ctx.beginPath();
+    ctx.arc(curX, rowYs[0], R, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Row 2: SMEAR FRAME (velocity-stretched aerodynamic capsule)
+    drawCapsuleSmear(curX, rowYs[1], R, v);
+
+    // Row 3: GHOST TRAIL (9 deterministic past-phase echoes with exponential alpha decay)
+    const ECHOES = 9;
+    const STEP_SEC = 0.024;
+    for (let k = ECHOES; k >= 1; k--) {
+      const tp = t - k * STEP_SEC;
+      const pp = posAt(tp);
+      const ex = trackX0 + pp * trackSpan;
+      // Only show echoes that visibly trail behind current position
+      const dist = Math.abs(curX - ex);
+      if (dist < 1.5) continue;
+      const alpha = 0.44 * Math.pow(0.73, k - 1);
+      const er = R * (1 - k * 0.032);
+      ctx.fillStyle = `rgba(37, 82, 184, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(ex, rowYs[2], er, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Lead sphere for Ghost Trail
+    ctx.fillStyle = C_ACCENT;
+    ctx.beginPath();
+    ctx.arc(curX, rowYs[2], R, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  window.seekTo = function (sec) {
+    render(typeof sec === "number" && isFinite(sec) ? sec : 0);
+  };
+
+  if (IS_EXPORT) {
+    window.seekTo(0);
+  } else {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

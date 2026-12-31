@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "米白版画纸底纯黑等粗墨线正方形与黄金螺旋逐级递归几何分割",
+      "alt": "递归图形（W0527）：极简瑞士黑白递归几何构图，四象限与中心逐级缩放嵌套螺旋与方格，零彩色零文字。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极简瑞士黑白递归几何分割，正方形与黄金螺旋逐级嵌套纯黑墨线，米白版画纸底 1:1 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N700",
+      "taskId": "W10-N700",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-4/images/N700.jpg",
+      "file": "example-gemini-096fa569.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1.00",
+      "sha": "096fa569f144dcd771c7c765025026883c5e3f5fafdc9895991312fc2c67a677",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "递归自相似层级严谨清晰，无损 WebP 保留每一根纤细等宽黑线。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:42:05"
+    },
+    {
+      "role": "example",
       "subject": "递归分形对称枝干图",
       "alt": "深青灰纯色素底上绘制的发光白金几何递归二叉树图形，底部单一垂直主干线段以对称夹角和固定缩放比例逐级一分为二，清晰可数约六至七层自相似细枝节点，全部由干净利落的直线段与发光节点组成，简洁克制无迷雾螺旋光晕，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "3001bce4f62d93b7946e5f6a9b02b5c7a4781a503a3603694c7ffb95edca8bfa",
-      "at": "2026-12-27T18:56:01"
+      "at": "2026-12-27T18:56:01",
+      "superseded": true
     }
   ]
 }

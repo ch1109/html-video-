@@ -1,0 +1,39 @@
+{
+  "id": "N1697",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 色彩面积六三一法则",
+      "alt": "处理前基准：灰蓝墙面与亮黄地毯双双争夺注意力。 陶土红铺满全幅沙发，视觉分量过重。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for 60-30-10 Area Rule (色彩面积六三一法则): 同一极简客厅机位锁死对照：33/33/33 蓝墙红沙发黄地毯失衡均分 → 60% 暖米灰墙地 + 30% 鼠尾草炭灰沙发 + 10% 陶红抱枕花器",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1623/N1697/before",
+      "file": "before-e4f14437.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "e4f14437af7da4cc446c362a0c32fe9d7fc0d114f0c89a89725a71ecaeb6f4d3",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 色彩面积六三一法则",
+      "alt": "处理后对照：柔和浅暖米灰统一主导，释放安静大留白。 沉稳鼠尾草炭灰接管中层体量，稳住重心。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for 60-30-10 Area Rule (色彩面积六三一法则): 同一极简客厅机位锁死对照：33/33/33 蓝墙红沙发黄地毯失衡均分 → 60% 暖米灰墙地 + 30% 鼠尾草炭灰沙发 + 10% 陶红抱枕花器",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1623/N1697/after",
+      "file": "after-e6e7a9dc.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "e6e7a9dc8a556459597247231c59722a9e53d72912c2efc155e6aed7f7c33caa",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

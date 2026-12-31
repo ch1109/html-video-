@@ -1,0 +1,39 @@
+{
+  "id": "N1418",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/解算 · 深夜海边岩礁熔岩火球爆发：错误 sRGB 死白断层与脏黄硬环态 vs ACEScg 场景线性宽色域层次终稿对照",
+      "alt": "严格锁死火球形状与海边岩礁：前态火核死白刺眼外泛脏黄同心色带，后态乳白→金橙→深赤丝滑滚落，暗礁湿润微反光细节饱满。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for ACEScg Scene-Linear Compositing (线性宽色域色彩管理合成), identical framing comparing raw/simulation stage vs final photoreal composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1868/N1418/before",
+      "file": "before-eb6798b1.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "eb6798b1a7a5180391a29cfc94b2f31744e143d2e4d43c2c5e3806bb25215fbe",
+      "at": "2026-12-30T22:12:01"
+    },
+    {
+      "role": "after",
+      "subject": "终稿/融合 · 深夜海边岩礁熔岩火球爆发：错误 sRGB 死白断层与脏黄硬环态 vs ACEScg 场景线性宽色域层次终稿对照",
+      "alt": "严格锁死火球形状与海边岩礁：前态火核死白刺眼外泛脏黄同心色带，后态乳白→金橙→深赤丝滑滚落，暗礁湿润微反光细节饱满。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for ACEScg Scene-Linear Compositing (线性宽色域色彩管理合成), identical framing comparing raw/simulation stage vs final photoreal composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1868/N1418/after",
+      "file": "after-1db1ffe6.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "1db1ffe62e8fc2ada4bd52b3df3d28469ed4ee5ca7eb3beaba516ebce3768390",
+      "at": "2026-12-30T22:12:01"
+    }
+  ]
+}

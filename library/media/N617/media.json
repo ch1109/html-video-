@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "丝绒纯黑底美柔汀刮光月光下白鹦鹉螺贝壳与半杯清水",
+      "alt": "美柔汀（W0255）原创示范作品：丝绒纯黑底美柔汀刮光月光下白鹦鹉螺贝壳与半杯清水。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "博物馆珍品级凹版「美柔汀（Mezzotint Intaglio Print）」暗调杰作：**满版摇刀密密麻麻扎出的深渊般丝绒纯黑底面上，完全不见任何硬轮廓线条，纯靠刮刀与压光器极柔顺细腻地刮磨提亮**，令一枚幽光温润的白色螺旋贝壳与半满透明玻璃水杯从极致深邃丝绒黑暗中如月光浮现，展现版画史上最迷人的柔和灰阶过渡。零文字。画幅 3:4 满出血。\nMuseum-rarity authentic Mezzotint intaglio print on soft heavy cotton paper, vertical 3:4 full-bleed. Out of an impossibly deep velvety rich pure-black rocked-plate background — zero hard outline strokes anywhere — a delicate pale nautilus shell and a half-filled simple glass tumbler emerge magically as soft radiant nocturnal light sculpted exclusively by gentle scraping and burnishing. Astonishing silky micro-speckled tonal transitions gliding seamlessly from pitch-velvet shadow into luminous luminous ivory pearl highlights. Authentic subtle intaglio richness, strictly NO text, NO watermark, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-185/W0255",
+      "taskId": "F01-185",
+      "file": "example-gemini-26faf52f.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "26faf52ff1f1d753ac82246f6ecdbfe0b2c4935d4bca045520c74ba7b7ad805e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "天鹅绒黑底无轮廓线刮光过渡，博物馆级美柔汀稀品。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "深沉漆黑绒面铜版刮亮而成的美柔汀版画。整幅画面由细密均匀的砂粒绒点构成，全无硬轮廓线与交叉排线；左侧木棚下孤悬的亮灯如柔雾般照亮长椅上的猫与背身戴礼帽、右手提旧箱子的旅人，远处山脊与铁轨在天鹅绒般的纯黑夜色中微弱浮现。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1699cf9fd097dd1fba97369545a24e4a7bb14f7de5d79e9e84b970afe4695e22",
-      "at": "2026-12-27T18:55:34"
+      "at": "2026-12-27T18:55:34",
+      "superseded": true,
+      "supersededBy": "F01-185",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

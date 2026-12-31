@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "充沛晨光白纱帘白石古典胸像燕麦亚麻衬衫书桌干花浅色学院风",
+      "alt": "浅色学院风（W0483）原创示范作品：充沛晨光白纱帘白石古典胸像燕麦亚麻衬衫书桌干花浅色学院风。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "通透明亮的「浅色学院风（Light Academia）」摄影（与暗黑学院风构成明暗极强互补）：明媚清晨日光透过微风轻拂的乳白薄亚麻窗帘倾泻进明亮象牙白古典书房，原木写字台上静置一座温润洁白的石膏古典头像、几本米白与燕麦色布面厚书、一杯冒热气的红茶与一枝浅黄干洋桔梗，搭一件浅驼针织开衫。米白、燕麦、浅驼配清透柔和自然日光。画幅 3:4 满出血，零文字。\nAiry sunlit Light Academia editorial photograph (bright luminous counterpart to Dark Academia), 3:4 vertical full-bleed. Abundant warm morning daylight streaming through billowing sheer ivory linen curtains into a high-ceiling pale cream study; a minimalist pale oak desk displays a serene matte white plaster classical bust, blank oatmeal and parchment clothbound books, a delicate porcelain teacup, dried pale blossoms, and a draped camel cashmere cardigan. Soft sunlit palette of ivory, oat, warm sand, and champagne light, gentle analog grain, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-337/W0483",
+      "taskId": "F01-337",
+      "file": "example-gemini-8e78e2a9.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "8e78e2a9ae11fec4269d362dcfec979457552dd896aa6a71eefccf10d678f5c7",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "晨光白纱帘石膏像燕麦色无字书与驼色开衫，浅色学院通透。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "米白、奶油、燕麦与浅驼高明度配色的浅色学院风拱廊小车站，沐浴在充沛温暖的自然日光下：玻璃穹顶与浅石拱门间轻垂随风飘动的米白透光纱帘，立柱旁立着一座洁白古典半身石像；前景浅木长椅上放着翻开的无字精装书、白瓷咖啡杯与一只蜷睡的虎斑猫；右侧穿浅亚麻衬衫、燕麦色粗针麻花毛衣开衫与驼色长裤的旅人面朝左站立、左手提浅棕旧皮箱，拱门外可见铁轨、列车与阳光远山，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "95a54708f4632e05695f92e2149758bf7e8bb9f1e188ba5b06930dc21e3e8af2",
-      "at": "2026-12-27T18:56:10"
+      "at": "2026-12-27T18:56:10",
+      "superseded": true,
+      "supersededBy": "F01-337",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

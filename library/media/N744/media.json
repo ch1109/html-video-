@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "午后阳光逆光穿透粗黑铅条严密拼嵌宝石红钴蓝琥珀翠绿花卉彩色玻璃窗",
+      "alt": "彩色玻璃（W0558）原创示范作品：午后阳光逆光穿透粗黑铅条严密拼嵌宝石红钴蓝琥珀翠绿花卉彩色玻璃窗。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "圣礼拜堂与蒂芙尼级惊艳逆光「彩色玻璃（Stained Glass）」实拍：炽烈通透的午后阳光正正面穿透一扇精工拼嵌的复古拱形几何植物彩色玻璃窗——**粗重利落哑光黑色铅条（Lead Cames）严密咬合分割出宝石深红、浓郁钴蓝、明艳琥珀黄与祖母绿着色玻璃片**，玻璃内部自然气泡、波纹与水波肌理在强逆光下折射出如璀璨珠宝般通透锐利的发光色块。画幅 2:3 满出血，零文字。\nRadiant backlit close-up photograph of an authentic antique Stained Glass window, 2:3 vertical full-bleed. Intense afternoon sunlight pouring directly through an intricate arched floral-and-geometric leaded glass panel: bold matte dark-black lead cames tightly outline jewel-like translucent panes of deep ruby crimson, luminous cobalt blue, honey amber, and emerald green displaying authentic subtle cathedral-glass ripples, tiny trapped air bubbles, and glowing color refraction with zero muddy bleed, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-368/W0558",
+      "taskId": "F01-368",
+      "file": "example-gemini-b4152a2f.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "b4152a2f500351f2fd791d6ca440286ca74eef23fa2618c0349fcad8dcd8fe74",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "铅条镶嵌彩色玻璃窗背光透出气泡水波与划痕，光色庄严通透。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "强背光透射的传统彩色玻璃镶嵌窗板山脚小车站：整幅 16:9 画面被粗黑铅条焊线严谨分割成封闭几何玻璃块，内嵌宝石红、钴蓝、琥珀黄、翠绿与紫罗兰透明水波纹玻璃片，太阳从远山后升起洒出炽亮金黄透光；左侧为彩玻木站与长椅上面朝右的猫，中央背身旅人戴礼帽围红围巾、右手提旧棕箱，右侧铁轨伸向群山，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fe8644ec2ac37fab526cb306de161f77983c2a90f1008fe811129de79a02892c",
-      "at": "2026-12-27T18:56:19"
+      "at": "2026-12-27T18:56:19",
+      "superseded": true,
+      "supersededBy": "F01-368",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

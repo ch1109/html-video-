@@ -1,0 +1,61 @@
+{
+  "id": "N1480",
+  "items": [
+    {
+      "role": "video",
+      "subject": "面包屑层级路径导视条",
+      "alt": "深石板光学背景左上角常驻半透明层级路径条，随章节推进滑移更新父级与末级高亮节拍",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Breadcrumb Chapter Nav Bar (面包屑层级路径导视条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2031/N1480/video",
+      "file": "video-a754985a.mp4",
+      "poster": "video-a754985a.jpg",
+      "code": "video-a754985a.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "a754985af5965db98a6241d4f75c3e193e8d7b0b4ab8af3a8f4ab1bb5a1fbe69",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 面包屑层级路径导视条",
+      "alt": "深石板光学背景左上角常驻半透明层级路径条，随章节推进滑移更新父级与末级高亮节拍",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Breadcrumb Chapter Nav Bar (面包屑层级路径导视条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2031/N1480/kf1",
+      "file": "kf1-a754985a.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "42fd1736ec3329a668737d1d790ec503073d8d898b15a3eee0d80aae8c4d215b",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 面包屑层级路径导视条",
+      "alt": "深石板光学背景左上角常驻半透明层级路径条，随章节推进滑移更新父级与末级高亮节拍",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Breadcrumb Chapter Nav Bar (面包屑层级路径导视条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2031/N1480/kf2",
+      "file": "kf2-a754985a.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "50501341f1a2641848b5fad93bf98da544bcfc0004f60107d52e751619811607",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

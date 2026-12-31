@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暗黑背景曲折流动二向色镀膜玻璃光学虹彩",
+      "alt": "F05 薄膜干涉虹彩镭射（W0861）原创示范作品：暗黑背景曲折流动二向色镀膜玻璃光学虹彩。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "物理光学微距摄影示范「薄膜干涉虹彩镭射」：绝对深纯黑背景前，一件优雅曲折、如水波凝固般的超薄真空镀膜二向色玻璃（Dichroic Glass）雕塑特写——**光滑透明的弧形曲面随入射光线曲率变化，自然流淌折射出蓝紫、孔雀翠青、玫瑰金粉与琥珀黄的真实薄膜干涉光谱色带**，清透锐利、高级优雅，绝非廉价彩虹渐变贴图或塑料感。画幅 1:1 满出血无边框。\nHigh-end optical macro studio photograph demonstrating authentic thin-film interference iridescence, square 1:1 full-bleed. Suspended against a pure velvety pitch-black backdrop is a sculptural curving ribbon of ultra-thin dichroic coated blown glass. Natural physical light reflection and refraction sweep smoothly across the undulating curved surface, generating luminous iridescent shifts of electric violet, peacock cyan, molten gold, and rose magenta strictly determined by curvature angle. Razor-sharp liquid-smooth glass specular highlights, zero cheap neon fog or flat digital rainbow gradients. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F05-004/W0861",
+      "taskId": "F05-004",
+      "file": "example-gemini-51d3ff77.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "51d3ff7758777c9cc51d14e57dbcb46a3e4624e9195ce90fe912117e0a5ae144",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯黑底上二向色玻璃随曲率自然产生蓝紫金青物理干涉虹彩，高级无廉价感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "镭射雨衣",
       "alt": "浅灰白墙面背景前，一件无人穿着的银底全息镭射短款连帽雨衣挂在细铁丝衣架上，垂褶两侧随受光角度呈现出粉、黄、绿、蓝等彩虹偏光。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

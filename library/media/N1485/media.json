@@ -1,0 +1,61 @@
+{
+  "id": "N1485",
+  "items": [
+    {
+      "role": "video",
+      "subject": "物体轮廓锁定追踪框",
+      "alt": "俯拍城市十字路网行驶车辆被朱红四角 L 形准星实时旋转咬合，附细引线等宽速度读数浮标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Object Tracking Reticle (物体轮廓锁定追踪框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2042/N1485/video",
+      "file": "video-337ae726.mp4",
+      "poster": "video-337ae726.jpg",
+      "code": "video-337ae726.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "337ae72659c1c07225c044f07727e85f45413677f33ed67b363f02c4a775dde9",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 物体轮廓锁定追踪框",
+      "alt": "俯拍城市十字路网行驶车辆被朱红四角 L 形准星实时旋转咬合，附细引线等宽速度读数浮标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Object Tracking Reticle (物体轮廓锁定追踪框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2042/N1485/kf1",
+      "file": "kf1-337ae726.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "77245840413e05e3cd9d81d38e22792c0d5a8f933892eb3e755e74dfaf2ff043",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 物体轮廓锁定追踪框",
+      "alt": "俯拍城市十字路网行驶车辆被朱红四角 L 形准星实时旋转咬合，附细引线等宽速度读数浮标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Object Tracking Reticle (物体轮廓锁定追踪框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2042/N1485/kf2",
+      "file": "kf2-337ae726.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "4553221565e8410c4a6f21f7cc9b6cc5dc9175f4cc92257015594bf71964f15b",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

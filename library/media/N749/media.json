@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "低角度强烈斜侧光纯白大理石平板上向前凸起奔跑骏马层次阴影浮雕",
+      "alt": "浮雕（W0563）原创示范作品：低角度强烈斜侧光纯白大理石平板上向前凸起奔跑骏马层次阴影浮雕。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "帕特农神庙级博物馆实拍「浮雕（Relief Sculpture）」：纯净素雅的暖白细粒大理石实心平坦背板之上，人物与**三匹肌肉线条昂扬舒展、前蹄微抬交错奔跑的古典骏马**紧密附着在背板上向前微微凸起（低浅浮雕 Bas-relief），**绝无脱离背板独立圆雕**，强烈低角度斜射自然展厅侧光精确在凹凸起伏的每一道石面边缘投下极具韵律感的柔和深浅灰度阴影。画幅 16:9 满出血，零文字。\nMuseum-grade fine-art photograph of a classical carved marble Bas-Relief Sculpture panel, 16:9 horizontal full-bleed. Strictly attached to a solid flat continuous warm-ivory marble slab viewed straight-on (never freestanding in the round): three graceful dynamic running horses carved in shallow layered projecting relief across the plane. Strong low-angle raking gallery side light sculpts exquisite crisp tonal shadow hierarchies strictly from the varying raised depths and chiseled contours of the pure unpainted stone, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-372/W0563",
+      "taskId": "F01-372",
+      "file": "example-gemini-2ffd0828.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "2ffd0828282b4182d97ace4d9c9929238beaefa3259c7481175ff929cd5bf69e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古典大理石浅浮雕骑士群像与侧光柔和投影，石脉肌理考究。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "整块米白色石灰岩/灰泥建筑墙面浅高浮雕，满出血横构图。右侧雕刻拱窗斜顶小车站与木纹长椅，一只猫蜷卧在右侧长椅上；画面中偏右立着一名面向左前的旅人，左手提旧行李箱、右手旁提一个小包；左侧刻有延伸铁轨，背景为层叠浅浮雕山脉与云带。所有造型背面均紧贴平整实心石板底板，左侧斜射光在人物、屋檐和山脊边缘投出贴着底板的清晰硬影，无文字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "be8b3defac45def2f1f8ba51e72895120637f5c53410bba14c9fabe4cfee90a8",
-      "at": "2026-12-27T18:56:21"
+      "at": "2026-12-27T18:56:21",
+      "superseded": true,
+      "supersededBy": "F01-372",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

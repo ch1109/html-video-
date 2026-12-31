@@ -1,0 +1,66 @@
+{
+  "id": "N1314",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:37:29",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F04-P0 示范资产入库（W1591 真小型大写字母）",
+  "patch": {
+    "name": "真小型大写字母",
+    "summary": "使用字库设计师专门重绘加粗笔画的真小型大写（c2sc/smcp），杜绝软件把常规大写直接缩小 70% 导致的发虚发灰。",
+    "lib": "V04",
+    "sub": "排印系统",
+    "also": [],
+    "origin": "本机 Gemini App 原创示范",
+    "sourceKey": "GEMINI-F04-P0/W1591/N1314",
+    "prompt": "Editorial typography specification plate for True Small Caps (c2sc / smcp) (真小型大写字母): ultra-crisp full-bleed archival flat layout, accurate glyphs and technical callout rules, zero garbled text.",
+    "spec": {
+      "oneLine": "使用字库设计师专门重绘加粗笔画的真小型大写（c2sc/smcp），杜绝软件把常规大写直接缩小 70% 导致的发虚发灰。",
+      "plain": "使用字库设计师专门重绘加粗笔画的真小型大写（c2sc/smcp），杜绝软件把常规大写直接缩小 70% 导致的发虚发灰。 直接缩放会把笔画粗细一并缩细三成，紧挨原尺寸首字母时立刻显出“一黑一灰、一壮一瘦”的廉价拼凑感。",
+      "core": [
+        "优先选用内置真 Small Caps OpenType 特性（c2sc/smcp）的专业字库。",
+        "确保大写首字母 T 与旁边小型大写 R/O/M 竖干宽度几乎一致、墨色灰度齐平。",
+        "用于段落首行导语、缩写词（如 NASA、AM/PM）或页眉章题效果极佳。"
+      ],
+      "mistakes": [
+        "在不支持的小字库里硬开伪小型大写选项：软件直接偷懒按 70% 缩放。改法：若无真字形宁可改用正常大写并适当扩字距。",
+        "把一整段三百字全排成小型大写：丧失词形高低轮廓极难快读。改法：仅用于短词、缩写与首行。"
+      ],
+      "aliases": [
+        "True Small Caps (c2sc / smcp)"
+      ],
+      "fit": {
+        "types": "学术书刊页眉与缩写、杂志首行导语排印、证书与年份规格标签、高级画册英文脚注"
+      },
+      "unfit": [
+        "切勿用于长段落连续阅读或未内置真字形的免费简化字库。"
+      ],
+      "detail": {
+        "scale": "优先选用内置真 Small Caps OpenType 特性（c2sc/smcp）的专业字库。",
+        "measure": "确保大写首字母 T 与旁边小型大写 R/O/M 竖干宽度几乎一致、墨色灰度齐平。",
+        "align": "用于段落首行导语、缩写词（如 NASA、AM/PM）或页眉章题效果极佳。",
+        "fallback": "使用字库设计师专门重绘加粗笔画的真小型大写（c2sc/smcp），杜绝软件把常规大写直接缩小 70% 导致的发虚发灰。",
+        "license": "使用字库设计师专门重绘加粗笔画的真小型大写（c2sc/smcp），杜绝软件把常规大写直接缩小 70% 导致的发虚发灰。"
+      },
+      "dims": {
+        "type": "真小型大写字母 · 优先选用内置真 Small Caps OpenType 特性（c2sc/smcp）的专业字库。"
+      },
+      "cases": [
+        {
+          "title": "真小型大写字母标准示范",
+          "scene": "上下双排 The ROMAN ARCH 配右侧放大镜：上排真小型大写干宽一致，下排假缩小细瘦发灰。",
+          "motion": "静态细看字形骨架与辅助线，配合长短中文对照核验排印稳健度。"
+        }
+      ],
+      "limits": [
+        "切勿用于长段落连续阅读或未内置真字形的免费简化字库。",
+        "在不支持的小字库里硬开伪小型大写选项：软件直接偷懒按 70% 缩放。改法：若无真字形宁可改用正常大写并适当扩字距。"
+      ],
+      "en": {
+        "name": "True Small Caps (c2sc / smcp)"
+      }
+    }
+  }
+}

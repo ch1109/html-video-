@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1970s粗糙灰黄新闻纸粗网点海港货船纪实摄影印刷质感",
+      "alt": "报纸印刷（W0262）原创示范作品：1970s粗糙灰黄新闻纸粗网点海港货船纪实摄影印刷质感。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1970年代真实泛灰旧「报纸印刷（Newsprint Offset Print）」局部实物扫描：**极其粗糙松软的泛灰微黄廉价新闻纸纤维、低对比发灰的炭黑粗网点油墨、边缘微弱渗墨毛刺与隐约透出背页的淡影**，呈现一幅极具纪实电影质感的海港大雾货船与吊机黑白老照片印刷面；**严格确保零可读新闻文字、零假标题乱码**。画幅 3:4 满出血。\nAuthentic scanned 1970s vintage Newsprint monochrome halftone photograph page detail, vertical 3:4 full-bleed. Extremely tactile cheap porous pale gray-yellow newsprint paper showing genuine rough fibers, low-contrast washed-out dusty charcoal ink, coarse newspaper screen dots, gentle ink bleed softness, and whisper-faint show-through ghost texture from the reverse sheet. Depicts a moody foggy documentary photograph of an industrial harbor freighter silhouetted beside quiet cranes. Strictly ZERO readable newspaper headlines, ZERO fake gibberish columns, ZERO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-189/W0262",
+      "taskId": "F01-189",
+      "file": "example-gemini-a53c1f59.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a53c1f5927b663dbaf09753f96960d41436617e87837c5fdbf7f9a1f0710c034",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "泛灰粗糙廉价新闻纸渗墨与微透背纸影，零假标题文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "印于灰黄粗糙木浆新闻纸上的复古报纸版面插图。中央低饱和粗网点插图描绘左侧木质小站房、长椅上坐着的猫、中央戴礼帽穿大衣右手提旧箱子的旅人以及通向远山的双轨铁道，四周以纯深灰横排几何色条示意报刊分栏，天空隐约透出纸背淡淡的几何透印，全图无任何文字。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d114102fe924fcb08915a30528011eb44bc936188ca0a35a3ec7926d534dd6a0",
-      "at": "2026-12-27T18:55:35"
+      "at": "2026-12-27T18:55:35",
+      "superseded": true,
+      "supersededBy": "F01-189",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

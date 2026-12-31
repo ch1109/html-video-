@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "实物棚拍手撕桑皮纸牛皮纸钴蓝赭石静物花瓶与柠檬拼贴",
+      "alt": "手工纸质拼贴（W0271）原创示范作品：实物棚拍手撕桑皮纸牛皮纸钴蓝赭石静物花瓶与柠檬拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实摄影棚自然侧光实拍「手工纸质拼贴（Handmade Paper Collage）」：厚重粗糙浅灰卡纸底板上，全部依靠手指撕出天然毛边纤维的手抄桑皮纸、原色牛皮纸、哑光钴蓝、暖赭石与淡黄特种艺术彩卡纸层层手工胶贴，构成一幅温暖静谧的陶罐干枝花瓶与两枚切开柠檬静物；**真实物理纸厚、微小翘角阴影与干胶哑光质感极度逼真**，零文字。画幅 3:4 满出血。\nCandid studio overhead photograph of a genuinely tactile handmade Paper Collage still life, vertical 3:4 full-bleed. Built solely from layered deckled hand-torn pieces of fibrous mulberry paper, warm kraft stock, matte cobalt blue, burnt ochre, and pale lemon construction paper carefully glued onto a neutral stone-gray board forming a poetic quiet ceramic vase holding wild twigs beside two crisp lemons. Soft natural side window light casts realistic tiny shadows beneath every lifted torn fibrous edge. Strictly NO digital flat vector mimicry, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-194/W0271",
+      "taskId": "F01-194",
+      "file": "example-gemini-f6fd2edb.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "f6fd2edbe199adbc1ea6f998efbbdb56e67ec692c5b3359e11ec0a19ed5286e3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真手撕纤维毛边与微小翘角物理阴影，彻底告别扁平贴图。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "由各类旧花卉壁纸、牛皮纸、亚麻纹理纸与手绘彩纸剪撕层叠粘贴而成的手工拼贴画。中左侧为多层牛皮纸片拼贴的木屋小车站与无字空白牌，左侧木长椅上坐着一只花猫，站棚下戴帽旅人双手各提棕色旧箱子（右手完整露出、左手半遮挡），前景纸条拼出铁轨枕木，背景以手撕纸片叠出云层与彩山，接缝处清晰可见纸边厚度与物理薄影。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "03999ec5dc6c1fbb158510aee0a13350b93c2f722f3414d8b5fd22ec52d70d43",
-      "at": "2026-12-27T18:55:36"
+      "at": "2026-12-27T18:55:36",
+      "superseded": true,
+      "supersededBy": "F01-194",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

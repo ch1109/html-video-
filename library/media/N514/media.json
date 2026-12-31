@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "生亚麻粗布上深酒红、暖赭橙与炭黑三层朦胧渗透色域油画",
+      "alt": "色域绘画（W0044）：罗斯科式横向悬浮矩形色域在粗纹生亚麻布上柔和渗透过渡，织纹清晰可见。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "罗斯科式生亚麻布色域油画，深酒红/暖赭橙/炭黑三层边缘朦胧渗透，可见粗布经纬，3:4 零文字画框。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N514",
+      "taskId": "W10-N514",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N514.jpg",
+      "file": "example-gemini-098518b5.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "0.75",
+      "sha": "098518b5aff929f169d7add8289cfd3c3728ef575110aec11d5c4e9c8c7ef91f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "色域呼吸边缘与生亚麻织纹极其真实，沉稳情感张力满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "大面积渗染色域",
       "alt": "以经典色域绘画薄涂渗染技法呈现三块横贯整张画布的纯净大色面：上部为深靛蓝、中部为暖赭橙、下部为暗深红，三段色面几乎铺满整张 16:9 画幅，相邻边界呈柔和模糊的羽化渗染过渡，画面完全扁平展开，无前景具象主体、无透视深度、无激烈泼洒滴流，亦无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "3f0ed2b967ea42a9ae898bc87f3ef58cb365cdf1858ad80e3b9e26e82b47c008",
-      "at": "2026-12-27T18:55:00"
+      "at": "2026-12-27T18:55:00",
+      "superseded": true
     }
   ]
 }

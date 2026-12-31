@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1950年代美式黄金石版印刷秋日小镇小狗绘本插画",
+      "alt": "美式复古儿童绘本（W0139）原创示范作品：1950年代美式黄金石版印刷秋日小镇小狗绘本插画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "洋溢乐观活力的「美式复古儿童绘本（Mid-Century Retro American Picture Book）」插画：1950 年代 Little Golden Books 黄金时期粗颗粒石版印刷风格——一只快乐吐舌的棕色小斑点狗欢跑在铺满枫叶的秋日美国小镇街角，身旁驶过一台造型圆润可爱的亮朱红复古消防车与几何化绿青大树；柔和芥末黄、青绿、朱红与炭黑限色平涂叠加轻微套印粒感，零文字。画幅 4:3 满出血无边框。\nJoyful nostalgic 1950s Mid-Century American children's picture-book illustration (vintage Golden-era lithograph sensibility), horizontal 4:3 full-bleed. A lively spotted puppy trots happily along a leaf-strewn autumn small-town sidewalk past a charming chunky retro vermilion fire engine and crisp stylized teal-and-olive geometric maple trees with cheerful simplified gabled houses. Warm limited screenprint-like gouache palette of mustard gold, tomato red, muted turquoise, charcoal, and cream with subtle dry vintage offset grain. Strictly ZERO text, no signs with words, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-142/W0139",
+      "taskId": "F01-142",
+      "file": "example-gemini-bc6517ae.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "bc6517aeba904a5e22d445aad3fb95dbf940b2fc75a1d954053a742239641f8e",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "限色平涂叠加轻微胶印粒感，温暖复古童趣零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用中世纪现代美式绘本的扁平几何块面与俏皮夸张比例，远处层叠三角山峰、松树、小车站棚屋、提箱旅人与长椅上的猫全部概括为简洁几何形块，大胆撞色运用亮粉、松石蓝、橘红与芥末黄不透明水粉平涂，并带轻微复古印刷颗粒与套色肌理。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ee1efb839aa87cbf65ad4fe904d7f81468e66835d82eec1f5ef9f9face1f0ab3",
-      "at": "2026-12-27T01:51:35"
+      "at": "2026-12-27T01:51:35",
+      "superseded": true,
+      "supersededBy": "F01-142",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "焦橙芥末黄牛油果绿巧克力棕弯弧彩虹条纹客厅与胶片暖粒 1970 年代复古",
+      "alt": "1970 年代复古（W0464）原创示范作品：焦橙芥末黄牛油果绿巧克力棕弯弧彩虹条纹客厅与胶片暖粒 1970 年代复古。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "原汁原味「1970 年代复古（1970s Retro Aesthetic）」室内胶片实拍：暖洋洋的斜射午后阳光照进一间极富年代记忆的客厅——焦橙色灯芯绒矮沙发、巧克力棕木镶板壁、牛油果绿陶土花盆里的垂吊绿植，**米白墙面上画着一道连续优雅弯曲的焦橙/芥末黄/深棕三色粗弧彩虹条纹壁画**，地毯微旧，透出温暖真实的柯达 70 年代胶片颗粒色偏。画幅 4:3 满出血，零文字。\nAuthentic 1970s interior editorial film photograph, 4:3 horizontal full-bleed. Warm golden afternoon light streaming across a cozy retro living room featuring a burnt-orange corduroy low sofa, dark walnut wood paneling, an avocado-green stoneware planter, and a bold painted sweeping curved triple-band supergraphic wall stripe in burnt sienna, mustard yellow, and chocolate brown over shaggy cream carpet. Nostalgic warm-toned 1970s Kodak film grain and soft lens falloff, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-321/W0464",
+      "taskId": "F01-321",
+      "file": "example-gemini-6d16dd2c.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "6d16dd2c3c5b77d48f69c1a83b8fd9d41626ed0e8943eaf6b4b353f89258abfb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "焦橙灯芯绒沙发与粗弧三色彩虹墙绘，暖粒 1970s 实拍极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "焦橙、芥末黄、牛油果绿、铁锈红与巧克力棕大地暖色调的 1970 年代复古插画，带暖黄胶片偏色与粗糙模拟印刷颗粒：巨大弧形同心圆太阳与连续弯曲的粗平行彩虹条纹横贯远山上空；左侧为棕木小车站，穿铁锈红灯芯绒夹克与喇叭裤的旅人面朝左站立、左手提旧棕箱，右侧路灯下的木长椅上趴坐一只虎斑猫，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d9d48ef511cef508df12088d5ea2ea158c22d362e15619d69671a1d44fce6795",
-      "at": "2026-12-27T18:56:06"
+      "at": "2026-12-27T18:56:06",
+      "superseded": true,
+      "supersededBy": "F01-321",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

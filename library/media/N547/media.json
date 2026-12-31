@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "多层透明油彩罩染深红丝绒与琥珀玻璃瓶光影",
+      "alt": "透明罩染油画（W0096）原创示范作品：多层透明油彩罩染深红丝绒与琥珀玻璃瓶光影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "古典大师技法「透明罩染油画（Oil Glazing）」特写：由温润暖灰单色底画（Grisaille）之上层层叠加十余遍极薄半透明茜草红与琥珀棕油彩罩染而成——**厚重深红宝石色天鹅绒帷幔折皱与被逆光穿透的琥珀色手吹玻璃药瓶**，呈现普通不透明平涂绝对无法企及的深邃彩色玻璃般内在发光光学深度。画幅 2:3 满出血无边框。\nMasterful fine-art oil-glazing technique still life (multi-layer translucent glazes over luminous underpainting), vertical 2:3 full-bleed. Cascading sculpted folds of sumptuous ruby-crimson velvet drapery nestled beside a backlit hand-blown amber glass apothecary bottle on a dark stone sill. Extraordinary jewellike glowing optical depth achieved through dozens of whisper-thin transparent pigment layers allowing warm pale ground light to radiate softly back through rich shadows — glossy varnish richness, razor-smooth translucent shadows. Strictly no text, no label on bottle, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-109/W0096",
+      "taskId": "F01-109",
+      "file": "example-gemini-31d48fea.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "31d48feaa120d80cad3adf343e2cb417fdea1c1495c2865bae3f28cfb29f45bf",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "深邃宝石般多层透明罩染内在光学发光深度，红丝绒与琥珀瓶绝美。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "木板透明罩染油画。画面表面平滑如釉几乎无厚堆刷痕，经多层透明油彩罩染呈现出深邃的琥珀暖光、群青暮空与墨绿山谷由内向外的通透光泽；左侧木屋檐下挂着一盏发亮马灯，长椅上卧着一只狸花猫，戴礼帽的旅人右手提旧皮箱望向右侧弯曲铁轨与薄雾山峦，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "62b8e57571dc9dd68cf0fb366069a349f7284eef0254cebd9cad06486f3fec2b",
-      "at": "2026-12-27T18:55:11"
+      "at": "2026-12-27T18:55:11",
+      "superseded": true,
+      "supersededBy": "F01-109",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

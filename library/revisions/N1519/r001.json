@@ -1,0 +1,68 @@
+{
+  "id": "N1519",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T23:52:50",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P0 创意编程动态样片与可复现配方入库（W2132 体积云雾步进密度场）",
+  "patch": {
+    "name": "体积云雾步进密度场",
+    "summary": "通过沿视线步进采样三维 FBM 密度场，同时朝主光源方向短步估算阴影遮蔽（Beer-Lambert 衰减），渲染真实体积云雾。",
+    "lib": "M01",
+    "sub": "三维",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P0/W2132/N1519",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for Volumetric Raymarched Clouds (体积云雾步进密度场), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "通过沿视线步进采样三维 FBM 密度场，同时朝主光源方向短步估算阴影遮蔽（Beer-Lambert 衰减），渲染真实体积云雾。",
+      "plain": "通过沿视线步进采样三维 FBM 密度场，同时朝主光源方向短步估算阴影遮蔽（Beer-Lambert 衰减），渲染真实体积云雾。 光线沿固定步距穿过三维噪声密度体并逐点累积透射率与方向光散射，呈现柔厚云层体积",
+      "core": [
+        "用固定小步距配合蓝色噪声微抖动消除明显洋葱圈层带。",
+        "在每步累积散射能量时引入方向光相位函数凸显向阳银边。",
+        "收束色阶至真实云层柔白—铅灰—暖晨曦，严禁廉价紫粉光晕。"
+      ],
+      "mistakes": [
+        "缺少朝光源的二次阴影估算：云团变成扁平半透明白棉花。",
+        "步进次数过少且不抖动偏移，清晰露出横切蛋糕条纹。"
+      ],
+      "aliases": [
+        "Volumetric Raymarched Clouds"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "体积云雾步进密度场",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "光线沿固定步距穿过三维噪声密度体并逐点累积透射率与方向光散射，呈现柔厚云层体积",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "体积云雾步进密度场 · 用固定小步距配合蓝色噪声微抖动消除明显洋葱圈层带。",
+        "rhythm": "体积云雾步进密度场 · 在每步累积散射能量时引入方向光相位函数凸显向阳银边。"
+      },
+      "cases": [
+        {
+          "title": "体积云雾步进密度场确定性演算",
+          "scene": "光线沿固定步距穿过三维噪声密度体并逐点累积透射率与方向光散射，呈现柔厚云层体积",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-3d18e917.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "缺少朝光源的二次阴影估算：云团变成扁平半透明白棉花。"
+      ],
+      "en": {
+        "name": "Volumetric Raymarched Clouds"
+      }
+    }
+  }
+}

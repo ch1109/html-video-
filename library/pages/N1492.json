@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1492",
+  "enName": "Geopolitical Map Briefing",
+  "definition": "在风格一致的地形底图上联动年份标尺、等高线缩放与区域色块推进，直观梳理跨年代空间演变与冲突成因。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "统一羊皮岩灰地形底图叠年代标尺，分幕推演航线与势力边界演变",
+  "howToMake": [
+    "全片锁定统一投影与低饱和底图色系，避免中途换地图风格。",
+    "每一次推进都同步联动年份刻度与关键事件短签。",
+    "大势推演后切入局部地形放大交代瓶颈与地理约束。"
+  ],
+  "commonPitfalls": [
+    "底图纹理过于喧闹杂乱：色块和箭头完全看不清。",
+    "一次性甩出全部十年箭头：观众丧失时序演变认知。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "底图格局建立 → 年代刻度推进 → 地形拉近推演 → 态势定格收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「历史地图地缘推演片」整片风格：围绕四幕节奏（底图格局建立 → 年代刻度推进 → 地形拉近推演 → 态势定格收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Geopolitical Map Briefing visual structure: 4-act pacing (底图格局建立, 年代刻度推进, 地形拉近推演, 态势定格收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1492/video-30670986.mp4",
+      "title": "历史地图地缘推演片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "知识科普",
+      "storyNote": "统一羊皮岩灰地形底图叠年代标尺，分幕推演航线与势力边界演变",
+      "highlights": "底图格局建立 → 年代刻度推进 → 地形拉近推演 → 态势定格收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "底图格局建立"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "年代刻度推进"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "地形拉近推演"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "态势定格收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

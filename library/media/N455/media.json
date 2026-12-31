@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "冰蓝银紫渐变棚拍银白液态铬金属雕塑环与半透明果冻蓝塑料随身听 Y2K",
+      "alt": "Y2K（W0470）原创示范作品：冰蓝银紫渐变棚拍银白液态铬金属雕塑环与半透明果冻蓝塑料随身听 Y2K。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "千禧年原教旨「Y2K 美学（Y2K Aesthetic）」工业乐观感：丝滑冰蓝与淡银紫金属感渐变无边背景上，一枚极具千禧未来雕塑感的**镜面银白液态铬金属（Liquid Chrome）圆润星环**环绕着一只**半透明果冻冰蓝聚碳酸酯外壳（参考 1999 iMac G3）**的原创圆润迷你音乐播放器，折射出干净明亮的银白高光与科技乐观情绪。画幅 1:1 满出血，零文字。\nAuthentic optimistic turn-of-the-millennium Y2K studio render, 1:1 square full-bleed. Floating over a smooth airy icy-blue and pale metallic-lavender studio gradient, a sculptural puffed ring of mirror-polished liquid silver chrome gracefully frames an original rounded translucent frosted-aqua polycarbonate gadget inspired by 1999 consumer electronics. Clean bubbly optimistic industrial curves catching crisp silver specular highlights and soft optical refraction, strictly ZERO cyberpunk dark grime, ZERO text or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-325/W0470",
+      "taskId": "F01-325",
+      "file": "example-gemini-c17a936b.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "c17a936b61a31a064f618c0815d6236426133a539689256d2f3a10d4004a3400",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "镜面液态镀铬星环环绕果冻冰蓝播放器，乐观纯正 Y2K。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以千禧年 Y2K 数字乐观美学塑造山脚小车站：候车亭由圆润膨胀的银白液态铬金属管架与冰蓝、淡紫半透明亚克力弧面构成，罩内流淌青色网格波纹与彩虹气泡；天空呈冰蓝粉紫渐变并点缀十字星芒与浮动透明气泡；站台左侧半透明淡紫塑料长椅上坐着一只虎斑猫，中央戴耳机穿银色羽绒服的旅人右手提旧皮箱，右侧弧形铁轨旁立着圆润铬金属站亭，背后为淡紫远山。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "2e665d3771b5420a73c2721099b957df0fa447851f0a45641e57da76800f110b",
-      "at": "2026-12-27T15:02:08"
+      "at": "2026-12-27T15:02:08",
+      "superseded": true,
+      "supersededBy": "F01-325",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

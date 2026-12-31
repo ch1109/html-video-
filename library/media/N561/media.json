@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "八大山人精神狂放枯湿墨扫残荷巨叶与缩颈孤鸟",
+      "alt": "大写意（W0121）原创示范作品：八大山人精神狂放枯湿墨扫残荷巨叶与缩颈孤鸟。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "直击人心的中国传统「大写意（Da Xieyi Bold Freehand Ink）」纯水墨宣纸画：徐渭/八大山人风骨——**整幅画极度孤傲冷峻，仅以寥寥五六笔霸气淋漓、枯湿兼备、酣畅狂扫的巨大浓黑水墨块面挥出秋日残荷巨叶与一柄干枯断梗**；荷下石畔极简两笔勾出一只白眼看天、孤傲缩颈的孤寂水鸟。超过 60% 纯白宣纸留白，零文字印章。画幅 3:4 满出血无边框。\nStark monumental Chinese Da Xieyi ultra-freehand minimalist ink painting (Bada Shanren / Xu Wei spirit) on fibrous ivory raw Xuan paper, vertical 3:4 full-bleed. Only a few fearless, monumental, slashing strokes of drenched black ink and dry flying-white brush drag conjure a dramatic weathered autumn lotus leaf and crisp fractured stem arching across vast empty paper, hovering above one tiny solitary hunched minimalist ink bird painted with just three economical brush marks. Profound austere Zen silence and vast untouched negative space. Strictly zero color, ZERO calligraphy, ZERO red seals, no scroll border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-131/W0121",
+      "taskId": "F01-131",
+      "file": "example-gemini-79c54e49.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "79c54e499bd78886b52a01ccc15d0e674148c3eecc99af0198fdbe0954ee9784",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "寥寥几笔枯湿狂扫残荷与孤寂小鸟，禅意留白震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "生宣纸大写意水墨画。以奔放简练的书法用笔与大块泼墨干湿飞白勾勒巍峨山峰、苍松、木构站亭与蜿蜒铁轨，天空与远景留出大片空白宣纸，重神韵而省略琐碎细节；左亭长椅上蜷卧着一只墨猫，身旁放着拉杆箱的旅人立于站台望向远方云雾，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f8eeb19c46c7acbbadec88ee1ee5e44e4128fc4ba45d8003f4e6792c0235d6f5",
-      "at": "2026-12-27T18:55:16"
+      "at": "2026-12-27T18:55:16",
+      "superseded": true,
+      "supersededBy": "F01-131",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

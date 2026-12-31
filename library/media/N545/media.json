@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "稀释透明丙烯层叠防水锐利水渍边抽象山谷画",
+      "alt": "丙烯水彩效果（W0094）原创示范作品：稀释透明丙烯层叠防水锐利水渍边抽象山谷画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "现代综合媒介「丙烯水彩效果（Fluid Transparent Acrylic Wash）」：重磅冷压水彩板面上，高度稀释的透明流体丙烯颜料层层浇注叠色，描绘静谧蔚蓝与暖赭交织的晨雾抽象山谷；**既有水彩的通透玻璃感叠加透明度，又呈现丙烯干透后防水不溶底色形成的锋利叠加水渍边缘（Hard Caustic Drying Rings）与微弱缎面光泽**。画幅 3:2 满出血无边框。\nModern transparent fluid-acrylic wash landscape painting on rigid heavy cotton board, horizontal 3:2 full-bleed. Serene layered atmospheric abstraction of misty twilight mountain ridges built from thin translucent pours of cerulean blue, muted teal, raw sienna, and luminous pearl gray. Distinguishable from traditional watercolor by crisp waterproof overlapping layer boundaries that never lift underneath, sharp mineral-edge drying rings, and a subtle delicate satin-acrylic polymer sheen catching soft angled light. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-107/W0094",
+      "taskId": "F01-107",
+      "file": "example-gemini-9b8388df.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "9b8388dfbfb2887eab45a7d44b7c565e8dbb6c1b22116beb8024c1051885fe18",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "透明层叠同时保留防水干透锐利水渍边与微缎光泽，特征精准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "重磅纹理纸丙烯水彩效果画作。高度稀释的透明丙烯色层叠出通透水彩质感并透出纸纹，多层叠加处边界清脆不混浑，波纹铁皮屋顶与棕色旧皮箱边缘点缀利落的不透明高光笔触；左侧木亭下长椅上坐着一只猫，穿长外套围围巾的旅人站在皮箱旁望向右侧弯曲铁轨与远山松林，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6312966c223ae33eb9662885c418275a461e555f6a7d65dbaea4533871057289",
-      "at": "2026-12-27T18:55:11"
+      "at": "2026-12-27T18:55:11",
+      "superseded": true,
+      "supersededBy": "F01-107",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "米褐有色纸硬粉彩侧锋切面古典雕像与白高光",
+      "alt": "硬粉彩（W0111）原创示范作品：米褐有色纸硬粉彩侧锋切面古典雕像与白高光。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "干脆利落学院派「硬粉彩（Hard Pastel / Conté Crayon）」素描：温润中调米褐有色炭画纸（Toned Paper）上，利用硬粉彩条方正锐利的侧锋切面果断塑造一尊古典大理石侧脸半身像——鲜明硬朗的赭红与炭褐暗部切面、绝不拖泥带水模糊抹开，受光颧骨与鼻梁点出清脆干净的纯白硬粉彩高光。画幅 2:3 满出血无边框。\nCrisp academic Hard Pastel and Conté crayon sculptural study on warm mid-tone tan-taupe toned drawing paper, vertical 2:3 full-bleed. Classical marble bust head in three-quarter view constructed with sharp angular broadside chisel strokes of terracotta-sanguine, deep bistre umber, and cool slate gray shadows, crowned with clean crisp bright-white chalk pastel highlights strictly along the lit planes. Bold unsmudged graphic planes celebrating toned paper as midtone. Strictly no chalk props visible, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-121/W0111",
+      "taskId": "F01-121",
+      "file": "example-gemini-ff8da285.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "ff8da2856782320e0832392a846ab864a761fb973225e41bae7bba50ea16c7dd",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "棱角分明侧锋硬切面搭配清脆白粉高光，学院派质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "浅暖灰纹理纸硬粉彩画。以干爽硬质方条粉彩绘就，画面呈纯粹哑光平实质感、色调克制低饱和，屋檐、木柱与铁轨边角带有干脆方头切削折面与清晰干笔排线，几乎无松散飞粉或油亮光泽；左侧木亭外长椅上蜷卧着一只猫，旅人扶着拉杆箱望向右侧铁轨与松林远山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "af9aca624244d1e993602885cfe84f9c7927319283acddfc147060b683b18f6f",
-      "at": "2026-12-27T18:55:15"
+      "at": "2026-12-27T18:55:15",
+      "superseded": true,
+      "supersededBy": "F01-121",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

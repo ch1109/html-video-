@@ -3,6 +3,48 @@
   "items": [
     {
       "role": "before",
+      "subject": "清水混凝土长廊原片（中性写实）",
+      "alt": "漂白褪色像素对齐实拍母图对照：基于 Gemini App 清水混凝土光影长廊原片做银留漂白处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 04-architecture-corridor.jpg 生成像素级 100% 对齐的 before 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N070/before",
+      "file": "before-plate-2a94780e.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "2a94780e81463bcd4a8fa2b31fef41045c234099e3d48007ecf2fb143425f05c",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "after",
+      "subject": "漂白褪色（银留去饱和 · 高反差冷灰）",
+      "alt": "漂白褪色像素对齐实拍母图对照：基于 Gemini App 清水混凝土光影长廊原片做银留漂白处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 04-architecture-corridor.jpg 生成像素级 100% 对齐的 after 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N070/after",
+      "file": "after-plate-780e84ed.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "780e84edbc1ab8c5cb6e379c3adc50e4e706f6b979572dc1d64d2d57750aa6b2",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "before",
       "subject": "调色前",
       "alt": "晴天蓝天白云下，废弃老工厂的砖红色外墙斜向延伸，墙面有几扇破损的铁框窗，墙前立着一棵稀疏绿叶的小树，地上长满绿色杂草。左侧阳光照在砖墙上，颜色鲜活自然，整体看起来明朗普通。",
       "tool": "Gemini 生图",
@@ -15,7 +57,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9dd32e10a84782db344faace3f52972008407143ca51f535ce00da237e965ddf",
-      "at": "2026-12-25T01:42:34"
+      "at": "2026-12-25T01:42:34",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N070",
+      "supersededAt": "2026-12-29T17:44:41"
     },
     {
       "role": "after",
@@ -31,7 +76,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3281e3f4bb6aa63a3204c24391a5862807a40a5af1ce781cd58b966f03731c6c",
-      "at": "2026-12-25T01:42:34"
+      "at": "2026-12-25T01:42:34",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N070",
+      "supersededAt": "2026-12-29T17:44:41"
     }
   ]
 }

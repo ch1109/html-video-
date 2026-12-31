@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "柔光微距燕麦色与焦糖棕粗棒羊毛线连续整齐纵向 V 形麻花辫针织肌理",
+      "alt": "针织（W0547）原创示范作品：柔光微距燕麦色与焦糖棕粗棒羊毛线连续整齐纵向 V 形麻花辫针织肌理。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极度真实触感的实物微距摄影「针织（Knitting）」：温和侧面自然光掠过折叠堆叠的厚实手织纯羊毛毛衣，**连续柔软纱线一圈套一圈勾连出极其整齐平滑的纵向 V 形平针（Stockinette）与粗犷立体麻花绞花纹路**，燕麦奶白、暖焦糖与灰驼三色交织出蓬松软垂、富有弹性且毫无僵硬颗粒结节的绝妙保暖织物质感。画幅 3:4 满出血，零文字。\nUltra-tactile macro studio photograph of authentic hand-knitted wool fabric (Knitting), 3:4 vertical full-bleed. Soft raking daylight sweeping over draped folds of a chunky pure-wool sweater in creamy oatmeal, warm caramel, and heather taupe — clearly displaying continuous interlocking smooth loops forming neat vertical V-shaped stockinette columns and plush braided cable twists with soft fuzzy wool yarn halos. Supple elastic drape clearly distinct from rigid bumpy crochet knots, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-359/W0547",
+      "taskId": "F01-359",
+      "file": "example-gemini-6e9a16ca.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "6e9a16ca3a5d1a79ff0d9eca1afdf9f1ce601e2df5584d5f08398f24d2bf3c10",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "燕麦焦糖灰驼粗棒平针与麻花辫微距，纱线捻股毛绒极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以手工毛线针织布艺微缩立体场景构建温暖可爱的山脚小车站：浅灰蓝天空、雪顶群山、砖红屋顶、站房墙体、月台边沿乃至枕木均由连续毛线一圈套一圈勾连织成，近看可见整齐纵向 V 形平针线圈、罗纹竖条及屋顶与山坡上清晰浮凸的麻花拧纹；站房前悬挂空白针织牌，针织木长椅上趴着一只毛线虎斑猫，戴毛线帽围围巾的小人右手提棕色针织旧箱立于月台。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fc0a2bb88a3fdd924c8b47109df2d19b9efa543479f6ac4753bc40e8098d40f1",
-      "at": "2026-12-27T15:02:11"
+      "at": "2026-12-27T15:02:11",
+      "superseded": true,
+      "supersededBy": "F01-359",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "旧时代丝网印刷质感阶梯高塔圆顶城与流线单轨空车复古未来主义",
+      "alt": "复古未来主义（W0498）原创示范作品：旧时代丝网印刷质感阶梯高塔圆顶城与流线单轨空车复古未来主义。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1960 年代世博会梦想级「复古未来主义（Retrofuturism）」画册插画质感：微微泛黄做旧颗粒的哑光印刷质感，勾勒人类过去曾畅想的未来都市——耸立着优雅圆环碟形与阶梯流线型洁白高塔、半透明宏大穹顶玻璃生态园，一道纤细悬空镀铬单轨列车滑过天空，远处飘浮着银色古典飞碟剪影，沉静复古蓝绿、琥珀橙与米白配色。画幅 16:9 满出血，零文字。\nClassic vintage 1960s World's Fair Retrofuturism editorial illustration with warm aged matte print grain, 16:9 horizontal full-bleed. Envisioning 'yesterday's tomorrow': soaring white stepped parabolic towers crowned with gleaming saucer observation decks, sweeping geodesic glass domes, a sleek silver monorail gliding gracefully across slender concrete arches, and distant smooth flying discs drifting across a hazy dusty-teal and apricot horizon. Tactile retro gouache and lithograph charm, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-349/W0498",
+      "taskId": "F01-349",
+      "file": "example-gemini-cb46c68b.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "cb46c68b5443cac377d508c8d1e982fc66c915849e8feb6281218e4c8fef478a",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "1960s 世博阶梯塔、穹顶单轨与飞碟造型，复古未来主义准确。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "带老式杂志封面褪色暖调纸纹颗粒的复古未来主义山脚小车站：左侧圆弧流线型复古候车亭旁装有厚重机械旋钮与无数字刻度盘控制台，一台复古银色镀铬机器人直立站台旁；穿卡其风衣戴礼帽的旅人背身站立、右手提旧棕皮箱，木长椅上坐着一只面向右的猫；铁轨伸向远山山谷中耸立的玻璃圆顶未来高塔城，暖色天空中悬浮四艘经典银色飞碟，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "450b5837409635aa0ef285b2893fe1bf43a18891de5dc67af4a93027d338be98",
-      "at": "2026-12-27T18:56:14"
+      "at": "2026-12-27T18:56:14",
+      "superseded": true,
+      "supersededBy": "F01-349",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高海拔冰川祖母绿湖与深红帐篷 Velvia 50 反转片风光",
+      "alt": "彩色正片（W0353）原创示范作品：高海拔冰川祖母绿湖与深红帐篷 Velvia 50 反转片风光。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实中画幅彩色正片反转片实拍（Fujichrome Velvia 50 质感）：高海拔晴朗清冷清晨，镜面般的祖母绿冰川湖泊映出冷硬灰岩雪峰，湖畔碎石坡支着一顶高纯度深红尼龙登山帐篷。宝石般浓艳而纯净的高饱和色彩、深沉凝实的高反差暗部、极细锐利颗粒，亮部雪坡微逼近高光极限但保持锐利地质纹理。画幅 4:3 满出血，零文字。\nAuthentic medium-format color reversal slide film photograph on Fujichrome Velvia 50, 4:3 full-bleed. Crisp high-altitude dawn above a glacial alpine lake reflecting slate peaks under a deep cobalt sky; one small saturated crimson tent pitched on dark moraine rocks. Jewel-like saturated pure colors, rich dense dark shadows, ultra-fine sharp film grain, high contrast characteristic of slide film with bright glistening snow edge, strictly NO text, NO oversaturated neon AI look.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-232/W0353",
+      "taskId": "F01-232",
+      "file": "example-gemini-9a6a046b.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "9a6a046b7b1a6722ce93311dcfc3ce832f7a5b501127ab87d911eef8aae84695",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "钴蓝深沉天空与浓艳红帐篷具正片宝石质感，暗部凝实颗粒极细。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "阳光直射下的山脚木构小车站，左侧屋檐下木长椅上坐着一只橘白猫，站台中央站着一名穿深红大衣、侧身面朝右侧铁轨的旅人，右手提着棕色旧皮箱，远处是浓绿山峦、深蓝晴空与明亮白云；整幅色彩饱和厚重，屋檐暗部深黑沉实，白云亮面接近纯白，颗粒细腻锐利，满出血无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8c45504ac34ccb0017a7ac4369e696a142ec9689564020dcf6240b7b954605cf",
-      "at": "2026-12-27T18:55:47"
+      "at": "2026-12-27T18:55:47",
+      "superseded": true,
+      "supersededBy": "F01-232",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

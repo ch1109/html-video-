@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "晴空玻璃原木弧线悬空廊桥爬满垂直绿植光伏屋顶风叶太阳朋克",
+      "alt": "太阳朋克（W0494）原创示范作品：晴空玻璃原木弧线悬空廊桥爬满垂直绿植光伏屋顶风叶太阳朋克。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "明媚充满生命力的生态未来「太阳朋克（Solarpunk）」：温暖灿烂的晴空与蔚蓝微风下，一座融合新艺术有机弧线与洁净原木、通透大玻璃的阶梯式花园城市——每层露台**满布瀑布般垂落的葱郁垂直绿植与绽放三角梅**，屋顶优雅嵌入宝石蓝光伏曲面玻璃板与洁白静音垂直轴风力叶轮，下方清澈运河静静流淌。翠绿、金黄原木与晴空天蓝满溢希望。画幅 16:9 满出血，零文字。\nRadiant hopeful Solarpunk architectural environment artwork, 16:9 horizontal full-bleed. Sun-drenched eco-futuristic terraced city blending organic Art-Nouveau timber arches, soaring curved glass conservatories, and lush cascading vertical rooftop gardens glowing with wildflowers; gleaming dark-blue curved solar shingles and sleek white silent wind-turbine sails crown the balconies above a sparkling community canal and wooden footbridges. Bright optimistic daylight palette of lush emerald, warm honey cedar, and crisp cerulean sky, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-345/W0494",
+      "taskId": "F01-345",
+      "file": "example-gemini-4e5aa9f6.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "4e5aa9f6e9cccd545359593ac34b5874b4614269406f31ca5ba1edc88b173584",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "新艺术原木拱廊垂直花园配光伏风叶运河，生态太阳朋克通透。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以阳光明媚的生态未来主义太阳朋克风格建造山脚弧线生态小车站：浅色原木与白色有机曲面外墙缠绕茂盛垂直绿植与垂藤，屋顶嵌有太阳能光伏板与多座白色风力叶轮，站棚顶部采用明亮彩绘玻璃透下斑斓日光；前景左侧弧形原木长椅坐着一只虎斑猫，身穿天然米白亚麻衣配手工皮挎包的旅人右手提旧皮箱，青翠草地轨道弯向层叠绿山与晴蓝天空。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c29b1cefe199da7d4195c2f430a5388751269f3d0d38845136cf772760e11491",
-      "at": "2026-12-27T15:02:10"
+      "at": "2026-12-27T15:02:10",
+      "superseded": true,
+      "supersededBy": "F01-345",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

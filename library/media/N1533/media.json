@@ -1,0 +1,39 @@
+{
+  "id": "N1533",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "动态均衡频率避让",
+      "alt": "对比粗暴整轨音量闪避导致配乐低频全塌 vs 侧链动态 EQ 仅对 1.0–2.8kHz 人声核区定向避让约 6dB",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Sidechain Dynamic EQ Ducking (动态均衡频率避让): 对比粗暴整轨音量闪避导致配乐低频全塌 vs 侧链动态 EQ 仅对 1.0–2.8kHz 人声核区定向避让约 6dB with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2169/N1533/audio",
+      "file": "audio-579f4eb6.wav",
+      "type": "audio",
+      "seconds": 7.2,
+      "lufs": -14.8,
+      "qualityScore": 96,
+      "sha": "579f4eb67d1a0ef7d1dc4a0c721c39d62233862fd41d62c0dc2ce047e8d4a578",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "动态均衡频率避让 · 声学频谱波形图",
+      "alt": "对比粗暴整轨音量闪避导致配乐低频全塌 vs 侧链动态 EQ 仅对 1.0–2.8kHz 人声核区定向避让约 6dB（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Sidechain Dynamic EQ Ducking (动态均衡频率避让): 对比粗暴整轨音量闪避导致配乐低频全塌 vs 侧链动态 EQ 仅对 1.0–2.8kHz 人声核区定向避让约 6dB with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2169/N1533/spectrogram",
+      "file": "example-fa3378c9.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "fa3378c95c0b64c51e39f6953b118aaddd29a9275810e5a9e0ee85dc62ed4f34",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

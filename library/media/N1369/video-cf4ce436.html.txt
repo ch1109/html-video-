@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>F07-P0-14 — Interactive State Machine & Blended Transitions</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #111214;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const COLOR = {
+    bg: '#111214',
+    ink: '#F2F1EC',
+    muted: '#8A8C93',
+    hairline: '#2A2C31',
+    nodeBg: '#181A1E',
+    accent: '#E5482E',
+    accentGlow: 'rgba(229, 72, 46, 0.22)'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace';
+
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function easeInOutCubic(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+  function easeOutBack(x) {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+
+  // 4-node directed graph layout on left half
+  const NODES = [
+    { id: 'IDLE',    x: 340, y: 230 },
+    { id: 'HOVER',   x: 520, y: 365 },
+    { id: 'ACTIVE',  x: 340, y: 500 },
+    { id: 'SUCCESS', x: 160, y: 365 }
+  ];
+
+  // Pure state machine evaluation over t in [0, 4.0]
+  // Segments:
+  // 0.00 - 0.85: IDLE (0.62 - 0.90 pulse to HOVER)
+  // 0.85 - 1.70: HOVER (1.48 - 1.75 pulse to ACTIVE)
+  // 1.70 - 2.80: ACTIVE (radial progress 0->1; 2.55 - 2.85 pulse to SUCCESS)
+  // 2.80 - 3.68: SUCCESS (vermilion checkmark; 3.55 - 4.00 pulse back to IDLE)
+  function evalStateMachine(t) {
+    const u = ((t % DURATION) + DURATION) % DURATION;
+
+    let activeIdx = 0;
+    let edgeIdx = -1;
+    let edgePulse = 0;
+
+    if (u < 0.85) {
+      activeIdx = 0;
+      if (u > 0.55) { edgeIdx = 0; edgePulse = easeInOutCubic((u - 0.55) / 0.30); }
+    } else if (u < 1.70) {
+      activeIdx = 1;
+      if (u > 1.40) { edgeIdx = 1; edgePulse = easeInOutCubic((u - 1.40) / 0.30); }
+    } else if (u < 2.80) {
+      activeIdx = 2;
+      if (u > 2.50) { edgeIdx = 2; edgePulse = easeInOutCubic((u - 2.50) / 0.30); }
+    } else {
+      activeIdx = 3;
+      if (u > 3.55) { edgeIdx = 3; edgePulse = easeInOutCubic((u - 3.55) / 0.45); }
+    }
+
+    // Smooth blended continuous parameters for the right-side sculptural control
+    const hoverAmt =
+      u < 0.72 ? 0 :
+      u < 1.00 ? easeInOutCubic((u - 0.72) / 0.28) :
+      u < 1.70 ? 1 :
+      u < 1.88 ? 1 - easeInOutCubic((u - 1.70) / 0.18) : 0;
+
+    const activeAmt =
+      u < 1.65 ? 0 :
+      u < 1.90 ? easeInOutCubic((u - 1.65) / 0.25) :
+      u < 2.75 ? 1 :
+      u < 2.95 ? 1 - easeInOutCubic((u - 2.75) / 0.20) : 0;
+
+    const progress =
+      u < 1.75 ? 0 :
+      u < 2.75 ? easeInOutCubic((u - 1.75) / 1.00) :
+      u < 3.65 ? 1 :
+      1 - easeOutCubic((u - 3.65) / 0.35);
+
+    const successAmt =
+      u < 2.75 ? 0 :
+      u < 3.05 ? easeOutBack(clamp01((u - 2.75) / 0.30)) :
+      u < 3.62 ? 1 :
+      1 - easeInOutCubic(clamp01((u - 3.62) / 0.38));
+
+    const checkDraw =
+      u < 2.84 ? 0 :
+      u < 3.22 ? easeOutCubic((u - 2.84) / 0.38) :
+      u < 3.62 ? 1 :
+      1 - easeInOutCubic(clamp01((u - 3.62) / 0.38));
+
+    // Unified scale blend
+    const scale = 1.0 + 0.055 * hoverAmt - 0.065 * activeAmt + 0.035 * Math.max(0, successAmt);
+
+    return {
+      u,
+      activeIdx,
+      stateName: NODES[activeIdx].id,
+      edgeIdx,
+      edgePulse,
+      hoverAmt,
+      activeAmt,
+      progress,
+      successAmt: clamp01(successAmt),
+      checkDraw: clamp01(checkDraw),
+      scale
+    };
+  }
+
+  function drawDirectedEdge(a, b, isPulsing, pulseT) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy);
+    const ux = dx / dist;
+    const uy = dy / dist;
+
+    const nodeR = 54;
+    const sx = a.x + ux * (nodeR + 6);
+    const sy = a.y + uy * (nodeR + 6);
+    const ex = b.x - ux * (nodeR + 10);
+    const ey = b.y - uy * (nodeR + 10);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(ex, ey);
+    ctx.lineWidth = isPulsing ? 2.2 : 1.3;
+    ctx.strokeStyle = isPulsing ? COLOR.accent : COLOR.hairline;
+    ctx.stroke();
+
+    // Crisp arrowhead at end
+    const ang = Math.atan2(ey - sy, ex - sx);
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - 9 * Math.cos(ang - 0.42), ey - 9 * Math.sin(ang - 0.42));
+    ctx.lineTo(ex - 9 * Math.cos(ang + 0.42), ey - 9 * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fillStyle = isPulsing ? COLOR.accent : '#464952';
+    ctx.fill();
+
+    // Travelling pulse beacon
+    if (isPulsing) {
+      const px = sx + (ex - sx) * pulseT;
+      const py = sy + (ey - sy) * pulseT;
+      ctx.beginPath();
+      ctx.arc(px, py, 11, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(229, 72, 46, 0.28)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = COLOR.accent;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawStateGraph(st) {
+    // 4 edges forming directed cycle
+    for (let i = 0; i < 4; i++) {
+      const next = (i + 1) % 4;
+      drawDirectedEdge(NODES[i], NODES[next], st.edgeIdx === i, st.edgePulse);
+    }
+
+    // 4 circular minimalist nodes
+    NODES.forEach((n, idx) => {
+      const isCurrent = idx === st.activeIdx;
+      const isSuccess = idx === 3 && isCurrent;
+      const r = 52;
+
+      ctx.save();
+      if (isCurrent) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + 9, 0, Math.PI * 2);
+        ctx.strokeStyle = isSuccess ? 'rgba(229, 72, 46, 0.35)' : 'rgba(242, 241, 236, 0.18)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = isCurrent ? (isSuccess ? COLOR.accent : '#22252B') : COLOR.nodeBg;
+      ctx.fill();
+      ctx.lineWidth = isCurrent ? 2.2 : 1.4;
+      ctx.strokeStyle = isCurrent ? (isSuccess ? COLOR.accent : COLOR.ink) : '#383B42';
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isCurrent ? '#FFFFFF' : COLOR.muted;
+      ctx.font = `600 18px ${FONT_MONO}`;
+      ctx.fillText(n.id, n.x, n.y);
+      ctx.restore();
+    });
+  }
+
+  function drawControlArtifact(st) {
+    const cx = 945;
+    const cy = 365;
+    const baseR = 96;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(st.scale, st.scale);
+
+    // Architectural outer calibration ring
+    ctx.beginPath();
+    ctx.arc(0, 0, baseR + 28, 0, Math.PI * 2);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    // Subtle hover aura
+    if (st.hoverAmt > 0.01) {
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR + 12 + 8 * st.hoverAmt, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(242, 241, 236, ${(0.32 * st.hoverAmt).toFixed(3)})`;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+    }
+
+    // Core sculptural circular control body
+    ctx.beginPath();
+    ctx.arc(0, 0, baseR, 0, Math.PI * 2);
+    // Smooth dark fill transitioning subtly toward warm vermilion tint on success
+    ctx.fillStyle = st.successAmt > 0.5 ? '#1B1514' : '#181A1F';
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = st.successAmt > 0.35 ? COLOR.accent : (st.hoverAmt > 0.3 ? COLOR.ink : '#585C66');
+    ctx.stroke();
+
+    // Radial progress stroke ring during ACTIVE -> SUCCESS
+    if (st.progress > 0.005) {
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * st.progress);
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = st.successAmt > 0.25 ? COLOR.accent : COLOR.ink;
+      ctx.stroke();
+    }
+
+    // Inner symbol morph:
+    // IDLE / HOVER -> minimalist geometric center reticle dot
+    const dotAlpha = Math.max(0, 1 - st.activeAmt * 0.6 - st.successAmt);
+    if (dotAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = dotAlpha;
+      const innerR = 14 + 6 * st.hoverAmt - 4 * st.activeAmt;
+      ctx.beginPath();
+      ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = COLOR.ink;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 4, 0, Math.PI * 2);
+      ctx.fillStyle = COLOR.ink;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ACTIVE -> crisp percentage readout inside control
+    if (st.activeAmt > 0.05 && st.successAmt < 0.4) {
+      ctx.save();
+      ctx.globalAlpha = st.activeAmt * (1 - st.successAmt);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = COLOR.ink;
+      ctx.font = `500 26px ${FONT_MONO}`;
+      ctx.fillText(`${Math.round(st.progress * 100)}%`, 0, 2);
+      ctx.restore();
+    }
+
+    // SUCCESS -> animated vermilion checkmark stroke
+    if (st.checkDraw > 0.01) {
+      ctx.save();
+      ctx.strokeStyle = COLOR.accent;
+      ctx.lineWidth = 5.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const p1 = { x: -30, y: 2 };
+      const p2 = { x: -8, y: 24 };
+      const p3 = { x: 34, y: -22 };
+
+      const seg1 = Math.min(1, st.checkDraw / 0.42);
+      const seg2 = clamp01((st.checkDraw - 0.42) / 0.58);
+
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p1.x + (p2.x - p1.x) * seg1, p1.y + (p2.y - p1.y) * seg1);
+      if (seg2 > 0) {
+        ctx.lineTo(p2.x + (p3.x - p2.x) * seg2, p2.y + (p3.y - p2.y) * seg2);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const st = evalStateMachine(sec);
+
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top-left Swiss header
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText('02 / STATE MACHINE', 64, 64);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 28px ${FONT_SANS}`;
+    ctx.fillText('CONDITIONAL TRANSITION BLENDING', 64, 100);
+
+    // Top-right timecode
+    ctx.textAlign = 'right';
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText(`${st.u.toFixed(2)} s / ${DURATION.toFixed(2)} s`, W - 64, 64);
+
+    const barW = 148;
+    const barX = W - 64 - barW;
+    ctx.fillStyle = COLOR.hairline;
+    ctx.fillRect(barX, 78, barW, 2);
+    ctx.fillStyle = COLOR.accent;
+    ctx.fillRect(barX, 78, barW * (st.u / DURATION), 2);
+    ctx.textAlign = 'left';
+
+    // Vertical divider between state graph and sculptural control
+    ctx.beginPath();
+    ctx.moveTo(648, 152);
+    ctx.lineTo(648, H - 108);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    drawStateGraph(st);
+    drawControlArtifact(st);
+
+    // Bottom clean Swiss state bar
+    const by = H - 46;
+    ctx.beginPath();
+    ctx.moveTo(64, by - 32);
+    ctx.lineTo(W - 64, by - 32);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText('ACTIVE STATE', 64, by);
+
+    ctx.fillStyle = st.activeIdx === 3 ? COLOR.accent : COLOR.ink;
+    ctx.font = `600 22px ${FONT_MONO}`;
+    ctx.fillText(st.stateName, 232, by);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText(`SCALE ${st.scale.toFixed(3)}×   ·   PROGRESS ${Math.round(st.progress * 100)}%`, W - 64, by);
+    ctx.textAlign = 'left';
+  }
+
+  window.seekTo = function (sec) {
+    const s = Number.isFinite(sec) ? sec : 0;
+    render(s);
+  };
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

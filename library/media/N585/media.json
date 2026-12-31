@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "午后斜阳穿透老木造教室白纱帘洒在课桌与玻璃弹珠汽水",
+      "alt": "日系水彩动漫（W0217）原创示范作品：午后斜阳穿透老木造教室白纱帘洒在课桌与玻璃弹珠汽水。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "治愈细腻的手绘「日系水彩动漫（Japanese Watercolor Anime Illustration）」：微粗纹理水彩棉纸底面上，透明清澈的薄染水色描绘盛夏无人老旧木造教室窗边——轻风吹起微微鼓动的纯白棉纱窗帘，耀眼安静的午后斜阳穿过窗棂，在旧木课桌、摊开的空白素描本与一只泛着冷绿反光的玻璃弹珠汽水瓶上投下晶莹干净的留白光斑；克制清凉、满溢青春电影诗意，零文字。画幅 3:2 满出血。\nLuminous hand-painted Japanese watercolor anime background-style illustration on fine cold-press cotton paper, horizontal 3:2 full-bleed. Quiet nostalgic late-afternoon sunlight streaming through billowing sheer white curtains inside an empty vintage wooden school classroom. Crisp translucent light spots dance across a scuffed cedar desk holding an open blank sketchbook and a chilled clear pale-green glass ramune bottle with condensation beads. Delicate transparent watercolor washes, natural pale-paper highlights, authentic gentle granulation, quiet bittersweet summer calm — strictly ZERO text, ZERO glossy digital bloom, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-161/W0217",
+      "taskId": "F01-161",
+      "file": "example-gemini-2095920e.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "2095920ef7006f51f5c62d25362897f7dd8217652217bdb5de72425a63cf3761",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "透明水彩纸粒留白光斑，青春夏日光感清凉克制。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版轻透淡彩日系水彩动漫插画：左上角伸出淡粉樱花枝条，下方为木质小车站雨棚，棚内木长椅上端坐一只面向右侧的三花猫；穿米白风衣、浅粉围巾与百褶裙的短发日系少女侧立在月台，双手提着棕色旧皮箱望向右方；右侧弯弯铁轨伸向淡青与浅绿透明水彩晕染的远山，晴空大面积透出明亮白纸底色与细腻水彩晕边。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0b04ee3e5b2dfc3080a77248ad66cb433e439a71aabc04950abc4e6a2a5a2a1b",
-      "at": "2026-12-27T18:55:23"
+      "at": "2026-12-27T18:55:23",
+      "superseded": true,
+      "supersededBy": "F01-161",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

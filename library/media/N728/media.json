@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "薄荷青珊瑚橙奶油白中世纪镀铬流线尾翼复古火箭起飞塔原子朋克",
+      "alt": "原子朋克（W0493）原创示范作品：薄荷青珊瑚橙奶油白中世纪镀铬流线尾翼复古火箭起飞塔原子朋克。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1950 年代战后乐观科幻「原子朋克（Atompunk）」插画摄影感：晴朗明亮的薄荷青天空中，一艘极具黄金科幻杂志气质的**镜面镀铬银白流线型三尾翼复古大火箭**稳稳矗立在奶油白与珊瑚橙涂装的圆弧原子发射台，旁侧矗立着优雅的原子轨道金属星芒雕塑，乐观复古充满太空竞赛清晨希望。画幅 3:4 满出血，零文字编号。\nOptimistic 1950s retro-sci-fi Atompunk illustration/render, 3:4 vertical full-bleed. Against a crisp bright mint-teal sky dotted with flat airy clouds, a sleek polished-chrome torpedo-shaped retro rocket with dramatic sweeping coral-orange tail fins gleams on a sculpted cream mid-century concrete launch pad surrounded by curved atomic-orbit steel rings and tidy palm trees. Cheerful postwar palette of mint aqua, coral orange, cream white, and bright silver chrome, strictly ZERO lettering, ZERO numbers.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-344/W0493",
+      "taskId": "F01-344",
+      "file": "example-gemini-5872ce01.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "5872ce01d4fe6404043da19f2711d8fccdb849276fffc34e82782f711a62b83c",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "薄荷晴空镀铬三尾翼复古火箭与原子轨道环，原子朋克满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "薄荷绿、松石蓝、珊瑚橙与奶油白战后复古配色的原子朋克单轨小车站：屋顶采用夸张挑高斜撑与回旋镖流线飞檐，顶部竖立镀铬原子轨道星芒雕塑，天空中绘有淡白原子轨道与星芒；右侧高架单轨驶来一列镀铬圆弧带鳍片的复古火箭造型列车；站台上戴透明圆罩太空头盔、背喷射背包的旅人右手提金属手提箱，左侧珊瑚橙与青蓝回旋镖弧形长椅上坐着一只虎斑猫，远处是暖色调群山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0b307f36fb207a5e1972ae399b706d30deab7eebe138ede5f3f6e5edd8f5d7ba",
-      "at": "2026-12-27T18:56:13"
+      "at": "2026-12-27T18:56:13",
+      "superseded": true,
+      "supersededBy": "F01-344",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

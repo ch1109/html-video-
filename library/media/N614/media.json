@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "暴雨码头拽缆渔夫与碎浪刀锋木刻",
+      "alt": "黑白木刻（竖幅 2:3）独立原创示范作品：暴雨码头拽缆渔夫与碎浪刀锋木刻",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-014/W0248",
+      "taskId": "F01-014",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/E01/F01-014/images/01.jpg",
+      "prompt": "力量感黑白木刻版画：暴雨码头渔夫倾身拽缆搏巨浪，纯黑油墨配锐利三角/圆刀白痕排线，木纹压印真实（四周含微窄天然纸边，留白克制）。",
+      "file": "example-gemini-19e55125.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "19e55125bf0a957d8157984af67dde3479ea049b895d3a6f3e937afbedb24ccd",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "力量感黑白木刻版画：暴雨码头渔夫倾身拽缆搏巨浪，纯黑油墨配锐利三角/圆刀白痕排线，木纹压印真实（四周含微窄天然纸边，留白克制）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高反差纯黑白木刻版画。站棚右侧站台空地上矗立着一盏曲臂立柱向四周刻出放射状白色刀痕的站灯，棚下木长椅上端坐着一只猫，戴鸭舌帽的旅人右手提着旧箱子站在站台边，右侧直铁轨伸向连绵漆黑山脊，全图以刚硬锐利的三角刀与圆刀排线划分明暗并留有细微拓印露白。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "600829001971f4207881069f5e1e265b1a6a416b43f1f4b3ce2f5733ae7aa730",
-      "at": "2026-12-27T18:55:33"
+      "at": "2026-12-27T18:55:33",
+      "superseded": true,
+      "supersededBy": "example-gemini-19e55125.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

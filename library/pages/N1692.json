@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1692",
+  "enName": "Hinted vs 4:2:0 Chroma Blur",
+  "definition": "揭示低码率视频压缩（4:2:0 色度抽样）与小屏渲染下文字边缘发糊毛边的物理成因：高饱和纯红/纯蓝细字最易在压缩后严重糊边。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "深炭黑实验室左右双拼微距像素网格图：左半 HINTED · SHARP 纯白锐利边缘 a，右半 4:2:0 CHROMA BLUR 纯红毛边发糊溢色 a",
+  "howToMake": [
+    "压制 4:2:0 网络视频字幕时优先选高亮度白/浅暖白字配暗底，规避纯红纯蓝细字。",
+    "小字号界面启用精准微调 Hinting 或选用略高 x-height、宽字怀无衬线体。",
+    "导出终片后务必用 100% 手机尺寸实看，检查细笔画有无彩边溢色。"
+  ],
+  "commonPitfalls": [
+    "在纯黑底上铺设高饱和亮红色 12px 细字字幕：上传平台压缩后直接糊成一团彩泥。",
+    "忽视奇数缩放倍率的亚像素锯齿，造成静止字幕微微发虚。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "压制 4:2:0 网络视频字幕时优先选高亮度白/浅暖白字配暗底，规避纯红纯蓝细字。"
+    },
+    {
+      "label": "排印法则",
+      "text": "小字号界面启用精准微调 Hinting 或选用略高 x-height、宽字怀无衬线体。"
+    },
+    {
+      "label": "校验要点",
+      "text": "导出终片后务必用 100% 手机尺寸实看，检查细笔画有无彩边溢色。"
+    }
+  ],
+  "generalPromptZh": "制作「小屏亚像素与高可读字体优化」博物馆级满出血字体标本对照板：压制 4:2:0 网络视频字幕时优先选高亮度白/浅暖白字配暗底，规避纯红纯蓝细字。 小字号界面启用精准微调 Hinting 或选用略高 x-height、宽字怀无衬线体。 导出终片后务必用 100% 手机尺寸实看，检查细笔画有无彩边溢色。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Hinted vs 4:2:0 Chroma Blur (小屏亚像素与高可读字体优化): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1692/example-79e82c0a.webp",
+      "title": "小屏亚像素与高可读字体优化 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "排印系统",
+      "storyNote": "深炭黑实验室左右双拼微距像素网格图：左半 HINTED · SHARP 纯白锐利边缘 a，右半 4:2:0 CHROMA BLUR 纯红毛边发糊溢色 a",
+      "highlights": "避开高饱和红字防压缩糊"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 小屏亚像素与高可读字体优化",
+      "title": "避开高饱和红字防压缩糊",
+      "longTitle": "在白字锐利与 4:2:0 红字模糊微距对照板下方排布长中文编码避坑",
+      "lead": "同样的字号，把纯红改成温润高对比浅白，压缩清晰度立刻提升一倍。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "深炭黑实验室左右双拼微距像素网格图：左半 HINTED · SHARP 纯白锐利边缘 a，右半 4:2:0 CHROMA BLUR 纯红毛边发糊溢色 a",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "压制 4:2:0 网络视频字幕时优先选高亮度白/浅暖白字"
+        },
+        {
+          "label": "排印法则",
+          "value": "小字号界面启用精准微调 Hinting 或选用略高 x-"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "在纯黑底上铺设高饱和亮红色 12px 细字字幕：上传平台"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "小屏亚像素与高可读字正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T08:04:08"
+}

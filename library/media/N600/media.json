@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "雨后北欧木屋码头通透冷暖晕染数字水彩画",
+      "alt": "数字水彩（W0295）原创示范作品：雨后北欧木屋码头通透冷暖晕染数字水彩画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高审美自然仿真「数字水彩（Natural Digital Watercolor）」画作：完美融合数字构图的精准克制与模拟真实冷压纯棉水彩纸的细腻水痕颗粒、轻盈半透明叠色与干净高光留白；雨后刚放晴的微凉清晨，一座刷着灰蓝与暗赭木漆的北欧静谧湖边木屋码头，清澈水面倒映着淡粉曙光与几缕稀薄晨雾，清雅柔和绝不发脏。画幅 3:2 满出血。\nRefined serene digital-watercolor painting authentically emulating cold-press cotton rag paper, horizontal 3:2 full-bleed. Crisp quiet dawn after spring rain over a tranquil Nordic lakefront wooden boathouse and weathered mooring pier bathed in cool misty air. Translucent layered washes of dusty slate blue, soft muted ochre, gentle pale rose reflection, and raw white luminous untouched paper tooth, displaying delicate natural water-bloom edges and crisp digital compositional restraint. Strictly NO muddy fake filters, NO glossy AI polish, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-213/W0295",
+      "taskId": "F01-213",
+      "file": "example-gemini-58333598.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "58333598ccf7665506a4a16609cb37023bf7f2f1ec8efd78085f25ec7403ed05",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "边缘水渍回流与冷暖透明叠色自然，保留轻盈纸面呼吸感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版数字仿水彩插画：全幅均匀铺叠细密无接缝纸纹贴图，色层呈干净可控的半透明薄罩叠色并透出明亮模拟白纸底；右侧为木质小车站雨棚，棚下木长椅上坐着一只面向左侧的虎斑猫；中右站着背背包、穿灰外套的青年旅人，左手提棕色旧皮箱望向左前方；左下笔直铁轨斜向伸入田野与青紫渐变的层叠远山，左前景点缀柔和羽化边缘的野花与灌木。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4dca3e690f12b8c328a7cc256d528f76bf62c717081a542ef8c636c6463194a4",
-      "at": "2026-12-27T18:55:28"
+      "at": "2026-12-27T18:55:28",
+      "superseded": true,
+      "supersededBy": "F01-213",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F14-P0-13 · 股票与金融行情滚屏</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0d0f12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif';
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", monospace';
+
+  // Exact cubic-bezier(0.22, 1, 0.36, 1) solver
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    function sampleX(t) { return ((ax * t + bx) * t + cx) * t; }
+    function sampleY(t) { return ((ay * t + by) * t + cy) * t; }
+    function derivX(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleX(t) - x;
+        const d = derivX(t);
+        if (Math.abs(dx) < 1e-6) break;
+        if (Math.abs(d) < 1e-6) break;
+        t -= dx / d;
+        if (t < 0) t = 0;
+        if (t > 1) t = 1;
+      }
+      return sampleY(t);
+    };
+  }
+  const easeBroadcast = cubicBezier(0.22, 1, 0.36, 1);
+
+  // Subtle deterministic film grain tile (offscreen, generated once)
+  const grainCanvas = document.createElement("canvas");
+  grainCanvas.width = 160;
+  grainCanvas.height = 160;
+  const gCtx = grainCanvas.getContext("2d");
+  const gImg = gCtx.createImageData(160, 160);
+  let seed = 133791;
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const v = 128 + (((seed >>> 24) / 255) - 0.5) * 44;
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v - 2;
+    gImg.data[i + 2] = v - 5;
+    gImg.data[i + 3] = 10;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+  // Original fictional indices (zero real company or index brands)
+  const TICKER_ITEMS = [
+    { code: "IDX-01", value: "4128.6", dir: 1,  pct: "+1.24%" },
+    { code: "OPT-A",  value: "318.4",  dir: -1, pct: "-0.42%" },
+    { code: "MTL-X",  value: "942.0",  dir: 1,  pct: "+0.88%" },
+    { code: "AGRI-7", value: "1204.3", dir: -1, pct: "-0.19%" },
+    { code: "SHIP-9", value: "685.2",  dir: 1,  pct: "+2.05%" },
+    { code: "BOND-3", value: "102.7",  dir: 1,  pct: "+0.11%" }
+  ];
+
+  const COLOR_UP = "#1F8A65";
+  const COLOR_DOWN = "#C93B2B";
+
+  // Pre-measure ticker strip for exact seamless 5.0s cycle
+  const ITEM_GAP = 56;
+  function measureItem(item) {
+    ctx.font = "600 18px " + FONT_MONO;
+    const wCode = ctx.measureText(item.code).width;
+    ctx.font = "500 18px " + FONT_MONO;
+    const wVal = ctx.measureText(item.value).width;
+    ctx.font = "600 17px " + FONT_MONO;
+    const wPct = ctx.measureText(item.pct).width;
+    return {
+      wCode,
+      wVal,
+      wPct,
+      total: wCode + 18 + wVal + 18 + 14 + 8 + wPct + ITEM_GAP
+    };
+  }
+
+  const itemMetrics = TICKER_ITEMS.map(measureItem);
+  const STRIP_WIDTH = itemMetrics.reduce((acc, m) => acc + m.total, 0);
+
+  // Deterministic background chart points (periodic harmonic for seamless loop)
+  function primaryCurveY(xNorm, phase) {
+    const base = 360 - xNorm * 92;
+    const w1 = Math.sin(xNorm * Math.PI * 3.5 + phase) * 24;
+    const w2 = Math.cos(xNorm * Math.PI * 7.0 - phase * 0.5) * 11;
+    const w3 = Math.sin(xNorm * Math.PI * 13.0) * 5;
+    return base + w1 + w2 + w3;
+  }
+
+  function secondaryCurveY(xNorm, phase) {
+    const base = 425 - xNorm * 45;
+    const w1 = Math.cos(xNorm * Math.PI * 2.5 + phase * 0.6) * 18;
+    const w2 = Math.sin(xNorm * Math.PI * 6.0) * 7;
+    return base + w1 + w2;
+  }
+
+  function drawTriangle(cx, cy, size, up, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (up) {
+      ctx.moveTo(cx, cy - size * 0.58);
+      ctx.lineTo(cx + size * 0.62, cy + size * 0.52);
+      ctx.lineTo(cx - size * 0.62, cy + size * 0.52);
+    } else {
+      ctx.moveTo(cx, cy + size * 0.58);
+      ctx.lineTo(cx + size * 0.62, cy - size * 0.52);
+      ctx.lineTo(cx - size * 0.62, cy - size * 0.52);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawStudioBackdrop(sec) {
+    // 70% Warm deep slate gray broadcast studio canvas
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#1E2124");
+    bgGrad.addColorStop(0.55, "#191C1F");
+    bgGrad.addColorStop(1, "#131619");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm studio key light from upper-left
+    const keyGrad = ctx.createRadialGradient(260, 120, 20, 320, 180, 760);
+    keyGrad.addColorStop(0, "rgba(214, 198, 172, 0.085)");
+    keyGrad.addColorStop(0.5, "rgba(180, 168, 148, 0.025)");
+    keyGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = keyGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Swiss International Grid: architectural chart area (x: 56..1224, y: 120..560)
+    const gx0 = 56, gx1 = 1224, gy0 = 124, gy1 = 560;
+    ctx.save();
+    ctx.strokeStyle = "rgba(236, 232, 224, 0.055)";
+    ctx.lineWidth = 1;
+
+    // Horizontal grid lines (5 intervals)
+    for (let i = 0; i <= 5; i++) {
+      const y = Math.round(gy0 + (gy1 - gy0) * (i / 5)) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(gx0, y);
+      ctx.lineTo(gx1, y);
+      ctx.stroke();
+    }
+    // Vertical grid lines (12-column Swiss grid)
+    for (let j = 0; j <= 12; j++) {
+      const x = Math.round(gx0 + (gx1 - gx0) * (j / 12)) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x, gy0);
+      ctx.lineTo(x, gy1);
+      ctx.stroke();
+    }
+
+    // Subtle right-axis scale labels
+    ctx.fillStyle = "rgba(232, 226, 214, 0.24)";
+    ctx.font = "500 11px " + FONT_MONO;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    const axisLabels = ["4200", "4160", "4120", "4080", "4040", "4000"];
+    for (let i = 0; i <= 5; i++) {
+      const y = gy0 + (gy1 - gy0) * (i / 5);
+      ctx.fillText(axisLabels[i], gx1 - 6, y - 10);
+    }
+
+    // Subtle abstract trend curves (periodic across 5.0s)
+    const phase = (sec / DURATION) * Math.PI * 2;
+    const steps = 160;
+
+    // Secondary muted reference line
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const x = gx0 + u * (gx1 - gx0);
+      const y = secondaryCurveY(u, phase);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(166, 178, 186, 0.14)";
+    ctx.lineWidth = 1.25;
+    ctx.setLineDash([4, 6]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Primary warm brass/ivory trend curve with gentle translucent fill
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const x = gx0 + u * (gx1 - gx0);
+      const y = primaryCurveY(u, phase);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(218, 200, 166, 0.32)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Area gradient under primary curve
+    ctx.lineTo(gx1, gy1);
+    ctx.lineTo(gx0, gy1);
+    ctx.closePath();
+    const areaGrad = ctx.createLinearGradient(0, gy0 + 40, 0, gy1);
+    areaGrad.addColorStop(0, "rgba(218, 200, 166, 0.075)");
+    areaGrad.addColorStop(1, "rgba(218, 200, 166, 0.0)");
+    ctx.fillStyle = areaGrad;
+    ctx.fill();
+
+    // Subtle moving focus crosshair on the primary curve
+    const focusU = 0.72 + Math.sin(phase) * 0.04;
+    const fx = gx0 + focusU * (gx1 - gx0);
+    const fy = primaryCurveY(focusU, phase);
+    ctx.strokeStyle = "rgba(218, 200, 166, 0.18)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(fx, gy0);
+    ctx.lineTo(fx, gy1);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(218, 200, 166, 0.72)";
+    ctx.beginPath();
+    ctx.arc(fx, fy, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Editorial studio top header (Swiss hairline, restrained)
+    ctx.fillStyle = "rgba(236, 232, 224, 0.42)";
+    ctx.fillRect(56, 46, 24, 2);
+    ctx.font = "600 13px " + FONT_SANS;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(236, 232, 224, 0.62)";
+    ctx.fillText("财经演播室 · 宏观行情监测", 90, 47);
+
+    // Deterministic studio clock top-right
+    const wholeSec = Math.floor(sec) % 60;
+    const secStr = String(wholeSec).padStart(2, "0");
+    ctx.font = "500 13px " + FONT_MONO;
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(236, 232, 224, 0.50)";
+    ctx.fillText("UTC+8  09:30:" + secStr, gx1, 47);
+
+    // Large restrained editorial watermark summary in mid-left studio space
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(240, 236, 228, 0.16)";
+    ctx.font = "600 13px " + FONT_MONO;
+    ctx.fillText("COMPOSITE SAMPLE · IDX-01", 56, 170);
+
+    ctx.fillStyle = "rgba(244, 241, 235, 0.86)";
+    ctx.font = "600 62px " + FONT_MONO;
+    ctx.fillText("4,128.60", 54, 222);
+
+    drawTriangle(396, 224, 13, true, COLOR_UP);
+    ctx.fillStyle = COLOR_UP;
+    ctx.font = "600 22px " + FONT_MONO;
+    ctx.fillText("+50.56  (+1.24%)", 414, 224);
+
+    // Subtle divider line
+    ctx.fillStyle = "rgba(236, 232, 224, 0.10)";
+    ctx.fillRect(56, 270, 520, 1);
+
+    ctx.fillStyle = "rgba(236, 232, 224, 0.42)";
+    ctx.font = "400 14px " + FONT_SANS;
+    ctx.fillText("跨市场虚构样本指数 · 实时成交与波动率监测", 56, 294);
+
+    ctx.restore();
+
+    // Film grain overlay on studio background
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawTickerBar(sec) {
+    // Bottom broadcast safe-area solid high-contrast ticker strip
+    const barY = 610;
+    const barH = 62;
+    const safeLeft = 48;
+    const safeRight = W - 48;
+    const anchorW = 248;
+    const tapeX = safeLeft + anchorW;
+    const tapeW = safeRight - tapeX;
+
+    // Subtle broadcast lift shadow
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.42)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = "#F4F2EC";
+    ctx.fillRect(safeLeft, barY, safeRight - safeLeft, barH);
+    ctx.restore();
+
+    // Top 2px warm brass editorial rule across full bar
+    ctx.fillStyle = "#B89B67";
+    ctx.fillRect(safeLeft, barY, safeRight - safeLeft, 2);
+
+    // Scrolling marquee area (clipped strictly to right of anchor)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(tapeX, barY + 2, tapeW, barH - 2);
+    ctx.clip();
+
+    // Exact constant-velocity seamless scroll over 5.0s (1 full cycle = STRIP_WIDTH)
+    const progress = (sec % DURATION) / DURATION;
+    const scrollPx = progress * STRIP_WIDTH;
+    const startX = tapeX - scrollPx;
+    const textY = barY + barH * 0.5 + 1;
+
+    // Draw enough copies to fill tapeW seamlessly
+    for (let copy = 0; copy < 3; copy++) {
+      let curX = startX + copy * STRIP_WIDTH;
+      if (curX > safeRight + 40) break;
+      for (let i = 0; i < TICKER_ITEMS.length; i++) {
+        const item = TICKER_ITEMS[i];
+        const m = itemMetrics[i];
+        if (curX + m.total >= tapeX - 20 && curX <= safeRight + 20) {
+          // Hairline vertical separator before item
+          ctx.fillStyle = "rgba(20, 23, 27, 0.16)";
+          ctx.fillRect(Math.round(curX) + 0.5, barY + 18, 1, barH - 36);
+
+          let px = curX + 24;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+
+          // Fictional code
+          ctx.font = "700 18px " + FONT_MONO;
+          ctx.fillStyle = "#14171A";
+          ctx.fillText(item.code, px, textY);
+          px += m.wCode + 18;
+
+          // Index value
+          ctx.font = "500 18px " + FONT_MONO;
+          ctx.fillStyle = "#3A4046";
+          ctx.fillText(item.value, px, textY);
+          px += m.wVal + 18;
+
+          // Triangle + percentage change
+          const color = item.dir > 0 ? COLOR_UP : COLOR_DOWN;
+          drawTriangle(px + 6, textY, 10, item.dir > 0, color);
+          px += 14 + 8;
+
+          ctx.font = "600 17px " + FONT_MONO;
+          ctx.fillStyle = color;
+          ctx.fillText(item.pct, px, textY);
+        }
+        curX += m.total;
+      }
+    }
+
+    // Subtle right-edge fade mask inside tape
+    const fadeR = ctx.createLinearGradient(safeRight - 36, 0, safeRight, 0);
+    fadeR.addColorStop(0, "rgba(244, 242, 236, 0)");
+    fadeR.addColorStop(1, "rgba(244, 242, 236, 1)");
+    ctx.fillStyle = fadeR;
+    ctx.fillRect(safeRight - 36, barY + 2, 36, barH - 2);
+
+    ctx.restore();
+
+    // Left fixed high-contrast anchor header
+    ctx.fillStyle = "#14171A";
+    ctx.fillRect(safeLeft, barY + 2, anchorW, barH - 2);
+
+    // 4px Swiss left accent bar
+    ctx.fillStyle = "#B89B67";
+    ctx.fillRect(safeLeft, barY + 2, 5, barH - 2);
+
+    // Anchor label text
+    ctx.fillStyle = "#F5F3EE";
+    ctx.font = "600 17px " + FONT_SANS;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("全球指数 · 虚构样本", safeLeft + 24, barY + barH * 0.5 + 1);
+
+    // Subtle right-side separation shadow cast by anchor onto tape
+    const anchorShadow = ctx.createLinearGradient(tapeX, 0, tapeX + 18, 0);
+    anchorShadow.addColorStop(0, "rgba(15, 18, 22, 0.22)");
+    anchorShadow.addColorStop(1, "rgba(15, 18, 22, 0)");
+    ctx.fillStyle = anchorShadow;
+    ctx.fillRect(tapeX, barY + 2, 18, barH - 2);
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    ctx.clearRect(0, 0, W, H);
+    drawStudioBackdrop(t);
+    drawTickerBar(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  // Default 60fps deterministic auto-loop
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

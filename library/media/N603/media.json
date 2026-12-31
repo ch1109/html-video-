@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "复古银蓝机械蜂鸟悬停玻璃兰花微距数字喷绘",
+      "alt": "数字喷绘（W0298）原创示范作品：复古银蓝机械蜂鸟悬停玻璃兰花微距数字喷绘。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1980年代空山基（Hajime Sorayama）/复古科幻杂志级高级「数字喷绘（Retro Precision Airbrush Art）」：纯净柔滑深海蓝灰微粒渐层底面前，一只造型极其优雅精准、充满工业雕塑感的拉丝银蓝镀铬机械蜂鸟正轻巧悬停在一朵半透明微粉玻璃兰花前；**极致顺滑的喷枪遮蔽硬边、柔和金属反光渐变与细微复古喷雾颗粒质感**，克制高级绝不庸俗发光。画幅 3:4 满出血。\nSleek museum-grade 1980s precision retro Airbrush artwork (refined Hajime Sorayama sculptural poise), vertical 3:4 full-bleed. Hovering effortlessly in mid-air against a velvety muted slate-navy airbrushed vignette backdrop, an exquisitely engineered streamlined brushed-silver and cobalt-blue mechanical hummingbird pauses before a delicate translucent frosted-glass orchid blossom. Classic crisp frisket-masked hard edges seamlessly meeting silky finely speckled metallic airbrush gradients and clean pinpoint chrome specular glints. Elegant restrained retro-futurism — strictly NO chaotic AI sci-fi clutter, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-216/W0298",
+      "taskId": "F01-216",
+      "file": "example-gemini-7094069a.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "7094069adf2a2f4617107e793777dd9d96290fdd5f9ea272b0cb32859184261c",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "拉丝金属过渡与玻璃花瓣折射克制复古，零廉价塑料反光。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版黄昏柔和色调数字喷绘插画：全幅以软边喷枪平滑渐变塑形，毫无单根硬刷痕与纸张颗粒，天空由蓝紫丝滑过渡至暖杏橙；左侧为带抛光金属管柱与柔亮灯管的弧顶雨棚小车站，棚下光滑木长椅上趴着一只浅色猫，旁立一盏散发柔和雾化圆斑光晕的弯曲路灯；中央月台上站着戴鸭舌帽、穿风衣、右手提棕色旧皮箱的背影旅人；右侧弧形铁轨伸向柔雾包裹的层叠暮色远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b49d08a97309081d4ff7e4220048f66d59e9da17a6ca9ec01ad57b1a6c8143e7",
-      "at": "2026-12-27T18:55:29"
+      "at": "2026-12-27T18:55:29",
+      "superseded": true,
+      "supersededBy": "F01-216",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "id": "N1352",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 木墩红叶日本枫盆栽：稀疏青色相机视锥与密度雾云输入 vs 高保真连续重建终渲对照",
+      "alt": "严格锁死木墩年轮、陶盆与老桩红枫枝干：前态环绕一圈半透明淡青色稀疏相机视锥线框与体密度云雾，后态收敛隐去辅助线框，呈现通透纤毫毕现的新视角合成红枫。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Neural Radiance Field (NeRF) (神经辐射场隐式重建), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1734/N1352/before",
+      "file": "before-a0bc8e75.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "a0bc8e7502227f9441548cee504003ac4ac5d3aa1c3cb70c89f0cc4593d0ac04",
+      "at": "2026-12-30T21:15:42"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 木墩红叶日本枫盆栽：稀疏青色相机视锥与密度雾云输入 vs 高保真连续重建终渲对照",
+      "alt": "严格锁死木墩年轮、陶盆与老桩红枫枝干：前态环绕一圈半透明淡青色稀疏相机视锥线框与体密度云雾，后态收敛隐去辅助线框，呈现通透纤毫毕现的新视角合成红枫。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Neural Radiance Field (NeRF) (神经辐射场隐式重建), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1734/N1352/after",
+      "file": "after-53cfc2ee.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "53cfc2ee325be78e5a1fd4e7ff79a46ac69857108f323f2e83e5b3acf8ad48ba",
+      "at": "2026-12-30T21:15:42"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1554",
+  "enName": "Plakatstil / Sachplakat",
+  "definition": "用单一放大日常工业器物配饱和纯平色底与一个极简标题词，零多余装饰直击产品形状记忆。",
+  "fitTasks": [
+    "主视觉招贴设计",
+    "展览与刊物封面",
+    "品牌识别规范板",
+    "长短中文排印对照"
+  ],
+  "fitLimit": "不适合堆叠海量小字表格与复杂实时交互表单。",
+  "whyItWorks": "暖芥末黄纯平纸底居中呈现铸铁复古机械打字机与左上粗壮几何无衬线字 SCHREIB",
+  "howToMake": [
+    "背景坚持哑光纯平单色，绝不掺杂渐变与喧闹环境。",
+    "主体器物保留硬边色块概括与细腻丝网印刷颗粒。",
+    "标题精炼为 1–2 个粗壮无衬线大词贴顶锚定。"
+  ],
+  "commonPitfalls": [
+    "硬塞一整段促销长文和五枚小标签：毁掉一眼即识的纯粹力量。",
+    "给器物加廉价写实柔光背景棚拍：丧失招贴平面概括感。"
+  ],
+  "coreTraits": [
+    {
+      "label": "主语法",
+      "text": "背景坚持哑光纯平单色，绝不掺杂渐变与喧闹环境。"
+    },
+    {
+      "label": "质感控制",
+      "text": "主体器物保留硬边色块概括与细腻丝网印刷颗粒。"
+    },
+    {
+      "label": "排印层级",
+      "text": "标题精炼为 1–2 个粗壮无衬线大词贴顶锚定。"
+    }
+  ],
+  "generalPromptZh": "设计一张「客观物海报」满出血无白边印刷级海报：背景坚持哑光纯平单色，绝不掺杂渐变与喧闹环境。 主体器物保留硬边色块概括与细腻丝网印刷颗粒。 标题精炼为 1–2 个粗壮无衬线大词贴顶锚定。，严禁伪字乱码、画框模拟与第三方商标。",
+  "generalPromptEn": "Full-bleed archival print poster in Plakatstil / Sachplakat (客观物海报) style: authentic paper/ink grain, razor-sharp accurate typography, disciplined negative space, zero borders, zero mockups, zero garbled text.",
+  "cases": [
+    {
+      "id": "poster",
+      "media": "file:N1554/example-d3080a54.webp",
+      "title": "客观物海报 · 真排印示范",
+      "shortTitle": "真排印",
+      "topicTag": "复古",
+      "storyNote": "暖芥末黄纯平纸底居中呈现铸铁复古机械打字机与左上粗壮几何无衬线字 SCHREIB",
+      "highlights": "一物一色一词直击视觉记忆"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V02 · 客观物海报",
+      "title": "一物一色一词直击视觉记忆",
+      "longTitle": "在单一复古机械打字机客观物海报上保持纯平暖黄底与极简粗黑主标不压主体",
+      "lead": "删掉多余场景与装饰形容词，让器物轮廓本身成为最响亮的标志。",
+      "stat": "2K+",
+      "statLabel": "满出血原生排印分辨率",
+      "imageNote": "暖芥末黄纯平纸底居中呈现铸铁复古机械打字机与左上粗壮几何无衬线字 SCHREIB",
+      "items": [
+        {
+          "label": "网格特征",
+          "value": "背景坚持哑光纯平单色，绝不掺杂渐变与喧闹环境。"
+        },
+        {
+          "label": "对比策略",
+          "value": "主体器物保留硬边色块概括与细腻丝网印刷颗粒。"
+        },
+        {
+          "label": "层级收口",
+          "value": "标题精炼为 1–2 个粗壮无衬线大词贴顶锚定。"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-grid",
+        "name": "客观物海报正例",
+        "hint": "主标题居安全留白带，主体与辅标层次分明，长中文折行后仍不挤占视觉重心。",
+        "order": [
+          {
+            "step": 1,
+            "label": "锚定核心主标",
+            "x": 28.0,
+            "y": 18.0
+          },
+          {
+            "step": 2,
+            "label": "锁定主视觉焦点",
+            "x": 52.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫辅助细标",
+            "x": 30.0,
+            "y": 82.0
+          }
+        ]
+      },
+      {
+        "id": "cluttered-counter",
+        "name": "杂乱平铺反例",
+        "hint": "把过多小字卖点与装饰角标平均撒满四角，主体被淹没且眼球无序跳转。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被满屏零碎元素分散",
+            "x": 76.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "勉强辨认被遮挡主体",
+            "x": 48.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头翻找主题落款",
+            "x": 24.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T00:08:56"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "N1457",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/基准 · 幽暗清水混凝土美术馆落地海窗与木长椅：粗暴硬切窗白墙死黑态 vs 柔滚双轨影调映射通透终稿对照",
+      "alt": "严格锁死美术馆混凝土顶棚、长椅与海景大窗：前态窗外一片死白爆切、室内暗成黑洞；后态窗外蓝天白云碧海清晰可见，室内板缝与木纹同样通透细腻。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for HDR-to-SDR Tone Mapping & Trim Pass (高动态范围与标准动态范围双轨影调映射): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1970/N1457/before",
+      "file": "before-c5a51140.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "c5a51140e930f6f78dceba8884aa8c6872392c5bf763a8b8325289ebd706a68e",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "after",
+      "subject": "后态/终稿 · 幽暗清水混凝土美术馆落地海窗与木长椅：粗暴硬切窗白墙死黑态 vs 柔滚双轨影调映射通透终稿对照",
+      "alt": "严格锁死美术馆混凝土顶棚、长椅与海景大窗：前态窗外一片死白爆切、室内暗成黑洞；后态窗外蓝天白云碧海清晰可见，室内板缝与木纹同样通透细腻。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for HDR-to-SDR Tone Mapping & Trim Pass (高动态范围与标准动态范围双轨影调映射): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1970/N1457/after",
+      "file": "after-affa5a22.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "affa5a22ae8c3c4bf3466e6aff44cbe74646aaa853a5bb996486f5e9e648fc1a",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "example",
+      "subject": "成片示范 · 高动态范围与标准动态范围双轨影调映射",
+      "alt": "严格锁死美术馆混凝土顶棚、长椅与海景大窗：前态窗外一片死白爆切、室内暗成黑洞；后态窗外蓝天白云碧海清晰可见，室内板缝与木纹同样通透细腻。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for HDR-to-SDR Tone Mapping & Trim Pass (高动态范围与标准动态范围双轨影调映射): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1970/N1457/example",
+      "file": "after-affa5a22.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "affa5a22ae8c3c4bf3466e6aff44cbe74646aaa853a5bb996486f5e9e648fc1a",
+      "at": "2026-12-30T22:47:46"
+    }
+  ]
+}

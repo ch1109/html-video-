@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暴雪夜路灯下穿大衣过斑马线行人 Delta 3200 粗粒黑白",
+      "alt": "高颗粒胶片（W0359）原创示范作品：暴雪夜路灯下穿大衣过斑马线行人 Delta 3200 粗粒黑白。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实高感黑白胶片迫冲实拍（Ilford Delta 3200 push +1 质感）：寒冷深夜大雪纷飞的十字路口，一盏斜照老路灯穿透雪片打亮湿滑柏油斑马线，一位穿厚呢大衣低头疾步过街的行人剪影略带微弱动态模糊。粗大成簇的有机银盐颗粒密布整幅灰阶与深暗部，高反差粗粝哑光黑阶，极强纪实杂志冲击力。画幅 2:3 满出血，零文字。\nAuthentic pushed high-ISO monochrome film photograph reminiscent of Ilford Delta 3200, 2:3 vertical full-bleed. A lone pedestrian in a heavy wool overcoat hurrying across a snowy wet street crosswalk at night under one stark overhead streetlight illuminating falling flakes, slight natural motion blur. Thick unmistakable clumpy organic silver-halide grain blanketing midtones and crushed matte blacks, stark gritty documentary contrast, strictly NO sterile digital noise filter, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-237/W0359",
+      "taskId": "F01-237",
+      "file": "example-gemini-d84e7eb6.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "d84e7eb62267979e2d88c560cf7c21a5cb12d8862c938bb48b427567ab3ea31b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "成簇粗重有机银盐颗粒与暴雪动态模糊，堪称马格南纪实水准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "黑白高感光迫冲质感呈现的山脚小车站，中景左侧为木构候车亭，前景木长椅上坐着一只朝向镜头的狸花猫，站台中央一名穿粗呢大衣的旅人侧身面向右侧、右手提着旧皮箱，两侧铁轨伸向高耸阴郁的远山；整幅天空、山坡与暗部铺满成簇有机粗大银盐颗粒，反差强硬、暗部糙哑，无彩色噪点，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "20e43a8d431ab80347e8dd9a3ba9a1a0d4d31b63c0e6a72d7414c32dd721eb77",
-      "at": "2026-12-27T18:55:48"
+      "at": "2026-12-27T18:55:48",
+      "superseded": true,
+      "supersededBy": "F01-237",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

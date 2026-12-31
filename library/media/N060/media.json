@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "电影宽银幕暮色峡谷大坝与蜿蜒盘山公路远景",
+      "alt": "F11 建立远景（W0669）原创示范作品：电影宽银幕暮色峡谷大坝与蜿蜒盘山公路远景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "电影宽银幕（Anamorphic 2.39:1 质感）实拍级「建立远景（Establishing Shot）」：高处远距离航拍暮色蓝调时分（Blue Hour）宏伟苍凉的群山玄武岩峡谷，一座巨大的混凝土弧形水电站大坝横锁深涧，坝顶亮起一排极其细小微弱的暖黄警示灯，左侧悬崖蜿蜒的盘山公路上一辆微如米粒的汽车正亮着双束雪白车灯穿行；清晰交代宏大地理环境与人类尺度渺小感，真实胶片颗粒感。画幅 21:9 满出血无边框。\nCinematic widescreen anamorphic film establishing extreme long shot photograph, panoramic 21:9 full-bleed. High distant aerial vista overlooking a monumental rugged dark-slate mountain canyon at deep twilight blue hour. Anchored deep between colossal misty peaks is a massive curved concrete hydroelectric dam dotted with tiny warm pinprick amber lights; along a winding cliffside mountain road on the left, a minuscule solitary vehicle casts two tiny white headlight beams revealing immense geographic scale. Authentic atmospheric aerial haze, crisp natural cinema lens sharpness, subtle 35mm film grain. Strictly zero illustration look, zero text, zero watermark, zero letterbox bars.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F11-001/W0669",
+      "taskId": "F11-001",
+      "file": "example-gemini-5ca8a0fb.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "5ca8a0fb112624b7fe06b6d6d1e4713f6827307b2b040c176531aacdba8abc7d",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宏大蓝调峡谷水坝与微如米粒的盘山车灯，顶级电影宽银幕建立远景实拍质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "全景",
       "alt": "灰蓝色雨幕笼罩的傍晚乡间小站，湿漉漉积水的水泥站台和左侧延伸的铁轨占满画面，远处亮着一盏孤单暖黄路灯；穿深灰大衣、撑黑长柄伞的老人独自站在右侧三分之一处，身影仅占画面高度约八分之一，孤独荒凉的处境一目了然。",
       "tool": "Gemini 生图",

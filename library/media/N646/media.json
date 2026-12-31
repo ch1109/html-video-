@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "保留细腻和纸木版肌理融印象派蓝调暮雪灯笼石阶街巷日本新版画",
+      "alt": "日本新版画（W0435）原创示范作品：保留细腻和纸木版肌理融印象派蓝调暮雪灯笼石阶街巷日本新版画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "川濑巴水神韵原创「日本新版画（Shin-hanga）」：既保留细腻典雅的日本和纸木版套印肌理，又巧妙融合西方印象派**柔美光影明暗与空气透视渐变（Bokashi）**——黄昏深靛蓝大雪安静飘落在古老木造寺院湿滑石阶与山门瓦顶，门侧一盏纸灯笼透出温柔克制的橘黄暖光映亮飘雪，深邃宁静。严禁出现任何落款假汉字与红印章！画幅 2:3 满出血。\nMuseum-grade Japanese Shin-hanga woodblock print inspired by Kawase Hasui, 2:3 vertical full-bleed. Combines authentic delicate washi paper grain and crisp carved woodblock lines with soft Western atmospheric perspective and luminous hand-wiped bokashi color gradients: quiet blue-hour snow drifting over a mossy stone stairway leading to an old timber temple gate; a single glowing paper lantern casts hushed warm amber radiance across fresh snow drifts and deep indigo cedar silhouettes. Strictly ZERO kanji signatures, ZERO red seals, ZERO border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-302/W0435",
+      "taskId": "F01-302",
+      "file": "example-gemini-bca597f9.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "bca597f9b9022c342208489a16815dcd4e8f057c18985cfbe2870f7cbedec044",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "川濑巴水级暮雪山门纸灯笼柔晕，保留和纸木版肌理。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "呈现暮雨灯火氛围的日本新版画木版套印作品。和纸底纹细腻、分色套准精准，天空以深靛蓝向暖橘霞光平滑晕色过渡并飘洒细密斜雨；左侧木构小车站檐下悬着暖橙纸灯笼，温暖灯光与屋内窗光映照在湿漉漉的站台木板与铁轨水洼上，长椅蜷卧着虎斑猫，戴礼帽旅人右手提旧箱子凝望雾雨远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b6922795d1b3a545bf78ecbf475a6caf0799e29318b9118baa0ad04ad4de957f",
-      "at": "2026-12-27T18:55:43"
+      "at": "2026-12-27T18:55:43",
+      "superseded": true,
+      "supersededBy": "F01-302",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

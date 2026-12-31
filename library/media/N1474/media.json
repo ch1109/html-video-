@@ -1,0 +1,61 @@
+{
+  "id": "N1474",
+  "items": [
+    {
+      "role": "video",
+      "subject": "频道总包台标呼号",
+      "alt": "温润石纸底原创双圆弧折线徽标居中展开后沿贝塞尔弧线收束为右上角常驻半透明角标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Channel Ident & Corner Bug (频道总包台标呼号) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2016/N1474/video",
+      "file": "video-544f23f9.mp4",
+      "poster": "video-544f23f9.jpg",
+      "code": "video-544f23f9.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "544f23f9926b217cfaab1be37ddbb66eb5a741a732bf54b11666aea0b9ebd1e2",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 频道总包台标呼号",
+      "alt": "温润石纸底原创双圆弧折线徽标居中展开后沿贝塞尔弧线收束为右上角常驻半透明角标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Channel Ident & Corner Bug (频道总包台标呼号) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2016/N1474/kf1",
+      "file": "kf1-544f23f9.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "5c1c750500f0f54ffad91d2f8a85280bdd3c5a7b202e9abc0952e7dee88edf80",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 频道总包台标呼号",
+      "alt": "温润石纸底原创双圆弧折线徽标居中展开后沿贝塞尔弧线收束为右上角常驻半透明角标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Channel Ident & Corner Bug (频道总包台标呼号) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2016/N1474/kf2",
+      "file": "kf2-544f23f9.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "89781454bd29392d23ebcdfc6d700437b77a57075db4fbcc705acba6771f17df",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

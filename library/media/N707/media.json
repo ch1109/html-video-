@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "象牙白蕾丝阳伞淡灰蓝轻纱长裙阳光玫瑰花园爱德华时代胶片肖像感",
+      "alt": "爱德华时代（W0457）原创示范作品：象牙白蕾丝阳伞淡灰蓝轻纱长裙阳光玫瑰花园爱德华时代胶片肖像感。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1905 年代轻盈优雅的「爱德华时代（Edwardian Era）」色调氛围：柔和通透的春日花园阳光中，一位身着繁复象牙白镂空蕾丝高领长裙与宽檐羽毛草帽的女子轻执白色阳伞漫步洁白古典石柱廊与淡粉玫瑰花丛之间，整体轻盈明亮的象牙白、浅灰蓝、淡紫与粉彩主调，修长 S 形柔和轮廓，如老式玻璃干版彩色摄影般温柔雅致。画幅 2:3 满出血，零文字。\nSerene authentic Edwardian era (circa 1905) fine-art photographic study, 2:3 vertical full-bleed. Luminous morning garden light across a crisp white stone classical balustrade bordered by pale blush climbing roses; a graceful woman seen slightly from behind and side profile in a high-collared ivory lace lawn dress and wide-brimmed feathered hat holding a delicate lace parasol. Ethereal airy pastel palette of ivory white, powder blue, muted lilac, and soft sage with authentic soft antique glass-plate film grain, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-314/W0457",
+      "taskId": "F01-314",
+      "file": "example-gemini-ed8b120b.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "ed8b120b6f313138bb3224c2bfc6c36c2849df5afeff20262bc64cdbcfd242d4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "象牙白蕾丝阳伞与粉玫瑰古典石栏，轻盈爱德华时代干版感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "象牙白、浅灰蓝、淡紫与奶油粉彩主调的爱德华时代山脚小车站：白色古典立柱、浅蓝护墙板与镂空花边雨棚下挂着花篮，面朝右侧的女旅人身着白色蕾丝荷叶边高腰修长钟形裙、头戴宽檐羽帽，左手提棕色旧皮箱、右手轻提裙摆；后方浅色木长椅上坐着一只花猫，右侧铁轨蜿蜒通向淡紫色远山，全图柔光明亮且无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "98a348efa9b124ea687f99ff16aed29e75c8700b79b485edf367ecdb90e9327f",
-      "at": "2026-12-27T18:56:03"
+      "at": "2026-12-27T18:56:03",
+      "superseded": true,
+      "supersededBy": "F01-314",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

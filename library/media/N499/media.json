@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "阴天收割后泥泞麦田与两双搁置旧皮靴",
+      "alt": "现实主义（横幅 3:2）独立原创示范作品：阴天收割后泥泞麦田与两双搁置旧皮靴",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-044/W0016",
+      "taskId": "F01-044",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-044/images/01.jpg",
+      "prompt": "库尔贝式现实主义麦田与旧皮靴：阴沉秋日泥泞麦茬地、沾泥龟裂皮靴与镰刀麦秸捆，朴素泥土刮刀肌理极其真诚动人。",
+      "file": "example-gemini-a716e72e.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "a716e72e95eca7323fd1cafdedd566e3419e882416e3fbbc9c8962a8067bd5ea",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "库尔贝式现实主义麦田与旧皮靴：阴沉秋日泥泞麦茬地、沾泥龟裂皮靴与镰刀麦秸捆，朴素泥土刮刀肌理极其真诚动人。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以 19 世纪现实主义厚重直接的油画笔触与朴实泥土色调描绘阴云下的乡村木造小车站：右侧旧木板站棚与悬挂煤油灯下，立着一位面容沧桑、戴旧鸭舌帽、身穿打补丁粗褐工装的普通劳动者，右手提着用麻绳捆绑的磨损旧皮箱；右侧破旧木长椅上卧着一只虎斑猫；地面泥泞积水，左侧铁轨通向灰云低垂的土褐与暗绿群山，全图可见结实厚拙的油画刷痕与粗粝衣料木纹质感，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "7c87a7c367351a0b574ad2675a08b9ad598ffaf7350dec6ff84fa7648f98b4bf",
-      "at": "2026-12-27T18:54:56"
+      "at": "2026-12-27T18:54:56",
+      "superseded": true,
+      "supersededBy": "example-gemini-a716e72e.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

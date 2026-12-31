@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1501",
+  "enName": "Real-Time Engine Machinima",
+  "definition": "在实时三维场景内运用物理电影焦段、克制镜头走位与统一环境光影调度，呈现低成本高自由度的连续视觉叙事。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "三维虚拟空间内以真实焦段机位调度与物理全局光照呈现分幕叙事",
+  "howToMake": [
+    "坚决遵守真实摄影机焦段与加减速阻尼，杜绝穿墙漂浮感。",
+    "统一光源色温与材质粗糙度，减少廉价过度反射塑料感。",
+    "按现实片场分镜节奏设计前景遮挡与景深呼吸。"
+  ],
+  "commonPitfalls": [
+    "无重力旋转穿模飞来飞去：立刻暴露纯虚拟廉价游戏感。",
+    "全场景塞满高饱和度眩光与过锐贴图：丢失自然物理层次。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "引擎空间调度 → 虚拟机位推进 → 环境光影转换 → 落点定格收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「游戏引擎实拍叙事片」整片风格：围绕四幕节奏（引擎空间调度 → 虚拟机位推进 → 环境光影转换 → 落点定格收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Real-Time Engine Machinima visual structure: 4-act pacing (引擎空间调度, 虚拟机位推进, 环境光影转换, 落点定格收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1501/video-11fdd4e3.mp4",
+      "title": "游戏引擎实拍叙事片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "科技发布",
+      "storyNote": "三维虚拟空间内以真实焦段机位调度与物理全局光照呈现分幕叙事",
+      "highlights": "引擎空间调度 → 虚拟机位推进 → 环境光影转换 → 落点定格收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "引擎空间调度"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "虚拟机位推进"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "环境光影转换"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "落点定格收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

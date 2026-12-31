@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "尼罗河纸莎草船与水平分带石壁彩绘",
+      "alt": "古埃及艺术（横幅 16:9）独立原创示范作品：尼罗河纸莎草船与水平分带石壁彩绘",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-029/W0001",
+      "taskId": "F01-029",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-029/images/01.jpg",
+      "prompt": "古埃及壁画水平分带彩绘：复合视角正面律严谨，尼罗河芦苇船、莲花游鱼与埃及蓝/赭红/孔雀绿矿物色真实，灰泥剥落自然，零伪象形文字。",
+      "file": "example-gemini-925c1341.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1344:756",
+      "sha": "925c1341e6fb8f3855955679b1ff6c07ddfd958f0fb44401a9f49f84e440677d",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古埃及壁画水平分带彩绘：复合视角正面律严谨，尼罗河芦苇船、莲花游鱼与埃及蓝/赭红/孔雀绿矿物色真实，灰泥剥落自然，零伪象形文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "仿古埃及壁画水平分层横带构图，上方与下方以蓝金波纹与莲花几何纹带分隔；中层柱廊小车站内，高大旅人与较矮随从均呈侧脸侧腿配正面宽肩和正眼定式，提着旧箱子面向侧面蹲坐于长椅的猫与右侧蒸汽火车，背景为扁平金赭与赭红山丘，全程无任何象形文字或现代字符。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d168003901e06fe8dcb0f31eac44a8e316369a0736f8dc90ab27d30c59c530d7",
-      "at": "2026-12-27T01:51:32"
+      "at": "2026-12-27T01:51:32",
+      "superseded": true,
+      "supersededBy": "example-gemini-925c1341.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

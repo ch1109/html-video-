@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-08 — Track Matte &amp; Dynamic Alpha Reveal</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #111214;
+    color: #F4F3EE;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #111214;
+    overflow: hidden;
+  }
+  .header {
+    position: absolute;
+    top: 44px;
+    left: 80px;
+    right: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #8B8E96;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #E63B2E;
+    display: inline-block;
+  }
+  .timecode {
+    color: #F4F3EE;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  svg#scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    display: block;
+  }
+  .footer {
+    position: absolute;
+    bottom: 42px;
+    left: 80px;
+    right: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    color: #8B8E96;
+    letter-spacing: 0.05em;
+  }
+  .footer-status {
+    color: #F4F3EE;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: rgba(244, 243, 238, 0.14);
+  }
+  .progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: #E63B2E;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="header">
+    <div class="header-left">
+      <span class="dot"></span>
+      <span>02 / TRACK MATTE &amp; ALPHA REVEAL</span>
+    </div>
+    <div>F07-P0-08 &nbsp;·&nbsp; <span class="timecode" id="timecode">0.00s / 4.00s</span></div>
+  </div>
+
+  <svg id="scene" viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Dynamic oblique matte clip for main canvas (x: 80..880, y: 126..594) -->
+      <clipPath id="mainStageBounds">
+        <rect x="80" y="126" width="800" height="468" />
+      </clipPath>
+
+      <clipPath id="dynamicMatteClip">
+        <polygon id="mattePolygon" points="80,126 80,126 80,594 80,594" />
+      </clipPath>
+
+      <!-- Thumbnail alpha preview bounds -->
+      <clipPath id="thumbBounds">
+        <rect x="944" y="218" width="256" height="150" />
+      </clipPath>
+
+      <!-- Subtle vermilion blade glow -->
+      <linearGradient id="bladeTrail" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0%" stop-color="#E63B2E" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#E63B2E" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Main stage architectural frame hairline -->
+    <rect x="80" y="126" width="800" height="468" fill="#151619" stroke="rgba(244,243,238,0.12)" stroke-width="1" />
+
+    <!-- STATIONARY GHOST LAYER (proves source artwork never moves!) -->
+    <g clip-path="url(#mainStageBounds)" opacity="0.16">
+      <!-- Subtle architectural grid -->
+      <line x1="80" y1="360" x2="880" y2="360" stroke="#F4F3EE" stroke-width="1" stroke-dasharray="4 6" />
+      <line x1="480" y1="126" x2="480" y2="594" stroke="#F4F3EE" stroke-width="1" stroke-dasharray="4 6" />
+      <!-- Ghost architectural circles & diagonal axes -->
+      <circle cx="480" cy="360" r="184" fill="none" stroke="#F4F3EE" stroke-width="1.5" />
+      <circle cx="480" cy="360" r="126" fill="none" stroke="#F4F3EE" stroke-width="1" />
+      <rect x="192" y="216" width="576" height="288" fill="none" stroke="#F4F3EE" stroke-width="1" />
+      <line x1="192" y1="504" x2="768" y2="216" stroke="#F4F3EE" stroke-width="1" />
+      <!-- Ghost stationary typography outline -->
+      <text x="480" y="346" text-anchor="middle" font-size="88" font-weight="800" letter-spacing="8" fill="none" stroke="#F4F3EE" stroke-width="1.2">TRACK</text>
+      <text x="480" y="438" text-anchor="middle" font-size="88" font-weight="800" letter-spacing="8" fill="none" stroke="#F4F3EE" stroke-width="1.2">MATTE</text>
+    </g>
+
+    <!-- STATIONARY REVEALED LAYER (clipped ONLY by dynamicMatteClip) -->
+    <g clip-path="url(#mainStageBounds)">
+      <g clip-path="url(#dynamicMatteClip)">
+        <!-- High-contrast architectural geometry -->
+        <rect x="80" y="126" width="800" height="468" fill="#181A1E" />
+        <!-- Geometric Bauhaus arcs & structural bars -->
+        <circle cx="480" cy="360" r="184" fill="none" stroke="#F4F3EE" stroke-width="2.5" />
+        <path d="M 480 176 A 184 184 0 0 1 664 360" fill="none" stroke="#E63B2E" stroke-width="6" />
+        <path d="M 480 544 A 184 184 0 0 1 296 360" fill="none" stroke="#E63B2E" stroke-width="6" />
+        <circle cx="480" cy="360" r="126" fill="none" stroke="rgba(244,243,238,0.35)" stroke-width="1.5" />
+        <rect x="192" y="216" width="576" height="288" fill="none" stroke="rgba(244,243,238,0.45)" stroke-width="1.5" />
+        <!-- Corner registration ticks -->
+        <line x1="176" y1="216" x2="208" y2="216" stroke="#E63B2E" stroke-width="2" />
+        <line x1="192" y1="200" x2="192" y2="232" stroke="#E63B2E" stroke-width="2" />
+        <line x1="752" y1="504" x2="784" y2="504" stroke="#E63B2E" stroke-width="2" />
+        <line x1="768" y1="488" x2="768" y2="520" stroke="#E63B2E" stroke-width="2" />
+        <!-- Diagonal construction line -->
+        <line x1="192" y1="504" x2="768" y2="216" stroke="rgba(244,243,238,0.22)" stroke-width="1.5" />
+        <!-- Crisp stationary display headline -->
+        <text x="480" y="346" text-anchor="middle" font-size="88" font-weight="800" letter-spacing="8" fill="#F4F3EE">TRACK</text>
+        <text x="480" y="438" text-anchor="middle" font-size="88" font-weight="800" letter-spacing="8" fill="#F4F3EE">MATTE</text>
+        <!-- Small accent subtitle inside revealed frame -->
+        <text x="480" y="482" text-anchor="middle" font-size="18" font-weight="500" letter-spacing="4" fill="#E63B2E">STATIC SOURCE · DYNAMIC WINDOW</text>
+      </g>
+
+      <!-- Leading & trailing oblique vermilion light-blades -->
+      <polygon id="leadTrail" points="0,0 0,0 0,0 0,0" fill="url(#bladeTrail)" />
+      <line id="leadBlade" x1="80" y1="126" x2="80" y2="594" stroke="#E63B2E" stroke-width="3.5" />
+      <line id="tailBlade" x1="80" y1="126" x2="80" y2="594" stroke="#E63B2E" stroke-width="2" opacity="0" />
+    </g>
+
+    <!-- RIGHT SIDE: MATTE ALPHA CHANNEL THUMBNAIL -->
+    <g>
+      <text x="944" y="196" font-size="18" font-weight="600" letter-spacing="2.2" fill="#F4F3EE">MATTE ALPHA</text>
+      <text x="1200" y="196" text-anchor="end" font-size="18" font-weight="500" fill="#E63B2E" id="alphaPct">0%</text>
+
+      <!-- Pure black-and-white alpha matte miniature -->
+      <rect x="944" y="218" width="256" height="150" fill="#000000" stroke="rgba(244,243,238,0.42)" stroke-width="1.5" />
+      <g clip-path="url(#thumbBounds)">
+        <polygon id="thumbMattePoly" points="944,218 944,218 944,368 944,368" fill="#FFFFFF" />
+        <line id="thumbLeadBlade" x1="944" y1="218" x2="944" y2="368" stroke="#E63B2E" stroke-width="2" />
+      </g>
+
+      <!-- Crisp channel legend (>=18px) -->
+      <rect x="944" y="402" width="16" height="16" fill="#FFFFFF" stroke="rgba(244,243,238,0.5)" stroke-width="1" />
+      <text x="972" y="416" font-size="18" font-weight="500" letter-spacing="1" fill="#F4F3EE">WHITE = VISIBLE</text>
+
+      <rect x="944" y="438" width="16" height="16" fill="#000000" stroke="rgba(244,243,238,0.5)" stroke-width="1" />
+      <text x="972" y="452" font-size="18" font-weight="500" letter-spacing="1" fill="#8B8E96">BLACK = HIDDEN</text>
+
+      <line x1="944" y1="484" x2="1200" y2="484" stroke="rgba(244,243,238,0.14)" stroke-width="1" />
+      <text x="944" y="518" font-size="18" font-weight="400" fill="#8B8E96">SOURCE LAYER</text>
+      <text x="944" y="546" font-size="18" font-weight="600" fill="#F4F3EE">LOCKED · ΔX = 0px</text>
+    </g>
+  </svg>
+
+  <div class="footer">
+    <div class="footer-meta">
+      <span>OBLIQUE MATTE WINDOW · STATIC SOURCE PROOF</span>
+      <span class="footer-status" id="phaseStatus">SWEEP IN · REVEALING</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+
+  // Main stage coordinates
+  const MX = 80, MY = 126, MW = 800, MH = 468;
+  // Thumbnail coordinates (exact 0.32 scale of main stage)
+  const TX = 944, TY = 218, TW = 256, TH = 150;
+  // Oblique slant width in normalized stage units
+  const SLANT_NORM = 0.14;
+
+  const mattePoly = document.getElementById('mattePolygon');
+  const leadBlade = document.getElementById('leadBlade');
+  const tailBlade = document.getElementById('tailBlade');
+  const leadTrail = document.getElementById('leadTrail');
+  const thumbMattePoly = document.getElementById('thumbMattePoly');
+  const thumbLeadBlade = document.getElementById('thumbLeadBlade');
+  const alphaPctEl = document.getElementById('alphaPct');
+  const timecodeEl = document.getElementById('timecode');
+  const phaseStatusEl = document.getElementById('phaseStatus');
+  const progressFillEl = document.getElementById('progressFill');
+
+  function clamp01(x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  }
+  function easeInOutQuint(t) {
+    const u = clamp01(t);
+    return u < 0.5 ? 16 * u * u * u * u * u : 1 - Math.pow(-2 * u + 2, 5) / 2;
+  }
+  function easeOutQuart(t) {
+    const u = 1 - clamp01(t);
+    return 1 - u * u * u * u;
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    timecodeEl.textContent = t.toFixed(2) + 's / 4.00s';
+    progressFillEl.style.width = ((t / DURATION) * 100).toFixed(3) + '%';
+
+    // Normalized horizontal window [leftEdge, rightEdge] across [-SLANT, 1 + SLANT]
+    // 0.00..1.55s: right edge sweeps from 0 to 1+SLANT (full reveal)
+    // 1.55..2.55s: full open hold
+    // 2.55..3.85s: left edge sweeps from -SLANT to 1+SLANT (clean wipe out)
+    // 3.85..4.00s: brief dark beat for seamless loop
+    let leftNorm = -SLANT_NORM;
+    let rightNorm = -SLANT_NORM;
+    let activeEdge = 'lead';
+
+    if (t < 1.55) {
+      const p = easeOutQuart(t / 1.55);
+      leftNorm = -SLANT_NORM;
+      rightNorm = -SLANT_NORM + p * (1 + SLANT_NORM * 2);
+      phaseStatusEl.textContent = 'SWEEP IN · EXPANDING MATTE';
+      activeEdge = 'lead';
+    } else if (t < 2.55) {
+      leftNorm = -SLANT_NORM;
+      rightNorm = 1 + SLANT_NORM;
+      phaseStatusEl.textContent = 'HOLD · FULL ALPHA EXPOSURE';
+      activeEdge = 'hold';
+    } else if (t < 3.85) {
+      const p = easeInOutQuint((t - 2.55) / 1.30);
+      leftNorm = -SLANT_NORM + p * (1 + SLANT_NORM * 2);
+      rightNorm = 1 + SLANT_NORM;
+      phaseStatusEl.textContent = 'SWEEP OUT · CLOSING MATTE';
+      activeEdge = 'tail';
+    } else {
+      leftNorm = 1 + SLANT_NORM;
+      rightNorm = 1 + SLANT_NORM;
+      phaseStatusEl.textContent = 'RESET · ALPHA ZERO';
+      activeEdge = 'none';
+    }
+
+    // Build oblique parallelogram polygon in main stage coords
+    // Top edge shifted +SLANT_NORM relative to bottom edge
+    const lBot = MX + leftNorm * MW;
+    const lTop = MX + (leftNorm + SLANT_NORM) * MW;
+    const rBot = MX + rightNorm * MW;
+    const rTop = MX + (rightNorm + SLANT_NORM) * MW;
+
+    mattePoly.setAttribute('points',
+      `${lTop.toFixed(1)},${MY} ${rTop.toFixed(1)},${MY} ${rBot.toFixed(1)},${MY + MH} ${lBot.toFixed(1)},${MY + MH}`
+    );
+
+    // Leading vermilion light blade
+    const showLead = activeEdge === 'lead' && rBot > MX - 40 && rTop < MX + MW + 40;
+    leadBlade.setAttribute('x1', rTop.toFixed(1));
+    leadBlade.setAttribute('y1', MY);
+    leadBlade.setAttribute('x2', rBot.toFixed(1));
+    leadBlade.setAttribute('y2', MY + MH);
+    leadBlade.setAttribute('opacity', showLead ? '1' : '0');
+
+    // Subtle glowing vermilion trail behind leading blade
+    if (showLead) {
+      const trailW = 46;
+      leadTrail.setAttribute('points',
+        `${(rTop - trailW).toFixed(1)},${MY} ${rTop.toFixed(1)},${MY} ${rBot.toFixed(1)},${MY + MH} ${(rBot - trailW).toFixed(1)},${MY + MH}`
+      );
+      leadTrail.setAttribute('opacity', '1');
+    } else {
+      leadTrail.setAttribute('opacity', '0');
+    }
+
+    // Trailing vermilion light blade during wipe out
+    const showTail = activeEdge === 'tail' && lBot < MX + MW + 40 && lTop > MX - 40;
+    tailBlade.setAttribute('x1', lTop.toFixed(1));
+    tailBlade.setAttribute('y1', MY);
+    tailBlade.setAttribute('x2', lBot.toFixed(1));
+    tailBlade.setAttribute('y2', MY + MH);
+    tailBlade.setAttribute('opacity', showTail ? '0.95' : '0');
+
+    // Synchronized MATTE ALPHA thumbnail
+    const tlBot = TX + leftNorm * TW;
+    const tlTop = TX + (leftNorm + SLANT_NORM) * TW;
+    const trBot = TX + rightNorm * TW;
+    const trTop = TX + (rightNorm + SLANT_NORM) * TW;
+
+    thumbMattePoly.setAttribute('points',
+      `${tlTop.toFixed(1)},${TY} ${trTop.toFixed(1)},${TY} ${trBot.toFixed(1)},${TY + TH} ${tlBot.toFixed(1)},${TY + TH}`
+    );
+
+    if (showLead) {
+      thumbLeadBlade.setAttribute('x1', trTop.toFixed(1));
+      thumbLeadBlade.setAttribute('y1', TY);
+      thumbLeadBlade.setAttribute('x2', trBot.toFixed(1));
+      thumbLeadBlade.setAttribute('y2', TY + TH);
+      thumbLeadBlade.setAttribute('opacity', '1');
+    } else if (showTail) {
+      thumbLeadBlade.setAttribute('x1', tlTop.toFixed(1));
+      thumbLeadBlade.setAttribute('y1', TY);
+      thumbLeadBlade.setAttribute('x2', tlBot.toFixed(1));
+      thumbLeadBlade.setAttribute('y2', TY + TH);
+      thumbLeadBlade.setAttribute('opacity', '1');
+    } else {
+      thumbLeadBlade.setAttribute('opacity', '0');
+    }
+
+    // Approximate visible alpha coverage %
+    const effLeft = clamp01(leftNorm + SLANT_NORM * 0.5);
+    const effRight = clamp01(rightNorm + SLANT_NORM * 0.5);
+    const coverage = Math.round(Math.max(0, effRight - effLeft) * 100);
+    alphaPctEl.textContent = coverage + '%';
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsedSec = ((ts - startTs) / 1000) % DURATION;
+      render(elapsedSec);
+      requestAnimationFrame(loop);
+    }
+    render(0);
+    requestAnimationFrame(loop);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

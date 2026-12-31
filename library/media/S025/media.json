@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粉红青绿淡紫渐变底古典大理石半身像棕榈剪影与无字灰窗框蒸汽波",
+      "alt": "蒸汽波（W0472）原创示范作品：粉红青绿淡紫渐变底古典大理石半身像棕榈剪影与无字灰窗框蒸汽波。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典怀旧「蒸汽波（Vaporwave）」美学（无痛置换 S025 旧小车站，保留全部原有副图）：柔和梦幻的**樱花粉、薄荷青绿与淡丁香紫**水平渐变晴空下，一座洁白古典希腊大理石半身石膏像静立在黑白透视棋盘格大理石露台中央，后方摇曳两株深青剪影棕榈树与一座无字纯几何浅灰复古斜边空白窗框，表面略带轻柔克制的模拟录像带柔雾颗粒。严禁假英文假汉字日文片假名！画幅 16:9 满出血。\nAuthentic dreamy Vaporwave aesthetic artwork, 16:9 horizontal full-bleed. Soft pastel gradient sky blending blush pink, pale turquoise mint, and dusty lavender above a glossy black-and-white checkered marble terrace stretching to a calm horizon. Centerpiece: a serene classical white marble Greco-Roman bust flanked by dark teal palm-tree silhouettes and one sleek floating empty classic beveled light-gray UI window frame (strictly blank interior, ZERO text!). Whisper-light analog VHS tape softness, strictly ZERO Japanese kana, ZERO English words, ZERO logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-327/W0472",
+      "taskId": "F01-327",
+      "file": "example-gemini-163e3ca3.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "163e3ca3127c29db372b46d00f0ad5bccf56bd2acb7c8a454f0a611691a750f3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粉青渐变大理石棋盘露台胸像棕榈与空白窗框，零假文字蒸汽波。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "浅粉、浅紫与浅青柔和渐变的天空下带有轻微扫描线，地面与远山覆以发光青色透视网格；站台左侧并置着古典石膏雕塑与老式台式电脑，长椅上坐着一只猫，提旧箱子的人站在站台边缘望向远方淡黄落日。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a36949a633c9fc48dc74d483b0077b18e29d2be0b647891ba843c0be92a0fe12",
-      "at": "2026-12-24T22:55:13"
+      "at": "2026-12-24T22:55:13",
+      "superseded": true,
+      "supersededBy": "F01-327",
+      "supersededAt": "2026-12-29T14:40:13"
     },
     {
       "role": "example",

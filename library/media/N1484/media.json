@@ -1,0 +1,61 @@
+{
+  "id": "N1484",
+  "items": [
+    {
+      "role": "video",
+      "subject": "聚光压暗区域聚焦框",
+      "alt": "建筑平面图线框叠 62% 深炭压暗遮罩，镂空圆角高亮窗流畅插值滑移至 A/B/C 三大区域",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Spotlight Focus Mask (聚光压暗区域聚焦框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2041/N1484/video",
+      "file": "video-75f1a58c.mp4",
+      "poster": "video-75f1a58c.jpg",
+      "code": "video-75f1a58c.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "75f1a58ce36b67675ecdae2a2ef4a1335d19f18af0a3699f504d1d87b89accb2",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 聚光压暗区域聚焦框",
+      "alt": "建筑平面图线框叠 62% 深炭压暗遮罩，镂空圆角高亮窗流畅插值滑移至 A/B/C 三大区域",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Spotlight Focus Mask (聚光压暗区域聚焦框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2041/N1484/kf1",
+      "file": "kf1-75f1a58c.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "67d4ef43ba1e5462f0918766e99cbb4ed1db3bf5d81666b841f28a8bea6c91eb",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 聚光压暗区域聚焦框",
+      "alt": "建筑平面图线框叠 62% 深炭压暗遮罩，镂空圆角高亮窗流畅插值滑移至 A/B/C 三大区域",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Spotlight Focus Mask (聚光压暗区域聚焦框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2041/N1484/kf2",
+      "file": "kf2-75f1a58c.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "29832bdfc34ffd46d6051cec17b268ffb165dc787e0999a993450dd72bce748d",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

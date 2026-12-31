@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "纯色圆点光学混色的午后港湾堤岸与白帆",
+      "alt": "点彩主义（横幅 3:2）独立原创示范作品：纯色圆点光学混色的午后港湾堤岸与白帆",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-048/W0022",
+      "taskId": "F01-048",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A02/F01-048/images/01.jpg",
+      "prompt": "严格修拉式点彩主义海湾堤岸：全幅由细密分离纯色圆点光学混色构成，红白灯桩与白帆通透宁静，零平滑数字渐变。",
+      "file": "example-gemini-b509f699.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "b509f6993e6105a2ccf4bb05ec9327b8af4377cbea343b0325dcff6c35054c5e",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "严格修拉式点彩主义海湾堤岸：全幅由细密分离纯色圆点光学混色构成，红白灯桩与白帆通透宁静，零平滑数字渐变。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "整幅画面由大小不一的圆形色点密布构成，没有连续描边，天空与远山点缀蓝紫与暖橙补色散点：弯道铁轨旁立着木屋小车站，站台上穿风衣提旧箱子的人背对镜头，右侧长椅上坐着一只猫，近看色点颗粒分明、远看成景。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fbef83825c9ebdca451e7e7f9ca5af7c8e27a524e777f7b51aa1bc7e1dc54fb4",
-      "at": "2026-12-24T22:55:06"
+      "at": "2026-12-24T22:55:06",
+      "superseded": true,
+      "supersededBy": "example-gemini-b509f699.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0a390e1d9fce6c04e0f0e78b370515b9ec350b273eb705a7b5f051ab7a827c3e",
-      "at": "2026-12-24T22:55:06"
+      "at": "2026-12-24T22:55:06",
+      "superseded": true,
+      "supersededBy": "example-gemini-b509f699.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     },
     {
       "role": "example",
@@ -47,7 +80,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8ca8a1bb5e32b95605abe111d3c8909cb292347df07f688ec30a883a328d9519",
-      "at": "2026-12-27T14:14:08"
+      "at": "2026-12-27T14:14:08",
+      "superseded": true,
+      "supersededBy": "example-gemini-b509f699.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

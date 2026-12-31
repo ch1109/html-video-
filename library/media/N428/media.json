@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "德绍包豪斯建筑构成主义无字几何版画",
+      "alt": "包豪斯（竖幅 2:3）独立原创示范作品：德绍包豪斯建筑构成主义无字几何版画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-003/W0061",
+      "taskId": "F01-003",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A05/F01-003/images/01.jpg",
+      "prompt": "德绍包豪斯构成主义无字活版印刷：朱红/钴蓝/镉黄/炭黑交错斜梁与圆弧网格极富张力，老化棉纸底纹与轻微套色肌理逼真，严格零文字。",
+      "file": "example-gemini-02bcd3cf.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "02bcd3cfc018b8f83907fc68bd83a4f4244ac556395c52d3de1f4064f8ddbcc0",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "德绍包豪斯构成主义无字活版印刷：朱红/钴蓝/镉黄/炭黑交错斜梁与圆弧网格极富张力，老化棉纸底纹与轻微套色肌理逼真，严格零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以德国包豪斯海报几何构成绘制山脚小车站：全图仅用纯平涂红、黄、蓝三原色配黑、白、灰，由圆、三角、矩形与斜向直线极简组合；右侧黄色与红色正圆太阳升起在蓝黑灰三角形远山之后，左侧红蓝黄极简方亭为小车站，中央黑圆头红梯形身旅人右手提红黄方箱立于斜向铁轨前，右下蓝色方长椅上坐着黑色几何猫，顶部与右上角以等宽粗黑平行几何条块构成无字版式节奏。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6407d5a146a9ca3b536b4baabb89ae89e7fb6ab323a2ee4a3a69887ab5224e8f",
-      "at": "2026-12-27T15:01:59"
+      "at": "2026-12-27T15:01:59",
+      "superseded": true,
+      "supersededBy": "example-gemini-02bcd3cf.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

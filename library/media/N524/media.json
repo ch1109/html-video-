@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "威廉莫里斯式木版印花石榴蓟花林鸟壁纸",
+      "alt": "工艺美术运动（W0058）原创示范作品：威廉莫里斯式木版印花石榴蓟花林鸟壁纸。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "19世纪晚期英国工艺美术运动（Arts and Crafts Movement）手工雕版植物印花壁纸：繁茂精密、生气勃勃的对称盘绕茛苕叶、饱满裂开的赤陶色石榴、靛青蓟花与衔果小鸣禽满幅铺展；采用深靛蓝底、鼠尾草绿、暖赭红、柔和姜黄等天然植物矿物染料平涂套印，保留手工梨木版印刷温润纤维与微弱套版凹凸肌理。画幅 2:3 满出血无边框。\nAuthentic late 19th-century British Arts and Crafts Movement hand-block-printed wallpaper pattern, vertical 2:3 full-bleed. Lush symmetrically scrolling medieval-inspired foliage bursting with curving acanthus leaves, split terracotta pomegranates, delicate wild tulips, and tiny nestled songbirds filling the entire surface in serene organic rhythm. Flat harmonious natural mineral-dye palette of deep indigo ground, muted sage green, madder rust-red, warm ochre, and soft cream. Subtle genuine woodblock ink texture on fibrous matte rag paper. Strictly no text, no watermark, no shiny modern vector gradients, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-080/W0058",
+      "taskId": "F01-080",
+      "file": "example-gemini-927e06e3.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "927e06e3df394adb0a16cd920c4167b03722617f2245a1f139d57b8eabfdd8ed",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "对称密排茛苕叶、裂开石榴、郁金香与小鸟满幅展开，靛蓝鼠尾草绿天然矿物染与木版肌理典雅极了。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以 19 世纪末威廉·莫里斯工艺美术运动木刻套印与手工织锦风格描绘山脚石砌小车站：画面四周由高度对称缠绕的橡树叶、茛苕卷草、红黄郁金香、浆果与枝头飞鸟平涂纹样围合，配色沉稳古朴，采用森林橄榄绿、深靛蓝底、铁锈红与暖米褐天然矿物色调，粗麻织物与木刻肌理清晰；中央展现石木乡村小车站、左侧长椅上蜷卧的橘白猫、站前右手提旧皮箱的旅人与其余候车乘客，背景为青绿起伏远山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "98d8de1fa5453cee2978e75f92b93fb4f3923ab714bca0ac8a8f76b6bd43ce50",
-      "at": "2026-12-27T18:55:04"
+      "at": "2026-12-27T18:55:04",
+      "superseded": true,
+      "supersededBy": "F01-080",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

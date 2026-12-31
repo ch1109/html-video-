@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "针管笔等轴测复古单反相机五棱镜、反光板与镜片组技术剖视图",
+      "alt": "工程技术插画（W0189）：均一锐利黑墨线剖开单反相机五棱镜光学取景光路与快门帘，淡蓝透明平涂玻璃镜片，零文字。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "工业针管笔等轴测技术图解，复古胶片单反相机五棱镜、反光板与快门帘幕剖视，细黑线配淡蓝高光，3:2 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N581",
+      "taskId": "W10-N581",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N581.jpg",
+      "file": "example-gemini-9ee9a13c.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1.50",
+      "sha": "9ee9a13c8b4bbf67bd76c10bcef54767f7eeda7913c8841ae873655c0d2ccd92",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "五棱镜光路与镜片组排布清晰精准，均匀针管笔线极具经典工业手册质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "单缸齿轮泵工程技术插画",
       "alt": "浅米灰素底上的 30° 等距轴测单排双等径外啮合齿轮泵爆炸剖切工程插画。中央为局部剖开的“8”字形双腔泵壳，上下两根平行轴上仅装有 1 对直径相等、齿形准确啮合的金属直齿轮（带铜质轴套与上轴键槽），无双排异径穿模或多余重复轴；沿上下平行细虚线装配轴线，左侧拆开密封纸垫圈、双圆孔对称前端盖法兰及 4 颗螺栓垫片，右侧拆开双圆孔对称后端盖法兰及 4 颗螺栓垫片，周围伸出简洁无字黑色折线引线，零文字数字编号水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "588368cf09edb7385b210b8afab46bc165ca7d85ded4938792b679ae9b052b0d",
-      "at": "2026-12-27T18:55:22"
+      "at": "2026-12-27T18:55:22",
+      "superseded": true
     }
   ]
 }

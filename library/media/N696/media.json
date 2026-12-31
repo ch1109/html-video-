@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "雾白松烟灰底上普鲁士蓝与暖金赭飞白流转的抒情抽象油画",
+      "alt": "抒情抽象（W0513）：赵无极与哈同式诗意手势笔触，通透油层与大片安静留白呼吸自然。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "哈同/赵无极式抒情抽象油画，雾白与松烟灰底上自由挥洒深普鲁士蓝与暖金赭抒情飞白笔势，4:3 零文字画框。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N696",
+      "taskId": "W10-N696",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-3/images/N696.jpg",
+      "file": "example-gemini-196878ab.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "1.33",
+      "sha": "196878abaa7b8234d60053e6917d33461d0cb0fc5024e0682073b01aaa0d4304",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "书写性干刷笔势与东方气韵极佳，留白透气毫无杂乱填满感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:45"
+    },
+    {
+      "role": "example",
       "subject": "自由书写性抒情抽象画",
       "alt": "温润米白亚麻画布上的抒情抽象绘画，画面由轻盈自由的弧线扫掠笔触、纤细刮擦轨迹与通透羽化渗融的钴蓝、烟粉、赭黄柔和色雾横向舒展构成，四周与中上部保留大面积透气米白留白，全幅无规则几何边框或狂躁厚重滴洒堆涂，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "41a5848dacd63001548a60801195db81d50f05051a38dd29044024dcfe423be3",
-      "at": "2026-12-27T18:55:59"
+      "at": "2026-12-27T18:55:59",
+      "superseded": true
     }
   ]
 }

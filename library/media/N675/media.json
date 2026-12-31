@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "玄武岩苔藓海蚀洞天光体积雾与深红独木舟电影级渲染",
+      "alt": "电影级写实渲染（W0383）原创示范作品：玄武岩苔藓海蚀洞天光体积雾与深红独木舟电影级渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "好莱坞视效级「电影级写实渲染（Cinematic Photorealistic Rendering）」：宏伟潮湿的玄武岩与青苔海蚀洞穹顶破开一道狭窄天光，厚重湿润体积光束（God Rays）斜劈进幽绿静水，水面上静静漂浮一叶饱经擦痕的深红木质独木舟。强烈逆光轮廓高光、电影变形镜头柔和椭圆散景（Anamorphic Bokeh）、宽容度电影调色曲线与极其磅礴的戏剧空间纵深。画幅 21:9 宽银幕满出血，零文字。\nFeature-film-grade Cinematic Photorealistic 3D Render, 21:9 ultrawide full-bleed. Inside a colossal damp basalt and moss-draped sea cavern, a piercing shaft of daylight slices through a high ceiling fissure into thick humid volumetric mist above glassy emerald water where one weathered crimson cedar canoe drifts silently. Dramatic rim lighting, rich shadow falloff, subtle anamorphic oval bokeh in distant highlights, organic cinema color curve and weathered surface imperfections, strictly NO cheesy glowing sci-fi orbs, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-262/W0383",
+      "taskId": "F01-262",
+      "file": "example-gemini-c69bbd51.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "c69bbd518e3ae88d4b25c1fb0b7a2e745de7545f04bb1464cd426529ea3030e2",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "厚重体积光束劈入幽绿静水，宽银幕电影调色磅礴自然。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "宽银幕电影质感的三维写实山脚小车站，逆光晨阳穿透站棚木柱在雾气空气中斜射出多道金色体积光束，画面上方带一道细长冷蓝横向变形镜头眩光；站台中央背身侧向右前方的旅人肩头勾出暖金逆光轮廓、右手提着旧皮箱，右侧木长椅上卧着一只狸花猫，左侧单线铁道通向雾气缭绕的青绿远山，冷暖影调对比鲜明、暗部层次厚重，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0b66ee957641a346c014ebd8843cc3e217558854e5bc122054ab09cd414c7d24",
-      "at": "2026-12-27T18:55:53"
+      "at": "2026-12-27T18:55:53",
+      "superseded": true,
+      "supersededBy": "F01-262",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

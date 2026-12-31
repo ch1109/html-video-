@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "北欧阴天窗光橡木桌粗陶杯划痕茶匙与水杯焦散写实渲染",
+      "alt": "照片级写实渲染（W0382）原创示范作品：北欧阴天窗光橡木桌粗陶杯划痕茶匙与水杯焦散写实渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "基于物理路径追踪（Path Tracing）的「照片级写实渲染」标杆：安静北欧公寓原木长桌靠近大窗，一盏未上釉浅灰粗陶杯、一把表面带细微日常使用划痕的拉丝不锈钢茶匙、与一只盛半杯清水的透明薄壁玻璃杯并排静置。光线精确模拟玻璃焦散折射（Caustics）、木纹凹凸微糙度、柔滑自然接触阴影与阴天平缓影调，逼真得如同哈苏中画幅实拍静物。画幅 3:2 满出血，零文字。\nBenchmark physically-based path-traced Photorealistic 3D Render, 3:2 horizontal full-bleed. Quiet Scandinavian overcast window light across a solid brushed oak dining table featuring an unglazed stoneware ceramic teacup, a matte stainless teaspoon bearing subtle microscopic everyday scratches, and a thin clear drinking glass half-filled with water casting authentic refractive caustics. Physically accurate global illumination, realistic material roughness maps, natural muted tonal range resembling a medium-format studio photograph, strictly NO shiny fake CGI perfection, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-261/W0382",
+      "taskId": "F01-261",
+      "file": "example-gemini-f8681fdd.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "f8681fdd75c906e24ec6d173d41704c85f9cf081858a829a11e07e4912432116",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "物理焦散折射、粗陶砂砾与金属微划痕真实如哈苏实拍。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "基于物理光线追踪的写实三维渲染画面，微湿的石砖站台与右侧钢构候车棚玻璃呈现准确菲涅尔反射，铁柱漆面剥落锈迹、磨损木长椅与旧皮箱表面带有真实粗糙度差异和微细灰尘，多次反弹环境光照亮雨棚暗部；中央旅人提棕色旧箱望向远方，右侧长椅伏着一只狸花猫，左侧铁轨旁群山沐浴晨光。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3264b8fe1f13aaebfe90a488fab3358563c3f155130d123ae128804d97180ce3",
-      "at": "2026-12-27T01:51:42"
+      "at": "2026-12-27T01:51:42",
+      "superseded": true,
+      "supersededBy": "F01-261",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

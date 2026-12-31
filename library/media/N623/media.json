@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1950s无字平版石印阳光山谷高架石拱桥复古敞篷巴士招贴",
+      "alt": "老式宣传画（W0267）原创示范作品：1950s无字平版石印阳光山谷高架石拱桥复古敞篷巴士招贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1950年代欧洲铁路/山谷旅游黄金时期复古平版「老式宣传画（Vintage Mid-Century Travel Poster）」（严格无字无标语版）：略泛旧暖米色哑光海报纸、微弱十字自然折叠旧痕与细腻石印颗粒网纹，温和褪色的朱红、靛蓝、芥末黄与松绿限色平涂，描绘壮丽阳光阿尔卑斯山谷间优雅高架多拱石桥与桥上疾驰的流线复古敞篷巴士，绝无任何文字与 logo。画幅 2:3 满出血。\nAuthentic 1950s vintage Mid-Century lithograph scenic travel poster artwork with STRICTLY ZERO TEXT, vertical 2:3 full-bleed. Matte slightly weathered warm-cream vintage poster stock showing whisper-faint aged fold creases and soft fine stone-litho ink grain. Bold simplified flat planes in tastefully muted vermilion, deep indigo, sage pine green, and mustard gold depict a breathtaking sunlit alpine valley viaduct bridge with a sleek streamlined vintage touring bus curving across toward distant snow-capped peaks. Strictly NO destination titles, NO slogans, NO letters, NO numbers, NO mockup frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-193/W0267",
+      "taskId": "F01-193",
+      "file": "example-gemini-64c3d069.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "64c3d06975fab7bb8d73f233da20a541c57b2d12d88a7c0bb0aa5507296980e2",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "自然旧折痕与褪色石印颗粒，经典1950s招贴零标语。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用红、赭黄、普鲁士蓝与黑四色套印的老式宣传画，纸面带有石版颗粒与横一竖三多道旧折痕。低机位仰视穿束腰风衣、右手提旧箱子昂首站立的旅人，左侧木质站棚长椅上坐着一只虎斑猫，背景以蓝白尖峰与向天空炸开的红黄蓝斜向放射光芒色带构成，全部色带保持纯色无字。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1994b22d193652bbcbc244df18bca855f876daf5a707bcf798490c8dd3a7dd0e",
-      "at": "2026-12-27T18:55:36"
+      "at": "2026-12-27T18:55:36",
+      "superseded": true,
+      "supersededBy": "F01-193",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

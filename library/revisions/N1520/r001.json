@@ -1,0 +1,68 @@
+{
+  "id": "N1520",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T23:52:50",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P0 创意编程动态样片与可复现配方入库（W2133 距离场布尔平滑融合）",
+  "patch": {
+    "name": "距离场布尔平滑融合",
+    "summary": "在有向距离场布尔并集/交集/差集中引入平滑最小值函数（smin），通过单个半径参数 k 无缝控制硬棱角与有机圆角过渡。",
+    "lib": "M01",
+    "sub": "三维",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P0/W2133/N1520",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for SDF Smooth Boolean Blend (距离场布尔平滑融合), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "在有向距离场布尔并集/交集/差集中引入平滑最小值函数（smin），通过单个半径参数 k 无缝控制硬棱角与有机圆角过渡。",
+      "plain": "在有向距离场布尔并集/交集/差集中引入平滑最小值函数（smin），通过单个半径参数 k 无缝控制硬棱角与有机圆角过渡。 球体与倒角立方体相互靠近穿梭，借多项式 smin 函数生长出有机软颈并实时标注融合半径 k",
+      "core": [
+        "优先采用计算开销极低的二次多项式 smin 实现 C¹ 连续平滑。",
+        "动态周期演示从 k=0 锐利拼插过渡至 k=0.45 液态黏连。",
+        "采用细腻黏土/陶瓷漫反射着色清晰呈现过渡曲面曲率变化。"
+      ],
+      "mistakes": [
+        "布尔差集忘记取反符号导致物体直接凭空消失。",
+        "平滑系数 k 设得过大令整个几何体膨胀走形失去原轮廓。"
+      ],
+      "aliases": [
+        "SDF Smooth Boolean Blend"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "距离场布尔平滑融合",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "球体与倒角立方体相互靠近穿梭，借多项式 smin 函数生长出有机软颈并实时标注融合半径 k",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "距离场布尔平滑融合 · 优先采用计算开销极低的二次多项式 smin 实现 C¹ 连续平滑。",
+        "rhythm": "距离场布尔平滑融合 · 动态周期演示从 k=0 锐利拼插过渡至 k=0.45 液态黏连。"
+      },
+      "cases": [
+        {
+          "title": "距离场布尔平滑融合确定性演算",
+          "scene": "球体与倒角立方体相互靠近穿梭，借多项式 smin 函数生长出有机软颈并实时标注融合半径 k",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-1c3290ae.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "布尔差集忘记取反符号导致物体直接凭空消失。"
+      ],
+      "en": {
+        "name": "SDF Smooth Boolean Blend"
+      }
+    }
+  }
+}

@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "哥特式大教堂玫瑰窗钴蓝宝石彩绘玻璃逆光",
+      "alt": "哥特式艺术（竖幅 2:3）独立原创示范作品：哥特式大教堂玫瑰窗钴蓝宝石彩绘玻璃逆光",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-034/W0006",
+      "taskId": "F01-034",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-034/images/01.jpg",
+      "prompt": "哥特式大教堂玫瑰窗与尖拱彩绘玻璃仰拍：黑铁铅条切割宝石蓝红黄绿透光玻璃，穹顶肋架垂直升腾感震撼，自然冷光通透无炫光。",
+      "file": "example-gemini-1fb51e12.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "1fb51e12a23d09429f5dd378f5dd5023565af7a8552e2a11ef69e5c6df9a4c06",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "哥特式大教堂玫瑰窗与尖拱彩绘玻璃仰拍：黑铁铅条切割宝石蓝红黄绿透光玻璃，穹顶肋架垂直升腾感震撼，自然冷光通透无炫光。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以哥特式彩绘玻璃与中世纪金箔手抄本风格绘制山脚石砌小车站：建筑高耸尖拱门廊、大型红蓝宝石色玫瑰花窗与细长尖塔突出，天空与站房窗格均以粗黑铅线分隔红蓝金绿彩绘玻璃块；前景左侧雕花木长椅上坐着一只浅褐虎斑猫，身着蓝红中世纪长袍、体态修长微曲呈 S 形的女子右手提旧皮箱立于月台，铁轨弯向远处峭壁尖塔山峰，四边环绕金箔卷草植物花边，全图无文字水印。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "42804a518f24eb786bd207a55be5b56ea17f99b8707e637368ab9ea1440afb22",
-      "at": "2026-12-27T15:01:55"
+      "at": "2026-12-27T15:01:55",
+      "superseded": true,
+      "supersededBy": "example-gemini-1fb51e12.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

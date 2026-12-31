@@ -1,0 +1,56 @@
+{
+  "id": "N1444",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准 · 素墙木窗旁浅米衬衫女子肖像：硬直射斜影态 vs 书本灯双层反弹奶油柔光态对照",
+      "alt": "严格锁死女子姿态与木窗机位：前态窗光直射在面颊与素墙投出锐利硬影，后态经 V 字反弹与柔光布双层扩散，硬影化为丝绸般奶油渐层。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Book Light Double-Bounced Diffusion (书本灯双层反弹柔光): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1940/N1444/before",
+      "file": "before-3a7745fc.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "3a7745fcf9a1c7be7bc2aeb9b6fbaf2abc4a43fb136180158db9d182bd27b3ac",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "after",
+      "subject": "终稿 · 素墙木窗旁浅米衬衫女子肖像：硬直射斜影态 vs 书本灯双层反弹奶油柔光态对照",
+      "alt": "严格锁死女子姿态与木窗机位：前态窗光直射在面颊与素墙投出锐利硬影，后态经 V 字反弹与柔光布双层扩散，硬影化为丝绸般奶油渐层。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Book Light Double-Bounced Diffusion (书本灯双层反弹柔光): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1940/N1444/after",
+      "file": "after-74239a5c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "74239a5cc439591d0025af41c28faa21893b5c509677375c8302a95c142282c7",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "example",
+      "subject": "成片 · 书本灯双层反弹柔光",
+      "alt": "严格锁死女子姿态与木窗机位：前态窗光直射在面颊与素墙投出锐利硬影，后态经 V 字反弹与柔光布双层扩散，硬影化为丝绸般奶油渐层。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Book Light Double-Bounced Diffusion (书本灯双层反弹柔光): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1940/N1444/example",
+      "file": "after-74239a5c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "74239a5cc439591d0025af41c28faa21893b5c509677375c8302a95c142282c7",
+      "at": "2026-12-30T22:54:30"
+    }
+  ]
+}

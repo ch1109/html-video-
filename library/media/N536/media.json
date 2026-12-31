@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高密度多角度钢笔交叉排线球体锥体折纸明暗研究",
+      "alt": "交叉排线（W0079）原创示范作品：高密度多角度钢笔交叉排线球体锥体折纸明暗研究。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "教科书级古典铜版风格「交叉排线（Cross-Hatching）」纯黑墨线静物研究：浅象牙素描纸上并置一颗光滑球体、一座尖锥体与一只锐利几何折纸块，完全借助 2 层至 5 层不同倾角、间距严谨精密的钢笔交叉网格排线，将受光亮部、灰调过渡、明暗交界线与地面投影刻画得极具雕塑立体感，绝无灰调涂抹。画幅 1:1 满出血无边框。\nTextbook fine-art pen-and-ink cross-hatching tonal study on crisp archival ivory drawing paper, square 1:1 full-bleed. Minimalist geometric still life featuring a matte sphere, a tall smooth cone, and a crisp folded paper polyhedron resting on a flat surface under strong single side-light. Form and soft cast shadows are sculpted purely through disciplined multi-layered diagonal, vertical, and curved intersecting black ink hatch grids transitioning cleanly from untouched bright white paper to dense woven velvety cross-hatched darks. Zero gray wash, zero smudge, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-096/W0079",
+      "taskId": "F01-096",
+      "file": "example-gemini-c94211ce.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "c94211cedd8520a022bf14fecff970b2e1d9e55145ff4251995133f29cc4b300",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "教科书级多层交错排线静物，从纯白亮面平滑过渡至绒黑暗部。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "白纸黑墨交叉排线画作。画面左侧为石基木构小车站候车亭与木质长椅，长椅上坐着一只面向站台的猫；中部站台站着一位短发未戴帽穿长外套、右手提旧皮箱的旅人；右侧铁轨蜿蜒伸向远处裸岩陡峰与低矮灌木丛。全图暗部由至少两至三层不同角度相交的细密平行排线叠出立体体积，亮部稀疏留白，无涂抹灰阶与文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "92130b92da0d50b2c77db7df726edfb6f0d32a8b329f4abd9fca17dc82da24fe",
-      "at": "2026-12-27T18:55:08"
+      "at": "2026-12-27T18:55:08",
+      "superseded": true,
+      "supersededBy": "F01-096",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

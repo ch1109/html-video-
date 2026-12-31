@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "零贴图纯中性灰石膏古典拱廊中庭白模环境遮蔽AO",
+      "alt": "F06 白模环境遮蔽（W1272）原创示范作品：零贴图纯中性灰石膏古典拱廊中庭白模环境遮蔽AO。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯粹 3D 建筑/模型检视「白模环境遮蔽（Clay Render & Ambient Occlusion）」：完全去除所有颜色与材质贴图，整座优雅宏大的古典圆拱庭院、螺旋柱廊、台阶与庭院圆雕全部赋予绝对纯净统一的中性浅灰哑光石膏白模质感；**凭借柔和均匀的全局光照清晰凸显出每一处拱券内角、柱脚交接缝隙与凹槽深处极其细腻柔和深沉的环境遮蔽（AO）软阴影**。画幅 3:2 满出血无边框。\nPure architectural 3D Clay Render demonstrating clean Ambient Occlusion (AO) lighting inspection, horizontal 3:2 full-bleed. A graceful classical arched courtyard colonnade with vaulted niches, crisp molded stone steps, and a central minimalist pedestal sculpture rendered entirely in uniform untextured matte neutral light-gray plaster clay. Zero colors, zero wood or marble textures, pure sculptural geometry revealed solely through soft diffused global illumination and velvety dark ambient-occlusion contact shadows nestled inside every recessed corner, cornice, and arch crevice. Strictly no text, no wireframe lines, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F06-010/W1272",
+      "taskId": "F06-010",
+      "file": "example-gemini-0c4a28e1.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "0c4a28e16be7d1b79d23c5592bc2308c19b6126a43730597363cd094b17dfb98",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "零贴图纯净中性灰石膏几何，AO缝隙软阴影细腻清晰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "纯灰白哑光古典庭院拱廊场景",
       "alt": "完整古典庭院拱廊、栏杆、阶梯、石柱、两把木椅与中央大树冠的三维白模渲染：100% 剥离色彩、贴图与镜面高光，通幅覆盖统一中性浅灰白哑光粘土材质，墙角、拱廊深处、石阶缝隙及椅腿着地处清晰呈现细腻浓郁的暗灰环境遮蔽接触阴影。",
       "tool": "Gemini APP",

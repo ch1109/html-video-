@@ -1,0 +1,27 @@
+{
+  "id": "N1371",
+  "items": [
+    {
+      "role": "video",
+      "subject": "可中断动画与中途平滑改道",
+      "alt": "纯白画册底上下双轨对照导航标签快速改道：上轨硬等走完再闪跳重置，下轨临界阻尼弹簧继承瞬时速度平滑折返。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Interruptible & Retargetable Motion (可中断动画与中途平滑改道) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P0/W1764/N1371/video",
+      "file": "video-73a61eb1.mp4",
+      "poster": "video-73a61eb1.jpg",
+      "code": "video-73a61eb1.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "73a61eb16021bc39bd2eb328d6776c77c25de5b4c6d9ef62a02d7bd8b107dbac",
+      "at": "2026-12-30T21:31:48"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "花园墙外级极简几何角色配厚重水粉肌理秋日森林夜景",
+      "alt": "美式现代卡通（W0230）原创示范作品：花园墙外级极简几何角色配厚重水粉肌理秋日森林夜景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《花园墙外 Over the Garden Wall》/顶级独立动画剧集级「美式现代卡通（Modern Indie 2D Cartoon）」电影帧：简洁可爱、轮廓克制圆润的现代极简几何小男孩剪影（戴尖顶红帽提着老式微弱暖光铜提灯），穿行在极其考究、**由厚重细腻的深松绿、暖琥珀秋叶与深褐水粉肌理绘制而成的诗意秋日暮色密林小径中**；绝非廉价矢量Flash感。画幅 16:9 满出血。\nEvocative modern indie prestige 2D cartoon animation still (Over the Garden Wall / Cartoon Saloon artistic craft), horizontal 16:9 full-bleed. Minimalist charmingly stylized young traveler wearing a peaked muted-crimson hood and cloak holding a small softly glowing antique brass lantern walks along a winding leaf-strewn woodland path framed by towering gnarled autumn oaks painted in rich layered matte gouache textures of burnt amber, deep pine green, dusty teal mist, and charcoal bark. Expressive storytelling warmth, authentic painted paper grain — strictly NO cheap glossy vector Flash gradients, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-170/W0230",
+      "taskId": "F01-170",
+      "file": "example-gemini-54d9d228.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "54d9d228d75995266ef099daa154e7c3a195d1ada03bf36e2a6ba594e7113ecd",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "极简角色剪影与厚重水粉秋林形成绝佳高级独立动画美学。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版现代美式矢量卡通单幅：画面以粗细均匀、端点圆润的加粗纯黑轮廓线与高饱和干净纯色平涂构成，几乎无复杂渐变；左侧红顶木棚小车站下（檐下挂无字圆白钟），站着戴红针织帽、穿亮黄夹克与蓝裤的微笑旅人，右手提一只圆角棕色旧箱子；中央木长椅上卧着一只圆润大眼橘猫；背景为青绿色几何圆丘山峰、亮天蓝天空与简化白云，前景斜铺灰月台与铁轨。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3b9ec64645742a45bf6501c8850d2ec0d6118c62359718812a26dabb28cc9086",
-      "at": "2026-12-27T18:55:26"
+      "at": "2026-12-27T18:55:26",
+      "superseded": true,
+      "supersededBy": "F01-170",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

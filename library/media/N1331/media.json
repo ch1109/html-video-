@@ -1,0 +1,39 @@
+{
+  "id": "N1331",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 无缝灰棚 2×5 十颗材质球矩阵：素灰模基准 vs 电介质/纯金属×五档粗糙度对照",
+      "alt": "严格锁死无缝灰棚背景、两排十颗球体与底座及底部粗糙度刻度 0.05–0.95：前态全部未着色哑光素灰模，后态上排为深炭灰非金属电介质、下排为香槟银铝纯金属，自左至右由镜面过渡到喷砂哑光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Metallic × Roughness PBR Matrix (金属度与粗糙度 PBR 基准), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1681/N1331/before",
+      "file": "before-c2d47dbd.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "c2d47dbd9d9d67bfa92d12cac52745b29939245df50fe841cdbd5455fd823aef",
+      "at": "2026-12-30T20:44:45"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 无缝灰棚 2×5 十颗材质球矩阵：素灰模基准 vs 电介质/纯金属×五档粗糙度对照",
+      "alt": "严格锁死无缝灰棚背景、两排十颗球体与底座及底部粗糙度刻度 0.05–0.95：前态全部未着色哑光素灰模，后态上排为深炭灰非金属电介质、下排为香槟银铝纯金属，自左至右由镜面过渡到喷砂哑光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Metallic × Roughness PBR Matrix (金属度与粗糙度 PBR 基准), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1681/N1331/after",
+      "file": "after-0ca80eeb.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "0ca80eebaccf9352bb6a659c1ed1499118c699d157cba09a3a4dc512c9d2a89f",
+      "at": "2026-12-30T20:44:45"
+    }
+  ]
+}

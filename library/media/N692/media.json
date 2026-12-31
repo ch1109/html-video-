@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "米白纸底单墨普鲁士深色粗细渐变雕刻线复古地球仪版画渲染",
+      "alt": "版画渲染（W0411）原创示范作品：米白纸底单墨普鲁士深色粗细渐变雕刻线复古地球仪版画渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "古雅精致的「版画渲染（Engraving NPR 3D Render）」：温暖淡象牙纸底上，一座复古黄铜架三维立体地球仪与几只航海圆规静置。整个三维表面被着色器精准化作**随光线强弱粗细鼓胀渐变的平行铜版雕刻线与硬朗单墨刀切面**，全部以单一深普鲁士蓝黑墨色印出，线条秩序严谨极具 19 世纪百科全书铜版插图美感。画幅 3:4 满出血，零文字地名。\nRefined monochrome Engraving NPR 3D render, 3:4 vertical full-bleed. A finely structured antique tabletop globe on a turned wooden meridian stand resting beside brass dividers on warm antique cream paper (strictly blank stylized continents with ZERO map text or labels). Every curved 3D volume is translated strictly into flowing single-ink deep Prussian-black burin engraving lines that swell thicker in shadows and taper to hairline wisps in highlights, vintage encyclopedia plate rigor, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-279/W0411",
+      "taskId": "F01-279",
+      "file": "example-gemini-82e99020.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "82e9902085e89464c3c48d64fd65e2a82ba366b5247e01aed3c075f9fcdbf3a8",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "单墨铜版雕刻线随明暗鼓胀收尖，大陆零地名乱码具典籍质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "单色纯黑油墨压印在暖米白纸底上的非真实感三维铜版雕刻与木刻版画渲染山脚小车站，天空、险峻山壁、木站房与枕木碎石全由随明暗粗细鼓胀渐变的平行硬挺刻线与刀切高反差黑白块面构成，转折处留有锐利刀刻白缝，无彩色渐变；左侧棚下长椅上坐着一只朝右的猫，中央站立一名戴礼帽穿长风衣、右手提旧皮箱的旅人，前方铁轨斜向右远方延伸，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c1e6b5fa8e81d77fb87dc8d933e1a238be00e67cabbcabe701aaae151c25f99d",
-      "at": "2026-12-27T18:55:58"
+      "at": "2026-12-27T18:55:58",
+      "superseded": true,
+      "supersededBy": "F01-279",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

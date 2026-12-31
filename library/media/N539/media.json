@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "建筑师徒手两点透视悬崖现代混凝土别墅线稿",
+      "alt": "建筑线稿（W0082）原创示范作品：建筑师徒手两点透视悬崖现代混凝土别墅线稿。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "专业建筑师徒手针管笔「建筑线稿（Architectural Line Drawing）」：极净白纸上，一座依山势悬挑于松林海岸悬崖的极简现代主义混凝土别墅两点透视外立面线稿，保留建筑师特有的优雅超出交点的微细透视延长构造线、利落精准的窗棂竖线与轻巧简洁的乔木剪影，完全黑白无水彩无文字标注。画幅 16:9 满出血无边框。\nMaster architect's freehand black ink two-point perspective architectural line drawing on crisp pure white drafting paper, horizontal 16:9 full-bleed. A sleek cantilevered modernist concrete villa perched atop a rocky coastal bluff framed by minimal stylized pine silhouettes. Authentic architectural drafting signatures: crisp straight-edged linework with delicate subtle overshoot extension corners, fine parallel glazing mullions, minimal horizontal ground contours, and light subtle shadow hatching without heavy fills. Strictly monochrome crisp black ink, ZERO watercolor, ZERO text labels, no scale bar, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-099/W0082",
+      "taskId": "F01-099",
+      "file": "example-gemini-02ec8fb9.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "02ec8fb92c3a8c4c01196ceb3a37c9b99dbc2dadd88720f355ce9df1f37ad0f1",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "两点透视悬崖别墅保留建筑师微细透视延长辅助线，零文字标注。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "白纸黑线两点透视建筑线稿。直线笔直规整并在屋檐与柱角处带有轻微出头线，建筑外轮廓、屋顶与地面线加粗，木构格栅、铺装与规则平行排线阴影用细线区分；站台上站立一位左手提行李箱的建筑比例剪影人物，右侧长椅上伏着一只简笔猫，背景以规整线稿勾勒树木与远山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d2768006853e85ac8368cd6cebeca6fe0657fe255042f89e21f9a90b1fabd112",
-      "at": "2026-12-27T18:55:09"
+      "at": "2026-12-27T18:55:09",
+      "superseded": true,
+      "supersededBy": "F01-099",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深黑紫夜空延向消失点洋红青霓虹网格地平线水平缺口橙粉落日合成波",
+      "alt": "合成波（W0473）原创示范作品：深黑紫夜空延向消失点洋红青霓虹网格地平线水平缺口橙粉落日合成波。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典 80 年代复古科幻「合成波（Synthwave / Outrun）」宽银幕（无痛置换 S026 旧小车站，保留全部原有副图）：深邃暗紫黑繁星夜空下，一片低矮锐利的线框山脊剪影环抱平静水面，地平线中央悬着一轮**硕大而带有清晰水平暗条纹横向缺口的炽橙转洋红落日**；前景笔直延向消失点的亮洋红与电光青发光透视线框网格大地气势磅礴，清爽干净无廉价杂乱建筑。画幅 21:9 满出血，零文字。\nIconic 1980s Synthwave / Outrun ultrawide vista, 21:9 cinematic full-bleed. Deep midnight indigo-violet starry sky meeting stark low-poly dark jagged mountain silhouettes; resting cleanly on the horizon is a giant glowing sliced retro sunset transitioning from fiery tangerine amber to electric magenta cut by crisp horizontal dark scan gaps. Extending endlessly into the foreground is a razor-sharp glowing neon magenta-and-cyan perspective wireframe grid reflecting the sunset warmly, clean iconic precision, strictly ZERO cars, ZERO text or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-328/W0473",
+      "taskId": "F01-328",
+      "file": "example-gemini-af00083c.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "af00083cadd5dcb53e4eec1baaa5606b1d3de0f521453b97cbeb7a1a8c470368",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "21:9 条纹缺口橙粉落日线框山脊与洋红网格，合成波标杆。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "深紫黑星空背景下升起一轮切成横条的橙粉色大落日，洋红发光透视网格铺展在地面与线框群山上；左侧霓虹勾边的小车站站台湿润反光，长椅上坐着一只猫，提旧箱子的人立于泛着镀铬反射的铁轨旁。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "71556d841c2370f99439e20aa01cef29d901086ef44f143d1ccfc8c3e123df1b",
-      "at": "2026-12-24T23:54:24"
+      "at": "2026-12-24T23:54:24",
+      "superseded": true,
+      "supersededBy": "F01-328",
+      "supersededAt": "2026-12-29T14:40:13"
     },
     {
       "role": "example",

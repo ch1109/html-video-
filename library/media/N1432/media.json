@@ -1,0 +1,56 @@
+{
+  "id": "N1432",
+  "items": [
+    {
+      "role": "before",
+      "subject": "对照基准 · 晴空现代主义清水混凝土高楼：普通广角仰拍向心倾倒梯形 vs 移轴 Shift 平移垂直端庄对照",
+      "alt": "同一栋混凝土玻璃幕墙高楼与晴朗午后阳光：前态两侧立柱向天空中央严重聚拢倾倒，后态垂直立柱与窗框笔直平行画幅左右边缘。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Tilt-Shift Perspective Control (24mm Shift) (建筑垂直移轴校正): 24mm Shift 移轴镜向上平移，对比普通广角仰拍梯形汇聚与 100% 垂直平行建筑线条。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1909/N1432/before",
+      "file": "before-884f881d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "884f881d365db40bcdd411c47c1eb550ef91cdff7d40b5a648ee587a26b2d7f9",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "after",
+      "subject": "标准光学 · 晴空现代主义清水混凝土高楼：普通广角仰拍向心倾倒梯形 vs 移轴 Shift 平移垂直端庄对照",
+      "alt": "同一栋混凝土玻璃幕墙高楼与晴朗午后阳光：前态两侧立柱向天空中央严重聚拢倾倒，后态垂直立柱与窗框笔直平行画幅左右边缘。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Tilt-Shift Perspective Control (24mm Shift) (建筑垂直移轴校正): 24mm Shift 移轴镜向上平移，对比普通广角仰拍梯形汇聚与 100% 垂直平行建筑线条。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1909/N1432/after",
+      "file": "after-415a52fb.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "415a52fbb6b4ec0e3206f54f1e1b9ae7231ffc62f8cc335b6c3b74b17845eeb6",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 建筑垂直移轴校正",
+      "alt": "同一栋混凝土玻璃幕墙高楼与晴朗午后阳光：前态两侧立柱向天空中央严重聚拢倾倒，后态垂直立柱与窗框笔直平行画幅左右边缘。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Tilt-Shift Perspective Control (24mm Shift) (建筑垂直移轴校正): 24mm Shift 移轴镜向上平移，对比普通广角仰拍梯形汇聚与 100% 垂直平行建筑线条。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1909/N1432/example",
+      "file": "after-415a52fb.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "415a52fbb6b4ec0e3206f54f1e1b9ae7231ffc62f8cc335b6c3b74b17845eeb6",
+      "at": "2026-12-30T22:27:54"
+    }
+  ]
+}

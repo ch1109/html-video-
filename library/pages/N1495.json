@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1495",
+  "enName": "Direct Cinema Provocation",
+  "definition": "以轻便手持机位贴身逼近真实冲突场景，用直接提问触发即时停顿、反问与防线松动，记录未经排练的真实张力。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "轻便手持近距跟拍与高张力对峙对话，捕捉受访者微表情变化",
+  "howToMake": [
+    "机位保持平视贴身与轻微呼吸感，随时响应受访者转身。",
+    "追问后刻意保持沉默多拍三秒，捕捉卸防后的细微神情。",
+    "同期收音优先靠近人物衣领与嘴部，保留呼吸质感。"
+  ],
+  "commonPitfalls": [
+    "用强烈戏剧配乐提前煽情：削弱真实对峙的冷峻锋芒。",
+    "滥用无意义剧烈晃动镜头：引起生理不适且丢失焦点。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "手持贴身建立 → 尖锐提问对峙 → 停顿反问拉锯 → 卸防情绪落点"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「真实电影挑衅纪实」整片风格：围绕四幕节奏（手持贴身建立 → 尖锐提问对峙 → 停顿反问拉锯 → 卸防情绪落点）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Direct Cinema Provocation visual structure: 4-act pacing (手持贴身建立, 尖锐提问对峙, 停顿反问拉锯, 卸防情绪落点), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1495/video-3fca8db9.mp4",
+      "title": "真实电影挑衅纪实 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "调查纪录",
+      "storyNote": "轻便手持近距跟拍与高张力对峙对话，捕捉受访者微表情变化",
+      "highlights": "手持贴身建立 → 尖锐提问对峙 → 停顿反问拉锯 → 卸防情绪落点",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "手持贴身建立"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "尖锐提问对峙"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "停顿反问拉锯"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "卸防情绪落点"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

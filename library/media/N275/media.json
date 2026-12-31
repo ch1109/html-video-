@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "超微距手工粗织原色亚麻与靛蓝棉线经纬起伏",
+      "alt": "F05 经纬交叉编织肌理（W0855）原创示范作品：超微距手工粗织原色亚麻与靛蓝棉线经纬起伏。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "物理材质超微距摄影示范「经纬交叉编织肌理」：极端近距离斜微距贴拍一块手工梭织粗纹厚亚麻与天然靛蓝棉混纺织物表面——**粗细不匀的天然原色麻经线与深靛蓝纬线一上一下规律交错穿插，每根纱线的螺旋捻度、细微绒毛起球、凹凸起伏的织眼微阴影都极其清晰立体可触**；极低角度侧光锐利刻画表面微观地形起伏。画幅 1:1 满出血无边框。\nExtreme tactile macro studio photograph of authentic hand-loomed coarse woven textile texture, square 1:1 full-bleed. Tight oblique close-up across heavy raw unbleached oatmeal linen warp threads interlacing tightly over-and-under rich natural indigo-dyed cotton weft threads. Razor-sharp macro optics clearly reveal individual twisted yarn plies, microscopic stray natural flax fibers, tiny authentic slub irregularities, and deep woven pocket shadows sculpted by low raking crisp studio side-light. Physically believable natural matte fiber roughness, zero synthetic flat digital noise. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F05-002/W0855",
+      "taskId": "F05-002",
+      "file": "example-gemini-711ccf3e.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "711ccf3e8829d616a8a7741c27ff13475b98523388b3ec35dd34be0cfae8e2bb",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "超微距侧光刻画纱线捻度、毛羽与织眼微阴影，物理编织纹理极其逼真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "一盏竹编灯",
       "alt": "干净浅灰墙角前悬垂着一只圆形竹编吊灯，位于画面中间偏上、直径约占高度一半。浅黄至浅褐的细竹条一上一下交叉编成方格网眼，边缘可见细微毛刺与自然纤维；灯内暖光亮起，光线透过密密麻麻的竹缝向四周墙面投出大片柔和、略微发虚的放射状格子影子。",
       "tool": "image_gen:generate_image",

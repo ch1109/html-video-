@@ -1,0 +1,63 @@
+{
+  "id": "N1404",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 炼钢厂高温铁水四溅喧嚣全景 → 绝对寂静雪后松林木屋空镜（2.00s 精确零帧断崖静音）",
+      "alt": "0.0–1.99s 熔炉低频轰鸣与飞溅火花爆裂声满格攀升，2.00s 整零帧彻底截断为绝对静音（-∞ dB）同步硬切雪后无人木屋，断崖反差直击感官。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Smash Cut & Sudden Silence Transition (骤然静音与声音断层冲击切): 炼钢厂高温铁水四溅喧嚣全景 → 绝对寂静雪后松林木屋空镜（2.00s 精确零帧断崖静音）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1842/N1404/video",
+      "file": "video-9d120fb1.mp4",
+      "poster": "video-9d120fb1.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "9d120fb107cd8f9dbcbaa55d0431d6a5b8171563bcae6d99fbe0e231c935142f",
+      "at": "2026-12-30T22:03:21",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 骤然静音与声音断层冲击切",
+      "alt": "骤然静音与声音断层冲击切前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Smash Cut & Sudden Silence Transition (骤然静音与声音断层冲击切): 炼钢厂高温铁水四溅喧嚣全景 → 绝对寂静雪后松林木屋空镜（2.00s 精确零帧断崖静音）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1842/N1404/a",
+      "file": "a-01821323.mp4",
+      "poster": "a-01821323.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "018213230dff6c042f6ee0230cfab19125146644ef034cc11f8927b77a871007",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 骤然静音与声音断层冲击切",
+      "alt": "骤然静音与声音断层冲击切后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Smash Cut & Sudden Silence Transition (骤然静音与声音断层冲击切): 炼钢厂高温铁水四溅喧嚣全景 → 绝对寂静雪后松林木屋空镜（2.00s 精确零帧断崖静音）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1842/N1404/b",
+      "file": "b-9afaf317.mp4",
+      "poster": "b-9afaf317.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "9afaf31724057595dd5703488820620c31c1e256cf993950e5c4813989c6767d",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

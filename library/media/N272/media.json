@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "Knolling 垂直俯拍古典木匠黄铜工具直角矩阵",
+      "alt": "F03 直角平铺整理（W0786）原创示范作品：Knolling 垂直俯拍古典木匠黄铜工具直角矩阵。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "强迫症级别极客美学摄影示范「直角平铺整理（Knolling）」：严格 90° 绝对垂直正顶俯拍浅灰亚麻工作台面，**全套古典细木匠工具——胡桃木手刨、黄铜直尺与游标卡尺、五把尺寸递进的木柄凿子、黄铜圆规、削尖六角木铅笔与一卷亚麻量绳，全部严格按平行与垂直 90° 直角、均匀等距对齐排布**，毫无斜置或重叠；极柔和均布顶侧光投出干净整齐的细短阴影。画幅 1:1 满出血无边框。\nSatisfyingly exact 90-degree overhead Knolling flat-lay studio photograph, square 1:1 full-bleed. A curated collection of vintage heirloom woodworking tools arranged strictly at crisp parallel and perpendicular right angles with uniform negative spacing across a textured pale warm-gray linen workbench: a walnut hand plane, solid brass square and folding ruler, five graduated wooden-handle chisels aligned shortest-to-tallest, brass compass dividers, sharpened hexagonal pencils, small brass screws in a neat row, and a coiled twine spool. Zero tilted or overlapping objects. Clean crisp soft diffused side light casting subtle identical shadows. Strictly no brand logos, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F03-006/W0786",
+      "taskId": "F03-006",
+      "file": "example-gemini-a655e2df.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "a655e2df2f8cb89ba0a1eae5c177591e139ecd2f68d608c14b46733ebe23d2ef",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "严格90度垂直俯拍与直角平行等距排列，黄铜、胡桃木与亚麻质感极其治愈。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "随便堆着",
       "alt": "深绿色棉布上，两把木柄凿子、一把小铁锤、一把木折尺、一卷麻绳、一副旧皮手套、四颗铁钉和一支木扁铅笔杂乱地堆成一团，互相叠压遮挡。镜头从斜上方俯拍，工具东倒西歪、部分被压在底下，一眼很难数清具体有几样，所有工具上均无文字和刻度数字。",
       "tool": "image_gen:generate_image",

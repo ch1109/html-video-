@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "生宣枯笔披麻皴一河两岸萧疏苇岸寒林元代文人水墨山水",
+      "alt": "元代文人画（W0418）原创示范作品：生宣枯笔披麻皴一河两岸萧疏苇岸寒林元代文人水墨山水。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "倪瓒/黄公望气韵纯正「元代文人画」长卷：纯净微泛暖灰的生宣纸面上，**完全不施青绿朱红艳彩**，纯以枯湿焦淡变化极其微妙的炭黑墨笔书写——典型一河两岸三段式萧疏构图，近岸稀疏枯树瘦石以松秀散淡的披麻皴与折带皴勾勒，中间大片空旷洁净江水留白，远岸一脉淡淡低丘起伏，清冷简逸气韵超然。严禁任何伪造题跋汉字与红印章！画幅 21:9 满出血。\nAuthentic Yuan dynasty literati ink-wash landscape scroll on raw absorbent xuan paper, 21:9 ultrawide full-bleed. Strictly monochrome carbon ink with ZERO color pigments; classic sparse 'one river, two banks' composition inspired by Ni Zan — meager dry-brush trees and austere angular rocks sketched with airy dry hemp-fiber (pima) strokes along the near bank, a vast serene blank river void in the middle, and one faint pale low ridge on the distant shore. Refined dry-brush paper tooth, strictly ZERO calligraphy poems, ZERO fake seals.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-288/W0418",
+      "taskId": "F01-288",
+      "file": "example-gemini-f8d7bc54.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "f8d7bc54cc106051dbcbf88306e20d80a0640e30dd893456b11db3123458f114",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯墨一河两岸枯笔披麻皴，清冷简逸零题诗假印。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "生宣素纸上的纯水墨元代文人山水。采用疏简冷寂的一河两岸构图，前景坡岸枯树与岩石以干湿披麻、折带皴擦及松散枯墨点苔绘就，岸边茅顶简朴木站棚内长椅卧着一只猫，旅人右手提旧箱子孤立候车，铁轨沿水岸伸展；中景大片洁净水面与天空留白，对岸淡墨远山绵延，仅左上留白处点缀一枚极小无字朱红实心小方印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9b7960af196fe185d604b141bb09d81462522dd0756fabf9cda6ab320066f8fc",
-      "at": "2026-12-27T18:55:41"
+      "at": "2026-12-27T18:55:41",
+      "superseded": true,
+      "supersededBy": "F01-288",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

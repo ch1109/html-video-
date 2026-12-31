@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "宋代绢本重彩工笔海棠玉兰与白头翁花鸟",
+      "alt": "宫廷绘画（横幅 3:2）独立原创示范作品：宋代绢本重彩工笔海棠玉兰与白头翁花鸟",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-050/W0128",
+      "taskId": "F01-050",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/B05/F01-050/images/01.jpg",
+      "prompt": "宋代院体宫廷花鸟绢本工笔：彻底取代旧小车站 N565！微黄熟绢双钩填彩海棠玉兰与两只细腻白头翁，富丽典雅，零文字印章。",
+      "file": "example-gemini-7f5398d9.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "7f5398d9560374edd038bf063daa45e154173baea442811bbf0b1d28242254f2",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宋代院体宫廷花鸟绢本工笔：彻底取代旧小车站 N565！微黄熟绢双钩填彩海棠玉兰与两只细腻白头翁，富丽典雅，零文字印章。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "古绢宫廷院体工笔画。构图端庄均衡、设色典雅富丽，左侧重檐朱柱瓦顶小站建筑斗拱与格窗刻画严谨工整，石阶站台与栏杆规矩清晰；檐下左侧雕花木长椅坐着一只狸花猫，旅人右手提旧皮箱立于站台，右侧弯曲铁轨伸向云雾青绿山峰与飞瀑松林，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c8552f0ff0260906c0454ea4af6d3fbc047e7dc706376189910755a1c29de9e5",
-      "at": "2026-12-27T18:55:17"
+      "at": "2026-12-27T18:55:17",
+      "superseded": true,
+      "supersededBy": "example-gemini-7f5398d9.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

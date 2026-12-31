@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F16-P0-16 · Transient Envelope Shockwave</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0C0E12;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 1280px; height: 720px;
+    max-width: 100vw; max-height: 100vh;
+    object-fit: contain;
+    display: block;
+    background: #12151A;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280, H = 720, DUR = 5.0;
+  const TAU = Math.PI * 2;
+  const CX = 640, CY = 362;
+
+  // 4 periodic low-frequency transient impulse beats over 5.0s
+  const impulses = [
+    { t0: 0.20, gain: 1.00, decay: 3.1, freq: 58 },
+    { t0: 1.45, gain: 0.84, decay: 3.4, freq: 72 },
+    { t0: 2.70, gain: 0.96, decay: 2.9, freq: 52 },
+    { t0: 3.95, gain: 0.78, decay: 3.6, freq: 66 }
+  ];
+
+  // Periodic elapsed time since impulse t0 in [0, DUR)
+  function cyclicDt(t, t0) {
+    let dt = (t - t0) % DUR;
+    if (dt < 0) dt += DUR;
+    return dt;
+  }
+
+  // Fast-attack exponential-decay transient envelope
+  function envAt(dt, decay) {
+    const attack = 1 - Math.exp(-dt * 42);
+    return attack * Math.exp(-dt * decay);
+  }
+
+  // Precompute deterministic modal weights for 64 radial spectrum needles
+  const NEEDLES = 64;
+  const needleSpec = [];
+  for (let i = 0; i < NEEDLES; i++) {
+    const u = i / NEEDLES;
+    const ang = u * TAU - Math.PI / 2;
+    needleSpec.push({
+      ang,
+      p1: 0.45 + 0.55 * Math.pow(Math.abs(Math.cos(ang * 2 + 0.35)), 1.4),
+      p2: 0.40 + 0.60 * Math.pow(Math.abs(Math.sin(ang * 3 - 0.50)), 1.5),
+      p3: 0.50 + 0.50 * Math.pow(Math.abs(Math.cos(ang * 5 + 0.85)), 1.8),
+      decayMul: 0.85 + 0.45 * (0.5 + 0.5 * Math.sin(i * 1.6180339)),
+      delay: 0.012 * (0.5 + 0.5 * Math.cos(ang * 4))
+    });
+  }
+
+  function totalEnvelope(t) {
+    let sum = 0;
+    for (let i = 0; i < impulses.length; i++) {
+      const imp = impulses[i];
+      const dt = cyclicDt(t, imp.t0);
+      sum += imp.gain * envAt(dt, imp.decay);
+    }
+    return Math.min(1.25, sum);
+  }
+
+  function render(sec) {
+    const t = ((sec % DUR) + DUR) % DUR;
+
+    // Deep charcoal-ink blue acoustic stage (#12151A)
+    const bg = ctx.createRadialGradient(CX, CY, 40, CX, CY, 740);
+    bg.addColorStop(0, '#181D24');
+    bg.addColorStop(1, '#0E1116');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle precision acoustic measurement rings & crosshairs
+    ctx.save();
+    ctx.strokeStyle = 'rgba(236, 232, 224, 0.045)';
+    ctx.lineWidth = 1;
+    for (const r of [110, 185, 260, 335]) {
+      ctx.beginPath();
+      ctx.arc(CX, CY, r, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(CX - 380, CY + 0.5); ctx.lineTo(CX + 380, CY + 0.5);
+    ctx.moveTo(CX + 0.5, CY - 310); ctx.lineTo(CX + 0.5, CY + 310);
+    ctx.stroke();
+    ctx.restore();
+
+    // 1. Expanding concentric acoustic shockwave rings from the 4 periodic impulses
+    ctx.save();
+    for (let i = 0; i < impulses.length; i++) {
+      const imp = impulses[i];
+      const dt = cyclicDt(t, imp.t0);
+      if (dt > 1.85) continue;
+
+      const prog = dt / 1.85;
+      const radius = 56 + prog * 375;
+      const fade = Math.pow(1 - prog, 1.75) * imp.gain;
+
+      // Primary wavefront ring
+      ctx.beginPath();
+      ctx.arc(CX, CY, radius, 0, TAU);
+      ctx.strokeStyle = `rgba(240, 235, 225, ${(fade * 0.62).toFixed(3)})`;
+      ctx.lineWidth = 1.8 * (1 - prog * 0.65);
+      ctx.stroke();
+
+      // Secondary trailing harmonic echo ring
+      if (dt > 0.07) {
+        const rEcho = Math.max(48, radius - 26 - prog * 18);
+        ctx.beginPath();
+        ctx.arc(CX, CY, rEcho, 0, TAU);
+        ctx.strokeStyle = `rgba(240, 235, 225, ${(fade * 0.22).toFixed(3)})`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+
+      // Inner rarefaction pulse ring right at transient impact
+      if (dt < 0.35) {
+        const pInner = dt / 0.35;
+        ctx.beginPath();
+        ctx.arc(CX, CY, 36 + pInner * 64, 0, TAU);
+        ctx.strokeStyle = `rgba(210, 75, 54, ${((1 - pInner) * 0.52 * imp.gain).toFixed(3)})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    // 2. 64 ultra-fine radial spectrum needles with exponential-decay elastic lift
+    const baseR = 110;
+    const lengths = new Float32Array(NEEDLES);
+    let peakIdx = 0;
+    let peakLen = -1;
+
+    for (let i = 0; i < NEEDLES; i++) {
+      const sp = needleSpec[i];
+      let amp = 0;
+      for (let k = 0; k < impulses.length; k++) {
+        const imp = impulses[k];
+        const dt = cyclicDt(t - sp.delay, imp.t0);
+        const e = envAt(dt, imp.decay * sp.decayMul) * imp.gain;
+        const mode = (k % 2 === 0 ? sp.p1 : sp.p2) * 0.68 + sp.p3 * 0.32;
+        amp += e * mode;
+      }
+      // Subtle floor breathing + elastic needle excursion
+      const len = 14 + Math.min(1.35, amp) * 128 + 3 * Math.sin(t * TAU + i * 0.4);
+      lengths[i] = len;
+      if (len > peakLen) {
+        peakLen = len;
+        peakIdx = i;
+      }
+    }
+
+    ctx.save();
+    // Inner calibration ring
+    const curEnv = totalEnvelope(t);
+    ctx.beginPath();
+    ctx.arc(CX, CY, baseR - 6, 0, TAU);
+    ctx.strokeStyle = `rgba(240, 235, 225, ${(0.22 + curEnv * 0.25).toFixed(3)})`;
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
+
+    // Subtle acoustic core disc
+    ctx.beginPath();
+    ctx.arc(CX, CY, 16 + curEnv * 11, 0, TAU);
+    ctx.strokeStyle = `rgba(240, 235, 225, ${(0.35 + curEnv * 0.45).toFixed(3)})`;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(CX, CY, 3.2, 0, TAU);
+    ctx.fillStyle = '#F0EBE1';
+    ctx.fill();
+
+    // Draw 64 radial needles
+    for (let i = 0; i < NEEDLES; i++) {
+      const sp = needleSpec[i];
+      const len = lengths[i];
+      const c = Math.cos(sp.ang), s = Math.sin(sp.ang);
+      const x0 = CX + c * baseR;
+      const y0 = CY + s * baseR;
+      const x1 = CX + c * (baseR + len);
+      const y1 = CY + s * (baseR + len);
+
+      const isPeak = (i === peakIdx);
+      const alpha = isPeak ? 0.96 : (0.28 + Math.min(1, len / 145) * 0.62);
+      ctx.strokeStyle = `rgba(242, 237, 228, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = isPeak ? 1.7 : (i % 4 === 0 ? 1.2 : 0.85);
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+
+      // Delicate ivory cap dot on major needles
+      if (i % 4 === 0 && !isPeak) {
+        ctx.beginPath();
+        ctx.arc(x1, y1, 1.4, 0, TAU);
+        ctx.fillStyle = 'rgba(242, 237, 228, 0.72)';
+        ctx.fill();
+      }
+    }
+
+    // Single restrained vermilion peak marker dot (#D24B36) on the instantaneous peak needle
+    const pSp = needleSpec[peakIdx];
+    const px = CX + Math.cos(pSp.ang) * (baseR + peakLen + 6);
+    const py = CY + Math.sin(pSp.ang) * (baseR + peakLen + 6);
+    ctx.beginPath();
+    ctx.arc(px, py, 7.5, 0, TAU);
+    ctx.fillStyle = 'rgba(210, 75, 54, 0.28)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px, py, 3.3, 0, TAU);
+    ctx.fillStyle = '#D24B36';
+    ctx.fill();
+    ctx.restore();
+
+    // 3. Minimal bottom-left transient envelope timeline trace (no card border)
+    ctx.save();
+    const gx = 56, gy = H - 72, gw = 220, gh = 34;
+    ctx.strokeStyle = 'rgba(240, 235, 225, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy + gh);
+    ctx.lineTo(gx + gw, gy + gh);
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let s = 0; s <= 110; s++) {
+      const ts = (s / 110) * DUR;
+      const ev = totalEnvelope(ts);
+      const x = gx + (s / 110) * gw;
+      const y = gy + gh - Math.min(1, ev) * gh;
+      if (s === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(240, 235, 225, 0.52)';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // Playhead marker on envelope trace
+    const phX = gx + (t / DUR) * gw;
+    const phY = gy + gh - Math.min(1, curEnv) * gh;
+    ctx.strokeStyle = 'rgba(210, 75, 54, 0.55)';
+    ctx.beginPath();
+    ctx.moveTo(phX, gy - 2);
+    ctx.lineTo(phX, gy + gh);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(phX, phY, 2.6, 0, TAU);
+    ctx.fillStyle = '#D24B36';
+    ctx.fill();
+    ctx.restore();
+
+    // 4. Minimal architectural monograph headers
+    ctx.save();
+    ctx.fillStyle = '#F0EBE1';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+    ctx.fillText('瞬态包络冲击波响应', 56, 66);
+    ctx.fillStyle = 'rgba(240, 235, 225, 0.52)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('TRANSIENT ENVELOPE SHOCKWAVE  ·  64-BAND RADIAL DECAY', 56, 86);
+
+    const dbVal = (-28 + Math.min(1, curEnv) * 26.5).toFixed(1);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(240, 235, 225, 0.55)';
+    ctx.fillText(`PEAK ${dbVal} dB   ·   BAND #${String(peakIdx + 1).padStart(2, '0')}   ·   t = ${t.toFixed(2)}s`, W - 56, H - 44);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+  window.__ready = true;
+
+  if (!location.search.includes('export=1')) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DUR;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

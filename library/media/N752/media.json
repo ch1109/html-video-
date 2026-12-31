@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "极浅景深实物沙盘微距拍摄植绒草粉颗粒手工木桥山间铁路与略厚边角微缩模型",
+      "alt": "微缩模型（W0566）原创示范作品：极浅景深实物沙盘微距拍摄植绒草粉颗粒手工木桥山间铁路与略厚边角微缩模型。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "铁路模型玩家大师级实物微距「微缩模型（Miniature Model）」实拍（区别于纯 3D 渲染）：微距镜头极浅景深拍摄一张手工木板底座上的山间森林微缩建筑沙盘——小巧可爱的手工上漆木质小屋、略显**手工微粗边缘厚度的透明亚克力水面、清晰可见细腻植绒草粉颗粒（Flocking Grass Powder）与海绵碎絮微缩树木**，真实可信的手工沙盘微距魅力令人爱不释手。画幅 3:2 满出血，零文字。\nAuthentic macro photograph of a genuinely handcrafted physical tabletop architectural Miniature Model diorama, 3:2 horizontal full-bleed. Captured with razor-shallow real macro lens depth of field over a wooden display base: miniature hand-painted plaster chalet, tiny cobblestone wall, glossy resin brook, unmistakably speckled green static-grass flocking powder, tiny foam-clump handmade pine trees, and subtly thick hand-cut plastic window frames revealing authentic physical crafting imperfections and warm studio lamp light, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-373/W0566",
+      "taskId": "F01-373",
+      "file": "example-gemini-7c3de54f.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "7c3de54fa33e250ffbdbd39b909a6206294de16364c588098cf1313ef7113aa9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "手工沙盘微缩木屋石墙、亚克力透明溪水与植绒针叶树微距极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "微距实拍手工制作的桌面微缩铁道沙盘模型，呈现极浅景深：前景铁轨碎石道砟和远端石膏涂装山体快速柔焦虚化，焦点落在中景半木结构小车站站台上。绿色植绒静电草粉铺满地面，旁边立着海绵絮状微缩树木；微缩木长椅上趴卧着一只迷你手工上色小猫，一名穿浅卡其棕风衣的小人偶正对微偏右站立、右手提着棕色小行李箱。模型屋檐、砖瓦与人偶边角在微距下可见手工上色微痕与略显圆钝厚重的尺幅感，无文字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1b4f970b8a8bb0f692632b53224816b7434f860a1246da3305a897d5d7dab276",
-      "at": "2026-12-27T18:56:22"
+      "at": "2026-12-27T18:56:22",
+      "superseded": true,
+      "supersededBy": "F01-373",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

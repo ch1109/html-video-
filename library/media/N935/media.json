@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "兼工带写兰草淡墨逸笔与工致细微草虫螳螂",
+      "alt": "小写意（W0120）原创示范作品：兼工带写兰草淡墨逸笔与工致细微草虫螳螂。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "妙趣横生的「小写意（Xiao Xieyi / Semi-Fine Brush）」齐白石式清供立轴：**极致的工写反差对比**——几丛灵动挺拔、潇洒飘逸的水墨幽兰与花瓣以豪放写意湿笔轻扫而出；而停立于兰叶尖端的一只小小翠绿螳螂，则以极其严谨细腻的工笔铁线纤毫毕现地刻画透明翅脉、复眼与节肢关节。大片洁净宣纸留白，零题字印章。画幅 2:3 满出血无边框。\nMasterful Chinese Xiao Xieyi (combining delicate fine-brush insects with freehand botanical ink) painting on soft warm raw Xuan paper, vertical 2:3 full-bleed. Expressive sweeping arching blades of minimalist monochrome ink orchids painted with breezy spontaneous calligraphic energy provide a stage for one extraordinarily detailed, razor-crisp praying mantis rendered meticulously with fine delicate wing veins, tiny translucent legs, and alert eyes in muted jade green. Generous clean blank paper, zero text, ZERO red seals, no scroll border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-130/W0120",
+      "taskId": "F01-130",
+      "file": "example-gemini-a456eb56.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "a456eb568d5631cd352d20424a173c57e50a3f33a386c97e1a0fcd074a8a8f8b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "写意逸笔幽兰与工致纤毫螳螂对比惊艳，零文字印章。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版 16:9 满出血中国传统小写意水墨淡彩画，生宣米黄底色上绘制山脚复古木质灰瓦小车站。左侧木棚结构清晰、瓦片与立柱以小笔精微勾勒点染，木长椅上蜷卧一只三花小猫；月台中央偏右站着一名穿卡其外套背双肩包、右手提旧棕色手提箱向右望向远方的旅人；右侧铁轨沿石砌站台边缘向远方雾气中蜿蜒；背景松树、竹丛与远处淡墨青灰山峦以卧毫晕染铺陈，云雾留白透气，四角及全图无文字、印章或水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "be449bc3a0009cf171d5a02e08057c06f1b5cfc604af9dfa9d39519d03dc6277",
-      "at": "2026-12-27T21:59:56"
+      "at": "2026-12-27T21:59:56",
+      "superseded": true,
+      "supersededBy": "F01-130",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

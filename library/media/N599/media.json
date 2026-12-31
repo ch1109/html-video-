@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "上海美影厂渔童级光学台实拍中国剪纸动画祥云浪花帧",
+      "alt": "中国剪纸动画（W0239）原创示范作品：上海美影厂渔童级光学台实拍中国剪纸动画祥云浪花帧。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1959年上海美术电影制片厂《渔童》/《金色的海螺》级真实光学翻拍台实拍「中国剪纸动画（Chinese Papercut Animation）」定格帧：**手工镂空雕刻并染以朱砂红、孔雀蓝、藤黄与墨绿的传统戏曲风剪纸人物——一位扎双髻笑容灵动的小渔童跃然立于层叠卷曲的镂空祥云与海浪剪纸之上**；微距顶光下真实清晰可见剪纸关节叠压边缘在米白底纸上投出的微弱真实投影与手工毛边，**彻底杜绝廉价现代矢量 Flash 光滑感**。画幅 16:9 满出血。\nAuthentic 1959 Shanghai Animation Film Studio style Chinese Papercut Animation stop-motion optical-stand frame, horizontal 16:9 full-bleed. Hand-carved intricately pierced colored-paper articulated puppet of a joyful traditional Chinese fisher-child with twin hair tufts riding playfully atop curling sculpted teal-and-ivory cloud waves accented with vermilion folk motifs. Subtle warm multi-plane overhead studio lighting reveals genuine physical paper thickness, delicate tiny cast contact shadows separating the carved paper layers above a softly textured cream backdrop, and subtle analog film grain. Strictly NO sleek digital vector gradients, NO text, NO red seals, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-177/W0239",
+      "taskId": "F01-177",
+      "file": "example-gemini-beb405a9.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "beb405a97749e8af692ae27e9b0b7cf3318001e7a7f5409bf98bbb9ba4175237",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "光学翻拍台实拍剪纸微影与手工毛边，国风经典味道十足。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版传统中国不透明彩纸剪纸动画静帧，全无灯幕背光：画面由多层不透明染色硬卡纸拼贴于浅米纸底上，边缘仅留一线极薄贴边暗影；中央站着侧面扁平纸偶旅人，头戴中式红蓝绣花帽、身穿带金色云纹卷草镂空的绛红对襟盘扣短褂与深蓝裤，肘部与膝盖可见清晰圆钝可动关节叠片，左手提棕色旧皮箱；左侧飞檐青瓦木棚长椅上卧着一只饰以金纹剪纸花纹的黑猫；右侧叠层青绿赭黄剪纸远山与云纹衬托前景铁轨。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "03204d25e0afd5b3a1d1bdb81672f1cea22b0c5a2f743b79a74a9642058840a2",
-      "at": "2026-12-27T18:55:28"
+      "at": "2026-12-27T18:55:28",
+      "superseded": true,
+      "supersededBy": "F01-177",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

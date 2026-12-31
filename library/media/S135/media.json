@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "阳光玻璃温室墨绿螺旋铁梯与橘猫竖幅硬边赛璐璐渲染",
+      "alt": "赛璐璐渲染（W0405）原创示范作品：阳光玻璃温室墨绿螺旋铁梯与橘猫竖幅硬边赛璐璐渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具空间纵深感的竖幅三维「赛璐璐渲染（Cel Shading）」示范（独立替换 `S135` 旧小车站，与 `N312` 横幅公路完全不同）：阳光斜射的维多利亚玻璃温室内部，一座优雅墨绿铸铁螺旋楼梯盘旋而上，各级阶梯边错落摆满陶盆琴叶榕，一只橘色短毛猫端坐在最亮一级铁阶上。严格遵循硬边三档阶梯光照切块与均匀清晰外描线，明快干净。画幅 3:4 满出血，零文字。\nCrisp vertical Cel-Shaded 3D architectural render (distinct from coastal road), 3:4 vertical full-bleed. Inside a sunlit Victorian glass conservatory, a dark-emerald cast-iron spiral staircase winds upward surrounded by potted fiddle-leaf figs and ferns, with one small ginger cat perched calmly on a bright step. Lighting snaps strictly into crisp hard-edged flat two-to-three-step toon color bands with zero blurry airbrushed gradients and clean uniform dark contour outlines, crisp charming anime-3D aesthetic, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-274/W0405",
+      "taskId": "F01-274",
+      "file": "example-gemini-f9a1405a.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "f9a1405a47c3fe3105d700eb555f9bf6a4b1b75ba893a6f231bbd1cccc262b8d",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "竖幅温室结构与硬边三档阴影切块明快干净（保留原有有效副图）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "明朗的卡通渲染田园风貌，天蓝白云与青翠山坡层次分明，所有树木、建筑、人物和铁轨都勾勒清晰深色轮廓线，并以分段色块区分明暗而非写实渐变。红瓦木质小车站前，一人背着包提着旧箱子站在站台等车，木长椅上蜷卧着一只猫，路边点缀野花。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "98bbe04febe37c941fb4aec6769bde67dbba1da2d5e98bc88287bd0fba06152d",
-      "at": "2026-12-24T22:54:51"
+      "at": "2026-12-24T22:54:51",
+      "superseded": true,
+      "supersededBy": "F01-274",
+      "supersededAt": "2026-12-29T13:13:07"
     },
     {
       "role": "example",

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "古树与大提琴手墨黑精致剪影透暖黄宣纸屏风逆光",
+      "alt": "剪影艺术（W0292）原创示范作品：古树与大提琴手墨黑精致剪影透暖黄宣纸屏风逆光。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "德国动画先驱洛特·莱尼格（Lotte Reiniger）级古典皮影剧场美学「剪影艺术（Silhouette Cutout Art）」：背后是一整面**温暖微黄、清晰可见天然纤维与柔和中心暖灯背光的半透明手工宣纸灯箱屏风**；前景贴屏立着极其精密优雅、**100% 绝对纯黑锐利的手工镂空剪纸轮廓**——一棵枝叶苍劲挂着数盏纤细灯笼的古树与树下专注拉大提琴的优雅剪影，充满永恒东方与欧洲剧场双重诗意。画幅 16:9 满出血。\nEnchanting classic theatrical Silhouette Cutout artwork (Lotte Reiniger vintage silhouette-film magic), horizontal 16:9 full-bleed. Backlit warmly from behind through a softly glowing handmade warm-amber fibrous rice-paper screen sits an extraordinarily crisp, razor-sharp 100% solid jet-black cut-paper silhouette scene: a graceful gnarled ancient tree draped with delicate lacy foliage and hanging paper lanterns sheltering a poised cellist seated calmly playing a cello beneath its branches. Delicate translucent glowing warm edges radiating naturally through the paper fibers. Strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-210/W0292",
+      "taskId": "F01-210",
+      "file": "example-gemini-59136c23.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "59136c238080607d1372c2de33f3271b83f87616f074ffe9f16ecd2ec33ff408",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯黑镂空古树枝叶与大提琴手轮廓犀利，暖透宣纸纹理自然零数字感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高反差纯黑剪影艺术画面。通透浅米金色晴空衬托出边缘锋利、内部全无五官与细节的纯黑实心剪影：右侧为挂着铁艺吊灯的木站棚剪影，中央长椅背上端坐着一只严格侧影翘尾黑猫，左侧穿大衣戴礼帽的旅人以清晰侧脸轮廓站立并左手提着旧箱子，远方起伏山峦、树梢、电线杆与底部铁轨皆化作凝练剪影。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "16df0b7735adf9fb4c4ea7ae78796794c979c34a85b0049b3411d3c15b188182",
-      "at": "2026-12-27T18:55:40"
+      "at": "2026-12-27T18:55:40",
+      "superseded": true,
+      "supersededBy": "F01-210",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

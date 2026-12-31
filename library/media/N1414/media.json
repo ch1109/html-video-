@@ -1,0 +1,39 @@
+{
+  "id": "N1414",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/通道 · 超广角欧洲古典石砌拱廊：白色桶形标定畸变网格态 vs 精准回叠弧度与光学微色差终稿对照",
+      "alt": "严格锁死石拱廊与广角机位：前态叠加克制白色桶形光学标定畸变网格，后态撤除网格，青铜雕塑底座严密契合弯曲地砖接缝与实拍色差。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for Lens Undistort & Redistort Pipeline (镜头畸变去矫正与回叠管线), identical framing comparing raw/channel/rig stage vs final seamless composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1860/N1414/before",
+      "file": "before-7f562420.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 97,
+      "sha": "7f562420050f175a3c74c87a0df22fd8de503898ebad272e8ebd4fef3a48ee39",
+      "at": "2026-12-30T22:08:00"
+    },
+    {
+      "role": "after",
+      "subject": "终稿/合成 · 超广角欧洲古典石砌拱廊：白色桶形标定畸变网格态 vs 精准回叠弧度与光学微色差终稿对照",
+      "alt": "严格锁死石拱廊与广角机位：前态叠加克制白色桶形光学标定畸变网格，后态撤除网格，青铜雕塑底座严密契合弯曲地砖接缝与实拍色差。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned VFX breakdown before/after pair for Lens Undistort & Redistort Pipeline (镜头畸变去矫正与回叠管线), identical framing comparing raw/channel/rig stage vs final seamless composite.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P0/W1860/N1414/after",
+      "file": "after-f97292df.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 97,
+      "sha": "f97292dfad63bdfaa4c1baf457fdf4c01632743fde9ee584dc7f26b097a44842",
+      "at": "2026-12-30T22:08:00"
+    }
+  ]
+}

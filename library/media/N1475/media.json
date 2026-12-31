@@ -1,0 +1,61 @@
+{
+  "id": "N1475",
+  "items": [
+    {
+      "role": "video",
+      "subject": "尾屏推荐位与互动落版",
+      "alt": "尾镜画面缩小归位左上 10% 安全框，右侧对齐双 16:9 推荐槽位与左下圆形订阅关注徽章",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for End Screen Layout & Slots (尾屏推荐位与互动落版) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2020/N1475/video",
+      "file": "video-45d98300.mp4",
+      "poster": "video-45d98300.jpg",
+      "code": "video-45d98300.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "45d98300a89af47eccec3ffadd8e7038674daa3738fe465bb82396fa99eea338",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 尾屏推荐位与互动落版",
+      "alt": "尾镜画面缩小归位左上 10% 安全框，右侧对齐双 16:9 推荐槽位与左下圆形订阅关注徽章",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for End Screen Layout & Slots (尾屏推荐位与互动落版) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2020/N1475/kf1",
+      "file": "kf1-45d98300.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "c3f53b993c91737a5b5d88e0ee3351e3f1c025dd95effe7ddcee80768430e8fb",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 尾屏推荐位与互动落版",
+      "alt": "尾镜画面缩小归位左上 10% 安全框，右侧对齐双 16:9 推荐槽位与左下圆形订阅关注徽章",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for End Screen Layout & Slots (尾屏推荐位与互动落版) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2020/N1475/kf2",
+      "file": "kf2-45d98300.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "ff5e15e64cd638a0a66575930fa7bc0cd95d2e217f722c0dbed8d9dc103ed89f",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "北极冰蓝雪峰山脊亮度阈值垂直条码流苏拉丝像素排序",
+      "alt": "像素排序（W0538）原创示范作品：北极冰蓝雪峰山脊亮度阈值垂直条码流苏拉丝像素排序。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯粹精致的「像素排序（Pixel Sorting）」生成艺术：主体上半部是一座清冷克制的冰蓝北极雪山尖峰与冷灰晴空，从山脊与雪面特定亮度阈值起，像素被算法严格沿垂直方向顺次拉直重排，垂落成如丝绸条码般笔直平行的冷白、冰蓝、群青与深炭灰长丝拉丝瀑布带，清晰主体与理性算法拉丝形成极高级的当代海报张力。画幅 2:3 满出血，零文字。\nGallery-grade Pixel Sorting generative artwork, 2:3 vertical full-bleed. The upper portion shows a crisp minimalist photograph of a jagged glacial mountain peak against a pale slate sky; cleanly triggered along luminance thresholds on the ridges, vertical columns of pixels stretch strictly downward into silky barcode-like parallel straight streaks ranging from crisp frost-white and ice-cyan through deep ultramarine to dark basalt charcoal. Razor-sharp horizontal-vertical algorithmic precision, strictly NO wavy smudges, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-258/W0538",
+      "taskId": "F01-258",
+      "file": "example-gemini-257858a5.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "257858a58948676ff3744a5edb53dd136ebad8eb596f617cebbf8384740b79aa",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "从雪峰阈值笔直下垂的平行条码丝束理性锐利，海报级张力。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "山脚木石小车站实景摄影上的真实像素排序实验视觉：天空、雪山斜坡、左侧木墙与右下坡道按亮度与色相阈值切出清晰锯齿状起止边，并沿垂直与水平方向拉直重排为条码般平滑渐变的平行色丝带；未命中阈值的木质车站檐廊、中央提旧皮箱的旅人、左侧长椅上的狸花猫、木板站台、碎石铁轨与部分雪峰均保持高度锐利的实拍细节。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5a9b9a885a21d12277a3d3580dcdaac8a9e147dc381222493728fd6f869c5dd8",
-      "at": "2026-12-27T01:51:46"
+      "at": "2026-12-27T01:51:46",
+      "superseded": true,
+      "supersededBy": "F01-258",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

@@ -3,6 +3,59 @@
   "items": [
     {
       "role": "example",
+      "subject": "OutRun 16-bit 像素风海岸落日红白路肩弯道漂移红色复古敞篷跑车",
+      "alt": "复古街机竞速（W0321）原创示范作品：OutRun 16-bit 像素风海岸落日红白路肩弯道漂移红色复古敞篷跑车。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "100% 贴合 `S168 复古街机竞速` 标题与 `W0321 16-bit 像素艺术` 定义（**彻底重绘替换此前题材错位为丛林神庙瀑布的版本！**）：纯正 1986–1992 黄金时代街机《OutRun》级 16-bit 硬边像素艺术。低机位经典伪三维透视柏油公路近宽远窄向右远方优雅偏移，两侧铺设极其醒目的**交替红白相间路肩石**与翠绿棕榈树剪影，碧蓝大海与粉橙/洋红/金黄阶梯色相偏移（Hue Shifting）落日海天辉映，前景一辆鲜艳复古红色低趴敞篷跑车（无牌无字）正高速向左微微侧滑漂移入弯、后轮带起清晰像素小烟尘。**严禁任何分数/速度表 HUD 数字文字，像素网格刀切般锐利无糊边！**画幅 16:9 满出血。\nAuthentic 16-bit golden-era retro arcade racing game pixel art inspired by OutRun, 16:9 horizontal full-bleed (strictly NO jungle temples!). Classic low-angle pseudo-3D scaling asphalt highway sweeping wide from bottom and curving sharply right toward the horizon, lined with crisp alternating red-and-white rumble strips, chunky pixel palm trees, turquoise ocean shoreline, and rich hue-shifted stepped sunset sky bands glowing from deep violet through magenta to warm apricot-gold. Foreground: one sleek glossy red retro convertible sports car (blank plate, zero logos) drifting dynamically around the bend kicking up small crisp white pixel dust puffs. Razor-sharp unblurred hard pixel clusters, strictly ZERO HUD speedometers, ZERO scores, ZERO text or numbers.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-285/W0321",
+      "taskId": "F01-285",
+      "file": "example-gemini-a0741252.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "a0741252cd70ef422a37fbfd4a0f95ffc0c76dd5a8bb9752eeb985e6476276b9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "精准修复第八轮语义微瑕：纯正 16-bit 伪三维海岸落日弯道漂移跑车，像素锐利零 HUD 零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
+      "subject": "丛林盘根古神庙遗迹与双层瀑布丁达尔光 16-bit 像素画",
+      "alt": "16-bit 像素艺术（W0321）原创示范作品：丛林盘根古神庙遗迹与双层瀑布丁达尔光 16-bit 像素画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1990年代超任 SNES / 《时空之轮》黄金时代巅峰 **16-bit 像素艺术（Classic 16-Bit Pixel Art）**：色彩丰富和谐、细腻手工逐像素抖动过渡的经典 16-bit 像素宽幅场景——阳光穿透繁茂绿荫洒在被层层青苔与藤蔓覆盖的古代石砌遗迹神殿上，一道晶莹清澈的像素瀑布飞泻入下方碧绿水潭激起细腻白沫；**像素网格清晰干净无糊边**，彻底清零小车站与文字 UI。画幅 16:9 满出血。\nMasterpiece 1990s SNES-era 16-bit pixel art environment (Chrono Trigger / Secret of Mana classic painterly pixel craft), horizontal 16:9 full-bleed. Sun-dappled ancient mossy stone ruin temple perched amidst lush emerald canopy trees as a glistening animated-looking waterfall cascades down into a serene turquoise lagoon ringed by tiny flowers. Rich harmonious limited 16-bit color palette with deliberate hand-placed pixel dithering, unmistakably sharp pixel edges — strictly NO smeared AI soft blur, NO train or station, NO HUD text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-225/W0321",
+      "taskId": "F01-225",
+      "file": "example-gemini-25375e04.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "25375e04c265959110e5635fe329b72d0b07aec7630ea640e939affdae2ed1b9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯正 SFC 黄金时代像素簇质感，石雕光影与瀑布水花层次极其饱满清晰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25",
+      "superseded": true,
+      "supersededBy": "F01-285",
+      "supersededAt": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "复古街机赛车风硬边像素画面：深紫、洋红到粉橙的阶梯色天空下，一条近宽远窄的伪三维灰黑公路配红白相间路肩向远处弯去，公路左侧山脚下建着木棚小车站，长椅上坐着一只猫，提旧箱子的人立在空白站牌旁。",
       "tool": "Gemini 生图",
@@ -15,7 +68,10 @@
       "width": 1344,
       "height": 756,
       "sha": "16731f03c4b7048436dd6ce58933d5b79094849e6cc29ebab3bd44e66653729a",
-      "at": "2026-12-25T00:06:06"
+      "at": "2026-12-25T00:06:06",
+      "superseded": true,
+      "supersededBy": "F01-225",
+      "supersededAt": "2026-12-29T12:03:25"
     },
     {
       "role": "example",

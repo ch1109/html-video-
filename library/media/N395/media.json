@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "伦勃朗式暗室斜射聚光下的乐器与天鹅绒静物",
+      "alt": "巴洛克艺术（横幅 3:2）独立原创示范作品：伦勃朗式暗室斜射聚光下的乐器与天鹅绒静物",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-038/W0010",
+      "taskId": "F01-038",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-038/images/01.jpg",
+      "prompt": "巴洛克强烈明暗对照法静物：深暗背景中金色斜光切亮旧木鲁特琴、深红天鹅绒、开启铜怀表与带水珠紫葡萄，厚涂罩染层次丰沛。",
+      "file": "example-gemini-58f06b24.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "58f06b24e4664259796f0ac25ded25d817cc5ccccdf4357ce4c7fdd61b658f7f",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "巴洛克强烈明暗对照法静物：深暗背景中金色斜光切亮旧木鲁特琴、深红天鹅绒、开启铜怀表与带水珠紫葡萄，厚涂罩染层次丰沛。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "十七世纪巴洛克风格厚重油画：大片浓黑风暴云层与幽暗石砌拱廊压暗画面，一束强烈的暖金色戏剧侧聚光自左上方沿斜向对角线劈开黑暗，精准照亮正向右侧石站台大步疾走的旅人侧脸、随风剧烈翻飞的深红配金里披风斗篷、右手紧握的旧皮箱，以及右侧木长椅上面向左侧警惕凝视的狸花猫与潮湿石板。左侧铁轨通向暗沉远山，厚实暗褐油画底调配深红与琥珀金笔触层次浓郁，无文字水印。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3a2c0f2778cbf2c67fcd90fb43763b273bd9faa2ce0ce3fc070a65f5c52263c5",
-      "at": "2026-12-27T15:01:45"
+      "at": "2026-12-27T15:01:45",
+      "superseded": true,
+      "supersededBy": "example-gemini-58f06b24.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

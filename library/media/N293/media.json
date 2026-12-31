@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "瑞士包豪斯级硬边几何矢量三色专色望远镜与星象构成",
+      "alt": "矢量插画（W0152）原创示范作品：瑞士包豪斯级硬边几何矢量三色专色望远镜与星象构成。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高审美现代编辑平面「矢量插画（Clean Vector Illustration）」：绝对利落精确的贝塞尔几何曲线与克制三色专色组合（深藏青、暖赤陶橙、象牙米白），刻画一座优雅抽象化的天文台黄铜望远镜、同心轨道圆环与新月星象构成；**微弱哑光特种纸纹理消解廉价纯屏矢量冰冷感**，严禁塑料渐变与 3D 假高光，零文字。画幅 1:1 满出血。\nElevated Swiss modernist geometric vector illustration rendered like a crisp matte three-color spot-ink art print on subtle warm off-white uncoated stock, square 1:1 full-bleed. Clean razor-sharp bezier arcs and balanced flat planes constructing a stylized observatory telescope aiming past crisp orbital rings and a minimalist crescent moon. Disciplined restrained palette of deep midnight navy, muted terracotta vermilion, warm brass ochre, and cream. Zero cheap glossy gradients, zero drop shadows, strictly flat graphic poise, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-154/W0152",
+      "taskId": "F01-154",
+      "file": "example-gemini-7b97f2ad.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "7b97f2ad04eb33fabacb6180b6d00458305fa9da3ef7bd0adce3d7df07462032",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "锐利贝塞尔曲线叠加哑光专色纸纹，无塑料渐变。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯粹利落的现代数字矢量图形，远山几何切面、弧形铁轨、木结构候车棚、背影提箱旅人与长椅上的猫均由精准顺滑的贝塞尔曲线与干脆平涂色块构成，边缘刀切般锐利，毫无纸纹噪点或手绘墨迹毛边。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b73182c3a506ff73023b078b90022b0b8bb3a4d52da21a5f2d4d4b6c2fe7d6c5",
-      "at": "2026-12-27T01:51:36"
+      "at": "2026-12-27T01:51:36",
+      "superseded": true,
+      "supersededBy": "F01-154",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

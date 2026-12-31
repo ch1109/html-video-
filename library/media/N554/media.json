@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "热融蜂蜡矿物颜料刮刻半透海洋蓝绿蜡彩肌理",
+      "alt": "蜡彩画（W0106）原创示范作品：热融蜂蜡矿物颜料刮刻半透海洋蓝绿蜡彩肌理。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "古老温润的「蜡彩画（Encaustic Hot-Wax Painting）」艺术作品：多层熔融天然蜂蜡混合松香与青金蓝、翡翠绿、琥珀金矿物颜料热浇叠加在厚木板上，并用金属环刮刻出有机流动波纹与浅层刮痕；**清晰呈现蜂蜡独有的温润半透明深度（蜡层下隐约透出底层金箔与蓝纹）、细腻热熔流痕、气泡小孔与柔和温腻蜡质光泽**。画幅 1:1 满出血无边框。\nAuthentic contemporary Encaustic (molten beeswax and mineral pigment) abstract painting on rigid birch panel, square 1:1 full-bleed. Evocative organic coastal horizons built from dozens of fused semi-translucent layers of luminous teal, deep Prussian blue, raw ochre, and amber gold wax carved and scraped with metal loops to reveal glowing buried strata beneath. Unmistakable wax materiality: dreamy translucent depth, gentle creamy sheen, subtle frozen drip ridges, tiny heat-fused pinhole bubbles, and crisp scraped sgraffito lines. Strictly no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-116/W0106",
+      "taskId": "F01-116",
+      "file": "example-gemini-86dad946.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "86dad946b74faafd916367dfd143597d4fff9cef29eafa1a402668026155f8c0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "温润半透蜂蜡层叠、热熔气泡孔与刮刻线条，物理材质无可挑剔。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "木板蜂蜡蜡彩画。画面充满热熔蜂蜡特有的半透明蜂蜜蜡质光晕，天空与木质站台可见明显的熔蜡流动堆叠脊线、细小气泡与刮刻凹痕，色彩交界柔和融化；右侧木构候车亭檐下挂着马灯，木长椅上蜷卧着一只橘白猫，旅人立于拉杆箱旁望向左侧弯曲铁轨与薄雾松林，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b210fc4c221ee83c943fa3df7f642f23046427ec3f4c2e4ac4f0f8da06d74b1a",
-      "at": "2026-12-27T18:55:14"
+      "at": "2026-12-27T18:55:14",
+      "superseded": true,
+      "supersededBy": "F01-116",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

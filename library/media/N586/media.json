@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "男鹿和雄吉卜力级纯手绘广告彩盛夏苔藓神社石阶与积雨云",
+      "alt": "手绘动画背景（W0220）原创示范作品：男鹿和雄吉卜力级纯手绘广告彩盛夏苔藓神社石阶与积雨云。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "日本动画美术监督大师（男鹿和雄/山本二三）级纯手绘「动画背景画（Hand-Painted Poster-Color Anime Background）」21:9 无人空镜：**使用不透明水粉/广告彩（Poster Color）纯手工刷出极具空气厚度与生命力的盛夏日本乡间风景**——浓翠层叠的百年杉树浓荫覆盖蜿蜒生苔的旧石阶，远处古朴朱红鸟居静立坡顶，背后晴空耸立耀眼如棉堡般厚实饱满的纯白巨型积雨云。**绝无数码光污染与照片拼接假感**。画幅 21:9 满出血。\nMasterpiece theatrical Japanese animated film background painting (Kazuo Oga / Studio Ghibli poster-color gouache craft), panoramic 21:9 full-bleed, strictly uninhabited landscape. Lush midsummer rural mountain path winding up mossy stone shrine steps beneath dense dappled canopies of ancient cedar trees toward a quiet weathered vermilion wooden torii gate framing a towering radiant white cumulus thunderhead cloud rising over a brilliant cerulean sky. Thick rich tactile opaque poster-color brushwork clearly modeling individual sunlit leaf clusters, damp stone moss, and humid summer air. Strictly NO digital lens flares, NO text, NO characters, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-162/W0220",
+      "taskId": "F01-162",
+      "file": "example-gemini-a156501c.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "a156501cdb319da3350b0f58f2b2140c0993a366d6f73812a42e7d9c6c87e134",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "厚重手绘广告彩树叶与积雨云体积感，电影空镜质感绝佳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版经典手绘动画水粉背景静帧：晴朗蓝天下高耸着饱满厚重的白色积雨云，中远景青绿山峦随空气雾气层层淡化；左侧浓密点戳树冠下立着一座锈铁皮屋顶的旧木小车站，棚内长椅上卧着一只虎斑猫，月台边站着穿卡其风衣、戴鸭舌帽、右手提棕色旧皮箱的小比例旅人；前景石砌月台与斜向铁轨周围密布哑光厚点笔刷画出的绿色灌木与野花。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "32693ab54e9aa1a590803b15cba0fe6e5542e11f7695501fdb1343994a69a8f1",
-      "at": "2026-12-27T18:55:24"
+      "at": "2026-12-27T18:55:24",
+      "superseded": true,
+      "supersededBy": "F01-162",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

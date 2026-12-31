@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "无棱角纯白玻璃钢圆弧舱体大圆舷窗亮橙悬空球椅太空时代客厅",
+      "alt": "太空时代（W0499）原创示范作品：无棱角纯白玻璃钢圆弧舱体大圆舷窗亮橙悬空球椅太空时代客厅。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1968 年库布里克《2001》与韦尔纳·潘顿级「太空时代（Space Age Design）」室内实拍：纯洁无棱角的**一体模压纯白光洁玻璃钢圆弧未来主义起居舱内**，巨大的圆形深陷舷窗望向温柔碧蓝晴空，中央悬挂着一只标志性**亮橙色内衬光洁白壳球形吊椅（Bubble/Ball Chair）**与镀铬星芒球体吊灯，圆润流线几何充满乌托邦先锋优雅。画幅 4:3 满出血，零文字。\nIconic late-1960s Space Age interior design editorial photograph, 4:3 horizontal full-bleed. Seamless molded glossy pure-white fiberglass pod lounge free of sharp right angles featuring a giant deeply recessed circular porthole window framing crisp blue sky, a sculptural white-shell hanging ball chair upholstered in vibrant safety-orange wool, a sleek chrome Sputnik-style globe pendant, and low curved white seating. Authentic vintage medium-format architectural photography feel, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-350/W0499",
+      "taskId": "F01-350",
+      "file": "example-gemini-5a1ca1fc.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "5a1ca1fc6e20f2997d9f8c00e6576bfe08aaa8dad9cebd5de2abe60387965c2a",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯白模压玻璃钢圆舱配亮橙悬空球椅与星芒灯，太空时代经典。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "1960 年代太空时代风格纯白配亮橙一体模压玻璃钢球壳小车站：建筑完全去除尖锐直角与木雕，采用光洁圆润的球壳弧面与圆形舷窗洞，室内悬挂透明亚克力泡泡吊椅与抛光镀铬星芒球灯，一体悬臂亮橙曲面长椅上趴着一只虎斑猫；穿白橙摩登短外套与白长靴的女旅人面朝右站立、左手提圆角白色模压皮箱，右侧弧形轨道驶来白橙流线列车，背景为澄澈雪山，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "da1c88800fa9a664583ca91fd4f8b6528e04d05e45b54ec754e284b671c7a61e",
-      "at": "2026-12-27T18:56:14"
+      "at": "2026-12-27T18:56:14",
+      "superseded": true,
+      "supersededBy": "F01-350",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

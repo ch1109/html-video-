@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "恽寿平式完全无墨线轮廓绯红牡丹嫩绿叶没骨画",
+      "alt": "没骨画（W0122）原创示范作品：恽寿平式完全无墨线轮廓绯红牡丹嫩绿叶没骨画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "清雅绝尘的中国传统「没骨画（Mogu Boneless Painting）」绢本设色：**全画绝对不使用任何黑色墨线勾勒轮廓边界！**直接以饱含水分的淡绯红、胭脂、粉白与清雅嫩草绿色彩笔触，凭色块本身的深浅浓淡晕染过渡与自然留白水线，直接塑造出一株娇艳通透、吹弹可破的春牡丹花丛与翩跹粉蝶，零墨线零印章文字。画幅 2:3 满出血无边框。\nAuthentic Qing-Dynasty Chinese Mogu (boneless, strictly zero-outline) floral painting on delicate pale ivory silk, vertical 2:3 full-bleed. Luminous blushing peonies in translucent washes of dusty rose, carmine-pink, pearl white, and fresh spring celadon-green leaves shaped purely through direct graded pools of luminous wet mineral pigment with zero dark ink contour outlines whatsoever. Soft organic feathered color petals breathing effortlessly against calm silk negative space beside one tiny fluttering butterfly. Strictly NO black outlines, NO text, NO red seals, no scroll frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-132/W0122",
+      "taskId": "F01-132",
+      "file": "example-gemini-a284c332.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "a284c33242176c9e4f15ffc96decd00f6a60dd498ee85679b84f772dfd09aee5",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真正零黑色墨线轮廓，纯以湿润色块点染通透牡丹。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "温润米白生宣纸上以纯粹无勾线的中国传统没骨画技法绘就山脚小车站：从前景粉白花簇与石青绿叶、左侧淡赭湿笔木棚与长椅、蜷卧其上的橘白小猫、身着淡青灰长衫右手握浅褐小拉杆箱的旅人，到淡墨晕染的弯曲铁轨与远处雾气氤氲的层叠青绿山峦，全幅彻底省去一切黑色、深褐或灰黑封闭轮廓线，完全依托湿笔矿物质色块的点染积水、浓淡过渡与物象间的细微宣纸留白水缝直接塑形，全图无题诗落款或红色印章。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c17cf79f88ec51b3edd00553acf6e6094623336de4e7884f85663c3e704d0f2d",
-      "at": "2026-12-27T15:02:02"
+      "at": "2026-12-27T15:02:02",
+      "superseded": true,
+      "supersededBy": "F01-132",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

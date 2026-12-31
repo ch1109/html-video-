@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "孔版印刷细腻颗粒大留白简明圆润几何红木屋峡湾帆船北欧极简商业插画",
+      "alt": "北欧极简颗粒商业插画（UNLINKED）原创示范作品：孔版印刷细腻颗粒大留白简明圆润几何红木屋峡湾帆船北欧极简商业插画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！斯堪的纳维亚设计杂志级「北欧极简颗粒商业插画」：纯净暖象牙白大留白背景上，以**简洁圆润克制的扁平大几何形叠加孔版印刷（Risograph）般细腻微颗粒质感**，克制使用砖红、深海蓝、芥末黄与灰鼠尾草绿四色——一座极简红色几何小木屋静立于平滑弧线峡湾悬崖上，远方蔚蓝水面点缀两片极简洁白三角帆影，轻盈高级充满北欧空气感。画幅 4:3 满出血，零文字。\nRefined Scandinavian minimalist commercial illustration with delicate risograph speckle grain, 4:3 horizontal full-bleed (strictly ZERO station!). Generous warm ivory negative space framing simple rounded crisp geometric shapes in a restrained four-color palette of Nordic brick red, deep fjord navy, muted mustard ochre, and soft sage green: a serene minimalist red wooden cabin perched on a gentle rounded cliff above a calm navy sea curve dotted with two tiny crisp white triangular sails. Effortless editorial lightness, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-378/UNLINKED",
+      "taskId": "F01-378",
+      "file": "example-gemini-9728e057.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "9728e0578035ff6ceefd782e13b470f81783f0c37a12ff31ccf082ea570c4904",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "孔版微颗粒北欧极简几何海岸红木屋与深海白帆，留白极佳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "整张画布上半部与左右留出大面积柔和浅米白空白，下半部以几块边缘利落、无黑色描边的几何色块构出低饱和青灰层叠山坡与一道水平直铁轨；中央偏下立着一座简洁斜顶木棚车站，棚内长椅上卧着一只简化小黑猫，木棚右侧站着一名穿珊瑚红大衣、手提棕色小箱的简化人物，两棵灰蓝小树点缀两侧，山坡与树冠暗部均匀铺有细腻孔版印刷颗粒肌理。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5ed772cdcd433f05a022e4bba91e0a1bba37371b17486ae5a9cb96f5439c0b4e",
-      "at": "2026-12-27T14:13:54"
+      "at": "2026-12-27T14:13:54",
+      "superseded": true,
+      "supersededBy": "F01-378",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

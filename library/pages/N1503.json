@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1503",
+  "enName": "Horizontal Scroll Chronicle",
+  "definition": "仿照古典长卷的时空展开逻辑，用平滑无缝横向视差运动串联跨年代群像与建筑，遇重点节点缓停微推交代细节。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "连贯无缝水平画卷随视差缓移推进，并在年代节点平稳微推细读",
+  "howToMake": [
+    "提前统一长卷前中后景透视基准与地平线高度，确保顺滑衔接。",
+    "在重点历史或人物节点减速缓停并微推 6%–10% 供细读。",
+    "底部附克制年代细线进度轴，随时提示当前漫游方位。"
+  ],
+  "commonPitfalls": [
+    "横移速度忽快忽慢甚至反向折返：破坏编年流动流畅度。",
+    "拼接缝处色调明暗断层明显：瞬间打断长卷沉浸错觉。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "长卷左端起幅 → 中景视差横移 → 关键节点缓推 → 右端收束全览"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「横向长卷编年叙事片」整片风格：围绕四幕节奏（长卷左端起幅 → 中景视差横移 → 关键节点缓推 → 右端收束全览）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Horizontal Scroll Chronicle visual structure: 4-act pacing (长卷左端起幅, 中景视差横移, 关键节点缓推, 右端收束全览), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1503/video-36edd685.mp4",
+      "title": "横向长卷编年叙事片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "动态杂志",
+      "storyNote": "连贯无缝水平画卷随视差缓移推进，并在年代节点平稳微推细读",
+      "highlights": "长卷左端起幅 → 中景视差横移 → 关键节点缓推 → 右端收束全览",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "长卷左端起幅"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "中景视差横移"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "关键节点缓推"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "右端收束全览"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

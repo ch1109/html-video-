@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "千里江山式古典大青绿石青石绿赭石设色绢本山水",
+      "alt": "青绿山水（W0123）原创示范作品：千里江山式古典大青绿石青石绿赭石设色绢本山水。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "北宋《千里江山图》精神的传世「青绿山水（Blue-and-Green Landscape）」古绢横幅：连绵巍峨、峻拔秀丽的江山层峦，**山巅以浓重明亮的天然矿物石青、孔雀石绿厚重罩染，山腰与山脚温暖过渡至清雅暖赭石色**，山间苍松叠翠、飞瀑悬空、亭阁精巧、烟波浩渺，展现古典东方青绿美学的巅峰气韵。零文字印章。画幅 16:9 满出血无边框。\nMonumental classical Chinese Blue-and-Green landscape painting (Song Dynasty Qianli Jiangshan sensibility) on warm finely woven aged silk, horizontal 16:9 full-bleed. Sweeping majestic layered river mountains crowned with luminous opaque mineral azurite-blue and malachite-green pigments flowing gracefully downward into warm earthy ochre and sienna foothill bases across serene pale misty rivers. Delicate pine groves, graceful curved stone bridges, and tiny nestled wooden pavilions emerge crisply along winding ridges. Authentic timeless mineral pigment richness on silk. Strictly ZERO calligraphy text, ZERO red seal stamps, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-133/W0123",
+      "taskId": "F01-133",
+      "file": "example-gemini-c23e93b6.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "c23e93b62ae30616cf99303192ed05c58101d9f27cb520d6e08fa9023097a193",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "矿物石青石绿罩染峰巅与暖赭山脚，古绢典雅零印章。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "泛黄古旧熟绢底面上以工整细挺的墨线勾勒层峦叠嶂的群山、留白云气、飞瀑与松树溪流，山石阳坡与峰顶大面积厚染浓艳明丽的石青、石绿矿物颜料，山脚以浅赭石柔和过渡。左下方依山傍溪建有一座青瓦木构古典小站亭，亭内木长椅上端坐一只小猫，站台石阶旁立着一位穿素色长衫、右手提棕色旧皮箱的旅人，一条双轨铁路从左下角沿溪谷蜿蜒伸向深山。画面零题跋、零书法、零红印与水印。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "86a0d2ee736a212336e494f3b60e5e42c8afddc09c80cd7141337d8987fdebe9",
-      "at": "2026-12-27T15:01:45"
+      "at": "2026-12-27T15:01:45",
+      "superseded": true,
+      "supersededBy": "F01-133",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

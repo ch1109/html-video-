@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "等距微缩海岛红白灯塔与珊瑚礁体素世界",
+      "alt": "F06 体素积木（W1265）原创示范作品：等距微缩海岛红白灯塔与珊瑚礁体素世界。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精密3D体素（Voxel Art）等距微缩渲染：一块独立悬浮于纯净浅灰天蓝背景上的方形海洋切块海岛——红白相间圆塔形灯塔、礁石悬崖、摇曳棕榈、透明阶梯状青碧海水与浅海橙红珊瑚礁，**所有元素严格由相同尺寸的纯色硬边小立方体堆叠构成**，顶面受光清亮、左侧偏暖灰、右侧偏冷蓝暗面，明暗阶梯极其清晰，彻底告别小车站。画幅 1:1 满出血无边框。\nCrisp isometric 3D voxel art miniature diorama on a clean soft pale-blue seamless studio backdrop, square 1:1 full-bleed. A floating square cutaway tropical island slice featuring a red-and-white striped coastal lighthouse, stepped limestone cliffs, blocky turquoise water layers revealing coral reefs below, a tiny wooden pier, and a miniature sailboat. EVERY object, wave, cloud, and rock is constructed strictly from identical-sized crisp hard-edged matte cubic voxels. Distinct directional sunlight producing bright top faces, medium warm side faces, and cool shaded faces. Zero trains, zero station, zero text, zero watermark, zero frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F06-001/W1265",
+      "taskId": "F06-001",
+      "file": "example-gemini-990dede9.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "990dede9b343f161680555d2b9eb72d976bbdde187c823c68d39cf95100e9de4",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "全部元素由同尺寸硬边立方体堆叠，透水珊瑚礁与灯塔层次清晰，彻底清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "等距视角下的体素积木场景，山峦、树木、候车棚、铁轨、长椅上的橘白小猫以及提箱等车的人物全部由同样尺寸的小方块堆叠而成，块体纯色硬边，顶面受光偏亮、侧面偏暗，明暗层次清楚。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9b5f0af51371ea9434297baac8931001e3f1f08f93a7c36981da8c78ea0894ac",
-      "at": "2026-12-24T22:54:44"
+      "at": "2026-12-24T22:54:44",
+      "superseded": true,
+      "supersededBy": "F06-001",
+      "supersededAt": "2026-12-29T09:16:14"
     },
     {
       "role": "example",

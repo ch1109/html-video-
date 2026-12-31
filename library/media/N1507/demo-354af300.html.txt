@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F16-P0-02 · 德劳内三角剖分网格</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0d1014;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const grainCanvas = document.createElement("canvas");
+  grainCanvas.width = 160;
+  grainCanvas.height = 160;
+  const gCtx = grainCanvas.getContext("2d");
+  const gImg = gCtx.createImageData(160, 160);
+  const gRng = mulberry32(210599);
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 128 + (gRng() - 0.5) * 38;
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v + 4;
+    gImg.data[i + 3] = 9;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+  const rng = mulberry32(210501);
+  const NODES = [];
+
+  const cols = 12, rows = 7;
+  const marginX = 54, marginY = 48;
+  const cellW = (W - marginX * 2) / cols;
+  const cellH = (H - marginY * 2) / rows;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const bx = marginX + (c + 0.18 + rng() * 0.64) * cellW;
+      const by = marginY + (r + 0.18 + rng() * 0.64) * cellH;
+      NODES.push({
+        bx, by,
+        ax: 10 + rng() * 22,
+        ay: 10 + rng() * 20,
+        fx: rng() < 0.5 ? 1 : 2,
+        fy: rng() < 0.5 ? 1 : 2,
+        px: rng() * Math.PI * 2,
+        py: rng() * Math.PI * 2,
+        fixed: false
+      });
+    }
+  }
+  NODES.push({
+    bx: W * 0.5, by: H * 0.5,
+    ax: 18, ay: 14, fx: 1, fy: 2, px: 0.4, py: 1.7, fixed: false
+  });
+
+  const pad = 40;
+  const anchors = [
+    [-pad, -pad], [W * 0.33, -pad], [W * 0.67, -pad], [W + pad, -pad],
+    [W + pad, H * 0.5], [W + pad, H + pad], [W * 0.67, H + pad],
+    [W * 0.33, H + pad], [-pad, H + pad], [-pad, H * 0.5]
+  ];
+  for (const [ax, ay] of anchors) {
+    NODES.push({ bx: ax, by: ay, ax: 0, ay: 0, fx: 1, fy: 1, px: 0, py: 0, fixed: true });
+  }
+
+  function circumcircle(pts, i, j, k) {
+    const ax = pts[i].x, ay = pts[i].y;
+    const bx = pts[j].x, by = pts[j].y;
+    const cx = pts[k].x, cy = pts[k].y;
+    const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+    if (Math.abs(d) < 1e-9) return { x: 0, y: 0, r2: Infinity };
+    const a2 = ax * ax + ay * ay;
+    const b2 = bx * bx + by * by;
+    const c2 = cx * cx + cy * cy;
+    const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d;
+    const uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
+    const dx = ux - ax;
+    const dy = uy - ay;
+    return { x: ux, y: uy, r2: dx * dx + dy * dy };
+  }
+
+  function bowyerWatson(pts) {
+    const n = pts.length;
+    const all = pts.slice();
+    all.push({ x: -3000, y: -2000 });
+    all.push({ x: 5000, y: -2000 });
+    all.push({ x: 640, y: 5200 });
+
+    let triangles = [{
+      i: n, j: n + 1, k: n + 2,
+      cc: circumcircle(all, n, n + 1, n + 2)
+    }];
+
+    for (let p = 0; p < n; p++) {
+      const px = all[p].x;
+      const py = all[p].y;
+      const bad = [];
+      const good = [];
+
+      for (let t = 0; t < triangles.length; t++) {
+        const tri = triangles[t];
+        const dx = px - tri.cc.x;
+        const dy = py - tri.cc.y;
+        if (dx * dx + dy * dy <= tri.cc.r2) {
+          bad.push(tri);
+        } else {
+          good.push(tri);
+        }
+      }
+
+      const edgeCount = new Map();
+      const edgeList = [];
+      for (let b = 0; b < bad.length; b++) {
+        const tri = bad[b];
+        const pairs = [[tri.i, tri.j], [tri.j, tri.k], [tri.k, tri.i]];
+        for (let e = 0; e < 3; e++) {
+          const u = pairs[e][0], v = pairs[e][1];
+          const key = u < v ? (u * 10000 + v) : (v * 10000 + u);
+          const count = (edgeCount.get(key) || 0) + 1;
+          edgeCount.set(key, count);
+          if (count === 1) edgeList.push([u, v, key]);
+        }
+      }
+
+      for (let e = 0; e < edgeList.length; e++) {
+        if (edgeCount.get(edgeList[e][2]) === 1) {
+          const u = edgeList[e][0];
+          const v = edgeList[e][1];
+          good.push({ i: u, j: v, k: p, cc: circumcircle(all, u, v, p) });
+        }
+      }
+      triangles = good;
+    }
+
+    const result = [];
+    for (let t = 0; t < triangles.length; t++) {
+      const tri = triangles[t];
+      if (tri.i < n && tri.j < n && tri.k < n) {
+        result.push(tri);
+      }
+    }
+    return result;
+  }
+
+  function heightField(x, y, phase) {
+    const nx = x / W;
+    const ny = y / H;
+    return (
+      Math.sin(nx * 5.2 + phase) * 28 +
+      Math.cos(ny * 4.4 - phase) * 24 +
+      Math.sin((nx + ny) * 3.8 + phase) * 18
+    );
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    const phase = (t / DURATION) * Math.PI * 2;
+
+    ctx.fillStyle = "#14181C";
+    ctx.fillRect(0, 0, W, H);
+
+    const pts = new Array(NODES.length);
+    for (let i = 0; i < NODES.length; i++) {
+      const nd = NODES[i];
+      if (nd.fixed) {
+        pts[i] = { x: nd.bx, y: nd.by, z: 0, fixed: true };
+      } else {
+        const x = nd.bx + Math.sin(phase * nd.fx + nd.px) * nd.ax;
+        const y = nd.by + Math.cos(phase * nd.fy + nd.py) * nd.ay;
+        pts[i] = { x, y, z: heightField(x, y, phase), fixed: false };
+      }
+    }
+
+    const tris = bowyerWatson(pts);
+    const lx = -0.52, ly = -0.46, lz = 0.72;
+
+    let minArea = Infinity;
+    let focalTri = null;
+
+    for (let idx = 0; idx < tris.length; idx++) {
+      const tri = tris[idx];
+      const a = pts[tri.i], b = pts[tri.j], c = pts[tri.k];
+
+      const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
+      const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+      let nx = uy * vz - uz * vy;
+      let ny = uz * vx - ux * vz;
+      let nz = ux * vy - uy * vx;
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const nLen = Math.hypot(nx, ny, nz) || 1;
+      nx /= nLen; ny /= nLen; nz /= nLen;
+
+      const area = Math.abs(ux * vy - uy * vx) * 0.5;
+      const cx = (a.x + b.x + c.x) / 3;
+      const cy = (a.y + b.y + c.y) / 3;
+
+      if (!a.fixed && !b.fixed && !c.fixed && cx > 340 && cx < 940 && cy > 180 && cy < 540 && area < minArea) {
+        minArea = area;
+        focalTri = tri;
+      }
+
+      const diff = Math.max(0, Math.min(1, nx * lx + ny * ly + nz * lz));
+      const distNorm = Math.hypot((cx - W * 0.48) / W, (cy - H * 0.45) / H);
+      const lum = Math.max(0, Math.min(1, diff * 0.85 + (1 - distNorm * 1.1) * 0.22));
+
+      const warmAccent = Math.max(0, (diff - 0.72) * 3.2);
+      const r = Math.round(20 + lum * 46 + warmAccent * 34);
+      const g = Math.round(25 + lum * 54 + warmAccent * 22);
+      const bCol = Math.round(31 + lum * 62 + warmAccent * 6);
+
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.lineTo(c.x, c.y);
+      ctx.closePath();
+
+      ctx.fillStyle = "rgb(" + r + "," + g + "," + bCol + ")";
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(224, 232, 240, 0.24)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    if (focalTri && focalTri.cc.r2 < 90000) {
+      const r = Math.sqrt(focalTri.cc.r2);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(focalTri.cc.x, focalTri.cc.y, r, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(218, 194, 150, 0.42)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "rgba(218, 194, 150, 0.78)";
+      ctx.beginPath();
+      ctx.arc(focalTri.cc.x, focalTri.cc.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    for (let i = 0; i < pts.length; i++) {
+      if (pts[i].fixed) continue;
+      ctx.fillStyle = "rgba(236, 240, 244, 0.78)";
+      ctx.beginPath();
+      ctx.arc(pts[i].x, pts[i].y, 2.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, 240, W * 0.5, H * 0.5, 820);
+    vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+    vig.addColorStop(1, "rgba(8, 11, 14, 0.48)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "rgba(226, 232, 238, 0.48)";
+    ctx.font = "500 11px " + FONT_MONO;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("BOWYER-WATSON DELAUNAY · 85 NODES / " + tris.length + " FACETS", 44, H - 24);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  if (!location.search.includes("export=1")) {
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

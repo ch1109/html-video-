@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高角度移轴俯拍北欧彩色海港小木屋红灯塔渔船微缩渲染",
+      "alt": "微缩模型渲染（W0387）原创示范作品：高角度移轴俯拍北欧彩色海港小木屋红灯塔渔船微缩渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精致明快的「微缩模型渲染（Tilt-Shift Miniature 3D Render）」：高角度斜俯视一座阳光通透的北欧海港彩色小木屋群、迷你红色小灯塔、整洁石砖码头与圆润玩具感白渔船。上下画面边缘施加剧烈平滑的移轴光学浅景深虚化，清晰焦平面精确落在中央码头与两艘小船上，物件表面圆润明快微微哑光如高级塑料/涂漆沙盘模型。画幅 16:9 满出血，零文字。\nCharming high-angle Tilt-Shift Miniature 3D Render, 16:9 horizontal full-bleed. Looking steeply down at a sunlit coastal harbor village packed with neat pastel wooden gable houses, a stubby red-and-white lighthouse, stone quays, and chunky rounded fishing boats. Extreme shallow tilt-shift depth of field strongly blurs both the top and bottom edges while keeping the central pier razor-sharp, clean slightly rounded edges and crisp daylight creating an irresistible toy-scale architectural model feel, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-265/W0387",
+      "taskId": "F01-265",
+      "file": "example-gemini-d04634cb.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "d04634cbede7e4a5bdaf3842c1a7d154848820a00c46a01ee3b139e8923c5545",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "上下强烈移轴虚化清晰托出码头焦点，玩具沙盘质感明快生动。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高角度斜俯视的三维移轴微缩模型渲染山脚小车站，红瓦黄墙小站房、木板站台、碎石铁轨、小花坛与绿树边缘圆润洁净、无手工粗糙胶痕；画面上下两侧山坡与前景树丛施以强烈浅景深移轴模糊，中腰清晰带可见站台左侧左手提小皮箱的微缩旅人与屋檐下木长椅上蜷坐的橘猫，顶侧柔光照明均匀明快，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9fd8caef4363b02e998b4da1e1c0e4f41cddd1200ec7c7b504fb4daf5b53addf",
-      "at": "2026-12-27T18:55:54"
+      "at": "2026-12-27T18:55:54",
+      "superseded": true,
+      "supersededBy": "F01-265",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

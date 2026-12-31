@@ -1,0 +1,39 @@
+{
+  "id": "N1354",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 古城砖石柱立面模块：纯法线贴图平直假剪影 vs 微细分置换真实凹凸锯齿剪影对照",
+      "alt": "严格锁死石柱仰拍角度、斜光方向与每块砖石位置：前态正面虽有凹凸光影但左右边缘与顶边笔直如刀切平板；后态外轮廓剪影真实凸起凹凸锯齿与深陷砖缝。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Displacement & Micro-Displacement (置换贴图与微细分曲面), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1736/N1354/before",
+      "file": "before-1bb1b743.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "1bb1b743bf19143a54e5f6df0fdbed7abe4c1eccc7dd43999da7e6974c71db40",
+      "at": "2026-12-30T21:15:42"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 古城砖石柱立面模块：纯法线贴图平直假剪影 vs 微细分置换真实凹凸锯齿剪影对照",
+      "alt": "严格锁死石柱仰拍角度、斜光方向与每块砖石位置：前态正面虽有凹凸光影但左右边缘与顶边笔直如刀切平板；后态外轮廓剪影真实凸起凹凸锯齿与深陷砖缝。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Displacement & Micro-Displacement (置换贴图与微细分曲面), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1736/N1354/after",
+      "file": "after-e5f9e2d9.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "e5f9e2d97231bce093afa9e9992b7929a0c30de5b34ed10cd71ef00ef363765e",
+      "at": "2026-12-30T21:15:42"
+    }
+  ]
+}

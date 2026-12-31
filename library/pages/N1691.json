@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1691",
+  "enName": "Fluid clamp() Responsive Type",
+  "definition": "用现代 CSS `clamp(min, preferred, max)` 替代生硬媒体查询跳变，让标题字号随视口宽度在合理上下限之间丝滑连续自适应伸缩。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "象牙白瑞士规范图版，横排 360px / 768px / 1440px 三只线框视口配淡朱红平滑曲线连接 24px -> 36px -> 56px Aa 标本",
+  "howToMake": [
+    "先锁死安全最小字号（防手机过小）与上限最大字号（防超宽屏巨字爆框）。",
+    "用视口宽度单位 `vw` 配合 `rem` 作为中间弹性项，保障无障碍系统字号缩放。",
+    "同时核查 360px / 768px / 1440px 三个关键断点下的折行舒适度。"
+  ],
+  "commonPitfalls": [
+    "纯用 `vw` 不设 `clamp()` 上下限：超宽屏标题巨大到撑破屏幕、手机端缩成灰尘。",
+    "忘记同步缩放行高与上下间距导致中间视口比例失衡。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "先锁死安全最小字号（防手机过小）与上限最大字号（防超宽屏巨字爆框）。"
+    },
+    {
+      "label": "排印法则",
+      "text": "用视口宽度单位 `vw` 配合 `rem` 作为中间弹性项，保障无障碍系统字号缩放。"
+    },
+    {
+      "label": "校验要点",
+      "text": "同时核查 360px / 768px / 1440px 三个关键断点下的折行舒适度。"
+    }
+  ],
+  "generalPromptZh": "制作「流体响应式字号与屏幕适配」博物馆级满出血字体标本对照板：先锁死安全最小字号（防手机过小）与上限最大字号（防超宽屏巨字爆框）。 用视口宽度单位 `vw` 配合 `rem` 作为中间弹性项，保障无障碍系统字号缩放。 同时核查 360px / 768px / 1440px 三个关键断点下的折行舒适度。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Fluid clamp() Responsive Type (流体响应式字号与屏幕适配): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1691/example-68b48bb7.webp",
+      "title": "流体响应式字号与屏幕适配 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "可变字体",
+      "storyNote": "象牙白瑞士规范图版，横排 360px / 768px / 1440px 三只线框视口配淡朱红平滑曲线连接 24px -> 36px -> 56px Aa 标本",
+      "highlights": "锁死上下限让字号丝滑长"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 流体响应式字号与屏幕适配",
+      "title": "锁死上下限让字号丝滑长",
+      "longTitle": "在三端视口流体 clamp() 字阶曲线图版下方排布长中文断点代码",
+      "lead": "告别断点瞬间的咔哒跳变，让每个字都恰好合身于当下的那块屏幕。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "象牙白瑞士规范图版，横排 360px / 768px / 1440px 三只线框视口配淡朱红平滑曲线连接 24px -> 36px -> 56px Aa 标",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "先锁死安全最小字号（防手机过小）与上限最大字号（防超宽屏"
+        },
+        {
+          "label": "排印法则",
+          "value": "用视口宽度单位 `vw` 配合 `rem` 作为中间弹性"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "纯用 `vw` 不设 `clamp()` 上下限：超宽屏"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "流体响应式字号与屏幕正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T08:04:08"
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "放大微距1960s复古CMYK四色玫瑰花结半调网点切开柑橘",
+      "alt": "半调网点（W0260）原创示范作品：放大微距1960s复古CMYK四色玫瑰花结半调网点切开柑橘。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "印刷史教科书级微距「半调网点（CMYK Rosette Halftone Dots）」艺术特写：泛微黄的 1960s 复古胶印纸底面上，**将一枚新鲜切半的饱满柑橘与小玻璃杯静物极端放大至肉眼清晰可见每一枚青（Cyan）、品红（Magenta）、黄（Yellow）、黑（Black）四色交错旋转圆点组成的经典印刷玫瑰花结（Rosette Pattern）**，零平滑渐变、零文字。画幅 1:1 满出血。\nCrisp macro-magnified vintage 1960s commercial offset printing Halftone Dots artwork, square 1:1 full-bleed. Minimalist bright still life of a freshly sliced juicy orange beside a simple drinking glass constructed strictly and visibly from distinct interlocking rotated CMYK rosette halftone dot grids (cyan, magenta, yellow, and black ink dots clearly legible at every scale) over warm slightly aged uncoated news-cream paper. Subtle authentic vintage ink-gain warmth — strictly NO smooth photo gradients, NO text, NO watermark, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-188/W0260",
+      "taskId": "F01-188",
+      "file": "example-gemini-91a722de.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "91a722de2274ab768287a478dc2d446fdd95340980dfec655538086168c2942d",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰旋转CMYK四色玫瑰花结圆点，零平滑渐变零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "整张山脚小车站画面完全由清晰可见的倾斜规则彩色半调圆点阵列构成，天空、雪山、针叶林、木亭阴影与月台均通过大小疏密渐变的青、黄、红、黑印刷圆点光学混色呈现明暗灰阶，毫无平滑喷枪渐变，极具复古印刷网点质感。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "347368122f9ac069ec14364c3b08a00f8e40ee2bf875797284977aedef543127",
-      "at": "2026-12-27T01:51:40"
+      "at": "2026-12-27T01:51:40",
+      "superseded": true,
+      "supersededBy": "F01-188",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

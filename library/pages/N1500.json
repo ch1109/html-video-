@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1500",
+  "enName": "Multi-Cam Surveillance Narrative",
+  "definition": "借助多路同步监视窗口、走字时间码与局部放大切换，以客观冰冷的旁观视角制造高度紧张的空间推演悬念。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "冷峻四宫格安防监视画面矩阵与同步时间码切换，引出盲区悬念",
+  "howToMake": [
+    "四路机位须呈现同一空间不同方位且时间戳严格同步。",
+    "平时保持矩阵全局克制巡检，关键一刻才放大唯一目标窗。",
+    "巧妙利用画外盲区与环境底声触发观众自行脑补冲突。"
+  ],
+  "commonPitfalls": [
+    "各窗口时间码与光线朝向自相矛盾：一秒破功丧失真实感。",
+    "叠加夸张闪烁警示红字：落入廉价恐吓套路。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "矩阵四窗同步 → 时间码推进 → 焦点窗放大 → 盲区悬念断定"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「监控多窗实时叙事片」整片风格：围绕四幕节奏（矩阵四窗同步 → 时间码推进 → 焦点窗放大 → 盲区悬念断定）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Multi-Cam Surveillance Narrative visual structure: 4-act pacing (矩阵四窗同步, 时间码推进, 焦点窗放大, 盲区悬念断定), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1500/video-0627afa2.mp4",
+      "title": "监控多窗实时叙事片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "空间叙事",
+      "storyNote": "冷峻四宫格安防监视画面矩阵与同步时间码切换，引出盲区悬念",
+      "highlights": "矩阵四窗同步 → 时间码推进 → 焦点窗放大 → 盲区悬念断定",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "矩阵四窗同步"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "时间码推进"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "焦点窗放大"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "盲区悬念断定"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

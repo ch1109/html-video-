@@ -1,0 +1,63 @@
+{
+  "id": "N1403",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 复古铜烧水壶口喷白汽微距 → 黄昏黑铁蒸汽火车头喷涌蒸汽全景（48kHz 汽笛声同频桥接）",
+      "alt": "48kHz 合成高压白汽嘶鸣与鸣笛声随时间轴平滑变形音高，在 2.0s 声压高峰处由厨房水壶瞬间无缝硬切至呼啸蒸汽火车头。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Sound Match Cut (Audio Bridge) (同音异物听觉匹配转场): 复古铜烧水壶口喷白汽微距 → 黄昏黑铁蒸汽火车头喷涌蒸汽全景（48kHz 汽笛声同频桥接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1838/N1403/video",
+      "file": "video-4970e673.mp4",
+      "poster": "video-4970e673.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "4970e6735837898d7b123b66e7de1ad7bc868cc2755c961895939ba54d46360e",
+      "at": "2026-12-30T22:03:21",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 同音异物听觉匹配转场",
+      "alt": "同音异物听觉匹配转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Sound Match Cut (Audio Bridge) (同音异物听觉匹配转场): 复古铜烧水壶口喷白汽微距 → 黄昏黑铁蒸汽火车头喷涌蒸汽全景（48kHz 汽笛声同频桥接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1838/N1403/a",
+      "file": "a-2fdfbfbb.mp4",
+      "poster": "a-2fdfbfbb.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "2fdfbfbbfaad218a4d37280f8f021e316f7b9bad5c8175ca55a95ececdae0cba",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 同音异物听觉匹配转场",
+      "alt": "同音异物听觉匹配转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Sound Match Cut (Audio Bridge) (同音异物听觉匹配转场): 复古铜烧水壶口喷白汽微距 → 黄昏黑铁蒸汽火车头喷涌蒸汽全景（48kHz 汽笛声同频桥接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1838/N1403/b",
+      "file": "b-abdec40e.mp4",
+      "poster": "b-abdec40e.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "abdec40e4ad869ad4a5e14cfde9adcb18840cfdd42864465f5815c44af993f39",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

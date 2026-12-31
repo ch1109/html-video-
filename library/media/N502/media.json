@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "晴空海港白灯塔与石堤细密点彩光色",
+      "alt": "新印象主义（W0020）原创示范作品：晴空海港白灯塔与石堤细密点彩光色。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "新印象主义（Neo-Impressionism / Pointillism）油画：晴朗正午在地中海石堤与白色灯塔外，平静海面闪烁无数细密均匀的纯色小圆点——钴蓝、翠绿、群青、明黄、珊瑚橙与纯白严格分立并置，通过人眼远观进行光学混色，绝不涂抹抹平，呈现严谨理性的光色振动感。画幅 16:9 满出血无边框。\nAuthentic Neo-Impressionist Divisionist Pointillism oil painting, horizontal 16:9 full-bleed. Sunlit coastal harbor jetty curving toward a solitary white cylindrical lighthouse and tiny moored sailboats across tranquil shimmering water. Entire canvas constructed exclusively from thousands of uniform, crisp, tiny round dots of unmixed pure pigment — cobalt blue, turquoise, cadmium yellow, vermilion-orange, violet, and titanium white — placed closely side-by-side for optical color mixing. Luminous airy noon brightness, disciplined classical horizontal structure, visible canvas tooth between pure dots. Strictly no blurred brushstrokes, no text, no watermark, no frame, no train or suitcase.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-060/W0020",
+      "taskId": "F01-060",
+      "file": "example-gemini-7ea2d4e8.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "7ea2d4e8956a2691046836dd4c6b62ae857fd4955b39388d9c1f111c7c82908a",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "系统性纯色细密圆点并置光学混色，晴朗海港构图秩序极佳，无涂抹感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以新印象主义细密均匀的纯色圆点光学混色技法绘制宁静明亮的山脚小车站：从浅蓝暖黄晴空、淡紫青绿远山到左侧木架红瓦候车棚、双轨铁道与石板月台，全图密铺规律细小的纯色圆点，蓝橙、红绿与黄紫互补色点并置颤动；中右立着一位戴圆顶礼帽、穿灰褐大衣的旅人，左手提旧皮箱面向铁道，身旁铸铁木长椅上趴着一只橘猫，整体人物与建筑轮廓沉稳静态，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f6fb5df05c05f06a54ef857a696edadc1a6cb5078c2247ec0da2b904e93b0397",
-      "at": "2026-12-27T18:54:57"
+      "at": "2026-12-27T18:54:57",
+      "superseded": true,
+      "supersededBy": "F01-060",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

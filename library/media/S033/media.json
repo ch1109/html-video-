@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "Risograph 双色油墨错版叠印植物艺术版画",
+      "alt": "F02 孔版套色叠印（W0974）原创示范作品：Risograph 双色油墨错版叠印植物艺术版画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正 Risograph 孔版油墨套色叠印（Overprint）无字艺术海报：未漂白天然微暖粗纹棉纸底面上，仅使用荧光玫红（Fluorescent Pink）与深宝蓝（Medium Blue）两种半透明大豆油墨印制优雅的龟背竹叶、几何花瓶与圆日；两色在重叠区域自然混合诞生浓郁深紫罗兰色，且边缘刻意保留 1–2mm 的真实机械滚筒轻微套印错位、细腻半调颗粒网点与纸张吸墨噪点。画幅 3:4 满出血无边框。\nAuthentic two-color Risograph (Riso) stencil-print botanical graphic poster on warm uncoated fibrous cotton paper, strictly ZERO TEXT, vertical 3:4 full-bleed. Bold minimalist silhouette of stylized monstera leaves resting inside a geometric ribbed vase against an oversized rising circle. Printed strictly in two translucent soy-based inks — bright fluorescent pink and rich medium cobalt blue — creating deep royal violet wherever the two layers intentionally overprint, with unmistakable authentic 1-2mm mechanical misregistration shifts, crisp vintage halftone grain dots, and dry ink absorption texture. Strictly NO text, NO letters, NO watermark, NO frame or desk mockup.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F02-004/W0974",
+      "taskId": "F02-004",
+      "file": "example-gemini-35763a70.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "35763a7088dcbc4bcdcca6bc24bcae16d90715e91c85cd5aede3ecd4139e5c25",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "荧光玫红与深宝蓝半透明大豆油墨叠印出紫罗兰，1-2mm轻微错版与棉纸网点极真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "骑摩托车的人",
       "alt": "粗纹米白纸底上用橙红、深蓝、黄三色油墨套印出一位戴头盔护目镜的骑手侧面向右骑老式摩托车：车身与夹克为橙红平涂，轮胎、影子和轮廓为深蓝，背影与衣褶处橙红叠深蓝混出近黑色，背景是自下而上由密变疏的黄色圆网点色块，边缘有轻微套印错位露白和少量漏墨小白点。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

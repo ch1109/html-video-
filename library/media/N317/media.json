@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "香槟金珊瑚粉浅青花叶曲线灯火巴黎街头露天咖啡馆石版海报风美好年代",
+      "alt": "美好年代（W0458）原创示范作品：香槟金珊瑚粉浅青花叶曲线灯火巴黎街头露天咖啡馆石版海报风美好年代。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1900 年巴黎「美好年代（Belle Époque）」彩色石版海报韵味（**严禁假法文标题字母**）：温润米白石版纸面上，香槟金、柔和珊瑚粉、薄荷浅青与深橄榄墨线优雅交织，花叶藤蔓新艺术曲线边框温柔围合黄昏灯火初亮的巴黎圆弧铁艺露天咖啡馆与戴华丽羽毛宽檐礼帽的背影宾客，满溢世纪末浪漫欢愉的纸质印感。画幅 3:4 满出血，零文字。\nOriginal Belle Époque Parisian color lithograph poster illustration on matte warm cream stone-print paper, 3:4 vertical full-bleed (strictly ZERO French words, ZERO titles or typography!). Flowing whiplash botanical curves in antique olive-gold framing a romantic twilight Parisian sidewalk café glittering with warm gaslights, wrought-iron awnings, and silhouetted patrons in feathered hats and silk capes. Harmonious palette of champagne gold, muted coral blush, seafoam cyan, and deep umber ink, authentic flat lithographic grain, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-315/W0458",
+      "taskId": "F01-315",
+      "file": "example-gemini-862ea4ba.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "862ea4bab086b75658a3beab331f1fe2cf7636931b442f6bb4db267c2620d436",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "巴黎美好年代新艺术藤蔓铁艺咖啡馆石版画，零假法文。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "世纪末巴黎彩印石版画风貌，全图采用柔和雅丽的香槟金、珊瑚粉、浅橄榄绿与灰青色调，外圈环绕流动的新艺术花叶弯曲线性边框；巴黎铸铁拱廊站棚下亮起暖黄煤气街灯，右侧站台立着戴宽檐花羽礼帽、穿灰青珊瑚粉束腰长裙提旧皮箱的优雅女士，身旁铸铁木长椅上坐着一只猫，远方晚霞映照柔和群山，画面无任何海报文字。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0a502036197b3c0f78100db91a5473b82f7dcc7c5affeeb34a1c8bd15871a94a",
-      "at": "2026-12-27T01:51:45"
+      "at": "2026-12-27T01:51:45",
+      "superseded": true,
+      "supersededBy": "F01-315",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "经典群青蓝油性圆珠笔叠画复古帆布鞋素描",
+      "alt": "圆珠笔画（W0074）原创示范作品：经典群青蓝油性圆珠笔叠画复古帆布鞋素描。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正蓝色油性圆珠笔（Blue Ballpoint Pen）素描实拍：微暖白素描本纸面上，一双磨损折叠的复古高帮帆布鞋与散落鞋带，完全依靠经典群青蓝圆珠笔千万次细密斜向排线叠压出深邃靛蓝暗部与丝绸光泽质感，留白处清晰可见轻微墨迹起笔质感，严格单色圆珠笔蓝，绝无其他颜色。画幅 3:4 满出血无边框。\nAuthentic blue ballpoint pen (Bic crystal style) observational drawing on crisp slightly textured white sketchbook paper, vertical 3:4 full-bleed. A worn vintage high-top canvas sneaker with relaxed curving laces rendered solely in classic ultramarine-royal-blue oily ballpoint ink. Rich velvety deep-indigo shadows built from thousands of layered tight diagonal cross-hatches showing subtle authentic ballpoint gloss sheen and crisp light paper highlights. Strictly monochrome classic ballpoint blue ink only, zero black ink, zero pens visible, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-091/W0074",
+      "taskId": "F01-091",
+      "file": "example-gemini-629cd7ce.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "629cd7ce06f00ae888ccd3cac860c88b124f29c250d6225c6c89401568777d68",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯正单一群青圆珠笔叠压出丝绒深蓝暗部与微光泽，质感极其逼真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以经典宝蓝色油性圆珠笔在微带纹理的白色速写纸上层层叠画山谷小车站：全图统一为纯正宝蓝圆珠笔墨色，天空与远山采用极轻淡的细丝排线，屋檐暗影、铁轨枕木与右侧松林则通过反复交叉叠压涂出深邃饱满的宝蓝暗部，重涂处透出圆珠笔特有的细微油膜反光与线条叠痕；左侧木站房前长椅上坐着一只猫，中左月台立着一位围围巾、右手提旧皮箱的背影旅人，铁轨弯向深谷群山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "73e85d8000195227796c18d33eb587841520fbcfd93d500225ca4a8f20c2c2ce",
-      "at": "2026-12-27T18:55:06"
+      "at": "2026-12-27T18:55:06",
+      "superseded": true,
+      "supersededBy": "F01-091",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

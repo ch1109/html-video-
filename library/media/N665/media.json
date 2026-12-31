@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "正午混凝土泳池跳水台荧光青绿高光与紫蓝暗部交叉冲洗",
+      "alt": "交叉冲洗（W0364）原创示范作品：正午混凝土泳池跳水台荧光青绿高光与紫蓝暗部交叉冲洗。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实交叉冲洗胶片实拍（E-6 反转片错入 C-41 负片显影液）：夏日正午空旷的户外老式白色混凝土跳水台与碧绿瓷砖泳池。反常化学反应诱发极具辨识度的戏剧性高反差色偏：亮部天空与白水泥偏向带毒感的荧光青绿与焦黄，泳池深影与暗处沉入浓重冷紫蓝，粗犷硬朗反差配鲜明胶片颗粒。画幅 4:3 满出血，零文字。\nAuthentic cross-processed 35mm film photograph (E-6 slide film developed in C-41 chemistry), 4:3 full-bleed. Empty mid-century white concrete diving platform overlooking a sunlit tiled outdoor swimming pool. Unmistakable chemical color crossover: bright highlights and sky cast intensely into acid cyan-green and scorched yellow while deep shadows plunge into rich dark violet-blue, steep gritty contrast and lively analog grain, strictly NO clean balanced white balance, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-241/W0364",
+      "taskId": "F01-241",
+      "file": "example-gemini-047bbad2.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "047bbad28ff93a07aaa614a9411cdaab93829261c4ed013aed77876ef03ec908",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "教科书级 E-6 入 C-41 酸青绿天空焦黄高光与深紫蓝阴影陡反差。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "剧烈反常色偏与陡峭反差的交叉冲洗风格山脚小车站，天空高光偏刺眼荧光黄绿并局域过曝，左侧山坡与铁轨暗部压入深紫黑，右侧锈铁顶候车棚下的木长椅上卧着一只狸花猫，站台中央一名穿旧风衣的旅人背身面向远处山谷、左手提着旧皮箱（右手大衣外侧微露一小棕包角），整幅颗粒粗糙显眼，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "55e49f303d337b2b6bbbfacf9b09b60276817f2b39e671c9e5eac7d1a927828d",
-      "at": "2026-12-27T18:55:50"
+      "at": "2026-12-27T18:55:50",
+      "superseded": true,
+      "supersededBy": "F01-241",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

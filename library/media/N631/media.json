@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "马蒂斯北欧极简手工剪刀彩纸赤陶半圆墨绿梯形几何拼贴",
+      "alt": "几何拼贴（W0281）原创示范作品：马蒂斯北欧极简手工剪刀彩纸赤陶半圆墨绿梯形几何拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "马蒂斯（Matisse）晚年剪纸精神融合北欧极简画册审美「几何拼贴（Geometric Cut-Paper Collage）」：纯净高雅的哑光微暖象牙白重磅棉纸底板上，**以手工剪刀裁切出的纯色哑光艺术纸片——饱满赤陶红半圆、深墨绿斜梯形、温润赭黄锐角三角与纤细炭黑长条，优雅非对称平衡排布**；保留极其迷人真实的微曲手工剪痕与薄薄物理纸片微影，绝非冰冷电脑矢量图。画幅 3:4 满出血。\nRefined gallery-grade Matisse-inspired minimalist geometric cut-paper collage photographed flat on crisp matte warm-ivory rag paper, vertical 3:4 full-bleed. Clean joyful asymmetric balance composed strictly from matte solid-colored hand-cut cardstock shapes: a bold terracotta-red half circle, deep forest-green trapezoid, warm mustard acute triangle, muted slate arch, and slim charcoal balance bar. Faint authentic human scissor-cut imperfections and whisper-soft real paper-edge shadows lift the forms off the page. Zero glossy vector flatness, strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-201/W0281",
+      "taskId": "F01-201",
+      "file": "example-gemini-fda1de50.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "fda1de50c006fcd7a33c22254c746e7b12c842f997aaa628f46177419d59b810",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "微小手工剪痕与哑光薄纸阴影，远胜电脑平涂矢量。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "由砖红、芥末黄、灰蓝、炭黑与米白哑光卡纸精准裁切而成的几何拼贴画。山峰为锐利三角形叠片，天空太阳与云朵由圆形与半圆构成；中央斜顶矩形站棚下站着由简洁几何块面拼成的戴帽旅人（右手提矩形红棕箱子），左侧条形木长椅背上坐着几何圆头猫，前景由规整平直纸条排布出铁轨，边缘笔直干净。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "92f2c606471a2ed8926a47451a72e5f3bf3e100e28350fad78fb7ddc72c4ca78",
-      "at": "2026-12-27T18:55:38"
+      "at": "2026-12-27T18:55:38",
+      "superseded": true,
+      "supersededBy": "F01-201",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

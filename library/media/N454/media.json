@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "荧光橙玫红电紫青绿等亮度撞色万花筒融化漩涡太阳花卉 1960 年代迷幻海报无字",
+      "alt": "1960 年代迷幻美学（W0463）原创示范作品：荧光橙玫红电紫青绿等亮度撞色万花筒融化漩涡太阳花卉 1960 年代迷幻海报无字。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1967 旧金山摇滚音乐节级纯图案「1960 年代迷幻美学（Psychedelic Art）」丝网海报（**严禁假字母文字！**）：粗糙哑光海报纸面上，**等亮度、高饱和产生剧烈视觉颤动的荧光橙、炽玫红、电紫与孔雀青绿互补强撞色**，纯有机流动线条如液态融化糖浆般卷曲成万花筒式同心旋涡太阳、对称蝶翼与蔓草漩涡，毫无浪费负空间，尽显 60 年代实验平面张力。画幅 2:3 满出血，零文字。\nAuthentic 1967 San Francisco Psychedelic silkscreen art poster design, 2:3 vertical full-bleed (strictly ZERO band names, ZERO melted letters, ZERO text!). Optical vibrating equal-luminance complementary colors — blazing tangerine orange, hot magenta, electric violet, and acid cyan-green — swirling in tightly packed fluid undulating liquid waves, kaleidoscopic sunburst rings, organic lotus eyes, and Art-Nouveau-inspired paisley curls completely filling the frame with zero dead space, subtle flat screenprint ink tooth, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-320/W0463",
+      "taskId": "F01-320",
+      "file": "example-gemini-d2ebb3a3.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "d2ebb3a327b84f96057ffa606e6333877fbc29ab2c0e59ae3ae62ad088860cac",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "等亮度荧光橙玫红电紫青绿液态万花筒漩涡，纯正 1960s 迷幻。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以 1960 年代迷幻摇滚海报美学满幅填充山脚小车站：荧光橙、玫红、电紫与青绿等高饱和互补色紧密并置形成强烈视觉震颤，全图不留任何空白；天空与远山化作液态融化般的流动波浪彩带、同心螺旋与万花筒花纹，车站屋檐呈滴落融化感并缠绕卷曲藤蔓；左侧花纹长椅坐着一只橘猫，站棚下长发戴帽穿喇叭裤的旅人右手提旧皮箱，弯曲铁轨通向迷幻彩峰，全图零文字。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "92941adbaf0b0444cd78f4c99e8b955c7f8d7034495fd16bd9cf4dc4eeb0ff09",
-      "at": "2026-12-27T15:02:08"
+      "at": "2026-12-27T15:02:08",
+      "superseded": true,
+      "supersededBy": "F01-320",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

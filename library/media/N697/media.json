@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "墨绿、珍珠白与古铜金丙烯浇筑流动细胞泡与大理石丝带微距",
+      "alt": "流体抽象（W0514）：真实低粘度颜料自然流淌交融形成细密有机细胞泡与柔和丝光，克制高级配色。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实丙烯浇筑流体画微距，墨绿/珍珠白/铜金自然流动细胞泡与丝带纹理，3:4 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N697",
+      "taskId": "W10-N697",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-3/images/N697.jpg",
+      "file": "example-gemini-084b6271.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "0.75",
+      "sha": "084b627113d25ded89c64a12e9f17d64e6fcce5718afdc441f64ab80f31234cb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "有机细胞膜裂与古铜金属颗粒沉降非常逼真，摆脱俗艳彩虹塑料漩涡。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:45"
+    },
+    {
+      "role": "example",
       "subject": "流体倾倒大理石纹抽象",
       "alt": "低粘度液态丙烯倾倒形成的流体抽象画，深海蓝、松石绿、珠光白与暖金颜料沿斜向流淌交融铺满整幅 16:9 画面，形成丝绸般顺滑连续的大理石波纹带，色彩交界处密布成群大小不一的圆形蜂窝状硅油气泡细胞，表面平整光洁无硬笔刷痕，色彩清澈交错不浑浊，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "b6e9e3f48af75c52085436e504285b506f77dbdaa2c9c035c0b69ddafe155687",
-      "at": "2026-12-27T18:56:00"
+      "at": "2026-12-27T18:56:00",
+      "superseded": true
     }
   ]
 }

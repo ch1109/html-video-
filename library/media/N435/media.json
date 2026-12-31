@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深蓝灰砂纸软粉彩晚霞海面与白帆粉尘柔和过渡",
+      "alt": "软粉彩（W0110）原创示范作品：深蓝灰砂纸软粉彩晚霞海面与白帆粉尘柔和过渡。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "德加式浪漫天鹅绒哑光「软粉彩（Soft Pastel）」绘画：深邃蓝灰色粗糙砂纹粉彩纸（Sanded Paper）底面上，以轻盈疏松的纯色粉彩棒擦涂叠加出温柔绯粉、紫罗兰、淡金橙与湖蓝交织的黄昏海面与远处小小帆影；**呈现极其标志性的极哑光粉末感、如蝴蝶翅膀般的柔和浮粉边缘与隐约透出的深色底纸呼吸**。画幅 3:2 满出血无边框。\nAuthentic Soft Pastel painting on dark slate-blue sanded pastel paper (Degas luminous sensibility), horizontal 3:2 full-bleed. Tranquil sunset bay glowing with velvety blended clouds of dusty rose, pale lavender, warm apricot, and luminous cerulean reflected across calm water with two distant white sails. Unmistakable soft-pastel signatures: utterly chalky ultra-matte powdery velvet finish, delicate feathered fingertip-blended color halos, lively visible dry pastel strokes, and deep dark ground paper subtly breathing between strokes. Strictly no pastel sticks visible, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-120/W0110",
+      "taskId": "F01-120",
+      "file": "example-gemini-fcd5d97a.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "fcd5d97a8941a442081a0a1ae1bdc2059a0a36c8402c204f42380b000c8a3c3e",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "哑光天鹅绒浮粉与蓝灰砂底呼吸感，浪漫柔和。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以天鹅绒般松散哑光的软粉彩干画技法呈现霞光山脚小车站：天空粉橘、金黄与淡紫云朵及山谷薄雾经揉擦形成云雾般柔和的连续渐变，粗糙纸纹肌理上积聚清晰可见的细碎色粉颗粒；色彩明艳不透明且直接覆盖底色；中左木棚小车站旁空白告示板前，长椅趴着一只虎斑猫，戴鸭舌帽围围巾的旅人背侧站立右手提旧皮箱望向弯入群山的铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1edbbaecd3bad040d972ea7b04c4a5696e4915e19e4715619c4c4005387ffef1",
-      "at": "2026-12-27T15:02:01"
+      "at": "2026-12-27T15:02:01",
+      "superseded": true,
+      "supersededBy": "F01-120",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

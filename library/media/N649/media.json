@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "金彩花卉卷草宽边框内柔和晕染孔雀花鸟自然特写与远景淡岚莫卧儿绘画",
+      "alt": "莫卧儿绘画（W0442）原创示范作品：金彩花卉卷草宽边框内柔和晕染孔雀花鸟自然特写与远景淡岚莫卧儿绘画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "17 世纪宫廷「莫卧儿绘画（Mughal Painting）」自然史珍品：严格区别于高纯度拉贾斯坦平涂，莫卧儿画派融入**极其精细写实的生物毛羽特写、柔和细腻的明暗立体晕染以及层次通透的远景空气纵深**。画面描绘一只羽毛纤毫毕现的华丽蓝颊翠羽彩雉立于淡紫 Iris 鸢尾花与青翠岩石间，远方淡粉金色薄雾山野延伸，四周环绕繁复精致的**金彩青金石花卉卷草宽边框**。画幅 2:3 满出血，零波斯文假字。\nExquisite 17th-century Mughal court miniature painting on burnished cotton paper, 2:3 vertical full-bleed. Clearly more naturalistic and softly modeled than flat Rajput painting: a meticulously observed jeweled pheasant perched beside delicate blooming iris stalks and mossy stones, feather barbs rendered with single-hair brush delicacy, soft atmospheric haze revealing distant rolling meadow hills. Framed inside a lavish hand-illuminated antique gold and lapis botanical vine border margin, strictly ZERO Arabic/Persian calligraphy text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-306/W0442",
+      "taskId": "F01-306",
+      "file": "example-gemini-2f9e1626.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "2f9e16269d5791aa11ad843ef23d203525fd4c302778e36f43e202b6089f35dd",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "写实彩雉鸢尾远山柔晕配青金石金彩卷草边框，零波斯假字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "四周饰以宽阔淡金卷草花卉飞鸟边框的莫卧儿细密画风格小车站。主画内右侧为雕花红砂岩莫卧儿亭式站棚，身着织花宫廷长袍、头戴包头巾且脑后绘细金光环的侧面贵族旅人左手提着雕饰旧箱子站立，雕花木长椅上坐着一只细腻写实的猫，栏畔停着绿鹦鹉与博物写生花卉，左侧铁轨弯入带柔和空气远景的淡雅群山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a91173787ebe1fc20e34ab5f4ead10c71a78280312f73bd8178b44c8bcef249e",
-      "at": "2026-12-27T18:55:44"
+      "at": "2026-12-27T18:55:44",
+      "superseded": true,
+      "supersededBy": "F01-306",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

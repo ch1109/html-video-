@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗野主义混凝土海坝嵌合玄武岩峭壁风暴海浪概念合成",
+      "alt": "照片合成绘画（W0303）原创示范作品：粗野主义混凝土海坝嵌合玄武岩峭壁风暴海浪概念合成。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级好莱坞电影概念美术「照片合成绘画（Photobashing Concept Art）」21:9 宽银幕杰作：将极其真实的冰岛湿润玄武岩六棱柱海岸、低垂厚重阴云风暴与粗粝风化雨水浸润的巨型工业混凝土斜坡巨构照片材质无缝融合，**表层再由顶级概念画师用果断大笔触统一光影空气透视与极微小远景人影尺度**；冷冽苍茫史诗感，彻底远离廉价科幻光污染。画幅 21:9 满出血。\nEpic Hollywood concept-art Photobashing wide frame, panoramic 21:9 full-bleed. Seamless realistic fusion of authentic Icelandic wet black basalt sea cliffs, brooding low heavy overcast coastal fog, and monumental brutalist weathered raw concrete seawall architecture streaked with authentic rain stains and moss. Unified harmoniously by sweeping atmospheric overpainting, natural cool slate-and-moss cinematic grading, and one tiny distant explorer figure establishing jaw-dropping monumental scale. Strictly NO cheesy glowing sci-fi rings, NO AI oversaturation, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-220/W0303",
+      "taskId": "F01-220",
+      "file": "example-gemini-3de68aef.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "3de68aefa02628e5cb100fa7eaf45cc20de13c79116b8013c086293b9fb740f9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "柱状玄武岩与混凝土大坝材质无缝融合，远景微缩人物尺标感震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版概念美术照片合成绘画（Photobashing）：阴郁多云的山谷中，厚重云层裂开数道斜射丁达尔光束照亮嶙峋灰岩峭壁与云雾；左侧为锈迹斑斑的波纹铁皮木棚小车站，棚内长椅上趴着一只虎斑猫，穿深色长风衣的背影旅人右手提旧棕皮箱立于暖黄路灯下；右侧碎石铁轨沿冷青灰山谷蜿蜒远去，真实铁锈、岩壁、碎石与松林照片肌理经手绘光雾与统一冷灰色温融合为一体。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c40d9a317faeb521db9c10121d53f57e2e37a64136365f7fa36fcc93d5fa8d70",
-      "at": "2026-12-27T18:55:30"
+      "at": "2026-12-27T18:55:30",
+      "superseded": true,
+      "supersededBy": "F01-220",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "1900 年代纯黑白墨线木桁架折翼滑翔机正侧双视专利图纸",
+      "alt": "专利图纸插画（W0192）：纯白纸底绝对等粗纯黑墨线绘制早年折翼滑翔机正视与侧视图及平行阴影线，零编号假字。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1900 年代纯黑白墨线专利发明图，折翼滑翔机与木桁架起落架正侧双视图，平行剖面阴影线，2:3 零假编号。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N582",
+      "taskId": "W10-N582",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-2/images/N582.jpg",
+      "file": "example-gemini-b95ad975.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "0.67",
+      "sha": "b95ad975a392b6d058dd21d552148c6e1efe3e42bb66ea677b198ec55141c00a",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "正侧双视图桁架结构严丝合缝，纯黑等宽墨线极其纯粹，零假专利编号。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:44"
+    },
+    {
+      "role": "example",
       "subject": "机械铰链专利线图",
       "alt": "纯白底面上全用均匀纯黑细墨线绘制一套三节折叠机械铰链的多视图专利线图，零色彩零灰阶渲染：左上为等距装配外形图，左下为含连杆、销轴、弹簧与卡簧的轴测分解图，右上为带剖切方向箭头的正交俯视图，右中为侧视展开图，右下为两幅填充等距平行斜线的机械剖面图；各视图外围布满弯折细直无字引线，零任何数字、图号或文字。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "34910d4270b2946fad52c9678c731692a63cbbde3b8840a90a79a47192b2cebf",
-      "at": "2026-12-27T18:55:22"
+      "at": "2026-12-27T18:55:22",
+      "superseded": true
     }
   ]
 }

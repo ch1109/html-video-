@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暗松绿与浅豆沙双色新月松岭天文台拜耳抖动 1-bit 像素画",
+      "alt": "1-bit 像素艺术（W0319）原创示范作品：暗松绿与浅豆沙双色新月松岭天文台拜耳抖动 1-bit 像素画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极致复古纯粹的 **1-bit 双色像素艺术（Retro Monochrome Green 1-Bit Pixel Art）**：**全画严格只使用深墨绿黑 #0F2018 与柔和复古浅豆沙绿 #9BBB92 两种纯色（绝无第三色、绝无模糊糊边）**；以极其严谨锐利的大号硬边方格像素与经典规则抖动网点，呈现一片静谧星空新月下孤立于松林山坡上的小型天文圆顶屋；**彻底告别小车站与伪复古糊图**，零文字。画幅 4:3 满出血。\nAuthentic retro monochrome 1-bit pixel art illustration, horizontal 4:3 full-bleed. STRICTLY TWO SOLID COLORS ONLY — deep ink forest-black and muted vintage phosphor sage-green — ZERO third hues, ZERO smooth shading, ZERO blur. Crisp blocky sharp-edged square pixel grid with exquisite ordered dithering matrices depicting a quiet solitary astronomical observatory dome perched on a pine-covered ridge under a crisp crescent moon and sparkling pixel stars. Strictly NO train or station, NO UI HUD text, NO borders, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-223/W0319",
+      "taskId": "F01-223",
+      "file": "example-gemini-4563137f.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "4563137f7fd3b8bd00af3a89731ccd66dbde4f11712faadd4ab94f897f4846fb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "极纯粹双色（暗松绿/浅豆沙）拜耳抖动星空天文台，像素块棱角如刀切般锐利（诚实备注原生 PNG 边缘重采样带微量过渡色）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "俯视角暗调像素画面：灰紫色石砖站台、铁轨与后方山壁大部分沉在夜色阴影里，唯独木棚小车站两侧燃起的橙黄火把照亮站台中央，清晰映出提箱人、长椅上蜷卧的猫与周边石砖纹路。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "08e7837ad9e362e9ba87155a09ff095b1351183e73a0d6c29df1241946907bad",
-      "at": "2026-12-24T22:55:19"
+      "at": "2026-12-24T22:55:19",
+      "superseded": true,
+      "supersededBy": "F01-223",
+      "supersededAt": "2026-12-29T12:03:25"
     },
     {
       "role": "example",

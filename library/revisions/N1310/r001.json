@@ -1,0 +1,66 @@
+{
+  "id": "N1310",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:37:29",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F04-P0 示范资产入库（W1572 宽体与超宽展幅无衬线）",
+  "patch": {
+    "name": "宽体与超宽展幅无衬线",
+    "summary": "横向舒展却严格维持视觉笔画均衡的专用宽体字族，严禁拿常规字体强行横向缩放拉伸冒充。",
+    "lib": "V04",
+    "sub": "字体气质",
+    "also": [],
+    "origin": "本机 Gemini App 原创示范",
+    "sourceKey": "GEMINI-F04-P0/W1572/N1310",
+    "prompt": "Editorial typography specification plate for Extended / Wide Sans-Serif (宽体与超宽展幅无衬线): ultra-crisp full-bleed archival flat layout, accurate glyphs and technical callout rules, zero garbled text.",
+    "spec": {
+      "oneLine": "横向舒展却严格维持视觉笔画均衡的专用宽体字族，严禁拿常规字体强行横向缩放拉伸冒充。",
+      "plain": "横向舒展却严格维持视觉笔画均衡的专用宽体字族，严禁拿常规字体强行横向缩放拉伸冒充。 软件机械拉伸会把竖笔画拉肿、横笔画压瘪，彻底毁掉光学均衡；原生 Extended 字族逐笔重绘弧壁与内白，宽而有力。",
+      "core": [
+        "需要宽银幕横向压迫感时，直接调用原生 Extended/Wide 字重文件。",
+        "逐字母检查 H 中横、O 顶底弧与竖干粗细比是否接近和谐一致。",
+        "适当增加字母间距，让宽体大字在横幅海报边缘留出舒朗呼吸。"
+      ],
+      "mistakes": [
+        "偷懒把普通黑体 horizontal scale 拉到 180%：竖腿肥肿丑陋暴露外行。改法：永远换用原生宽体字体。",
+        "拿超宽体排多行窄栏正文：每行只能塞两三个词导致眼球跳断。改法：仅限短促大标题与章节编号。"
+      ],
+      "aliases": [
+        "Extended / Wide Sans-Serif"
+      ],
+      "fit": {
+        "types": "2.39:1 宽银幕片头大字、科技与电子音乐海报标题、汽车与工业品牌主视觉、杂志跨页横幅章标"
+      },
+      "unfit": [
+        "严禁用于多行长正文阅读或手机竖屏极窄栏位。"
+      ],
+      "detail": {
+        "scale": "需要宽银幕横向压迫感时，直接调用原生 Extended/Wide 字重文件。",
+        "measure": "逐字母检查 H 中横、O 顶底弧与竖干粗细比是否接近和谐一致。",
+        "align": "适当增加字母间距，让宽体大字在横幅海报边缘留出舒朗呼吸。",
+        "fallback": "横向舒展却严格维持视觉笔画均衡的专用宽体字族，严禁拿常规字体强行横向缩放拉伸冒充。",
+        "license": "横向舒展却严格维持视觉笔画均衡的专用宽体字族，严禁拿常规字体强行横向缩放拉伸冒充。"
+      },
+      "dims": {
+        "type": "宽体与超宽展幅无衬线 · 需要宽银幕横向压迫感时，直接调用原生 Extended/Wide 字重文件。"
+      },
+      "cases": [
+        {
+          "title": "宽体与超宽展幅无衬线标准示范",
+          "scene": "上下双行 HORIZON 对照：上排原生宽体横竖比例和谐，下排机械拉宽竖柱肥肿 4 倍、横杠压扁如纸。",
+          "motion": "静态细看字形骨架与辅助线，配合长短中文对照核验排印稳健度。"
+        }
+      ],
+      "limits": [
+        "严禁用于多行长正文阅读或手机竖屏极窄栏位。",
+        "偷懒把普通黑体 horizontal scale 拉到 180%：竖腿肥肿丑陋暴露外行。改法：永远换用原生宽体字体。"
+      ],
+      "en": {
+        "name": "Extended / Wide Sans-Serif"
+      }
+    }
+  }
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "漆黑亮金扇形放射几何聚光灯烟雾爵士小号舞台 1920 年代爵士时代",
+      "alt": "1920 年代爵士时代（W0459）原创示范作品：漆黑亮金扇形放射几何聚光灯烟雾爵士小号舞台 1920 年代爵士时代。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "咆哮的二十年代「1920 年代爵士时代（Jazz Age）」戏剧剧照氛围：深邃漆黑与闪耀亮金（Art Deco Gold）极致高对比的复古地下爵士俱乐部舞台，背景立着巨大的镀金扇形放射几何装饰屏风，一道戏剧性银白聚光灯穿透轻柔烟雾打在一把闪亮黄铜萨克斯风与金属立式老麦克风之上，空气中浮荡微醺流光颗粒。画幅 16:9 满出血，零文字招牌。\nGlamorous high-contrast 1920s Jazz Age club stage photograph, 16:9 horizontal full-bleed. Dramatic theatrical spotlights cutting through wisps of hazy smoke onto a gleaming vintage brass saxophone on its stand and a ribbon microphone before towering black-lacquer and burnished-gold Art Deco sunburst fan screens. Rich obsidian blacks, shimmering metallic gold reflections, elegant shallow vintage cinema depth of field and authentic 35mm monochrome-gold film grain, strictly ZERO neon signs, ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-316/W0459",
+      "taskId": "F01-316",
+      "file": "example-gemini-9b05d922.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "9b05d922fc0d723c8a267072d7467305c32ac8998dbb0fa217ab3cbd50a6f939",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "黑金扇形放射屏风与烟雾聚光灯黄铜萨克斯风，爵士年代满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "漆黑与亮金高对比配酒红与翡翠绿点缀的 1920 年代爵士夜色小车站：屋顶山墙与窗框饰有对称金色扇形放射几何线与圆球暖灯，昏暖聚光灯束斜照雾气夜空与几何切面山峰；面朝右侧的女旅人穿酒红珠片流苏低腰直筒短裙、戴珍珠长链与羽毛发带，右手提旧箱；左侧黑金长椅上坐着一只灰猫，旁靠一把铜色萨克斯，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a9233b765226c859abf8551b7459119837efe2c6be747a65930fb4e39677b322",
-      "at": "2026-12-27T18:56:03"
+      "at": "2026-12-27T18:56:03",
+      "superseded": true,
+      "supersededBy": "F01-316",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

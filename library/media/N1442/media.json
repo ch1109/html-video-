@@ -1,0 +1,56 @@
+{
+  "id": "N1442",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准 · 素灰背景深色毛衣女子正面肖像：平光无影态 vs 35° 高位环形鼻影立体塑形态对照",
+      "alt": "严格锁死人物五官与机位：前态正面平光缺乏体积起伏，后态主光移至侧前上方 35° 在鼻翼右下方落出独立小环影，暗颊与背景自然压暗。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Loop Lighting Portrait Pattern (环形鼻影布光): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1935/N1442/before",
+      "file": "before-9a33f494.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "9a33f494b21ce28b25880edc4ff4e7f5e3bcabbaf5080b050f07625de54eb482",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "after",
+      "subject": "终稿 · 素灰背景深色毛衣女子正面肖像：平光无影态 vs 35° 高位环形鼻影立体塑形态对照",
+      "alt": "严格锁死人物五官与机位：前态正面平光缺乏体积起伏，后态主光移至侧前上方 35° 在鼻翼右下方落出独立小环影，暗颊与背景自然压暗。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Loop Lighting Portrait Pattern (环形鼻影布光): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1935/N1442/after",
+      "file": "after-db70f3cf.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "db70f3cfe344da55f65443a7dffccb9505421f5ee8086b8507dfc77875432655",
+      "at": "2026-12-30T22:54:30"
+    },
+    {
+      "role": "example",
+      "subject": "成片 · 环形鼻影布光",
+      "alt": "严格锁死人物五官与机位：前态正面平光缺乏体积起伏，后态主光移至侧前上方 35° 在鼻翼右下方落出独立小环影，暗颊与背景自然压暗。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and color pipeline before/after pair for Loop Lighting Portrait Pattern (环形鼻影布光): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1935/N1442/example",
+      "file": "after-db70f3cf.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "db70f3cfe344da55f65443a7dffccb9505421f5ee8086b8507dfc77875432655",
+      "at": "2026-12-30T22:54:30"
+    }
+  ]
+}

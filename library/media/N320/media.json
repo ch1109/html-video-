@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "原麻画布底陶土赭墨黑鼠尾草绿鹅卵石生物形态有机抽象画",
+      "alt": "有机抽象（W0512）原创示范作品：原麻画布底陶土赭墨黑鼠尾草绿鹅卵石生物形态有机抽象画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "博物馆级现代主义「有机抽象（Organic Abstraction）」原作（致敬 Jean Arp 与生物形态抽象语言）：暖米白原麻画布底上，彻底舍弃任何直线与直角几何，由数枚饱满圆润、如河床鹅卵石、种子胚胎与云朵般的曲线有机色块——温润陶土赭红、哑光墨黑、淡鼠尾草绿与浅沙灰——相互呼吸嵌套浮动，保留微妙真实丙烯与棉布织纹肌理。画幅 3:4 满出血，零文字。\nMuseum-grade modernist Organic Abstraction acrylic painting on raw warm linen canvas, 3:4 vertical full-bleed. Completely devoid of straight lines or rigid grids; harmonious biomorphic curved forms resembling smooth river pebbles, botanical pods, and floating clouds in matte terracotta ochre, velvety carbon black, muted sage green, and warm stone gray nestle effortlessly with balanced negative space. Subtle tactile canvas weave and hand-brushed matte pigment texture, strictly NO shiny 3D blobs, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-254/W0512",
+      "taskId": "F01-254",
+      "file": "example-gemini-26d4a49b.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "26d4a49b3bf3a693e13d1dfdde4db40b1ab359dbb9937152b6fce548498cb873",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "舍弃直线网格的圆润曲线呼吸 nesting，原麻布纹肌理真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "舍弃一切直线棱角与网格的现代有机抽象绘画，完全以如鹅卵石、细胞与植物胚芽般饱满圆润的流线曲线色块构成，边界定型清晰而非液态晕流，以鼠尾草绿、陶土棕、芥末黄、深靛蓝与暖米白正负形相互环抱穿插：中左流畅拱弧隐喻小车站雨棚与蜿蜒铁轨，左下圆润生物形态隐喻提箱旅人，右下弧形长椅窝着一枚圆润猫影，背景流动波浪色块起伏化作远山与云层。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "75fb07c1a07631dce19b897f189588ee794666e4ddf56d79e9d3f9b4a3a19773",
-      "at": "2026-12-27T01:51:46"
+      "at": "2026-12-27T01:51:46",
+      "superseded": true,
+      "supersededBy": "F01-254",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

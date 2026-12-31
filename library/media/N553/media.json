@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "早期意大利木板蛋黄坦培拉石榴树交叉细笔触",
+      "alt": "蛋彩画（W0105）原创示范作品：早期意大利木板蛋黄坦培拉石榴树交叉细笔触。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "古典博物馆级「蛋彩画（Egg Tempera on Panel）」：白垩石膏（Gesso）平滑木板底上，使用蛋黄调和天然群青、朱砂红、孔雀绿与暖金赭矿物粉绘制的静谧庭院裂开石榴枝与一只优雅白鸽；**呈现蛋彩独有的极致干爽如古老壁画般的丝绸哑光粉质、极度清晰细密且略带发光透明感的交叉排笔细痕**，绝无油彩湿亮反光。画幅 2:3 满出血无边框。\nMuseum-authentic early Italian Renaissance Egg Tempera on gessoed wood-panel painting, vertical 2:3 full-bleed. Serene stylized branch laden with split ruby pomegranates and a poised white dove set against a soft luminous muted-gold and lapis-blue sky. Unmistakable egg-tempera qualities: luminous dry silky-matte chalky sheen, exquisitely crisp fine layered cross-hatched delicate sable brushstrokes creating radiant internal glow, faint delicate wood-panel grain subtly visible. Zero thick wet oil gloss. Strictly no text, no halo letters, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-115/W0105",
+      "taskId": "F01-115",
+      "file": "example-gemini-e7b8320a.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "e7b8320ae35f0a26b1e045a01ea019cf7c7fd7a78e0aa08cd101a92f558e5dc4",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "干爽丝绸哑光粉质与微细交叉排笔发光感，古朴木板肌理真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "石膏底木板蛋彩画。画面呈纯粹哑光矿物清透质感、毫无油润光泽，群青天空、起伏山丘、柏树林与木构小站的明暗完全由极细密短促的排线笔触层层织就；木亭下左侧长椅卧着一只狸花猫，身着暗红连帽长袍的旅人右手提旧皮箱望向右侧弯曲铁轨，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3052ba7109ff12d9747c19b01d2a6ce152a24e6502d88de90e83c41e4532d32c",
-      "at": "2026-12-27T18:55:13"
+      "at": "2026-12-27T18:55:13",
+      "superseded": true,
+      "supersededBy": "F01-115",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

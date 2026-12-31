@@ -1,0 +1,56 @@
+{
+  "id": "N1451",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/基准 · 深夜雨后街头电光蓝/洋红灯管男子侧脸：未压缩荧光断层死斑态 vs 参考色域压缩平滑渐变态对照",
+      "alt": "严格锁死雨夜男子侧颜、湿润皮衣与彩色灯管：前态强纯色光溢出形成刺眼色块断层与皮肤紫噪，后态光滑收拢回合法色域，灯芯亮白过渡如丝。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Gamut Compression & Out-of-Gamut Highlight Roll-Off (色域压缩与超色域高光保护): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1955/N1451/before",
+      "file": "before-2a274439.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "2a274439e81284f9b77b843ac84bc885f04fdec63556c92fcd560fe5bfa0b62e",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "after",
+      "subject": "后态/终稿 · 深夜雨后街头电光蓝/洋红灯管男子侧脸：未压缩荧光断层死斑态 vs 参考色域压缩平滑渐变态对照",
+      "alt": "严格锁死雨夜男子侧颜、湿润皮衣与彩色灯管：前态强纯色光溢出形成刺眼色块断层与皮肤紫噪，后态光滑收拢回合法色域，灯芯亮白过渡如丝。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Gamut Compression & Out-of-Gamut Highlight Roll-Off (色域压缩与超色域高光保护): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1955/N1451/after",
+      "file": "after-14e3f5b4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "14e3f5b4eb458352923a856c94a50c6c60889b4e2c739819e00c1cc0623bbccb",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "example",
+      "subject": "成片示范 · 色域压缩与超色域高光保护",
+      "alt": "严格锁死雨夜男子侧颜、湿润皮衣与彩色灯管：前态强纯色光溢出形成刺眼色块断层与皮肤紫噪，后态光滑收拢回合法色域，灯芯亮白过渡如丝。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Gamut Compression & Out-of-Gamut Highlight Roll-Off (色域压缩与超色域高光保护): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1955/N1451/example",
+      "file": "after-14e3f5b4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "14e3f5b4eb458352923a856c94a50c6c60889b4e2c739819e00c1cc0623bbccb",
+      "at": "2026-12-30T22:47:46"
+    }
+  ]
+}

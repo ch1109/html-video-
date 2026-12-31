@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "独立杂志级复古宇航头盔剪影油画云海与橘红半圆数字拼贴",
+      "alt": "数字拼贴（W0272）原创示范作品：独立杂志级复古宇航头盔剪影油画云海与橘红半圆数字拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代先锋独立设计杂志《It's Nice That》级「数字拼贴（Contemporary Digital Collage）」：优雅克制且充满视觉张力的超现实跨媒介重构——1960s 复古胶片颗粒质感银色宇航员头盔局部剪影、一幅宁静古典油画积云海面切片、一块干净利落的哑光炽热橘红几何半圆与细腻扫描纸噪颗粒精准错层叠加，绝不俗艳廉价赛博风，零文字。画幅 1:1 满出血。\nSophisticated contemporary editorial Digital Collage artwork (It's Nice That / modern gallery zine aesthetic), square 1:1 full-bleed. Refined poetic juxtaposition combining a crisp vintage 1960s analog-film cutout of an astronaut helmet visor, a sweeping torn rectangle of muted classical oil-painted storm clouds, a crisp matte vermilion-orange geometric semi-circle, and serene pale cool-gray archival ground dusted with subtle scanner film grain. Thoughtful avant-garde restraint, tactile matte paper-scan unity — strictly NO tacky neon cyberpunk glow, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-195/W0272",
+      "taskId": "F01-195",
+      "file": "example-gemini-884cd052.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "884cd05200345d4f93be1de0152e04efc3b288bc343121745f1a210b4a26aeb9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "胶片头盔、油画云海与红半圆克制先锋重构，无廉价辉光。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用数字图形软件抠图与半透明图层叠加而成的现代数字拼贴。前景站台上以利落白边抠图置入戴礼帽穿风衣右手提棕色旧箱子的旅人与长椅上的灰虎斑猫，中景为欧式山谷小站房与铁轨，背景放大叠合巨幅群山并穿插斜向半透明暖橙、靛蓝与青色反相几何光带，边缘平滑锐利，无纸张翘边或胶痕。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "46f396662b31bc92ae1be666d89be2fefd255832f70c9a6dbb2134821ae6bb2e",
-      "at": "2026-12-27T18:55:36"
+      "at": "2026-12-27T18:55:36",
+      "superseded": true,
+      "supersededBy": "F01-195",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

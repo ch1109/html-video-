@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1920s先锋黑白银盐暗房钢铁桥梁桁架浮云与圆钟多次曝光",
+      "alt": "摄影蒙太奇（W0273）原创示范作品：1920s先锋黑白银盐暗房钢铁桥梁桁架浮云与圆钟多次曝光。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1920–1930年代包豪斯/罗德琴科先锋派「摄影蒙太奇（Vintage Silver-Gelatin Photomontage）」暗房真实叠印作品：极其迷人的浓郁银盐黑白胶片粗颗粒与深邃暗部反差，**通过真实暗房多次曝光剪拼重构——宏大斜向旋转的钢铁大桥桁架结构、柔和翻卷的高空积云、细微奔跑的都市人群长影与一座巨大的古典罗马无字钟面结构无缝交错叠加**，散发工业时代交响诗般的震撼美感。画幅 16:9 满出血。\nAuthentic 1920s-30s avant-garde monochrome silver-gelatin darkroom Photomontage artwork (Moholy-Nagy / Rodchenko urban symphony aesthetic), horizontal 16:9 full-bleed. Seamless layered double-exposure photographic collage fusing towering diagonal steel bridge girders, luminous drifting cumulus clouds, crisp tiny silhouetted striding city commuters with long shadows, and an oversized vintage bare clock-face dial (minimalist tick marks, zero numerals). Authentic rich silver-halide film grain, deep velvety shadows, subtle warm-toned archival photo-paper glow. Strictly NO text, NO numbers, NO modern CGI look, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-196/W0273",
+      "taskId": "F01-196",
+      "file": "example-gemini-4a177036.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "4a177036d4cbacdff91a11ef4758f513fa075afd9f5c4c6b7ff12dfb96ca28ea",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "浓郁银盐颗粒暗房多次曝光，工业交响诗震撼且无字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "由多张黑白银盐与怀旧棕调实拍照片剪贴重组的摄影蒙太奇。顶部拼贴不同色调的蓝灰云天老照片碎片，中景以夸张放大的雪山黑白照片为底，前面拼接棕调木质小车站与空白站牌、比例偏大且受光方向独立的礼帽大衣旅人（右手提旧皮箱）以及略微放大的黑白虎斑猫照片，前景为斜向拼接的铁轨实拍。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c21eebcde5f8df2df0f8aaa93088115ee8f958b503194400d90bf6ff2a42caa4",
-      "at": "2026-12-27T18:55:37"
+      "at": "2026-12-27T18:55:37",
+      "superseded": true,
+      "supersededBy": "F01-196",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

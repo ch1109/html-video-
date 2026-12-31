@@ -1,0 +1,68 @@
+{
+  "id": "N1512",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T23:52:50",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P0 创意编程动态样片与可复现配方入库（W2113 细胞晶格 Worley 噪声）",
+  "patch": {
+    "name": "细胞晶格 Worley 噪声",
+    "summary": "在均匀网格单元内各置一个随机种子点，计算每个像素到最近特征点距离 F1 与次近距离 F2 组合生成细胞纹。",
+    "lib": "M01",
+    "sub": "图形",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P0/W2113/N1512",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for Worley Cellular Noise (细胞晶格 Worley 噪声), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "在均匀网格单元内各置一个随机种子点，计算每个像素到最近特征点距离 F1 与次近距离 F2 组合生成细胞纹。",
+      "plain": "在均匀网格单元内各置一个随机种子点，计算每个像素到最近特征点距离 F1 与次近距离 F2 组合生成细胞纹。 空间内随机特征点缓慢滑移，实时按最近距离差值勾勒干裂土地、水波焦散与生物细胞膜",
+      "core": [
+        "仅检查像素所在网格及其 3×3 邻域即可精确求得全局最近点。",
+        "直接输出 F2 − F1 清晰勾勒锐利多孔石材裂隙与蜂窝边界。",
+        "结合特征点微小周期振荡即可获得无缝丝滑水波焦散动态。"
+      ],
+      "mistakes": [
+        "跨网格边界漏查 3×3 邻域导致格子边缘出现生硬断裂直线。",
+        "直接用随机无网格点暴力循环，高分辨率下算力瞬间爆炸。"
+      ],
+      "aliases": [
+        "Worley Cellular Noise"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "细胞晶格 Worley 噪声",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "空间内随机特征点缓慢滑移，实时按最近距离差值勾勒干裂土地、水波焦散与生物细胞膜",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "细胞晶格 Worley 噪声 · 仅检查像素所在网格及其 3×3 邻域即可精确求得全局最近点。",
+        "rhythm": "细胞晶格 Worley 噪声 · 直接输出 F2 − F1 清晰勾勒锐利多孔石材裂隙与蜂窝边界。"
+      },
+      "cases": [
+        {
+          "title": "细胞晶格 Worley 噪声确定性演算",
+          "scene": "空间内随机特征点缓慢滑移，实时按最近距离差值勾勒干裂土地、水波焦散与生物细胞膜",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-4c56f5b7.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "跨网格边界漏查 3×3 邻域导致格子边缘出现生硬断裂直线。"
+      ],
+      "en": {
+        "name": "Worley Cellular Noise"
+      }
+    }
+  }
+}

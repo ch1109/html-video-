@@ -1,0 +1,39 @@
+{
+  "id": "N1353",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 复古旁轴相机模具：严重拉伸歪斜畸变棋盘格 vs 纹素密度均匀等大正方 UV 棋盘格对照",
+      "alt": "严格锁死无品牌旁轴相机机身、转盘与圆筒镜头位置：前态镜头侧壁拉成面条状、各面格子大小悬殊；后态机身全表面呈现极其规整等大、直角无歪斜的正方形 UV 棋盘格。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for UV Unwrapping & Texel Density (UV 展开与纹素密度规范), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1735/N1353/before",
+      "file": "before-988b2f57.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "988b2f57cd559798c189c4b4da6d35fe3b851a2aa50c3a8671337367eeb9679f",
+      "at": "2026-12-30T21:15:42"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 复古旁轴相机模具：严重拉伸歪斜畸变棋盘格 vs 纹素密度均匀等大正方 UV 棋盘格对照",
+      "alt": "严格锁死无品牌旁轴相机机身、转盘与圆筒镜头位置：前态镜头侧壁拉成面条状、各面格子大小悬殊；后态机身全表面呈现极其规整等大、直角无歪斜的正方形 UV 棋盘格。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for UV Unwrapping & Texel Density (UV 展开与纹素密度规范), identical camera framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1735/N1353/after",
+      "file": "after-c62ae453.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "c62ae453663a4d2a24582f88cc6b45657ea1e489de91accea43f870c1d212bca",
+      "at": "2026-12-30T21:15:42"
+    }
+  ]
+}

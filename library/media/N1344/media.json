@@ -1,0 +1,39 @@
+{
+  "id": "N1344",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 工业舱门装甲板模块：光秃纯低模壳体 vs 法线与 AO 贴图烘焙细节终态对照",
+      "alt": "严格锁死低模舱门装甲板完全相同的多边形外轮廓剪影与光位：前态面板光秃无任何装饰细节，后态瞬间浮现沉头铆钉阵、接缝刻槽与散热百叶格栅。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for High-to-Low Normal & Detail Baking (高模细节法线烘焙与贴图映射), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1697/N1344/before",
+      "file": "before-0d588de4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "0d588de49037a83af3628fea634c79dc84bd21c0373e442c7eaba2ca9ef11639",
+      "at": "2026-12-30T21:13:31"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 工业舱门装甲板模块：光秃纯低模壳体 vs 法线与 AO 贴图烘焙细节终态对照",
+      "alt": "严格锁死低模舱门装甲板完全相同的多边形外轮廓剪影与光位：前态面板光秃无任何装饰细节，后态瞬间浮现沉头铆钉阵、接缝刻槽与散热百叶格栅。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for High-to-Low Normal & Detail Baking (高模细节法线烘焙与贴图映射), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1697/N1344/after",
+      "file": "after-d1d238a1.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "d1d238a1938b709d7b21708a9eb3cba0f2f083efe41052d1fda952935ac2e020",
+      "at": "2026-12-30T21:13:31"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1930s橡皮管动画复古胶片颗粒吹萨克斯风大白手套小黑猫",
+      "alt": "美式复古卡通（W0229）原创示范作品：1930s橡皮管动画复古胶片颗粒吹萨克斯风大白手套小黑猫。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1930年代早期 Fleischer 黄金时代「美式复古卡通（Vintage 1930s Rubber Hose Cartoon）」真实老胶片翻拍帧：微暖深棕灰怀旧胶片色调、轻微自然老片划痕噪点与柔和边缘暗角；一只拥有标志性**光滑弹性弯曲无肘关节「橡皮管」四肢、经典大白棉手套与派饼切口大眼睛**的小黑猫，正欢快摇摆着吹奏一支复古黄铜萨克斯风，站立在手绘灰调爵士小巷里。严格零文字。画幅 4:3 满出血。\nAuthentic 1930s vintage Rubber Hose animated cartoon film-still capture (early Fleischer / Max Fleischer analog era), horizontal 4:3 full-bleed. A cheerful classic ink-black cartoon cat with iconic bouncy boneless rubber-hose limbs, oversized plump white gloves, pie-cut vintage eyes, and a jaunty smile sways enthusiastically playing a curving brass saxophone in a moody hand-painted sepia-gray twilight alleyway. Authentic dusty sepia-and-charcoal vintage monochrome film palette with delicate natural celluloid grain, faint micro-scratches, soft vintage lens vignette. Strictly NO text, NO logos, NO modern clean vector sheen, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-169/W0229",
+      "taskId": "F01-169",
+      "file": "example-gemini-4dfb5c2b.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "4dfb5c2b7c5ce5f29c09ed87727ae0e1e150b0ee63c7a9261956a6db38b0dccd",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "弹性橡皮管四肢与复古深棕灰老片划痕噪点，年代感十足。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版暖灰褪色老黑白胶片质感美式 1930 年代橡皮管复古卡通：画面微带颗粒与柔暗角，左侧木棚车站长椅上坐着一只穿白手套与白短靴、咧嘴大笑的黑毛拟人卡通猫，具标志性三角缺口“饼状眼”与弯曲软管四肢；中央站着戴鸭舌帽、穿背心、右手叉腰左手提打补丁旧皮箱的橡皮管四肢饼状眼旅人；右侧弯轨远处山谷驶来一列冒烟复古蒸汽火车。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "df0bb7f75acecf94ed659959e308dad4a3cc69543dfe43e329477dd51359f7f2",
-      "at": "2026-12-27T18:55:26"
+      "at": "2026-12-27T18:55:26",
+      "superseded": true,
+      "supersededBy": "F01-169",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

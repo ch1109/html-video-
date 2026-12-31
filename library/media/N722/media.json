@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "低照度哥特拱窗微光深胡桃木顶天书架烛台黄铜眼镜旧书暗黑学院风",
+      "alt": "暗黑学院风（W0482）原创示范作品：低照度哥特拱窗微光深胡桃木顶天书架烛台黄铜眼镜旧书暗黑学院风。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "典雅沉郁的「暗黑学院风（Dark Academia）」摄影：阴沉秋雨午后，高挑哥特尖拱彩窗漏入冷青微光，一座深胡桃木顶天古旧图书馆书桌一角，一盏摇曳低垂黄铜烛台映亮一摞无字皮面烫金暗红与墨绿精装旧书、一副玳瑁圆框眼镜、墨水瓶与搭在椅背上的深褐粗花呢大衣。黑棕、墨绿与酒红深邃低照度，极富文学电影底蕴。画幅 3:4 满出血，零可读文字。\nRich moody Dark Academia editorial photograph, 3:4 vertical full-bleed. Soft overcast rainlight filtering through a tall arched Gothic mullioned library window onto a worn dark walnut desk surrounded by soaring floor-to-ceiling antique wooden shelves; a single low flickering brass taper candle illuminates stacked blank oxblood and emerald leather volumes, round tortoiseshell glasses, a heavy glass inkwell, and a draped brown herringbone tweed jacket. Deep low-key palette of espresso brown, forest green, burgundy, and antique gold, subtle film grain, strictly ZERO readable titles or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-336/W0482",
+      "taskId": "F01-336",
+      "file": "example-gemini-9963ca5d.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "9963ca5dd4076a3f15687205cdfc7a887a28599db61158d9f067cbdd32e8fd38",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "哥特拱窗烛台、胡桃木顶天书架与粗花呢西装，暗黑学院典雅。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "深棕、炭黑、墨绿与秋叶暗红低明度配色的暗黑学院风秋雨石木小车站：哥特式尖拱门窗内隐见塞满古籍的深胡桃木书架、点亮蜡烛的黄铜烛台与古典半身石像，檐下暖黄提灯照亮湿漉漉的石板站台；穿棕色粗花呢西装、黑高领毛衣、格纹呢裤与牛津鞋的旅人面朝右站立、右手提旧皮箱，雕花深木长椅上趴着一只花猫并摞着一叠无字精装旧书，远方是阴云冷雾笼罩的深山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "90cf9fe74243954a6708bb219a9e3e5c08410aedfd66239b9333c41aaa8b881d",
-      "at": "2026-12-27T18:56:10"
+      "at": "2026-12-27T18:56:10",
+      "superseded": true,
+      "supersededBy": "F01-336",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

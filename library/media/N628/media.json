@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "发条齿轮、古钟表与黑白阶梯撕纸拼贴",
+      "alt": "复古杂志拼贴（方幅 1:1）独立原创示范作品：发条齿轮、古钟表与黑白阶梯撕纸拼贴",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-016/W0276",
+      "taskId": "F01-016",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/E03/F01-016/images/01.jpg",
+      "prompt": "达达与复古杂志手工拼贴：黑白网点齿轮、阶梯、邮票齿边与黄铜指针层层叠压配朱红圆盘，撕纸毛边与真实接触影自然，零可读文字。",
+      "file": "example-gemini-a63c555e.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "a63c555e22ef3a374483b9a4cd6eaea423eead5e1ab2b78b27093953ba98208e",
+      "qualityScore": 95,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "达达与复古杂志手工拼贴：黑白网点齿轮、阶梯、邮票齿边与黄铜指针层层叠压配朱红圆盘，撕纸毛边与真实接触影自然，零可读文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "20世纪中叶泛黄彩印画报剪裁叠贴而成的复古杂志拼贴，四周留有老旧泛黄底纸与细微折痕。天空由数片浅蓝彩印纸片拼接，雪山、松树、左侧木质山谷小车站、穿驼色大衣戴贝雷帽右手提棕色皮箱的复古女旅人与左侧长椅上的猫均可见利落手剪纸边与细密复古半调彩印网点。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3154c50953b96e2ed1358bd466857a8b99563986e5619d4219b9e5f8559b74d7",
-      "at": "2026-12-27T18:55:37"
+      "at": "2026-12-27T18:55:37",
+      "superseded": true,
+      "supersededBy": "example-gemini-a63c555e.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

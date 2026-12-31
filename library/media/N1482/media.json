@@ -1,0 +1,61 @@
+{
+  "id": "N1482",
+  "items": [
+    {
+      "role": "video",
+      "subject": "互动投票与二选一弹卡",
+      "alt": "暗暖纪实背景右侧滑入瑞士高对比二选一投票弹卡，伴随票数条动态增长与倒计时推进",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Interactive Poll Overlay Card (互动投票与二选一弹卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2038/N1482/video",
+      "file": "video-bcb40906.mp4",
+      "poster": "video-bcb40906.jpg",
+      "code": "video-bcb40906.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "bcb409067d4abb0cee467d02378f5da0780f0d6d08dc0c34b07cc72800daa289",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 互动投票与二选一弹卡",
+      "alt": "暗暖纪实背景右侧滑入瑞士高对比二选一投票弹卡，伴随票数条动态增长与倒计时推进",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Interactive Poll Overlay Card (互动投票与二选一弹卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2038/N1482/kf1",
+      "file": "kf1-bcb40906.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "137307de24d5cbeddd52250da1df9f02ff1bd84832c146f81ef946b01ae101e7",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 互动投票与二选一弹卡",
+      "alt": "暗暖纪实背景右侧滑入瑞士高对比二选一投票弹卡，伴随票数条动态增长与倒计时推进",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Interactive Poll Overlay Card (互动投票与二选一弹卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2038/N1482/kf2",
+      "file": "kf2-bcb40906.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "63cc9ab7a9aa2d115cea666b25e95d44e7cfe0aa466b73fbdf4535160bf8454b",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "悬浮风力机械灯塔精密结构蓝图级数字线稿",
+      "alt": "数字线稿（W0299）原创示范作品：悬浮风力机械灯塔精密结构蓝图级数字线稿。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级日本/欧洲影视游戏概念设计师数位板原稿「数字线稿（Clean Concept Digital Line Art）」：极净淡冷灰背景上，**完全依靠极其流畅、富有粗细弹性压感变化的纯黑数字清晰墨线**，描绘一座结构逻辑极其严谨精妙的悬浮风力机械灯塔——交错桁架钢梁、精密帆翼舵面、旋转灯罩舱室与外挂阶梯平台，零涂色零阴影涂抹零任何文字标注。画幅 2:3 满出血。\nPrestige concept-artist crisp pressure-sensitive digital ink line art on clean pale cool-gray matte canvas, vertical 2:3 full-bleed. Monumental imaginative floating mechanical wind-powered lighthouse island suspended cleanly above stylized minimal cloud wisps: meticulously engineered interlocking steel trusses, taut articulated canvas sail-wings, delicate catwalk stairs, and a faceted glass beacon housing. Pure expressive tapering black linework showing master-level structural perspective and confident line-weight hierarchy — strictly ZERO coloring, ZERO gray fill wash, ZERO text labels or dimensions, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-217/W0299",
+      "taskId": "F01-217",
+      "file": "example-gemini-4ced1fad.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "4ced1fad8ab180b893a7eb6c9a0ab792b771cda911245fd48ded0074b614301d",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "极细工程线宽变化与结构穿插严谨，全图零乱码文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版纯白数码画布上的干净纯黑数字线稿：无任何填色、灰阶或纸纹杂讯，全幅由光滑锋利、粗细随压感自然收尖的黑色闭合电子线条绘制；左侧为木质雨棚小车站（檐下挂无字空白站牌）与路灯，长椅上端坐一只猫；戴帽穿长风衣与围巾的旅人站在月台，右手提一只方形旧皮箱；右侧弧形铁轨与电线杆延伸向高耸远山与松林。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bf2c0c1e5fd08e35adcb4044d452ba55f85a70f8d49edb1c1420e6451b171af1",
-      "at": "2026-12-27T18:55:30"
+      "at": "2026-12-27T18:55:30",
+      "superseded": true,
+      "supersededBy": "F01-217",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

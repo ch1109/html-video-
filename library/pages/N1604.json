@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1604",
+  "enName": "Bold Shelf-Impact Packaging",
+  "definition": "为三米开外的商超货架而生：靠整块高纯度色墙陈列与极粗简短口味大词在半秒内截获匆忙扫视的注意力。",
+  "fitTasks": [
+    "品牌标识与规范设计",
+    "包装与印刷工艺打样",
+    "长短中文排印对照",
+    "跨媒介视觉延展"
+  ],
+  "fitLimit": "不适合省略净空线、色比或印前出血规则的粗制投放。",
+  "whyItWorks": "四支哑光铝罐紧贴并排撞色墙（明黄/珊瑚/钴蓝/薄荷绿），粗无衬线直标 YUZU/BERRY/SODA/MINT",
+  "howToMake": [
+    "让单一高饱和专色铺满 80% 罐体面积，多口味并排立刻成墙。",
+    "口味主词仅留 1 个粗壮大词顶格居中，三米外依然清晰秒读。",
+    "用哑光涂装控住高光反光，确保色块饱而不廉价油腻。"
+  ],
+  "commonPitfalls": [
+    "正面铺满细碎果肉写真加十几个卖点圆贴：远看沦为噪点糊块。",
+    "四款口味共用相近粉白底色：货架上完全分不清谁是谁。"
+  ],
+  "coreTraits": [
+    {
+      "label": "核心规范",
+      "text": "让单一高饱和专色铺满 80% 罐体面积，多口味并排立刻成墙。"
+    },
+    {
+      "label": "质感把控",
+      "text": "口味主词仅留 1 个粗壮大词顶格居中，三米外依然清晰秒读。"
+    },
+    {
+      "label": "落地收口",
+      "text": "用哑光涂装控住高光反光，确保色块饱而不廉价油腻。"
+    }
+  ],
+  "generalPromptZh": "制作「货架冲击快消包装」印刷出版与品牌级满出血示范：让单一高饱和专色铺满 80% 罐体面积，多口味并排立刻成墙。 口味主词仅留 1 个粗壮大词顶格居中，三米外依然清晰秒读。 用哑光涂装控住高光反光，确保色块饱而不廉价油腻。，严禁伪字乱码、塑料假高光与真实第三方商标。",
+  "generalPromptEn": "Full-bleed archival print & packaging demonstration for Bold Shelf-Impact Packaging (货架冲击快消包装): authentic physical paper/ink texture, crisp accurate typography, restrained palette, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "plate",
+      "media": "file:N1604/example-974b3e3b.webp",
+      "title": "货架冲击快消包装 · 印刷级示范",
+      "shortTitle": "示范图版",
+      "topicTag": "商业设计",
+      "storyNote": "四支哑光铝罐紧贴并排撞色墙（明黄/珊瑚/钴蓝/薄荷绿），粗无衬线直标 YUZU/BERRY/SODA/MINT",
+      "highlights": "满罐撞色墙半秒抓眼球"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V02 · 货架冲击快消包装",
+      "title": "满罐撞色墙半秒抓眼球",
+      "longTitle": "在快消包装正面色块安全区内清爽安排长中文口味副标与净含量",
+      "lead": "把货架当成一幅巨大的拼色海报，距离越远越凸显简洁威力。",
+      "stat": "2K+",
+      "statLabel": "出版级原生分辨率",
+      "imageNote": "四支哑光铝罐紧贴并排撞色墙（明黄/珊瑚/钴蓝/薄荷绿），粗无衬线直标 YUZU/BERRY/SODA/MINT",
+      "items": [
+        {
+          "label": "核心规范",
+          "value": "让单一高饱和专色铺满 80% 罐体面积，多口味并排立刻成"
+        },
+        {
+          "label": "工艺质感",
+          "value": "口味主词仅留 1 个粗壮大词顶格居中，三米外依然清晰秒读"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "正面铺满细碎果肉写真加十几个卖点圆贴：远看沦为噪点糊块。"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "货架冲击快消包装正例",
+        "hint": "主标与核心符号各自呼吸充裕，长中文折行自然不挤占工艺细节。",
+        "order": [
+          {
+            "step": 1,
+            "label": "锚定核心主标/符号",
+            "x": 28.0,
+            "y": 18.0
+          },
+          {
+            "step": 2,
+            "label": "凝视材质工艺主体",
+            "x": 52.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫规范标注落款",
+            "x": 74.0,
+            "y": 82.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱过满反例",
+        "hint": "满版堆叠无关贴纸、冗余色块与细小密字，瞬间压垮识别重心。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被喧宾夺主杂色拉走",
+            "x": 78.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "勉强辨认被盖主体",
+            "x": 48.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻规格与落款",
+            "x": 24.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T00:37:38"
+}

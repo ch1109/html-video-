@@ -1,0 +1,56 @@
+{
+  "id": "N1430",
+  "items": [
+    {
+      "role": "before",
+      "subject": "对照基准 · 雨夜老式高架桥空街：16mm 直线矫正笔直桥墩 vs 8mm 鱼眼极度桶形弧弯包裹对照",
+      "alt": "同一高架桥湿街与路灯：前态所有混凝土桥墩与梁肋严格笔直，后态强烈向外弯曲成饱满圆弧，释放狂放街头包裹动势。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Fisheye Extreme Distortion (8mm) (鱼眼超广畸变): 低机位湿润高架桥下仰拍，对比 16mm 直线矫正超广角与 8mm 满画幅对角鱼眼桶形弯曲。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1907/N1430/before",
+      "file": "before-54b9204e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "54b9204e98838d809a0861b41d9067b8b9cd6d32405678f04f07b3ae816d0017",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "after",
+      "subject": "标准光学 · 雨夜老式高架桥空街：16mm 直线矫正笔直桥墩 vs 8mm 鱼眼极度桶形弧弯包裹对照",
+      "alt": "同一高架桥湿街与路灯：前态所有混凝土桥墩与梁肋严格笔直，后态强烈向外弯曲成饱满圆弧，释放狂放街头包裹动势。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Fisheye Extreme Distortion (8mm) (鱼眼超广畸变): 低机位湿润高架桥下仰拍，对比 16mm 直线矫正超广角与 8mm 满画幅对角鱼眼桶形弯曲。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1907/N1430/after",
+      "file": "after-da656251.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "da656251c459b5cba2852db5dbbe179ac3a68f16112da78570f6dbeeb232c39d",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 鱼眼超广畸变",
+      "alt": "同一高架桥湿街与路灯：前态所有混凝土桥墩与梁肋严格笔直，后态强烈向外弯曲成饱满圆弧，释放狂放街头包裹动势。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Fisheye Extreme Distortion (8mm) (鱼眼超广畸变): 低机位湿润高架桥下仰拍，对比 16mm 直线矫正超广角与 8mm 满画幅对角鱼眼桶形弯曲。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1907/N1430/example",
+      "file": "after-da656251.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "da656251c459b5cba2852db5dbbe179ac3a68f16112da78570f6dbeeb232c39d",
+      "at": "2026-12-30T22:27:54"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "N1357",
+  "items": [
+    {
+      "role": "video",
+      "subject": "时间重映射与变速抽帧",
+      "alt": "深石墨展台双轨对比恒定 1.0x 匀速与 4x→0.2x→4x 变速重映射，中段展开冷白时间张力环与实时速率曲线。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Time Remapping & Speed Ramping (时间重映射与变速抽帧) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P0/W1739/N1357/video",
+      "file": "video-eaeb2d28.mp4",
+      "poster": "video-eaeb2d28.jpg",
+      "code": "video-eaeb2d28.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "eaeb2d286c6c584942c124347a5a80ff766e85b00c8896c76d99925848b6add2",
+      "at": "2026-12-30T21:31:48"
+    }
+  ]
+}

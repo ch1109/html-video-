@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "巨构清水混凝土悬挑纪念馆粗粝木纹仰拍",
+      "alt": "粗野主义设计（W0067）原创示范作品：巨构清水混凝土悬挑纪念馆粗粝木纹仰拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实建筑摄影（Brutalism 粗野主义巨构）：低角度斜仰拍一座 1960 年代宏大冷峻的清水混凝土悬挑艺术馆外立面，裸露的粗犷横向木模板浇筑印痕、均匀分布的对拉螺栓孔、厚重沉稳的深陷几何窗口与如雕塑般压迫的巨型硬朗斜影；高对比冷灰阴晴天光凸显原始材料力量感。画幅 3:2 满出血无边框。\nMonumental architectural fine-art photograph of a 1960s Brutalist poured-concrete civic building, horizontal 3:2 full-bleed. Dramatic low-angle perspective highlighting massive cantilevered raw board-formed concrete volumes, deeply recessed geometric concrete louvers, visible horizontal timber shuttering grain, and tidy circular tie-rod holes. Crisp high-contrast cool daylight carving severe dark diagonal shadows across textured gray concrete against a clear pale slate sky. Austere honest structural power. Strictly no text, no signage, no logos, no people clutter, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-085/W0067",
+      "taskId": "F01-085",
+      "file": "example-gemini-10895125.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "10895125a6fe1f4ff19af25d7e0bdb9678e54abbe10e8e6b8295e794e73c90fb",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "低角度清水混凝土悬挑巨构，木模板纹路、螺栓孔与雕塑级深斜影冷峻震撼，零杂物零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以粗野主义裸露混凝土巨构建筑语言呈现阴云山谷中的铁道小车站：整座站房由未经粉刷、保留粗糙木模板印痕与雨水斑驳痕迹的灰暗混凝土巨型悬挑立方体、厚重承重板与粗大垂直肋条直接堆叠而成，立面密布高度重复的深凹方格窗洞，冷硬肃穆压迫感强；底部冷灰月台上，一名穿深黑大衣、左手提旧皮箱的旅人显得格外渺小，右侧厚重一体化裸混凝土长凳上蜷卧着一只虎斑猫，背后阴雾笼罩灰暗陡峭岩山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ae9d26afd533006ceaed5fbe7b12ff72e4f83da84964a693d4dc66eb7deb2d8b",
-      "at": "2026-12-27T18:55:05"
+      "at": "2026-12-27T18:55:05",
+      "superseded": true,
+      "supersededBy": "F01-085",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

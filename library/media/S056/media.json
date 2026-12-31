@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "无灭点正交斜俯切面黑胶咖啡吧与屋顶绿植书廊等距三维",
+      "alt": "等距三维（W0401）原创示范作品：无灭点正交斜俯切面黑胶咖啡吧与屋顶绿植书廊等距三维。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极高秩序感的「等距三维（Isometric 3D）」切面建筑小景（无痛置换 S056 旧小车站，完整保留原有有效副图）：纯淡雾蓝灰无缝底上悬空立着一座严格无近大远小灭点、平行边线等宽延伸的斜角切面二层木质小建筑——一楼为摆满彩色黑胶与黄铜唱机的温暖小咖啡吧，二楼为露天屋顶绿植书廊，切面边缘工整暴露混凝土楼板与泥土夹层。画幅 1:1 满出血，零文字。\nCrisp orthographic Isometric 3D cutaway diorama render, 1:1 square full-bleed. Floating against a clean muted mist-blue seamless backdrop, a strictly parallel-projected (zero vanishing point) two-story wooden corner shop slice reveals a cozy vinyl record espresso bar downstairs with shelves of blank colored sleeves and a sunlit rooftop garden reading terrace upstairs. Clean beveled architectural slab cross-sections along the cut edges, soft pleasant daylight plus warm interior accents, strictly ZERO text or readable signs.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-269/W0401",
+      "taskId": "F01-269",
+      "file": "example-gemini-5a97aaab.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "5a97aaab0f1b57c833da6d8e4a6d6ed0a83bce101922041c277478531fc6f56e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "平行边线等宽切面楼板工整精细，零文字（保留原有有效副图）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "等距斜俯视视角下的微缩车站模型悬浮在暖灰色纯色背景中，没有近大远小的透视变形。场景由哑光纸板与积木块搭成，配色克制在灰白、暖红、橄榄绿与木色之间，每个块体呈现顶面亮、左右两面明度不同的三面阶调；阶梯状山坡前是红顶候车亭与铁轨，站台上有人提箱站立，长椅上坐着一只小猫。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "be37d388859bf0697d2a71849a7ab144a3289931c3d556e6dae8146add5715f6",
-      "at": "2026-12-24T22:54:43"
+      "at": "2026-12-24T22:54:43",
+      "superseded": true,
+      "supersededBy": "F01-269",
+      "supersededAt": "2026-12-29T13:13:07"
     },
     {
       "role": "example",

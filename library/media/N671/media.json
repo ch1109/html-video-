@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深夜松林空地双瞳反光梅花鹿荧光磷绿雪花噪点 NVG 夜视",
+      "alt": "夜视影像（W0377）原创示范作品：深夜松林空地双瞳反光梅花鹿荧光磷绿雪花噪点 NVG 夜视。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实微光荧光绿夜视仪（NVG Phosphor Green）野外生态观测画面：深夜漆黑松林空地上一头野生梅花鹿警觉抬头，双瞳反射微弱高亮荧光点光。整幅画幅通体呈现经典荧光黄绿与墨绿单色阶，满布粗大真实的微光放大雪花颗粒噪点，远处微光炸出轻度光晕，四周带自然目镜圆形暗角。严禁出现准星文字、电池图标或乱码！画幅 4:3 满出血。\nAuthentic green-phosphor night vision (NVG) wildlife observation photograph, 4:3 full-bleed. A wild roe deer pausing alertly at the edge of a pitch-dark pine clearing at midnight, eyes catching faint reflective eyeshine. Entire scene rendered exclusively in glowing phosphor green and deep emerald monochrome tones, blanketed in coarse authentic electronic image-intensifier scintillation snow noise, subtle blooming around bright spots, and soft circular ocular vignetting at the corners, strictly ZERO crosshairs, ZERO battery HUD, ZERO text or numbers.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-250/W0377",
+      "taskId": "F01-250",
+      "file": "example-gemini-c8be4173.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "c8be417321cc5547ad5e0f5e5fc690cce1b7ff65170f420d3bfb5f63b748db7e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "经典荧光绿单色阶、雪花闪烁噪点与目镜圆形暗角，零准星 HUD 乱码。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "单筒夜视仪视角下的夜间山脚小车站，整幅锁定在荧光绿单色阶，满屏布满粗糙高感电子雪花噪点，画幅左右与四角被圆形黑框暗角紧密裁切；棚顶小灯及右侧远处铁道灯点被强烈增亮炸开圆形明亮泛晕，左侧长椅上卧着一只猫，站台中央一名穿大衣的旅人侧身面向右侧、右手提着旧皮箱，背后是夜色中的山峦，画面绝对纯净无时间码与文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "211d46fabbe7e31517e4c7cc715c7f78d95d8aacf65b208c6d1050a4dbfb2b13",
-      "at": "2026-12-27T18:55:51"
+      "at": "2026-12-27T18:55:51",
+      "superseded": true,
+      "supersededBy": "F01-250",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

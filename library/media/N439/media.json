@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "朱红明黄翠绿木版套印双鲤跃荷塘祥云满幅民间中国年画",
+      "alt": "中国年画（W0420）原创示范作品：朱红明黄翠绿木版套印双鲤跃荷塘祥云满幅民间中国年画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正民间木版套印「中国年画」质感：朴实微粗的暖米白手工宣纸上，饱满粗壮的传统黑墨套版轮廓线条，**满幅铺陈高饱和热烈的大红、明黄、翠绿、宝蓝平涂套色**，描绘两条丰腴灵动的红金大鲤鱼跃出硕大荷叶粉莲塘水、卷起喜庆祥云水波纹，构图饱满热闹充满民间生命力（略带手工套版 1mm 自然微错位）。严禁福字乱码！画幅 1:1 满出血。\nAuthentic traditional Chinese folk woodblock New Year print (nianhua) on slightly textured warm off-white paper, 1:1 square full-bleed. Bold sturdy hand-carved black outline blocks filled with exuberant flat-printed saturated vermilion red, bright canary yellow, emerald green, and cobalt blue with charming slight manual block misregistration. Subject: two plump joyful red-and-gold carp leaping amidst lush blooming lotus flowers, curling waves, and auspicious clouds filling the composition richly. Strictly ZERO Chinese characters or fake stamps.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-290/W0420",
+      "taskId": "F01-290",
+      "file": "example-gemini-6207c981.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "6207c981aa9748b7831893efa99f4ce6ea4296282833a6ba0768dc6223891e1e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "饱满民间木版套印双鲤跃荷，热烈生动零乱码福字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用传统民间木版套印中国年画风格绘制满幅对称喜庆的山脚小车站：四周环绕红黄绿莲花盘长吉祥边框，中央黄瓦红柱中式站亭悬挂无字红匾与红灯笼，空中满布红黄蓝彩色祥云与飞燕，前景铁轨下方饰以莲花锦鲤水波纹；左侧红袄绿滚边旅人右手提旧皮箱立于亭前，右侧雕花木长椅上端坐一只橘白花猫，两侧青绿山峰与桃花松树对称呼应，全程零汉字零对联。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1123ed435a0be97c9678c02de7c18964dfb860d50c9d1a3d19acd4ec60c6142d",
-      "at": "2026-12-27T15:02:03"
+      "at": "2026-12-27T15:02:03",
+      "superseded": true,
+      "supersededBy": "F01-290",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

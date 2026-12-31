@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深夜旧瓷砖便利店饮料柜前灰卫衣青年弱直闪一次性相机抓拍",
+      "alt": "一次性相机（W0355）原创示范作品：深夜旧瓷砖便利店饮料柜前灰卫衣青年弱直闪一次性相机抓拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 90 年代塑料透镜一次性胶片相机抓拍（带弱正面机顶直闪）：深夜空荡荡的旧瓷砖走廊与老式无标玻璃饮料冰柜前，一位穿宽松灰卫衣的年轻人侧背影伸手拉门，瓶罐折射硬白闪光点，地面与墙面偏黄绿荧光灯色偏。中心略清而四角明显塑料镜柔焦与暗角，粗糙彩负颗粒，极其真实的生活抓拍而非电影打光。画幅 4:3 满出血，零文字商标。\nAuthentic 1990s plastic-lens disposable 35mm film camera snapshot with weak built-in direct flash, 4:3 full-bleed. Candid slightly skewed back view of a friend in an oversized gray hoodie opening a blank unbranded glass beverage cooler in a tiled late-night shop corner. Harsh frontal flash glare on glass, sickly greenish-yellow fluorescent ambient spill in background, sharpish center degrading into noticeably soft smeared corners, heavy dark vignetting, coarse film grain, raw unglamorous everyday snap, strictly NO readable text or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-234/W0355",
+      "taskId": "F01-234",
+      "file": "example-gemini-3d61426a.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "3d61426ac9c31e0340420e1679629f5a6e548420574380ee8b359e956a9e215e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实荧光灯黄绿偏色、玻璃反光与塑料镜边角暗角颗粒，毫无摆拍 AI 味。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "傍晚暗光下的山脚小车站站台，机顶弱直闪突然照亮前景旧木长椅与椅上蹲坐的狸花猫，光线向后迅速变暗；中景站立的旅人穿土棕外套背身偏右、右手提着旧皮箱，远方山影与铁轨浸在偏黄绿暗调与明显粗颗粒中，四角暗角明显、边缘略柔，中远景清晰无浅景深虚化，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5ac779cd0e7742689449f712371576e23dbcb95f5a4573998efa081f6c6fd5e2",
-      "at": "2026-12-27T18:55:48"
+      "at": "2026-12-27T18:55:48",
+      "superseded": true,
+      "supersededBy": "F01-234",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高光亮粉烤漆气球造型雕塑与波浪涂鸦背景",
+      "alt": "新波普艺术（W0050）原创示范作品：高光亮粉烤漆气球造型雕塑与波浪涂鸦背景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代新波普艺术（Neo-Pop）画廊级作品：一座宛如镜面不锈钢高光烤漆的鲜艳玫红与电镀金折叠气球兔雕塑，置于明亮柠檬黄、电光青与纯白交错的扁平几何波浪与漫画网点背景前；完美光滑的反射高光、极致甜美炫目的消费主义流行视觉语言与高饱和撞色冲击。画幅 1:1 满出血无边框。\nContemporary gallery-grade Neo-Pop artwork, square 1:1 full-bleed. A gleaming mirror-gloss metallic magenta and chrome-gold inflated balloon-rabbit sculpture centered crisply against a playful hyper-saturated flat graphic backdrop of electric cyan waves, bright acid-yellow star bursts, and clean oversized white-and-black halftone dots. Razor-sharp commercial polish, dazzling candy-colored glossy reflections capturing sleek studio light boxes, ironic cheerful consumer-culture glamour. Strictly no brand logos, no text, no watermark, no museum frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-076/W0050",
+      "taskId": "F01-076",
+      "file": "example-gemini-d6ffa859.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "d6ffa85979e0352bbad26230c14afaa3e7ef9e19884ac906479e33b9ef79f112",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "镜面玫红电镀金气球兔雕塑搭配高饱和扁平网点波浪撞色，炫亮消费主义波普美学鲜明且无品牌字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以新波普艺术当代潮玩公仔、抛光塑料与镜面不锈钢气球雕塑风格重构山脚小车站：画面正中立着一位粉紫渐变发色、身穿糖果粉亮漆夹克的圆润二次元搪胶潮玩人物，右手提粉色光滑小箱；右侧荧光青与明黄光滑长椅上端坐一只镜面不锈钢质感、映出炫彩环境反光的银色气球猫雕塑；左侧紫粉青色抛光塑料候车棚、圆润彩虹云朵与挂满糖霜般粉黄高光的远山通体光洁圆润，彻底脱离粗黑网点印刷感，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4efd1b14edad7269bb0bab8f91311f11ee5ac8b2df27f1c0a80933b1658b872f",
-      "at": "2026-12-27T18:55:02"
+      "at": "2026-12-27T18:55:02",
+      "superseded": true,
+      "supersededBy": "F01-076",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

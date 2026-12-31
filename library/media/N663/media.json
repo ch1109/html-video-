@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "老渔夫毛衣直视镜头黑玻璃火棉胶湿版锡版肖像与氧化黑边",
+      "alt": "湿版摄影（W0361）原创示范作品：老渔夫毛衣直视镜头黑玻璃火棉胶湿版锡版肖像与氧化黑边。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 19 世纪火棉胶湿版锡版/玻璃板实拍（Wet Plate Collodion Tintype）：饱经海风吹拂的老水手穿深色厚毛衣直视镜头，面颊皱纹与胡须在紫外敏感蓝光下呈现奇异苍白与深沉雀斑颗粒对比，背景为素暗帆布幕。大画幅黄铜镜头极浅景深配明显旋涡焦外，边缘留有真实手工倾倒显影液痕、氧化发黑金属边缘与细微划痕。画幅 3:4 满出血，零文字。\nAuthentic 19th-century Wet Plate Collodion tintype portrait, 3:4 vertical full-bleed. A weathered elderly fisherman in a dark knit sweater staring calmly straight into a large-format brass Petzval lens against a plain dark canvas backdrop. Orthochromatic UV-sensitive tonal shift rendering piercing pale eyes, textured deepened skin weathering, creamy razor-thin focus falling into swirling background bokeh, authentic raw poured-emulsion streaks, tarnished oxidized edges and minor chemical flaws around the border, strictly NO text, NO modern retouching.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-239/W0361",
+      "taskId": "F01-239",
+      "file": "example-gemini-a70fb5c2.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a70fb5c29aee0ad5bc8b02d3f20c601c9bd5d1ada7ad9e1ef39d1d27c8ba68e1",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "紫外正色苍白双眸、粗毛线肌理、旋涡暗角与手工液痕极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "传统湿版火棉胶摄影质感的山脚木构小车站，画面中左站着一名戴报童帽、穿深色粗呢西装的男子，右手提着旧皮箱，右侧木棚长椅上坐着一只面朝镜头的狸花猫，左侧铁轨通向远山；晴空苍白近乎死白，人物面部肤质深暗，中心清晰而左右四周呈旋涡拉丝失焦与暗角，画幅边缘保留不规则倒液流痕、水渍与氧化黑边，通体冷灰微棕金属质感，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "077b639e6a96da3cad70eaf5074f77a48d5fd5f3939c00417b20dd7d3a215339",
-      "at": "2026-12-27T18:55:49"
+      "at": "2026-12-27T18:55:49",
+      "superseded": true,
+      "supersededBy": "F01-239",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

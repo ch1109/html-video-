@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "无烟无煤文艺复兴镂空黄铜发条游丝摆轮与木质翼展飞鸟机械时钟朋克",
+      "alt": "时钟朋克（W0496）原创示范作品：无烟无煤文艺复兴镂空黄铜发条游丝摆轮与木质翼展飞鸟机械时钟朋克。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "达芬奇手稿级精密优雅「时钟朋克（Clockpunk）」微距静物实拍（精准区隔于喷烟厚重蒸汽朋克：**零煤烟零蒸汽零生铁**）：温暖斜射的自然窗光打在深胡桃木雕花工作台上，一只精致如珠宝般的文艺复兴发条机械鸟模型——**全身由精密镂空黄铜齿轮、细如发丝的钢制游丝摆轮与轻薄雕刻椴木叠片翼展**严丝合缝驱动，旁伴展开的空白泛黄羊皮卷与黄铜圆规。画幅 1:1 满出血，零文字。\nExquisite Renaissance-inspired Clockpunk fine-art still-life photograph, 1:1 square full-bleed (strictly ZERO smoke, ZERO steam, ZERO iron pipes!). Warm chiaroscuro sunlight illuminating a finely carved dark walnut workbench displaying an intricate clockwork songbird automaton crafted entirely from openworked burnished brass gears, delicate hairspring balance wheels, jeweled pivots, and articulated thin carved linden-wood feather wings beside rolled blank parchment and brass calipers. Crisp horological precision, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-347/W0496",
+      "taskId": "F01-347",
+      "file": "example-gemini-f48a46f4.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "f48a46f4cadf2c2c878932bd14ffc163153033788c2c9196cef7b2d43bfad8cc",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "椴木羽翼黄铜齿轮发条鸟微距机械构造，零烟汽纯正时钟朋克。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "无煤烟、无蒸汽锅炉的文艺复兴时钟朋克山脚小车站，主调为暖羊皮纸黄、深胡桃木与抛光黄铜色：深木雕花站台檐口咬合着成排精细镂空黄铜齿轮，并伸出仿达·芬奇骨架木翼装饰；右侧铁轨停靠一节深木雕花、内置螺旋发条与镂空黄铜齿轮并展翼的发条列车；穿文艺复兴风格棕色长外套戴平顶帽的旅人面朝右站立、右手提铜包角旧皮箱，左侧雕花长椅上坐着一只虎斑猫，旁立一台黄铜齿轮发条座，远处是明朗山峦，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6678dcc0cc3e1af471ae362d5f2d30cb7994ee46b0f47231550cef43de1aa060",
-      "at": "2026-12-27T18:56:13"
+      "at": "2026-12-27T18:56:13",
+      "superseded": true,
+      "supersededBy": "F01-347",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

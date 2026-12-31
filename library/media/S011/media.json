@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "真正一笔不断连贯游走黑线勾勒古典咖啡壶与蒸汽",
+      "alt": "连续线描（W0078）原创示范作品：真正一笔不断连贯游走黑线勾勒古典咖啡壶与蒸汽。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真正意义上的「连续线描（Continuous One-Line Drawing）」艺术作品：纯净极浅暖白纸面上，**从左端起笔直到右端收笔，全程仅由一条绝不断裂、彼此回环穿梭游走的纯黑钢笔线条**，优雅一笔勾勒出复古摩卡咖啡壶、一旁圆润瓷杯碟及袅袅升起的一缕轻烟曲线；起点终点呼应清晰，绝无断开的杂线或阴影。画幅 3:4 满出血无边框。\nAuthentic continuous single-line drawing artwork on clean matte warm-white fine-art paper, vertical 3:4 full-bleed. ONE single unbroken, uninterrupted flowing jet-black ink line loops gracefully across the paper without ever lifting the pen, elegantly forming a vintage stovetop espresso coffee pot, a small porcelain cup and saucer beside it, and a playful curling ribbon of steam rising upward. Visually verifiable continuous connected path, pure airy minimalist balance, zero detached marks, zero shading, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-095/W0078",
+      "taskId": "F01-095",
+      "file": "example-gemini-033de1c6.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "033de1c68cc0baa3b8011236c2a2718e3e31f91a784a0faf15ee4dd0e7ff32ba",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真正连续不断游走的单线摩卡壶与咖啡杯，路径清晰无杂点。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "米白底上一条深蓝灰细线从左边缘进来，依次绕出两座山、一座小车站、一个提着方箱子的人、坐在长椅上的猫，再从右边缘出去，全程没有断开，不填色。",
       "tool": "本方用一条 SVG 路径绘制",
@@ -15,7 +40,10 @@
       "width": 1600,
       "height": 900,
       "sha": "0c41e2edad6916d1da11b501f0d8723e6b5e7eb1eb3ed51a1ff71ff7032ef817",
-      "at": "2026-12-24T23:54:19"
+      "at": "2026-12-24T23:54:19",
+      "superseded": true,
+      "supersededBy": "F01-095",
+      "supersededAt": "2026-12-29T10:09:48"
     },
     {
       "role": "example",

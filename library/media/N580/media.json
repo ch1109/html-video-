@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "19 世纪铜版蚀刻加哑光水粉土星环与金色轨道刻度星图",
+      "alt": "天文插画（W0184）：深靛蓝夜空底上精致描绘土星冰环阴影分界与三道金色椭圆形轨道刻度，零文字乱码。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "19 世纪蚀刻版画与水粉星图，土星冰环与卫星轨道深靛蓝夜空科学图示，精细铜版刻度线与金点，16:9 无乱码。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N580",
+      "taskId": "W10-N580",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N580.jpg",
+      "file": "example-gemini-66c5ee68.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1.78",
+      "sha": "66c5ee683da54488245e7ba48f3c3628838fc501d1860259eb292fe6192fea78",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "土星投影落环物理准确，金点刻度与深靛蓝手工底质感绝佳，零假字母。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "环状气态巨行星天文插画",
       "alt": "深邃漆黑的细密星空背景下，画面中右悬立一颗淡金赭褐与冰青白条纹气旋交织的气态巨行星，倾斜环绕多道细密半透明冰晶星环，行星左上部为背光夜面本影，行星本体在左后方星环上投下深邃暗影，行星右侧受强侧日光照射呈现薄青气层边缘光；左下前景一颗布满大小陨石坑与放射撞击纹的灰白冰卫星近距离掠过，明暗交界线锐利写实。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "f221b0c7e795c66bbe9e17953f39ee43120b86b4e8f00a133244a6b6af554b1a",
-      "at": "2026-12-27T18:55:22"
+      "at": "2026-12-27T18:55:22",
+      "superseded": true
     }
   ]
 }

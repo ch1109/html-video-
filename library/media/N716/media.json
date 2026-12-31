@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "零高光零阴影锋利直边纯色几何块极简天气城市图标排布 2010 年代扁平化美学",
+      "alt": "2010 年代扁平化美学（W0469）原创示范作品：零高光零阴影锋利直边纯色几何块极简天气城市图标排布 2010 年代扁平化美学。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "教科书级「2010 年代扁平化美学（Flat Design 2.0 / Pure Flat）」纯几何平面示范：**100% 彻底剔除一切拟真材质、光泽高光、斜切倒角与柔和投影**，纯净浅暖白背景上，整齐理性地排布纯色大块面几何图形——明黄正圆太阳、湛蓝圆角云块、珊瑚红极简几何定位针、翠绿折线山峰与青蓝简化帆船，锋利直边与干净纯色尽显瑞士数字秩序。画幅 16:9 满出血，零文字。\nTextbook pure 2010s Flat Design geometric graphic composition, 16:9 horizontal full-bleed. Strictly ZERO glossy highlights, ZERO drop shadows, ZERO bevels, ZERO gradients, and ZERO paper texture: crisp solid matte vector color blocks arranged harmoniously in a balanced grid against clean soft off-white — featuring a flat golden circle sun, sky-blue rounded cloud, coral-red mountain peaks, teal sailboat triangle, and navy geometric lighthouse. Razor-sharp vector edges, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-324/W0469",
+      "taskId": "F01-324",
+      "file": "example-gemini-5c291976.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "5c2919764628437bfa69beaa827dc33126fd8dae6f45714e18bb9888e096c564",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "零阴影零渐变纯矢量几何块图标阵列，2010s 扁平化教科书。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "2010 年代纯扁平化矢量风格山脚小车站：彻底去除高光、渐变、斜切倒角与立体投影，全图由青蓝、珊瑚红、暖黄、藏青、薄荷绿与米白锋利纯色几何块构成；红顶黄墙小车站立面带无数字双指针圆形钟面，右侧珊瑚红扁平长椅上坐着一只几何三花猫，旅人面朝左站立、左手提黄色矩形皮箱，配极简线性信号灯、路灯图标与多层三角形几何远山，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e94c7324cbec2c5ae4ced8d63a1085abb8051f521728f3c9aee12033fba30e2f",
-      "at": "2026-12-27T18:56:07"
+      "at": "2026-12-27T18:56:07",
+      "superseded": true,
+      "supersededBy": "F01-324",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

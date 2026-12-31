@@ -3,6 +3,48 @@
   "items": [
     {
       "role": "before",
+      "subject": "吹制玻璃与黄铜静物原片（零色差）",
+      "alt": "棱镜分色像素对齐实拍母图对照：基于 Gemini App 玻璃静物原片做真实径向光学红蓝通道色散处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 03-glass-still-life.jpg 生成像素级 100% 对齐的 before 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N019/before",
+      "file": "before-plate-d93e945d.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "d93e945d5cd3847e4cc78c901ea38ea57bdb0f440b3d6b7306bd4e6a7de89b69",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "after",
+      "subject": "棱镜分色（中心锐利 · 边缘径向色散）",
+      "alt": "棱镜分色像素对齐实拍母图对照：基于 Gemini App 玻璃静物原片做真实径向光学红蓝通道色散处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 03-glass-still-life.jpg 生成像素级 100% 对齐的 after 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N019/after",
+      "file": "after-plate-f84aa6af.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "f84aa6afb8e3f890a95d1526e11aaca8d7354948ca5f1d9c806d5b608237fa92",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "before",
       "subject": "普通",
       "alt": "白木桌窗边透明软木塞玻璃瓶写实摄影，中性柔和自然光，玻璃边缘与桌面均无彩虹色散。",
       "tool": "Gemini 生图",
@@ -15,7 +57,10 @@
       "width": 1344,
       "height": 756,
       "sha": "47e3d1aaee9bf511ad9ca607d45105c9bc6cc6fb56f71d9667ff967f0a99b8f1",
-      "at": "2026-12-24T23:54:30"
+      "at": "2026-12-24T23:54:30",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N019",
+      "supersededAt": "2026-12-29T17:44:41"
     },
     {
       "role": "after",
@@ -31,7 +76,10 @@
       "width": 1344,
       "height": 756,
       "sha": "62dfa70c4e5888aed344c131ebbd8591c978945552bcd4b180b8a9bc4aabd976",
-      "at": "2026-12-24T23:54:31"
+      "at": "2026-12-24T23:54:31",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N019",
+      "supersededAt": "2026-12-29T17:44:41"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "工作台自然斜光胡桃木清晰连续木纹年轮与凹弧形凿刻刀痕木雕猫头鹰",
+      "alt": "木雕（W0554）原创示范作品：工作台自然斜光胡桃木清晰连续木纹年轮与凹弧形凿刻刀痕木雕猫头鹰。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实工匠手作「木雕（Wood Carving）」实物微距摄影：撒着几片卷曲木刨花的原木工作台上，立着一只由整块深暖褐黑胡桃木削刻而成的朴拙几何感小猫头鹰雕塑，**全身清晰露出流畅连贯的天然木纹年轮与一道道利落温润的凹弧形圆凿刻痕（Chisel Gouge Facets）**，旁侧静卧一把磨损木柄钢制圆口雕刻刀，温润哑光木油包浆极其迷人。画幅 3:4 满出血，零文字。\nTactile artisan studio photograph of genuine hand-carved Wood Carving sculpture, 3:4 vertical full-bleed. Standing on a rustic timber bench sprinkled with curled wood shavings sits a charming stylized geometric owl carved from a single solid block of warm walnut wood — clearly showing continuous natural grain rings flowing across crisp faceted scalloped chisel and gouge marks softened with light matte beeswax oil. One worn steel carving gouge lies beside it in quiet natural window light, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-365/W0554",
+      "taskId": "F01-365",
+      "file": "example-gemini-c3d091da.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "c3d091dafb6ff297f62802342054e7da9081710b241ae701a11f735faa20ac4d",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "胡桃木雕猫头鹰切面圆凿痕与桌面木屑刨花，手工木雕标杆。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "天然原木精雕而成的山脚小车站木雕微缩立体与浮雕结合实拍图：从背景浅米木天空、深暖棕层叠群山、松林到前景木屋车站、铁轨枕木、长椅睡猫与背身右手提旧箱的礼帽旅人，均由温润自然木色硬木凿刻而成；山体与天空板面留有清晰规整的弧形凿刀切面，木板与屋顶清晰露出连续拉长的天然木纹与柔和哑光薄蜡丝光，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "aa4adda8ab4d83f0f040193804eaec3c4d949b4ef32eef30be2689cd39403ff4",
-      "at": "2026-12-27T18:56:17"
+      "at": "2026-12-27T18:56:17",
+      "superseded": true,
+      "supersededBy": "F01-365",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

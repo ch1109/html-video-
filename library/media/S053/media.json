@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "和纸普鲁士蓝朱红大块木版平涂翻涌浪花与远处绯红云霞渔船日本浮世绘",
+      "alt": "日本浮世绘（W0432）原创示范作品：和纸普鲁士蓝朱红大块木版平涂翻涌浪花与远处绯红云霞渔船日本浮世绘。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "葛饰北斋/歌川广重神韵原创「日本浮世绘（Ukiyo-e）」木版画（无痛置换 S053 旧小车站，保留原有副图）：温润微黄、可见天然楮纤维肌理的日本和纸上，**流畅均匀的黑墨轮廓线**与大块纯粹木版套色平涂——深普鲁士蓝与浅靛蓝分层浪涌、暖朱红日落云霞、淡赭木质渔舟与远方安静海岛剪影，完全不做西方明暗投影与摄影透视，略带 0.5mm 手工套版气息。严禁假汉字落款与红印！画幅 3:2 满出血。\nAuthentic original Japanese Ukiyo-e woodblock print (nishiki-e) on textured warm kozo washi paper, 3:2 horizontal full-bleed. Crisp even sumi-ink outline blocks filled strictly with flat layered woodblock colors — deep Prussian blue, indigo, pale slate, warm vermilion sunset clouds, and soft ochre wood — depicting two slender wooden fishing boats gliding across dramatic curling coastal waves toward a quiet volcanic island cone. Strictly ZERO Western cast shadows, ZERO photographic gradients, ZERO fake kanji signatures or red seals.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-299/W0432",
+      "taskId": "F01-299",
+      "file": "example-gemini-bd6e871e.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "bd6e871e732b4532aee3ed5386dd51555903231415b6bb34eec97a5f8e02dee3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯正浮世绘和纸普鲁士蓝浪花与渔舟，零假汉字落款红印。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "传统木版画风格的米黄与三档蓝色平涂画面，深色均匀勾线，山体与云层布满重复弧线；右侧瓦顶木棚小车站的檐下悬挂一盏朱红灯笼，长椅上坐着一只猫，站台旁提旧箱子的人望向蜿蜒铁轨，无渐变光影。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "99caa333c5ac2c71f3bac78a80aca95062c7dde6dafc833ede2ce90d4deb06bb",
-      "at": "2026-12-24T23:54:21"
+      "at": "2026-12-24T23:54:21",
+      "superseded": true,
+      "supersededBy": "F01-299",
+      "supersededAt": "2026-12-29T14:28:20"
     },
     {
       "role": "example",

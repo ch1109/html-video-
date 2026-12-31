@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "红黄钴蓝有限套色斜向构图昂扬工人剪影做旧印刷 1940 年代宣传画无字版",
+      "alt": "1940 年代宣传画（W0461）原创示范作品：红黄钴蓝有限套色斜向构图昂扬工人剪影做旧印刷 1940 年代宣传画无字版。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具时代张力的「1940 年代宣传画（1940s Propaganda Poster）」视觉语言（**严禁生成任何口号假字与字母！**）：微黄做旧粗糙招贴纸印面，严格使用**铁锈红、暗赭黄、普鲁士深蓝与橄榄灰绿有限套色印刷**；低机位极度仰视硬朗写实的块面水粉插画——一位昂首坚毅、挽起袖口的年轻建筑工程师面向斜上方金色光带与简洁齿轮高塔构图，斜向强动势色带拉满张力，略带真实套印做旧磨损肌理。零文字零旗帜符号！画幅 3:4 满出血。\nAuthentic 1940s vintage flat-printed graphic poster artwork on weathered matte newsprint, 3:4 vertical full-bleed (strictly ZERO slogans, ZERO letters, ZERO real political symbols!). Dramatic worm's-eye heroic low-angle gouache illustration rendered in limited flat ink palette of deep brick red, warm mustard ochre, Prussian navy, and cream — a determined rolled-sleeve engineer looking bravely upward beside bold geometric diagonal sunbeams and abstract industrial steel trusses. Subtle authentic vintage ink grain and creased paper edge wear, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-318/W0461",
+      "taskId": "F01-318",
+      "file": "example-gemini-f304eec4.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "f304eec45c1ad555fa66be11b102fd2e06d6bb856092831f0bdb56098d28e893",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "红黄蓝有限套色仰视昂扬工程师版画构图，零口号假字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "红、赭黄、深蓝、橄榄绿与黑有限套色的 1940 年代石版印刷风格小车站海报插画，带做旧纸张十字折痕与套印颗粒：低机位仰视穿橄榄绿束腰大衣戴鸭舌帽的刚劲旅人，右手提旧棕箱站立，左侧木长椅上坐着一只虎斑猫，右侧蒸汽列车沿铁轨驶来，背后是群山；画面上下斜穿深蓝、红、赭黄纯色无字斜带，完全无文字字母或水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9e809a1881f2ac5297c900a52a0c7e28bcefa8a5f25968f4fd52cc7c67fe8fc2",
-      "at": "2026-12-27T18:56:04"
+      "at": "2026-12-27T18:56:04",
+      "superseded": true,
+      "supersededBy": "F01-318",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

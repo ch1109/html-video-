@@ -1,0 +1,56 @@
+{
+  "id": "N1452",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/基准 · 午后窗边白衬衫陶艺师手持陶碗：未校准黄绿脏偏发灰态 vs 示波器定量白平衡中性纯净终稿对照",
+      "alt": "严格锁死陶艺师白衬衫、木桌与陶碗机位：前态白衬衫发浊偏黄绿、肤色蜡灰缺血色、暗部抬灰；后态白衬衫洁净无偏、肤色贴回标准肤色线、黑位通透。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Waveform & Vectorscope Quantitative Color Balancing (示波器波形与矢量图定量校色): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1956/N1452/before",
+      "file": "before-15b0ff6c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "15b0ff6ca60bc509711b7942151e128798a9335f1904378189df3fce27228864",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "after",
+      "subject": "后态/终稿 · 午后窗边白衬衫陶艺师手持陶碗：未校准黄绿脏偏发灰态 vs 示波器定量白平衡中性纯净终稿对照",
+      "alt": "严格锁死陶艺师白衬衫、木桌与陶碗机位：前态白衬衫发浊偏黄绿、肤色蜡灰缺血色、暗部抬灰；后态白衬衫洁净无偏、肤色贴回标准肤色线、黑位通透。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Waveform & Vectorscope Quantitative Color Balancing (示波器波形与矢量图定量校色): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1956/N1452/after",
+      "file": "after-6fa4fa96.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "6fa4fa964ea2a530fabee9189448c4d6291d77cd52ec3f1e13ced117298335ee",
+      "at": "2026-12-30T22:47:46"
+    },
+    {
+      "role": "example",
+      "subject": "成片示范 · 示波器波形与矢量图定量校色",
+      "alt": "严格锁死陶艺师白衬衫、木桌与陶碗机位：前态白衬衫发浊偏黄绿、肤色蜡灰缺血色、暗部抬灰；后态白衬衫洁净无偏、肤色贴回标准肤色线、黑位通透。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after comparison for Waveform & Vectorscope Quantitative Color Balancing (示波器波形与矢量图定量校色): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1956/N1452/example",
+      "file": "after-6fa4fa96.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "6fa4fa964ea2a530fabee9189448c4d6291d77cd52ec3f1e13ced117298335ee",
+      "at": "2026-12-30T22:47:46"
+    }
+  ]
+}

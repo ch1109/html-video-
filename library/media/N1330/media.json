@@ -1,0 +1,39 @@
+{
+  "id": "N1330",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 石板台面水晶三棱镜与水杯：阴天漫射无焦散 vs 低角度硬光色散焦散对照",
+      "alt": "严格锁死三棱镜、厚底玻璃水杯、水面高度与石板台面纹理：前态柔和阴天漫射无光斑，后态切为低角度直射硬光，投射纯净棱镜光谱带与水杯放射焦散波纹。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Prism Dispersion & Optical Caustics (棱镜色散与光学焦散斑), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1669/N1330/before",
+      "file": "before-f4c846ad.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "f4c846ad67108ac786c9ecb1466171f9cff56aeba23dcd9b7bf98728613a7e33",
+      "at": "2026-12-30T20:44:45"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 石板台面水晶三棱镜与水杯：阴天漫射无焦散 vs 低角度硬光色散焦散对照",
+      "alt": "严格锁死三棱镜、厚底玻璃水杯、水面高度与石板台面纹理：前态柔和阴天漫射无光斑，后态切为低角度直射硬光，投射纯净棱镜光谱带与水杯放射焦散波纹。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Prism Dispersion & Optical Caustics (棱镜色散与光学焦散斑), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1669/N1330/after",
+      "file": "after-b455968b.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "b455968bee639e940796e199820124f7ec01f5cfa0d1d685550b51d2ceccbb24",
+      "at": "2026-12-30T20:44:45"
+    }
+  ]
+}

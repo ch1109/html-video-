@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "传统生宣纯水墨长卷雨雾江面远山与一叶孤舟",
+      "alt": "水墨画（W0117）原创示范作品：传统生宣纯水墨长卷雨雾江面远山与一叶孤舟。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "传世中国传统纯「水墨画（Traditional Chinese Ink Wash Painting）」生宣宽幅横卷：极致纯净微暖纤维生宣上，仅以**焦、浓、重、淡、清五色墨韵变化**渲染雨雾朦胧的江南辽阔江面与层叠虚无的远山淡影，中景右偏一叶极小纤细的乌篷孤舟划开淡淡水痕；**高达 70% 的纯净宣纸留白造就无边空灵诗意，绝对零彩色、零假印章、零题跋乱码**。画幅 21:9 满出血无边框。\nMasterpiece traditional Chinese pure monochrome Ink Wash painting (Shuimo) panoramic handscroll on soft absorbent ivory raw Xuan paper, ultra-wide 21:9 full-bleed. Vast tranquil misty river valley where rolling distant mountains dissolve effortlessly from rich charcoal-black ink accents into ethereal feather-light silver-gray wet ink washes. Only a tiny solitary bamboo-canopy wooden boat glides quietly across the serene lower-right negative space. Over 70% luminous untouched fibrous paper acting as mist and sky, classic five-tone ink mastery. Strictly ZERO color, ZERO red seal stamps, ZERO Chinese characters or calligraphy, no scroll frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-127/W0117",
+      "taskId": "F01-127",
+      "file": "example-gemini-e9e96e35.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "e9e96e35a335be22542c90ca9de44395b92bc8a3b49c00aca85ab4144c66f914",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "五色墨韵、70%+留白与生宣渗化，零彩色零假印章题跋。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "米色宣纸留出大片空白，以干湿不匀的飞白笔触与飞溅墨点扫出起伏山势、铁轨与木棚小车站；站台长椅上卧着一只猫，提旧箱子的旅人背包上系着一点朱红绳结，檐下悬着一盏极小的朱红灯。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bf4f5326ba037f37f3df0786465e0418b109b4cdd6fa20daad9c70e5ada37218",
-      "at": "2026-12-24T22:55:10"
+      "at": "2026-12-24T22:55:10",
+      "superseded": true,
+      "supersededBy": "F01-127",
+      "supersededAt": "2026-12-29T10:24:05"
     },
     {
       "role": "example",

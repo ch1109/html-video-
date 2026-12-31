@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "剥落石灰岩灰泥墙面水平横带侧脸正肩莲花纸草船矿物彩埃及壁画",
+      "alt": "埃及壁画（W0444）原创示范作品：剥落石灰岩灰泥墙面水平横带侧脸正肩莲花纸草船矿物彩埃及壁画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "卢克索古墓实景质感「埃及壁画（Ancient Egyptian Wall Painting）」：凹凸斑驳、带局部风化剥落细痕的温暖浅灰黄石灰岩干灰泥墙面上，严格遵循水平分层横带构图与古老**复合正面律（侧脸侧腿配正面眼睛与宽肩）**，描绘泛舟尼罗河繁茂纸草丛间满载莲花与白鹭的彩绘人物场景，使用古矿物赭红、埃及青金蓝、孔雀绿与土黄平涂，**严禁伪造乱码象形文字串**。画幅 16:9 满出血。\nAuthentic ancient Egyptian tomb fresco wall painting photographed flat on dry weathered limestone plaster, 16:9 horizontal full-bleed. Chipped chalky aged gypsum surface textured with subtle cracks and worn pigment flecks; strict horizontal register composition depicting figures in classic composite profile (side face, frontal eye and shoulders, profile legs) gliding on a reed papyrus skiff through symmetrical blooming blue lotus marsh teeming with stylized herons and fish. Earthy matte mineral ochre, Egyptian blue, malachite green, and terracotta red, strictly ZERO gibberish hieroglyphic text columns.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-307/W0444",
+      "taskId": "F01-307",
+      "file": "example-gemini-a33bbd2b.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "a33bbd2b8c7bafaeeb1aca46e58e08d1b5c7c9668242525b1fbeb21f88e2ab31",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "剥落灰泥壁画严格正面律纸草船莲花横带，零乱码象形字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "绘制于开裂斑驳灰泥石壁上的古埃及干壁画小车站。画面由多彩几何折线与方块横带分为上中下三层水平叙事带，全无象形文字；中层左侧莲花柱平顶站棚内木凳上端坐一只修长黑猫，站棚外侧头正眼宽肩、双脚平踩底线的埃及姿态旅人右手提旧箱子候车，右侧为阶梯状赭黄沙漠山丘与椰枣树，下方贯穿平直铁轨。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f5e93e339fa968a22766f48f9144c3e81518d7ab9be2f45081ae9f1ef450f64e",
-      "at": "2026-12-27T18:55:45"
+      "at": "2026-12-27T18:55:45",
+      "superseded": true,
+      "supersededBy": "F01-307",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

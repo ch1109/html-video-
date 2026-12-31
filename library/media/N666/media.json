@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "无透镜暗箱长曝光退潮木桩栈道与强烈径向暗角雾化海面",
+      "alt": "针孔摄影（W0365）原创示范作品：无透镜暗箱长曝光退潮木桩栈道与强烈径向暗角雾化海面。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实无透镜木制针孔暗箱相机长曝光实拍：清晨退潮的安静浅海滩上，一排残旧木桩引向远方薄雾地平线。通幅呈现近乎无限景深却处处统一温柔朦胧的针孔弥散柔焦，流动的海水与慢移云层化作柔和雾絮，四周呈现极强烈且平滑自然的径向圆形深黑暗角，低对比沉静黑白银灰影调。画幅 1:1 满出血，零文字。\nAuthentic lensless pinhole camera long-exposure monochrome photograph, 1:1 square full-bleed. Weathered wooden pier pilings receding across a misty low-tide sea floor toward a quiet horizon. Characteristic infinite depth of field softened evenly across the entire frame by pure optical diffraction haze, long-exposure water smoothed into pale silk vapor, heavy natural radial falloff vignetting darkening all four corners, soft silvery-charcoal fiber-print tonal range, strictly NO sharp digital edges, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-242/W0365",
+      "taskId": "F01-242",
+      "file": "example-gemini-d0ce4242.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "d0ce42427919ba475e0467d7541d6d0cd90f1a0ff539d6f684196fde8f178ba9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "无限景深统一衍射柔焦、丝绸海水与平滑径向暗角静谧纯粹。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "无透镜针孔暗箱成像的山脚木构小车站，前景铁轨到远处层叠山峦景深一致但全幅呈统一衍射柔焦，四角带强烈对称的深色径向暗角，铁轨与屋檐直线保持平直无桶形弯曲；木棚下长椅上卧着一只猫，站台中央一名穿长黑大衣、右手提旧皮箱的旅人身旁带有长曝光移动形成的半透明重影，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "21232a35b8f567acac75a62449bfd7c2b8c9c956cda00f3fbe7fa43787a923ed",
-      "at": "2026-12-27T18:55:50"
+      "at": "2026-12-27T18:55:50",
+      "superseded": true,
+      "supersededBy": "F01-242",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

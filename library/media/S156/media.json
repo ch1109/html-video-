@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "45°等距切块式东京深夜爵士黑胶唱片屋",
+      "alt": "F06 等距微缩（W1273）原创示范作品：45°等距切块式东京深夜爵士黑胶唱片屋。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极精致3D等距微缩沙盘（Isometric Diorama）渲染：悬浮在深藏青纯净暗背景上的一座切块式两层东京角落木构黑胶爵士酒吧微缩屋；45°等距正交平行视角，无消失点畸变；敞开的切面清晰展示一楼排满微型彩色黑胶封套的胡桃木唱片架、发光黄铜唱机与高脚吧台，室外是潮湿石砖窄巷、温暖壁灯与一株垂樱树梢；极致光影氛围与模型精度。画幅 1:1 满出血无边框。\nExquisite ultra-detailed 3D isometric cutaway miniature diorama floating against a clean deep slate-navy studio backdrop, square 1:1 full-bleed. True parallel orthographic 45-degree isometric view with zero perspective distortion depicting a cozy two-story Tokyo corner timber vinyl jazz bar sliced cleanly open on two sides: warm glowing interior packed with tiny shelves of colorful vinyl sleeves, a miniature brass turntable, wooden counter stools, soft pendant lamps, and outside a tiny damp flagstone alley corner with a glowing paper lantern and small potted maple. Crisp PBR wood, glass, and plaster miniature lighting. Zero readable Japanese or English text, zero station or railway, zero watermark, zero frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F06-004/W1273",
+      "taskId": "F06-004",
+      "file": "example-gemini-ce026890.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "ce026890f5a0d4884b460f6bde1b8acea2beb0bb04940ef11c3d303ac802a79f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "正交等距双层切块木构酒吧，内部唱片架吧台与外部雨湿石砖垂樱光影惊艳，清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "等距剖面结构呈现只留两面墙的木质小车站候车室，外围是暗紫色夜空与远山。室内由暖黄色吊灯、壁灯和燃着火光的铁炉照亮，摆着木质售票台、铺着格纹毯的软垫长椅与保温壶，一只条纹猫蜷在长椅上，站台木板上有人提着棕色旧箱子站在铁轨旁。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bf7e0548ea5e91d96e4a7d740296a2b160c527159bcb4166c52bb4a8493db765",
-      "at": "2026-12-24T22:54:47"
+      "at": "2026-12-24T22:54:47",
+      "superseded": true,
+      "supersededBy": "F06-004",
+      "supersededAt": "2026-12-29T09:16:14"
     },
     {
       "role": "example",

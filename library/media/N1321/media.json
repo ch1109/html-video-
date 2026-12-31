@@ -1,0 +1,39 @@
+{
+  "id": "N1321",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 六色 HSL L=50% 起伏明暗 vs OKLCH L=0.65 均等中灰感知均匀色空间对照",
+      "alt": "同坐标六大矩形色块与底部灰度实测条：HSL 亮黄刺眼、深蓝发黑；校准 OKLCH 后六色亮暗齐平、底条化为匀称中灰。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Perceptually Uniform Color Space (OKLCH) (感知均匀色空间), identical framing and geometry with controlled color-variable transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1620/N1321/before",
+      "file": "before-d626354f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "d626354f4e3f059e1dd0d06acc4e657fd4874561d862b3441aec6a8e4b56b458",
+      "at": "2026-12-30T20:38:51"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 六色 HSL L=50% 起伏明暗 vs OKLCH L=0.65 均等中灰感知均匀色空间对照",
+      "alt": "同坐标六大矩形色块与底部灰度实测条：HSL 亮黄刺眼、深蓝发黑；校准 OKLCH 后六色亮暗齐平、底条化为匀称中灰。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Perceptually Uniform Color Space (OKLCH) (感知均匀色空间), identical framing and geometry with controlled color-variable transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1620/N1321/after",
+      "file": "after-a78184fc.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "a78184fcd0d91810e1dd9bf026679919298672c7982cf598709eb0b7966fa79c",
+      "at": "2026-12-30T20:38:51"
+    }
+  ]
+}

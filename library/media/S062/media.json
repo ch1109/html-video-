@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "宁静鹅卵石海滩上空悬浮的巨型折纸船",
+      "alt": "超现实主义（W0035）原创示范作品：宁静鹅卵石海滩上空悬浮的巨型折纸船。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典超现实主义（Surrealism，马格利特/达利级精确写实技法）布面油画：极度宁静空旷、海水退潮后的浅色细砂海滩与万里晴朗天青天空之间，一艘高达三层楼、折痕精确清晰的白棉纸巨型折纸船悄无声息地悬停在半空中，在下方湿润沙滩与浅水面上投下完全符合物理光学的清晰冷灰阴影。绝对古典写实的光影质感与荒诞静谧的梦境逻辑，无铁轨、无车站、无门。画幅 16:9 满出血无边框。\nMasterpiece classical Surrealist oil painting rendered with razor-sharp academic realism, horizontal 16:9 full-bleed. Over an utterly quiet pale-sand low-tide seashore stretching beneath a serene cloudless powder-blue afternoon sky, a colossal three-story-tall origami paper boat folded from crisp heavy ivory cotton paper floats silently and effortlessly ten feet above the ground, casting a geometrically exact cool slate shadow onto the damp sand ripples below. Subtle classical oil glaze sheen, calm crisp daylight, haunting dream logic and surreal scale displacement. Strictly no trains, no railway, no station, no doors, no people, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-067/W0035",
+      "taskId": "F01-067",
+      "file": "example-gemini-8ff86256.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "8ff86256f796835a9ebfe9318568b5f727c85bf110f7fe65e2520cc196c0afb2",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古典写实海滩与晴空下巨型棉纸折纸船悬停投下精确物理阴影，梦境逻辑与尺度错位教科书级，无小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "浅粉、米色与浅蓝调的哑光石膏质感梦境世界，薄雾与柔影萦绕在山脚车站四周。站台上一名人物提着旧箱子静立，长椅上坐着一只猫，而时钟、行李箱、雨伞和石板均失重漂浮在半空，一条铁轨脱离地面蜿蜒升向无尽高空。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4ae87426dc1ce00fbed5980b8fba2bff7ae8d58cc10dd9004ab4c11fee770588",
-      "at": "2026-12-24T22:54:55"
+      "at": "2026-12-24T22:54:55",
+      "superseded": true,
+      "supersededBy": "F01-067",
+      "supersededAt": "2026-12-29T09:08:58"
     },
     {
       "role": "example",

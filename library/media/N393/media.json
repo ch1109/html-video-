@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "瑞士机械怀表机芯黄铜齿轮、红宝石轴承与蓝钢游丝钢笔淡彩剖面",
+      "alt": "机械结构插画（W0188）：严谨钢笔淡彩刻画精密咬合齿轮、红宝石轴承、拉丝钢夹板与发条盒，零编号品牌字。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "瑞士机械怀表机芯高精度钢笔淡彩剖面，黄铜齿轮咬合、红宝石轴承、游丝与发条盒，米白工程纸底 4:3 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N393",
+      "taskId": "W10-N393",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N393.jpg",
+      "file": "example-gemini-01c9f6f1.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "1.33",
+      "sha": "01c9f6f180beda7ad71a8329ede05e6dcca092f3f74470b404d84f6998aee7cb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "齿轮咬合与夹板螺丝结构逻辑精密，钢笔淡彩质感远胜冰冷 3D 图。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "齿轮阀门箱",
       "alt": "极浅冷灰白底上以三季度等距剖视角度展示一台复古铸铁与黄铜蒸汽阀门齿轮箱：前上方铸铁外壳整齐剖切并施以剖面斜线，清晰露出内部相互咬合的直齿与斜齿齿轮组、滚珠轴承、双连杆传动机构以及右侧气缸内的活塞阀门，箱体外部接有铜质油路管、油杯、六角紧固螺栓与两只黄铜手轮。线条均匀锐利、工程明暗简洁利落，外围用细黑曲线与直线空心箭头（及大齿轮侧面一枚白色弧箭）示意转动与运动方向，零编号、零文字、零水印。",
       "tool": "Gemini 生图",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "7fefe073fcc9bc93ae0632c3e680126db204db2bec0ec3a6d101e572de7fd248",
-      "at": "2026-12-27T15:01:44"
+      "at": "2026-12-27T15:01:44",
+      "superseded": true
     }
   ]
 }

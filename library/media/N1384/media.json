@@ -1,0 +1,39 @@
+{
+  "id": "N1384",
+  "items": [
+    {
+      "role": "before",
+      "subject": "工序/前态 · 角色面部 2.5D 绑定工作台：正脸摇杆坐标 (0,0) 初始态 vs 右上转头 (+0.7,+0.4) 联动透视态对照",
+      "alt": "严格锁死人物风格与二维绑定工作台框架：前态控制器居于原点正脸朝前，后态拨至右上方驱动五官、发束与耳廓完成丝滑伪三维透视偏移。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after animation craft pair for 360-Degree Head-Turn Master Controller & 2.5D Rig (头部转面替换库与伪三维二维绑定), identical framing comparing base/rough stage vs polished expressive frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F08-P0/W1793/N1384/before",
+      "file": "before-f71c83a9.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "f71c83a9ee71ec028304eac10fb9bae0548049ac6dcdd95fd36bb2535d423d96",
+      "at": "2026-12-30T21:42:33"
+    },
+    {
+      "role": "after",
+      "subject": "成片/后态 · 角色面部 2.5D 绑定工作台：正脸摇杆坐标 (0,0) 初始态 vs 右上转头 (+0.7,+0.4) 联动透视态对照",
+      "alt": "严格锁死人物风格与二维绑定工作台框架：前态控制器居于原点正脸朝前，后态拨至右上方驱动五官、发束与耳廓完成丝滑伪三维透视偏移。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after animation craft pair for 360-Degree Head-Turn Master Controller & 2.5D Rig (头部转面替换库与伪三维二维绑定), identical framing comparing base/rough stage vs polished expressive frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F08-P0/W1793/N1384/after",
+      "file": "after-30c8bec6.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "30c8bec6cf6fa637eac07e47933a3fa04611975bb15a90edc2ff9de0f51424da",
+      "at": "2026-12-30T21:42:33"
+    }
+  ]
+}

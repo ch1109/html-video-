@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "ABS 注塑光滑反光带拼模分型线与球形关节复古宇航员机器人",
+      "alt": "塑料玩具（W0393）原创示范作品：ABS 注塑光滑反光带拼模分型线与球形关节复古宇航员机器人。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极度逼真的「塑料玩具（Plastic Toy 3D Style）」设计师潮玩渲染：一只原创复古圆筒形黄橙与乳白撞色小宇航员机器人玩具，稳稳站立在极简淡灰摄影台上。硬质 ABS 注塑塑料表面光滑并映出锐利清晰的白条形高光，身上清楚可见**真实的拼模分型线（Mold Seam Lines）、圆形卡扣螺丝凹孔以及简化圆钝的活动球形肩肘关节结构**。画幅 1:1 满出血，零文字。\nUltra-tactile Designer Plastic Toy 3D render, 1:1 square full-bleed. An original cute retro vinyl-and-ABS astronaut robot figure in glossy safety-orange, warm cream, and slate-blue molded plastic standing on a clean soft gray studio backdrop. Hard injection-molded plastic surface catching sharp bright white studio highlights, visibly engineered with fine mold parting seam lines, recessed fastener pin holes, and simple rounded articulating ball joints at shoulders and knees, strictly ZERO brand markings or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-268/W0393",
+      "taskId": "F01-268",
+      "file": "example-gemini-2375f3d4.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "2375f3d4d092e49f0202bc0b18d2d2add70b6ca4f952cc87c0cccb0e5039c201",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰可见真实模具分型线、螺丝凹孔与球形关节，设计师潮玩级逼真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "硬质注塑 ABS 塑料玩具套装风格的山脚小车站，红顶黄柱小候车亭坐落在带圆孔与拼接分型线的天蓝红底模块化塑料站台上；站台中央站着一名带清晰肩腕可动关节、穿蓝衣戴帽右手提棕色塑料箱的人偶，右侧亮红长椅上卧着一只光泽塑料橘猫，前方为灰棕拼插塑料铁轨，背景是分段拼接的翠绿硬质塑料山峦与圆锥松树，空白告示牌无字，无水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "46657abc607542dfbde98f463675ec2fa6412a7f0549f25356a49bfa87d8e5f7",
-      "at": "2026-12-27T18:55:55"
+      "at": "2026-12-27T18:55:55",
+      "superseded": true,
+      "supersededBy": "F01-268",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

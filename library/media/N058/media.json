@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "400mm超长焦空间压缩陡坡复古电车与巨型落日雪峰",
+      "alt": "F11 长焦压缩（W0695）原创示范作品：400mm超长焦空间压缩陡坡复古电车与巨型落日雪峰。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "教科书级光学透视实拍示范「长焦压缩（Telephoto Compression）」：**400mm 超长焦远摄镜头从极远处拍摄**一条笔直起伏的城市陡坡街道——前景中行走的剪影行人、中景橙红复古有轨电车、以及**原本相距几十公里远却在超长焦光学压缩下宛如巨墙般紧贴着电车顶棚耸立升起的巍峨金色落日雪峰**，层层空间距离被惊人地拍扁压平在同一壮观平面上。画幅 2:3 满出血无边框。\nClassic jaw-dropping 400mm super-telephoto lens compression photograph, vertical 2:3 full-bleed. Shot from far down a steep sloping city avenue at golden late afternoon: walking street silhouettes in the foreground, a classic vermilion vintage streetcar climbing midground, and a colossal snow-covered alpine mountain peak — actually miles away — dramatically optically magnified and flattened right behind the streetcar roof like an immense glowing amber wall looming over the rooftops. Authentic atmospheric golden haze layering, crisp telephoto realism. Strictly no readable signs, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F11-010/W0695",
+      "taskId": "F11-010",
+      "file": "example-gemini-20810e54.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "20810e54d4bcb69c965b56085ec968ac0d2f06beb029573751b893d34b707919",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "教科书级400mm远摄空间压缩，雪山巨墙紧贴电车顶棚。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "广角",
       "alt": "下午暖光下的石板老街，广角镜头紧贴停在路中偏左的黄色自行车拍摄：自行车占画面高度约六成，近处前轮明显放大，两侧红砖楼快速向中心收拢，街道显得又宽又长，尽头的浅色尖顶钟楼小如远点。",
       "tool": "Gemini 生图",

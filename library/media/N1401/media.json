@@ -1,0 +1,63 @@
+{
+  "id": "N1401",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 极静午夜图书馆绿罩台灯 → 破晓汹涌白沫鹅卵石海滩（48kHz 海浪声 0.8s 提前破静入画）",
+      "alt": "0.8s 时澎湃海浪声场先行悄悄破入寂静午夜图书馆，画面却依然凝望绿罩台灯下的空白纸页；2.16s 画面方才切入奔涌海滩，完成经典 J-Cut。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for J-Cut (Audio Pre-Lap Transition) (声音先入画的声画错位转场): 极静午夜图书馆绿罩台灯 → 破晓汹涌白沫鹅卵石海滩（48kHz 海浪声 0.8s 提前破静入画）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1836/N1401/video",
+      "file": "video-53dd23d4.mp4",
+      "poster": "video-53dd23d4.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "53dd23d408957a90e849fec49679bbe1a3b2983ab19b8a4ecfbe2005734e297d",
+      "at": "2026-12-30T22:03:21",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 声音先入画的声画错位转场",
+      "alt": "声音先入画的声画错位转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for J-Cut (Audio Pre-Lap Transition) (声音先入画的声画错位转场): 极静午夜图书馆绿罩台灯 → 破晓汹涌白沫鹅卵石海滩（48kHz 海浪声 0.8s 提前破静入画）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1836/N1401/a",
+      "file": "a-147511c9.mp4",
+      "poster": "a-147511c9.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "147511c90cb4a03ade6ef58079b13941871f8dfd65947496d8001a4caf1a68a9",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 声音先入画的声画错位转场",
+      "alt": "声音先入画的声画错位转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for J-Cut (Audio Pre-Lap Transition) (声音先入画的声画错位转场): 极静午夜图书馆绿罩台灯 → 破晓汹涌白沫鹅卵石海滩（48kHz 海浪声 0.8s 提前破静入画）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1836/N1401/b",
+      "file": "b-f527e337.mp4",
+      "poster": "b-f527e337.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "f527e337a78ae2c6f534f48a45d1ba39efdd328a0500f8a256fb6c1bfaa844af",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

@@ -3,6 +3,48 @@
   "items": [
     {
       "role": "before",
+      "subject": "雨夜老城街角原片（中性写实）",
+      "alt": "青橙调色像素对齐实拍母图对照：基于 Gemini App 雨夜老城街角原片做胶片级分离色调处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 02-rain-street-night.jpg 生成像素级 100% 对齐的 before 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N069/before",
+      "file": "before-plate-3f754813.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "3f754813cdf54121fc7094f6c6b4bb84c606002d47011bada2d821d5b96139b7",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "after",
+      "subject": "青橙调色（暗部青蓝 · 高光暖琥珀）",
+      "alt": "青橙调色像素对齐实拍母图对照：基于 Gemini App 雨夜老城街角原片做胶片级分离色调处理。",
+      "tool": "Gemini App 实拍级母图 + 确定性光学/色彩算法（Python/NumPy）",
+      "generationProvider": "Gemini App",
+      "prompt": "基于 Gemini App 原创实拍母图 02-rain-street-night.jpg 生成像素级 100% 对齐的 after 对照图。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "W8-PLATES/N069/after",
+      "file": "after-plate-d7201696.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "d7201696281f77b7c7ad0dcd7c29ac3d278ef93ae43b8579d0b672a8d9cb1b43",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "revision": 1,
+      "at": "2026-12-29T17:44:41"
+    },
+    {
+      "role": "before",
       "subject": "调色前",
       "alt": "夜市小吃摊前，背着深色双肩包的顾客背对镜头站立，头顶一盏发白的挂灯照亮升起的白气和摊主。棚布红蓝白条纹鲜明，台面和地上摆满鲜红塑料盆、翠绿蔬菜、紫色茄子托盘和亮黄塑料筐，处处颜色都很跳，视线容易被四周杂色分散。",
       "tool": "Gemini 生图，本方抹去炉灶上的杂乱字迹",
@@ -15,7 +57,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e9e7940053b1abac7a56c7625528ddeede44d4e758354fb832e27bec1a5c3946",
-      "at": "2026-12-25T01:42:33"
+      "at": "2026-12-25T01:42:33",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N069",
+      "supersededAt": "2026-12-29T17:44:41"
     },
     {
       "role": "after",
@@ -31,7 +76,10 @@
       "width": 1344,
       "height": 756,
       "sha": "122286c8e93e0693220fc10b021dc0397fd47f1d5273b8bfd66149dac2337b1f",
-      "at": "2026-12-25T01:42:34"
+      "at": "2026-12-25T01:42:34",
+      "superseded": true,
+      "supersededBy": "W8-PLATES/N069",
+      "supersededAt": "2026-12-29T17:44:41"
     }
   ]
 }

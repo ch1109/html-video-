@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "新造型主义非对称黑线网格与红黄蓝原色方块",
+      "alt": "风格派（方幅 1:1）独立原创示范作品：新造型主义非对称黑线网格与红黄蓝原色方块",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-054/W0033",
+      "taskId": "F01-054",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A03/F01-054/images/01.jpg",
+      "prompt": "荷兰风格派新造型主义画布：严格正交水平垂直黑线切割非对称网格，朱红/柠檬黄/钴蓝与暖白灰平涂，微弱手绘布纹极高级。",
+      "file": "example-gemini-73417555.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "734175555372386784b12eaa022cea8379a08520aadd86b9e7a4d7504faf14cb",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "荷兰风格派新造型主义画布：严格正交水平垂直黑线切割非对称网格，朱红/柠檬黄/钴蓝与暖白灰平涂，微弱手绘布纹极高级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以荷兰风格派绝对横平竖直粗黑网格与红黄蓝黑白灰平涂矩形抽象构成山脚小车站：背景用阶梯状水平垂直蓝色、黄色与灰白方格垒出远山与天空，前景以红顶方亭构成小车站，穿蓝色长方大衣的几何旅人右手提灰白方箱立于亭下，右侧长椅椅背顶沿蹲着极简灰方块猫，底部以横平竖直黑灰黄长条构成月台与铁轨，全图零渐变零笔触。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1ad031ac5c5286f5e0d27de523f73785162510757abda36d474268e834b1e585",
-      "at": "2026-12-27T15:01:59"
+      "at": "2026-12-27T15:01:59",
+      "superseded": true,
+      "supersededBy": "example-gemini-73417555.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

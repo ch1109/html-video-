@@ -1,0 +1,39 @@
+{
+  "id": "N1534",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "平行压缩厚度增强",
+      "alt": "三档对照：干声动态极大易散 → 单轨串联重压发扁发闷 → 干湿 65/35 平行混合兼顾锋利瞬态与厚度",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Parallel Compression (平行压缩厚度增强): 三档对照：干声动态极大易散 → 单轨串联重压发扁发闷 → 干湿 65/35 平行混合兼顾锋利瞬态与厚度 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2170/N1534/audio",
+      "file": "audio-8f872e12.wav",
+      "type": "audio",
+      "seconds": 7.5,
+      "lufs": -20.3,
+      "qualityScore": 96,
+      "sha": "8f872e1224c499a0f798b6653bc712bf5236de785b28206d85d2a26079bbe800",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "平行压缩厚度增强 · 声学频谱波形图",
+      "alt": "三档对照：干声动态极大易散 → 单轨串联重压发扁发闷 → 干湿 65/35 平行混合兼顾锋利瞬态与厚度（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Parallel Compression (平行压缩厚度增强): 三档对照：干声动态极大易散 → 单轨串联重压发扁发闷 → 干湿 65/35 平行混合兼顾锋利瞬态与厚度 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2170/N1534/spectrogram",
+      "file": "example-a3be7731.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "a3be7731830bf7e91b3d66f0f320f8b9d634663851e1b1cddab3f864b5040a18",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

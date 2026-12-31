@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "宏阔宽银幕云海之上远古白石悬崖巨门瀑布空气透视电影级奇幻环境概念美术",
+      "alt": "电影级奇幻环境概念美术（UNLINKED）原创示范作品：宏阔宽银幕云海之上远古白石悬崖巨门瀑布空气透视电影级奇幻环境概念美术。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！Weta/维塔级好莱坞「电影级奇幻环境概念美术」宽银幕设定图：采用极具震撼力的超远景大尺度数字厚涂不透明方笔刷与层层蓝色空气透视——无尽翻涌的破晓云海之上，耸立着被飞瀑贯穿的**宏伟远古风化白石双塔悬崖拱门遗迹**，前景冷湿峭壁松枝边停驻着一名微缩比例的红色斗篷旅人背影形成惊人尺标对比，磅礴史诗感拉满。画幅 21:9 满出血，零文字。\nEpic widescreen feature-film Fantasy Environment Concept Art, 21:9 ultrawide full-bleed (strictly ZERO train station!). Monumental matte-painting scale executed with confident opaque square concept-art brushstrokes and sweeping layered atmospheric blue perspective: soaring ancient carved pale-stone twin spire cliffs bridged by a titanic weathered arch pouring silvery waterfalls into a sea of sunlit dawn clouds, with one tiny lone red-cloaked traveler silhouette perched on a rocky foreground ledge for immense scale. Strictly NO glowing neon AI magic, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-380/UNLINKED",
+      "taskId": "F01-380",
+      "file": "example-gemini-4a818f0e.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "4a818f0ea3462204ee04f8c9f096968c065d4c151f11f5ec552d82d111eaa65d",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "21:9 电影宽幅云海石拱瀑布双峰与红袍旅人，史诗级环境概念美术。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "宽阔奇幻悬崖峡谷俯瞰视角，无黑线稿数字厚涂笔刷塑造左右陡峭岩壁与翻涌云海。左侧峭壁半腰嵌着一座微缩古老石拱小车站，连出一条高耸弯曲的石拱高架桥深入云海；最前景偏下岩石平台有一把木长椅、一名极小比例的深色斗篷旅人（右手提棕皮箱）及脚边一只小猫，共同望向右上远方巨峰裂隙间洒出的宽阔暖金光束，远山随距离层层泛灰蓝淡化。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "421c0cdddefedb283ade11d0d67fa1af7004b700ed3aefcd71c61bb9672cd0f7",
-      "at": "2026-12-27T14:13:54"
+      "at": "2026-12-27T14:13:54",
+      "superseded": true,
+      "supersededBy": "F01-380",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

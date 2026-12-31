@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "江南春雨青瓦白墙马头墙与淡粉杏花水墨淡彩",
+      "alt": "水墨淡彩（W0092）原创示范作品：江南春雨青瓦白墙马头墙与淡粉杏花水墨淡彩。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "典雅清逸中国传统「水墨淡彩」宣纸画：徽州春雨后的氤氲水雾中，黛黑浓淡变化的湿润水墨勾皴出层叠马头墙与青瓦石巷，**全画仍以水墨骨法为主导，仅极其克制地在远天、檐影与墙头一枝春杏上轻染极淡花青、暖赭与浅粉桃花色**，清空淡雅、绝非艳俗彩墨，严格零题字印章。画幅 2:3 满出血无边框。\nRefined classical Chinese light-tint ink-and-wash painting (Shuimo Dancai) on soft absorbent ivory Xuan paper, vertical 2:3 full-bleed. Mist-softened Huizhou village lane after spring rain showing rhythmic stepped whitewashed gable walls, charcoal tiled roofs, and a single delicate arching branch of pale blush apricot blossoms leaning over a garden wall. Rich ink tones (deep charcoal to silver-gray washes) firmly command the composition, accented sparingly with whisper-soft transparent indigo, faint ochre, and dusty-rose mineral tints. Strictly ZERO calligraphy text, ZERO red seals, no scroll border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-105/W0092",
+      "taskId": "F01-105",
+      "file": "example-gemini-2eb1cbc0.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "2eb1cbc015d804abe9e1b50a858a78ea8b9ae883caa62d9add274999c77d4918",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "水墨主导全局辅以极淡花青赭石杏花微染，清空雅致零假印章。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暖白宣纸水墨淡彩画。画面以浓淡干湿层次分明的毛笔水墨为主导，天空与山岚处保留大片空白宣纸；仅在左侧木构候车亭、旅人外套与远山局部薄罩极淡的暖赭与浅青灰。站台左亭下木长椅上卧着一只猫，背着背包的旅人立于拉杆箱旁望向右侧弯道铁轨与苍劲古松，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "2754682e19c795426f039c8760c7d4891a170092a32ca2ca75941d41cab7eadf",
-      "at": "2026-12-27T18:55:10"
+      "at": "2026-12-27T18:55:10",
+      "superseded": true,
+      "supersededBy": "F01-105",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

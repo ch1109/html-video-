@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "青绿亮紫锯齿孟菲斯撞色直闪滑板收音机粗糙撕纸拼贴 1990 年代复古",
+      "alt": "1990 年代复古（W0466）原创示范作品：青绿亮紫锯齿孟菲斯撞色直闪滑板收音机粗糙撕纸拼贴 1990 年代复古。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "鲜活叛逆的「1990 年代复古（1990s Retro Aesthetic）」街头杂志视觉拼贴：脱离严谨网格的随性印刷感，高饱和青绿（Teal）、电光紫与明黄锯齿折线几何笔刷底色上，粗糙手撕边缘拼贴着直闪胶片抓拍质感的老式银色卡带录音机、彩珠耳麦与半透明塑料卷线，伴随强烈颗粒感与 90 年代青春生命力。画幅 3:2 满出血，零文字。\nAuthentic energetic 1990s retro zine collage graphic aesthetic, 3:2 horizontal full-bleed. Off-grid spontaneous composition combining bold jagged Memphis-influenced teal, electric purple, and neon yellow squiggle brushwork over gritty photocopied halftone grain with torn-paper raw direct-flash cutouts of a classic silver boombox cassette player, spiral cords, and glossy geometric confetti shapes. Raw playful 1990s editorial nostalgia, strictly ZERO readable brand names or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-322/W0466",
+      "taskId": "F01-322",
+      "file": "example-gemini-7d0119dd.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "7d0119dd458763e80ddea8f3c9a0d38a6dce704a7d027b9ec7222d947d366072",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "撕纸手剪卡带录音机、彩珠耳麦与孟菲斯折线，90s 拼贴鲜活。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "带撕裂纸边与黑白粗网点复印拼贴的 1990 年代复古图形拼贴小车站：主体为略带颗粒与青绿影调的木质乡村小站，穿牛仔外套戴针织帽的旅人面朝右站立、右手提棕色旧箱，左侧长椅上坐着一只虎斑猫，右侧铁轨通向远山；四周叠压青绿与亮紫蜡笔锯齿笔刷、亮粉亮绿明黄斜切几何块与小三角形，呈现脱离网格的随性 90 年代拼贴版面，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "faa2033ca39c3137fc36010edd943d561f02bc8e05689907457e873e92b76e87",
-      "at": "2026-12-27T18:56:07"
+      "at": "2026-12-27T18:56:07",
+      "superseded": true,
+      "supersededBy": "F01-322",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

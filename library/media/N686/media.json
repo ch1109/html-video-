@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "纯素白石膏无贴图靠全局光影雕琢古典旋转楼梯大厅白模渲染",
+      "alt": "白模渲染（W0403）原创示范作品：纯素白石膏无贴图靠全局光影雕琢古典旋转楼梯大厅白模渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯粹高级的雕塑级「白模渲染（Clay Render）」：一座宏伟古典主义拱廊图书馆与蜿蜒螺旋旋转楼梯大厅，**100% 剥离所有彩色贴图、木纹与金属反射光泽**，整幅场景（墙面、石阶、书架模型块、花瓶、穹顶）统一覆盖如细腻素烧石膏般的纯哑光浅暖白/灰白表面，完全依靠精准柔和的天光全局照明（GI）与缝隙环境光遮蔽（AO）雕刻极致形体层次。画幅 3:2 满出血，零文字。\nPure sculptural matte Clay Render (ambient occlusion & GI study), 3:2 horizontal full-bleed. A grand neoclassical rotunda featuring curved sweeping stone staircases, arched colonnades, vaulted coffers, and simplified geometric shelves — 100% stripped of all color textures, glossy reflections, or materials, uniformly coated in velvety unglazed chalk-white and pale neutral gray plaster clay. Exquisite architectural form revealed strictly through soft natural window global illumination and rich recessed crease occlusion shadows, strictly NO color accents, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-271/W0403",
+      "taskId": "F01-271",
+      "file": "example-gemini-f4554ff2.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "f4554ff2b709af677dd0aad7ee3d06a3d950c86f2c6a8e62b26b9dc899df892f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "100% 剥离彩色贴图光泽，纯粹靠天光 GI 与缝隙 AO 雕琢空间韵律。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "完全剥离彩色贴图与金属反射的纯素白三维白模渲染山脚小车站，全幅场景（木构候车亭、长椅上蜷卧的猫、站台边缘面朝右侧右手提旧皮箱的旅人、碎石铁轨、松树与远处险峻山峰）统一覆盖哑光素白至浅灰材质，纯靠柔和全局光照与缝隙、梁架、石块间的深灰环境遮蔽影呈现硬朗精密的三维建模折角，空白站牌零文字，无水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "95df80bb5f66e8552e00f229d77bf9c146648a4a1a61b9525ecd5e1bc56039e2",
-      "at": "2026-12-27T18:55:56"
+      "at": "2026-12-27T18:55:56",
+      "superseded": true,
+      "supersededBy": "F01-271",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

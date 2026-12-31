@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微距柔光照亮奶白蜜桃粉直立密生长短绒毛倒毛丝光手工泰迪毛绒玩具局部",
+      "alt": "毛绒（W0551）原创示范作品：微距柔光照亮奶白蜜桃粉直立密生长短绒毛倒毛丝光手工泰迪毛绒玩具局部。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "令人忍不住伸手触摸的「毛绒（Plush）」实物微距摄影：柔和明亮窗光下，一只复古手工奶白与淡蜜桃棕撞色小泰迪熊玩偶脸颊与圆耳微距局部——底布上密生着**极其蓬松直立柔软的长短绒毛**，光线抚过顺毛与倒毛交界处呈现出明暗柔和丝滑的**倒毛光泽变化**，拼接缝线几乎完全隐匿在蓬松绒毛深层之中，眼睛为温润黑亮玻璃珠。画幅 3:4 满出血，零文字。\nUltra-tactile close-up studio photograph of a genuine handmade soft Plush stuffed teddy bear, 3:4 vertical full-bleed. Soft natural window daylight gently raking across dense upright silky short-and-medium pile plush fur in warm cream and soft dusty cocoa around a rounded ear, plump cheek, and shiny dark glass button eye. Distinct directional nap light-and-shadow shimmer across brushed fur with seam lines tucked organically deep beneath the plush loft, irresistible cozy tactile warmth, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-362/W0551",
+      "taskId": "F01-362",
+      "file": "example-gemini-fc269bca.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "fc269bca8665628e4163ca1fe80848c39c01217697080fd438ba91a6ed9b4e77",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "奶白泰迪熊直立长短绒毛倒毛光泽与玻璃眼微距温润真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "蓬松柔软毛绒布艺微缩山脚小车站实拍图：胖乎乎的米棕毛绒车站小屋、雪顶群山、松树、枕木铁轨与云朵全由密生直立绒毛面料缝制，侧光下山坡与屋顶呈现出细腻丝绒般的倒毛明暗光泽与柔软毛茸边缘，缝线半埋在绒层中；左侧棕绒长椅上端坐一只笑眼橘白毛绒猫，右侧毛绒小人面向前站立、左手提毛绒小箱，全图温暖蓬松且无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "24f94d9d1c276c22ae833927a87ae1069028b991e9c1056e42cc6858f1696716",
-      "at": "2026-12-27T18:56:17"
+      "at": "2026-12-27T18:56:17",
+      "superseded": true,
+      "supersededBy": "F01-362",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

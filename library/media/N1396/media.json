@@ -1,0 +1,62 @@
+{
+  "id": "N1396",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 海滨公路向右疾驰银色摩托 → 黄昏高架列车窗外向右掠过城市光轨（速度斜坡动势接力）",
+      "alt": "以 1x 匀速启程，在切口段陡然拉升至高速向右甩镜运动模糊冲刺，再于新镜优雅减速回落至 1x，两镜动势方向完全同向接力。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Speed-Ramp Momentum Carry Transition (动势方向接力与速度斜坡衔接): 海滨公路向右疾驰银色摩托 → 黄昏高架列车窗外向右掠过城市光轨（速度斜坡动势接力）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1818/N1396/video",
+      "file": "video-9cefb454.mp4",
+      "poster": "video-9cefb454.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "9cefb4540ef6461a4b7f094c065421018be4c2cc279992c13b1e0a0ee3ec37ae",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 动势方向接力与速度斜坡衔接",
+      "alt": "动势方向接力与速度斜坡衔接前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Speed-Ramp Momentum Carry Transition (动势方向接力与速度斜坡衔接): 海滨公路向右疾驰银色摩托 → 黄昏高架列车窗外向右掠过城市光轨（速度斜坡动势接力）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1818/N1396/a",
+      "file": "a-e60e1880.mp4",
+      "poster": "a-e60e1880.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "e60e1880fee4493213e58b42a2edcd603f248235f85ee25e32b4ae3e2206f1c4",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 动势方向接力与速度斜坡衔接",
+      "alt": "动势方向接力与速度斜坡衔接后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Speed-Ramp Momentum Carry Transition (动势方向接力与速度斜坡衔接): 海滨公路向右疾驰银色摩托 → 黄昏高架列车窗外向右掠过城市光轨（速度斜坡动势接力）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1818/N1396/b",
+      "file": "b-8e38f176.mp4",
+      "poster": "b-8e38f176.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "8e38f176aee7190189174ce4ff0870d278a9bc20aeea19400698c0b2f48fc1c9",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

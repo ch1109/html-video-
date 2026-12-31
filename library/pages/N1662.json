@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1662",
+  "enName": "Roman Capital Proportions",
+  "definition": "以古典石碑 V 型雕凿大写字母为原型，借 `O / M` 宽阔圆方与 `E / N` 窄柱间的优雅比例节奏，铸就纪念碑般恒久的古典庄重感。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "浅石灰石 V 型雕凿光影实拍铭文 MONVMENTA，叠 1px 朱红正圆与方格辅助线精准展现经典宽窄几何比例",
+  "howToMake": [
+    "严格控制宽窄字母比例（O/M/Q 接近正圆方，N/E/T 略窄），避免全部压成等宽方块。",
+    "配以宽舒匀称的字偶距微调（重点补偿 `V A / T A` 等斜边相邻空隙）。",
+    "在浅石材或素色背景用克制斜光或锐利单色平涂呈现，强化雕凿锐利端角。"
+  ],
+  "commonPitfalls": [
+    "直接套用现代软件默认字距不调 `T A / V A`：斜边间裂出刺眼大白缝。",
+    "塞进密集小号正文行里：全大写宽铭文失去高低轮廓节奏极累眼睛。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "严格控制宽窄字母比例（O/M/Q 接近正圆方，N/E/T 略窄），避免全部压成等宽方块。"
+    },
+    {
+      "label": "排印法则",
+      "text": "配以宽舒匀称的字偶距微调（重点补偿 `V A / T A` 等斜边相邻空隙）。"
+    },
+    {
+      "label": "校验要点",
+      "text": "在浅石材或素色背景用克制斜光或锐利单色平涂呈现，强化雕凿锐利端角。"
+    }
+  ],
+  "generalPromptZh": "制作「罗马铭文与雕凿体」博物馆级满出血字体标本对照板：严格控制宽窄字母比例（O/M/Q 接近正圆方，N/E/T 略窄），避免全部压成等宽方块。 配以宽舒匀称的字偶距微调（重点补偿 `V A / T A` 等斜边相邻空隙）。 在浅石材或素色背景用克制斜光或锐利单色平涂呈现，强化雕凿锐利端角。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Roman Capital Proportions (罗马铭文与雕凿体): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1662/example-5cdbcbc0.webp",
+      "title": "罗马铭文与雕凿体 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "标题",
+      "storyNote": "浅石灰石 V 型雕凿光影实拍铭文 MONVMENTA，叠 1px 朱红正圆与方格辅助线精准展现经典宽窄几何比例",
+      "highlights": "宽圆窄柱奏出石刻秩序"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 罗马铭文与雕凿体",
+      "title": "宽圆窄柱奏出石刻秩序",
+      "longTitle": "在罗马铭文 MONVMENTA 比例网格板底部留白带排列长中文字距要诀",
+      "lead": "两千年前刻进石碑的宽窄比例，至今仍是庄重大写标题的黄金基准。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "浅石灰石 V 型雕凿光影实拍铭文 MONVMENTA，叠 1px 朱红正圆与方格辅助线精准展现经典宽窄几何比例",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "严格控制宽窄字母比例（O/M/Q 接近正圆方，N/E/T"
+        },
+        {
+          "label": "排印法则",
+          "value": "配以宽舒匀称的字偶距微调（重点补偿 `V A / T A"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "直接套用现代软件默认字距不调 `T A / V A`：斜"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "罗马铭文与雕凿体正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T01:34:28"
+}

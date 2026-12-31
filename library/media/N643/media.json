@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "幽深玄黑天然大漆底镶嵌虹彩螺钿与碎蛋壳金箔暗涌海浪游鱼漆画",
+      "alt": "漆画（W0427）原创示范作品：幽深玄黑天然大漆底镶嵌虹彩螺钿与碎蛋壳金箔暗涌海浪游鱼漆画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代漆艺馆藏级「漆画（Lacquer Painting）」实拍：深邃如幽夜池塘的玄黑与暗朱红多层天然大漆打磨板面上，柔和侧光掠过如镜却温润厚重的深沉漆光；画面中镶嵌着细腻碎蛋壳拼成的微光浪花泡沫、在光线下闪烁柔和**粉绿青蓝虹彩珠光的天然螺钿薄片**，以及金银箔粉研磨出的优雅游鱼剪影，展现顶级东方漆艺的沉敛神秘感。画幅 16:9 满出血，零文字。\nMuseum-grade contemporary East Asian Lacquer Painting (qihua) photograph, 16:9 horizontal full-bleed. Deep lustrous layers of hand-rubbed obsidian-black and dark cinnabar natural urushi lacquer revealing glowing embedded textures under gentle raking gallery light: crushed white eggshell mosaic foaming into stylized ocean swells, luminous iridescent mother-of-pearl (luodian) inlays glinting delicate cyan-violet sheen, and finely dusted gold-leaf flakes outlining graceful drifting koi silhouettes. Rich tactile polished depth, strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-297/W0427",
+      "taskId": "F01-297",
+      "file": "example-gemini-1d51f5d9.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "1d51f5d911cdf4716e1983aa41b3fc018e47ff88160373855d40d0532f1d9306",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "深邃大漆底镶嵌碎蛋壳浪花、虹彩螺钿与金粉游鱼，极高级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "厚润深沉的传统大漆漆画作品，以镜面深黑漆为夜空底色，搭配朱砂红木柱与金琥珀色远山。左侧挂着暖光灯笼的小站屋瓦与站台石砖大量镶嵌裂纹白蛋壳，铁轨枕木与花叶点缀虹彩螺钿贝壳，山峦雾霭间撒满细密金银箔粉，长椅上蜷卧着一只猫，背身戴礼帽的旅人右手提旧箱子站于站台边缘。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8fc5336450ace2047521f39055180b14447f77a309cb4c85c8dc7fea9852f961",
-      "at": "2026-12-27T18:55:42"
+      "at": "2026-12-27T18:55:42",
+      "superseded": true,
+      "supersededBy": "F01-297",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

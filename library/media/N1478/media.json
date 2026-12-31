@@ -1,0 +1,61 @@
+{
+  "id": "N1478",
+  "items": [
+    {
+      "role": "video",
+      "subject": "多人圆桌连线宫格框",
+      "alt": "2×2 四宫格圆桌连线面板随发言轮次平滑转移 2.5px 朱红高亮细框与声纹跳动",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Roundtable Multi-Guest Grid (多人圆桌连线宫格框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2028/N1478/video",
+      "file": "video-d29f19d3.mp4",
+      "poster": "video-d29f19d3.jpg",
+      "code": "video-d29f19d3.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "d29f19d37e9658d8a149af3020ec7e08fc36e7af39cf4e8603d9cab70969e747",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 多人圆桌连线宫格框",
+      "alt": "2×2 四宫格圆桌连线面板随发言轮次平滑转移 2.5px 朱红高亮细框与声纹跳动",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Roundtable Multi-Guest Grid (多人圆桌连线宫格框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2028/N1478/kf1",
+      "file": "kf1-d29f19d3.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "164d2994814b62932ad3cf1d6aa99684def4bc942f7bafda32952ae6a78be5ca",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 多人圆桌连线宫格框",
+      "alt": "2×2 四宫格圆桌连线面板随发言轮次平滑转移 2.5px 朱红高亮细框与声纹跳动",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Roundtable Multi-Guest Grid (多人圆桌连线宫格框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2028/N1478/kf2",
+      "file": "kf2-d29f19d3.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "3004adf3351f8547a958deeba1b21fedde9ce463e080d6f2ea5d6eda212bc92e",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

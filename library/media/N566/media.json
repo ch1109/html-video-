@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "敦煌岩彩矿物颗粒朱砂蛤粉孔雀绿凤凰牡丹重彩",
+      "alt": "重彩画（W0129）原创示范作品：敦煌岩彩矿物颗粒朱砂蛤粉孔雀绿凤凰牡丹重彩。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "浑厚绚丽的「重彩画（Heavy Mineral Color Painting）」岩彩质感：粗犷温润的麻纸底面上，层层堆叠厚重不透明的天然粗颗粒朱砂、孔雀石绿、青金石蓝、蛤粉白与斑驳氧化贴金箔，描绘一只神姿焕发、羽翼绚烂的古典彩凤盘旋于繁茂牡丹花丛间；**清晰可见天然矿石结晶砂粒的粗糙哑光质感与壁画级厚重覆盖力**，零文字印章。画幅 3:4 满出血无边框。\nMonumental tactile Chinese Heavy-Mineral-Color (Zhongcai / Rock Pigment) painting inspired by Dunhuang frescoes and contemporary mineral art, vertical 3:4 full-bleed. A resplendent stylized phoenix sweeping amidst lush crimson peonies built from thick opaque layers of granular crushed mineral pigments — vivid cinnabar red, matte malachite green, deep lapis blue, chalky shell white, and distressed antique gold leaf patina. Rich authentic gritty sandy matte rock-pigment texture catching soft museum light. Strictly ZERO calligraphy text, ZERO red seals, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-137/W0129",
+      "taskId": "F01-137",
+      "file": "example-gemini-214e7d6b.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "214e7d6bc5c13b83028db8e9fe35eecd55539eebcae0406da950c84829065d31",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "厚重粗粒天然矿物岩彩与氧化贴金，肌理力量震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "粗纹麻纸传统重彩画。高覆盖度的厚重矿物石青、石绿、朱砂红、暖赭与蛤粉白云层层厚涂，呈现出古雅浓厚的颗粒石色质感与清晰结构勾线；左侧朱柱木亭长椅上蜷卧着一只橘白猫，背着背包的旅人立于拉杆箱旁望向右侧弯曲铁轨与苍松峻岭，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f331fc00b6bcac0b02faf9ee3a8c1618e624582e530f16e7968e6526d4b75af2",
-      "at": "2026-12-27T18:55:17"
+      "at": "2026-12-27T18:55:17",
+      "superseded": true,
+      "supersededBy": "F01-137",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "id": "N1528",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "后期对白补录与环境融合",
+      "alt": "三段对比：受损风噪同期声 → 干涩飘忽无反射棚录 ADR → 叠加早期反射与环境底噪无缝融合",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for ADR & Space Matching (后期对白补录与环境融合): 三段对比：受损风噪同期声 → 干涩飘忽无反射棚录 ADR → 叠加早期反射与环境底噪无缝融合 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2161/N1528/audio",
+      "file": "audio-56a7ba17.wav",
+      "type": "audio",
+      "seconds": 7.5,
+      "lufs": -17.5,
+      "qualityScore": 96,
+      "sha": "56a7ba173c259fc515919950d2a186f2e5f3bf08cf302226865c7212261b21bd",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "后期对白补录与环境融合 · 声学频谱波形图",
+      "alt": "三段对比：受损风噪同期声 → 干涩飘忽无反射棚录 ADR → 叠加早期反射与环境底噪无缝融合（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for ADR & Space Matching (后期对白补录与环境融合): 三段对比：受损风噪同期声 → 干涩飘忽无反射棚录 ADR → 叠加早期反射与环境底噪无缝融合 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2161/N1528/spectrogram",
+      "file": "example-eb7adcd2.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "eb7adcd20c42c92a24ff5ca9d7a0d5c91045f080437fd0baffef19f9191606e3",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

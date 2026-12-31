@@ -1,0 +1,61 @@
+{
+  "id": "N1481",
+  "items": [
+    {
+      "role": "video",
+      "subject": "弹幕避让与安全区字幕轨",
+      "alt": "上方 38% 柔和飘过中文评论带，底部升起人物条时主字幕轨迹同步优雅平滑抬升避让零重叠",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Danmaku-Safe Subtitle Track (弹幕避让与安全区字幕轨) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2035/N1481/video",
+      "file": "video-9a26bd53.mp4",
+      "poster": "video-9a26bd53.jpg",
+      "code": "video-9a26bd53.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "9a26bd53ef3412b2d7b5be4104699d9673a5885b6d4e27cf96bf348e39c2928f",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 弹幕避让与安全区字幕轨",
+      "alt": "上方 38% 柔和飘过中文评论带，底部升起人物条时主字幕轨迹同步优雅平滑抬升避让零重叠",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Danmaku-Safe Subtitle Track (弹幕避让与安全区字幕轨) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2035/N1481/kf1",
+      "file": "kf1-9a26bd53.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "05c67bd673feebeca517674d6aed881b97ba64751abb788df21e79efe857dbda",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 弹幕避让与安全区字幕轨",
+      "alt": "上方 38% 柔和飘过中文评论带，底部升起人物条时主字幕轨迹同步优雅平滑抬升避让零重叠",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Danmaku-Safe Subtitle Track (弹幕避让与安全区字幕轨) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2035/N1481/kf2",
+      "file": "kf2-9a26bd53.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "647d7137c4849aff38677383f6a11fca9837bf776f1d4e2d757938f112be27c8",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

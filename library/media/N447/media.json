@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深炭灰卡纸底手工立置卷曲多彩纸带孔雀尾羽漩涡衍纸微距",
+      "alt": "衍纸艺术（W0290）原创示范作品：深炭灰卡纸底手工立置卷曲多彩纸带孔雀尾羽漩涡衍纸微距。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "大师级实物微距垂直俯拍「衍纸艺术（Paper Quilling Art）」：纯净哑光深炭灰厚卡纸底板上，**由数百根极其窄细多彩的特种彩纸条（孔雀蓝绿、暖金赭、靛蓝、象牙白与珊瑚红）全部经手工卷曲、捏尖、紧压并垂直立放粘贴而成的一尾璀璨灵动的孔雀尾羽与植物螺旋漩涡**；柔和低角度侧光清晰在每一条立起的纸带缝隙间投射出极其精密立体的真实阴影，零文字。画幅 1:1 满出血。\nCrisp macro overhead studio photograph of genuine intricate Paper Quilling artwork on matte deep charcoal cardstock, square 1:1 full-bleed. Hundreds of narrow edge-on strips of matte colored paper — peacock turquoise, emerald, warm ochre gold, deep indigo, ivory, and subtle coral — painstakingly coiled into tight teardrop scrolls, graceful concentric swirls, and delicate leaves forming a luminous stylized peacock feather plume. Soft directional side lighting casts deep rhythmic tactile shadows strictly between the upright raised paper coils. Authentic handmade precision, strictly NO flat digital swirl illustration, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-208/W0290",
+      "taskId": "F01-208",
+      "file": "example-gemini-53ab7d3e.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "53ab7d3ea3a5e7e592a0c6c3d63728b11b0de5998706b9bb472645c9410ec1f5",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "数百立置彩纸条低侧光缝隙深影，精密惊艳零平面假感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "整幅山脚小车站由成千上万根等宽细窄彩纸条竖直立边黏贴卷绕而成：天空由米白与浅金螺旋同心圆和 S 形长卷组成云浪，远山与松林由墨绿、青蓝与珊瑚粉波浪纸条和水滴卷排布；左侧车站瓦片、石基、廊柱雕花、长椅、蜷卧橘虎斑猫、右手提棕色旧皮箱的旅人乃至铁轨碎石均由紧卷、螺旋与线条纸条立体立边拼接，缝隙投射均匀浅浮雕阴影。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b7beafd96e6c29f3a658bdf58de9683151812dc8fe66a596df406289009bbfb0",
-      "at": "2026-12-27T15:02:05"
+      "at": "2026-12-27T15:02:05",
+      "superseded": true,
+      "supersededBy": "F01-208",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

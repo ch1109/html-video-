@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "定格动画级手工软陶微型面包师与圆顶砖炉",
+      "alt": "F06 黏土手作（W1266）原创示范作品：定格动画级手工软陶微型面包师与圆顶砖炉。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级定格动画（Aardman/Laika 级）真实手工软陶黏土微缩场景摄影：微距镜头下，一位圆润憨厚的红围裙手工黏土面包师正把一盘金色小羊角面包送进暖橙发光的赤陶圆顶烤炉，台面摆着面粉团与木擀面杖；**必须清晰可见真实的微小指纹按压印痕、轻微工具刮痕、哑光油泥柔润边缘**，真实微距浅景深与温润摄影棚柔光，绝无塑料光滑感。画幅 4:3 满出血无边框。\nAuthentic stop-motion studio photograph of a handmade polymer clay miniature diorama, horizontal 4:3 full-bleed. Inside a cozy artisan bakery scene, a charming sculpted clay baker in a terracotta apron slides a tiny tray of golden croissants into a glowing domed clay brick oven beside sculpted flour sacks and a miniature wooden table. Macro lens clearly reveals genuine tactile craft marks: faint real thumbprint ridges, tiny modeling-tool nicks, matte slightly imperfect oil-clay sheen, and soft warm key light with authentic shallow miniature depth of field. Strictly zero glossy plastic CG look, zero trains, zero station, zero text, zero watermark, zero frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F06-002/W1266",
+      "taskId": "F06-002",
+      "file": "example-gemini-eac513ee.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "eac513eefe33d1c55aaeadf800e8c9c511e7f4ac6423bd299dc34a3d95259bd1",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实指纹按压肌理、哑光油泥质感与暖橙炉火柔光，定格动画微缩工艺极佳，清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "场景以完全哑光的黏土三维风格塑造，置于暖桃色背景与柔和投影中。车站木棚、长椅、围巾旅人、棕色旧箱子、蜷卧的小猫和远山所有边角都圆润厚实，黏土表面可见细微的手工捏痕与指印，无高光反光。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b262e4aff58d75b2d8973ff90f90e8e1eef1e6b17d5c768077c4a794da81aadf",
-      "at": "2026-12-24T22:54:43"
+      "at": "2026-12-24T22:54:43",
+      "superseded": true,
+      "supersededBy": "F06-002",
+      "supersededAt": "2026-12-29T09:16:14"
     },
     {
       "role": "example",

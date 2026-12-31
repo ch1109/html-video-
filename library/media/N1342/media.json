@@ -1,0 +1,39 @@
+{
+  "id": "N1342",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 传统风化青石狮雕像：青橙激光雷达点云线框 vs 去阴影写实扫描贴图终模对照",
+      "alt": "严格锁死石雕狮像姿态、须弥座纹样与缺损风化口：前态高密度青橙高度伪彩点云与稀疏三角网，后态还原真实青石微孔、苔藓浅斑与柔和漫射棚光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Photogrammetry & LiDAR 3D Scanning (摄影测量与激光雷达三维扫描), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1694/N1342/before",
+      "file": "before-9589bd3f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "9589bd3f50ae4b51a29605af3130ce298b33c1ab4b81b987f7450f0f2c95d31b",
+      "at": "2026-12-30T21:13:31"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 传统风化青石狮雕像：青橙激光雷达点云线框 vs 去阴影写实扫描贴图终模对照",
+      "alt": "严格锁死石雕狮像姿态、须弥座纹样与缺损风化口：前态高密度青橙高度伪彩点云与稀疏三角网，后态还原真实青石微孔、苔藓浅斑与柔和漫射棚光。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Photogrammetry & LiDAR 3D Scanning (摄影测量与激光雷达三维扫描), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1694/N1342/after",
+      "file": "after-419eea9c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "419eea9c9ebdb06f5b24137a475f6d747445fb271b51911cbf5647a13ad225c6",
+      "at": "2026-12-30T21:13:31"
+    }
+  ]
+}

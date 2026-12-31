@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "Urban Sketchers 东京窄巷电线杆空调外机黑线水彩写生",
+      "alt": "城市速写（W0197）原创示范作品：Urban Sketchers 东京窄巷电线杆空调外机黑线水彩写生。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "Urban Sketchers 现场街头直写风「城市速写（Urban Sketching）」：高耸微倾的广角仰拍透视，防水细黑钢笔果断画出东京旧街窄巷里交错杂乱却富有秩序感的电线杆、空调外机、铁皮排水管、自动贩卖机轮廓与小酒馆木质雨棚，再以极其克制冷灰、铁锈褐与暖琥珀灯光点染出黄昏街头烟火气，**去网红美化，真实杂乱有温度**，零可读日文汉字。画幅 2:3 满出血。\nGritty authentic Urban Sketchers on-location architectural ink-and-wash drawing on heavy textured rag paper, vertical 2:3 full-bleed. Slight dramatic tilted perspective looking down a cramped candid Tokyo back-alley brimming with authentic urban clutter: tangled overhead utility wires, stacked outdoor AC units, galvanized pipes, narrow timber storefront eaves, and a glowing warm-lit doorway at dusk. Confident lively slightly crooked black ink linework paired with muted slate-gray, rust-brown, and pale amber watercolor washes. Unpolished real-life street warmth — strictly ZERO readable Japanese or English characters, ZERO blank gibberish signs, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-157/W0197",
+      "taskId": "F01-157",
+      "file": "example-gemini-8926425d.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "8926425d7a719339b84ef7d90a1688de191fc60ebf6ef5a676439078c0bda288",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实电线空调外机街头烟火气，克制冷暖光色零乱码招牌。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "双页速写本摊开质感，带中缝折痕与自然水彩纸白留边；松弛徒手黑色钢笔线微带现场广角倾斜透视勾出山脚木构小车站、单车、弯曲铁轨、提旧箱等车旅人与长椅上熟睡的小猫，薄透淡彩轻快点染屋顶与远山且有自然溢界留白，招牌全空无字。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6d4c9e784cd8607cc53167aa6f4391d6451ed881acd2cfa4d2dde74be3e5f6f5",
-      "at": "2026-12-27T01:51:37"
+      "at": "2026-12-27T01:51:37",
+      "superseded": true,
+      "supersededBy": "F01-157",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

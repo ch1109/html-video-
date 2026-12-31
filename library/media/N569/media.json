@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深黑泼墨基底倾泻流动石青石绿金赭梦幻泼彩山水",
+      "alt": "泼彩（W0132）原创示范作品：深黑泼墨基底倾泻流动石青石绿金赭梦幻泼彩山水。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "绚烂夺目的现代大师级「泼彩（Pocai Splashed-Color Landscape）」宣纸横幅：在磅礴流动的深黑泼墨奇峰云谷基底之上，**大面积肆意倾泻浓郁鲜亮的半透明石青、翡翠石绿、孔雀青与少量金赭矿物重彩**；墨与彩在水润生宣上自由交融沉淀、形成奇幻璀璨的流彩云霞与雪峰倒影，视觉冲击力极强，零题字假印章。画幅 16:9 满出血无边框。\nBreathtaking contemporary Chinese Splashed-Color (Pocai, Zhang Daqian sensibility) panoramic landscape painting on heavy fibrous raw Xuan paper, horizontal 16:9 full-bleed. Over an energetic dramatic foundation of flowing jet-black splashed ink mountains, bold luminous pools of rich mineral azurite blue, radiant emerald malachite green, turquoise, and hints of warm gold-ochre cascade freely across the wet surface, blooming into dazzling ethereal cloud-wrapped alpine peaks. Luminous semi-abstract interplay of vibrant flowing Eastern pigment and deep black ink drama. Strictly ZERO calligraphy text, ZERO red seals, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-140/W0132",
+      "taskId": "F01-140",
+      "file": "example-gemini-f0365849.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "f03658499241aa9fdf225b75913facafc5d1f3bb374f2255d226b21955fd8e50",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "泼墨奇峰上倾泻石青翡翠金赭流彩，瑰丽磅礴零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "生宣纸泼彩山水画。主体泼彩山水无封闭轮廓线（仅左下角点景候车亭带简练细笔墨线），大块饱满流动的矿物石青与石绿直接泼洒在湿润水墨之上，交融化出半抽象的云雾群峰与深谷；左下角以简练笔意点出静谧木构候车亭、外侧长椅上蜷卧的小猫、站立旅人与拉杆箱以及弯曲铁轨，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bdf6581b2dd39f7c81aeda15a25efd9a520961209ab35362c5890e9ad919cb36",
-      "at": "2026-12-27T18:55:18"
+      "at": "2026-12-27T18:55:18",
+      "superseded": true,
+      "supersededBy": "F01-140",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

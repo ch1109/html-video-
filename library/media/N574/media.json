@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "艾瑞卡尔式手刷彩纸剪贴斑斓蓝鲸跃海绘本插画",
+      "alt": "拼贴绘本（W0146）原创示范作品：艾瑞卡尔式手刷彩纸剪贴斑斓蓝鲸跃海绘本插画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "充满手作温度的「拼贴绘本（Hand-Painted Paper Collage Picture Book）」插画：艾瑞·卡尔（Eric Carle）艺术精神——画面里每一处元素都由**预先手工用干刷丙烯在薄绵纸上刷出丰富条纹斑点肌理后、再用剪刀剪裁拼贴而成**：一条色彩斑斓的靛蓝与翠青大鲸鱼欢快跃出层层交叠波浪海面，洁白剪纸浪花与暖黄圆日相映成趣，零文字。画幅 4:3 满出血无边框。\nVibrant tactile hand-painted paper Collage children's picture-book illustration (Eric Carle artisanal spirit), horizontal 4:3 full-bleed. A joyful colossal whale pieced seamlessly from textured hand-brushed indigo, turquoise, emerald, and cerulean painted tissue-paper cutouts leaps playfully out of layered scalloped wave strips of painted teal and cobalt paper beneath a crisp warm sunshine circle and speckled sky. Distinct visible dry-brush streaks inside every cutout piece, crisp physical paper edges casting tiny tactile overlap shadows. Strictly ZERO text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-144/W0146",
+      "taskId": "F01-144",
+      "file": "example-gemini-b8ee6e77.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "b8ee6e77f2d9c183f3af5788dfe4f32143a7971480fd8311ba05646138bad467",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰手刷肌理剪纸拼接层次，活泼斑斓充满手作温度。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版手工彩纸与花纹纸拼贴童书画面：蓝天上粘有手撕毛边白云与剪纸黄色太阳，远景为绿色与青灰色手撕彩纸层叠山峦；右侧是用碎花、波点、格纹花纹纸与砖红瓦片拼成的小车站雨棚，门旁摆着盆栽花；中央站着穿亮黄大衣、红蓝格纹围巾、戴格子帽的小旅人，右手提一只打补丁的棕色旧皮箱；左侧木长椅上趴着一只三花猫，旁立无字木指路牌；底部前景为碎纸石子与木纹纸拼成的铁轨。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b58949850372f69429fba4484525c439dc65bc75305ddac8f5be0d3abb6dbe5f",
-      "at": "2026-12-27T18:55:20"
+      "at": "2026-12-27T18:55:20",
+      "superseded": true,
+      "supersededBy": "F01-144",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "赤褐漫天风沙荒漠拼凑焊接锈铁越野战车与干裂公路废土朋克",
+      "alt": "废土朋克（W0497）原创示范作品：赤褐漫天风沙荒漠拼凑焊接锈铁越野战车与干裂公路废土朋克。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《疯狂的麦克斯》级粗粝电影实拍质感「废土朋克（Post-apocalyptic Wasteland）」：滚滚赤褐风沙弥漫的无尽干旱赤红荒漠与干裂龟裂水泥公路上，一辆**由废旧生锈铁皮、粗糙焊接钢笼、巨型磨损越野胎与裸露增压引擎**拼凑而成的孤寂末日战车静停远景沙丘边，车顶绑着褪色防风帆布与空铁桶，焦黄、铁锈与干裂灰褐尽显生存荒凉感。画幅 21:9 满出血，零文字涂装。\nCinematic gritty Post-apocalyptic Wasteland film still, 21:9 ultrawide full-bleed. Sweeping dust-choked ochre desert plains split by a cracked crumbling asphalt road under a bruised hazy amber sky; parked asymmetrically in the midground sits a scavenged custom survival rig welded coarsely from rusted corrugated sheet steel, exposed roll cages, oversized mud-caked tires, and tied sun-bleached tarps. Scorched earthy palette of rust red, dried dust yellow, and sun-baked charcoal, raw film grain, strictly ZERO logos, ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-348/W0497",
+      "taskId": "F01-348",
+      "file": "example-gemini-c934c460.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "c934c4608cc0ca37b1c86f0c696bd8f3c9b4c248788f8835a183cb8348e40e43",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "21:9 荒漠龟裂公路锈铁焊接生存战车，废土朋克电影宽幅质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以荒漠沙尘笼罩的末世废土朋克风呈现干裂戈壁中的锈铁小车站：右侧候车棚由生锈瓦楞铁皮、废铁板与铁丝网粗粝拼焊而成，背后荒沙中停着一辆锈迹斑斑的拼凑废车残骸；全幅浸在土黄、赤赭与锈红沙尘雾霾中；站棚下身着打补丁磨损皮革大衣、戴防风护目镜与裹布面罩的旅人左手提旧箱子，右侧斑驳木长椅上卧着一只虎斑猫，半埋沙土的铁轨伸向赤褐荒山。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "859aa1493b6d5c2ff56fa146769d0d7cba99131395393b142392c3589d13f65c",
-      "at": "2026-12-27T15:02:10"
+      "at": "2026-12-27T15:02:10",
+      "superseded": true,
+      "supersededBy": "F01-348",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "古石羊皮微蚀墨绿古金朱红无首无尾连续编织绳结神兽框格凯尔特装饰艺术",
+      "alt": "凯尔特装饰艺术（W0449）原创示范作品：古石羊皮微蚀墨绿古金朱红无首无尾连续编织绳结神兽框格凯尔特装饰艺术。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《凯尔斯书》级精密「凯尔特装饰艺术（Celtic Art）」：温暖古旧哑光羊皮/刻石衬底上，对称严谨的几何圆环框格内部铺满**无首无尾、严密上下穿插交错的连续编织绳结（Knotwork）与三旋螺纹（Triskelion）**，四隅盘踞对称缠绕的神兽飞鸟羽翼轮廓，设色沉稳古雅的墨绿、古暗金、朱砂红与深褐，极具神圣工匠秩序感。画幅 1:1 满出血，零文字。\nMuseum-grade Celtic Insular decorative knotwork art on subtly aged matte parchment-stone ground, 1:1 square full-bleed. Intricate symmetrical circular medallion filled entirely with endless continuous over-and-under interwoven ribbon knotwork, tight spiraling triskelions, and gracefully stylized intertwined mythical sea-birds curving along the corners. Deep antique mineral palette of forest green, burnished ochre gold, muted vermilion red, and warm umber ink, crisp hand-drawn artisan rigor, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-310/W0449",
+      "taskId": "F01-310",
+      "file": "example-gemini-4ea7982e.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "4ea7982e93f42cb2b29b483d8a8c4512090bdab68c85de4d024748a40a1fd3c4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "凯尔特连续无尽编织绳结与三旋螺纹神兽，秩序严谨。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "绘于旧羊皮纸上的凯尔特装饰艺术拱门构图，以烫金、墨绿、朱红与深褐细线铺陈。外围满布上下交替穿插的无端点连续编织绳结、对称三旋螺旋纹以及左右边框中互相缠绕的细长神鸟与猎犬；拱门内雕满绳结纹的木构站棚下，狮首扶手长椅坐着花纹猫，披兜帽斗篷的旅人右手提旧箱子站在站台，弯轨通向布满旋涡草纹的青翠远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "33fc5114ca5cdd59d88639254246de4a752fe28a7d8ab13583857018dee6766f",
-      "at": "2026-12-27T18:55:46"
+      "at": "2026-12-27T18:55:46",
+      "superseded": true,
+      "supersededBy": "F01-310",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

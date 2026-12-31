@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗糙素描纸上稚拙涂鸦斜树扁平小屋与彩色油画棒太阳",
+      "alt": "稚拙儿童画（W0142）原创示范作品：粗糙素描纸上稚拙涂鸦斜树扁平小屋与彩色油画棒太阳。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "充满真实童真笨拙感与原生艺术（Art Brut）魅力的「稚拙儿童画」实物扫描：略皱的厚白图画纸上，大小比例完全失真的歪斜小屋、像棒棒糖一样的绿树、粗拙涂抹不均的彩色蜡笔蓝天与厚涂水粉红花，保留出界涂色、白纸颗粒露白与生涩稚嫩的线条，**绝不允许AI进行透视修正或精致化美化**，零文字。画幅 4:3 满出血。\nGenuine raw naive children's painting scanned flat from slightly crinkled thick white drawing paper, horizontal 4:3 full-bleed. Joyfully imperfect flat perspective with zero academic rules: a crooked smiling mustard-yellow house leaning beside lollipop-shaped green trees, chunky uneven scribbled crayon sky showing abundant white paper tooth, and clumsy thick gouache red flowers painted slightly outside the lines. Honest awkward unpolished handmade charm — strictly NO sophisticated shading, NO slick digital polish, NO AI over-refinement, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-150/W0142",
+      "taskId": "F01-150",
+      "file": "example-gemini-71532581.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "7153258131ebcac060edf5f349dd52813d529ffb8ef9b0f4b2761146d02edb36",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真正出界涂色、白纸颗粒露白与生涩稚拙比例，完全无AI过度修饰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版彩蜡笔与马克笔质感稚拙儿童画：画面底部横贯一条平面铁轨，左侧站着大头小身、穿红蓝黄拼色外套的微笑人物，右手提一只棕色旧箱子；中央木长椅上端坐一只橘色虎斑猫；右侧是一栋红瓦烟囱冒烟的小屋车站；背景层叠堆砌绿、蓝紫、红橙与明黄山峰，天空挂着带笑脸的黄色太阳、三朵白云与四只简笔飞鸟，地面平铺花草树木。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9d3f10c1f222a2c4559d5a62aed7b8044473608ec48ea52e1c20c89e9a222c74",
-      "at": "2026-12-27T18:55:19"
+      "at": "2026-12-27T18:55:19",
+      "superseded": true,
+      "supersededBy": "F01-150",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

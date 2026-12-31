@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "大眼陶瓷小怪兽乘复古银火箭穿越糖果火山",
+      "alt": "低俗艺术（W0051）原创示范作品：大眼陶瓷小怪兽乘复古银火箭穿越糖果火山。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "Pop Surrealism / Lowbrow 低俗艺术木板油画：一只拥有夸张圆亮玻璃大眼、微翘嘴角与复古瓷偶光泽的怪萌绿耳小猫，正稳坐在一枚流线型 1950 年代薄荷绿复古玩具火箭上，划过由融化焦糖云朵与珊瑚粉熔岩组成的滑稽糖果色火山夜空；构思荒诞幽默，同时具备精致温润的复古手工丙烯罩染画技。画幅 3:4 满出血无边框。\nAuthentic Lowbrow / Pop Surrealism narrative painting (fine acrylic-on-panel finish), vertical 3:4 full-bleed. A quirky vintage-ceramic-skinned wide-eyed mischievous black cat wearing a tiny brass aviator cap rides a sleek retro 1950s mint-green toy rocket ship zooming past a whimsical erupting candy-colored volcano spewing billowing coral-pink cotton clouds and golden stars against a deep turquoise twilight sky. Rich smooth hand-painted vintage glaze, playful dark-humored underground comic sensibility elevated with museum-level craft. Strictly no text, no comic speech bubbles, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-077/W0051",
+      "taskId": "F01-077",
+      "file": "example-gemini-a768297c.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a768297cca467affc70d1f65b96b05ac1fc52f5b1c8d7640fa1fa6750975790e",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "怪萌大眼黑猫戴飞行员帽骑复古薄荷火箭穿越糖果火山，幽默诡谲又精致细腻的复古漆绘质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以低俗艺术光滑圆润的古典油画罩染风格描绘奇幻反讽的山脚小车站：画面正中立着一位夸张圆润大眼、棕色卷发蝴蝶结、身穿复古蕾丝裙的瓷娃娃少女，双手拎着旧皮箱；右侧雕花铸铁木长椅上坐着一只大圆眼、咧嘴露齿诡笑且全身布满复古玫瑰与全视之眼纹身的怪诞卡通猫；右侧小车站挂着红白条纹马戏团棚顶、眼球玻璃吊灯与缠绕藤蔓玫瑰，地角生长斑点蘑菇，左侧弯轨通向柔雾山峰，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "54ccd32bfcfc216efebc33e06d9568bada3e640bc79e895883a9a5548adcd076",
-      "at": "2026-12-27T18:55:02"
+      "at": "2026-12-27T18:55:02",
+      "superseded": true,
+      "supersededBy": "F01-077",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

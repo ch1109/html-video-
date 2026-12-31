@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "近黑宇宙深空紫红蓝星云与暖橙气态行星轨道宇航空间站远景太空科幻",
+      "alt": "太空科幻（UNLINKED）原创示范作品：近黑宇宙深空紫红蓝星云与暖橙气态行星轨道宇航空间站远景太空科幻。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」，完整保留 `S017` 原有 2 张有效副图！电影《星际穿越》/《2001》艺术级「太空科幻（Sci-Fi Deep Space）」：纯粹深邃近黑宇宙虚空中，浩瀚柔美且克制真实的深紫红与幽蓝星云尘埃带绵延远方，一颗表面纹理磅礴壮丽的**暖橙色气态巨行星弧面**静静横亘右侧，前景暗部剪影映出极小比例的白色环形科考空间站与点点温暖舷窗灯光，极具寂静宏大的深空敬畏感。画幅 16:9 满出血，零文字。\nEpic restrained hard-sci-fi Deep Space cinematic vista (strictly ZERO station!), 16:9 horizontal full-bleed. Against vast pure near-black cosmic void gently dusted with subtle deep indigo, dusty plum, and faint slate-blue nebula filaments, the curving illuminated rim of a magnificent warm-ochre ringed gas giant planet dominates the right horizon. In crisp silhouetted foreground shadow floats one clean minimalist white rotating scientific space station ring giving immense realistic scale and quiet awe, strictly NO cheesy lens flares, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-385/UNLINKED",
+      "taskId": "F01-385",
+      "file": "example-gemini-3961bfe5.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "3961bfe50e8914b2be20b9639f0e065ba6fc6297f44e88df155ece006563ff36",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "深黑宇宙木星云带大红斑与写实环形空间站，硬科幻光比震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以近景金属棚顶、立柱与扶手栏杆作为前景框架交代观看位置，望向下方山谷铁轨旁的小车站。站台木棚下有人提着旧箱子站立，长椅上坐着一只猫；上方近黑色夜空中铺开紫、红、蓝三色星云与星点，中央高悬一颗暖橙色条纹大行星。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a71eb7b1733153b3a8790e1fc73152c17376b555cb1a1ac9a6ff13627f23c4e5",
-      "at": "2026-12-24T22:54:53"
+      "at": "2026-12-24T22:54:53",
+      "superseded": true,
+      "supersededBy": "F01-385",
+      "supersededAt": "2026-12-29T14:51:12"
     },
     {
       "role": "example",

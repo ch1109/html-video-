@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1687",
+  "enName": "Expressive Mixed-Family Pairing",
+  "definition": "在同一句短标题内刻意混搭气质截然对立的 2–3 套字族（如古典斜衬线 + 工业超粗黑体 + 细等宽数字），打破平淡建立当代编辑张力。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "象牙白棉纸左右双拼同文案对照：左半 SINGLE FAMILY 统一规整 QUIET FORM 26，右半 MIXED FAMILIES 混搭斜衬线/超粗无衬线/细等宽",
+  "howToMake": [
+    "严格控制混搭种数不超过 3 种，且必须锁死统一视觉中轴或共同基线。",
+    "让每种字族各司其职：情绪词用斜体衬线、主干词用超粗无衬线、年份数据用等宽。",
+    "保持克制配色（通常单色纯黑），让字形质感反差成为唯一主角。"
+  ],
+  "commonPitfalls": [
+    "每个字母都随机换一种字体且五颜六色：沦为廉价剪贴勒索信。",
+    "基线与视觉大小未手工校准：不同字族上下跳动乱七八糟。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "严格控制混搭种数不超过 3 种，且必须锁死统一视觉中轴或共同基线。"
+    },
+    {
+      "label": "排印法则",
+      "text": "让每种字族各司其职：情绪词用斜体衬线、主干词用超粗无衬线、年份数据用等宽。"
+    },
+    {
+      "label": "校验要点",
+      "text": "保持克制配色（通常单色纯黑），让字形质感反差成为唯一主角。"
+    }
+  ],
+  "generalPromptZh": "制作「异质字族破格混排」博物馆级满出血字体标本对照板：严格控制混搭种数不超过 3 种，且必须锁死统一视觉中轴或共同基线。 让每种字族各司其职：情绪词用斜体衬线、主干词用超粗无衬线、年份数据用等宽。 保持克制配色（通常单色纯黑），让字形质感反差成为唯一主角。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Expressive Mixed-Family Pairing (异质字族破格混排): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1687/example-b84f692b.webp",
+      "title": "异质字族破格混排 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "中英搭配",
+      "storyNote": "象牙白棉纸左右双拼同文案对照：左半 SINGLE FAMILY 统一规整 QUIET FORM 26，右半 MIXED FAMILIES 混搭斜衬线/超粗无衬线/细等宽",
+      "highlights": "三族各司其职锁死基线"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 异质字族破格混排",
+      "title": "三族各司其职锁死基线",
+      "longTitle": "在单族与异质破格混排 QUIET FORM 26 双拼板下排布长中文配比规则",
+      "lead": "破格不是乱搭，锁死一根水平基线，相反的气质就能彼此发光。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "象牙白棉纸左右双拼同文案对照：左半 SINGLE FAMILY 统一规整 QUIET FORM 26，右半 MIXED FAMILIES 混搭斜衬线/超粗无",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "严格控制混搭种数不超过 3 种，且必须锁死统一视觉中轴或"
+        },
+        {
+          "label": "排印法则",
+          "value": "让每种字族各司其职：情绪词用斜体衬线、主干词用超粗无衬线"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "每个字母都随机换一种字体且五颜六色：沦为廉价剪贴勒索信。"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "异质字族破格混排正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T08:04:08"
+}

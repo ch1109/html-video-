@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "圆润无棱角流线型弧面平行速度槽线玻璃砖 1930 年代远洋客轮复古美学",
+      "alt": "1930 年代复古（W0460）原创示范作品：圆润无棱角流线型弧面平行速度槽线玻璃砖 1930 年代远洋客轮复古美学。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正「1930 年代复古（Streamline Moderne / 1930s Retro）」工业建筑美学：柔和海风晴空下，一座圆润无棱角的流线型白色粉刷海岸邮轮候船楼立面——标志性的**三道平行水平镀铬速度槽线、圆形金属舷窗、半透明波纹玻璃砖弧形转角墙**，低饱和奶油灰、褪色海蓝与淡淡暖褐胶片色调，秩序优雅迷人。画幅 3:2 满出血，零文字。\nAuthentic 1930s Streamline Moderne architectural photograph, 3:2 horizontal full-bleed. Sweeping smooth rounded white-stucco facade of a quiet seaside pavilion featuring signature aerodynamic triple parallel horizontal brushed-chrome speed stripes, circular ship porthole windows, and a softly glowing curved wall of translucent glass blocks. Restrained nostalgic low-saturation palette of warm cream gray, faded nautical slate-blue, and muted sepia-sand under crisp morning daylight, authentic analog grain, strictly NO text or signage.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-317/W0460",
+      "taskId": "F01-317",
+      "file": "example-gemini-a343f770.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "a343f7708618b579b95546e6c9a65bc2bbcb689cb91245d24ae363cfce1b483f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "圆润流线型白色海滨建筑、平行速度槽线与玻璃砖，1930s 精准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "奶油白、灰蓝、锈红与暖褐低饱和色调的 1930 年代流线型现代主义小车站：建筑转角圆润平滑，檐口与墙面环绕平行水平速度槽线与连贯横窗带，入口两侧为半透明玻璃砖弧柱并配圆形航海舷窗和拉丝镀铬护栏；穿风衣戴礼帽的男旅人面朝右站立、右手提圆角棕箱，弧形木与镀铬长椅上坐着一只猫，远山在柔和云层下展开，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "03ada42fb41231e5af01ffca53e44608515c7b53e09c14c0bc5b33b81f8e92b3",
-      "at": "2026-12-27T18:56:04"
+      "at": "2026-12-27T18:56:04",
+      "superseded": true,
+      "supersededBy": "F01-317",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

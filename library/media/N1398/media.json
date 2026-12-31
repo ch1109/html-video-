@@ -1,0 +1,62 @@
+{
+  "id": "N1398",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 昏暗木楼走廊推门三分之一 → 阳光明媚地中海露台推门全开（跨时空同姿态动作接续）",
+      "alt": "严格锁定风衣旅人站位与右臂推门动作弧线：在手掌发力前推门板过半的精确时刻一刀硬切，瞬间从暗木旧廊步入碧海晴空露台。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Match-on-Action Cut (动作顺势接续转场): 昏暗木楼走廊推门三分之一 → 阳光明媚地中海露台推门全开（跨时空同姿态动作接续）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1825/N1398/video",
+      "file": "video-5e4e6776.mp4",
+      "poster": "video-5e4e6776.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "5e4e6776ae34fadc8e9eac5dc7aea02cdb6b8d0f4747c75370bc58bd4c1881ae",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 动作顺势接续转场",
+      "alt": "动作顺势接续转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Match-on-Action Cut (动作顺势接续转场): 昏暗木楼走廊推门三分之一 → 阳光明媚地中海露台推门全开（跨时空同姿态动作接续）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1825/N1398/a",
+      "file": "a-d88b0cbc.mp4",
+      "poster": "a-d88b0cbc.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "d88b0cbc4fe457182c1b7f8dba6a850c10b923a6495d2d1cdcb4323cab5104b4",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 动作顺势接续转场",
+      "alt": "动作顺势接续转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Match-on-Action Cut (动作顺势接续转场): 昏暗木楼走廊推门三分之一 → 阳光明媚地中海露台推门全开（跨时空同姿态动作接续）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1825/N1398/b",
+      "file": "b-e8b73862.mp4",
+      "poster": "b-e8b73862.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "e8b738622dff2566650c867c32af348bf288dd6e81f2ccf9c711316f69798964",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

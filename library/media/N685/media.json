@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "悬浮剖面秋枫木屋石拱桥与玻璃溪流瀑布掌中三维微缩景观",
+      "alt": "微缩景观（W0402）原创示范作品：悬浮剖面秋枫木屋石拱桥与玻璃溪流瀑布掌中三维微缩景观。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "如掌中宝匣般的「微缩景观（3D Miniature Diorama）」：柔和温暖浅米灰无缝背景中央，一块被规整切面的精致悬浮正方形岛屿盒景——半边覆盖厚实翠绿绒草与几棵微型枫树，一泓清透晶亮的蓝色小溪从迷你石拱桥下流过并垂落成薄薄玻璃质感瀑布挂在底座侧面，搭配极浅景深虚化营造精巧玩具箱庭感。画幅 4:3 满出血，零文字。\nCharming 3D Miniature Diorama island box render, 4:3 horizontal full-bleed. Floating delicately against a serene pale warm-gray studio background, a neat square cross-sectioned pocket world displays mossy stepped terrain, tiny autumn maple trees, a miniature timber cabin, a stone arch bridge, and a crystal-clear blue stream tumbling off the cliffside into a delicate translucent cascade. Crisp clean tabletop studio lighting with shallow macro depth of field giving an enchanting palm-sized keepsake feel, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-270/W0402",
+      "taskId": "F01-270",
+      "file": "example-gemini-f000b6e0.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "f000b6e08fe130a274ad43ae65b667a434c83990370ed5b2953dcc802ddc676a",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "土层切面、清溪瀑布与秋枫树冠精致如掌中宝匣，浅景深自然。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "数字三维建模的封闭切面方形土壤剖面小岛微缩景观，静置于浅米色洁净桌面上，柔和棚拍光配极浅景深令桌面与背景迅速虚化；切面小岛上紧凑排布着红瓦小站房（屋顶圆钟仅含指针零数字）、弯曲铁轨与石砌山洞隧道、站台旁左手提棕色小箱子的小人、木长椅上的橘白小猫以及后方覆草丘陵与圆润小树，表面光滑洁净无手工胶痕草粉，空白站牌无字，无水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c5118b1b81048e613d5099e0a433860b8d82d532ceb3c6e2045c002095107d96",
-      "at": "2026-12-27T18:55:56"
+      "at": "2026-12-27T18:55:56",
+      "superseded": true,
+      "supersededBy": "F01-270",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

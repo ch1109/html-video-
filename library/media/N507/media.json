@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "反逻辑机械齿轮与古典人眼剪纸蒙太奇拼贴",
+      "alt": "达达主义（W0034）原创示范作品：反逻辑机械齿轮与古典人眼剪纸蒙太奇拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1920年代达达主义（Dadaism）手工照片蒙太奇拼贴画：斑驳泛黄牛皮纸底板上，粗粝撕扯和剪刀直裁的黑白旧铜版画古典雕像耳朵、复古黄铜发条齿轮、放大镜下清醒的人眼照片、撕裂的米色布标碎片与倾斜朱红几何胶带荒诞错位叠拼，强烈反理性讽刺与手工剪贴毛边阴影。零清晰可读文字或乱码。画幅 3:4 满出血无边框。\nAuthentic 1920s Berlin Dada handmade photomontage collage on aged rag paper, vertical 3:4 full-bleed. Absurdist anti-logic assemblage combining crisp scissor-cut vintage black-and-white halftone engravings of clockwork brass gears, an oversized realistic photograph of a human eye emerging inside a classical marble statue ear, torn pastel pink and cerulean construction paper scraps, a vintage striped ribbon fragment, and jagged ink-splattered cutouts with genuine cast paper-edge shadows and dry glue sheen. Strictly NO readable words, NO gibberish letters, NO typography, NO watermark, NO outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-066/W0034",
+      "taskId": "F01-066",
+      "file": "example-gemini-631f1feb.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "631f1feb660436c9b296408fe62f669dad74ba0488ac2c9d50f2a4b49133ac56",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "铜版画发条齿轮、大理石耳廓内真实人眼、手撕彩纸与泼墨碎片荒诞拼贴，毛边厚度阴影逼真且零乱码文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以达达主义荒诞手工照片拼贴手法重组山脚小车站：画面由明显手剪白边与撕裂毛边的旧黑白照片碎片、粗网点天空、红黄蓝撕纸块、波点与斜纹旧纸条拼合而成；左侧黑白木站房檐下与铁轨上、远山背后荒诞嵌出大小悬殊的机械齿轮；中右剪贴一位西装男子黑白老照片，其右腿被荒诞嫁接成机械齿轮腿，左手提旧皮箱；右下木长椅照片上坐着一只黑白猫，整体充满粗糙反和谐的拼贴幽默感，全图零文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "71bb3e55422469a4ad632f3164a23fa1b21b63fd853135deb939f4d28fc425cf",
-      "at": "2026-12-27T18:54:58"
+      "at": "2026-12-27T18:54:58",
+      "superseded": true,
+      "supersededBy": "F01-066",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

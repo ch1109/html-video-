@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "星空平铺深蓝黑背景银灰凹凸斜边表格细框与纯几何像素小地球早期互联网美学",
+      "alt": "早期互联网美学（W0468）原创示范作品：星空平铺深蓝黑背景银灰凹凸斜边表格细框与纯几何像素小地球早期互联网美学。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具考据趣味的「早期互联网美学（Web 1.0 Aesthetic）」纯视觉屏幕画面（**严禁生成乱码假英文超链接与汉字！**）：深蓝黑夜空重复平铺低分辨率像素星星图案作为底纸，正中央排布朴素粗糙的**灰白凹凸立体 3D 斜边表格细框（Classic HTML Table Bevel）**与醒目纯蓝色 `#0000FF` 分隔横线，框内陈列着几枚极其可爱的早期低彩度 16×16 像素图标：旋转小地球、银灰软盘、黄色打开文件夹与彩色像素彩虹分隔条。锐利像素零糊边！画幅 4:3 满出血，零文字。\nPure nostalgic 1997 Web 1.0 early-internet screen aesthetic filling the 4:3 frame (strictly ZERO readable HTML text, ZERO fake hyperlinks, ZERO gibberish letters!). Repeating tiled deep navy-black starry pixel wallpaper background supporting crisp primitive gray-beveled rectangular UI frames, simple bright primary-blue horizontal divider rules, and charming tiny chunky 16-bit icons — a rotating pixel earth globe, a classic gray floppy disk, a tiny yellow folder, a pixel mailbox, and a striped rainbow divider bar. Razor-sharp unblurred pixels, strictly ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-323/W0468",
+      "taskId": "F01-323",
+      "file": "example-gemini-b538ef6d.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "b538ef6d5c7a5c5d9f7a85604d8e2a01e308ec6626b6da672ba40883b6a1aa6f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "1997 星空平铺底与灰斜边表格施工图标，零假超链接文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以深蓝像素星空平铺位图为底、灰色 1 像素 HTML 表格细框分区的早期互联网 Web 1.0 静态网页构图：主单元格内嵌低彩度抖动像素风山脚木质小车站图（左侧木长椅上趴着一只猫，站台旅人面朝右站立、右手提棕箱，右侧铁轨伸向远山）；顶栏、左侧栏与底栏排列纯蓝无字下划线链接条块、闪烁像素星星、无数字空白计数框与黄黑条纹像素施工路障图标，全图零文字、零数字、无水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "745c903f50eff918bcdd85ae9b202df91b6fc076d7ae0c7e009988992c6bdb1e",
-      "at": "2026-12-27T18:56:07"
+      "at": "2026-12-27T18:56:07",
+      "superseded": true,
+      "supersededBy": "F01-323",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

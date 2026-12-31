@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微距羊毛毡仙人掌盆栽逆光精细绒毛散射",
+      "alt": "F06 毛绒纤维塑形（W1301）原创示范作品：微距羊毛毡仙人掌盆栽逆光精细绒毛散射。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级3D纤维渲染兼微距摄影棚静物：纯净淡暖米背景前，一只圆滚滚的手工羊毛毡针戳仙人掌盆栽——薄荷绿立体棱柱球体顶着一朵珊瑚橙小花，种在米黄编织纹理毛毡花盆里；**必须清晰展现数以万计根根分明、微卷交错的蓬松羊毛纤维毛羽，以及强柔和侧逆光穿透边缘绒毛时产生的金色透明次表面绒毛光晕**，绝非光滑橡胶或贴图噪点。画幅 3:4 满出血无边框。\nUltra-tactile macro studio 3D fiber render of a needle-felted wool succulent sculpture on a clean soft warm-cream seamless backdrop, vertical 3:4 full-bleed. A plump stylized mint-green ribbed cactus topped with a tiny amber-coral felt blossom nestled inside a soft oatmeal-colored woven wool pot. Extraordinary microscopic realism showing thousands of individually strayed, gently tangled fuzzy wool fibers catching luminous soft backlit rim light with delicate airy subsurface halo around every edge. Soft realistic grounded studio shadow. Strictly zero glossy plastic, zero train or station, zero text, zero watermark, zero frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F06-006/W1301",
+      "taskId": "F06-006",
+      "file": "example-gemini-a8ea66aa.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "a8ea66aad590bfc27be293a12d7a61ffac3a47a2e8a9862c3bdcdf02ec966fe9",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "根根分明的蓬松羊毛纤维与温柔逆光次表面绒毛光晕，触感真实极佳，清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暖粉色柔光背景中，车站棚顶、长椅、远山、树木以及人物和猫全部由蓬松毛绒与毛毡制成，物体轮廓边缘可见清楚外翘的细绒毛。大头小身体的毛绒玩偶人物手提小箱子站在候车棚下，旁边长椅上坐着一只毛茸茸的小猫，明暗由单一柔光过渡。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0ee9985890388f1922557f5b1eccc495488de89beb191145fbb11e4eeca2a84d",
-      "at": "2026-12-24T22:54:44"
+      "at": "2026-12-24T22:54:44",
+      "superseded": true,
+      "supersededBy": "F06-006",
+      "supersededAt": "2026-12-29T09:16:14"
     },
     {
       "role": "example",

@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "古典石膏维纳斯胸像与紫红葡萄大理石静物",
+      "alt": "学院派（竖幅 2:3）独立原创示范作品：古典石膏维纳斯胸像与紫红葡萄大理石静物",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-042/W0014",
+      "taskId": "F01-042",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-042/images/01.jpg",
+      "prompt": "巴黎学院派古典石膏胸像静物：瓷面级平滑明暗过渡无可见粗笔触，侧像轮廓、紫红葡萄银盘与深梅红天鹅绒堪称学院典范。",
+      "file": "example-gemini-744fce5c.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "744fce5c9ebd487d536c4d28436eb730cf3e2949e84f8f565d2468b473b0805f",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "巴黎学院派古典石膏胸像静物：瓷面级平滑明暗过渡无可见粗笔触，侧像轮廓、紫红葡萄银盘与深梅红天鹅绒堪称学院典范。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以 19 世纪学院派沙龙油画抛光般细腻无痕的技法描绘山谷石砌小车站：中左立着一位身着墨绿天鹅绒与古铜丝绸盛装长裙、戴宽边礼帽与浅色手套的年轻女子，肤质柔和理想化，右手提旧皮箱凝望远方；左侧爬满白蔷薇的石墙前，雕花铸铁木长椅上坐着一只毛发柔顺的虎斑猫；前景石板月台与衣褶明暗过渡精准清晰，铁轨蜿蜒伸向柔和暖光下层层虚退的远山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3bb00b5744622b42c66b6ee1e2ceb49efab7871e6e16ed83dc6ed8c53faf6d50",
-      "at": "2026-12-27T18:54:55"
+      "at": "2026-12-27T18:54:55",
+      "superseded": true,
+      "supersededBy": "example-gemini-744fce5c.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

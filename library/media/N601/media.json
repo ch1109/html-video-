@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "巴黎微雨街角暗金灯影刮刀肌理数字油画",
+      "alt": "数字油画（W0296）原创示范作品：巴黎微雨街角暗金灯影刮刀肌理数字油画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "Jeremy Mann / 当代城市表现派精神「数字油画（Digital Painterly Oil）」：**极其迷人的干涩拉丝宽刷与金属刮刀垂直滴淌质感**，克制深沉的冷灰、靛蓝、煤黑与微弱暖琥珀街灯反射色调，描绘黄昏细雨打湿石板路的巴黎安静街角与一位撑深色雨伞远去的孤寂背影；**彻底告别 AI 滥用的黄金逆光糖水滤镜**，充满真实画布呼吸感与孤寂高级感。画幅 2:3 满出血。\nAtmospheric contemporary urban painterly digital-oil artwork (Jeremy Mann moody expressive restraint), vertical 2:3 full-bleed. Quiet wet Parisian side street at slate-blue rainy dusk where damp cobblestone planes reflect restrained soft warm-amber café window light and one solitary figure holding a dark umbrella walks away down the narrow lane. Bold textured digital palette-knife vertical scrapes, expressive broken dry-brush streaks, rich velvety matte darks, and crisp atmospheric depth — strictly NO cheesy golden-hour AI lens flare, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-214/W0296",
+      "taskId": "F01-214",
+      "file": "example-gemini-822277f7.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "822277f7ec9f6e35d4462d3406a14dc8b543fbca5c339b0e2ed5d6cfa05ce969",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "雨夜沥青倒影与厚重刮刀肌理兼具油画温度与现代光影张力。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版数字仿油画风插画：画面底面覆盖规整均匀的亚麻画布编织纹贴图，以仿鬃毛油画笔刷拖抹出浑厚暖褐与橄榄绿的柔润色相过渡，表面平坦无实体油膜反光；左侧为旧木小车站雨棚、黑色铁灯柱与木长椅，椅上端坐一只虎斑猫；中左石板月台上背身站着穿卡其长风衣、围围巾的旅人，右手提一只棕色旧皮箱；右侧双股弧形铁轨延伸至远方连绵丘陵与暖灰黄昏云天。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "379f31ff7824f3b1e414372e58a901ae095dcef4ff822a45e3f764c9874d86d4",
-      "at": "2026-12-27T18:55:29"
+      "at": "2026-12-27T18:55:29",
+      "superseded": true,
+      "supersededBy": "F01-214",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

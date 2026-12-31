@@ -1,0 +1,27 @@
+{
+  "id": "N1358",
+  "items": [
+    {
+      "role": "video",
+      "subject": "速度感运动模糊与残影拖尾",
+      "alt": "纯白画册底三轨高速往复弹射对照：硬边无模糊 vs 速度矢量拉伸 Smear 形变 vs 钴蓝多帧渐隐残影拖尾。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Directional Motion Blur & Smear Frames (速度感运动模糊与残影拖尾) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P0/W1740/N1358/video",
+      "file": "video-24955024.mp4",
+      "poster": "video-24955024.jpg",
+      "code": "video-24955024.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "24955024ce56065c4e9e676eeef7960d1999ce90dca5eafb9d8b91f71cd359a7",
+      "at": "2026-12-30T21:31:48"
+    }
+  ]
+}

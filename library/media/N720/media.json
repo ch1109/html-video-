@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "阳光碎花亚麻桌布上刚出炉乡村酸种面包野莓瓷壶奶白田园核生活实拍",
+      "alt": "田园核（W0480）原创示范作品：阳光碎花亚麻桌布上刚出炉乡村酸种面包野莓瓷壶奶白田园核生活实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "温暖治愈的「田园核（Cottagecore）」自然光生活摄影：阳光穿过老木格子窗洒进乡村石墙小厨房，铺着洗旧鼠尾草绿碎花亚麻桌布的旧木桌上，安静摆放一只烤至微焦金黄的手工乡村圆形面包、一碗带叶新鲜红覆盆子、手绘淡蓝小碎花白瓷茶壶与一束刚剪下的洋甘菊野花。奶白、鼠尾草绿与暖橡木低饱和温柔影调，真实胶片颗粒。画幅 3:2 满出血，零文字。\nWarm serene Cottagecore natural-light editorial photograph, 3:2 horizontal full-bleed. Gentle golden morning sun spilling through a wooden casement window onto a rustic kitchen table draped in soft washed sage-green floral linen, arranged with a freshly baked crusty artisan sourdough loaf, a stoneware bowl of dewy wild raspberries, a vintage white-and-blue floral ceramic teapot, and a mason jar of picked chamomile. Airy gentle palette of cream, muted sage, and warm honey wood, organic analog film texture, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-334/W0480",
+      "taskId": "F01-334",
+      "file": "example-gemini-f4706581.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "f47065812bf9581b21dfcdcabfe7eede2d62ab1eb0a191c43c6b7b36a2939244",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "阳光窗边酸种面包、碎花亚麻与洋甘菊覆盆子，田园核治愈。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "明媚自然日光下的田园核乡村木屋小车站，主调为奶白、淡黄、鼠尾草绿与暖木色：木屋窗台与柱廊爬满蔷薇与花箱，左侧木长椅上放着碎花陶瓷茶壶、茶杯、装满野花的藤编提篮与一只面朝右端坐的橘白猫；穿碎花棉麻连衣裙与鼠尾草绿针织开衫的女旅人右手提旧棕箱站立等车，铁轨旁开满野花，远处是阳光草坡与青山，无任何奇幻翅膀或现代电子元素，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8e95764715da4c15bd70c4ce16d98e7c275635df46a6f08374542e6d8951ab01",
-      "at": "2026-12-27T18:56:09"
+      "at": "2026-12-27T18:56:09",
+      "superseded": true,
+      "supersededBy": "F01-334",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

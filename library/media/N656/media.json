@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "泛黄羊皮纸熠熠烫金箔青金蓝藤蔓涡卷飞鸟神兽纯图案中世纪手抄本泥金页",
+      "alt": "欧洲中世纪手抄本（W0450）原创示范作品：泛黄羊皮纸熠熠烫金箔青金蓝藤蔓涡卷飞鸟神兽纯图案中世纪手抄本泥金页。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "馆藏级「欧洲中世纪手抄本（Illuminated Manuscript）」纯装饰彩饰页（**严禁生成乱码伪拉丁文字！**）：真实微微起伏带毛孔纹理的泛黄小牛皮羊皮纸（Vellum）整页，画面中央绘制一座华丽镶嵌**耀眼真烫金箔与纯正昂贵青金石蓝（Ultramarine）**的对称拱门植物藤蔓徽章，枝蔓间嬉戏着金色小兔、红胸知更鸟、孔雀与幻想小飞龙，亮丽平涂且金箔微光熠熠。零拉丁文零字母！画幅 2:3 满出血。\nAuthentic medieval European Illuminated Manuscript pure decorative carpet-page on real textured aged cream vellum parchment, 2:3 vertical full-bleed (strictly ZERO Latin text, ZERO letters or words!). Exquisite flat gouache mineral colors — prized deep lapis lazuli ultramarine, rich vermilion, emerald green — generously inlaid with genuine gleaming burnished gold leaf forming scrolling acanthus vine borders alive with delicate golden hares, songbirds, strawberries, and playful miniature griffins framing an ornate floral emblem center, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-311/W0450",
+      "taskId": "F01-311",
+      "file": "example-gemini-ef124de3.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "ef124de3c8657e0440f79cc5bd09b29e8918ce61ca2ea48492ec67539c1b061e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯羊皮纸烫金箔青金石藤蔓飞鸟彩饰页，零拉丁假字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "泛黄带细斑羊皮纸基底上的欧洲中世纪手抄本纯图绘插页，遵守零文字规范未设字母与抄文栏。宽阔页边环绕精致烫金卷草藤蔓、野草莓、花朵、蝴蝶与鸣鸟；中央宝石红蓝金框矩形细密画内，以菱格压纹亮金箔为天底，宝石蓝、朱红与翠绿平涂绘出中世纪木构尖顶站棚、披红斗篷右手提旧箱子的旅人、长椅坐猫、铁轨及山顶城堡群山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b62e25b75018360f94117c1717beabe212dd5166eb203c4d83b1923693573c44",
-      "at": "2026-12-27T18:55:47"
+      "at": "2026-12-27T18:55:47",
+      "superseded": true,
+      "supersededBy": "F01-311",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

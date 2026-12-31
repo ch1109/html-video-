@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗亚麻画布干枯叶脉黑缝线宣纸氧化铜箔石膏综合材料拼贴",
+      "alt": "混合媒介拼贴（W0280）原创示范作品：粗亚麻画布干枯叶脉黑缝线宣纸氧化铜箔石膏综合材料拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代美术馆馆藏级「混合媒介拼贴（Mixed-Media Tactile Collage）」俯拍：极其粗粝的原色未漂白亚麻画布上，优雅和谐地交融并置着真实半透明干枯菩提叶脉、**用粗黑棉线手工直针穿缝在画布上的粗粝缝迹**、撕碎的皱褶薄宣纸片、一小块泛绿氧化的真实做旧铜箔与几抹用宽金属刮刀厚涂凸起的白石膏（Gesso）凹凸肌理；柔和美术馆漫射天光展现惊人物质触感。画幅 1:1 满出血。\nContemporary gallery mixed-media tactile assemblage photographed straight overhead in soft diffused natural light, square 1:1 full-bleed. On coarse raw unprimed linen canvas, harmonious layered organic elements unite: delicate translucent skeletonized dried leaves, genuine visible hand-sewn black cotton running-stitch threads piercing the fabric, crinkled torn deckled Xuan paper strips, a small weathered oxidized patina-copper foil scrap, and thick matte white palette-knife gesso ridges. Profound material honesty and real sculptural shadows — strictly NO digital fake textures, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-200/W0280",
+      "taskId": "F01-200",
+      "file": "example-gemini-9095763c.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "9095763ceeabd4c5b9d5a6eb7a8bbc838c5ecc4b75f310dc0becf6349e7333c4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真叶脉、手缝黑线、铜锈箔与白石膏厚度真实得仿佛可触摸。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "水彩厚纸平面上的混合媒介拼贴。画面融合手撕牛皮纸片、薄纱麻布块、贯穿山脊与站台的细密手缝棉线，以及直接跨越纸布接缝的钢笔墨线与蓝褐水彩晕染；中景木质站棚下长椅卧着一只猫，右侧站台边穿大衣旅人斜向右前方侧身站立、右手提旧箱子（左手另拎一小行李包），铁轨斜穿底部，整体保持二维画框平面质感。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1c5a8002075257c152f16dc7f64de812d872c39d1a06bae523e27ae635a88112",
-      "at": "2026-12-27T18:55:38"
+      "at": "2026-12-27T18:55:38",
+      "superseded": true,
+      "supersededBy": "F01-200",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

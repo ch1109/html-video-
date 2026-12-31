@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "魏玛咖啡馆镜前独坐的冷峻短发女子肖像",
+      "alt": "新客观主义（W0038）原创示范作品：魏玛咖啡馆镜前独坐的冷峻短发女子肖像。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1920年代德国新客观主义（Neue Sachlichkeit / New Objectivity）木板油画：冷色调咖啡馆圆理石桌旁，一位剪着利落深褐鲍伯短发、眼神冷静克制疏离的年轻女性独坐，身穿深翡翠绿天鹅绒连衣裙，面前是一只冰冷的镀铬咖啡壶与空陶瓷杯；画面拥有瓷釉般冰冷锐利、几乎近乎解剖显微镜级的精确边缘与写实细节，冷绿、灰白与暗酒红对比强烈，流露出理性又略带讽刺的都市疏离感。画幅 3:4 满出血无边框。\nAuthentic 1920s Weimar German New Objectivity (Neue Sachlichkeit) oil-on-wood-panel portrait painting, vertical 3:4 full-bleed. A poised young woman with a sharp dark bob haircut sits alone at a round marble cafe table in a cool sterile interior, wearing a tailored deep-emerald velvet dress and modest pearl clip. Beside her sit a gleaming chrome coffee pot and porcelain cup. Painted with brutally crisp, unromanticized, porcelain-smooth precision, razor-sharp contours, and unflattering clear cool gallery-like light revealing exact skin texture and fabric weave. Restrained cynical palette of cool jade green, chalky cream, muted slate, and dark burgundy. Strictly no text, no watermark, no frame, no dreamy bokeh.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-070/W0038",
+      "taskId": "F01-070",
+      "file": "example-gemini-7e22e585.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "7e22e5853f0394c6b3da3dd7dccf0152bf82674126910346a68a095ecd6b01b5",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "瓷器般冷峻克制的写实精度，翡翠天鹅绒裙与镀铬咖啡壶疏离感极强，手部结构与五官自然无瑕。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以魏玛新客观主义冰冷锐利的标本级写实画法描绘山谷铁道小车站：画面中央偏左正面站立一位穿深墨绿呢大衣、打领带、戴灰黑礼帽的中年都市男子，右手提磨损旧皮箱，在冷硬平光下皮肤毛孔、眼袋、法令纹与胡茬纤毫毕现，神情疏离冷漠且姿态僵直；右侧铸铁木长椅上端坐一只直视镜头的虎斑猫，后方为深色铁艺站棚；左侧铁轨与远处冷峻峭拔的青灰雪峰边缘锐利如剪出，全图零柔焦雾气，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6832e4f489aeec939908e17523aa3db470ea1c5045ae70fd0cad0d477aa1ff5b",
-      "at": "2026-12-27T18:54:59"
+      "at": "2026-12-27T18:54:59",
+      "superseded": true,
+      "supersededBy": "F01-070",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

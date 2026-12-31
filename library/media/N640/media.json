@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微黄竹纸分色饾版水印淡雅竹石折枝梅花明清木刻套印版画",
+      "alt": "明清版画（W0419）原创示范作品：微黄竹纸分色饾版水印淡雅竹石折枝梅花明清木刻套印版画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《十竹斋》级精致「明清版画（饾版水印）」：微微发黄带有细腻竹纤维帘纹的古典宣竹纸上，以刀刻劲挺俊逸的墨线勾勒玲珑太湖奇石与斜倚疏梅，配合分块多色饾版水印淡淡晕染出清雅石青、浅赭、淡胭脂花苞与柔和竹青，留白疏朗典雅，隐约显出无墨拱花的雅致纸压肌理。严禁出现任何假文字与假藏书印！画幅 3:4 满出血。\nExquisite Ming-Qing dynasty multi-block water-based woodblock print (douban shuYin) on warm fibrous bamboo paper, 3:4 vertical full-bleed. Crisp chiseled black ink outlines depicting a graceful scholar's perforated garden rock, slender bamboo stalks, and sparse blossoming plum branch; delicate feathered washes of soft indigo, muted ochre, pale rose petals, and jade green with airy negative space and authentic matte woodblock pigment soaking into paper fibers. Strictly ZERO calligraphy text, ZERO fake seals, ZERO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-289/W0419",
+      "taskId": "F01-289",
+      "file": "example-gemini-c4f9d622.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "c4f9d62263e5bf7ec71aaa67af79e7b3d1e2df2b2636becc0427c52cd9ccb9dd",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "十竹斋级饾版水印太湖石与竹梅，淡雅自然浸纸。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "仿明清线装书细双线黑框版式的饾版水印插图，印于浅米色桑皮纸上。劲挺细密的刀刻墨线勾出左侧松竹掩映的瓦顶木站棚、棚内长椅蜷卧的猫、右侧束发背囊且右手提旧箱子的旅人、弯折铁轨及峭拔群山，叠加淡青绿与浅赭半透明水印分色，上方天空可见细腻无墨浅压云纹与花瓣暗纹。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "24b96a42ee6ae8006dcd51ed1ae239a97fee32cb5bc4a918c07b6bc9c7ba2578",
-      "at": "2026-12-27T18:55:41"
+      "at": "2026-12-27T18:55:41",
+      "superseded": true,
+      "supersededBy": "F01-289",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

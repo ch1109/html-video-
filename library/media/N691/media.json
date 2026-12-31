@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗黑墨线大块死黑阴影配灰网点雨夜港口吊机漫画渲染",
+      "alt": "漫画渲染（W0410）原创示范作品：粗黑墨线大块死黑阴影配灰网点雨夜港口吊机漫画渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具张力的「漫画渲染（Comic Book NPR 3D Render）」：斜仰视雨夜老港口钢铁巨型门式吊机与层叠集装箱剪影。在硬切三维赛璐璐明暗块面之上，叠加强烈粗犷的**可变宽度粗黑墨水轮廓线、大块压迫感死黑阴影（Heavy Spot Blacks）以及过渡区整齐规则的印刷灰调网点（Screentone）**，呈现极具冲击力的硬派印刷漫画单页质感。画幅 16:9 满出血，零文字对话框。\nHigh-impact Comic Book NPR 3D render, 16:9 horizontal full-bleed. Dramatic low-angle view of towering industrial harbor gantry cranes and stacked shipping containers glistening in rain under stark floodlights. Combines stepped cel-shaded 3D geometry with bold expressive heavy black ink outlines, sweeping solid black shadow pools, and crisp uniform halftone dot screentone patterns strictly across midtone gradients, evoking authentic printed graphic novel ink panels, strictly ZERO speech bubbles, ZERO logos or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-278/W0410",
+      "taskId": "F01-278",
+      "file": "example-gemini-86550181.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "86550181d70d285e7bcd8899d73bd082c6c64055e6649af65f79d3d05846ee00",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "硬派粗墨轮廓、压迫感死黑区块与网点雨夜质感极强，零对话框。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "美日印刷彩漫质感的非真实感三维漫画渲染山脚小车站，人物、木棚、山脊与弯曲铁轨均带粗细起伏的纯黑墨线框，远山背阴面、右侧岩坡与屋檐下大片压实死黑阴影块，天空、云朵与远山暗部过渡处铺有规整细密的灰阶网点点阵；左侧长椅上坐着一只面向右侧的狸花猫，前景站台站着一名背身微侧、右手提旧皮箱的戴帽围巾旅人，满出血无白边、无文字对话气泡和水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6cf31e3ad24e81d69c4d3fa0cd06eb98970a772a4ddb68ba6164fbf795b444f0",
-      "at": "2026-12-27T18:55:58"
+      "at": "2026-12-27T18:55:58",
+      "superseded": true,
+      "supersededBy": "F01-278",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

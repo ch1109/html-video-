@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "林间幽涧苔石、野玫瑰与水面倒影纤毫油画",
+      "alt": "拉斐尔前派（竖幅 3:4）独立原创示范作品：林间幽涧苔石、野玫瑰与水面倒影纤毫油画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-043/W0015",
+      "taskId": "F01-043",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-043/images/01.jpg",
+      "prompt": "拉斐尔前派湿润白底罩染林间溪流：翠绿蕨类、粉白野蔷薇、清澈浅水鹅卵石与漂浮落瓣纤毫毕现，宝石般自然色感。",
+      "file": "example-gemini-d3801d91.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "864:1152",
+      "sha": "d3801d91d2eb7b7bcfd9152847a83e078ac16354d7ee587ce92c97d8a3ae3bc5",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "拉斐尔前派湿润白底罩染林间溪流：翠绿蕨类、粉白野蔷薇、清澈浅水鹅卵石与漂浮落瓣纤毫毕现，宝石般自然色感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以拉斐尔前派亮白底色与宝石般高饱和精细写实画法描绘繁花缠绕的山谷小车站：右侧石砌木顶小车站外墙与檐柱爬满红粉黄蔷薇、常春藤与紫红毛地黄，前景石缝与铁轨旁盛开细密野花；中右立着一位红铜色浓密波浪长发女子，身着酒红天鹅绒、翡翠绿与深蓝金线刺绣中世纪长裙，神情忧郁静谧，右手提旧皮箱；右侧木长椅上卧着一只橘白虎斑猫；全图从前景花瓣发丝到左侧青翠远山皆清晰锐利，色彩明艳通透，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1bb3b6d6ba15b6cc6b5d74185d58d3575a94012288abeb2a756fd95c01cba588",
-      "at": "2026-12-27T18:54:55"
+      "at": "2026-12-27T18:54:55",
+      "superseded": true,
+      "supersededBy": "example-gemini-d3801d91.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

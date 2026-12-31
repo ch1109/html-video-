@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "id": "N1371",
+  "enName": "Interruptible & Retargetable Motion",
+  "definition": "当用户在过渡动画中途触发新目标时，严禁锁死操作或瞬间闪跳，而应继承当前位置与瞬时速度平滑转向新终点。",
+  "fitTasks": [
+    "产品动效与界面规范",
+    "动态图形教学示范",
+    "交互状态原型评审",
+    "片头包装节奏参考"
+  ],
+  "fitLimit": "不适合强写实实拍光影镜头或高前庭敏感无降级场合。",
+  "whyItWorks": "纯白画册底上下双轨对照导航标签快速改道：上轨硬等走完再闪跳重置，下轨临界阻尼弹簧继承瞬时速度平滑折返。",
+  "howToMake": [
+    "用固定剧本演示 TAB 01→TAB 04 在 0.85s 半途强行改道回 TAB 02。",
+    "下轨使用临界阻尼弹簧解析方程实时计算位置与速度继承，并绘出淡青轨迹残影。",
+    "上轨保留 LOCKED/JANK 硬锁闪跳反例，一秒突出交互跟手度差距。"
+  ],
+  "commonPitfalls": [
+    "在过渡期间强行 disable 所有点击按钮：急躁用户连点会觉得网页卡死。",
+    "中途打断时直接归零重播动画：标签游标剧烈瞬移闪烁。"
+  ],
+  "by": "f07-p0-curator",
+  "at": "2026-12-30T21:31:48",
+  "interactive": {
+    "kind": "toggle-switch",
+    "title": "动画中途打断与改道对比",
+    "guide": "切换比较硬锁闪跳反例与临界阻尼弹簧继承瞬时速度的平滑折返体验。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "modes": [
+      {
+        "id": "locked-jank",
+        "label": "硬锁闪跳",
+        "theme": "danger",
+        "summary": "忽视中途新目标，等旧动画走完再骤然闪烁重置"
+      },
+      {
+        "id": "spring-redirect",
+        "label": "平滑改道",
+        "theme": "success",
+        "summary": "即时继承当前位置与速度矢量，流畅转向新目标标签"
+      }
+    ]
+  },
+  "views": {
+    "T03": {}
+  }
+}

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-02 — Time Remapping &amp; Speed Ramp</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111214;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    width: 1280px;
+    height: 720px;
+    display: block;
+    background: #111214;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).has("export");
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace';
+
+  const C_BG = "#111214";
+  const C_INK = "#F4F4F1";
+  const C_MUTED = "#7D8088";
+  const C_RULE = "#272A30";
+  const C_ACCENT = "#4D9BFF";
+  const C_ICE = "#E6F1FF";
+
+  // Analytical speed ramp profile: 4.0x -> 0.2x hold -> 4.0x burst
+  function rawSpeed(u) {
+    const left = Math.exp(-Math.pow(u / 0.21, 2));
+    const right = Math.exp(-Math.pow((1 - u) / 0.21, 2));
+    return 0.2 + 3.8 * (left + right);
+  }
+
+  // Precompute deterministic cumulative integral table for exact O(1) lookup
+  const SAMPLES = 400;
+  const cumPos = new Float64Array(SAMPLES + 1);
+  cumPos[0] = 0;
+  for (let i = 1; i <= SAMPLES; i++) {
+    const u0 = (i - 1) / SAMPLES;
+    const u1 = i / SAMPLES;
+    const um = 0.5 * (u0 + u1);
+    const area = (rawSpeed(u0) + 4 * rawSpeed(um) + rawSpeed(u1)) * (u1 - u0) / 6;
+    cumPos[i] = cumPos[i - 1] + area;
+  }
+  const TOTAL_AREA = cumPos[SAMPLES];
+  for (let i = 0; i <= SAMPLES; i++) {
+    cumPos[i] /= TOTAL_AREA;
+  }
+
+  function rampDisp(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    const f = u * SAMPLES;
+    const i0 = Math.floor(f);
+    const i1 = Math.min(SAMPLES, i0 + 1);
+    const frac = f - i0;
+    return cumPos[i0] * (1 - frac) + cumPos[i1] * frac;
+  }
+
+  function easeInOutCubic(u) {
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+
+  // Timing over 0..4.0s:
+  // 0.00..0.20 rest | 0.20..3.30 active travel | 3.30..3.50 rest end | 3.50..3.90 reset | 3.90..4.00 rest
+  function getState(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    if (t < 0.20) {
+      return { t, u: 0, constPos: 0, rampPos: 0, speed: 4.0, active: false, returning: false };
+    } else if (t < 3.30) {
+      const u = (t - 0.20) / 3.10;
+      return {
+        t,
+        u,
+        constPos: u,
+        rampPos: rampDisp(u),
+        speed: rawSpeed(u),
+        active: true,
+        returning: false
+      };
+    } else if (t < 3.50) {
+      return { t, u: 1, constPos: 1, rampPos: 1, speed: 4.0, active: false, returning: false };
+    } else if (t < 3.90) {
+      const r = (t - 3.50) / 0.40;
+      const back = 1 - easeInOutCubic(r);
+      return { t, u: back, constPos: back, rampPos: back, speed: 1.0, active: false, returning: true };
+    }
+    return { t, u: 0, constPos: 0, rampPos: 0, speed: 4.0, active: false, returning: false };
+  }
+
+  function render(sec) {
+    const st = getState(sec);
+
+    ctx.fillStyle = C_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    const padX = 76;
+
+    // Header
+    ctx.fillStyle = C_INK;
+    ctx.font = `600 21px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("02  /  TIME REMAPPING & SPEED RAMP", padX, 54);
+
+    const speedColor = st.active && st.speed < 0.65 ? C_ICE : C_ACCENT;
+    ctx.fillStyle = speedColor;
+    ctx.font = `600 20px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    ctx.fillText(`${st.speed.toFixed(2)}×   ·   ${st.t.toFixed(2)}s`, W - padX, 54);
+
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, 82);
+    ctx.lineTo(W - padX, 82);
+    ctx.stroke();
+
+    // Precision horizontal time ruler & dual target rails
+    const railX0 = 136;
+    const railX1 = W - 136;
+    const railSpan = railX1 - railX0;
+    const topRailY = 176;
+    const rulerY = 236;
+    const botRailY = 296;
+
+    // Rail labels
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `600 18px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.fillText("CONSTANT 1.0×", railX0, 134);
+
+    ctx.fillStyle = C_INK;
+    ctx.fillText("SPEED RAMP  4× → 0.2× → 4×", railX0, 348);
+
+    // Subtle rails
+    ctx.strokeStyle = "#22252B";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(railX0, topRailY);
+    ctx.lineTo(railX1, topRailY);
+    ctx.moveTo(railX0, botRailY);
+    ctx.lineTo(railX1, botRailY);
+    ctx.stroke();
+
+    // Central precision tick ruler
+    ctx.strokeStyle = "#353942";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(railX0, rulerY);
+    ctx.lineTo(railX1, rulerY);
+    ctx.stroke();
+
+    const numTicks = 80;
+    for (let i = 0; i <= numTicks; i++) {
+      const tx = railX0 + (i / numTicks) * railSpan;
+      const major = i % 10 === 0;
+      const mid = i % 5 === 0;
+      const th = major ? 14 : mid ? 9 : 5;
+      ctx.strokeStyle = major ? "#6B707B" : "#30343D";
+      ctx.beginPath();
+      ctx.moveTo(tx, rulerY - th);
+      ctx.lineTo(tx, rulerY + th);
+      ctx.stroke();
+    }
+
+    // Target 1: Constant 1.0x
+    const x1 = railX0 + st.constPos * railSpan;
+    ctx.strokeStyle = "#525660";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(railX0, topRailY);
+    ctx.lineTo(x1, topRailY);
+    ctx.stroke();
+
+    ctx.fillStyle = "#9A9EA8";
+    ctx.beginPath();
+    ctx.arc(x1, topRailY, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = C_BG;
+    ctx.beginPath();
+    ctx.arc(x1, topRailY, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Target 2: Speed Ramp
+    const x2 = railX0 + st.rampPos * railSpan;
+    ctx.strokeStyle = C_ACCENT;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(railX0, botRailY);
+    ctx.lineTo(x2, botRailY);
+    ctx.stroke();
+
+    // Slow-motion tension factor (0 at high speed, 1 at 0.2x hold)
+    const holdIntensity = st.active ? Math.max(0, Math.min(1, (0.95 - st.speed) / 0.72)) : 0;
+
+    if (holdIntensity > 0.02) {
+      // Cold-white expanding tension rings during 0.2x slow-motion hold
+      const pulse = (st.u * 6.0) % 1.0;
+      for (let k = 0; k < 3; k++) {
+        const phase = (pulse + k / 3) % 1.0;
+        const r = 18 + phase * 42 * holdIntensity;
+        const alpha = (1 - phase) * 0.55 * holdIntensity;
+        ctx.strokeStyle = `rgba(230, 241, 255, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(x2, botRailY, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Minimal 0.2x HOLD tag
+      ctx.save();
+      ctx.globalAlpha = holdIntensity;
+      ctx.fillStyle = C_ICE;
+      ctx.font = `600 18px ${FONT_MONO}`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("0.2× HOLD", x2 + 34, botRailY);
+      ctx.restore();
+    }
+
+    // Main Speed Ramp Target
+    ctx.fillStyle = C_INK;
+    ctx.beginPath();
+    ctx.arc(x2, botRailY, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = C_ACCENT;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(x2, botRailY, 14, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Mid divider
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, 404);
+    ctx.lineTo(W - padX, 404);
+    ctx.stroke();
+
+    // Lower section: Real-time Speed Waveform (Speed Curve)
+    const gx0 = railX0;
+    const gx1 = railX1;
+    const gw = gx1 - gx0;
+    const gyTop = 456;
+    const gyBot = 648;
+    const gh = gyBot - gyTop;
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `600 18px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.fillText("SPEED CURVE", gx0, 430);
+
+    // Axis ticks (4.0x, 1.0x, 0.2x)
+    const speedToY = (v) => gyBot - ((v - 0.0) / 4.3) * gh;
+
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(gx0, gyTop);
+    ctx.lineTo(gx0, gyBot);
+    ctx.lineTo(gx1, gyBot);
+    ctx.stroke();
+
+    // Dashed 1.0x baseline
+    const y1x = speedToY(1.0);
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = "#3E434E";
+    ctx.beginPath();
+    ctx.moveTo(gx0, y1x);
+    ctx.lineTo(gx1, y1x);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `500 14px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    ctx.fillText("4.0×", gx0 - 14, speedToY(4.0));
+    ctx.fillText("1.0×", gx0 - 14, y1x);
+    ctx.fillText("0.2×", gx0 - 14, speedToY(0.2));
+
+    // Full ghost waveform
+    const wSteps = 180;
+    ctx.strokeStyle = "#2A2E38";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i <= wSteps; i++) {
+      const u = i / wSteps;
+      const cx = gx0 + u * gw;
+      const cy = speedToY(rawSpeed(u));
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+
+    // Traced active waveform with subtle vertical fill
+    const curU = st.u;
+    const activeSteps = Math.max(1, Math.round(wSteps * curU));
+
+    if (curU > 0.002) {
+      const grad = ctx.createLinearGradient(0, gyTop, 0, gyBot);
+      grad.addColorStop(0, "rgba(77, 155, 255, 0.24)");
+      grad.addColorStop(1, "rgba(77, 155, 255, 0.01)");
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(gx0, gyBot);
+      for (let i = 0; i <= activeSteps; i++) {
+        const u = i / wSteps;
+        ctx.lineTo(gx0 + u * gw, speedToY(rawSpeed(u)));
+      }
+      ctx.lineTo(gx0 + (activeSteps / wSteps) * gw, gyBot);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = C_ACCENT;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= activeSteps; i++) {
+        const u = i / wSteps;
+        const cx = gx0 + u * gw;
+        const cy = speedToY(rawSpeed(u));
+        if (i === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+    }
+
+    // Playhead vertical line & dot
+    const px = gx0 + curU * gw;
+    const py = speedToY(rawSpeed(curU));
+
+    ctx.save();
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = "rgba(230, 241, 255, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(px, gyTop);
+    ctx.lineTo(px, gyBot);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = C_ICE;
+    ctx.beginPath();
+    ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = C_BG;
+    ctx.beginPath();
+    ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  window.seekTo = function (sec) {
+    render(typeof sec === "number" && isFinite(sec) ? sec : 0);
+  };
+
+  if (IS_EXPORT) {
+    window.seekTo(0);
+  } else {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

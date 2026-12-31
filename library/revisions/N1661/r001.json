@@ -1,0 +1,66 @@
+{
+  "id": "N1661",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T01:34:28",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F04-P1 字体标本入库（W1574 哥特黑体与断裂体）",
+  "patch": {
+    "name": "哥特黑体与断裂体",
+    "summary": "源自中世纪平笔宽锋书写的重黑体家族：Textura 垂直紧凑如织锦、Fraktur 兼具曲线转折与断裂尖刺，自带鲜明历史档案印记。",
+    "lib": "V04",
+    "sub": "标题",
+    "also": [],
+    "origin": "本机 Gemini App >=2K 字体标本与解剖图版直出",
+    "sourceKey": "GEMINI-F04-P1/W1574/N1661",
+    "prompt": "Swiss typography museum specimen plate for Blackletter: Textura vs Fraktur (哥特黑体与断裂体): 仿羊皮纸色上下双行平笔标本板，上行菱形切尖刚挺 Archiv（TEXTURA · DIAMOND FEET），下行曲线断裂尖刺 Archiv（FRAKTUR · CURVED SPURS）",
+    "spec": {
+      "oneLine": "源自中世纪平笔宽锋书写的重黑体家族：Textura 垂直紧凑如织锦、Fraktur 兼具曲线转折与断裂尖刺，自带鲜明历史档案印记。",
+      "plain": "源自中世纪平笔宽锋书写的重黑体家族：Textura 垂直紧凑如织锦、Fraktur 兼具曲线转折与断裂尖刺，自带鲜明历史档案印记。 仿羊皮纸色上下双行平笔标本板，上行菱形切尖刚挺 Archiv（TEXTURA · DIAMOND FEET），下行曲线断裂尖刺 Archiv（FRAKTUR · CURVED SPURS）",
+      "core": [
+        "通过脚端形状迅速区分：Textura 为规整菱形切尖，Fraktur 为带弧度断裂尖刺。",
+        "适合用作古典书刊报头、档案徽标与单一关键词主标，严禁长段排印。",
+        "留足宽裕上下行空隙与浅暖纸面留白，化解深黑重笔画带来的压迫感。"
+      ],
+      "mistakes": [
+        "同样犯全大写忌讳：哥特大写字母极度繁复，全大写堆在一起完全不可读。",
+        "随意叠用荧光紫渐变背景：毁掉历史手抄文献独有的厚重纸墨秩序。"
+      ],
+      "aliases": [
+        "Blackletter: Textura vs Fraktur"
+      ],
+      "fit": {
+        "types": "字体选型、片头标题、字幕排印、印刷出版与版式教学"
+      },
+      "unfit": [
+        "不适合忽略字号下限与开源授权规范的盲目套用。"
+      ],
+      "detail": {
+        "scale": "通过脚端形状迅速区分：Textura 为规整菱形切尖，Fraktur 为带弧度断裂尖刺。",
+        "measure": "按展示字号与阅读距离控制单行字数与字距呼吸。",
+        "align": "锁死基线与光学居中，杜绝斜边字母视觉空洞。",
+        "fallback": "商用/跨端场景务必核对等效开源回退字族与缺字覆盖。",
+        "license": "示例图仅供字形与排印结构参考，商用前请确认授权字体文件。"
+      },
+      "dims": {
+        "type": "哥特黑体与断裂体 · 通过脚端形状迅速区分：Textura 为规整菱形切尖，Fraktur 为带弧度断裂尖刺。"
+      },
+      "cases": [
+        {
+          "title": "哥特黑体与断裂体标本",
+          "scene": "仿羊皮纸色上下双行平笔标本板，上行菱形切尖刚挺 Archiv（TEXTURA · DIAMOND FEET），下行曲线断裂尖刺 Archiv（FRAKTUR · CURVED SPURS）",
+          "motion": "静态高保真字体结构与排印对比参考"
+        }
+      ],
+      "limits": [
+        "仅示范字形解剖与排印规律，商用项目请使用正版或开源可商用字库。",
+        "同样犯全大写忌讳：哥特大写字母极度繁复，全大写堆在一起完全不可读。"
+      ],
+      "en": {
+        "name": "Blackletter: Textura vs Fraktur"
+      }
+    }
+  }
+}

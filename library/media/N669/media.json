@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "绿瓷砖楼梯转角怀抱绿萝青年纯正面裸灯直闪与贴墙锐利黑硬影",
+      "alt": "数字直闪（W0372）原创示范作品：绿瓷砖楼梯转角怀抱绿萝青年纯正面裸灯直闪与贴墙锐利黑硬影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实当代时尚纪实正面硬直闪实拍（Direct Harsh Flash）：昏暗斑驳的浅绿瓷砖楼梯转角，一位神情松弛克制的短发青年怀抱一盆垂叶绿植面向镜头。机顶裸灯硬闪将前景肤面、塑料盆沿与瓷砖打得高光清脆通透（克制真实不过度塑料），背后深暗墙面紧贴人物轮廓投出如刀切般锐利厚重的纯黑硬阴影，背景楼梯骤暗入夜。画幅 3:4 满出血，零文字。\nAuthentic contemporary editorial portrait shot with bare harsh on-camera direct flash, 3:4 vertical full-bleed. An ordinary relaxed young adult with natural unretouched skin holding a potted trailing pothos plant in a dim tiled stairwell landing. Stark frontal strobe punches crisp bright specular highlights onto leaf surfaces and pale tiles while casting a razor-sharp solid black drop shadow tightly behind the shoulders against the dark wall; background staircase falls rapidly into deep black, authentic filmic flash grain, strictly NO plastic beauty retouch, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-247/W0372",
+      "taskId": "F01-247",
+      "file": "example-gemini-8974b74d.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "8974b74df15612902ded3e9b438ea80a5551a9bb08827bf38707b8d138a7f1e4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "自然未经磨皮肤质与刀切般贴墙纯黑闪光阴影，当代画册级直闪。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "夜晚山脚小车站的正面硬直闪抓拍，冷白机顶强闪将前景戴毛线帽穿黑大衣旅人的脸部、左手提着的旧皮箱表面以及左前景木长椅上白胸狸花猫打到高光切白，人物紧邻站墙背后投出轮廓锐利的纯黑硬影；光量向后骤跌，中远景铁轨与远处山峦轮廓迅速坠入漆黑并带细密暗部数码彩噪，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "562ceebd7601a8120a5986cb3e238b569ddeb4fcf4250106b1296f1f937accec",
-      "at": "2026-12-27T18:55:51"
+      "at": "2026-12-27T18:55:51",
+      "superseded": true,
+      "supersededBy": "F01-247",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

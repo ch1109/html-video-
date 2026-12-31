@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "玛雅蓝赭红灰泥浮雕感斜额羽玉头饰侧面祭司旋卷涡纹玛雅艺术",
+      "alt": "玛雅艺术（W0448）原创示范作品：玛雅蓝赭红灰泥浮雕感斜额羽玉头饰侧面祭司旋卷涡纹玛雅艺术。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "古典期玛雅宫廷艺术「玛雅艺术（Maya Art）」：微带石膏剥落与古石雕刻肌理的灰黄墙面上，流畅优雅繁复的深红赭轮廓线勾勒一位玛雅贵族侧面人像——极具标志性的**斜额鹰钩鼻轮廓**、佩戴层叠华丽玉珠项圈与极长翠绿咬鹃羽毛（Quetzal）巨型头饰，周围饰以饱满起伏的卷云涡纹与**标志性纯正「玛雅蓝（Maya Blue）」与深赭红**矿物色。严禁乱码玛雅文字块！画幅 3:4 满出血。\nAuthentic Classic Maya polychrome stucco fresco art on weathered limestone plaster, 3:4 vertical full-bleed. Flowing sinuous reddish-brown outlines depicting a noble Maya figure in classic elongated sloping forehead and aquiline profile wearing an opulent cascading jade-bead collar and sweeping emerald quetzal-feather headdress, framed by curling cloud scrolls and stylized jaguar-motif flora. Iconic authentic dusty Maya Blue, cinnabar ochre, warm lime cream, and terracotta pigments, strictly ZERO faux glyph text boxes.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-309/W0448",
+      "taskId": "F01-309",
+      "file": "example-gemini-885da858.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "885da858ce3d06d65d9e4b6346e40721a28c28bad8d84423a93637cb9d5590a4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "斜额玛雅贵族玉珠羽饰与纯正玛雅蓝矿彩，零假字方块。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "风化裂纹石灰岩灰泥基底上的玛雅彩绘壁画风格小车站，四周以玛雅蓝、朱砂红与赭黄纯几何阶梯菱形卷草边饰框定（零文字）。左侧侧面玛雅旅人具斜额鹰钩鼻、圆玉耳饰与繁复翠绿长尾羽冠，右手提编织木箱立于阶梯石台前；右侧石砌叠涩拱站棚内石凳上端坐一只豹纹猫，底部横穿铁轨，远方可见丛林金字塔与山峦。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "26fa4ee84c23d055e2ff71b280199d851bb65f4ed3245a2b3553ac48565f1c5a",
-      "at": "2026-12-27T18:55:46"
+      "at": "2026-12-27T18:55:46",
+      "superseded": true,
+      "supersededBy": "F01-309",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

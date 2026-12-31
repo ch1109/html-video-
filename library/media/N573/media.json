@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "海边暮色哑光不透明厚涂水粉绘本晾衣绳与小渔屋",
+      "alt": "水粉绘本（W0145）原创示范作品：海边暮色哑光不透明厚涂水粉绘本晾衣绳与小渔屋。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级独立绘本「水粉绘本（Gouache Picture Book）」画作：哑光如粉笔灰釉般不透明的厚实水粉颜料涂在厚冷压棉纸上，海边黄昏柔风里几件在晾衣绳上轻轻鼓起的亚麻床单与彩色毛衣、后方灰白渔屋与深青远海；**清晰可见干燥方头刷痕、微小遮盖层厚度与朴素克制的北欧色温**，零文字零塑料感。画幅 4:3 满出血。\nArtisanal indie picture-book opaque matte gouache illustration on thick cold-press paper, horizontal 4:3 full-bleed. Breezy coastal twilight scene: weathered whitewashed fisherman's cottage beside a long clothesline fluttering with muted terracotta, indigo, and oatmeal linen sheets overlooking calm deep slate-teal sea. Authentic velvety chalky gouache pigment, visible dry flat-brush edges, subtle uneven hand-painted overlaps, muted cinematic natural dusk light — strictly NO digital smoothness, NO HDR glow, NO AI slop polish, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-152/W0145",
+      "taskId": "F01-152",
+      "file": "example-gemini-257a49d2.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "257a49d2670588beeafc6f3b86c8de4d5bd7c3583f72fb8b193ef31f18842505",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "哑光粉质厚涂与方头刷痕真实，北欧海风暮色克制动人。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版不透明哑光水粉绘本插画：上方暖米黄天空铺开大面积舒展留白与三朵哑光浅白流云（零文字）；左侧红棕色木质小车站棚内长椅上蜷卧一只橘白猫；穿芥末黄外套、围深色围巾、戴鸭舌帽的旅人站在复古灯柱旁，右手提着棕色旧皮箱面向右侧；铁轨蜿蜒通向蓝灰与暖赭色起伏山丘，右下前景深绿草丛上以不透明浅黄、粉白水粉直接覆盖点出野花。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b3eec9073437533cc10eb9cdd87bc920fb9a3c9aa210207fbbfc777f31ae6bfc",
-      "at": "2026-12-27T18:55:20"
+      "at": "2026-12-27T18:55:20",
+      "superseded": true,
+      "supersededBy": "F01-152",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

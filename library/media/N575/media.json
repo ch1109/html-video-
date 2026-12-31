@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "五层色卡纸手工镂空剪纸森林小鹿圆月立体摄影",
+      "alt": "剪纸绘本（W0147）原创示范作品：五层色卡纸手工镂空剪纸森林小鹿圆月立体摄影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精致梦幻的多层「剪纸绘本（Layered Papercut Diorama Illustration）」实拍摄影：由五至六层厚实哑光彩色特种卡纸精准手工镂空叠加而成的立体景深纸雕画——从深墨绿前景蕨叶、青灰中景茂密松林拱框、站立林间的暖白小鹿，直到最底层温暖柔光映照的奶油黄圆月夜空；**柔和斜侧光在每一层真实纸张厚切边缘之间投出层次极佳的干净立体投影**，零文字。画幅 3:4 满出血无边框。\nMagical studio photograph of a multi-layered hand-cut Papercut children's book diorama, vertical 3:4 full-bleed. Five to six distinct thick matte colored cardstock sheets meticulously carved and stacked with real physical depth: deep forest-green foreground ferns, dusty-teal mid-ground pine tree arches, a delicate graceful ivory silhouette deer pausing on a mossy ridge, and a serene soft-glowing pale-gold full moon resting in the deepest midnight-blue background layer. Crisp soft directional studio side-light casts authentic clean delicate paper-edge shadows between every stacked tier. Strictly zero text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-145/W0147",
+      "taskId": "F01-145",
+      "file": "example-gemini-832ba7c3.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "832ba7c3103c4f8d98c63e8e9ee2c9cedf3343452fe2fc2a931a55dc19ce0747",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "五层厚卡纸物理切口与柔和侧光层间阴影，立体梦幻。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版多层卡纸镂空剪纸绘本场景：多层米白、靛蓝、青绿、暖橙与赭红卡纸由前至后立体叠压出连绵远山、松林与镂空流云；左侧为雕花镂空屋檐与格栅山墙的米白色剪纸小车站，檐下挂着四盏剪纸吊灯；车站左侧长椅上坐着一只深蓝色猫剪影，月台边站着戴帽围巾、穿深蓝大衣、右手提棕色旧皮箱的人物剪影；右侧铁轨沿山谷蜿蜒伸向远处，前景点缀深蓝与米白剪纸花草。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "812b6c09f18af7b4af153b4a20c1082fa9d2f34c2355cbdc40bc830b488c68a8",
-      "at": "2026-12-27T18:55:20"
+      "at": "2026-12-27T18:55:20",
+      "superseded": true,
+      "supersededBy": "F01-145",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

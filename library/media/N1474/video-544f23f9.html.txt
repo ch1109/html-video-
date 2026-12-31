@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F14-P0-01 频道总包台标呼号 · Channel Ident &amp; Bug</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #141311;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Helvetica Neue", -apple-system, sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  // Exact cubic-bezier(0.22, 1, 0.36, 1) broadcast easing
+  function makeBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const sampleX = t => ((ax * t + bx) * t + cx) * t;
+    const sampleY = t => ((ay * t + by) * t + cy) * t;
+    const sampleDerivX = t => (3 * ax * t + 2 * bx) * t + cx;
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const err = sampleX(t) - x;
+        if (Math.abs(err) < 1e-5) break;
+        const d = sampleDerivX(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= err / d;
+      }
+      return sampleY(Math.max(0, Math.min(1, t)));
+    };
+  }
+  const easeOut = makeBezier(0.22, 1, 0.36, 1);
+  const easeInOut = makeBezier(0.65, 0, 0.35, 1);
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const prog = (t, a, b) => clamp01((t - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Deterministic seeded paper/film grain offscreen tile
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gctx = grainCanvas.getContext('2d');
+  const gImg = gctx.createImageData(256, 256);
+  let seed = 19740821;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = Math.floor(rand() * 255);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v;
+    gImg.data[i + 3] = 11;
+  }
+  gctx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  // Draw original geometric emblem ("物候视界") centered at (0, 0) with radius R
+  function drawEmblem(c, R, assembleP, foldP, colorInk, colorAccent) {
+    c.save();
+    c.lineCap = 'butt';
+    c.lineJoin = 'miter';
+
+    // Outer primary 255-degree precision arc
+    const arc1 = easeOut(clamp01(assembleP * 1.15));
+    if (arc1 > 0.001) {
+      c.strokeStyle = colorInk;
+      c.lineWidth = Math.max(1.5, R * 0.115);
+      c.beginPath();
+      const startA = -Math.PI * 0.78;
+      const endA = startA + Math.PI * 1.42 * arc1;
+      c.arc(0, 0, R, startA, endA);
+      c.stroke();
+    }
+
+    // Inner counter-rotating 160-degree fine arc
+    const arc2 = easeOut(clamp01((assembleP - 0.15) / 0.85));
+    if (arc2 > 0.001) {
+      c.strokeStyle = colorInk;
+      c.lineWidth = Math.max(1.0, R * 0.055);
+      c.beginPath();
+      const startB = Math.PI * 0.18;
+      const endB = startB - Math.PI * 0.88 * arc2;
+      c.arc(0, 0, R * 0.64, startB, endB, true);
+      c.stroke();
+    }
+
+    // Sharp architectural prism fold line interlocking through center
+    const f = easeOut(foldP);
+    if (f > 0.001) {
+      const pts = [
+        [-R * 0.72, R * 0.42],
+        [-R * 0.08, -R * 0.24],
+        [R * 0.22, R * 0.06],
+        [R * 0.78, -R * 0.50]
+      ];
+      // Total polyline length
+      let segs = [], total = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const len = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+        segs.push(len);
+        total += len;
+      }
+      let rem = total * f;
+      c.strokeStyle = colorInk;
+      c.lineWidth = Math.max(1.4, R * 0.095);
+      c.beginPath();
+      c.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 0; i < segs.length; i++) {
+        if (rem <= 0) break;
+        const frac = Math.min(1, rem / segs[i]);
+        c.lineTo(
+          lerp(pts[i][0], pts[i + 1][0], frac),
+          lerp(pts[i][1], pts[i + 1][1], frac)
+        );
+        rem -= segs[i];
+      }
+      c.stroke();
+
+      // Vermilion solstice pivot dot
+      const dotP = easeOut(clamp01((foldP - 0.55) / 0.45));
+      if (dotP > 0.001) {
+        c.fillStyle = colorAccent;
+        c.beginPath();
+        c.arc(R * 0.56, R * 0.52, R * 0.135 * dotP, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    c.restore();
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    // 1. Background: Editorial warm stone paper field with subtle sunlit diagonal drift
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, '#F5F2EB');
+    bgGrad.addColorStop(0.55, '#ECE7DC');
+    bgGrad.addColorStop(1, '#E2DBCD');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle moving warm daylight wash (abstract cinema atmosphere)
+    const drift = Math.sin((t / DURATION) * Math.PI * 2) * 45;
+    const sunGrad = ctx.createRadialGradient(340 + drift, 190, 20, 420 + drift, 260, 760);
+    sunGrad.addColorStop(0, 'rgba(255, 250, 240, 0.72)');
+    sunGrad.addColorStop(0.5, 'rgba(240, 232, 215, 0.22)');
+    sunGrad.addColorStop(1, 'rgba(220, 212, 198, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // After bug docks (3.2-5.0s), softly reveal subtle open cinema light bands in center frame
+    const openFieldP = easeOut(prog(t, 3.4, 4.7));
+    if (openFieldP > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = openFieldP * 0.55;
+      const bandGrad = ctx.createLinearGradient(120, 560, 1160, 160);
+      bandGrad.addColorStop(0, 'rgba(182, 173, 158, 0.28)');
+      bandGrad.addColorStop(0.5, 'rgba(255, 252, 246, 0.45)');
+      bandGrad.addColorStop(1, 'rgba(196, 188, 174, 0.20)');
+      ctx.fillStyle = bandGrad;
+      ctx.fillRect(128, 120, 1024, 480);
+
+      // Minimal Swiss open-frame registration marks
+      ctx.strokeStyle = 'rgba(25, 25, 24, 0.16)';
+      ctx.lineWidth = 1;
+      const m = 16;
+      const corners = [[128, 120, 1, 1], [1152, 120, -1, 1], [128, 600, 1, -1], [1152, 600, -1, -1]];
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy * m);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + dx * m, cy);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // Subtle Swiss architectural hairline grid (fades smoothly during hold)
+    const gridAlpha = 0.065 * (1 - 0.35 * openFieldP);
+    ctx.save();
+    ctx.strokeStyle = `rgba(25, 25, 24, ${gridAlpha})`;
+    ctx.lineWidth = 1;
+    for (let x = 128; x <= 1152; x += 256) {
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, 48);
+      ctx.lineTo(x + 0.5, 672);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(64, 360.5);
+    ctx.lineTo(1216, 360.5);
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Phase progress calculations
+    const assembleP = prog(t, 0.08, 1.20);
+    const foldP = prog(t, 0.35, 1.45);
+    const titleP = easeOut(prog(t, 0.55, 1.48));
+    const subInP = easeOut(prog(t, 1.55, 2.30));
+    const subOutP = easeInOut(prog(t, 3.05, 3.45));
+    const subVis = subInP * (1 - subOutP);
+
+    // Fly-to-bug trajectory (3.2s -> 4.65s) along smooth quadratic Bezier curve
+    const flyRaw = prog(t, 3.20, 4.65);
+    const flyP = easeInOut(flyRaw);
+
+    // Center coordinates (640, 326) -> Top-right safe corner Bug (1140, 56)
+    const p0x = 640, p0y = 326;
+    const cpx = 980, cpy = 290; // graceful upward-right broadcast arc
+    const p1x = 1140, p1y = 56;
+
+    const inv = 1 - flyP;
+    const curX = inv * inv * p0x + 2 * inv * flyP * cpx + flyP * flyP * p1x;
+    const curY = inv * inv * p0y + 2 * inv * flyP * cpy + flyP * flyP * p1y;
+
+    // Emblem scale & opacity transition into translucent permanent corner Bug
+    const curScale = lerp(1.0, 0.285, flyP);
+    const bugAlpha = lerp(1.0, 0.60, flyP);
+
+    // 3. Subtitle & cursor rule in center stage (1.5s - 3.2s)
+    if (subVis > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = subVis;
+      const ruleW = 340 * subInP;
+      const ruleY = 444;
+      ctx.fillStyle = 'rgba(25, 25, 24, 0.16)';
+      ctx.fillRect(640 - 170, ruleY, 340, 1);
+
+      // Vermilion precision cursor bar sliding along the rule
+      const cursorX = lerp(640 - 170, 640 + 170 - 44, easeOut(prog(t, 1.55, 2.85)));
+      ctx.fillStyle = '#C83E2B';
+      ctx.fillRect(cursorX, ruleY - 0.5, 44, 2);
+
+      // Subtitle clipped upward reveal
+      ctx.beginPath();
+      ctx.rect(340, ruleY + 8, 600, 44);
+      ctx.clip();
+      ctx.fillStyle = '#4E4B45';
+      ctx.font = `400 18px ${FONT_SANS}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const subY = lerp(ruleY + 38, ruleY + 18, subInP);
+      // Manual letter spacing for crisp Swiss typography
+      const subText = '自然影像与工艺档案';
+      drawSpacedText(ctx, subText, 640, subY, 8);
+      ctx.restore();
+    }
+
+    // 4. Main Ident Lockup -> Corner Bug
+    ctx.save();
+    ctx.translate(curX, curY);
+    ctx.scale(curScale, curScale);
+    ctx.globalAlpha = bugAlpha;
+
+    // Emblem shifts slightly left of wordmark when becoming compact horizontal bug,
+    // centered above wordmark during full-screen ident
+    const embX = lerp(0, -148, flyP);
+    const embY = lerp(-36, 0, flyP);
+    ctx.save();
+    ctx.translate(embX, embY);
+    drawEmblem(ctx, 52, assembleP, foldP, '#191918', '#C83E2B');
+    ctx.restore();
+
+    // Wordmark 「物候视界」
+    const txtX = lerp(0, 46, flyP);
+    const txtY = lerp(68, 0, flyP);
+    ctx.save();
+    ctx.translate(txtX, txtY);
+    ctx.beginPath();
+    ctx.rect(-260, -40, 520, 80);
+    ctx.clip();
+    ctx.fillStyle = '#191918';
+    ctx.font = `500 46px ${FONT_SANS}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const revealOffset = lerp(42, 0, titleP);
+    const spacing = lerp(22, 14, titleP);
+    drawSpacedText(ctx, '物候视界', 0, revealOffset, spacing);
+    ctx.restore();
+
+    ctx.restore();
+
+    // Subtle broadcast technical footer metadata (bottom-left, restrained)
+    ctx.save();
+    ctx.fillStyle = 'rgba(25, 25, 24, 0.36)';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('CH·04  //  IDENT & CORNER BUG', 64, 676);
+    ctx.textAlign = 'right';
+    ctx.fillText(`TC 00:00:0${Math.floor(t)}:${String(Math.floor((t % 1) * 24)).padStart(2, '0')}`, 1216, 676);
+    ctx.restore();
+
+    // Paper/film grain pass
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawSpacedText(c, text, x, y, spacing) {
+    const chars = Array.from(text);
+    const widths = chars.map(ch => c.measureText(ch).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+    let cursor = x - totalW / 2;
+    const prevAlign = c.textAlign;
+    c.textAlign = 'left';
+    for (let i = 0; i < chars.length; i++) {
+      c.fillText(chars[i], cursor, y);
+      cursor += widths[i] + spacing;
+    }
+    c.textAlign = prevAlign;
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  // Auto-loop at 60fps
+  let startTs = null;
+  function loop(ts) {
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

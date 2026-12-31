@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F16-P0-11 · 二维网格烟雾平流场</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0e1013;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Subtle dark studio grain
+  const grainCanvas = document.createElement("canvas");
+  grainCanvas.width = 160;
+  grainCanvas.height = 160;
+  const gCtx = grainCanvas.getContext("2d");
+  const gImg = gCtx.createImageData(160, 160);
+  const gRng = mulberry32(212702);
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 128 + (gRng() - 0.5) * 34;
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v + 2;
+    gImg.data[i + 3] = 9;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+  // Divergence-free analytical multi-vortex streamfunction psi(x, y, phase)
+  function streamPsi(x, y, phase) {
+    const nx = x / W;
+    const ny = y / H;
+    const v1 = Math.sin(nx * 5.2 + phase) * Math.cos(ny * 4.1 - phase * 0.5) * 28;
+    const v2 = Math.cos((nx * 8.4 - ny * 5.8) + phase) * 14;
+    const v3 = Math.sin((nx * 12.0 + ny * 9.5) - phase * 2.0) * 5.5;
+    // Two gentle counter-rotating Lamb-Oseen vortices drifting upward
+    const dx1 = x - (520 + Math.sin(phase) * 55);
+    const dy1 = y - (410 - Math.cos(phase) * 40);
+    const v4 = 34 * Math.exp(-(dx1 * dx1 + dy1 * dy1) / 38000);
+
+    const dx2 = x - (770 - Math.cos(phase) * 60);
+    const dy2 = y - (300 + Math.sin(phase) * 45);
+    const v5 = -32 * Math.exp(-(dx2 * dx2 + dy2 * dy2) / 42000);
+
+    return v1 + v2 + v3 + v4 + v5;
+  }
+
+  // Exact curl velocity from streamfunction + upward buoyancy
+  function velocity(x, y, phase) {
+    const eps = 1.5;
+    const dPsiDy = (streamPsi(x, y + eps, phase) - streamPsi(x, y - eps, phase)) / (2 * eps);
+    const dPsiDx = (streamPsi(x + eps, y, phase) - streamPsi(x - eps, y, phase)) / (2 * eps);
+    return {
+      vx: dPsiDy * 34.0,
+      vy: -dPsiDx * 34.0 - 46.0 // Upward buoyant plume lift
+    };
+  }
+
+  // Deterministic ribbon seeds emitted from lower center basin
+  const rng = mulberry32(212799);
+  const RIBBONS = [];
+  const RIBBON_COUNT = 38;
+  for (let i = 0; i < RIBBON_COUNT; i++) {
+    const spread = (i / (RIBBON_COUNT - 1) - 0.5) * 340;
+    RIBBONS.push({
+      x0: W * 0.5 + spread + (rng() - 0.5) * 28,
+      y0: H + 30 - rng() * 140,
+      phaseOff: rng() * Math.PI * 2,
+      width: 14 + rng() * 34,
+      cool: rng() > 0.45,
+      alpha: 0.055 + rng() * 0.065
+    });
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    const phase = (t / DURATION) * Math.PI * 2;
+
+    // Soft deep charcoal studio backdrop
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#121519");
+    bg.addColorStop(0.55, "#171B20");
+    bg.addColorStop(1, "#1C2025");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle faint Eulerian velocity grid hints in far background
+    ctx.save();
+    ctx.strokeStyle = "rgba(196, 210, 218, 0.055)";
+    ctx.lineWidth = 1;
+    const gxStep = 64, gyStep = 64;
+    for (let gy = 48; gy < H - 32; gy += gyStep) {
+      for (let gx = 48; gx < W - 32; gx += gxStep) {
+        const vel = velocity(gx, gy, phase);
+        const len = Math.hypot(vel.vx, vel.vy) || 1;
+        const dx = (vel.vx / len) * 10;
+        const dy = (vel.vy / len) * 10;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy);
+        ctx.lineTo(gx + dx, gy + dy);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    // Advect and draw layered translucent ink-in-water smoke ribbons
+    const SEGMENTS = 44;
+    const DT = 0.24;
+
+    for (let r = 0; r < RIBBONS.length; r++) {
+      const rb = RIBBONS[r];
+      // Periodic vertical rise cycle for seamless 5s loop
+      let x = rb.x0 + Math.sin(phase + rb.phaseOff) * 26;
+      let y = rb.y0;
+
+      const pts = [];
+      for (let s = 0; s <= SEGMENTS; s++) {
+        pts.push({ x, y });
+        // RK2 midpoint advection
+        const v1 = velocity(x, y, phase);
+        const mx = x + v1.vx * DT * 0.5;
+        const my = y + v1.vy * DT * 0.5;
+        const v2 = velocity(mx, my, phase);
+        x += v2.vx * DT;
+        y += v2.vy * DT;
+      }
+
+      // Soft diffused ink mist puffs along upper-middle ribbon
+      for (let s = 6; s < SEGMENTS; s += 5) {
+        const frac = s / SEGMENTS;
+        const p = pts[s];
+        const puffR = rb.width * (0.9 + frac * 1.9);
+        const puffA = rb.alpha * 0.42 * Math.sin(frac * Math.PI);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, puffR);
+        if (rb.cool) {
+          grad.addColorStop(0, "rgba(132, 162, 174, " + puffA.toFixed(4) + ")");
+          grad.addColorStop(1, "rgba(132, 162, 174, 0)");
+        } else {
+          grad.addColorStop(0, "rgba(232, 228, 220, " + puffA.toFixed(4) + ")");
+          grad.addColorStop(1, "rgba(232, 228, 220, 0)");
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, puffR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Smooth translucent silk ribbon stroke (layered wide mist + crisp core filament)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let s = 1; s < pts.length - 1; s++) {
+        const mx = (pts[s].x + pts[s + 1].x) * 0.5;
+        const my = (pts[s].y + pts[s + 1].y) * 0.5;
+        ctx.quadraticCurveTo(pts[s].x, pts[s].y, mx, my);
+      }
+      ctx.lineCap = "round";
+
+      // Wide atmospheric veil
+      ctx.strokeStyle = rb.cool
+        ? "rgba(120, 152, 164, " + (rb.alpha * 0.55).toFixed(4) + ")"
+        : "rgba(236, 232, 224, " + (rb.alpha * 0.58).toFixed(4) + ")";
+      ctx.lineWidth = rb.width * 0.72;
+      ctx.stroke();
+
+      // Delicate fine silk ink core
+      ctx.strokeStyle = rb.cool
+        ? "rgba(176, 202, 212, " + (rb.alpha * 1.45).toFixed(4) + ")"
+        : "rgba(245, 242, 235, " + (rb.alpha * 1.65).toFixed(4) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Film grain & soft vignette
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, 240, W * 0.5, H * 0.5, 820);
+    vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+    vig.addColorStop(1, "rgba(10, 12, 15, 0.52)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "rgba(226, 230, 234, 0.44)";
+    ctx.font = "500 11px " + FONT_MONO;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("2D FLUID ADVECTION · DIVERGENCE-FREE CURL FIELD", 44, H - 24);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  if (!location.search.includes("export=1")) {
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

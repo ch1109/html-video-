@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "晨雾中静默红桥与单车硬边数字平涂静谧风景",
+      "alt": "数字平涂（W0294）原创示范作品：晨雾中静默红桥与单车硬边数字平涂静谧风景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "高品味现代独立游戏《Gris》/《Florence》艺术级「数字平涂（Refined Digital Flat-Color Painting）」：干净优雅无描边的硬边分层几何色块，仅靠极其克制轻盈的大面积空气冷暖色阶过渡营造诗意纵深；清晨乳白轻雾中，一座纤细优雅的朱红钢拱长桥横跨平静浅灰青水面，bridge 中央一名穿深靛蓝风衣骑单车的简洁修长剪影缓缓前行；**清冽克制高级，绝无廉价糖果渐变**。画幅 3:4 满出血。\nPoetic prestige indie-game flat-color digital illustration (Gris / Kyoto architectural editorial poise), vertical 3:4 full-bleed. Quiet foggy dawn river crossing: a slender muted vermilion arched steel bridge spans calmly across serene misty pale slate-blue water while one minimalist silhouetted cyclist glides peacefully across its span. Crisp un-outlined flat layered graphic shapes subtly unified by whisper-soft atmospheric haze gradients and delicate ultra-fine matte grain texture. Calm restrained palette of fog ivory, muted slate, soft indigo, and one disciplined red accent. Strictly NO cheap glossy gradients, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-212/W0294",
+      "taskId": "F01-212",
+      "file": "example-gemini-4046248d.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "4046248d93b3e91259d490ad3f48825ee2a37c00ac3584086a7c7c1100de5ace",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "干净大色块与微妙颗粒过渡极具独立游戏美术气质，红桥点睛克制。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "洁净流畅的封闭电子线稿内填入极其平滑均匀的大色块，阴影采用干脆利落的单至双层硬边色块切分，毫无纸纹颗粒或笔刷痕迹；右侧木结构候车亭内长椅坐着灰猫，站台边穿卡其外套提棕皮箱的旅人望向弯曲铁轨与晴朗蓝天下的青绿远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "cbb4388c1f21e9cc078e970ba32fbacc99f737d2bd6d67064447d2c975d39045",
-      "at": "2026-12-27T01:51:41"
+      "at": "2026-12-27T01:51:41",
+      "superseded": true,
+      "supersededBy": "F01-212",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>F07-P0-15 — Reduced Motion & Vestibular Safety</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F7F6F2;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const COLOR = {
+    bg: '#F7F6F2',
+    ink: '#18191B',
+    muted: '#6E6D68',
+    hairline: '#D6D3CB',
+    frameBg: '#EFECE4',
+    posterBg: '#FFFFFF',
+    warn: '#D9381E',
+    safe: '#2B6E75'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace';
+
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function easeInOutQuart(x) {
+    return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+  }
+  function easeInOutSine(x) {
+    return -(Math.cos(Math.PI * x) - 1) / 2;
+  }
+
+  // Synchronized reveal envelope in [0, 4.0]:
+  // 0.00 - 1.50: Enter (0 -> 1)
+  // 1.50 - 2.55: Hold (1)
+  // 2.55 - 3.65: Exit (1 -> 0)
+  // 3.65 - 4.00: Rest (0)
+  function evalEnvelope(u) {
+    if (u < 1.50) return easeInOutQuart(u / 1.50);
+    if (u < 2.55) return 1.0;
+    if (u < 3.65) return 1.0 - easeInOutQuart((u - 2.55) / 1.10);
+    return 0.0;
+  }
+
+  function evalFadeEnvelope(u) {
+    if (u < 1.50) return easeInOutSine(u / 1.50);
+    if (u < 2.55) return 1.0;
+    if (u < 3.65) return 1.0 - easeInOutSine((u - 2.55) / 1.10);
+    return 0.0;
+  }
+
+  // Identical minimalist Swiss information exhibition poster drawn centered at (0,0)
+  function drawSwissPoster(w, h, accentColor) {
+    ctx.save();
+    // Subtle paper shadow
+    ctx.fillStyle = 'rgba(24, 25, 27, 0.06)';
+    ctx.fillRect(-w / 2 + 6, -h / 2 + 8, w, h);
+
+    // Poster sheet
+    ctx.fillStyle = COLOR.posterBg;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.strokeRect(-w / 2, -h / 2, w, h);
+
+    // Modernist Swiss geometric composition inside poster
+    const px = -w / 2 + 28;
+    const py = -h / 2 + 28;
+    const iw = w - 56;
+
+    // Top Swiss hairline & edition number
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 14px ${FONT_MONO}`;
+    ctx.fillText('ARCHIVE NO. 015', px, py + 12);
+
+    ctx.beginPath();
+    ctx.moveTo(px, py + 24);
+    ctx.lineTo(px + iw, py + 24);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    // Bold modernist circle + cropped architectural block
+    ctx.beginPath();
+    ctx.arc(px + 68, py + 114, 52, 0, Math.PI * 2);
+    ctx.fillStyle = accentColor;
+    ctx.fill();
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.fillRect(px + 138, py + 62, iw - 138, 16);
+    ctx.fillStyle = '#C8C5BC';
+    ctx.fillRect(px + 138, py + 92, (iw - 138) * 0.82, 9);
+    ctx.fillRect(px + 138, py + 112, (iw - 138) * 0.64, 9);
+    ctx.fillRect(px + 138, py + 132, (iw - 138) * 0.74, 9);
+
+    // Bottom typographic grid lines
+    ctx.beginPath();
+    ctx.moveTo(px, py + 188);
+    ctx.lineTo(px + iw, py + 188);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 18px ${FONT_SANS}`;
+    ctx.fillText('ZÜRICH KINETIC GRID', px, py + 216);
+
+    ctx.restore();
+  }
+
+  function drawViewport(x, y, w, h, mode, u) {
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    const isReduced = mode === 'reduced';
+
+    ctx.save();
+
+    // Title above frame
+    ctx.fillStyle = isReduced ? COLOR.safe : COLOR.warn;
+    ctx.font = `600 19px ${FONT_MONO}`;
+    ctx.fillText(isReduced ? 'REDUCED MOTION' : 'DEFAULT MOTION', x, y - 18);
+
+    // Clipped museum viewport
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.fillStyle = COLOR.frameBg;
+    ctx.fill();
+    ctx.clip();
+
+    // Background architectural grid (shifts with parallax ONLY on default motion!)
+    const env = evalEnvelope(u);
+    const fade = evalFadeEnvelope(u);
+    const parallaxX = isReduced ? 0 : (1 - env) * -72;
+    const parallaxY = isReduced ? 0 : (1 - env) * 44;
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(24, 25, 27, 0.065)';
+    ctx.lineWidth = 1;
+    const step = 44;
+    for (let gx = x - 88 + (parallaxX % step); gx < x + w + 88; gx += step) {
+      ctx.beginPath();
+      ctx.moveTo(gx, y);
+      ctx.lineTo(gx, y + h);
+      ctx.stroke();
+    }
+    for (let gy = y - 88 + (parallaxY % step); gy < y + h + 88; gy += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, gy);
+      ctx.lineTo(x + w, gy);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Draw the Swiss poster card
+    let dx = 0, dy = 0, rotDeg = 0, scale = 1.0, alpha = 1.0;
+
+    if (!isReduced) {
+      // Sweeping displacement + rotation + parallax zoom
+      const inv = 1 - env;
+      dx = -165 * inv;
+      dy = 110 * inv;
+      rotDeg = -14.5 * inv;
+      scale = 0.60 + 0.40 * env;
+      alpha = clamp01(env * 1.45);
+    } else {
+      // Strictly zero displacement, zero rotation, zero scale — pure gentle opacity dissolve
+      dx = 0;
+      dy = 0;
+      rotDeg = 0;
+      scale = 1.0;
+      alpha = fade;
+    }
+
+    ctx.save();
+    ctx.translate(cx + dx, cy + dy);
+    ctx.rotate((rotDeg * Math.PI) / 180);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+    drawSwissPoster(368, 272, isReduced ? COLOR.safe : COLOR.warn);
+    ctx.restore();
+
+    ctx.restore(); // end viewport clip
+
+    // Crisp viewport border hairline
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.strokeRect(x, y, w, h);
+
+    // Bottom status & vestibular safety telemetry (≥18px)
+    const ly = y + h + 38;
+    ctx.fillStyle = isReduced ? COLOR.safe : COLOR.warn;
+    ctx.font = `600 18px ${FONT_MONO}`;
+    ctx.fillText(isReduced ? 'SAFE OPACITY FADE' : 'HIGH VESTIBULAR LOAD', x, ly);
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `400 18px ${FONT_MONO}`;
+    if (!isReduced) {
+      ctx.fillText(
+        `Δx ${dx.toFixed(0).padStart(4, ' ')}px   θ ${rotDeg.toFixed(1).padStart(5, ' ')}°   S ${scale.toFixed(2)}×`,
+        x,
+        ly + 32
+      );
+    } else {
+      ctx.fillText(
+        `prefers-reduced-motion: reduce  ·  α ${alpha.toFixed(2)}`,
+        x,
+        ly + 32
+      );
+    }
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const u = ((sec % DURATION) + DURATION) % DURATION;
+
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top-left Swiss header
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText('03 / ACCESSIBLE MOTION', 64, 64);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 28px ${FONT_SANS}`;
+    ctx.fillText('REDUCED MOTION & VESTIBULAR SAFETY', 64, 100);
+
+    // Top-right timecode
+    ctx.textAlign = 'right';
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText(`${u.toFixed(2)} s / ${DURATION.toFixed(2)} s`, W - 64, 64);
+
+    const barW = 148;
+    const barX = W - 64 - barW;
+    ctx.fillStyle = COLOR.hairline;
+    ctx.fillRect(barX, 78, barW, 2);
+    ctx.fillStyle = COLOR.safe;
+    ctx.fillRect(barX, 78, barW * (u / DURATION), 2);
+    ctx.textAlign = 'left';
+
+    // Center divider
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 148);
+    ctx.lineTo(W / 2, H - 56);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    // Left & right synchronized comparison frames
+    drawViewport(64, 182, 540, 404, 'default', u);
+    drawViewport(676, 182, 540, 404, 'reduced', u);
+  }
+
+  window.seekTo = function (sec) {
+    const s = Number.isFinite(sec) ? sec : 0;
+    render(s);
+  };
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

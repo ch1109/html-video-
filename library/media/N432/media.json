@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "哑光高覆盖水粉写生阳光红瓦白墙乡间小屋",
+      "alt": "水粉画（W0086）原创示范作品：哑光高覆盖水粉写生阳光红瓦白墙乡间小屋。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正不透明「水粉画（Gouache Painting）」风景写生：厚重水彩纸上，明媚阳光照耀下的南欧地中海红瓦白墙乡间农舍与深绿柏树，呈现水粉极其特有的**如天鹅绒般粉润哑光、高覆盖力不透明平涂色块、清晰利落的方形扁刷笔痕与亮面干爽堆色**，绝无透明水彩渗透或油画光泽。画幅 4:3 满出血无边框。\nAuthentic opaque matte Gouache plein-air landscape painting on heavy cold-press cotton paper, horizontal 4:3 full-bleed. Sun-drenched Mediterranean hillside farmhouse with crisp chalk-white plaster walls, terracotta tiled roof, deep cobalt shutter accents, and tall dark cypress trees against a serene pale sky. Unmistakable gouache signatures: velvety chalky flat matte finish, high-opacity flat brush planes with crisp chisel-shaped square stroke edges, zero watery bleed transparency, zero shiny oil impasto gloss. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-101/W0086",
+      "taskId": "F01-101",
+      "file": "example-gemini-251cd3e8.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "251cd3e87bfa537ed4e16a5b17b9223d951aa355029f8b43cdaa7a7b6defbec3",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粉润哑光高覆盖不透明平涂与清晰方形刷痕，纯正水粉质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以不透明哑光水粉插画技法绘制山脚木质小车站：整幅色彩饱和温润、呈粉质天鹅绒哑光且完全遮盖纸底，无水彩水渍圈；前景与月台深绿灌木丛上直接厚盖明亮浅黄与纯白小花而不发虚，远山与云朵块面平坦干净；画面中央偏右身穿橘棕大衣围巾的女子左手提棕色旧皮箱立于月台，右侧木长椅上卧着一只橘白猫，背后为层叠彩山与松林。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a42e083d9c291ae2beb19a31d916199513da40fa68aa8874276a1cf13a0cfd43",
-      "at": "2026-12-27T15:02:00"
+      "at": "2026-12-27T15:02:00",
+      "superseded": true,
+      "supersededBy": "F01-101",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

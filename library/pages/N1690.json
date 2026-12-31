@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1690",
+  "enName": "SDH / CC Accessibility Subtitles",
+  "definition": "面向听障观众与静音播放场景的高对比无障碍字幕（CC/SDH）排印规范，以方括号音效、说话人前缀与音符符号完整补全听觉语境。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "深灰暗场底三行规范无障碍字幕卡片演示：[distant rain falling]、HOST: Welcome back. 与 ♪ Quiet evening light ♪",
+  "howToMake": [
+    "严格统一三大语义符号：`[环境音效]`、`说话人:` 与 `♪ 歌词内容 ♪`。",
+    "采用高对比纯白圆润无衬线字叠加 70%–80% 半透明深黑圆角底衬条。",
+    "每行严控字符长度与停留时长（不少于 1.2s），杜绝闪烁过快无法读完。"
+  ],
+  "commonPitfalls": [
+    "用透明细白字直接压在明亮户外镜头上：完全看不见字幕违背无障碍初衷。",
+    "省略关键环境提示音（如敲门/警报）：静音观影瞬间丢失叙事因果。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "严格统一三大语义符号：`[环境音效]`、`说话人:` 与 `♪ 歌词内容 ♪`。"
+    },
+    {
+      "label": "排印法则",
+      "text": "采用高对比纯白圆润无衬线字叠加 70%–80% 半透明深黑圆角底衬条。"
+    },
+    {
+      "label": "校验要点",
+      "text": "每行严控字符长度与停留时长（不少于 1.2s），杜绝闪烁过快无法读完。"
+    }
+  ],
+  "generalPromptZh": "制作「隐藏式无障碍字幕排印」博物馆级满出血字体标本对照板：严格统一三大语义符号：`[环境音效]`、`说话人:` 与 `♪ 歌词内容 ♪`。 采用高对比纯白圆润无衬线字叠加 70%–80% 半透明深黑圆角底衬条。 每行严控字符长度与停留时长（不少于 1.2s），杜绝闪烁过快无法读完。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for SDH / CC Accessibility Subtitles (隐藏式无障碍字幕排印): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1690/example-638e1381.webp",
+      "title": "隐藏式无障碍字幕排印 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "字幕",
+      "storyNote": "深灰暗场底三行规范无障碍字幕卡片演示：[distant rain falling]、HOST: Welcome back. 与 ♪ Quiet evening light ♪",
+      "highlights": "用符号把声音翻译给眼睛"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 隐藏式无障碍字幕排印",
+      "title": "用符号把声音翻译给眼睛",
+      "longTitle": "在三行无障碍字幕规范暗场演示板下方排布长中文时长与对比度准则",
+      "lead": "真正的清晰不只是听得见，而是静音状态下依然不错过每一丝情绪。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "深灰暗场底三行规范无障碍字幕卡片演示：[distant rain falling]、HOST: Welcome back. 与 ♪ Quiet evenin",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "严格统一三大语义符号：`[环境音效]`、`说话人:` 与"
+        },
+        {
+          "label": "排印法则",
+          "value": "采用高对比纯白圆润无衬线字叠加 70%–80% 半透明深"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "用透明细白字直接压在明亮户外镜头上：完全看不见字幕违背无"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "隐藏式无障碍字幕排印正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T08:04:08"
+}

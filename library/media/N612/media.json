@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "青苔倒角石砌许愿井与木瓦桶纯手绘风格化 3D 资产",
+      "alt": "手绘贴图（W0328）原创示范作品：青苔倒角石砌许愿井与木瓦桶纯手绘风格化 3D 资产。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级风格化 3D 游戏艺术资产展示「手绘贴图（Hand-Painted Stylized 3D Asset）」：纯净浅暖灰无缝渐变背景下，独立悬浮呈现一座精巧立体的古老苔藓石头水井与斜靠旧木桶、麻绳吊桶——**所有明暗光影、青苔边缘、石块高光与木纹肌理全部以极其优美概括的厚涂手绘笔刷直接绘制在 3D 模型的漫反射贴图（Albedo Diffuse Map）上**，完全拒绝写实金属杂噪与脏污贴图，造型扎实迷人。画幅 1:1 满出血。\nPrestige stylized 3D game-asset turntable beauty render showcasing pure Hand-Painted Diffuse Textures (World of Warcraft / Arcane prop craft), square 1:1 full-bleed. Centered cleanly on a soft seamless matte cool-gray studio backdrop stands a charming weathered stone wishing well crowned with a crooked mossy shingled roof, wooden rope windlass, and a stout iron-banded oak bucket beside it. Every highlight, bevel gleam, wood grain, and soft emerald moss clump is lovingly painted directly by hand onto the model's albedo texture with crisp stylized painterly strokes — strictly ZERO noisy photoreal PBR rust grime, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-229/W0328",
+      "taskId": "F01-229",
+      "file": "example-gemini-2139b538.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "2139b538783bca6b6c6722f01d0b7b7e858781cc8fd8d9a57168a6e69f669bc6",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "典型魔兽/独立游戏手绘漫反射质感，石块倒角亮边清晰，零塑料 PBR 高光。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用手绘漫反射贴图的低中面数三维小车站场景。左侧斜顶木棚、长椅上坐着的灰猫与背着双肩包、右手提棕色旧箱子的旅人轮廓硬朗干净，木纹、站台石砖磨损与缝隙暗角均以温润手绘笔触直接绘制在固有色贴图上，铁轨蜿蜒通向切面明快的远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "66afe0b5184ed1916590a8f4a845f5d4ff9a85a04203d9c58a14ec3b8fd4cfd0",
-      "at": "2026-12-27T18:55:32"
+      "at": "2026-12-27T18:55:32",
+      "superseded": true,
+      "supersededBy": "F01-229",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

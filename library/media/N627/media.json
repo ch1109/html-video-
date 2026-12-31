@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "库尔特施维特斯Merz废纸麻绳生锈回形针墨渍抽象反艺术拼贴",
+      "alt": "达达主义拼贴（W0275）原创示范作品：库尔特施维特斯Merz废纸麻绳生锈回形针墨渍抽象反艺术拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "库尔特·施维特斯（Kurt Schwitters）Merz 博物馆级「达达主义拼贴（Merz / Dada Assemblage Collage）」：粗糙厚重灰褐旧纸板底上，极其精妙失衡却充满建筑美感地拼合着褪色几何糖果包装纸碎片、撕毛的旧灰布条、一段打了结的粗亚麻细绳、一枚微微氧化生锈的老式金属回形针与几处干枯深褐焦墨水渍；**纯正实物废材肌理与真实自然阴影，绝对零任何可读单词字母或乱码**。画幅 3:4 满出血。\nAuthentic museum-grade Kurt Schwitters Merz Dada found-material assemblage collage photographed flat under soft gallery daylight, vertical 3:4 full-bleed. Balanced poetic abstract composition built strictly from weathered found scraps glued onto coarse gray chipboard: faded mustard and dusty-blue geometric wrapping-paper shards, frayed coarse burlap cloth ribbon, a knotted strand of raw hemp twine, a tiny rusted vintage wire paperclip, and accidental burnt-umber ink blotches. Rich tactile imperfections, authentic lifted shadows — strictly ZERO readable printed words, ZERO gibberish letters, ZERO typography, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-198/W0275",
+      "taskId": "F01-198",
+      "file": "example-gemini-57ac3a7f.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "57ac3a7f828f4d4b572a00bd4b7044ac589b805b6c9c7504014e6ff35f2d0f79",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "真实旧麻绳、锈回形针、粗麻布与墨渍拼贴，零可读文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "杂乱歪斜交错的达达主义手工拼贴。撕边牛皮纸、黄红黑彩纸碎片、无字打孔空白车票与黄铜机械齿轮错落撞击；左侧铁皮顶老木站屋与山峰挂着机械齿轮，右侧头身比例荒诞放大、左臂与左腿嫁接金属齿轮的圆顶帽旅人右手提着旧箱子，身旁木长椅上贴着一只虎斑猫，全图无任何文字。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8cb90bf4462e9630766e4cca5347b369cb7cfb810168dfa05cd36501bfa4c373",
-      "at": "2026-12-27T18:55:37"
+      "at": "2026-12-27T18:55:37",
+      "superseded": true,
+      "supersededBy": "F01-198",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

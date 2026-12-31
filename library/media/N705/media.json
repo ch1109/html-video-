@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "阴天海岸灯塔公路摄影被字节撕裂横向错位与 RGB 偏色带数据弯曲",
+      "alt": "数据弯曲（W0537）原创示范作品：阴天海岸灯塔公路摄影被字节撕裂横向错位与 RGB 偏色带数据弯曲。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实实验艺术级「数据弯曲（Databending）」视觉：画面底层清晰可辨是一张静谧阴天的山谷灯塔与公路风景摄影，但经由音频/字节流篡改原文件后，横向贯穿数条锐利错位撕裂带、洋红/酸绿/电蓝原始通道偏移条纹与局部规则像素回声重影块，保留原始照片真实骨架与暴力数字裂解的张力。画幅 3:2 满出血，零文字。\nAuthentic experimental Databending glitch artwork derived from a serene landscape photograph, 3:2 horizontal full-bleed. Beneath the corruption remains a recognizable overcast coastal lighthouse and quiet gray road; raw byte-level disruption tears violent horizontal displaced slices, raw magenta/acid-green/electric-cyan RGB channel shifts, and staggered echoing ghost blocks straight across the middle bands while uncorrupted sky and rock strips stay crisp. Genuine raw file-corruption aesthetic, strictly NO cheap cyberpunk neon rain, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-257/W0537",
+      "taskId": "F01-257",
+      "file": "example-gemini-b0164af4.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "b0164af47561eed79d879a65ef766c6e5fd0b729748cf3ae4c5632720836b27f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "底层真实照片与横向错位撕裂/通道偏移并存，实验艺术感极强。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "山脚写实小车站底图上叠加明显横向字节数据弯曲错位：画面中下部被多条水平错位撕裂带、青红品红绿色偏色条纹及规则回声重影块横切，左侧长椅上坐着一只猫，旅人面朝右侧站立、右手提棕色旧箱，背后雾气远山轮廓清晰可辨，全图无乱码文字或水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "7c7476bf2adb2d8bfac50a62e9e15fcb9245d974d505b139fc7da7283d219c49",
-      "at": "2026-12-27T18:56:02"
+      "at": "2026-12-27T18:56:02",
+      "superseded": true,
+      "supersededBy": "F01-257",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

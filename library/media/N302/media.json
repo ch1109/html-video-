@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "贺友直顾炳鑫级64开白描老连环画江南石桥挑担卖货郎",
+      "alt": "中国传统连环画（W0237）原创示范作品：贺友直顾炳鑫级64开白描老连环画江南石桥挑担卖货郎。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1960年代上海人民美术出版社贺友直/顾炳鑫大师级「中国传统连环画（小人书）」内页原稿翻拍质感：微泛黄、带细腻老纸纤维的 64 开古旧凸版纸底面上，**用极其传神精准、疏密松紧极富东方韵味的纯黑毛笔/钢笔线条**，描绘江南水乡青石拱桥与老木茶馆门口一位肩挑货担的慈祥货郎与几位神态各异、好奇围观的童年孩童，衣纹生动传神、烟火气盎然；**严格零文字框、零页码、零假印章**。画幅 4:3 满出血。\nAuthentic 1960s masterwork Chinese traditional Lianhuanhua (vintage pocket comic book / Xiaorenshu) ink illustration scanned from slightly aged warm cream pulp paper, horizontal 4:3 full-bleed. Masterful expressive fine black brush-ink storytelling scene (He Youzhi crisp observational warmth): along a lively Jiangnan canal town stone arched bridge beside timber-latticed teahouse fronts, a cheerful peddler carrying twin woven bamboo baskets balanced on a shoulder pole pauses surrounded by curious gesturing village children. Rich authentic rhythmic linework, lived-in cultural humor, subtle vintage newsprint grain. Strictly NO bottom text box, NO Chinese characters, NO red seals, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-176/W0237",
+      "taskId": "F01-176",
+      "file": "example-gemini-3c417376.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "3c4173765c4cf1ffb981f6b3732707d043a8ab7e4c57bcba42c39c9b88be2363",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "神采飞扬的传统白描线稿与泛黄凸版纸质感，严格零文字框。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "泛黄旧书纸面上居中的单幅扁横矩形黑线画框，内以流畅细腻的黑白毛笔白描与钢笔勾线绘出山脚瓦顶木构小车站、穿对襟棉衣戴帽提箱的旅人、长椅上伏坐的小猫与远处苍松群山，仅辅以轻淡墨色渲染，四周与底部留白且无任何汉字配文或印章。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a120f8ad4d1ec5e36dea59834f6c8498456c021d48221d2068d89b0c90997fc0",
-      "at": "2026-12-27T01:51:39"
+      "at": "2026-12-27T01:51:39",
+      "superseded": true,
+      "supersededBy": "F01-176",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

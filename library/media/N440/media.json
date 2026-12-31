@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微距实拍扁平镀金铜丝掐丝填孔雀蓝宝蓝朱红宝相莲釉面景泰蓝圆盘",
+      "alt": "景泰蓝（W0426）原创示范作品：微距实拍扁平镀金铜丝掐丝填孔雀蓝宝蓝朱红宝相莲釉面景泰蓝圆盘。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "皇家造办处非遗级「景泰蓝（Cloisonné）」微距平拍：俯拍一只精美圆盘表面满幅局部，清晰可见工匠用极细扁平镀金铜丝精密弯折掐焊成闭合莲瓣与缠枝花格，格内逐一填满亮润如宝石的**孔雀蓝、深钴蓝、朱砂红、松石绿与明黄珐琅釉**，经打磨抛光后金色掐丝边界熠熠生辉、釉面呈现细腻温润的天然微小砂眼与柔和光晕。画幅 1:1 满出血，零文字。\nUltra-sharp macro overhead museum photograph of authentic Chinese Cloisonné enamelwork (jingtailan), 1:1 square full-bleed. Tight close-up of an ornate ceremonial enamel dish surface showing gleaming raised flat gold-plated copper wire filaments (cloisons) meticulously bent into closed floral petals and scrolling lotus vines, tightly packed with lustrous vitrified enamel glazes in vivid turquoise-peacock blue, deep cobalt, vermilion red, emerald, and warm saffron gold catching gentle specular sheen. Authentic tiny vintage firing pinholes, strictly NO text, NO plastic look.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-296/W0426",
+      "taskId": "F01-296",
+      "file": "example-gemini-3e7caf32.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "3e7caf3269ab6425e33a7300893495e40ea2cc3c8c7aa104b3e28878b340fbd2",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "镀金扁铜丝掐丝填釉微距，孔雀蓝釉面与真实微砂眼惊艳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "全幅以中国传统掐丝珐琅景泰蓝工艺塑造山脚小车站：所有远山、祥云、缠枝莲边框、站房瓦脊、回纹地砖、铁轨枕木、旅人与猫的每个色块边缘皆紧贴凸起闪亮的扁细金色铜丝；釉面填入高饱和亮润不透明的宝石蓝、孔雀蓝绿、朱红与暖金珐琅并带平滑光泽反光；左侧檐下长椅趴着一只猫，戴礼帽穿风衣的旅人背侧站立右手提旧皮箱面向弯向山谷的铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "300a714ed18b90b929031057db15541c7a35d02b623129ac8cbd1cd5f16cf94a",
-      "at": "2026-12-27T15:02:03"
+      "at": "2026-12-27T15:02:03",
+      "superseded": true,
+      "supersededBy": "F01-296",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

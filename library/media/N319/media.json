@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "倾斜暖灰石板底上的深群青半圆与朱红窄条构成",
+      "alt": "几何抽象（横幅 3:2）独立原创示范作品：倾斜暖灰石板底上的深群青半圆与朱红窄条构成",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-027/W0511",
+      "taskId": "F01-027",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/K01/F01-027/images/01.jpg",
+      "prompt": "瑞士画廊硬边几何抽象丙烯画：暖石膏底板上深群青半圆、7° 倾斜朱红窄条、赭黄楔块与炭黑小点平衡克制，亚麻布纹与手贴胶边清晰。",
+      "file": "example-gemini-07107b03.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "07107b0393cca324b44ca66651768a3447c86a9faf8e174657e7c7bc4827f8b2",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "瑞士画廊硬边几何抽象丙烯画：暖石膏底板上深群青半圆、7° 倾斜朱红窄条、赭黄楔块与炭黑小点平衡克制，亚麻布纹与手贴胶边清晰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯粹硬边纯色块构成主义/包豪斯风几何抽象画面，完全由圆、方、三角、矩形与利落直线拼接叠加，以深青绿、赭黄、陶红、深蓝灰与米白建立平面空间秩序，无写实细节或随意笔触：左侧以交错直线矩形抽象勾勒站棚结构，前景以圆形与拼色几何块抽象表达提矩形箱的旅人、水平长椅与三角/圆组合的猫轮廓，右侧与背景以大片斜切三角形层叠隐喻远山与圆日。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5c20de9b010f694bc0a13c4dec3be01cbd68971dd274f2851880b6341f238657",
-      "at": "2026-12-27T01:51:45"
+      "at": "2026-12-27T01:51:45",
+      "superseded": true,
+      "supersededBy": "example-gemini-07107b03.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "老城拱券石桥与尖顶钟楼纯黑蘸水钢笔速写",
+      "alt": "钢笔画（W0072）原创示范作品：老城拱券石桥与尖顶钟楼纯黑蘸水钢笔速写。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "专业建筑师级纯黑防水墨水蘸水钢笔画实拍：自然微暖纹理冷压纸本上，一座优雅的欧洲老城石拱桥横跨安静河道，远端起伏尖顶钟楼与斜屋顶鳞次栉比；完全依靠锐利顿挫、粗细起伏的纯黑钢笔线条、严谨交叉排线（Cross-hatching）与精细点刻构建光影体积感，拒绝水彩晕染或灰色涂抹，大片清爽白纸保留阳光受光面。画幅 2:3 满出血无边框。\nMaster architectural black dip-pen and India ink illustration on crisp slightly textured archival cream paper, vertical 2:3 full-bleed. Historic European arched stone bridge spanning a calm canal toward layered steep-roofed townhouses and a slender distant church spire. Constructed exclusively through crisp expressive line weight variation, disciplined diagonal cross-hatching, dense rhythmic ink shadows, and delicate stippling dots — zero gray ink wash, zero watercolor, leaving bold pure luminous blank paper for sunlit facades. Strictly no pens or desk props visible, no text, no signature, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-088/W0072",
+      "taskId": "F01-088",
+      "file": "example-gemini-f961c192.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "f961c19276f4cfe7104bd3ebb8f4a4ca26446ebe557860a3d64ea70379141f3d",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯黑防水墨水建筑速写，锐利线宽起伏、严谨交叉排线与大面积留白受光面，无水彩晕染无文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以纯黑白蘸水钢笔画绘制山脚木石小车站：墨线乌黑锋利，随运笔压感呈现出清晰的粗细变化与尖锐收锋，全图无连续揉灰涂抹，完全依靠平行排线、交叉排线疏密与纯白纸面留白交代屋檐阴影、山岩体面与云层；左侧木屋车站前长椅趴卧一只猫，屋檐下戴礼帽穿大衣的男子右手提旧皮箱站立，铁轨伸向远处群山。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "05dbac04a9776e748dd5daa6126438f16cc81dad76881cd6694125ff4aa2f33c",
-      "at": "2026-12-27T15:02:00"
+      "at": "2026-12-27T15:02:00",
+      "superseded": true,
+      "supersededBy": "F01-088",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

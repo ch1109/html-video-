@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "蓝紫转粉橙暮空悬浮球心引力朝向迷你低面数草皮小屋灯塔云环旋转微缩星球",
+      "alt": "旋转微缩星球（UNLINKED）原创示范作品：蓝紫转粉橙暮空悬浮球心引力朝向迷你低面数草皮小屋灯塔云环旋转微缩星球。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」，完整保留 `S138` 原有 2 张有效副图！《小王子》诗意级「旋转微缩星球（Rotating Mini Planet）」：从深蓝紫平滑过渡至柔和粉橙晚霞星空的宇宙背景中央，静静悬浮着一颗玲珑精致的迷你球形小星球——**低面数哑光青绿草皮与浅棕泥土覆盖球体，球面四面八方的小红顶木屋、迷你灯塔、低面数松树与小木桥底部全部严格垂直朝向球心生长**，两三朵洁白蓬松立体小云环绕漂浮在外层轨道上，童趣诗意极佳。画幅 1:1 满出血，零文字。\nCharming Little-Prince-inspired Rotating Mini Planet 3D render, 1:1 square full-bleed (strictly ZERO station!). Centered in a serene twilight sky gradient drifting from deep indigo-violet through dusty lavender to warm peach-orange hovers a cozy miniature spherical planet — every charming low-poly red-roofed cottage, tiny striped lighthouse, blocky pine tree, and winding stone path anchors radially with all bases pointing strictly toward the planet's center! Matte green-turf facets with tiny fluffy white cloud puffs orbiting softly outside, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-387/UNLINKED",
+      "taskId": "F01-387",
+      "file": "example-gemini-cde3feca.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "cde3feca28da7eb381447bf5bb3034ed762fdd2d7931ff8bb2e35ca599841857",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "低多边形微缩星球灯塔木屋小桥松树暮空，配色柔和造型讨喜。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "一颗覆着低面数绿色草皮的微缩星球悬浮在蓝紫到粉橙渐变的星空背景中，外层环绕着几朵低多边形白云。星球表面所有树木、木屋、水塔和雪山底部都朝向球心，铁轨沿球面蜿蜒，山脚木站台旁一人提着旧箱子站立，长椅上坐着一只小猫。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f567886bee3a6b961669094b69a36ff6b294fdae98b3eca085d01d4f522b578c",
-      "at": "2026-12-24T22:54:47"
+      "at": "2026-12-24T22:54:47",
+      "superseded": true,
+      "supersededBy": "F01-387",
+      "supersededAt": "2026-12-29T14:51:12"
     },
     {
       "role": "example",

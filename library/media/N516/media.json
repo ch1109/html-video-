@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "银色经典老爷车镀铬挡泥板与霓虹倒影局部",
+      "alt": "照相写实主义（W0046）原创示范作品：银色经典老爷车镀铬挡泥板与霓虹倒影局部。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1970年代美国照相写实主义（Photorealism）布面丙烯喷笔油画：极致近距离捕捉一台抛光银色经典美式老爷车圆润弧形镀铬挡泥板与前大灯框，光亮金属曲面精准扭曲映照出街角晴空、红色复古遮阳棚与路边微弱白线，极度忠实于中画幅彩色反转片光学景深、高光溢出与微粒感，宛如照片般冰冷逼真。零车牌字母文字。画幅 16:9 满出血无边框。\nAuthentic 1970s American Photorealist painting reproducing a crisp medium-format Kodachrome photograph, horizontal 16:9 full-bleed. Tight cropped diagonal view of a gleaming polished chrome fender, round headlight bezel, and turquoise lacquer hood curve of a classic vintage American automobile parked in bright midday sun. Mirror-like curved chrome faithfully reflects distorted cobalt sky, palm fronds, red-and-white striped diner awning, and subtle warm asphalt glare. Crisp optical highlights, immaculate precision of airbrushed acrylic glazing with zero visible loose brushstrokes. Strictly no license plate text, no brand badges or logos, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-073/W0046",
+      "taskId": "F01-073",
+      "file": "example-gemini-00b8cf01.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "00b8cf01cf62670c57f520d25c758ba0bc02bd912f55f018aa8a3b62630aa504",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "青绿烤漆与抛光镀铬大灯精准反射红白遮阳棚与棕榈畸变，反转片光泽极其逼真且无车牌文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以照相写实主义冷静客观的 1970 年代日常胶片快照视角描绘阴雨微湿的现代山脚小车站：右侧为大块透明玻璃窗与金属框构成的现代候车室，玻璃面与前景金属栏杆及潮湿水泥地面清晰映出倒影；中左立着一位穿米色风衣、右手提旧棕皮箱的中年男子，姿态自然平实；右侧旧木长椅上趴着一只虎斑猫；全画采用阴天平光并忠实保留单镜头浅景深，左侧铁轨与远处雾山自然光学虚化，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "30900fab347418703b5a90586011c9dbf2a72516996b940dcae013d7df364bdd",
-      "at": "2026-12-27T18:55:01"
+      "at": "2026-12-27T18:55:01",
+      "superseded": true,
+      "supersededBy": "F01-073",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1504",
+  "enName": "One-Take Continuous Shot",
+  "definition": "摒弃可见切镜，靠精密编排的人物走位、摄影机穿透空间路线与明暗光比切换，制造不可逆转的实时在场压迫感。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "无切镜连续空间穿透跟拍，通过景别远近与光比转换完成情绪递进",
+  "howToMake": [
+    "动线预先标定好每个拐角、门框与主光区域的景别切换点。",
+    "用人物交错遮挡或光暗走廊自然过渡视线重心而非硬摇。",
+    "同步随空间从开阔转入狭窄设计环境声场远近变化。"
+  ],
+  "commonPitfalls": [
+    "为了炫技绕着空墙无目的转圈：消磨耐心冲淡故事推进。",
+    "走廊转场时亮度骤跳或抖动失焦：暴露拼接或失控痕迹。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "跟拍入场建立 → 空间连续穿透 → 冲突自然叠加 → 不停歇出口"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「一镜到底连续叙事短片」整片风格：围绕四幕节奏（跟拍入场建立 → 空间连续穿透 → 冲突自然叠加 → 不停歇出口）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "One-Take Continuous Shot visual structure: 4-act pacing (跟拍入场建立, 空间连续穿透, 冲突自然叠加, 不停歇出口), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1504/video-33fb55b8.mp4",
+      "title": "一镜到底连续叙事短片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "空间叙事",
+      "storyNote": "无切镜连续空间穿透跟拍，通过景别远近与光比转换完成情绪递进",
+      "highlights": "跟拍入场建立 → 空间连续穿透 → 冲突自然叠加 → 不停歇出口",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "跟拍入场建立"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "空间连续穿透"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "冲突自然叠加"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "不停歇出口"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1537",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "多轨分干打包与国际版交付",
+      "alt": "同一小戏依次独奏 D 对白轨、M 配乐轨、E 音效环境轨，以及剔除对白可无缝重配多语种的 M&E 国际版",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for D/M/E Stems & M&E Delivery (多轨分干打包与国际版交付): 同一小戏依次独奏 D 对白轨、M 配乐轨、E 音效环境轨，以及剔除对白可无缝重配多语种的 M&E 国际版 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2181/N1537/audio",
+      "file": "audio-a6a68ea6.wav",
+      "type": "audio",
+      "seconds": 7.6,
+      "lufs": -17.3,
+      "qualityScore": 96,
+      "sha": "a6a68ea68dd6b8b20b64c49559005c8e23db1dd6efb5af12ef949140b66fa121",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "多轨分干打包与国际版交付 · 声学频谱波形图",
+      "alt": "同一小戏依次独奏 D 对白轨、M 配乐轨、E 音效环境轨，以及剔除对白可无缝重配多语种的 M&E 国际版（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for D/M/E Stems & M&E Delivery (多轨分干打包与国际版交付): 同一小戏依次独奏 D 对白轨、M 配乐轨、E 音效环境轨，以及剔除对白可无缝重配多语种的 M&E 国际版 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2181/N1537/spectrogram",
+      "file": "example-564e5670.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "564e56709a501c5954f00ee876b2ebabf54d503e5ab705f97d2d49f16f7de0e6",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

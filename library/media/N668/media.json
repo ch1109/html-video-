@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高角广角桶弯冷灰绿空荡地下停车场白色老厢车 CCTV 监控",
+      "alt": "监控影像（W0370）原创示范作品：高角广角桶弯冷灰绿空荡地下停车场白色老厢车 CCTV 监控。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实地下停车场高角壁挂式闭路监控摄像头画面：广角桶形弯曲边缘下的空荡深夜水泥停车区与一辆孤独停放的白色老厢车，顶部冷白荧光灯映照湿滑地面。极低饱和冷灰绿单色偏画质，可见粗大块状低码率压缩色块（Macroblocking）、微弱暗部数字彩噪与边缘畸变。严禁出现任何时间戳、通道编号或乱码文字！画幅 16:9 满出血。\nAuthentic high-angle wide-lens CCTV security camera still, 16:9 full-bleed. Empty late-night concrete parking garage deck with one lone white boxy older van parked under harsh overhead fluorescent strips reflecting on damp painted floor. Noticeable wide-angle barrel distortion curving pillars near the frame edges, washed-out cold desaturated grayish-green monochrome-leaning tone, authentic coarse low-bitrate digital compression macroblocking and dim grainy shadows, strictly ZERO timestamps, ZERO camera ID text, ZERO letters or borders.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-246/W0370",
+      "taskId": "F01-246",
+      "file": "example-gemini-dbda664e.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "dbda664eb09ce8d79b201e11360431e6411881492041034cc1c927bda8c65f73",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "桶形广角柱体弯曲、冷灰绿荧光灯低清压缩质感极真，零假时间戳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高角度固定监控视角俯拍的山脚小车站，整幅低饱和冷青灰绿调，左侧墙面与门洞阴影可见方形低码率压缩色块，广角镜头使左右直墙、屋檐与四角呈轻微桶形弯曲与压暗；左侧站墙下木长椅上蜷卧着一只狸花猫，站台中央一名穿灰绿外套的旅人背身偏右、右手提着旧皮箱望向右侧铁轨，远处山峰笼罩淡雾，四角纯净无任何字符数字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5e5d724524f84c5ee1f16192fe93917a3147b8e7e239ac2bd9574fba2eab6fe6",
-      "at": "2026-12-27T18:55:50"
+      "at": "2026-12-27T18:55:50",
+      "superseded": true,
+      "supersededBy": "F01-246",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

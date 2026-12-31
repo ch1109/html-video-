@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "萨金特索罗拉式松动大笔触地中海阳光白帆海浪",
+      "alt": "松动笔触油画（W0101）原创示范作品：萨金特索罗拉式松动大笔触地中海阳光白帆海浪。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "大师级外光「松动笔触油画（Loose Painterly Brushwork Oil）」：盛夏地中海耀眼烈日下，洁白饱满鼓风的木帆船掠过深邃绿松石与钴蓝海面、掀起耀眼碎浪；**近看是大胆豪爽、毫不拘泥琐碎细节的宽阔飞掠笔触与跳跃色块，退后远看则光感准确惊人、空气通透炽热**。画幅 16:9 满出血无边框。\nDazzling plein-air oil painting showcasing masterfully loose painterly brushwork (Sorolla / Sargent sunlit energy), horizontal 16:9 full-bleed. Bright Mediterranean midday coast with a crisp sunlit white wooden sailboat cutting swiftly through shimmering turquoise and cobalt sea spray near warm sunlit limestone rocks. Bold sweeping economical strokes of unblended sunlit ivory, violet-blue shadows, and crisp turquoise shimmer — wildly abstract and vigorous up close yet optically accurate and radiant from afar. Subtle visible linen weave. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-111/W0101",
+      "taskId": "F01-111",
+      "file": "example-gemini-af5b95f8.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "af5b95f8e56b4beeffb892470d3acfca4e14916278c34178d6ab9903c9212c64",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "近看豪放概括大笔触、远看日光海浪极其准确通透，外光神韵十足。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "松动笔触油画。柔和午后光线下，宽大松弛的软毛笔触贯穿天空、林木、山峦与木构站亭，形体边界刻意虚化并与邻近色调自然交融，省略细碎刻画而强调大块面节奏；左侧长椅上蜷卧着一只橘白猫，背着背包的旅人立于拉杆箱旁望向右侧弯曲铁轨，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "212d72322ba98370ea28fb6c6122bcc93941b94d22d37c2e1fd259c51d2085f5",
-      "at": "2026-12-27T18:55:12"
+      "at": "2026-12-27T18:55:12",
+      "superseded": true,
+      "supersededBy": "F01-111",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

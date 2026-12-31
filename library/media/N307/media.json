@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "干旱大峡谷双层古罗马石砌渡槽与盐沼驼队电影绘景",
+      "alt": "数字绘景（W0316）原创示范作品：干旱大峡谷双层古罗马石砌渡槽与盐沼驼队电影绘景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "《沙丘 Dune》/《银翼杀手2049》级电影「数字绘景（Cinematic Matte Painting）」21:9 史诗空镜：辽阔静寂到令人屏息的黄昏浅粉灰迷雾盐湖大峡谷，**远方峭壁之间横跨着一座宏大残破、饱经风沙侵蚀的千年石砌巨型引水渠巨构**，下方干涸盐碱地上一队微如尘埃的远行旅人剪影拉出极淡长影；**大气层次极度克制真实，高级低饱和大地灰金配色**。画幅 21:9 满出血。\nBreathtaking feature-film Matte Painting vista (Denis Villeneuve / Dune architectural awe), panoramic 21:9 full-bleed. Colossal silent dusty salt-flat canyon fading into layered pale ochre-and-rose atmospheric evening haze, anchored far in the misty midground by an ancient monumental eroded stone aqueduct viaduct bridging towering sandstone cliffs. Across the vast pale basin floor, a minuscule caravan silhouette establishes immense mythic scale. Restrained muted earthy desert tones, exquisite genuine aerial depth and subtle cinema grain — strictly NO flashy fantasy magic beams, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-221/W0316",
+      "taskId": "F01-221",
+      "file": "example-gemini-a7e8c399.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "a7e8c399852b860496878587861b1cc664ee2efdd1e1140b9b1ba992ba291b8b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宏大双层拱券透视严谨，热霾空气层次与盐沼裂纹极具院线电影绘景水准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "宽银幕超远景山谷数字绘景，雄伟险峻的雾霭群峰层层向远方推进并随多层空气雾化逐渐淡入冷灰云层；前景预留大片碎石铁轨与湿润荒草空间，中景左侧石木小站台前站着提旧皮箱的旅人，左侧木长椅上蜷坐着一只猫，整体融合实拍岩石针叶纹理与手绘空气光影。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b6e3fc9e73c7eab1754b1e0e9079ad9770b1ed50eb13ce5d23087ca00f5a593c",
-      "at": "2026-12-27T01:51:41"
+      "at": "2026-12-27T01:51:41",
+      "superseded": true,
+      "supersededBy": "F01-221",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

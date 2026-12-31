@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "柔和温暖琥珀灯箱底光细密单色沙粒手指拨扫留白痕勾勒沙丘驼队沙画",
+      "alt": "沙画（W0560）原创示范作品：柔和温暖琥珀灯箱底光细密单色沙粒手指拨扫留白痕勾勒沙丘驼队沙画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "诗意静谧的真实舞台「沙画（Sand Painting）」俯拍实拍：一块散发柔和均匀暖琥珀色背光的磨砂玻璃沙画灯箱表面，铺洒着**松散细密、颗粒分明柔和晕散的深褐细石英沙**，艺术家以手指灵巧划扫拨开大片亮白通透负空间，生动浮现连绵柔美的沙漠弧形沙丘脊线与缓缓行走的一队微缩骆驼剪影，清晰可见每一道指腹轻扫留下的细微沙粒边缘肌理。画幅 16:9 满出血，零文字。\nAuthentic overhead fine-art photograph of backlit live Sand Painting on a warm amber lightbox glass table, 16:9 horizontal full-bleed. Fine loose grains of dark warm-umber quartz sand poured, dusted, and delicately sculpted purely by bare fingers into sweeping serene desert dunes and a slender silhouetted camel caravan against glowing warm ivory light. Clearly visible scattered individual sand grains softening along edges and unmistakable crisp fingertip sweep trails, strictly NO digital painting smoothness, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-369/W0560",
+      "taskId": "F01-369",
+      "file": "example-gemini-2417c39e.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "2417c39e806f5bcc72aba9a5a89d16520b775a2d6153fc6c4c38102d8d8d2c88",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "透光沙画台骆驼商队与手指抹刮沙脊肌理，零文字纯正沙画艺术。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暖琥珀黄灯箱背光透射的实体单色沙画山脚小车站：整幅画面由厚薄不均的松散细沙铺堆而成，呈深棕至浅暖黄的柔和剪影明暗层次，所有轮廓均呈柔软沙粒过渡且无硬笔线条；天空、山脊与前景轨道旁清晰留有流畅的手指与扫刷拨沙留白光道和波纹痕；左侧站台木长椅上坐着一只猫，旅人背身略偏右站立、左手提旧箱，旁有小站房与路灯，远处群山起伏，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "658be6a75683188830a8cd0ca3a5e8ada413aed26cce6e957dd7b757acb6a3af",
-      "at": "2026-12-27T18:56:20"
+      "at": "2026-12-27T18:56:20",
+      "superseded": true,
+      "supersededBy": "F01-369",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

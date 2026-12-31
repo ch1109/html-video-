@@ -1,0 +1,56 @@
+{
+  "id": "N1426",
+  "items": [
+    {
+      "role": "before",
+      "subject": "对照基准 · 冰岛式黑砂高原与玄武岩峭壁红衣徒步者：常规远景（占 1/3 高） vs 极远景（缩小为微小蚂蚁红点）对照",
+      "alt": "同一阴云黑砂高原与玄武岩峭壁：前态红衣徒步者清晰占画幅三分之一，后态机位大幅拉远使人化作天地苍穹下的渺小红点。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Extreme Long Shot (ELS) (极远景): 24mm 广角 f/8，主体占画幅高度约 1/20，天地与峭壁主导环境压迫尺度。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1894/N1426/before",
+      "file": "before-9855828c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "9855828ceab5911123a34a5ea75c3fb146aa383826d73883311c7e4b5dd6fba5",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "after",
+      "subject": "标准光学 · 冰岛式黑砂高原与玄武岩峭壁红衣徒步者：常规远景（占 1/3 高） vs 极远景（缩小为微小蚂蚁红点）对照",
+      "alt": "同一阴云黑砂高原与玄武岩峭壁：前态红衣徒步者清晰占画幅三分之一，后态机位大幅拉远使人化作天地苍穹下的渺小红点。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Extreme Long Shot (ELS) (极远景): 24mm 广角 f/8，主体占画幅高度约 1/20，天地与峭壁主导环境压迫尺度。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1894/N1426/after",
+      "file": "after-16f2310e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "16f2310e7f2350fc2a41f5f79b03ec2827a7dbba6bdca6fc5f0c4e5aee40da1b",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 极远景",
+      "alt": "同一阴云黑砂高原与玄武岩峭壁：前态红衣徒步者清晰占画幅三分之一，后态机位大幅拉远使人化作天地苍穹下的渺小红点。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Extreme Long Shot (ELS) (极远景): 24mm 广角 f/8，主体占画幅高度约 1/20，天地与峭壁主导环境压迫尺度。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1894/N1426/example",
+      "file": "after-16f2310e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "16f2310e7f2350fc2a41f5f79b03ec2827a7dbba6bdca6fc5f0c4e5aee40da1b",
+      "at": "2026-12-30T22:27:54"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "极致雕塑感刮刀厚堆Impasto海浪油彩脊线微距",
+      "alt": "肌理油画（W0103）原创示范作品：极致雕塑感刮刀厚堆Impasto海浪油彩脊线微距。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "触感极强的纯正「肌理油画（Heavy Impasto Texture Oil）」：厚重宽大的金属调色刮刀将极其浓稠如奶油雕塑般的纯白、深群青、孔雀青绿与淡金黄油彩**层层厚堆凸起达数毫米高的锐利脊线与立体褶皱**，表现奔腾翻卷的抽象海浪巅峰；轻微斜侧光打在凹凸不平的颜料山峰上投出真实立体微阴影。画幅 1:1 满出血无边框。\nUltra-tactile sculptural Heavy Impasto oil painting close-up (palette-knife relief), square 1:1 full-bleed. Dramatic cresting ocean wave abstracted into sweeping thick three-dimensional ridges and carved slabs of dense buttery oil paint — luminous titanium white, deep ultramarine, turquoise, and pale sunlit ochre — piled several millimeters high directly with broad metal palette knives. Subtle angled raking gallery lighting casts real microscopic shadows alongside every protruding sharp paint crest. Unmistakable physical oil-paint sculpture relief. Strictly no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-113/W0103",
+      "taskId": "F01-113",
+      "file": "example-gemini-079a68c1.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "079a68c19b28968138b1d17b6b14fadd7d434269528b472ca3726de64af0fb59",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "厚堆凸起数毫米的奶油刮刀油彩脊线，侧光投影极其震撼立体。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "重肌理油画。厚重油彩混合粗砂与塑形膏在山岩、天空、木亭、石板站台与道砟上堆出剧烈凹凸的颗粒、刮痕与干裂肌理，侧光下呈现密集微观明暗阴影；左侧木长椅上蜷卧一只狸花猫，旅人立于拉杆箱旁望向右侧弯曲铁轨与险峻山峰，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "7528d800911ad7655437f22954b261af1dfbab3d20734f006a91cb9c6e82a492",
-      "at": "2026-12-27T18:55:13"
+      "at": "2026-12-27T18:55:13",
+      "superseded": true,
+      "supersededBy": "F01-113",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

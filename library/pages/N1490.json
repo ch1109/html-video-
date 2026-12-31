@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1490",
+  "enName": "Visual Investigation Feature",
+  "definition": "以多源现场素材、卫星定位底图与精确时间轴同步并置为核心，把复杂公共事件拆解为可逐步核验的视觉证据链。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "卫星俯视图切入多路现场核验帧与时间轴标记，并置揭示线索因果链",
+  "howToMake": [
+    "前 2 秒用单一反常物证提出可验证的核心疑问。",
+    "将地图坐标、现场帧与时间戳锁在同一基准线同步推进。",
+    "仅高亮圈注当前论点涉及的唯一线索，克制留白。"
+  ],
+  "commonPitfalls": [
+    "同时铺开十几个未经标注的杂乱窗口：观众找不到核验起点。",
+    "缺少统一时间戳就强行拼切：证据因果链彻底断裂。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "核心悬念提出 → 多源证据核验 → 关键线索圈注 → 时间轴收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「深度调查视觉特稿」整片风格：围绕四幕节奏（核心悬念提出 → 多源证据核验 → 关键线索圈注 → 时间轴收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Visual Investigation Feature visual structure: 4-act pacing (核心悬念提出, 多源证据核验, 关键线索圈注, 时间轴收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1490/video-e14dd641.mp4",
+      "title": "深度调查视觉特稿 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "调查纪录",
+      "storyNote": "卫星俯视图切入多路现场核验帧与时间轴标记，并置揭示线索因果链",
+      "highlights": "核心悬念提出 → 多源证据核验 → 关键线索圈注 → 时间轴收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "核心悬念提出"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "多源证据核验"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "关键线索圈注"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "时间轴收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "Alla Prima 一次完成豪爽鲜活白牡丹瓷瓶油画",
+      "alt": "直接画法油画（W0097）原创示范作品：Alla Prima 一次完成豪爽鲜活白牡丹瓷瓶油画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯粹「直接画法油画（Alla Prima / Wet-on-Wet Direct Oil）」静物写生：洁净浅暖灰背景前，一只深钴蓝釉陶罐中插着蓬松盛放的白牡丹、几枝暗绿枝叶与两颗落桌青柠；**每一笔饱满浓稠的湿油彩都在一次写生中果断落下、互不磨平、清晰可见每一道宽扁画笔的转折边界、湿碰湿混色与鲜活笔触能量**。画幅 4:3 满出血无边框。\nFresh vibrant Alla Prima (direct wet-on-wet, single-sitting) oil-on-linen still life, horizontal 4:3 full-bleed. Lush ruffled white and blush peonies bursting from a simple cobalt-blue ceramic pitcher beside two crisp limes resting on a linen table against a quiet warm-gray wall. Bold decisive visible flat-brushstrokes placed cleanly side by side without over-blending, fresh thick buttery wet-paint ridges interlocking seamlessly where strokes meet, exhilarating spontaneous painterly honesty. Strictly no text, no signature, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-110/W0097",
+      "taskId": "F01-110",
+      "file": "example-gemini-186c2cbe.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "186c2cbec04520f25e321c734a7da2bba6ed9e5307f8bce06ded4a5984ab9090",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "果断不磨平的鲜活厚湿笔触边界与湿碰湿混色，纯粹直接画法。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "画布直接画法油画。晴朗日光下山间小车站以厚润饱满、一笔到位的湿接笔触直接绘就，白云、松林、山坡与木质站台可见果断鲜活的油彩刷痕与相邻色彩的现场蹭混，无古典棕褐多层罩染；右侧木构候车亭旁站着左手提旧皮箱的旅人，前右木长椅上伏着一只狸花猫，左侧铁轨弯入远山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "42a8d6ba894d509af3b6c060c251c5e5965ea36f7e7fd355de4a38d482527159",
-      "at": "2026-12-27T18:55:12"
+      "at": "2026-12-27T18:55:12",
+      "superseded": true,
+      "supersededBy": "F01-110",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

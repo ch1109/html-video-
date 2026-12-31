@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "剖面悬浮维多利亚玻璃温室与红砖陶窑工坊等距像素画",
+      "alt": "等距像素艺术（W0323）原创示范作品：剖面悬浮维多利亚玻璃温室与红砖陶窑工坊等距像素画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "强迫症级经典 2:1 像素斜率 **等距像素艺术（Crisp Isometric Pixel Art）**：纯净柔和深暖灰背景上独立悬浮切块的一座精巧两层微缩玻璃温室花房兼手工陶艺小院——严格遵循精准无抖动的 **2:1 像素阶梯等距斜线**，细密精致的逐像素砖瓦肌理、迷你陶罐架、郁郁葱葱的小盆栽、玻璃反光条与小木门前温暖石板路；**绝对清晰硬边像素颗粒**，零文字。画幅 1:1 满出血。\nExquisite true 2:1-slope Isometric Pixel Art miniature diorama floating cleanly on a muted calm slate-gray background, square 1:1 full-bleed. A cozy cutaway slice featuring a charming vintage glass greenhouse conservatory beside a tiny artisan pottery courtyard packed with crisp pixel shelves of terracotta pots, lush tiny potted plants, warm skylight panes, wooden worktable, and stepping stones. Strictly crisp 2:1 pixel stair-step edges with zero anti-aliasing blur and zero perspective distortion. Authentic handcrafted indie-game charm, strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5C/F01-227/W0323",
+      "taskId": "F01-227",
+      "file": "example-gemini-a2b94f14.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "a2b94f140df90f73016d7786fa8b148c68f01feddae7c7be83838d8c4c3783a7",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "标准等距透视下温室植物、陶轮、窑炉与裸露树根剖面极其精细可爱，零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T12:03:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横二纵一像素阶梯构成的等距斜俯视角小车站场景。中央红瓦木屋站台与斜向平行铁轨沿等距轴线延伸，戴鸭舌帽穿棕外套的旅人右手提着棕色箱子站在站台中央，雨棚下木长椅上蜷卧着一只橘白猫，后方错落分布着石墙小屋、松树与阶梯状岩壁山体。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c163c6edbb8aca3227e45ab3f21923b5d0f389c08df135263e3a6dbca023c69f",
-      "at": "2026-12-27T18:55:31"
+      "at": "2026-12-27T18:55:31",
+      "superseded": true,
+      "supersededBy": "F01-227",
+      "supersededAt": "2026-12-29T12:03:25"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "博物馆暖白亚麻画布上的失重倾斜几何构成",
+      "alt": "至上主义（W0032）原创示范作品：博物馆暖白亚麻画布上的失重倾斜几何构成。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "马列维奇式至上主义（Suprematism）博物馆原画级布面油画：大面积纯净略带真实手工亚麻纹与微弱百年岁月的暖白底画布上，非对称悬浮着一块微微倾斜的厚重正黑正方形、两道错落的朱红窄长条、一块赭黄梯形与一枚极小的钴蓝圆点；彻底脱离任何具象物象，展现纯粹几何的失重张力与精神静谧。画幅 1:1 满出血无边框。\nMuseum-grade authentic Suprematist oil-on-linen painting (pure non-objective geometric abstraction), square 1:1 full-bleed. Vast pristine warm off-white hand-primed linen canvas with delicate natural woven tooth and faint gallery-grade aging craquelure. Floating weightlessly in asymmetric diagonal harmony are only five pure flat hand-brushed geometric forms: one dominant tilted matte carbon-black square, two slender crossing vermilion bars, one muted ochre-yellow trapezoid, and one tiny deep cobalt circle. Authentic subtle bristle texture along straight painted edges, zero figurative objects, zero shadows, zero perspective. Strictly no text, no watermark, no outer picture frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-065/W0032",
+      "taskId": "F01-065",
+      "file": "example-gemini-479c20c4.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "479c20c4adda8564189918ff2b9120446e336b3f2149397be3410e4a9eae35e3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "博物馆级原画亚麻裂纹肌理，仅以正黑倾斜方块、双朱红窄条、赭黄梯形与钴蓝小圆展现极致失重抽象张力。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "悬浮纯几何构成",
       "alt": "以至上主义纯粹几何抽象构图呈现洁净素白底面上的悬浮几何形：大面积干净略带细微亚麻底纹的浅米白画布中央，非对称悬浮着一块倾斜的正黑大正方形、数道交错的朱红与赭黄倾斜长条、一枚钴蓝小圆以及右侧一个黑色倾斜十字形，元素克制且彼此轻度错位穿插，零具象物体、零人物风景、零摄影碎片与文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "15340e3f7ac0e2425ee5d0de27ffba050fe2e0ac02fb382ad6fcd23cb775530b",
-      "at": "2026-12-27T18:54:58"
+      "at": "2026-12-27T18:54:58",
+      "superseded": true,
+      "supersededBy": "F01-065",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

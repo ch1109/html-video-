@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1:1真微距清晨侧光切开紫红无花果琥珀籽实与水珠",
+      "alt": "F11 微距拍摄（W0696）原创示范作品：1:1真微距清晨侧光切开紫红无花果琥珀籽实与水珠。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "植物摄影级「微距拍摄（True 1:1 Macro Photography）」：柔和清澈的清晨自然侧逆光下，极限贴近实拍一颗新鲜切半的熟透紫红无花果横截面——**每一粒晶莹半透明的宝石琥珀色小花籽实、乳白色细腻丝滑的果皮海绵纤维与挂在湿润边缘折射光点的细微露珠都被放大到惊人清晰的微观地貌**，伴随极浅奶油般柔和散景背景。画幅 1:1 满出血无边框。\nExquisite 1:1 true Macro nature studio photograph, square 1:1 full-bleed. Razor-close intimate cross-section view of a freshly halved ripe deep-purple fig bathed in delicate crisp morning side-light against a softly blurred muted charcoal background. Astonishing organic microscopic texture: hundreds of glistening translucent ruby-and-amber honeyed seeds suspended inside lush rosy flesh, creamy spongy inner rind filaments, and tiny sparkling dew droplets acting as miniature lenses. Ultra-shallow authentic macro depth of field falling off softly across back seeds. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F11-011/W0696",
+      "taskId": "F11-011",
+      "file": "example-gemini-1d094f52.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "1d094f527d55d3f358d119fa01fb095019a6acee7e6350f06c16021d545147c7",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宝石级琥珀无花果籽实与露珠微观折射，奶油极浅景深。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "切开的无花果",
       "alt": "超近距离拍摄切开的无花果，深红果肉中的浅黄细籽和细小水珠在极浅景深里根根分明，侧后光在切面扫出湿润反光，外圈紫皮与背景柔和虚化。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

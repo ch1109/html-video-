@@ -1,0 +1,68 @@
+{
+  "id": "N1367",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T21:31:48",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F07-P0 管线 4 60fps HTML 动效样片入库（W1757 翻转布局动画与元素无缝重排）",
+  "patch": {
+    "name": "翻转布局动画与元素无缝重排",
+    "summary": "采用 First-Last-Invert-Play 策略在状态切换前记录起止几何坐标，只用 GPU 加速 transform 位移与缩放补间，保证 60fps 丝滑重排。",
+    "lib": "M01",
+    "sub": "布局",
+    "also": [],
+    "origin": "本机 Gemini App 原创零外链 HTML 动效样片",
+    "sourceKey": "GEMINI-F07-P0/W1757/N1367",
+    "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for FLIP Layout Animation & Seamless Reflow (翻转布局动画与元素无缝重排) with window.seekTo(sec).",
+    "spec": {
+      "oneLine": "采用 First-Last-Invert-Play 策略在状态切换前记录起止几何坐标，只用 GPU 加速 transform 位移与缩放补间，保证 60fps 丝滑重排。",
+      "plain": "采用 First-Last-Invert-Play 策略在状态切换前记录起止几何坐标，只用 GPU 加速 transform 位移与缩放补间，保证 60fps 丝滑重排。 纯白画册底 8 枚编号瑞士卡片在 4×2 网格、2×4 双栏与筛选 4 张聚焦三种布局间沿流畅曲线无缝飞行重排，零闪烁跳变。",
+      "core": [
+        "明确展示 4×2 GRID / 2×4 COLUMN / FOCUS 4× 三态切换与当前激活态指示线。",
+        "同时驱动位置 translate 与宽高缩放，让卡片大小变化连续不撕裂文字。",
+        "筛选隐藏的卡片原地柔和缩隐，留下的核心卡片平滑扩展占据焦点空间。"
+      ],
+      "mistakes": [
+        "直接改 display/grid-template 属性导致元素瞬移闪烁：用户彻底丢失空间方位记忆。",
+        "逐帧动画改写 top/left/width/height：触发频繁重排导致掉帧卡顿。"
+      ],
+      "aliases": [
+        "FLIP Layout Animation & Seamless Reflow"
+      ],
+      "fit": {
+        "types": "产品动效规范、动态图形样片、交互状态示范、设计评审参考"
+      },
+      "unfit": [
+        "不适合需要重度电影写实光影粒子实拍的镜头。"
+      ],
+      "detail": {
+        "object": "明确展示 4×2 GRID / 2×4 COLUMN / FOCUS 4× 三态切换与当前激活态指示线。",
+        "trigger": "同时驱动位置 translate 与宽高缩放，让卡片大小变化连续不撕裂文字。",
+        "path": "筛选隐藏的卡片原地柔和缩隐，留下的核心卡片平滑扩展占据焦点空间。",
+        "ease": "采用 First-Last-Invert-Play 策略在状态切换前记录起止几何坐标，只用 GPU 加速 transform 位移与缩放补间，保证 60fps 丝滑重排。",
+        "hold": "采用 First-Last-Invert-Play 策略在状态切换前记录起止几何坐标，只用 GPU 加速 transform 位移与缩放补间，保证 60fps 丝滑重排。",
+        "reset": "采用 First-Last-Invert-Play 策略在状态切换前记录起止几何坐标，只用 GPU 加速 transform 位移与缩放补间，保证 60fps 丝滑重排。"
+      },
+      "dims": {
+        "motion": "翻转布局动画与元素无缝重排 · 明确展示 4×2 GRID / 2×4 COLUMN / FOCUS 4× 三态切换与当前激活态指示线。",
+        "rhythm": "翻转布局动画与元素无缝重排 · 同时驱动位置 translate 与宽高缩放，让卡片大小变化连续不撕裂文字。"
+      },
+      "cases": [
+        {
+          "title": "翻转布局动画与元素无缝重排 4s 动态样片",
+          "scene": "纯白画册底 8 枚编号瑞士卡片在 4×2 网格、2×4 双栏与筛选 4 张聚焦三种布局间沿流畅曲线无缝飞行重排，零闪烁跳变。",
+          "motion": "基于确定性 window.seekTo(sec) 0–4.0s 无缝循环演示。"
+        }
+      ],
+      "limits": [
+        "请勿在未留静止阅读窗的文本场景中高速循环闪动。",
+        "直接改 display/grid-template 属性导致元素瞬移闪烁：用户彻底丢失空间方位记忆。"
+      ],
+      "en": {
+        "name": "FLIP Layout Animation & Seamless Reflow"
+      }
+    }
+  }
+}

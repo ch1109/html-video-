@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "废弃锈铁玻璃温室蕨类植物与灰紫黄绿底雾过期胶片",
+      "alt": "过期胶片（W0358）原创示范作品：废弃锈铁玻璃温室蕨类植物与灰紫黄绿底雾过期胶片。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实放置过期 15 年未冷藏彩色胶卷实拍：安静微光中的老旧铁框玻璃温室一角，几盆野生的蕨类与龟背竹穿过锈蚀铁架。整幅画面因银盐乳剂自然老化呈现极低反差、暗部泛起浓郁灰紫与病态橄榄黄绿底雾，色阶粗糙浑浊、颗粒粗重斑驳，带偶发微弱药膜霉点感，呈现真实时间腐朽的温柔记忆。画幅 2:3 满出血，零文字。\nAuthentic photograph shot on 15-year-expired unrefrigerated 35mm color film, 2:3 vertical full-bleed. Quiet forgotten rusted iron-and-glass conservatory overflowing with wild ferns and ivy under pale diffused sky. Heavily aged emulsion producing flat muddy low contrast, pronounced dusty magenta-purple and faded olive-yellow shadow base fog, gritty mottled color shifts, thick coarse analog grain and faint irregular dust specks, haunting authentic decay, strictly NO clean modern digital tones, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-236/W0358",
+      "taskId": "F01-236",
+      "file": "example-gemini-66f67648.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "66f67648b42f37bafc85443d30a5975c187a284e8e29e2c136b7055c90a47557",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "锈铁陶盆霉斑与低反差老化灰调可信（诚实备注底雾偏色相对克制）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "山脚简陋木板与锈铁皮小候车亭，左侧木长椅上卧着一只狸花猫，站台边缘站着一名穿灰褐外套的旅人，背身微侧望向右侧铁轨、右手提着棕色旧皮箱，远山与天空笼罩在不均的粉紫与黄绿偏色中；暗部发灰泛粉无纯黑，颗粒粗松、锐度偏软，天空与左侧林间偶见细碎老化色点，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "68ef77ed32c6ac9a36442fceb4c9c4b7590485be6be169e10624b751f2352728",
-      "at": "2026-12-27T18:55:48"
+      "at": "2026-12-27T18:55:48",
+      "superseded": true,
+      "supersededBy": "F01-236",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

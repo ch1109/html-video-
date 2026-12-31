@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "自然光斜掠靛蓝碎花格纹棉麻多块异色几何缝接夹棉压缝鼓起手工拼布",
+      "alt": "拼布（W0549）原创示范作品：自然光斜掠靛蓝碎花格纹棉麻多块异色几何缝接夹棉压缝鼓起手工拼布。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "日式古布民艺级实物微距「拼布（Patchwork Quilt）」：柔和侧光斜斜照过一床铺展略带柔软褶皱的手工纯棉麻拼布被面——由**数十块靛蓝染、亚麻米白、暗红格纹、芥末小碎花等异色旧棉布**精密裁切成三角与方格拼接缝合，肉眼清楚可见**工整拼接缝线与夹棉手工压缝（Quilting）留下的蓬松微微鼓起小方格与细密针脚凹痕**。画幅 4:3 满出血，零文字。\nAuthentic artisan Japanese-style handmade Patchwork quilt macro photograph, 4:3 horizontal full-bleed. Soft grazing window light across gently rumpled heirloom cotton-and-linen quilt stitched together from diverse geometric squares and triangles of indigo boro-dyed cloth, muted rust gingham, faded floral calico, and raw oatmeal linen. Clearly visible crisp joined seams, plump softly puffed quilted batting contours, and delicate rhythmic rows of white hand-running quilting stitches sinking gently into the cloth, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-361/W0549",
+      "taskId": "F01-361",
+      "file": "example-gemini-971e873f.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "971e873fd41a213a6a99f22b447eb386fce13d6271c7efbca834748eeac978a4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "靛蓝古布红格碎花几何拼布与白色手压线微距，零塑料感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "手工绗缝拼布挂画质感的山脚小车站全幅场景：天空、远山、屋顶、站台边墙与右下山坡由数十块碎花、格子、条纹、波点等不同花色棉麻几何布片（方格、三角与六边形）拼接而成，布片交界处有笔直清晰的缝合折痕与夹棉压线微鼓软垫感；穿拼布大衣戴礼帽的旅人背身右手提旧箱，左侧长椅上坐着一只面向右的三花拼布猫，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "024d321649a0fff8ddecd3d3cf9c6aba97d311219f1b9950a5034aada95050ab",
-      "at": "2026-12-27T18:56:17"
+      "at": "2026-12-27T18:56:17",
+      "superseded": true,
+      "supersededBy": "F01-361",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

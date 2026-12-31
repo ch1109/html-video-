@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "柔光实物微距哑光杂乱短绒纤维戳制胖小刺猬与松果橡果羊毛毡",
+      "alt": "羊毛毡（W0546）原创示范作品：柔光实物微距哑光杂乱短绒纤维戳制胖小刺猬与松果橡果羊毛毡。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极致真实的实物微距摄影「羊毛毡（Wool Felt）」：自然柔和窗光下，浅灰麻布面上稳稳立着一只**纯手工羊毛戳针毡制**的小巧圆胖刺猬与两颗赭褐色羊毛橡果，**表面清晰可见杂乱缠结压实的哑光无纺短绒纤维、圆钝蓬松的边缘与无数细微外翘的浮游细毛**，绝对看不见任何经纬布纹或针织线圈。画幅 1:1 满出血，零文字。\nCrisp tactile macro studio photograph of genuine hand needle-felted Wool Felt craft, 1:1 square full-bleed. Resting gently on natural pale gray linen in soft window light sits a tiny chubby handmade needle-felted woodland hedgehog alongside two soft russet felt acorns. Unmistakable matte non-woven compressed tangled short wool fibers with fuzzy soft haloed edges, visible tiny stray wool wisps and gentle needle-poke dimples — strictly ZERO woven fabric grid or knit loops, strictly NO plastic CGI smoothness, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-357/W0546",
+      "taskId": "F01-357",
+      "file": "example-gemini-380c8684.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "380c8684dab70fd67dd24c19f09f79e6feee7e675bb64094f7c5a21af1ba81be",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "戳针羊毛毡小刺猬与橡果微距，杂纤维毛刺触感极其真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "手工戳制羊毛毡微缩场景摄影，全图建筑、人物、小猫、长椅、铁轨、松树与雪山均由细碎短羊毛纤维杂乱缠结压实而成，呈纯粹哑光无纺布块面，彻底不见经纬织纹、针织 V 形针脚或钩针线圈；所有形体轮廓圆钝蓬松并带细腻毛茸浮纤，红棕屋顶小站前站着穿芥末黄大衣提棕色小箱的羊毛毡旅人，左侧棕色木纹感羊毛毡长椅上伏着一只橘白羊毛毡小猫。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "112e9200277a13aa682f0d1be3fdadef13ae9444268d6328b5b9fa9c208680a4",
-      "at": "2026-12-27T01:51:46"
+      "at": "2026-12-27T01:51:46",
+      "superseded": true,
+      "supersededBy": "F01-357",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

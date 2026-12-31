@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "RGB 色差撕裂与扫描线像素错位的都市立交桥夜景",
+      "alt": "故障艺术（横幅 16:9）独立原创示范作品：RGB 色差撕裂与扫描线像素错位的都市立交桥夜景",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-058/W0057",
+      "taskId": "F01-058",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A04/F01-058/images/01.jpg",
+      "prompt": "实验数字故障艺术都市立交桥夜景：精准水平扫描线切片撕裂、RGB 红青色差分离与像素拉伸带，高级数字衰退美学，非廉价滤镜。",
+      "file": "example-gemini-b4f4fb07.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1344:756",
+      "sha": "b4f4fb0760d835558c307558b3992391663a0db46dd9ea61bead9731393206e6",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "实验数字故障艺术都市立交桥夜景：精准水平扫描线切片撕裂、RGB 红青色差分离与像素拉伸带，高级数字衰退美学，非廉价滤镜。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以故障艺术数字信号损坏手法处理山脚木造小车站画面：原景清晰可辨为阴天雪山脚下的木屋小车站、穿灰大衣右手提旧箱的等车旅人、左侧木长椅上的虎斑猫与斜伸铁轨，但整幅画面被多道横向扫描撕裂错位带打断，山脊、屋檐与人物边缘呈现强烈红青 RGB 通道水平错位重影，站房墙面、天空与右下铁轨碎石处出现明显垂直像素拉丝与压缩噪块失真，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f3b015bf698c95e1cc6822108f61477cfc0f5ba9159afe0e1332c988d1f7b4c4",
-      "at": "2026-12-27T18:55:03"
+      "at": "2026-12-27T18:55:03",
+      "superseded": true,
+      "supersededBy": "example-gemini-b4f4fb07.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

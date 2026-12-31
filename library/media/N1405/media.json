@@ -1,0 +1,62 @@
+{
+  "id": "N1405",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 书房建筑师访谈微倾前态 → 同机位略抬下巴手势回正后态（像素锁死背景光流平滑修复）",
+      "alt": "书架、黄铜台灯、亚麻窗帘、深灰针织衫与桌面折卷图纸 100% 像素级纹丝不动，仅人物头部与右手通过柔和位移插值顺滑衔接，抹平删气口跳剪痕。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Optical Flow Morph Cut (Jump-Cut Smoothing) (光流无缝跳剪修复转场): 书房建筑师访谈微倾前态 → 同机位略抬下巴手势回正后态（像素锁死背景光流平滑修复）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1844/N1405/video",
+      "file": "video-7d30beec.mp4",
+      "poster": "video-7d30beec.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "7d30beece30c6b0f2066688c6ff777e51458c5e6fef9f37395fe02aa083b2454",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 光流无缝跳剪修复转场",
+      "alt": "光流无缝跳剪修复转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Optical Flow Morph Cut (Jump-Cut Smoothing) (光流无缝跳剪修复转场): 书房建筑师访谈微倾前态 → 同机位略抬下巴手势回正后态（像素锁死背景光流平滑修复）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1844/N1405/a",
+      "file": "a-f42216b9.mp4",
+      "poster": "a-f42216b9.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "f42216b96f65bebbcb8595785f9da3bf6b7916734214eb4258006119dcfcdfb1",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 光流无缝跳剪修复转场",
+      "alt": "光流无缝跳剪修复转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Optical Flow Morph Cut (Jump-Cut Smoothing) (光流无缝跳剪修复转场): 书房建筑师访谈微倾前态 → 同机位略抬下巴手势回正后态（像素锁死背景光流平滑修复）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1844/N1405/b",
+      "file": "b-9cd5f62f.mp4",
+      "poster": "b-9cd5f62f.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "9cd5f62f2f32583f75542c3dd7a83eb4c521c338cbbc3eaafd4755a9631c9c04",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

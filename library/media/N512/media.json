@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "同心光谱色环与交错折射弧面色彩韵律画",
+      "alt": "奥费主义（W0040）原创示范作品：同心光谱色环与交错折射弧面色彩韵律画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "德劳内式奥费主义（Orphism / Simultanism）布面油画：画面由多组大小不一、彼此交叠透光切割的同心圆形光谱色环与大弧形彩带构成，高纯度群青、翡翠绿、品红、明黄、朱橙与淡天蓝在弧线交汇处发生明暗与冷暖跳跃闪烁，如同阳光穿过棱镜奏出的交响乐视觉韵律，手工干爽布面油彩肌理。画幅 1:1 满出血无边框。\nAuthentic early 20th-century Orphism (Orphic Cubism / Simultanism) oil-on-canvas painting, square 1:1 full-bleed. Radiant harmonious composition built solely from overlapping concentric spectral rings, bisected circular discs, and sweeping luminous arcs. Pure vibrant pigments — ultramarine, cadmium yellow, emerald, magenta-crimson, warm tangerine, and luminous sky blue — vibrate joyfully against one another where geometric curves intersect, evoking musical polyphony and refracted sunlight. Hand-painted matte oil pigment texture showing subtle linen weave. Strictly no flat vector clipart look, no text, no watermark, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-072/W0040",
+      "taskId": "F01-072",
+      "file": "example-gemini-855d3ea6.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "855d3ea6d646044d9f6a23aaaecd6251965a1737c00d8f933473aad9506328c8",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "德劳内式交叠同心光谱圆环与干爽布面油彩笔触，纯色振动极具音乐律动感，非矢量死板色块。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以奥费主义高饱和彩虹同心圆盘与交错半透明色环绘制山谷小车站：整幅画布铺满红、黄、蓝、橙、绿、紫等高饱和光谱纯色构成的同心圆盘、棱镜扇弧与半透明穿透彩环，形成欢快的旋转色光韵律；在绚丽色环交叠之中清晰融入几何彩面化的右侧小站房、前景斜伸铁轨、左下彩色棱面大衣背影旅人（右手提旧箱）、左侧木长椅上的橘白猫以及左上角棱彩群山，全图明快跃动，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4c4351dde82ce5b734ef939bcfcd23b2b5ca5b34fe1a9b7154541e48830ac1d4",
-      "at": "2026-12-27T18:55:00"
+      "at": "2026-12-27T18:55:00",
+      "superseded": true,
+      "supersededBy": "F01-072",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

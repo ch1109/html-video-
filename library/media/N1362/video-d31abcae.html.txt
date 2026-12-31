@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-07 — Baseline Mask Pop &amp; Character Wave</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #F7F6F2;
+    color: #141413;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #F7F6F2;
+    overflow: hidden;
+  }
+
+  /* Subtle Swiss editorial margin hairlines */
+  .grid-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(20, 20, 19, 0.055);
+    pointer-events: none;
+  }
+  .grid-v.left { left: 96px; }
+  .grid-v.right { right: 96px; }
+
+  /* Header */
+  .header {
+    position: absolute;
+    top: 48px;
+    left: 96px;
+    right: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #6B6962;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .accent-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #D9381E;
+    display: inline-block;
+  }
+  .timecode {
+    font-variant-numeric: tabular-nums;
+    color: #141413;
+    font-weight: 600;
+  }
+
+  /* Upper Row: BASELINE MASK POP */
+  .upper-zone {
+    position: absolute;
+    top: 208px;
+    left: 96px;
+    right: 96px;
+  }
+  .upper-label {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #8A877E;
+    margin-bottom: 18px;
+  }
+  .headline-row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    padding-bottom: 10px;
+  }
+  .word-slot {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    height: 112px;
+    line-height: 104px;
+    vertical-align: bottom;
+  }
+  .word-inner {
+    display: inline-block;
+    font-size: 96px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #141413;
+    will-change: transform;
+  }
+  .word-inner.accent {
+    color: #D9381E;
+  }
+  .baseline-rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(20, 20, 19, 0.16);
+  }
+  .baseline-active {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background: #D9381E;
+  }
+
+  /* Lower Row: 韵律 · 秩序 · 2026 */
+  .lower-zone {
+    position: absolute;
+    top: 416px;
+    left: 96px;
+    right: 96px;
+  }
+  .lower-label {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #8A877E;
+    margin-bottom: 16px;
+  }
+  .wave-stage {
+    position: relative;
+    height: 110px;
+    display: flex;
+    align-items: center;
+  }
+  .guide-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22px;
+    height: 1px;
+    border-top: 1px dashed rgba(20, 20, 19, 0.11);
+  }
+  .guide-base {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    height: 1px;
+    background: rgba(20, 20, 19, 0.18);
+  }
+  .wave-cursor {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #D9381E;
+    transform: translateX(-50%);
+    opacity: 0;
+  }
+  .wave-mask {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 92px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 10px;
+  }
+  .wave-chars {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    font-size: 56px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #141413;
+  }
+  .wave-char {
+    display: inline-block;
+    line-height: 1.1;
+    will-change: transform, opacity;
+  }
+  .wave-char.sep {
+    color: #D9381E;
+    font-weight: 700;
+    padding: 0 4px;
+  }
+  .wave-char.num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Footer */
+  .footer {
+    position: absolute;
+    bottom: 44px;
+    left: 96px;
+    right: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    color: #6B6962;
+    letter-spacing: 0.04em;
+  }
+  .phase-tag {
+    color: #141413;
+    font-weight: 600;
+  }
+  .progress-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: rgba(20, 20, 19, 0.12);
+  }
+  .progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: #D9381E;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid-v left"></div>
+  <div class="grid-v right"></div>
+
+  <div class="header">
+    <div class="header-left">
+      <span class="accent-dot"></span>
+      <span>01 / KINETIC TYPOGRAPHY</span>
+    </div>
+    <div>F07-P0-07 &nbsp;·&nbsp; <span class="timecode" id="timecode">0.00s / 4.00s</span></div>
+  </div>
+
+  <div class="upper-zone">
+    <div class="upper-label">WORD-BY-WORD BASELINE MASK REVEAL</div>
+    <div class="headline-row">
+      <div class="word-slot"><span class="word-inner" id="w0">BASELINE</span></div>
+      <div class="word-slot"><span class="word-inner" id="w1">MASK</span></div>
+      <div class="word-slot"><span class="word-inner accent" id="w2">POP</span></div>
+      <div class="baseline-rule"></div>
+      <div class="baseline-active" id="baselineActive"></div>
+    </div>
+  </div>
+
+  <div class="lower-zone">
+    <div class="lower-label">STAGGERED CHARACTER WAVE · BASELINE ALIGNMENT</div>
+    <div class="wave-stage">
+      <div class="guide-cap"></div>
+      <div class="guide-base"></div>
+      <div class="wave-cursor" id="waveCursor"></div>
+      <div class="wave-mask">
+        <div class="wave-chars" id="waveChars"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-meta">
+      <span>SWISS EDITORIAL KINETICS</span>
+      <span class="phase-tag" id="phaseTag">ENTER · BASELINE POP</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+
+  // Build lower character spans cleanly
+  const LOWER_TOKENS = [
+    { ch: '韵', cls: '' },
+    { ch: '律', cls: '' },
+    { ch: '·',  cls: 'sep' },
+    { ch: '秩', cls: '' },
+    { ch: '序', cls: '' },
+    { ch: '·',  cls: 'sep' },
+    { ch: '2',  cls: 'num' },
+    { ch: '0',  cls: 'num' },
+    { ch: '2',  cls: 'num' },
+    { ch: '6',  cls: 'num' }
+  ];
+
+  const waveCharsEl = document.getElementById('waveChars');
+  const charEls = LOWER_TOKENS.map((item) => {
+    const span = document.createElement('span');
+    span.className = 'wave-char' + (item.cls ? ' ' + item.cls : '');
+    span.textContent = item.ch;
+    waveCharsEl.appendChild(span);
+    return span;
+  });
+
+  const wordEls = [
+    document.getElementById('w0'),
+    document.getElementById('w1'),
+    document.getElementById('w2')
+  ];
+  const baselineActiveEl = document.getElementById('baselineActive');
+  const waveCursorEl = document.getElementById('waveCursor');
+  const timecodeEl = document.getElementById('timecode');
+  const phaseTagEl = document.getElementById('phaseTag');
+  const progressFillEl = document.getElementById('progressFill');
+
+  function clamp01(x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  }
+  function easeOutQuint(t) {
+    const u = 1 - clamp01(t);
+    return 1 - u * u * u * u * u;
+  }
+  function easeInCubic(t) {
+    const u = clamp01(t);
+    return u * u * u;
+  }
+  function easeOutCubic(t) {
+    const u = 1 - clamp01(t);
+    return 1 - u * u * u;
+  }
+  function easeInOutSine(t) {
+    const u = clamp01(t);
+    return -(Math.cos(Math.PI * u) - 1) / 2;
+  }
+
+  // Pure deterministic renderer: sec in [0, 4.0]
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    // Update header & progress
+    timecodeEl.textContent = t.toFixed(2) + 's / 4.00s';
+    progressFillEl.style.width = ((t / DURATION) * 100).toFixed(3) + '%';
+
+    // Phase label
+    if (t < 1.25) {
+      phaseTagEl.textContent = 'ENTER · BASELINE MASK POP';
+    } else if (t < 2.60) {
+      phaseTagEl.textContent = 'RIPPLE · CHARACTER WAVE';
+    } else if (t < 3.40) {
+      phaseTagEl.textContent = 'HOLD · READING EQUILIBRIUM';
+    } else {
+      phaseTagEl.textContent = 'EXIT · MASK RETRACT';
+    }
+
+    // 1) Upper row: BASELINE MASK POP (strictly clipped inside 112px mask slot)
+    // Enter: staggered [0.12..0.72], [0.34..0.94], [0.56..1.16]
+    // Hold:  1.16..3.40
+    // Exit:  staggered [3.40..3.82], [3.48..3.90], [3.56..3.98]
+    const wordEnterStarts = [0.12, 0.34, 0.56];
+    const wordEnterDur = 0.60;
+    const wordExitStarts = [3.40, 3.48, 3.56];
+    const wordExitDur = 0.42;
+
+    for (let i = 0; i < 3; i++) {
+      let yPx = 122; // hidden cleanly below mask bottom
+      if (t < 3.40) {
+        const p = easeOutQuint((t - wordEnterStarts[i]) / wordEnterDur);
+        yPx = 122 * (1 - p);
+      } else {
+        const p = easeInCubic((t - wordExitStarts[i]) / wordExitDur);
+        yPx = 122 * p;
+      }
+      wordEls[i].style.transform = `translate3d(0, ${yPx.toFixed(2)}px, 0)`;
+    }
+
+    // Accent baseline underline sweep
+    let linePct = 0;
+    if (t < 3.40) {
+      linePct = easeOutCubic((t - 0.10) / 1.05) * 100;
+    } else {
+      linePct = (1 - easeInCubic((t - 3.40) / 0.52)) * 100;
+    }
+    baselineActiveEl.style.width = linePct.toFixed(2) + '%';
+
+    // 2) Lower row: 韵律 · 秩序 · 2026
+    // Staggered rise from baseline mask: 0.55..1.45s
+    // Travelling sine wave ripple: 1.05..2.58s (damped smoothly to 0 by 2.60s)
+    // Perfect reading hold: 2.60..3.40s
+    // Clean downward retract into baseline: 3.42..3.98s
+    const n = charEls.length;
+    for (let i = 0; i < n; i++) {
+      const enterStart = 0.55 + i * 0.055;
+      const enterDur = 0.46;
+      const exitStart = 3.42 + i * 0.022;
+      const exitDur = 0.34;
+
+      let y = 96;
+      let opacity = 0;
+
+      if (t < 3.40) {
+        const enterP = easeOutQuint((t - enterStart) / enterDur);
+        y = 96 * (1 - enterP);
+        opacity = clamp01((t - enterStart) / 0.16);
+
+        // Travelling wave ripple between 1.05s and 2.60s
+        if (t > 1.05 && t < 2.60) {
+          const waveNorm = (t - 1.05) / 1.55; // 0..1
+          const envelope = Math.sin(Math.PI * waveNorm); // smooth 0 -> 1 -> 0
+          const centerIdx = waveNorm * (n + 3) - 1.5;
+          const dist = i - centerIdx;
+          const localBell = Math.exp(-(dist * dist) / 3.4);
+          const waveLift = -22 * envelope * localBell;
+          y += waveLift;
+        }
+      } else {
+        const exitP = easeInCubic((t - exitStart) / exitDur);
+        y = 96 * exitP;
+        opacity = 1 - clamp01((t - (exitStart + 0.14)) / 0.20);
+      }
+
+      charEls[i].style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      charEls[i].style.opacity = opacity.toFixed(3);
+    }
+
+    // Subtle vermilion wave phase dot gliding along lower baseline during ripple
+    if (t > 1.05 && t < 2.60) {
+      const waveNorm = (t - 1.05) / 1.55;
+      const cursorOpacity = Math.sin(Math.PI * waveNorm);
+      const xPx = easeInOutSine(waveNorm) * 760;
+      waveCursorEl.style.left = xPx.toFixed(1) + 'px';
+      waveCursorEl.style.opacity = cursorOpacity.toFixed(3);
+    } else {
+      waveCursorEl.style.opacity = '0';
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsedSec = ((ts - startTs) / 1000) % DURATION;
+      render(elapsedSec);
+      requestAnimationFrame(loop);
+    }
+    render(0);
+    requestAnimationFrame(loop);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

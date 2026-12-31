@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗纹水彩纸干笔飞白海岸礁石与苍劲枯树皮肌理",
+      "alt": "干画法（W0091）原创示范作品：粗纹水彩纸干笔飞白海岸礁石与苍劲枯树皮肌理。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "典型水彩「干画法（Dry Brush Watercolor）」写生：极为粗糙凸凹的粗纹（Rough Grain）纯棉水彩纸上，**用仅蘸微量浓彩、几乎半干的画笔横向快扫海岸峭壁礁石与前景苍老枯松树皮**，颜料只挂在凸起的纸纹顶峰，留下大量锋利粗犷的斑驳白色纸粒飞白与干燥层叠硬水边，绝无软绵晕染。画幅 3:4 满出血无边框。\nAuthentic Dry Brush watercolor painting on heavily pebbled rough-grain cotton watercolor paper, vertical 3:4 full-bleed. Rugged sunlit coastal cliff rocks, weathered gnarled pine bark, and sparkling blue ocean crest rendered by dragging a nearly dry loaded flat brush briskly across the textured surface. Dramatic crisp broken-edge strokes revealing hundreds of tiny sparkling white paper-valley speckles (genuine dry-brush skip texture), sharp layered hard pigment edges, zero wet blurred blooming. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-104/W0091",
+      "taskId": "F01-104",
+      "file": "example-gemini-0883d698.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "0883d698ecc6ff83200e0291144444acbd0aa90965febb08334905fd49a4a349",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗纹纸干笔快扫飞白斑驳白点，清晰硬朗水痕与干画法区隔鲜明。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "粗纹水彩纸干画法作品。全图以少水干笔扫擦成形，天空暖黄淡红云霞、远山、松林、木构候车亭与站台木板上布满清晰的白色纸纹飞白与枯笔拉丝肌理，边缘干脆利落无湿晕水花；左侧弯曲铁轨旁，穿大衣戴帽的旅人左手提棕色旧皮箱站立，右侧木长椅上蜷卧着一只条纹猫，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bb44176639088075685e4ebc454e0024e4c70ba19db7c715fb90804713338c82",
-      "at": "2026-12-27T18:55:10"
+      "at": "2026-12-27T18:55:10",
+      "superseded": true,
+      "supersededBy": "F01-104",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "四层地下地铁古老书店与屋顶温室手绘剖面插画",
+      "alt": "建筑剖面插画（W0190）原创示范作品：四层地下地铁古老书店与屋顶温室手绘剖面插画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具趣味与科普美学价值的「建筑剖面插画（Architectural Cross-Section Illustration）」：温润细腻的纯黑细钢笔手绘线稿配清透水彩设色，**洁净水平切开呈现一座城市街区四层垂直共生的完整生态横剖面**——最底层地下亮灯复古地铁隧道与列车、一楼排满暖黄木架的古老独立书店与咖啡角、二楼明亮整洁的木工与画师公寓、最顶层阳光通透的玻璃屋顶温室花园，秩序井然细节迷人，严禁任何文字标注。画幅 3:2 满出血无边框。\nDelightful ultra-detailed hand-inked watercolor Architectural Cross-Section cutaway illustration, horizontal 3:2 full-bleed. A clean crisp vertical slice through a charming four-level urban building ecosystem stacked harmoniously together: subterranean illuminated vintage subway platform tunnel with a sleek train at bottom, warm timber-shelved cozy bookshop and espresso counter on street level, sunlit painter's studio and tidy living quarters on the middle floor, and a lush glass rooftop greenhouse conservatory blooming on top. Crisp expressive fine-ink architectural lines accented with warm balanced watercolor washes. Strictly ZERO text labels, no callout arrows, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-147/W0190",
+      "taskId": "F01-147",
+      "file": "example-gemini-05d8b05a.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "05d8b05afea0bf338988a2c206ff0181a74e662426b7d26e104856f14757e1bc",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "四层城市垂直生态精细线稿水彩剖面，趣味耐看零标注。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "沿纵向笔直剖开山脚小车站的正面外墙、屋顶与地基，剖切墙体与楼板断面涂以醒目实心深灰；室内清晰展现木屋架桁架、候车长椅与蜷睡橘猫、铸铁炉灶、售票窗口、办公桌及阁楼储物间，右侧室外站台保留完整斜屋顶外观、提箱等车旅人与室外长椅，背景为针叶林与远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5665e3c5e2749eae2f246b29715fec82ca704e3abb52cdb907033913d4011508",
-      "at": "2026-12-27T01:51:36"
+      "at": "2026-12-27T01:51:36",
+      "superseded": true,
+      "supersededBy": "F01-147",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

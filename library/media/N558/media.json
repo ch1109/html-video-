@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "浓郁厚涂奶油感油画棒明黄向日葵与深钴蓝陶罐",
+      "alt": "油画棒（W0112）原创示范作品：浓郁厚涂奶油感油画棒明黄向日葵与深钴蓝陶罐。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "色彩鲜活澎湃的「油画棒（Oil Pastel）」重彩静物：粗纹淡米画纸上，几朵炽热明黄与焦橙色向日葵挺立于深钴蓝粗陶罐中；**极其清晰地展现出油画棒如软奶油蜡膏般的厚重刮涂、粗钝粗糙的堆叠边缘、鲜明跳脱的色彩纯度与油润微光肌理**，绝非精细写实或薄涂水彩。画幅 1:1 满出血无边框。\nJoyful expressive heavy Oil Pastel still-life painting on textured cream art paper, square 1:1 full-bleed. Bold sunlit golden-yellow and burnt-orange sunflowers rising generously from a thick cobalt-blue ceramic jug against a lively pale turquoise wall. Authentic creamy waxy oil-pastel materiality: chunky blunt pastel ridges, thick smudged buttery impasto build-up, rough broken colorful strokes, raw enthusiastic chromatic richness, and subtle satin wax sheen. Strictly no oil-pastel sticks visible, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-122/W0112",
+      "taskId": "F01-122",
+      "file": "example-gemini-c597b715.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "c597b7156a2fe27715c890557811ea1f0a0d4a73b9e5bfa10c648fabad7e0538",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗钝奶油蜡膏堆积、边缘微糙且色彩极具生命力。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "厚重纹理纸油画棒画作。全图以浓稠奶油般的厚涂油画棒堆叠，晚霞天空与木质站台可见明显的油蜡厚脊与轻微缎面油润光泽，毫无干粉尘感；左侧挂着发亮马灯的木亭下长椅卧着一只狸花猫，穿棕色大衣的旅人右手提旧皮箱望向右侧弯曲铁轨与霞光远山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e74f9f79b744aca32d672e66873b5d037603b1100fce387a704841f220ed1931",
-      "at": "2026-12-27T18:55:15"
+      "at": "2026-12-27T18:55:15",
+      "superseded": true,
+      "supersededBy": "F01-122",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

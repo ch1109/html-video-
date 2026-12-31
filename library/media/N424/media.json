@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "分析立体主义褐灰多面切解小提琴与咖啡杯静物",
+      "alt": "立体主义（竖幅 3:4）独立原创示范作品：分析立体主义褐灰多面切解小提琴与咖啡杯静物",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-052/W0029",
+      "taskId": "F01-052",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A03/F01-052/images/01.jpg",
+      "prompt": "分析立体主义褐灰多面切解静物：小提琴、棱面玻璃杯与烟斗拆解重构为多视角交错几何透明切面，严格褐灰赭石克制色板。",
+      "file": "example-gemini-b004fc19.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "864:1152",
+      "sha": "b004fc194cf56f021df1eda5784074b7b27008285055fc75cb007369aadf3126",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "分析立体主义褐灰多面切解静物：小提琴、棱面玻璃杯与烟斗拆解重构为多视角交错几何透明切面，严格褐灰赭石克制色板。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以分析立体主义手法将山脚小车站、远山、人物与猫整体拆解为密集交错的三角形、梯形与棱角几何切面，全图采用灰褐、土黄、橄榄墨绿与冷灰克制低彩配色；前景中左身穿风衣戴礼帽的男子面部同时呈现正面与微侧多视角切面，双手提着棕色旧皮箱，右下木长椅上坐着一只同样由棱角几何面构成的虎斑猫，前后空间与半透明切面交错重叠。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c9d5aba00fff64f24aa4e03777476608eb933e8fe3485fa481fe47ede98522e0",
-      "at": "2026-12-27T15:01:58"
+      "at": "2026-12-27T15:01:58",
+      "superseded": true,
+      "supersededBy": "example-gemini-b004fc19.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

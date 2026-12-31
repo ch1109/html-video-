@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "拜占庭金底镶嵌圣殿孔雀与石榴拱门",
+      "alt": "拜占庭艺术（竖幅 3:4）独立原创示范作品：拜占庭金底镶嵌圣殿孔雀与石榴拱门",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-032/W0004",
+      "taskId": "F01-032",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-032/images/01.jpg",
+      "prompt": "拜占庭金底马赛克拱门孔雀石榴：数千枚微小起伏纯金玻璃砖反射柔光，蓝孔雀与回纹蓝金拱带神圣庄严，无文字无边框。",
+      "file": "example-gemini-42e21418.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "864:1152",
+      "sha": "42e214181c9916a053bf2e9ca9a9db5b4575970716ce0af3e5fe6df0cc82845f",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "拜占庭金底马赛克拱门孔雀石榴：数千枚微小起伏纯金玻璃砖反射柔光，蓝孔雀与回纹蓝金拱带神圣庄严，无文字无边框。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以拜占庭金箔与彩色玻璃马赛克镶嵌风格绘制山脚小车站：整个上半部天空满铺闪亮金色马赛克方块，不画自然蓝天；画面正中正面直立一位修长旅人，杏形大眼、直鼻、头顶红金圆盘光环，身着紫红、群青与金色几何衣褶长袍，左手提旧棕色皮箱，双脚尖向下呈悬空感且无地面投影；左侧为四柱拱券马赛克候车亭，长椅上坐着一只虎斑猫，右侧为蓝绿赭黄折面山峰，全图满出血无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "344175d2000eb181f8b47f13d108af5f3e434e915564f0ae2d96869b5ee4d964",
-      "at": "2026-12-27T18:54:53"
+      "at": "2026-12-27T18:54:53",
+      "superseded": true,
+      "supersededBy": "example-gemini-42e21418.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

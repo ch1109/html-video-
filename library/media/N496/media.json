@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "风暴乌云撕裂海崖与孤灯塔的壮阔油画",
+      "alt": "浪漫主义（宽幅 21:9）独立原创示范作品：风暴乌云撕裂海崖与孤灯塔的壮阔油画",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-041/W0013",
+      "taskId": "F01-041",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A01/F01-041/images/01.jpg",
+      "prompt": "浪漫主义崇高宽幅海景油画（21:9）：黑色玄武岩绝壁与汹涌巨浪，远处孤立小灯塔被撕裂乌云的银金天光打亮，史诗张力拉满。",
+      "file": "example-gemini-299c37da.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "1493:640",
+      "sha": "299c37dae5bfb70ec3d8dcb617e13121ad3340ed771c34d45e58e864ac73ffc0",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "浪漫主义崇高宽幅海景油画（21:9）：黑色玄武岩绝壁与汹涌巨浪，远处孤立小灯塔被撕裂乌云的银金天光打亮，史诗张力拉满。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以浪漫主义奔放油画笔触与强烈光影反差描绘群山峡谷间的简陋木顶小车站：天空满布翻滚厚重的灰黑暴风乌云，右上方一道金色天光破云斜射照亮雾霭缭绕的深谷与险峻峭壁；左下潮湿石板站台上，穿飘动长风衣、系围巾的旅人背对观者立于铁轨旁，右手提旧棕色皮箱远望苍茫山谷，身形在壮阔群山前显得渺小；左侧木长椅上坐着一只虎斑猫，油画笔触松动有力且雾气柔化山脊边缘，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "92da378f630de1f024df9481e1340f78cffe7cfacbd2720a278fc5810fa63e32",
-      "at": "2026-12-27T18:54:55"
+      "at": "2026-12-27T18:54:55",
+      "superseded": true,
+      "supersededBy": "example-gemini-299c37da.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

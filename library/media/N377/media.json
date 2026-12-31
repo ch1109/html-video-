@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "1930s 卡桑德尔级装饰艺术几何石版海报蔚蓝海岸悬崖灯塔白帆无字版",
+      "alt": "法式浪漫复古旅行海报（UNLINKED）原创示范作品：1930s 卡桑德尔级装饰艺术几何石版海报蔚蓝海岸悬崖灯塔白帆无字版。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！阿道夫·穆隆·卡桑德尔（Cassandre）神韵「法式浪漫复古旅行海报」纯视觉石版画（**严禁任何假法文地名字母！**）：做旧哑光厚海报纸印面，鲜明优雅的**装饰艺术（Art Deco）几何斜线透视与石版喷雾渐变质感**，蔚蓝地中海海面上对称整齐的白帆点点，一束锐利温暖金色光锥从海岸悬崖红白相间几何灯塔笔直横扫海天，浓郁钴蓝、赤陶橙、奶白与晴空粉浪漫典雅。画幅 2:3 满出血，零文字。\nIconic 1930s French Art Deco vintage travel lithograph poster artwork in the geometric spirit of Cassandre, 2:3 vertical full-bleed (strictly ZERO French words, ZERO destination text, ZERO station!). Matte slightly aged stone-print paper with fine stippled airbrush gradients and crisp geometric forms: a dramatic sunlit Côte d'Azur headland topped by a sleek stylized red-and-cream lighthouse sweeping a crisp golden geometric beam across deep cobalt Mediterranean waves dotted with graceful white triangular sails and dusty terracotta cypress hills. Strictly ZERO typography.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-379/UNLINKED",
+      "taskId": "F01-379",
+      "file": "example-gemini-35004dfc.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "35004dfc2db54b1bcbc99ee93b69fe0893f336b40653caba05b9b63daa24bd85",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "满出血零文字 Art Deco 复古灯塔光束海崖海报，几何节奏克制。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用严格对称的装饰艺术折角阶梯拱框构图，中央铁轨笔直伸向远方群山与升起的金色放射太阳芒线；左侧站台上戴礼帽、穿驼色风衣的旅人背对镜头、右手提棕色旧皮箱，旁侧弧形木长椅上端坐一只面向右侧的浅色猫，左侧站台设 1 盏复古路灯，右侧站台设两盏高低错落的路灯与阶梯栏杆。全图以暖米白、钴蓝、赭红与古金限色平涂，带细腻石版印刷微粒肌理；顶部与底部正中为纯空白几何饰框，全图无任何文字与水印。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4347d28bccf060c48d8177a65ef9f3dac8a490f8104dc22fee1c62c3d2c4ce91",
-      "at": "2026-12-27T14:13:50"
+      "at": "2026-12-27T14:13:50",
+      "superseded": true,
+      "supersededBy": "F01-379",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

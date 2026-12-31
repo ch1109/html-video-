@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-09 — Multi-Path Seamless Contour Interpolation</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #F7F6F2;
+    color: #141413;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #F7F6F2;
+    overflow: hidden;
+  }
+  .header {
+    position: absolute;
+    top: 44px;
+    left: 88px;
+    right: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #6B6962;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #1D4ED8;
+    display: inline-block;
+  }
+  .timecode {
+    color: #141413;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  svg#morphSvg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    display: block;
+  }
+  .footer {
+    position: absolute;
+    bottom: 42px;
+    left: 88px;
+    right: 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    color: #6B6962;
+    letter-spacing: 0.05em;
+  }
+  .footer-state {
+    color: #141413;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: rgba(20, 20, 19, 0.12);
+  }
+  .progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: #1D4ED8;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="header">
+    <div class="header-left">
+      <span class="dot"></span>
+      <span>03 / PATH INTERPOLATION &amp; MORPH</span>
+    </div>
+    <div>F07-P0-09 · 64-PT CONTOUR &nbsp;·&nbsp; <span class="timecode" id="timecode">0.00s / 4.00s</span></div>
+  </div>
+
+  <svg id="morphSvg" viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <!-- Swiss geometric construction guides centered at (640, 358) -->
+    <g stroke="rgba(20,20,19,0.09)" stroke-width="1" fill="none">
+      <circle cx="640" cy="358" r="168" />
+      <circle cx="640" cy="358" r="112" stroke-dasharray="4 6" />
+      <line x1="410" y1="358" x2="870" y2="358" />
+      <line x1="640" y1="156" x2="640" y2="560" />
+      <line x1="518" y1="236" x2="762" y2="480" stroke-dasharray="3 6" />
+      <line x1="762" y1="236" x2="518" y2="480" stroke-dasharray="3 6" />
+    </g>
+
+    <!-- Subtle cardinal state indicators (>=18px) -->
+    <g font-size="20" font-weight="600" letter-spacing="3">
+      <!-- Top: PLAY -->
+      <circle id="dot0" cx="600" cy="126" r="4.5" fill="#1D4ED8" />
+      <text id="lbl0" x="614" y="133" fill="#141413">PLAY</text>
+
+      <!-- Right: PAUSE -->
+      <circle id="dot1" cx="904" cy="351" r="4.5" fill="#C2BFB6" />
+      <text id="lbl1" x="918" y="358" fill="#9E9B92">PAUSE</text>
+
+      <!-- Bottom: CHECK -->
+      <circle id="dot2" cx="592" cy="590" r="4.5" fill="#C2BFB6" />
+      <text id="lbl2" x="606" y="597" fill="#9E9B92">CHECK</text>
+
+      <!-- Left: STAR -->
+      <circle id="dot3" cx="290" cy="351" r="4.5" fill="#C2BFB6" />
+      <text id="lbl3" x="304" y="358" fill="#9E9B92">STAR</text>
+    </g>
+
+    <!-- Subtle radial morph ring showing current interpolation progress -->
+    <circle id="orbitRing" cx="640" cy="358" r="168" fill="none" stroke="#1D4ED8" stroke-width="2"
+            stroke-dasharray="1055.58" stroke-dashoffset="1055.58"
+            transform="rotate(-90 640 358)" opacity="0.45" />
+
+    <!-- Subtle internal pause bars guide (only faintly appears at PAUSE state) -->
+    <g id="pauseBars" opacity="0" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round">
+      <line x1="618" y1="322" x2="618" y2="394" />
+      <line x1="662" y1="322" x2="662" y2="394" />
+    </g>
+
+    <!-- Main 180px geometric vector contour (64-vertex equal-count closed polygon) -->
+    <path id="morphPath" d="" fill="rgba(20, 20, 19, 0.035)" stroke="#141413" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Highlighted anchor nodes riding on the 64-vertex contour -->
+    <g id="anchorNodes"></g>
+  </svg>
+
+  <div class="footer">
+    <div class="footer-meta">
+      <span>64-VERTEX ARC-LENGTH RESAMPLED INTERPOLATION</span>
+      <span class="footer-state" id="footerState">STATE 01 / 04 · PLAY</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+  const N = 64; // Exact equal vertex count for zero-artifact morphing
+  const CX = 640;
+  const CY = 358;
+  const R = 92; // ~184px diameter master icon
+
+  // Resample any closed polyline into exactly N evenly-spaced vertices by arc length
+  function resampleClosed(pts, count) {
+    const segLens = [];
+    let total = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      segLens.push(d);
+      total += d;
+    }
+    const out = [];
+    const step = total / count;
+    let segIdx = 0;
+    let segStartDist = 0;
+
+    for (let k = 0; k < count; k++) {
+      const target = k * step;
+      while (segIdx < pts.length - 1 && segStartDist + segLens[segIdx] < target) {
+        segStartDist += segLens[segIdx];
+        segIdx++;
+      }
+      const len = segLens[segIdx] || 1e-6;
+      const localT = Math.max(0, Math.min(1, (target - segStartDist) / len));
+      const a = pts[segIdx];
+      const b = pts[(segIdx + 1) % pts.length];
+      out.push([
+        a[0] + (b[0] - a[0]) * localT,
+        a[1] + (b[1] - a[1]) * localT
+      ]);
+    }
+    return out;
+  }
+
+  // Build 4 classic geometric shapes — all clockwise, starting near top (-90 deg) for zero twist
+  // 0: PLAY (optically centered right-pointing equilateral triangle)
+  function buildPlay() {
+    const ox = 10; // optical centering offset
+    const pts = [
+      [CX - R * 0.68 + ox, CY - R * 0.92], // top-left
+      [CX + R * 0.96 + ox, CY],            // right apex
+      [CX - R * 0.68 + ox, CY + R * 0.92]  // bottom-left
+    ];
+    return resampleClosed(pts, N);
+  }
+
+  // 1: PAUSE (crisp bold architectural square frame)
+  function buildPauseFrame() {
+    const s = R * 0.86;
+    const pts = [
+      [CX, CY - s],
+      [CX + s, CY - s],
+      [CX + s, CY + s],
+      [CX - s, CY + s],
+      [CX - s, CY - s]
+    ];
+    return resampleClosed(pts, N);
+  }
+
+  // 2: CHECK (crisp geometric diamond / rhombus)
+  function buildCheckDiamond() {
+    const d = R * 1.04;
+    const pts = [
+      [CX, CY - d],
+      [CX + d, CY],
+      [CX, CY + d],
+      [CX - d, CY]
+    ];
+    return resampleClosed(pts, N);
+  }
+
+  // 3: STAR (crisp 4-pointed geometric star)
+  function buildStar() {
+    const outer = R * 1.12;
+    const inner = R * 0.38;
+    const pts = [];
+    for (let i = 0; i < 8; i++) {
+      const ang = -Math.PI / 2 + (i * Math.PI) / 4;
+      const rad = i % 2 === 0 ? outer : inner;
+      pts.push([CX + Math.cos(ang) * rad, CY + Math.sin(ang) * rad]);
+    }
+    return resampleClosed(pts, N);
+  }
+
+  const SHAPES = [
+    { name: 'PLAY',  pts: buildPlay() },
+    { name: 'PAUSE', pts: buildPauseFrame() },
+    { name: 'CHECK', pts: buildCheckDiamond() },
+    { name: 'STAR',  pts: buildStar() }
+  ];
+
+  // Create 8 minimalist anchor node circles riding on indices 0, 8, 16, 24, 32, 40, 48, 56
+  const NODE_INDICES = [0, 8, 16, 24, 32, 40, 48, 56];
+  const anchorGroup = document.getElementById('anchorNodes');
+  const nodeEls = NODE_INDICES.map(() => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '4.2');
+    c.setAttribute('fill', '#F7F6F2');
+    c.setAttribute('stroke', '#1D4ED8');
+    c.setAttribute('stroke-width', '2.4');
+    anchorGroup.appendChild(c);
+    return c;
+  });
+
+  const morphPathEl = document.getElementById('morphPath');
+  const pauseBarsEl = document.getElementById('pauseBars');
+  const orbitRingEl = document.getElementById('orbitRing');
+  const timecodeEl = document.getElementById('timecode');
+  const footerStateEl = document.getElementById('footerState');
+  const progressFillEl = document.getElementById('progressFill');
+  const dotEls = [0, 1, 2, 3].map((i) => document.getElementById('dot' + i));
+  const lblEls = [0, 1, 2, 3].map((i) => document.getElementById('lbl' + i));
+
+  function clamp01(x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  }
+  function easeInOutQuart(t) {
+    const u = clamp01(t);
+    return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
+  }
+
+  const RING_CIRC = 2 * Math.PI * 168;
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    timecodeEl.textContent = t.toFixed(2) + 's / 4.00s';
+    progressFillEl.style.width = ((t / DURATION) * 100).toFixed(3) + '%';
+    orbitRingEl.setAttribute('stroke-dashoffset', (RING_CIRC * (1 - t / DURATION)).toFixed(2));
+
+    // Each state spans 1.0s: 0.42s hold + 0.58s smooth morph to next state
+    const segIdx = Math.floor(t) % 4;
+    const nextIdx = (segIdx + 1) % 4;
+    const local = t - Math.floor(t); // 0..1
+
+    const HOLD = 0.42;
+    const morphT = local <= HOLD ? 0 : easeInOutQuart((local - HOLD) / (1 - HOLD));
+
+    const fromPts = SHAPES[segIdx].pts;
+    const toPts = SHAPES[nextIdx].pts;
+
+    let d = '';
+    for (let i = 0; i < N; i++) {
+      const x = fromPts[i][0] + (toPts[i][0] - fromPts[i][0]) * morphT;
+      const y = fromPts[i][1] + (toPts[i][1] - fromPts[i][1]) * morphT;
+      d += (i === 0 ? 'M ' : ' L ') + x.toFixed(2) + ' ' + y.toFixed(2);
+    }
+    d += ' Z';
+    morphPathEl.setAttribute('d', d);
+
+    // Position the 8 riding anchor nodes
+    for (let k = 0; k < NODE_INDICES.length; k++) {
+      const idx = NODE_INDICES[k];
+      const x = fromPts[idx][0] + (toPts[idx][0] - fromPts[idx][0]) * morphT;
+      const y = fromPts[idx][1] + (toPts[idx][1] - fromPts[idx][1]) * morphT;
+      nodeEls[k].setAttribute('cx', x.toFixed(2));
+      nodeEls[k].setAttribute('cy', y.toFixed(2));
+    }
+
+    // Subtle internal pause bars guide during PAUSE state (segIdx === 1)
+    let pauseOp = 0;
+    if (segIdx === 0 && morphT > 0.65) {
+      pauseOp = (morphT - 0.65) / 0.35;
+    } else if (segIdx === 1) {
+      pauseOp = morphT < 0.35 ? 1 - morphT / 0.35 : 0;
+    }
+    pauseBarsEl.setAttribute('opacity', (pauseOp * 0.45).toFixed(3));
+
+    // Highlight active cardinal state label
+    const activeIdx = morphT < 0.5 ? segIdx : nextIdx;
+    for (let i = 0; i < 4; i++) {
+      const isAct = i === activeIdx;
+      dotEls[i].setAttribute('fill', isAct ? '#1D4ED8' : '#C2BFB6');
+      lblEls[i].setAttribute('fill', isAct ? '#141413' : '#9E9B92');
+    }
+
+    const stateNum = '0' + (activeIdx + 1);
+    if (morphT > 0.02 && morphT < 0.98) {
+      footerStateEl.textContent = `MORPHING · ${SHAPES[segIdx].name} → ${SHAPES[nextIdx].name}`;
+    } else {
+      footerStateEl.textContent = `STATE ${stateNum} / 04 · ${SHAPES[activeIdx].name}`;
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsedSec = ((ts - startTs) / 1000) % DURATION;
+      render(elapsedSec);
+      requestAnimationFrame(loop);
+    }
+    render(0);
+    requestAnimationFrame(loop);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

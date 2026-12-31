@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深墨绿黑板彩色粉笔画天体星轨与月相图",
+      "alt": "粉笔画（W0114）原创示范作品：深墨绿黑板彩色粉笔画天体星轨与月相图。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具氛围感的教室「粉笔画（Chalkboard Pastel Drawing）」实拍：满幅深墨绿略带旧擦拭白雾痕迹的哑光石板黑板上，用纯白、淡黄、浅天蓝与柔和珊瑚粉干粉笔绘制出精美的天体轨道、新月满月月相演变圆环与闪烁星辰星座点线；**保留真实的干粉尘质感、粉笔轻微断续粒感与黑板擦抹柔晕，严格零任何可读文字或字母**。画幅 16:9 满出血无边框。\nAtmospheric authentic Chalk drawing directly on a matte dark forest-green slate chalkboard, horizontal 16:9 full-bleed. Poetic astronomical diagram illustrating concentric elliptical planetary orbits, luminous waxing-and-waning moon phase spheres, delicate glowing starburst constellations, and soft comet tails drawn cleanly in crisp white, pale butter-yellow, soft sky-blue, and dusty-coral chalk. Authentic faint dusty erased blackboard smudges, dry powdery chalk strokes breaking gently across slate texture, zero text, ZERO letters, ZERO numbers, no wooden blackboard frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-124/W0114",
+      "taskId": "F01-124",
+      "file": "example-gemini-7375b947.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "7375b947391b61d05928fd5b18eb23e4bbf151f58ecfd8ac79c47441cd5cd33b",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "旧擦拭粉尘雾痕与干粉笔星轨月相，严格零文字数字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "带淡淡粉笔擦痕与底部粉笔槽的墨绿黑板上，以颗粒感明显的白色粉笔线条为主勾出远山、铁轨、木棚车站、长椅上的猫与提箱等车的人，蓝粉笔与黄粉笔点缀山体阴影与路灯光晕，仅用一圈红色粉笔重点圈出站台上的提箱人物。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5c3b4887d3a5a01f94043ca5134969fef1becc44605847123164ee77522e1128",
-      "at": "2026-12-24T22:54:34"
+      "at": "2026-12-24T22:54:34",
+      "superseded": true,
+      "supersededBy": "F01-124",
+      "supersededAt": "2026-12-29T10:24:05"
     },
     {
       "role": "example",

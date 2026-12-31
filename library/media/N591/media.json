@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "70年代旧金山地下Comix密排颤抖钢笔线复古黑胶唱片杂货堆",
+      "alt": "美式地下漫画（W0227）原创示范作品：70年代旧金山地下Comix密排颤抖钢笔线复古黑胶唱片杂货堆。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1970年代旧金山地下漫画（Underground Comix，Robert Crumb 粗粝手作精神）纸本艺术：极其神经质、高密度且略带颤抖张力的纯黑钢笔细密排线、略显荒诞扭曲的幽默夸张比例与复古偏旧的芥末黄/铁锈红/灰绿套色；描绘一间拥挤堆满黑胶唱片、老式唱机、怪诞盆栽与复古台灯的奇趣阁楼唱片角落，**原始粗粝独立油印质感，严格零文字零伪字母**。画幅 3:4 满出血。\nAuthentic 1970s San Francisco Underground Comix indie-press ink drawing (R. Crumb dense cross-hatching sensibility) with STRICTLY ZERO TEXT, vertical 3:4 full-bleed. Playfully warped fisheye interior corner of an overwhelmingly cluttered vintage attic record nook overflowing with crooked vinyl crates, a chunky brass gramophone, sagging books, potted oddball cacti, and coiled cables. Obsessive dense shaky hand-drawn black nib-pen hatching accented with gritty faded mustard-ochre, muted olive, and rust-red screen-print color fills on aged toothy pulp stock. Strictly NO words, NO album titles, NO speech bubbles, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-167/W0227",
+      "taskId": "F01-167",
+      "file": "example-gemini-f7d3611a.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "f7d3611aba6da35d7ca41b6f11f632bf372b48fd2fd6903121f5b4280df82add",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "神经质高密度手绘钢笔颤抖排线与做旧芥末红套色，纯正独立出版感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版黑白高反差美式地下漫画单幅：满幅充斥密集粗粝的钢笔交叉排线与油印颗粒感；左侧锈蚀铁皮顶破旧木站前，站着一名大头大脚、戴瘪礼帽、满头汗珠、眼球凸出大嘴焦躁张开的夸张丑化男子，右手提着一只捆带旧皮箱；中央破木长椅上蹲着一只瞪圆双眼的蓬毛猫，旁立一只破铁桶与散落易拉罐；前景铁轨斜贯右下，后方为险峻山峰与电线杆，全幅零文字零气泡。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1739078357f898dc943b2b4292b095662a82c6a1728b4b766e2ab6e6252c4881",
-      "at": "2026-12-27T18:55:25"
+      "at": "2026-12-27T18:55:25",
+      "superseded": true,
+      "supersededBy": "F01-167",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

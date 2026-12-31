@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微距平拍复古彩色棉线逐针锁紧颗粒饱满立体祖母方格镂空花洞钩织毯",
+      "alt": "钩织（W0548）原创示范作品：微距平拍复古彩色棉线逐针锁紧颗粒饱满立体祖母方格镂空花洞钩织毯。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "清晰区隔于平软 V 形针织的实物微距「钩织（Crochet）」：自然明亮顶侧光微距俯拍一块手工纯棉复古**祖母方格（Granny Square）拼色钩织毯**——赤陶橙、芥末黄、深钴蓝与米白厚棉线由单根钩针**逐针锁紧拉出颗粒饱满、挺括立体的独立短/长针结与清晰通透的规整镂空洞眼花纹**，手感微硬立体质感鲜明。画幅 1:1 满出血，零文字。\nCrisp overhead macro photograph of authentic handmade cotton Crochet granny-square blanket (clearly distinct from smooth V-loop knitting), 1:1 square full-bleed. Thick twisted matte cotton yarns in terracotta orange, mustard yellow, cobalt blue, and cream locked stitch-by-stitch into plump raised textured knot clusters arranged in geometric concentric square floral medallions separated by crisp airy open eyelet holes. Tactile matte cotton fiber twist and distinct slightly firm sculpted stitch relief, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-360/W0548",
+      "taskId": "F01-360",
+      "file": "example-gemini-ffb88cac.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "ffb88cac8229244ab9691f542398e9066e6181c32a55df5da3031bf299538817",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "赤陶芥末钴蓝复古祖母方格立体短长针结与洞眼微距精准。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "手工粗毛线钩织立体微缩山脚小车站场景实拍图：车站斜屋顶由多块彩色径向放射祖母格拼接而成，雨棚檐口垂有清晰镂空扇弧蕾丝花边；厚挺结实的独立钩织锁针颗粒遍布墙面、站台、铁轨、冷杉树与多层雪山，钩织小人戴报童帽面向前站立、右手提钩织棕箱，旁侧钩织木长椅上趴着一只橘白钩织小猫，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a6fea0f493d1e0fac821dcf95134709b1b9c4285f99718a9dbc49dd574e47166",
-      "at": "2026-12-27T18:56:16"
+      "at": "2026-12-27T18:56:16",
+      "superseded": true,
+      "supersededBy": "F01-360",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

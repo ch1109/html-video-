@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "浅米灰亮底女子侧影内半透明叠合晨雾冷杉森林 35mm 双重曝光",
+      "alt": "多重曝光（W0380）原创示范作品：浅米灰亮底女子侧影内半透明叠合晨雾冷杉森林 35mm 双重曝光。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 35mm 胶片机身内光学多重曝光艺术摄影（In-camera Double Exposure）：纯净浅米灰阴天亮底上，一位侧身低头女子柔和深黑剪影内部完美半透明叠合了另一张高耸苍郁的晨雾冷杉森林风景，枝梢隐约向发际外轻盈散开，高光重叠区通透干净、自然保留有机胶片颗粒与暗部层次。画幅 2:3 满出血，零文字。\nAuthentic in-camera 35mm analog double-exposure fine-art photograph, 2:3 vertical full-bleed. Against a clean pale overcast cream sky, the dark calm side profile silhouette of a woman transparently reveals a misty evergreen pine forest canopy nested organically inside the shadows of her coat and hair, delicate pine needles feathering subtly along her contour. True additive film-emulsion blending with gentle grain, poetic restraint and elegance, strictly NO garish Photoshop neon overlay, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-252/W0380",
+      "taskId": "F01-252",
+      "file": "example-gemini-cec8fc10.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "cec8fc101561da100520ef59f1152e36df0349f3021d1e28af0806e1947cad88",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "松针与大衣发际边缘轻盈羽化溶合，留白克制如诗。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "双层影像半透明叠合的多重曝光山脚小车站，站台中央侧身面向左侧的旅人深色剪影（左手提旧皮箱）内部无缝透出绵延松林与弯曲铁轨，第二层铁轨与山间雾光穿透皮箱与木质站台形成虚实重影；右侧木棚长椅上卧着一只狸花猫，左侧实景铁轨伸向薄雾远山，天空与亮部叠合处泛白通透，边缘柔和穿透无硬边剪切，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f798784ac5f6f597145b1e46c1e3abd034185b7ef65628e92c34162bfb0d5c33",
-      "at": "2026-12-27T18:55:52"
+      "at": "2026-12-27T18:55:52",
+      "superseded": true,
+      "supersededBy": "F01-252",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

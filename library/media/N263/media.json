@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "干涸盐湖上的悬浮瓷浴缸与巨型水银柱",
+      "alt": "超现实主义（横幅 16:9）独立原创示范作品：干涸盐湖上的悬浮瓷浴缸与巨型水银柱",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-005/W0035",
+      "taskId": "F01-005",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A03/F01-005/images/01.jpg",
+      "prompt": "马格利特式冷静超现实主义：干涸龟裂盐湖上悬浮白色猫脚浴缸配精确椭圆影与倾斜巨型水银气压柱，午间晴冷直射光平滑罩染，无陈词滥调。",
+      "file": "example-gemini-2254e575.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1344:756",
+      "sha": "2254e5758a784b0701571872863a86e57432a80830cc19ad74f1d70a4527cdcf",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "马格利特式冷静超现实主义：干涸龟裂盐湖上悬浮白色猫脚浴缸配精确椭圆影与倾斜巨型水银气压柱，午间晴冷直射光平滑罩染，无陈词滥调。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "海滩上的茶壶",
       "alt": "清晨空旷的湿润海滩上矗立着一把约六层楼高的白瓷茶壶，壶嘴朝左、表面布满细腻冰裂纹，壶身下半部隐约绕着一层淡海雾。右侧低角度晨光照亮壶身右侧，在湿沙上拉出朝左的巨大长影，壶脚下有两个很小的人牵着一只小狗走过，人和狗的细长影子同样朝左延伸，天空与海面安静淡雅。",
       "tool": "image_gen:generate_image",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "42e04defa4d823312b7d4bee0aea0518cd05422d2735766b53b24bdee49b191e",
-      "at": "2026-12-25T15:27:05"
+      "at": "2026-12-25T15:27:05",
+      "superseded": true,
+      "supersededBy": "example-gemini-2254e575.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "710f7f20a619f26093c53bc2b8e5737c18d57911c5015b511ee3be6b4a45e48a",
-      "at": "2026-12-25T15:27:05"
+      "at": "2026-12-25T15:27:05",
+      "superseded": true,
+      "supersededBy": "example-gemini-2254e575.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

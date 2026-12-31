@@ -1,0 +1,39 @@
+{
+  "id": "N1524",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "角色与主题主导动机",
+      "alt": "同一 5 音符原创主题动机依次以原声钢琴独奏、大提琴拉弓独奏与全编制弦乐铜管齐奏三段变奏",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Leitmotif Theme Variation (角色与主题主导动机): 同一 5 音符原创主题动机依次以原声钢琴独奏、大提琴拉弓独奏与全编制弦乐铜管齐奏三段变奏 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2149/N1524/audio",
+      "file": "audio-30796bb4.wav",
+      "type": "audio",
+      "seconds": 7.5,
+      "lufs": -13.3,
+      "qualityScore": 96,
+      "sha": "30796bb427e8a9366eb6d155a08d3d2133d977aadbdf6dd03d1eac9dea442bd3",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "角色与主题主导动机 · 声学频谱波形图",
+      "alt": "同一 5 音符原创主题动机依次以原声钢琴独奏、大提琴拉弓独奏与全编制弦乐铜管齐奏三段变奏（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Leitmotif Theme Variation (角色与主题主导动机): 同一 5 音符原创主题动机依次以原声钢琴独奏、大提琴拉弓独奏与全编制弦乐铜管齐奏三段变奏 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2149/N1524/spectrogram",
+      "file": "example-45b1af83.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "45b1af833f03f48372d7ed9f88ce7a2b9821d20610b4cad0b60f45111485e88c",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

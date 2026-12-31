@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "透光看片灯箱上的 35mm 电影胶片剪条、黄铜放大镜与复古剪辑查看器",
+      "alt": "视觉视频论文（N386）高清原创封面：胡桃木暗房桌面看片灯箱上的胶片证据链与放大镜。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "电影理论家暗房剪辑桌俯斜角实拍，透光看片灯箱上整齐排列 35mm 胶片剪条、黄铜放大镜、空白米白索引卡、红蓝木铅笔与双卷盘查看器，16:9 满出血零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W8/P0-N386",
+      "taskId": "P0-N386",
+      "file": "example-gemini-2a46603c.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1.78",
+      "sha": "2a46603ce158c1d7fb496bd6ac8b6d01b26b4b12d10bc3581f11975d89a69d18",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "灯箱胶片证据链质感极真，彻底替换 160x90 低清封面，零伪文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T16:48:02"
+    },
+    {
+      "role": "example",
       "subject": "视觉视频论文",
       "alt": "开篇用重复字样强化主题，中段用「and then」「THEREFORE」大字卡直观拆解故事结构，穿插电影与访谈原片作证据。",
       "tool": "B站公开作品代表关键帧",
@@ -15,7 +40,10 @@
       "width": 160,
       "height": 90,
       "sha": "ce727ba1e2456c1834481d3379b702f4695c2c3b3f9b1011f0872ddd719917fd",
-      "at": "2026-12-27T14:20:35"
+      "at": "2026-12-27T14:20:35",
+      "superseded": true,
+      "supersededBy": "P0-N386",
+      "supersededAt": "2026-12-29T16:48:02"
     }
   ]
 }

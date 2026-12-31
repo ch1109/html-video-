@@ -1,0 +1,39 @@
+{
+  "id": "N1329",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 八枚竖排圆角数据色卡：红绿色盲模拟混叠态 vs 标准 Okabe-Ito 八色对照",
+      "alt": "严格锁死八枚圆角矩形色块与标题标尺坐标：前态模拟红绿色盲下多色混成近似土黄绿泥色，后态切换为标准 Okabe-Ito 八色并逐字标出准确 HEX 色值。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Colorblind-Safe Okabe-Ito Palette (色觉障碍友好与冈部伊藤色盘), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1638/N1329/before",
+      "file": "before-d4262668.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 98,
+      "sha": "d4262668217528cd2de6b8b642d4d5f697c282e23d06f2b411a2be95ca80ece1",
+      "at": "2026-12-30T20:44:45"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 八枚竖排圆角数据色卡：红绿色盲模拟混叠态 vs 标准 Okabe-Ito 八色对照",
+      "alt": "严格锁死八枚圆角矩形色块与标题标尺坐标：前态模拟红绿色盲下多色混成近似土黄绿泥色，后态切换为标准 Okabe-Ito 八色并逐字标出准确 HEX 色值。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after pair for Colorblind-Safe Okabe-Ito Palette (色觉障碍友好与冈部伊藤色盘), identical framing and geometry with controlled color/material transform.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P0/W1638/N1329/after",
+      "file": "after-98d41839.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 98,
+      "sha": "98d4183939bee4e894441ab9e96377f1e48f039557460a070ae1a04b093d914c",
+      "at": "2026-12-30T20:44:45"
+    }
+  ]
+}

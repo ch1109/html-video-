@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "寂静意大利红砖拱廊广场与无面石膏像斜影",
+      "alt": "形而上画派（W0036）原创示范作品：寂静意大利红砖拱廊广场与无面石膏像斜影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "德·基里科式意大利形而上画派（Metaphysical Painting）布面油画：空无一人的赭黄与铁锈红砖砌古典圆拱长廊围合着极其广阔寂静的斜透视广场，远处孤立一座简约圆柱高塔；极低角度的夕阳在浅米石板地面上投射出夸张拉长、边缘如刀切般锐利的黑褐长影；前景角落石墩上安静并置着一尊光滑无五官的白色石膏蛋形头像与一把木制直角三角尺。墨绿与琥珀黄昏渐变天空，绝无火车、铁轨、车站或行李箱。画幅 3:2 满出血无边框。\nAuthentic early 20th-century Italian Metaphysical oil painting (Giorgio de Chirico aesthetic, strictly original scene), horizontal 3:2 full-bleed. A vast hauntingly deserted sunlit piazza framed by austere ochre and terracotta classical brick arcades receding in exaggerated tilted perspective toward a solitary cylindrical tower in the distance. Extremely low golden-amber late afternoon sun casts stark razor-sharp elongated deep-umber shadows across the pale paving stones. Resting quietly on a stone plinth in the lower foreground are a blank featureless white plaster classical bust head and a polished wooden draftsman's triangle. Rich teal-green fading into warm apricot horizon sky. Strictly NO train, NO railway tracks, NO station, NO luggage, NO cat, NO text, NO watermark, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-068/W0036",
+      "taskId": "F01-068",
+      "file": "example-gemini-c4d25107.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "c4d25107410a1b948f22b9ec489679fedf024dba5f649d9c3aa039ff9f95743c",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "典型德·基里科式红砖拱廊孤塔、刀切黑褐长影、无面石膏头像与木制三角尺，墨绿琥珀天空绝无火车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以形而上画派空寂古典广场与夕阳锐利长影绘制山脚拱廊小车站：左侧一排深邃的意大利古典石砌圆拱柱廊延向远处铁道与群山，右侧空旷石板广场远处孤立着一座红砖高塔与古典建筑；极低斜射夕阳在广场石砖上投下长而锐利的黑褐拱影；中左立着一具无五官木制关节假人模型，左手提旧棕色皮箱，左侧石长凳上端坐一只静止如石雕的灰猫，全画压低为赭黄、暗绿、石板灰与暖橙黄昏天色，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8d0c7b1682d470625378de3d83e280a8dbed07ef8d5c4c8dcfd579292bd68d2b",
-      "at": "2026-12-27T18:54:59"
+      "at": "2026-12-27T18:54:59",
+      "superseded": true,
+      "supersededBy": "F01-068",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

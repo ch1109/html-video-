@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "冷月烛火尖拱石构大教堂彩窗石像鬼锻铁栅门深绯红天鹅绒哥特幻想",
+      "alt": "哥特幻想（W0508）原创示范作品：冷月烛火尖拱石构大教堂彩窗石像鬼锻铁栅门深绯红天鹅绒哥特幻想。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "华美颓丽古典浪漫「哥特幻想（Gothic Fantasy）」（独立竖幅大教堂外观，与 `S098` 彻底区分）：冷冽清透的满月蓝光照耀一座耸入云霄的繁复尖拱飞扶壁石构古堡大教堂与俯瞰屋檐的冷峻石像鬼剪影，下方繁复卷草锻铁高大栅门两侧摇曳着昏黄防风烛火，幽暗午夜蓝、黑曜石黑与教堂玫瑰窗深处透出的一抹**深绯红宝石微光**交织出庄严神秘的浪漫颓影。画幅 2:3 满出血，零文字。\nLavish romantic Gothic Fantasy fine-art illustration (exterior cathedral), 2:3 vertical full-bleed. A soaring ornate medieval cathedral of delicate pointed stone arches, flying buttresses, and perched weathered gargoyles rising into cold indigo moonlight mist; ornate scrolling wrought-iron gates stand ajar in the foreground lit by subtle flickering iron sconces, while the high rose window glows dimly deep crimson velvet red. Moody palette of midnight blue, obsidian charcoal, aged silver stone, and rich ruby accents, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-353/W0508",
+      "taskId": "F01-353",
+      "file": "example-gemini-e3cad4bf.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "e3cad4bfb39a76a00daf5942f1bd63822e95783f7427aacec5bd10ccaf446622",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "冷月飞扶壁大教堂外观与深红玫瑰窗，哥特幻想氛围极纯。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以暗黑华美的哥特幻想风格描绘冷月迷雾中的山脚古堡小车站：一轮冷白满月穿透翻涌午夜蓝乌云，照亮左侧峭壁上的哥特尖塔古堡、盘旋乌鸦与轨道旁雾中墓碑；右侧石砌哥特站房饰有尖拱高窗、玫瑰花窗、石像鬼、爬墙枯藤与锻铁栅栏，地灯烛火与冷月形成强烈明暗反差；身穿午夜蓝配深绯红天鹅绒蕾丝长裙、肤色苍白的女子右手提旧皮箱立于湿润石台，右侧雕花长椅坐着一只黑猫。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e5dd90692230da8ba6a559c6a9b2c4e371456b8ee4bbf1f8c38cb1f0584944c5",
-      "at": "2026-12-27T15:02:10"
+      "at": "2026-12-27T15:02:10",
+      "superseded": true,
+      "supersededBy": "F01-353",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

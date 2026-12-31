@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "黎明薄雾钢桁架铁桥暖钨丝路灯红橙光晕 Vision3 电影负片",
+      "alt": "电影负片（W0360）原创示范作品：黎明薄雾钢桁架铁桥暖钨丝路灯红橙光晕 Vision3 电影负片。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 35mm 电影负片实拍（Kodak Vision3 500T 去碳背层质感）：黎明前冷青灰大雾笼罩河畔钢桁架老桥，桥头两盏孤独的暖钨丝路灯与一辆静止老旧厢型车尾灯在湿润空气中泛出极具标志性的醒目红橙光晕（Halation）。宽容度极高的平缓低反差影调，冷青绿暗部配克制暖光，细密自然动态胶片颗粒，绝非廉价青橙过度调色。画幅 21:9 宽银幕满出血，零文字。\nAuthentic 35mm tungsten motion-picture negative film still reminiscent of Vision3 500T without remjet, 21:9 ultrawide cinematic full-bleed. Misty pre-dawn steel truss bridge over a quiet river; two lone warm tungsten lamps and a distant parked van taillight exhibit signature crisp fiery red-orange halation rings piercing the cool slate-cyan fog. Wide forgiving dynamic range, softly rolled shadows with muted teal-gray depth, fine organic cinema grain, strictly NO cliché blockbuster orange-and-teal grade, NO text, NO letterbox bars.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-238/W0360",
+      "taskId": "F01-238",
+      "file": "example-gemini-373284a0.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "21:9",
+      "sha": "373284a018d81e490ee264ca3d06901094f40f67113e381953e744de580ad1ba",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宽容度平缓、冷青灰雾中路灯与车尾灯红橙 Halation 光晕极其纯正。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暮色蓝调下的山脚木棚小车站，左侧木长椅上卧着一只狸花猫，站台黄色盲道旁站着一名穿灰棕大衣的旅人，右手提着棕色旧皮箱面向右侧铁轨与青蓝远山；顶棚下五盏暖黄吊灯与远处红色信号灯边缘均绕有醒目的红橙色去碳背层光晕，高光滚降平缓，暗部偏冷青蓝且层次丰富，颗粒细腻均匀，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5e45ed4f1283ff4a42f12d600e8dea87cd61e07474100953635051b506de6652",
-      "at": "2026-12-27T18:55:49"
+      "at": "2026-12-27T18:55:49",
+      "superseded": true,
+      "supersededBy": "F01-238",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

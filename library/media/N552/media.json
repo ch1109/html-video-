@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "加州阳光硬边泳池波纹与极简跳板清爽丙烯画",
+      "alt": "丙烯绘画（W0104）原创示范作品：加州阳光硬边泳池波纹与极简跳板清爽丙烯画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "明快清爽现代「丙烯绘画（Modern Matte Acrylic Painting）」：大卫·霍克尼式加州正午阳光下的现代主义几何泳池角落——笔直干净的浅粉混凝土池边、鲜亮明黄金属跳板、湛蓝澄澈的池水与锐利扁平的乳白抽象波浪曲线；**呈现丙烯特有干爽利落、略带塑料丝滑平涂感、极高明度纯净度与美纹胶带遮蔽般的锐利硬边**。画幅 3:2 满出血无边框。\nCrisp joyful modern matte Acrylic painting on taut cotton canvas (California modernism sensibility), horizontal 3:2 full-bleed. Bright midday poolside corner featuring a crisp coral-pink concrete deck, clean yellow geometric diving board, vibrant flat turquoise swimming pool water sliced with sharp playful ribbon-like white wave ripples, and a flat bright sky blue backdrop. Unmistakable acrylic paint character: clean dry fast-setting satin-matte flatness, crisp taped-edge geometric boundaries, vivid saturated non-muddy pigment clarity, zero oily transparency. Strictly no text, no people clutter, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-114/W0104",
+      "taskId": "F01-114",
+      "file": "example-gemini-1458f03c.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "1458f03c405bf91b147b4f21eeaa93cb85ff2f82da60e82f2b30ab14ebcfe04c",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "干爽哑光平涂、高纯度色彩与锐利美纹胶带硬边，典型现代丙烯。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "现代不透明丙烯绘画。明快饱和的色块干爽平实、边缘利落清晰，表面呈现代微哑光至缎面胶膜质感而无古旧油画发黄龟裂；左侧木构候车亭前的长椅上伏着一只橘白猫，戴帽穿土黄外套的旅人左手提棕色旧皮箱站立，右侧铁轨沿松林伸向青绿山脉，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "2b649e9d723e24d381570368320de58b0ec35a899a3c02e59ebe56425188a80a",
-      "at": "2026-12-27T18:55:13"
+      "at": "2026-12-27T18:55:13",
+      "superseded": true,
+      "supersededBy": "F01-114",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

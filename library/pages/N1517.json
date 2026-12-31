@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N1517",
+  "enName": "Metaballs Isosurface",
+  "definition": "以空间各点到所有球心距离的反比平方和构成标量场，提取固定等势面边界即可实现液体般柔软无缝的融合与分裂。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "多枚球体场按距离反比平方叠加，当总势值跨过阈值时边缘自然拉丝粘连并平滑分离",
+  "howToMake": [
+    "采用距离平方和反比函数避免逐像素昂贵开方计算。",
+    "用 smoothstep 极窄过渡带抗锯齿勾勒锐利光洁液态轮廓。",
+    "搭配微弱高光边光与暗暖底色展现液态水银或熔蜡体积感。"
+  ],
+  "commonPitfalls": [
+    "未加平滑过渡直接硬阈值截断，边缘满是锯齿马赛克。",
+    "所有球体振幅过大一直黏成一坨大胖圆，看不清融合分裂瞬间。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.4s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「熔球等势面融合成形」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Metaballs Isosurface (熔球等势面融合成形): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N1517/video-bfab474f.mp4",
+      "title": "熔球等势面融合成形 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "物理",
+      "storyNote": "多枚球体场按距离反比平方叠加，当总势值跨过阈值时边缘自然拉丝粘连并平滑分离",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.4s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "threshold",
+        "label": "等势面阈值",
+        "effect": "控制粘连拉丝颈部的粗细敏感度",
+        "example": "1.0"
+      },
+      {
+        "key": "ballCount",
+        "label": "液滴数量",
+        "effect": "调节融合碰撞的节点复杂度",
+        "example": "7"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.4s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「熔球等势面融合成形」，固定参数槽位：threshold, ballCount。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.4s)",
+        "media": "file:N1517/example-c3eda161.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N1517/variant-5a1f56d4.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "等势面阈值（1.0）",
+      "液滴数量（7）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:52:50"
+}

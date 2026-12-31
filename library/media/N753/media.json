@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗亚麻厚重白石膏肌理锈铁片麻绳粗麻布片并置厚度反差强综合材料艺术",
+      "alt": "综合材料艺术（W0567）原创示范作品：粗亚麻厚重白石膏肌理锈铁片麻绳粗麻布片并置厚度反差强综合材料艺术。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "安东尼·塔皮埃斯（Antoni Tàpies）当代美术馆级「综合材料艺术（Mixed Media）」原作摄影：大幅竖式硬质木板上，大胆并置截然不同的多种实体真实物质——**厚重堆塑开裂的灰白丙烯与沙粒石膏膏体、一块边缘发黑真实锈蚀的波纹薄铁片、一段粗犷缠绕的天然原色黄麻绳索、以及蘸染深靛蓝与赭石的撕边粗麻布残片**，强弱肌理厚度反差极其震撼高级。画幅 3:4 满出血，零文字。\nContemporary gallery fine-art photograph of an authentic tactile Mixed Media assemblage artwork on wood panel, 3:4 vertical full-bleed. Bold physical juxtaposition of dramatically contrasting real-world materials: thick cracked impasto white gesso blended with coarse beach sand, a weathered rusted corrugated tin scrap, frayed knotted raw jute twine, and a torn indigo-and-ochre stained burlap cloth fragment fused seamlessly into sculptural layers. Strong raking gallery light highlights dramatic physical relief shadows, strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-374/W0567",
+      "taskId": "F01-374",
+      "file": "example-gemini-11858d08.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "11858d087aa02c449c994d683dfb1940d287c5ed2c10744fae5fd8d07554f926",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "塔皮埃斯式裂纹灰泥、锈波纹铁皮、黄麻绳与粗麻布综合材料典范。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "实体立体综合材料艺术拼构作品，正面实拍满出血横构图。多种迥异材质直接并置：背景山体用厚堆油画颜料以刮刀堆砌出强烈肌理，天空与地面拼贴粗织黄麻布块与手撕毛边纸；小车站由风化旧木片与生锈波纹马口铁金属屋顶拼成，地面铁轨用立体铜丝搭接，局部点缀凸起的旧黄铜齿轮与金属纽扣。画面中一名穿深色外套的旅人面朝右站立，右手提棕色旧行李箱、左手提小包；右侧木质长椅上坐着一只面朝左的猫。不同材料的高低厚度、反光与投影反差鲜明，无文字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "f1fe56dae7f43c230c67d3f43f7a591771b3f2d8f07b025b375c0a1040a0c222",
-      "at": "2026-12-27T18:56:23"
+      "at": "2026-12-27T18:56:23",
+      "superseded": true,
+      "supersededBy": "F01-374",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

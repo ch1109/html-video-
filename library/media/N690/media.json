@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "顺三维曲面走向平行交叉钢笔排线双铃闹钟与齿轮素描渲染",
+      "alt": "素描渲染（W0409）原创示范作品：顺三维曲面走向平行交叉钢笔排线双铃闹钟与齿轮素描渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "冷静严谨的「素描渲染（Hatching NPR 3D Render）」：米白素描纸底上孤立呈现一台精密古典双铃黄铜机械闹钟与几枚齿轮。三维光照完全由**顺着圆柱表壳、半球铃铛曲面走向排列的平行与交叉钢笔墨水排线**替代灰阶阴影，受光亮面干净留白透纸，背光暗部线条迅速加密交叉，线条干净理性兼具工程美学。画幅 2:3 满出血，零文字刻度乱码。\nCrisp monochrome Hatching NPR 3D render (cross-hatching shader), 2:3 vertical full-bleed. A classic twin-bell mechanical alarm clock (with minimalist tick marks, strictly ZERO readable numerals) accompanied by two loose brass gears on clean warm ivory sketch paper. Shading is computed exclusively via clean parallel and cross-hatched black ink pen lines curving faithfully along the cylindrical and spherical 3D topology — pure bare paper left open on highlights, dense cross-hatching in deep shadows, strictly NO smooth gray gradients, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-277/W0409",
+      "taskId": "F01-277",
+      "file": "example-gemini-d8650318.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "d865031888ad293e39fbe9ec1abfa1c8dc3ae9e7e36e468649df4b6e159b0c37",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "排线忠实包裹圆柱半球曲面，亮面留纸透白且表盘零乱码数字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯单色灰黑非真实感三维排线素描渲染的山脚小车站，所有暗部阴影（屋檐下、石墙面、远山背阴面、铁轨碎石）完全由顺应三维曲面走向的平行与交叉铅笔墨水排线叠出，不见光滑灰阶涂抹，受光天空与站台亮面大幅留白透纸；左侧木长椅上坐着一只面向右侧的猫，棚下站立一名背背包、右手提旧皮箱面向右侧的旅人，屋檐空白木牌无字，无水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6202bed917cfcf3696afcb0847af3f402b677d2f80887ef4c0b98c3785b7ef6d",
-      "at": "2026-12-27T18:55:57"
+      "at": "2026-12-27T18:55:57",
+      "superseded": true,
+      "supersededBy": "F01-277",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

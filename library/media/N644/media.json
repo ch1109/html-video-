@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "浅青灰真丝缎面密密顺向丝线起伏光泽双面苏绣折枝白玉兰与蜜蜂微距",
+      "alt": "刺绣（W0428）原创示范作品：浅青灰真丝缎面密密顺向丝线起伏光泽双面苏绣折枝白玉兰与蜜蜂微距。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "非遗苏绣实物微距特写「刺绣（Embroidery）」：清冷柔和自然侧光下，细腻哑光浅青灰真丝绸缎底布上，工匠用极细劈丝真丝线以齐针与套针顺着花瓣生长弧度密密绣出一枝舒展洁白微带浅粉的玉兰花与一只停驻的小蜜蜂，**肉眼清晰可见每一根微微凸起的彩线针脚肌理、起伏变化的柔和丝绸光泽与细腻线影**。画幅 3:4 满出血，零文字。\nExquisite macro studio photograph of authentic hand-stitched Chinese Suzhou silk embroidery, 3:4 vertical full-bleed. On finely woven pale misty-celadon silk satin fabric, delicate shaded ivory, blush, and moss-green silk floss stitches follow the organic directional curve of blooming magnolia blossoms, dark woody twigs, and a tiny hovering honeybee. Soft side light reveals unmistakable raised physical thread textures, layered overlapping needlework ridges, and shifting satin luster, strictly NO printed textile illusion, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-298/W0428",
+      "taskId": "F01-298",
+      "file": "example-gemini-9f1f86f1.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "9f1f86f179da8aba08ef554bb148d4de98bc1bee11870fe5fe196a6848bf3522",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "浅青灰真丝缎面顺向劈丝玉兰与蜜蜂针脚起伏丝光极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以米白粗纺麻绸为底布的满工刺绣风景画。天空清晰露出织物经纬网格，连绵青绿群山由顺向排布的亮泽丝线绣出起伏肌理并以细金盘线勾勒山脊，草丛花穗点缀细密打籽针法；左侧丝线绣制的木质站棚内长椅卧着橘白猫，戴草帽穿蓝大衣的旅人右手提旧箱子候车，斜向铁轨向右侧延伸。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5d71f899b2a84e444d28f568dd24e4ff46aa1cda53c3c8ee72d958750ca2238a",
-      "at": "2026-12-27T18:55:43"
+      "at": "2026-12-27T18:55:43",
+      "superseded": true,
+      "supersededBy": "F01-298",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "黑白复古银盐老照片手剪拼贴宇航员悬浮于古典海边贝壳与云层超现实主义摄影拼贴",
+      "alt": "超现实主义摄影拼贴（UNLINKED）原创示范作品：黑白复古银盐老照片手剪拼贴宇航员悬浮于古典海边贝壳与云层超现实主义摄影拼贴。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！达达/现代杂志级「超现实主义摄影拼贴（Surrealist Photomontage）」：由多张**真实复古银盐黑白及低饱和做旧彩色老照片**手工精密剪切重组拼贴而成的梦境诗意作品——一只巨大的旧摄影银盐海螺壳静置于空旷冷寂的复古海岸沙滩，壳口优雅飘出几缕黑白旧云层与一只戴着淡黄铜复古潜水头盔的悬浮孤寂剪影，接缝微现克制的纸张厚度与银盐颗粒统一感。画幅 3:4 满出血，零文字。\nGallery-grade Surrealist Photomontage collage crafted from vintage analog silver-gelatin and muted faded film photographs, 3:4 vertical full-bleed (strictly ZERO train station!). Dreamlike crisp architectural juxtaposition: an oversized vintage monochrome photograph of a spiraled nautilus seashell resting calmly on a desolate pale beach sand dune emits billowing muted cloudbank cut-outs supporting a floating lone vintage bronze-helmet deep-sea diver drifting quietly upward. Cohesive authentic paper grain and subtle hand-cut collage edges, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-383/UNLINKED",
+      "taskId": "F01-383",
+      "file": "example-gemini-4193e99b.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "4193e99b4a640219ad2ea40abc44a91d069badcf0ac9b805c11c713a384f0a51",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "鹦鹉螺切面喷涌剪贴黑白云雾与悬浮复古潜水员，超现实拼贴神作。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "复古暖灰银盐摄影蒙太奇拼贴：右侧为真实木质老车站站台与挑檐，穿深色大衣戴礼帽的旅人背侧身立于台边、左手提旧皮箱，右侧木长椅上坐着一只比例略大的狸花猫抬头望向左上方天空。左侧铁轨直接悬铺在翻涌的广阔云海之上，铁轨上方悬浮一只巨型金属怀表（白色表盘仅留两根雕花指针，无任何数字），云海高空中还悬浮五块大小不等的白色悬浮石块（三块明显大中型石块与两块远景小石块）与一扇向内敞开的独立木门，整体灰阶颗粒与景深逼真、接缝克制隐蔽，无文字水印。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a1831d0fa2831c885f9f1caee89ac588c1d4965ae8a1569cf1b52cc48f446704",
-      "at": "2026-12-27T14:13:51"
+      "at": "2026-12-27T14:13:51",
+      "superseded": true,
+      "supersededBy": "F01-383",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "朱红桃红湖蓝密构江南水乡拱桥乌篷舟市井桃花坞年画",
+      "alt": "桃花坞年画（W0422）原创示范作品：朱红桃红湖蓝密构江南水乡拱桥乌篷舟市井桃花坞年画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "苏州「桃花坞年画」繁华江南气韵：朴实米白宣纸木版墨线印底后敷以**明艳夸张热烈的朱红、桃红、湖蓝与明黄套色**，采用略带清代吸收西洋铜版透视感的高视点街景——弯弯白石拱桥跨过湖蓝水巷，两旁粉墙黛瓦垂柳桃树掩映，几只乌篷小船满载花果缓缓穿过桥洞，画面密密铺陈热热闹闹的江南市井春意。严禁任何店铺招牌文字乱码！画幅 16:9 满出血。\nAuthentic Suzhou Taohuawu woodblock New Year print on matte warm rice paper, 16:9 horizontal full-bleed. Intricate dense black carved outlines overprinted with vibrant jubilant vermilion, peach-pink, bright lake-cyan, and warm ochre washes. Charming bird's-eye Jiangnan canal townscape with faint 18th-century copperplate perspective influence: arched white stone bridge, weeping willows, blossoming peach trees, whitewashed tile-roof courtyard houses, and small wooden awning boats gliding past laden with spring flowers. Strictly ZERO readable shop signs, ZERO text or seals.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-292/W0422",
+      "taskId": "F01-292",
+      "file": "example-gemini-c74af3cb.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "c74af3cb449850979ed7a8a8522481e4168bdf630d2fcd4ad768a060eedc1a00",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "高视点江南水乡桃花坞春景密构，零店铺招牌假字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "清秀挺拔墨线配朱红、桃红、湖蓝与明黄热烈套色的桃花坞木版年画。构图满密铺陈江南水乡市井：左侧飞檐站棚下商贩行人往来，前景穿红花棉袄旅人右手提旧皮箱、左手拎包袱候车，木长椅上端坐三花猫；中央铁轨携蒸汽列车以仿铜版远近透视伸向远山，右侧河道拱桥、摇橹小船与垂柳白墙瓦屋热闹展开。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4c4b7565b3fb1171affb80a739475a1e7539f21008745e4592a8c83aee9c07b7",
-      "at": "2026-12-27T18:55:42"
+      "at": "2026-12-27T18:55:42",
+      "superseded": true,
+      "supersededBy": "F01-292",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

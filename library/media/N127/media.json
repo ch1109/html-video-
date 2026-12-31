@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "航拍托斯卡纳晨雾麦田起伏山丘白砂柏树S形乡道",
+      "alt": "F03 S形曲线引导（W0794）原创示范作品：航拍托斯卡纳晨雾麦田起伏山丘白砂柏树S形乡道。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典风光航拍摄影示范「S形曲线引导（S-Curve Leading Line）」：清晨金色柔和低角度斜光洒满绵延起伏的托斯卡纳秋日青黄山丘与丝丝乳白低雾，**一条优雅纤细、两侧点缀修长暗绿意大利柏树的米白砂石乡道，宛如丝带般划出教科书级流畅舒缓的巨大「S」形曲线**，从画面底部蜿蜒盘旋向上温柔牵引视线直至远山顶小石屋。画幅 2:3 满出血无边框。\nPoetic aerial fine-art landscape photograph showcasing an iconic graceful S-Curve leading line, vertical 2:3 full-bleed. Rolling misty Tuscan hills bathed in delicate pale-gold early morning sidelight rippling with muted sage olive groves and warm ochre fields. A slender pale gravel cypress-lined country road sweeps from the lower-left foreground in an exquisite fluid S-shaped curve across sunlit ridges upward toward a tiny distant stone hilltop villa. Luminous serene aerial haze, crisp natural analog color palette. Strictly no drawn curve overlay lines, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F03-011/W0794",
+      "taskId": "F03-011",
+      "file": "example-gemini-d2d96e42.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "d2d96e422680e21f5732d1c6f440617492886e4996fd8cd144848f2474c374db",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "教科书级流畅柏树白砂S形曲线温柔牵引视线，晨雾极美。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "看不出路",
       "alt": "在茶树旁平拍清晨茶山，茂密的绿色茶垄占满中前景，浅黄土路被遮得只剩两三小段碎块，中央白墙灰瓦小屋只露出屋顶，看不出通往小屋的路径。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

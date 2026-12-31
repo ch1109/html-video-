@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "极简浅灰棚拍阳极氧化铝滚花便携磨豆机条形高光产品渲染",
+      "alt": "产品级渲染（W0384）原创示范作品：极简浅灰棚拍阳极氧化铝滚花便携磨豆机条形高光产品渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "苹果/博朗级工业设计「产品级渲染（Product Visualization Rendering）」：一台原创设计的极简圆柱形便携咖啡手摇磨豆机（哑光银灰阳极氧化铝机身、微细滚花防滑纹理与胡桃木圆球摇柄）稳稳孤立在纯净无缝极浅灰渐变影棚背景上。精密倒角与光滑圆柱曲面映出利落修长的棚拍柔光条形高光带，底部紧贴利落柔和接触环境光遮蔽投影（AO），极高工业审美克制感。画幅 1:1 满出血，零商标文字。\nIndustrial-design studio Product Visualization 3D Render, 1:1 square full-bleed. An original minimalist manual coffee grinder — cylindrical matte bead-blasted silver anodized aluminum body with precision diamond knurling and a turned dark walnut crank knob — standing solo on a seamless soft pale cool-gray studio sweep. Crisp chamfered bevels catching sleek long softbox strip-light reflections, ultra-clean subtle ambient occlusion contact shadow grounding the base, Dieter Rams-level restraint, strictly ZERO brand logos, ZERO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-263/W0384",
+      "taskId": "F01-263",
+      "file": "example-gemini-62a6a814.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "62a6a8146b295389d8e76cff95cb3328b0f20580710dc5560ad596526ec039b8",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "精密滚花纹理、倒角条形柔光带与接触 AO 具博朗级工业质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "洁净浅灰平滑渐变影棚底面上孤立居中呈现一座精致微缩工业设计模型感的山脚小车站底座场景；哑光漆面与蓝灰金属斜顶零污渍划痕，透明玻璃雨棚与倒角表面映出锐利笔直的灯箱条形高光，底部紧贴短而精准的柔和接触暗影，站台内可见极简小人提箱、长椅卧猫与后方几何雪山模型。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "97bbd516b49acd925541036595cbd9be2df19e25c77e1cc245e328f7d7289c02",
-      "at": "2026-12-27T01:51:42"
+      "at": "2026-12-27T01:51:42",
+      "superseded": true,
+      "supersededBy": "F01-263",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

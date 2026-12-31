@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "午后地中海阳台白床单与旧藤椅柠檬水 Portra 400 彩色负片",
+      "alt": "彩色负片（W0352）原创示范作品：午后地中海阳台白床单与旧藤椅柠檬水 Portra 400 彩色负片。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 35mm 彩色负片实拍（Kodak Portra 400 质感）：夏日午后微斜自然光洒在老式石膏阳台，洁白微皱的棉床单搭在铁艺栏杆上轻飘，旁边一把磨损藤椅放着半杯柠檬水与翻开的空白布面书。高光柔和滚降保留布料织纹绝不死白，暗部微抬呈通透浅灰暖绿，有机细微染料云颗粒自然舒展，完全不摆拍的生活快照感。画幅 3:2 满出血，零文字。\nAuthentic 35mm color negative film photograph shot on Kodak Portra 400, 3:2 horizontal full-bleed. Quiet afternoon sunlight sweeping across a weathered Mediterranean balcony where rumpled white cotton sheets flutter beside a vintage wicker chair holding a half-drunk glass of lemon water and a blank clothbound book. Creamy highlight roll-off preserving crisp linen weave without clipping, softly lifted milky neutral-warm shadows, organic fine dye-cloud grain, candid unposed editorial composition, strictly NO text, NO borders, NO HDR glow.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-231/W0352",
+      "taskId": "F01-231",
+      "file": "example-gemini-2d7208fc.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "2d7208fc0be2a3e971b792e2380201a327ec531f24b9f954f8a75bcc7bf307b3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "高光柔和滚降保留亚麻织纹，暖灰暗部与自然染料云颗粒极真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以经典高宽容度彩色负片实拍质感呈现阴晴交替的山脚木车站：亮云天空高光柔和滚降、毫无死白切边，屋檐下与树林阴影略微抬起并泛出淡淡暖褐青绿底色，全幅覆盖细腻自然的彩色染料云颗粒；左侧旧木长椅上趴着一只三花猫，中左穿卡其风衣的男子右手提棕色旧皮箱面向弯向绿山的单轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "db9673fb1105c31effb7f8157eebf214b1cd4e4eb926e59d9f85bed717384c1d",
-      "at": "2026-12-27T15:02:06"
+      "at": "2026-12-27T15:02:06",
+      "superseded": true,
+      "supersededBy": "F01-231",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

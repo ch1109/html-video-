@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗糙牛皮米纸手工橡皮章植物叶小蘑菇弯月重复印纹",
+      "alt": "橡皮章印刷（W0257）原创示范作品：粗糙牛皮米纸手工橡皮章植物叶小蘑菇弯月重复印纹。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "充满手作温度的独立文创「橡皮章印刷（Hand-Carved Rubber Stamp Print）」实拍：温暖带黑褐草屑颗粒的粗糙牛皮米纸上，用小号手工雕刻橡皮章蘸取赤陶红、森林绿与炭黑哑光印泥，错落重复拓印出朴拙可爱的银杏叶、野蘑菇、小小橡果与弯月图案；**清晰保留极其真实的印泥浓淡不均颗粒、轻微套印歪斜与手工按压微溢边**，零文字。画幅 1:1 满出血。\nCharming tactile handmade Rubber Stamp block-print pattern photographed flat on coarse flecked warm oatmeal kraft paper, square 1:1 full-bleed. Charming repeating motifs of simplified ginkgo leaves, plump woodland toadstools, little acorns, and tiny crescent moons hand-carved in rubber and hand-stamped alternately in muted terracotta, pine green, and faded charcoal matte ink pads. Unmistakably genuine analog craft character: uneven dappled ink coverage, tiny authentic hand-pressure skip voids, faint imperfect alignment, raw paper fibers. Strictly NO text, NO stamp props visible, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-186/W0257",
+      "taskId": "F01-186",
+      "file": "example-gemini-ceabadc9.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "ceabadc9de3050a86b1f3bfb3c7febf2515f98ab211dd02aa49e26f1fdb5a774",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "草屑牛皮纸上印泥浓淡不均与微歪手工印痕，朴拙治愈。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以红、靛蓝、墨绿与炭黑四色印泥在米黄纹理纸上反复盖印而成的橡皮章插画。画面上方重复盖印着红色云朵、太阳与层叠松树及山峰图章，中景蓝顶小站棚下立着炭黑色剪影旅人（左手提旧箱子），红色长椅上坐着一只黑猫，底部横贯铁轨图章，各色面均透出海绵印泥多孔颗粒与局部缺墨毛边。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "11681df9ae9f853cd9ffa62cdb5e3215526c2965304d6bc94decce3386c18855",
-      "at": "2026-12-27T18:55:34"
+      "at": "2026-12-27T18:55:34",
+      "superseded": true,
+      "supersededBy": "F01-186",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

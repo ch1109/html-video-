@@ -1,0 +1,39 @@
+{
+  "id": "N1699",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 纯度对比与灰调衬鲜",
+      "alt": "处理前基准：高饱和亮蓝与亮黄剧烈争抢第一眼关注。 亮绿与亮粉橙高纯撞色割裂桌面秩序。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Saturation Contrast & Focal Mute (纯度对比与灰调衬鲜): 同一石灰石静物棚拍锁死对照：蓝墙黄壶绿粉书全高饱和淹没石榴 → 周边统一压低为低饱和亚麻暖灰，鲜红石榴独享焦点",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1626/N1699/before",
+      "file": "before-b81a07da.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "b81a07da69c40517450680276fa336650641c79998e11c3e05b1c09286299b6b",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 纯度对比与灰调衬鲜",
+      "alt": "处理后对照：压回低饱和暖灰与浅米灰，退居安静衬景。 转为亚麻灰与藕褐灰调，层次柔和统一。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Saturation Contrast & Focal Mute (纯度对比与灰调衬鲜): 同一石灰石静物棚拍锁死对照：蓝墙黄壶绿粉书全高饱和淹没石榴 → 周边统一压低为低饱和亚麻暖灰，鲜红石榴独享焦点",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1626/N1699/after",
+      "file": "after-3029dbf5.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3029dbf523cce1ee9860b1ef801a349e88766770145400996456f4aa4ada0950",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

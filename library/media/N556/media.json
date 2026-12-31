@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "抛光饱和油性彩铅紫黑蓝莓与鲜红樱桃微距静物",
+      "alt": "油性彩铅（W0109）原创示范作品：抛光饱和油性彩铅紫黑蓝莓与鲜红樱桃微距静物。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "浓郁丝绒感「油性彩铅（Oil-Based Colored Pencil）」高饱和抛光（Burnishing）静物：光滑纯白绘图纸上几颗饱满紫黑带果粉的蓝莓与两颗晶亮深红樱桃特写，多层重压油性铅芯彻底填满压实纸纹颗粒，**呈现浓郁深邃的丝绒光泽、油润平滑高饱和度渐变与极其逼真的水果反光质感**。画幅 1:1 满出血无边框。\nRich museum-grade oil-based colored pencil (Polychromos burnished) macro still-life drawing on smooth bright white drawing paper, square 1:1 full-bleed. A cluster of plump dusty-indigo blueberries alongside two glossy deep-crimson cherries casting soft cool shadows. Heavily layered burnished oil-pencil pigment completely saturates and fills the paper tooth, delivering velvety rich luminous depth, buttery smooth color blending, and jewel-like specular highlights. Strictly no pencils visible, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-119/W0109",
+      "taskId": "F01-119",
+      "file": "example-gemini-81100d51.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "81100d51163bb6a26a60124221d731223f73bb584a08f93a470d0dbaf47bae44",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "重压抛光填平纸纹，丝绒高饱和果粉与高光极度逼真。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "细纹素描纸油性彩铅画。全图严格以削尖的硬质油性彩铅干画排线叠色，松针、远山、木亭屋瓦、碎石道砟与狸花猫毛发均由清晰利落的细密干笔线条叠出，色彩明净饱满，无粉尘雾感、无水彩晕化亦无白雾蜡霜；左侧木亭挂着马灯、长椅伏着猫，旅人立于旧皮箱旁望向右侧铁轨，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c52562e6eb647478c3a2d2a971a94b71f9e37d66e246bc3cd3a87248cde6e77e",
-      "at": "2026-12-27T18:55:14"
+      "at": "2026-12-27T18:55:14",
+      "superseded": true,
+      "supersededBy": "F01-119",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

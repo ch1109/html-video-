@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "独立圆形微缩彩泥台面定格动画级指纹肌理红顶面包屋鹅卵石路微缩黏土童话世界",
+      "alt": "微缩黏土童话世界（UNLINKED）原创示范作品：独立圆形微缩彩泥台面定格动画级指纹肌理红顶面包屋鹅卵石路微缩黏土童话世界。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！阿德曼（Aardman）定格动画级「微缩黏土童话世界」微距实拍：纯净柔和暖米灰无缝摄影棚背景中央，稳稳放置着一块**独立圆形手工彩泥微缩底座台面**——上面耸立着一间歪歪扭扭极其可爱的哑光珊瑚红屋顶蘑菇面包小屋、圆胖泥捏小石板路、三棵深绿手工黏土小松树与一头正在摇尾巴的小棕狗，**全物清晰可见工匠真实指纹压痕与哑光塑形泥质感**。画幅 1:1 满出血，零文字。\nHeartwarming Aardman-caliber stop-motion Claymation macro studio photograph, 1:1 square full-bleed (strictly ZERO train station!). Centered on a clean soft warm-gray seamless backdrop sits a single circular sculpted clay diorama base supporting a whimsical slightly lopsided storybook cottage with a matte coral-red tiled roof, cobblestone lane, chunky handmade emerald pine trees, and a tiny cheerful brown clay dog — unmistakably authentic matte plasticine texture covered in delicate real artisan fingerprint ridges and warm tabletop studio lighting, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-381/UNLINKED",
+      "taskId": "F01-381",
+      "file": "example-gemini-3ff5f395.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "3ff5f395ad5a2f867f4e44ecc4433da8277c9a198f717680ce4b77e5efffb18f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "手工黏土蘑菇屋叠片红瓦、小狗与指纹压痕，温润定格微缩感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "微距实拍质感的圆形微缩手工彩泥台面场景：左侧为瓦片屋顶、拱形木门且左墙盘绕粗壮树根与小花藤的童话小站房，屋角散落红白斑点蘑菇；前方弧形石板站台沿弯曲铁轨展开，右侧戴鸭舌帽、围围巾的圆胖彩泥旅人左手提圆角棕皮箱面朝镜头，身旁木长椅上蜷卧一只闭眼橘猫。背景层叠绿、粉、杏黄彩泥山坡呈明显浅景深虚化，所有泥面哑光带手工按压起伏与细微指纹肌理，无任何文字水印。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b8f81aa4b8f24319af6f92d34a69ff302e8ffa6a59646d935e03ab8f59fbd5fb",
-      "at": "2026-12-27T14:13:50"
+      "at": "2026-12-27T14:13:50",
+      "superseded": true,
+      "supersededBy": "F01-381",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

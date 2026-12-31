@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1657",
+  "enName": "Transitional Serif Evolution",
+  "definition": "介于古典旧体与现代极细衬线之间的理性桥梁：应力轴趋近垂直、笔画对比度适中、衬脚锐利清晰，兼顾长文温润耐读与编辑端庄秩序。",
+  "fitTasks": [
+    "字体分类与选型对照",
+    "片头主标与层级设定",
+    "长短中文标题排印测试",
+    "字形解剖与避坑核查"
+  ],
+  "fitLimit": "不适合忽略小屏可读性下限与字体授权条款的随意堆砌。",
+  "whyItWorks": "暖象牙白棉纸三行对照标本板，以 O n g 清晰演示 OLD STYLE 倾斜轴、TRANSITIONAL 近似垂直轴与 MODERN 垂直发丝衬脚三代演化",
+  "howToMake": [
+    "通过 O 的应力轴倾角（斜→近垂→90°垂）快速分辨三代西文衬线时代特征。",
+    "长篇正文优先选过渡衬线体，既避开旧体的散漫也防现代体极细横画在小屏断裂。",
+    "搭配基线与 x-height 辅助线核对 g 的环扣与 n 的拱肩转折张力。"
+  ],
+  "commonPitfalls": [
+    "把极细发丝横画的现代衬线塞进 11px 手机正文：横画瞬间消失发虚。",
+    "混用斜轴旧体标题与垂直现代正文却不校对 x-height：视觉重心上下打架。"
+  ],
+  "coreTraits": [
+    {
+      "label": "字形特征",
+      "text": "通过 O 的应力轴倾角（斜→近垂→90°垂）快速分辨三代西文衬线时代特征。"
+    },
+    {
+      "label": "排印法则",
+      "text": "长篇正文优先选过渡衬线体，既避开旧体的散漫也防现代体极细横画在小屏断裂。"
+    },
+    {
+      "label": "校验要点",
+      "text": "搭配基线与 x-height 辅助线核对 g 的环扣与 n 的拱肩转折张力。"
+    }
+  ],
+  "generalPromptZh": "制作「过渡衬线体」博物馆级满出血字体标本对照板：通过 O 的应力轴倾角（斜→近垂→90°垂）快速分辨三代西文衬线时代特征。 长篇正文优先选过渡衬线体，既避开旧体的散漫也防现代体极细横画在小屏断裂。 搭配基线与 x-height 辅助线核对 g 的环扣与 n 的拱肩转折张力。，严禁拼写错误、伪字乱码与多余小字。",
+  "generalPromptEn": "Full-bleed Swiss typography museum specimen plate for Transitional Serif Evolution (过渡衬线体): crisp vector-sharp letterforms, archival uncoated paper texture, exact spelling, zero borders, zero garbled text.",
+  "cases": [
+    {
+      "id": "specimen",
+      "media": "file:N1657/example-fc667da8.webp",
+      "title": "过渡衬线体 · 字体标本",
+      "shortTitle": "标本图版",
+      "topicTag": "字体气质",
+      "storyNote": "暖象牙白棉纸三行对照标本板，以 O n g 清晰演示 OLD STYLE 倾斜轴、TRANSITIONAL 近似垂直轴与 MODERN 垂直发丝衬脚三代演化",
+      "highlights": "三代衬线一眼分清时代"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V04 · 过渡衬线体",
+      "title": "三代衬线一眼分清时代",
+      "longTitle": "在过渡衬线体三行演化标本板上稳妥排布长中文字体史解读与选型准则",
+      "lead": "看懂 O 的应力轴倾斜角度，就握住了西文衬线百年演变的钥匙。",
+      "stat": "2K+",
+      "statLabel": "字体标本原生分辨率",
+      "imageNote": "暖象牙白棉纸三行对照标本板，以 O n g 清晰演示 OLD STYLE 倾斜轴、TRANSITIONAL 近似垂直轴与 MODERN 垂直发丝衬脚三代演化",
+      "items": [
+        {
+          "label": "字形特征",
+          "value": "通过 O 的应力轴倾角（斜→近垂→90°垂）快速分辨三代"
+        },
+        {
+          "label": "排印法则",
+          "value": "长篇正文优先选过渡衬线体，既避开旧体的散漫也防现代体极细"
+        },
+        {
+          "label": "避坑焦点",
+          "value": "把极细发丝横画的现代衬线塞进 11px 手机正文：横画瞬"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-clean",
+        "name": "过渡衬线体正例",
+        "hint": "主标字形与辅助线彼此呼吸清晰，换成长中文仍稳固对齐基线。",
+        "order": [
+          {
+            "step": 1,
+            "label": "识别主字形骨相",
+            "x": 30.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "对比结构高亮标注",
+            "x": 54.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫底标与说明",
+            "x": 72.0,
+            "y": 80.0
+          }
+        ]
+      },
+      {
+        "id": "noisy-counter",
+        "name": "杂乱混排反例",
+        "hint": "随意混用不协调字族与过密字距，小字发虚且完全失去识别秩序。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被拥挤错位字符干扰",
+            "x": 78.0,
+            "y": 26.0
+          },
+          {
+            "step": 2,
+            "label": "难以区分笔画结构差",
+            "x": 46.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头搜寻标签出处",
+            "x": 22.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T01:34:28"
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "荧光粉青过曝撕裂RGB色差错位马赛克碎块与镀铬闪星爆发 Glitchcore",
+      "alt": "Glitchcore（W0487）原创示范作品：荧光粉青过曝撕裂RGB色差错位马赛克碎块与镀铬闪星爆发 Glitchcore。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具冲击力的当代「Glitchcore」数字实验艺术：底层是一朵绽放金属光泽的蓝紫郁金香与镀铬星环，整幅遭到极高能量过曝荧光粉、电光青与刺眼对比轰击——重度叠加**剧烈水平 RGB 色差分离错位、硬边粗块马赛克撕裂带、锋利白色闪光四角星芒与粗糙数码过曝噪点**，极具赛博电子锐利情绪。画幅 16:9 满出血，零文字。\nHigh-energy hyper-saturated Glitchcore digital art composition, 16:9 horizontal full-bleed. A shimmering chrome-edged neon rose and floating translucent geometric shards blown out by dazzling electric magenta, acid cyan, and vivid UV violet contrast — heavily shattered with aggressive horizontal RGB channel separation offsets, jagged blocky mosaic pixel tears, bright blown-out starlight lens sparkles, and raw digital crunch grain. Razor-sharp unblurred glitch seams, strictly ZERO readable text or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-339/W0487",
+      "taskId": "F01-339",
+      "file": "example-gemini-0601958f.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "0601958f216279a15f7a6f881cea64bc2c5c93e1c38f2a75ba097897648f8b19",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "镀铬郁金香遇荧光粉青 RGB 撕裂马赛克碎块，锐利 Glitchcore。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "极高饱和荧光粉、电光蓝与荧光绿强撞色的 Glitchcore 山脚小车站：天空、铁轨与车站表面重度叠加横向马赛克色块撕裂、RGB 色差分离与过曝白色十字炫光，四角与右侧密贴彩色动漫眼睛剪贴片与闪烁像素星芒；站台上背双肩包、右手提旧棕箱的旅人面朝右望向铁轨，左侧木长椅上坐着一只花猫，远处山峦被荧光粉青染色，全图视觉信息密集且无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "5c84ad30aa7e1f481a4b3bec3f78fdbcf4e6f9632a4e9d0956af8c6e518715e2",
-      "at": "2026-12-27T18:56:11"
+      "at": "2026-12-27T18:56:11",
+      "superseded": true,
+      "supersededBy": "F01-339",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

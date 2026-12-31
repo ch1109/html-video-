@@ -1,0 +1,39 @@
+{
+  "id": "N1526",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "画内写实声源与介质质感",
+      "alt": "同一段温暖原声律动：前半段全频贴耳画外配乐，后半段经单声道带通与纸盆/房间反射模拟画内收音机",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Diegetic Source Filtering (画内写实声源与介质质感): 同一段温暖原声律动：前半段全频贴耳画外配乐，后半段经单声道带通与纸盆/房间反射模拟画内收音机 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2157/N1526/audio",
+      "file": "audio-d5dc3b68.wav",
+      "type": "audio",
+      "seconds": 7.0,
+      "lufs": -15.8,
+      "qualityScore": 96,
+      "sha": "d5dc3b68d353f226cd9da3d617c4a26ed2a46dbce8132bfcd2a1514636cebf30",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "画内写实声源与介质质感 · 声学频谱波形图",
+      "alt": "同一段温暖原声律动：前半段全频贴耳画外配乐，后半段经单声道带通与纸盆/房间反射模拟画内收音机（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Diegetic Source Filtering (画内写实声源与介质质感): 同一段温暖原声律动：前半段全频贴耳画外配乐，后半段经单声道带通与纸盆/房间反射模拟画内收音机 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2157/N1526/spectrogram",
+      "file": "example-44954dad.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "44954dadf18d70a06f5b850850cb2bde66125ae9a6bf0eb553331fec7ee6db4a",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

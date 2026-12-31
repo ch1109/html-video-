@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高空斜俯拍晴日彩色集装箱海港与货船移轴微缩奇观",
+      "alt": "F11 移轴微缩（W0675）原创示范作品：高空斜俯拍晴日彩色集装箱海港与货船移轴微缩奇观。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实光学「移轴微缩（Tilt-Shift Miniature）」摄影示范：晴朗正午高空大角度斜俯拍一座繁忙色彩丰富的现代海港集装箱码头与一艘红黑小型货船；**严格遵守物理沙姆定律，仅让画面正中央一条极窄的横向带状区域（货船甲板与几排红蓝黄彩色集装箱）绝对锐利清晰，画面上方远海与下方前景堆场剧烈光学散景虚化，明亮清晰短影让真实宏大海港瞬间宛如桌上微缩塑料沙盘模型**，彻底清零小车站。画幅 16:9 满出血无边框。\nAuthentic high-altitude oblique Tilt-Shift miniature photography effect, horizontal 16:9 full-bleed. Sunny bright midday elevated vista overlooking a bustling colorful maritime shipping container port with neatly stacked red, cobalt, mustard, and teal shipping containers beside a crisp docked cargo vessel and tiny dock cranes. Dramatic razor-thin horizontal strip of crisp focus cuts strictly across the center vessel and dockside containers while both upper harbor waters and lower yard melt into heavy lush optical blur. Slightly punchy vivid sunny daylight and crisp short shadows tricking the eye into perceiving a delicate tabletop miniature toy model. Strictly NO trains, NO station, NO text, no logos, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F11-007/W0675",
+      "taskId": "F11-007",
+      "file": "example-gemini-29fb68cf.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "29fb68cf1c776f913c1e1db7cdc426a3b17aadd00a54f596be96b73d1b4853d0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "窄横带锐利清晰、上下剧烈光学虚化，沙盘感满分，清零小车站。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "小镇火车站",
       "alt": "高处斜向俯拍小镇车站，红白短火车与站台上的小人落在中间清晰横带内，上方屋顶与下方树木明显虚化，晴天短影让实景像沙盘小模型。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "de871738ac1cc065d36732364b91846fdca9714f4418f44dc3994444d5630021",
-      "at": "2026-12-25T09:15:12"
+      "at": "2026-12-25T09:15:12",
+      "superseded": true,
+      "supersededBy": "F11-007",
+      "supersededAt": "2026-12-29T10:38:16"
     },
     {
       "role": "example",

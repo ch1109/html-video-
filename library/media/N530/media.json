@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "粗纹炭画纸上老渔夫侧脸戏剧炭精条明暗研究",
+      "alt": "炭精条绘画（W0071）原创示范作品：粗纹炭画纸上老渔夫侧脸戏剧炭精条明暗研究。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正炭精条（Compressed Charcoal）粗纹纸素描：深沉丝绒般浓黑暗部、手指擦抹的柔和灰调过渡、刮刀与橡皮擦提亮的锐利鼻梁与眉骨高光，描绘一位饱经风霜老渔夫的深邃侧脸肖像，真实炭粉飞屑颗粒。画幅 3:4 满出血无边框。\nAuthentic compressed charcoal portrait study on heavy toothed off-white charcoal paper, vertical 3:4 full-bleed. Dramatic side profile of a weathered elderly fisherman sculpted by rich velvety jet-black charcoal shadows, soft finger-smudged midtones, expressive rough tooth grain, and crisp kneaded-eraser highlights across the brow and cheekbone. Raw powdery charcoal dust texture, strictly monochrome black-and-paper-cream. Strictly no text, no charcoal sticks visible, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-089/W0071",
+      "taskId": "F01-089",
+      "file": "example-gemini-c3c056ab.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "c3c056abc4e9993c6c12fdb6d95f6f466f7f429e367bf1b1b84ab4fe9dd7d833",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "浓黑炭粉擦抹与橡皮锐利提亮，粗纹纸肌理感极佳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以经典三色炭精条（深黑、暗红赭与白色）在粗糙暖米黄素描纸上绘制山脚石木小车站：方形硬炭精条既勾出屋檐、铁轨与石墙的锐利棱边，又侧锋平扫出天空云影、山坡与地面阴影的均匀宽块，紧实咬合粗纹纸面高点颗粒且少浮粉；中左站台上立着一位穿红赭长风衣、戴鸭舌帽的旅人，右手提旧箱，左侧长椅上坐着一只猫，山巅积雪与高光处以白色炭精条提亮，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ae8d74f7486504919755cf9daec63ef73df6762de78d355696892f33b1abac41",
-      "at": "2026-12-27T18:55:06"
+      "at": "2026-12-27T18:55:06",
+      "superseded": true,
+      "supersededBy": "F01-089",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

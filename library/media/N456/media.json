@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "亮天蓝晴空嫩草绿丘陵与透明水滴气泡玻璃球体融为一处 Frutiger Aero",
+      "alt": "Frutiger Aero（W0471）原创示范作品：亮天蓝晴空嫩草绿丘陵与透明水滴气泡玻璃球体融为一处 Frutiger Aero。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正 2006–2010 年代数字乌托邦「Frutiger Aero」美学：饱满明亮的晴空蔚蓝白云与翠绿晶莹嫩草起伏丘陵之上，轻盈悬浮着几颗**高光泽拟物透明玻璃水球、折射彩虹微光的晶莹肥皂气泡与飞溅清澈水滴**，通透干净充满绿色生态科技与清爽微风感（精准区隔于冷银金属感 Y2K）。画幅 16:9 满出血，零图标文字。\nAuthentic mid-2000s Frutiger Aero utopian aesthetic, 16:9 horizontal full-bleed. Lush radiant rolling emerald-green sunlit grass hill meeting a vivid clear cerulean sky dotted with bright fluffy white clouds; hovering weightlessly in crisp sunlight are luminous glossy glass orbs, swirling crystal-clear water ribbons, sparkling airborne water droplets, and iridescent soap bubbles catching crisp white specular reflections. Pure eco-futuristic optimism, strictly ZERO UI taskbars, ZERO logos or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-326/W0471",
+      "taskId": "F01-326",
+      "file": "example-gemini-8d5b48ab.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "8d5b48ab95574e36e684ee2c1e434eab907cdb4360e30b5d35512db2e5b41020",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "晴空绿丘透明水带气泡玻璃球与风叶，生态科技 Frutiger Aero。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以 2000 年代末 Frutiger Aero 生态拟物玻璃美学塑造山脚小车站：晶莹湿润的弧形蓝绿玻璃顶棚与反光湿滑月台地砖闪耀强烈高光与水珠，青绿高光长椅上趴着一只虎斑猫；蔚蓝晴空与鲜嫩翠绿草坡远山之间，漂浮着多颗晶莹透明水气泡（右上方与右下方气泡内各游动一条热带彩鱼）及青绿极光流带与镜头光斑；中左背双肩包的旅人右手提棕色旧皮箱望向弯入绿坡的铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "899dba7e285a0f0fc2f1c0b1cd98da03a274425a2fc845edfec8c418db883896",
-      "at": "2026-12-27T15:02:08"
+      "at": "2026-12-27T15:02:08",
+      "superseded": true,
+      "supersededBy": "F01-326",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

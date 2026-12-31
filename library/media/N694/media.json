@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "深靛蓝整齐圆点阵列按明暗胀缩石膏几何体组合半调渲染",
+      "alt": "半调渲染（W0413）原创示范作品：深靛蓝整齐圆点阵列按明暗胀缩石膏几何体组合半调渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "波普与现代平面感十足的「半调渲染（Halftone NPR 3D Render）」：温润奶白背景上错落立着一组古典几何石膏模型——大球体、切面圆锥、倾斜方柱与圆环。整幅三维光影明暗**100% 由整齐等距排列的深靛蓝圆点网点阵列呈现**：高光受光面圆点极细极稀疏，过渡区均匀渐大，背光深阴影处圆点径放大彼此融合连成深邃色块，极具视错觉与版面设计美感。画幅 1:1 满出血，零文字。\nGraphic bold Halftone NPR 3D render, 1:1 square full-bleed. A crisp sculptural arrangement of matte geometric forms — sphere, cone, angled prism, and torus — rendered against soft ivory paper. Every single shadow and highlight across the 3D topology is constructed strictly from an ordered uniform matrix of deep indigo halftone dots: tiny pinpoints on lit crests swelling progressively larger until fusing into solid dark pools strictly inside core shadows. Clean contemporary Swiss poster clarity, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-281/W0413",
+      "taskId": "F01-281",
+      "file": "example-gemini-ce25944f.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "ce25944fb014d147a96322d1169a6de431169ab15593b8d3fdedaeba43ee5804",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "全部明暗严格由有序圆点阵列渐变连块构成，瑞士海报级高级感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "满出血四色错角套印半调网点阵列渲染的山脚小车站，从晴蓝天空、白云、群山到木构站棚、站台与双轨铁道全部由间距严格均匀、行列斜角排布的机械圆形网点构成；云朵与受光路面圆点细小稀疏，棚下暗部与铁轨阴影圆点直径放大粘连成深色块面，青品黄黑四色印刷圆点秩序分明；前景左侧木长椅上卧着一只狸花猫，站台边缘一名戴围巾的旅人侧身面向右侧、右手提旧皮箱，绝对满出血无白边和文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "4a0d707a4ec9009db8c8cc849d2e4072192fd7bf641761ab4357199a83343593",
-      "at": "2026-12-27T18:55:59"
+      "at": "2026-12-27T18:55:59",
+      "superseded": true,
+      "supersededBy": "F01-281",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

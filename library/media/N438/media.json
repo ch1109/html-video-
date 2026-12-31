@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "宋元工整界尺精准绘制重檐飞阁水榭亭台界画",
+      "alt": "界画（W0126）原创示范作品：宋元工整界尺精准绘制重檐飞阁水榭亭台界画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "匠心独运的中国传统建筑「界画（Jiehua Ruled-Line Architectural Painting）」古绢横幅：临水碧波与淡雾远山之间，一座宏伟精巧的重檐歇山顶木构水榭楼阁与曲折回廊，**借助界尺绘制出毫厘不爽、极其挺拔工整的直线屋脊、严密精细的斗拱木雕、整齐瓦垄与雕花栏杆透视**，古雅克制的淡赭石青设色，零题字印章。画幅 3:2 满出血无边框。\nExquisite classical Song/Yuan Dynasty Chinese Jiehua (precision ruled-line architectural) painting on warm antique woven silk, horizontal 3:2 full-bleed. A majestic multi-tiered lakeside wooden pavilion palace with graceful sweeping upturned tiled eaves, meticulously straight ruled timber columns, intricate repeating bracket sets (Dougong), carved zigzag railings, and refined waterfront stone terraces poised delicately above quiet pale ripples and soft misty pines. Unmatched geometric architectural precision executed by traditional brush and straightedge. Strictly ZERO text, ZERO red seals, no scroll border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-136/W0126",
+      "taskId": "F01-136",
+      "file": "example-gemini-249058a7.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "249058a7434695abc48e66b0cc0f60bde9f78b5833c44b512499c94cac758f02",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "界尺挺拔直线斗拱瓦垄水榭楼阁，严谨精致零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以宋元传统界画技法将精密严谨的歇山重檐中式楼阁小车站嵌入青绿山水之间：屋檐瓦垄、斗拱、窗格、廊柱与石栏线条笔直均匀如尺规绘成，透视井然毫无抖动，檐下匾额保持纯净无字；左侧月台长椅上蜷卧着一只虎斑猫（其左侧紧挨一极小橘色迷你猫轮廓），右侧站台立着一位右手提旧皮箱的戴帽旅人，铁轨笔直穿过远方石拱桥通向松林瀑布与巍峨群山。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fc8be44559de5da3eb8362bd6a8c642ed28ea2e701d0a027ee35f4bfb45e336a",
-      "at": "2026-12-27T15:02:02"
+      "at": "2026-12-27T15:02:02",
+      "superseded": true,
+      "supersededBy": "F01-136",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "id": "N1495",
+  "items": [
+    {
+      "role": "video",
+      "subject": "真实电影挑衅纪实",
+      "alt": "轻便手持近距跟拍与高张力对峙对话，捕捉受访者微表情变化",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Direct Cinema Provocation (真实电影挑衅纪实): 1280x720 30fps 8.0s demonstrating 4-act timeline (手持贴身建立, 尖锐提问对峙, 停顿反问拉锯, 卸防情绪落点).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2068/N1495/video",
+      "file": "video-3fca8db9.mp4",
+      "poster": "video-3fca8db9.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "3fca8db946dcf2980ec31eca7c3b8be72d4f59ab5becc5f132642ea18e3be45f",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "真实电影挑衅纪实 · ACT I 主幕帧",
+      "alt": "轻便手持近距跟拍与高张力对峙对话，捕捉受访者微表情变化",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Direct Cinema Provocation (真实电影挑衅纪实): 1280x720 30fps 8.0s demonstrating 4-act timeline (手持贴身建立, 尖锐提问对峙, 停顿反问拉锯, 卸防情绪落点).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2068/N1495/cover",
+      "file": "example-5925dffe.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "5925dffe392a626eab50af8b209364a4618e565dc8c376a83b280a88d5ece5eb",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

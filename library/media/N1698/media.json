@@ -1,0 +1,39 @@
+{
+  "id": "N1698",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 同时对比与阿尔伯斯色彩错觉",
+      "alt": "处理前基准：纯中性中灰底，中央小灰块呈客观中性。 同为中性中灰底，左右毫无感知色温差。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Simultaneous Contrast (Albers) (同时对比与阿尔伯斯色彩错觉): 同一俯拍纸片坐标锁死对照：双中性中灰底 → 左暖朱红底与右深冷钴蓝底，中央两枚客观完全相同中性灰块显现冷暖错觉",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1625/N1698/before",
+      "file": "before-64ec27b0.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "64ec27b05714ac37856c19bb2109959d1e96d62acacda34cc764f60c412186a5",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 同时对比与阿尔伯斯色彩错觉",
+      "alt": "处理后对照：切换高饱和暖朱红底，中央同色灰块肉眼偏冷青。 切换深冷钴蓝底，中央同色灰块肉眼偏暖黄。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Simultaneous Contrast (Albers) (同时对比与阿尔伯斯色彩错觉): 同一俯拍纸片坐标锁死对照：双中性中灰底 → 左暖朱红底与右深冷钴蓝底，中央两枚客观完全相同中性灰块显现冷暖错觉",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1625/N1698/after",
+      "file": "after-3449f86d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3449f86d36600e814d1cbe362926148aefa1171cbc32094550861263e1280487",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "N1356",
+  "items": [
+    {
+      "role": "video",
+      "subject": "指数反冲与三阶贝塞尔曲线",
+      "alt": "三轨同步竞速对照匀速、指数疾起骤刹与三阶贝塞尔反冲回落，底部实时绘制时间-位移曲线与切点光标。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Exponential, Back & Cubic-Bezier Easing (指数反冲与三阶贝塞尔曲线) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P0/W1738/N1356/video",
+      "file": "video-6c009f96.mp4",
+      "poster": "video-6c009f96.jpg",
+      "code": "video-6c009f96.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "6c009f96711f43526c6d5f18978d503d851f450216d76be6b8a1b7bcecb4e14a",
+      "at": "2026-12-30T21:31:48"
+    }
+  ]
+}

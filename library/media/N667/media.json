@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "雨后骑楼穿行绿单车水平隔行扫描梳齿纹标清 MiniDV 截帧",
+      "alt": "DV 影像（W0368）原创示范作品：雨后骑楼穿行绿单车水平隔行扫描梳齿纹标清 MiniDV 截帧。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实 2000 年代标清 MiniDV 磁带摄像机截帧画面：傍晚雨后微微发灰的东南亚风格老骑楼街角，一辆骑行经过的绿色自行车身影边缘清晰可见真实水平梳齿状隔行扫描拉丝纹（Interlacing Combing），低动态范围灰蒙暗部与轻微机内锐化白边，平实纪录片街景视角。严禁出现任何时间码、REC 字母或乱码文字！画幅 4:3 满出血。\nAuthentic early-2000s standard-definition MiniDV camcorder video still, 4:3 full-bleed. Rain-dampened evening arcade street corner where a moving cyclist creates unmistakable horizontal interlacing combing teeth strictly along motion edges. Slightly flat washed-out gray-green SD dynamic range, soft standard-def resolution with faint primitive digital sharpening halos and subtle chroma noise, raw handheld documentary framing, strictly ZERO timecodes, ZERO REC indicators, ZERO text or letters.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-244/W0368",
+      "taskId": "F01-244",
+      "file": "example-gemini-80dfc203.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "80dfc203c03b4ac5d74d56d38dea571a2474d53c83632e7ff99d7d4c95213e42",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "骑行者轮廓精准显现水平隔行梳齿拉丝纹，平实灰绿零时间码乱码。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "阴天标清数码录像带质感的山脚小车站，画面偏灰微绿、暗部黑位抬高，屋檐与栏杆边缘带细微电子锐化感；左侧木长椅上卧着一只狸花猫，前景中央一名穿灰绿外套的年轻旅人正向镜头方向行走、左手提着旧皮箱，其头部与衣袖边缘清晰可见细密的水平梳齿状隔行扫描纹，远处有云雾笼罩的青山与铁轨，四角绝对纯净无日期时间数字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "01a9ffea86f79ad423b985941ed231371fba4c0bdd4b3a62d2e07126694968f0",
-      "at": "2026-12-27T18:55:50"
+      "at": "2026-12-27T18:55:50",
+      "superseded": true,
+      "supersededBy": "F01-244",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

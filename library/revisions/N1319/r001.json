@@ -1,0 +1,66 @@
+{
+  "id": "N1319",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:37:29",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F04-P0 示范资产入库（W1612 灰度等级、倾斜与斜体可变轴）",
+  "patch": {
+    "name": "灰度等级、倾斜与斜体可变轴",
+    "summary": "分清三大可变轴分工：GRAD 调墨色粗细却绝不引发折行重排；slnt 仅做机械斜切；ital 则真正切换为手写斜体骨架。",
+    "lib": "V04",
+    "sub": "可变字体",
+    "also": [],
+    "origin": "本机 Gemini App 原创示范",
+    "sourceKey": "GEMINI-F04-P0/W1612/N1319",
+    "prompt": "Editorial typography specification plate for Grade (GRAD), Slant (slnt) & Italic (ital) Variable Axes (灰度等级、倾斜与斜体可变轴): ultra-crisp full-bleed archival flat layout, accurate glyphs and technical callout rules, zero garbled text.",
+    "spec": {
+      "oneLine": "分清三大可变轴分工：GRAD 调墨色粗细却绝不引发折行重排；slnt 仅做机械斜切；ital 则真正切换为手写斜体骨架。",
+      "plain": "分清三大可变轴分工：GRAD 调墨色粗细却绝不引发折行重排；slnt 仅做机械斜切；ital 则真正切换为手写斜体骨架。 亮底切暗底时文字会因光学光渗显得偏细，传统加粗会拉宽字符引发页面抖动跳行；GRAD 完美解决零重排视觉补偿。",
+      "core": [
+        "暗房主题或鼠标悬停高亮需要微加粗时，优先调节 GRAD 轴锁死 0% Reflow 宽度零跳动。",
+        "需要冷峻利落微斜排印时用 slnt 倾斜轴（-6° 到 -12°）。",
+        "追求人文书刊韵味强调时必须启用 ital=1 切换为单层 a、花体 g 等真手写骨架。"
+      ],
+      "mistakes": [
+        "直接把普通直立字体做 CSS skew 伪斜体：笔画扭曲失真惨不忍睹。改法：调用真斜体字重或合法 slnt 轴。",
+        "暗底微调对比度却改 font-weight：按钮宽度剧烈抖动挤压相邻布局。改法：改用 GRAD 轴保持字宽锁定。"
+      ],
+      "aliases": [
+        "Grade (GRAD), Slant (slnt) & Italic (ital) Variable Axes"
+      ],
+      "fit": {
+        "types": "亮暗双态界面字体微调、动效标题零抖动呼吸加粗、精工书刊正斜体混排、可变字库工程教学"
+      },
+      "unfit": [
+        "不支持可变轴的静态老旧字库仅能按传统 Regular/Italic 静态切换。"
+      ],
+      "detail": {
+        "scale": "暗房主题或鼠标悬停高亮需要微加粗时，优先调节 GRAD 轴锁死 0% Reflow 宽度零跳动。",
+        "measure": "需要冷峻锐利微斜排印时用 slnt 倾斜轴（-6° 到 -12°）。",
+        "align": "追求人文书刊韵味强调时必须启用 ital=1 切换为单层 a、花体 g 等真手写骨架。",
+        "fallback": "分清三大可变轴分工：GRAD 调墨色粗细却绝不引发折行重排；slnt 仅做机械斜切；ital 则真正切换为手写斜体骨架。",
+        "license": "分清三大可变轴分工：GRAD 调墨色粗细却绝不引发折行重排；slnt 仅做机械斜切；ital 则真正切换为手写斜体骨架。"
+      },
+      "dims": {
+        "type": "灰度等级、倾斜与斜体可变轴 · 暗房主题或鼠标悬停高亮需要微加粗时，优先调节 GRAD 轴锁死 0% Reflow 宽度零跳动。"
+      },
+      "cases": [
+        {
+          "title": "灰度等级、倾斜与斜体可变轴标准示范",
+          "scene": "上示 GRAD 0 与 +120 在固定 540pt 宽度内零换行重排，下比 slnt 机械斜切与 ital 手写单层骨架。",
+          "motion": "静态细看字形骨架与辅助线，配合长短中文对照核验排印稳健度。"
+        }
+      ],
+      "limits": [
+        "不支持可变轴的静态老旧字库仅能按传统 Regular/Italic 静态切换。",
+        "直接把普通直立字体做 CSS skew 伪斜体：笔画扭曲失真惨不忍睹。改法：调用真斜体字重或合法 slnt 轴。"
+      ],
+      "en": {
+        "name": "Grade (GRAD), Slant (slnt) & Italic (ital) Variable Axes"
+      }
+    }
+  }
+}

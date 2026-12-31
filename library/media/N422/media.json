@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "正午地中海船坞与朱红系缆柱",
+      "alt": "野兽派（横幅 3:2）独立原创示范作品：正午地中海船坞与朱红系缆柱",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-004/W0026",
+      "taskId": "F01-004",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A02/F01-004/images/01.jpg",
+      "prompt": "科利乌尔野兽派油画：朱红系缆柱切分前景，紫粉木船与翠绿渔网撞色热烈大胆，阔笔扁刷局部透出暖白底布呼吸感。",
+      "file": "example-gemini-1e7bd863.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "1248:832",
+      "sha": "1e7bd86319b4c2a4ce7f2e31adb4b212d075cd801653640b3555153353e7880f",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "科利乌尔野兽派油画：朱红系缆柱切分前景，紫粉木船与翠绿渔网撞色热烈大胆，阔笔扁刷局部透出暖白底布呼吸感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以狂野明快的野兽派粗放纯色笔触绘制山脚小车站：大面积朱红、明黄、钴蓝、翠绿与玫红直涂画布，天空、月台与山缘留出明显米白画布缝隙，空间高度压平无写实明暗过渡；右侧戴帽旅人呈鲜绿色面孔与双手、身穿橙红蓝撞色大衣，左手提棕色旧皮箱，右下红橙木长椅上坐着一只钴蓝配明黄色的猫，左侧红顶紫绿墙小车站背靠朱红钴蓝远山与紫红树丛。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6daea85141c76f515d7d43f02b26957b19f60a2a23e3d05df26cfef53d3bae29",
-      "at": "2026-12-27T15:01:57"
+      "at": "2026-12-27T15:01:57",
+      "superseded": true,
+      "supersededBy": "example-gemini-1e7bd863.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

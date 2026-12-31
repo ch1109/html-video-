@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "普鲁士蓝手工油毡版画蕨叶间蜷缩黑猫圆润刀痕滚筒印",
+      "alt": "油毡版画（W0254）原创示范作品：普鲁士蓝手工油毡版画蕨叶间蜷缩黑猫圆润刀痕滚筒印。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代独立艺术市集收藏级手工「油毡版画（Linocut Block Print）」实拍：厚实洁白微粗糙手工棉纸上，仅使用浓郁饱满的单色深普鲁士蓝（Prussian Blue）油性版画墨手工滚压印制——**清晰展现油毡胶板独有的比木刻更柔滑圆润的弧形圆刀走线、留白边缘零星跳脱的可爱微孔气眼（Chatter Marks）与真实滚筒压印斑驳墨感**；刻画一只安静蜷缩在优雅对称蕨类叶片间的修长黑猫，零文字。画幅 1:1 满出血。\nAuthentic contemporary hand-pulled single-color Linocut relief print on softly textured warm-white cotton paper, square 1:1 full-bleed. A sleek slender cat curled peacefully amidst curling rhythmic wild fern fronds, carved cleanly from soft linoleum and printed solely in rich matte deep Prussian-blue block-printing ink. Unmistakable linocut traits: fluid smooth rounded U-gouge sweeping curves (softer than brittle woodcut grain), subtle charming ink-speckle texture voids from hand-brayer rolling, and crisp graphic chatter marks radiating in the carved white backdrop. Strictly NO text, NO linoleum tools visible, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-184/W0254",
+      "taskId": "F01-184",
+      "file": "example-gemini-f4f970b8.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "f4f970b8c4e870cb1430d758c57e9c0f3ae89c7c70b87e85f6a6b44961066c2b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "圆润U刀曲线与滚筒气眼斑驳墨迹，纯正手工油毡版画。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以黑白高反差油毡版画技法刻印山脚小车站：大面积实黑墨块均匀厚实、完全没有木板纤维裂纹；天空云带、山脊纹理与草丛布满圆润流畅的弧形波浪刀痕与小豆点刻刀留白，线条拐角饱满顺滑；左侧粗犷黑线勾勒的候车亭下长椅上坐着一只猫，戴礼帽穿大衣的旅人背侧站立右手提旧皮箱，路灯周身刻出放射短圆点光晕，铁轨弯向远山。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e510beafc8b095b3bc5ce18179fc9898ac7eb0e5e08fcc23d5c63361f8595646",
-      "at": "2026-12-27T15:02:04"
+      "at": "2026-12-27T15:02:04",
+      "superseded": true,
+      "supersededBy": "F01-184",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

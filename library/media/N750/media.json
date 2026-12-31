@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "米白手工和纸上干压紫罗兰花瓣、金黄银杏叶、铁线蕨与白蕾丝花标本",
+      "alt": "植物压花（W0564）：近乎扁平自然顶光俯拍真实干压花卉标本，叶脉薄透与手工和纸长纤维清晰可见。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "米白手工和纸干压植物标本，半透明紫罗兰花瓣、银杏叶、铁线蕨与蕾丝花平铺，自然纤维脉络，4:5 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N750",
+      "taskId": "W10-N750",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-4/images/N750.jpg",
+      "file": "example-gemini-46acab44.webp",
+      "type": "image",
+      "width": 895,
+      "height": 1120,
+      "aspectRatio": "0.80",
+      "sha": "46acab442a0f1b036e3b00ce3783531ac20deb33c183d9456055b1acc678a089",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "花瓣微褪旧半透明与铁线蕨纤细茎脉极真，极具植物标本馆典藏美学。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:42:05"
+    },
+    {
+      "role": "example",
       "subject": "干花压花植物标本拼贴",
       "alt": "垂直俯拍微距实景照片，微暖米白色带植物纤维颗粒的手工棉麻纸铺满整张 16:9 画布。纸面上平贴着完全压扁干燥的真实野菊花朵、舒展的绿色蕨类羽叶、紫黄配色三色堇花瓣以及多根纤细干茎与小叶。花瓣薄透可见天然脉络和边缘微卷干燥痕迹，投影极薄几无厚度，整体呈柔和微褪的奶油黄、暗紫粉与旧橄榄绿色调，无文字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "b51bb9d95876270640f7f1b722a0397b4b81aa8de1ddeb231c2c258b4e1926e2",
-      "at": "2026-12-27T18:56:21"
+      "at": "2026-12-27T18:56:21",
+      "superseded": true
     }
   ]
 }

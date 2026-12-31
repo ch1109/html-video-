@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F14-P0-02 尾屏推荐位与互动落版 · End Screen Layout</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0F0E0D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Helvetica Neue", -apple-system, sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function makeBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const sampleX = t => ((ax * t + bx) * t + cx) * t;
+    const sampleY = t => ((ay * t + by) * t + cy) * t;
+    const sampleDerivX = t => (3 * ax * t + 2 * bx) * t + cx;
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const err = sampleX(t) - x;
+        if (Math.abs(err) < 1e-5) break;
+        const d = sampleDerivX(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= err / d;
+      }
+      return sampleY(Math.max(0, Math.min(1, t)));
+    };
+  }
+  const easeOut = makeBezier(0.22, 1, 0.36, 1);
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const prog = (t, a, b) => clamp01((t - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Deterministic film grain pattern
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gctx = grainCanvas.getContext('2d');
+  const gImg = gctx.createImageData(256, 256);
+  let seed = 8842107;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = Math.floor(rand() * 255);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v;
+    gImg.data[i + 3] = 13;
+  }
+  gctx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  // Simulated warm-gray cinema tail shot inside rect (x, y, w, h)
+  function drawMainFilmFrame(c, x, y, w, h, t) {
+    c.save();
+    c.beginPath();
+    c.rect(x, y, w, h);
+    c.clip();
+
+    // Warm dusk atmospheric sky gradient
+    const sky = c.createLinearGradient(x, y, x, y + h);
+    sky.addColorStop(0, '#5A554E');
+    sky.addColorStop(0.45, '#9A8C7B');
+    sky.addColorStop(0.72, '#C8B49B');
+    sky.addColorStop(1, '#3D3731');
+    c.fillStyle = sky;
+    c.fillRect(x, y, w, h);
+
+    // Slow drifting dusk sun glow
+    const sunX = x + w * (0.62 + 0.03 * Math.sin(t * 0.6));
+    const sunY = y + h * 0.46;
+    const sunG = c.createRadialGradient(sunX, sunY, w * 0.02, sunX, sunY, w * 0.48);
+    sunG.addColorStop(0, 'rgba(255, 240, 214, 0.85)');
+    sunG.addColorStop(0.4, 'rgba(219, 178, 134, 0.32)');
+    sunG.addColorStop(1, 'rgba(120, 100, 82, 0)');
+    c.fillStyle = sunG;
+    c.fillRect(x, y, w, h);
+
+    // Layered minimalist mountain ridges
+    c.fillStyle = '#4B443D';
+    c.beginPath();
+    c.moveTo(x, y + h);
+    c.lineTo(x, y + h * 0.66);
+    c.lineTo(x + w * 0.28, y + h * 0.56);
+    c.lineTo(x + w * 0.55, y + h * 0.64);
+    c.lineTo(x + w * 0.82, y + h * 0.52);
+    c.lineTo(x + w, y + h * 0.60);
+    c.lineTo(x + w, y + h);
+    c.closePath();
+    c.fill();
+
+    c.fillStyle = '#2B2723';
+    c.beginPath();
+    c.moveTo(x, y + h);
+    c.lineTo(x, y + h * 0.78);
+    c.lineTo(x + w * 0.36, y + h * 0.72);
+    c.lineTo(x + w * 0.72, y + h * 0.80);
+    c.lineTo(x + w, y + h * 0.74);
+    c.lineTo(x + w, y + h);
+    c.closePath();
+    c.fill();
+
+    // Subtle film playback progress bar along very bottom of docked video
+    c.fillStyle = 'rgba(242, 239, 233, 0.25)';
+    c.fillRect(x, y + h - 3, w, 3);
+    c.fillStyle = '#D14933';
+    c.fillRect(x, y + h - 3, w * (0.88 + 0.12 * (t / DURATION)), 3);
+
+    c.restore();
+  }
+
+  // Thumbnail 1: Glacier Light & Shadow (abstract ice-blue/slate geometric forms)
+  function drawGlacierThumb(c, x, y, w, h, t) {
+    c.save();
+    c.beginPath();
+    c.rect(x, y, w, h);
+    c.clip();
+
+    const g = c.createLinearGradient(x, y, x + w, y + h);
+    g.addColorStop(0, '#C7D3DA');
+    g.addColorStop(0.5, '#899FA9');
+    g.addColorStop(1, '#364A54');
+    c.fillStyle = g;
+    c.fillRect(x, y, w, h);
+
+    const shift = Math.sin(t * 0.9) * 6;
+    // Crisp faceted glacier wedges
+    c.fillStyle = '#E6EEF2';
+    c.beginPath();
+    c.moveTo(x + w * 0.12 + shift, y + h);
+    c.lineTo(x + w * 0.44 + shift, y + h * 0.26);
+    c.lineTo(x + w * 0.62 + shift, y + h);
+    c.closePath();
+    c.fill();
+
+    c.fillStyle = '#536D7A';
+    c.beginPath();
+    c.moveTo(x + w * 0.44 + shift, y + h * 0.26);
+    c.lineTo(x + w * 0.84 + shift, y + h);
+    c.lineTo(x + w * 0.62 + shift, y + h);
+    c.closePath();
+    c.fill();
+
+    c.fillStyle = 'rgba(22, 30, 36, 0.35)';
+    c.fillRect(x, y + h * 0.78, w, h * 0.22);
+    c.restore();
+  }
+
+  // Thumbnail 2: Paper Architecture (warm stone geometric light & shadow planes)
+  function drawPaperArchThumb(c, x, y, w, h, t) {
+    c.save();
+    c.beginPath();
+    c.rect(x, y, w, h);
+    c.clip();
+
+    c.fillStyle = '#D9D0C3';
+    c.fillRect(x, y, w, h);
+
+    const shift = Math.cos(t * 0.8) * 5;
+    // Architectural paper folds
+    c.fillStyle = '#EFECE5';
+    c.beginPath();
+    c.moveTo(x + w * 0.08, y + h);
+    c.lineTo(x + w * 0.38 + shift, y + h * 0.16);
+    c.lineTo(x + w * 0.66 + shift, y + h * 0.16);
+    c.lineTo(x + w * 0.46, y + h);
+    c.closePath();
+    c.fill();
+
+    c.fillStyle = '#9D9181';
+    c.beginPath();
+    c.moveTo(x + w * 0.66 + shift, y + h * 0.16);
+    c.lineTo(x + w * 0.92, y + h * 0.48);
+    c.lineTo(x + w * 0.78, y + h);
+    c.lineTo(x + w * 0.46, y + h);
+    c.closePath();
+    c.fill();
+
+    // Subtle sunlit diagonal shadow
+    c.fillStyle = 'rgba(35, 30, 26, 0.22)';
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x + w * 0.32, y);
+    c.lineTo(x + w * 0.14, y + h);
+    c.lineTo(x, y + h);
+    c.closePath();
+    c.fill();
+
+    c.restore();
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    // 1. Warm charcoal editorial darkroom background
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#191816');
+    bg.addColorStop(1, '#121110');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Main film frame transition: Fullscreen (0,0,1280,720) -> Top-Left Safe Box (128,72,624,351)
+    const shrinkP = easeOut(prog(t, 0.45, 1.55));
+    const vx = lerp(0, 128, shrinkP);
+    const vy = lerp(0, 72, shrinkP);
+    const vw = lerp(1280, 624, shrinkP);
+    const vh = lerp(720, 351, shrinkP);
+
+    // 10% Title-Safe Hairline Guide Box (128, 72, 1024, 576)
+    const safeP = easeOut(prog(t, 0.85, 1.65));
+    if (safeP > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = safeP;
+      ctx.strokeStyle = 'rgba(242, 239, 233, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 6]);
+      ctx.strokeRect(128.5, 72.5, 1024, 576);
+      ctx.setLineDash([]);
+
+      // Micro safe-area label at top-right outer corner
+      ctx.fillStyle = 'rgba(242, 239, 233, 0.34)';
+      ctx.font = `500 10px ${FONT_MONO}`;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('10% TITLE SAFE  //  1024 × 576', 1152, 64);
+
+      ctx.textAlign = 'left';
+      ctx.fillText('END SCREEN LAYOUT  //  SWISS 12-COL', 128, 64);
+      ctx.restore();
+    }
+
+    // 3. Two 16:9 Recommendation Video Slots aligned to right column (x=780, w=372, h=209)
+    const slot1P = easeOut(prog(t, 1.15, 2.05));
+    const slot2P = easeOut(prog(t, 1.38, 2.28));
+
+    function drawRecSlot(p, sx, sy, sw, sh, drawArt, label, dur) {
+      if (p <= 0.001) return;
+      ctx.save();
+      ctx.globalAlpha = p;
+      const slideX = lerp(36, 0, p);
+      ctx.translate(slideX, 0);
+
+      drawArt(ctx, sx, sy, sw, sh, t);
+
+      // Clean 1px hairline border (no thick SaaS box)
+      ctx.strokeStyle = 'rgba(242, 239, 233, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(sx + 0.5, sy + 0.5, sw - 1, sh - 1);
+
+      // Subtle bottom gradient scrim for legible title
+      const scrim = ctx.createLinearGradient(sx, sy + sh - 66, sx, sy + sh);
+      scrim.addColorStop(0, 'rgba(18, 17, 16, 0)');
+      scrim.addColorStop(1, 'rgba(18, 17, 16, 0.84)');
+      ctx.fillStyle = scrim;
+      ctx.fillRect(sx, sy + sh - 66, sw, 66);
+
+      // Crisp Chinese title & duration
+      ctx.fillStyle = '#F2EFE9';
+      ctx.font = `500 16px ${FONT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(label, sx + 14, sy + sh - 12);
+
+      ctx.fillStyle = 'rgba(242, 239, 233, 0.72)';
+      ctx.font = `500 11px ${FONT_MONO}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(dur, sx + sw - 14, sy + sh - 14);
+      ctx.restore();
+    }
+
+    drawRecSlot(slot1P, 780, 72, 372, 209, drawGlacierThumb, '上一期 · 冰川光影', '12:40');
+    drawRecSlot(slot2P, 780, 310, 372, 209, drawPaperArchThumb, '精选 · 纸艺建筑', '08:15');
+
+    // Bottom-right subtle next-up caption strip aligned with right column
+    const metaP = easeOut(prog(t, 1.65, 2.45));
+    if (metaP > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = metaP;
+      ctx.fillStyle = 'rgba(242, 239, 233, 0.16)';
+      ctx.fillRect(780, 548, 372, 1);
+      ctx.fillStyle = 'rgba(242, 239, 233, 0.56)';
+      ctx.font = `400 13px ${FONT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('即将自动播放下一支档案影像', 780, 562);
+
+      const remSec = Math.max(1, Math.ceil(5.0 - t));
+      ctx.fillStyle = '#D14933';
+      ctx.font = `600 13px ${FONT_MONO}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`00:0${remSec}`, 1152, 562);
+      ctx.restore();
+    }
+
+    // 4. Bottom-Left Circular Subscribe / Follow Badge + Channel Lockup (aligned under primary frame)
+    const subP = easeOut(prog(t, 1.30, 2.20));
+    if (subP > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = subP;
+      const slideY = lerp(24, 0, subP);
+      ctx.translate(0, slideY);
+
+      const cx = 186, cy = 544, r = 52;
+
+      // Circular badge base
+      ctx.fillStyle = '#23211E';
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle outer hairline + vermilion animated progress arc
+      ctx.strokeStyle = 'rgba(242, 239, 233, 0.20)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const ringP = easeOut(prog(t, 1.50, 4.80));
+      ctx.strokeStyle = '#D14933';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ringP);
+      ctx.stroke();
+
+      // Minimal geometric channel mark inside circular badge
+      ctx.strokeStyle = '#F2EFE9';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 17, -Math.PI * 0.75, Math.PI * 0.65);
+      ctx.stroke();
+      ctx.fillStyle = '#D14933';
+      ctx.beginPath();
+      ctx.arc(cx + 10, cy + 9, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subscribe label beside circle
+      ctx.fillStyle = '#F2EFE9';
+      ctx.font = `500 22px ${FONT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('关注 · 物候视界', cx + 76, cy - 12);
+
+      ctx.fillStyle = 'rgba(242, 239, 233, 0.56)';
+      ctx.font = `400 14px ${FONT_SANS}`;
+      ctx.fillText('每周五更新自然与建筑工艺影像志', cx + 76, cy + 16);
+
+      ctx.restore();
+    }
+
+    // 5. Draw primary cinema tail frame on top so the fullscreen -> docked transition is seamless
+    drawMainFilmFrame(ctx, vx, vy, vw, vh, t);
+    if (shrinkP > 0.05) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(242, 239, 233, ${0.22 * shrinkP})`;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(vx + 0.5, vy + 0.5, vw - 1, vh - 1);
+      ctx.restore();
+    }
+
+    // Film grain overlay
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  let startTs = null;
+  function loop(ts) {
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

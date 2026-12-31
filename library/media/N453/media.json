@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "微凸曲面厚玻璃屏下 RGB 荧光点阵发光几何龟背竹盆栽 CRT",
+      "alt": "CRT 显示器美学（W0542）原创示范作品：微凸曲面厚玻璃屏下 RGB 荧光点阵发光几何龟背竹盆栽 CRT。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具物理真实感的「CRT 显示器美学（CRT Display Aesthetic）」：画面呈明显微凸球面弧形枕形/桶形厚玻璃屏幕曲面与深沉四角暗角，屏幕内部显示一幅安静复古的深蓝绿背景发光几何线框陶盆与像素龟背竹，贴近可见清晰的红绿蓝（RGB）垂直荧光磷光点阵栅格（Aperture Grille）、细密水平暗线与高亮处柔和玻璃泛晕。严禁任何电视塑料外框或文字！画幅 4:3 满出血。\nAuthentic close-up CRT phosphor display aesthetic filling the entire 4:3 frame (strictly NO plastic TV bezel or living room desk). Viewed through subtly curved thick convex glass curving softly at the heavily vignetted dark corners, a simple retro glowing geometric illustration of a potted monstera plant sits on deep midnight teal-black; unmistakable micro-detail of RGB vertical phosphor aperture grille subpixels, delicate dark horizontal scanlines, and soft optical halation blooming across bright cyan and amber highlights, strictly ZERO readable text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-260/W0542",
+      "taskId": "F01-260",
+      "file": "example-gemini-74a57094.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "74a57094cd752ab8d6cc146a6f1d871a9c484037c2b0cc3c1dcc63cd756568e4",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰肉眼可见 RGB 垂直荧光栅格亚像素、曲面枕形暗角与光学泛晕。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以隔着老式微凸显像管玻璃屏观看的 CRT 显示器美学呈现暮色山脚小车站：四周边角带黑边圆弧桶形曲面畸变与压暗暗角，全图横向铺满等距清晰的水平扫描暗线，天空与阴影处可见细密荧光光栅纹理，左侧屋檐暖黄吊灯向外泛出柔和荧光光晕；左下木长椅上坐着一只猫，中左穿格纹大衣的女子右手提旧皮箱立于月台，铁轨弯入青黛群山，零 OSD 菜单字符。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "bafdd79d6e4c3a9f4c7404cb380f65aa1a3401ded922f7a96f863cb453e99ffc",
-      "at": "2026-12-27T15:02:07"
+      "at": "2026-12-27T15:02:07",
+      "superseded": true,
+      "supersededBy": "F01-260",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

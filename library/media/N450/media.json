@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暮蓝海港防波堤孤灯海鸥与左侧炽橙红垂直漏光胶片",
+      "alt": "漏光胶片（W0357）原创示范作品：暮蓝海港防波堤孤灯海鸥与左侧炽橙红垂直漏光胶片。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实老相机后盖密封老化造成的 35mm 漏光胶片实拍：阴沉蓝灰的黄昏海面与混凝土防波堤上有一对远行海鸥与孤立灯柱，画面左侧约三分之一边缘至底部自然渗入炽热火橙、琥珀红与暖黄的不规则垂直漏光雾晕，局部冲淡暗部并染出通透烧蚀光斑，右侧仍保留冷冽克制的胶片影调与自然颗粒。画幅 3:2 满出血，零文字。\nAuthentic 35mm film photograph with genuine analog camera light leak, 3:2 horizontal full-bleed. Quiet slate-blue dusk along a concrete coastal breakwater with a lone weathered post and two seagulls; along the left vertical edge, raw fiery orange, crimson red, and amber sunlight bleeds unevenly across the emulsion into the dark shadows, gently washing out contrast locally while the right side stays cool and grainy. Genuine optical light-leak fogging, strictly NO artificial digital rainbow flare, NO text, NO borders.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-235/W0357",
+      "taskId": "F01-235",
+      "file": "example-gemini-65514cb4.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "65514cb450e360aa584456f2aee42a8072be46e24152e27ebe2ad88ba5e954ef",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "左侧火橙乳剂烧蚀雾晕自然冲淡暗部，右侧冷海影调克制高级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以明显边缘漏光的复古胶片实拍质感呈现山脚小车站：画面左侧边缘渗入大片炽橙与火红色模糊竖向光带与雾晕，将左侧山坡、铁轨与树丛暗部冲淡泛彩、反差显著下降；画面右侧未受漏光区域仍保持清晰胶片颗粒与正常曝光，右侧木棚下长椅趴着一只猫，中右穿军绿外套的男子左手提旧皮箱面向延伸向远山的铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "2a1272ed7a4859f7f98bc3b167e356050c59ac22342429a8df3b31fcb17415be",
-      "at": "2026-12-27T15:02:06"
+      "at": "2026-12-27T15:02:06",
+      "superseded": true,
+      "supersededBy": "F01-235",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

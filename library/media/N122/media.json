@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "雨后湿润十字路口斑马线彩色雨伞90度正顶俯拍",
+      "alt": "F11 正顶俯拍（W0671）原创示范作品：雨后湿润十字路口斑马线彩色雨伞90度正顶俯拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "都市纪实航拍摄影示范「正顶俯拍（Bird's-Eye Top-Down Shot）」：**严格 90° 垂直向地俯拍**雨后微湿反光的深炭灰沥青路口与白色斑马线，五六把极具秩序与张力分布的明黄、朱红、深蓝与透明圆弧雨伞点缀其中，行人拉长映在湿润路面的微弱倒影与清晰白色标线将真实街景转化为惊艳的平面几何摄影构图；冷冽阴天真实街拍质感。画幅 3:4 满出血无边框。\nCrisp authentic documentary street photograph shot strictly 90 degrees straight down (true bird's-eye top-down angle), vertical 3:4 full-bleed. Rain-slicked dark asphalt urban crosswalk intersection crossed by bold parallel white zebra stripes. Six pedestrians viewed directly overhead carry circular umbrellas in vivid mustard yellow, crimson red, deep navy, and clear translucent plastic distributed organically across the wet pavement, accompanied by subtle elongated soft reflections and dark damp sheen. Realistic overcast city daylight, crisp candid lens optics, genuine street grit. Strictly no text, no painted arrows with words, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3B/F11-002/W0671",
+      "taskId": "F11-002",
+      "file": "example-gemini-2c207252.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "2c2072523d92c7bed5da8e40134e1621d727e25a3bda78749e44a0533b22bd33",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "严格90度垂直俯拍，黑白斑马线与彩色雨伞构成绝佳街拍几何秩序与湿润反光。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:16:14"
+    },
+    {
+      "role": "example",
       "subject": "坐着看",
       "alt": "平视坐在深色木桌对面拍摄，前景陶瓷面粉碗挡住面团下半部，双手正按揉面团，左侧有擀面杖与三只鸡蛋，右侧有蓝格子布，后方为虚化的厨房与人物上半身。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",

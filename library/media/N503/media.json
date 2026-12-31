@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "阿尔卑斯雪峰日出与短促平行色条光晕",
+      "alt": "分色主义（W0023）原创示范作品：阿尔卑斯雪峰日出与短促平行色条光晕。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "意大利分色主义（Divisionism）油画：黎明第一缕日光掠过险峻阿尔卑斯雪峰与高山草甸，整幅画面由纤细、短促、有方向的平行丝状纯色笔触（而非圆形点彩圆点）交织铺陈，洋红、柠檬黄、天蓝与紫罗兰长短笔锋彼此分离闪烁，营造出空气发光的银色振动感。画幅 4:3 满出血无边框。\nAuthentic Italian Divisionism oil painting (distinct from circular dot Pointillism), horizontal 4:3 full-bleed. Crisp alpine sunrise illuminating jagged snow-dusted mountain ridges, a mirror-like high-altitude tarn, and frosted larch trees in the foreground. Built entirely from directional short fine thread-like parallel strokes of pure separated pigments — pale gold, rose magenta, cerulean, violet, and icy white — vibrating side-by-side along the contours of rock and sky to radiate dazzling alpine luminescence. Strictly no round uniform polka dots, no smeared digital gradients, no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-061/W0023",
+      "taskId": "F01-061",
+      "file": "example-gemini-48f0bdb8.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "48f0bdb849fd1239516182658ac57bbaeee0202a353ad9b6cc4f8cb3219270ea",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "精准采用方向性短促丝缕平行色条而非圆点，雪峰倒影发光银辉极其惊艳，与点彩形成清晰专业区隔。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以分色主义宽短矩形马赛克砖块状纯色笔触绘制山谷小车站：天空、层叠山体、石砌站房墙面与石板月台全部由宽大清晰的短矩形色块按放射与斜向节奏并排铺设，色块间保留细微浅米色画布缝隙，暖黄橙红与钴蓝紫绿互补纯色直接并置，呈现出耀眼闪烁光感；左下木长椅上坐着一只三花猫，中左背影戴帽背双肩包的旅人右手提旧皮箱立于月台，右侧笔直铁轨伸向远山谷口，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d1de569c6953c17908b3dbce9c227dff6b5e91b5a3086de7d6a8ca844beebb3f",
-      "at": "2026-12-27T18:54:57"
+      "at": "2026-12-27T18:54:57",
+      "superseded": true,
+      "supersededBy": "F01-061",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

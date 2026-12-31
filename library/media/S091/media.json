@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "长曝光夜间无人海滩冷白与暖琥珀双螺旋光轨及沙滩镜像倒影光绘摄影",
+      "alt": "光绘艺术（W0544）：三脚架长曝光实拍，深蓝夜空与潮湿退潮沙滩间挥出双螺旋光带，礁石锐利，严格保留原 before/after 对照。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实长曝光夜间海滩光绘摄影，三脚架冷白与暖琥珀 LED 光棒在深蓝夜空与潮湿沙滩倒影间挥出的优雅光轨，16:9 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/S091",
+      "taskId": "W10-S091",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-4/images/S091.jpg",
+      "file": "example-gemini-d4f9f7bf.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1.78",
+      "sha": "d4f9f7bfadf9e4b1f947c970d33fcffe4b18155614c2492206465bb44aaa1bbc",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "光轨平滑连贯与潮湿沙滩精准镜像反射极真实，严保原 before/after 未受破坏。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:42:05"
+    },
+    {
+      "role": "example",
       "subject": "沙滩上的光圈",
       "alt": "深蓝夜空与平静海平线前的空沙滩上，画面正中站着淡化半透明的人影，头顶上方连着三个橙色长曝光光圈，火花坠落并照亮湿沙面，映出大片橙色反光。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "57aacde7c67d9eb28e35b1ba9d02d029b12c05e5f210e0e09bc3681f808f9c00",
-      "at": "2026-12-25T09:15:14"
+      "at": "2026-12-25T09:15:14",
+      "superseded": true
     },
     {
       "role": "example",
@@ -31,7 +58,8 @@
       "width": 1344,
       "height": 756,
       "sha": "3b9e767d16523dc6c8c6a46317340ebcd8ffef436088165eb12581172a29446a",
-      "at": "2026-12-25T09:15:14"
+      "at": "2026-12-25T09:15:14",
+      "superseded": true
     },
     {
       "role": "before",

@@ -1,0 +1,56 @@
+{
+  "id": "N1429",
+  "items": [
+    {
+      "role": "before",
+      "subject": "对照基准 · 午后梧桐林荫街女子肖像：24mm 广角近距背景后缩拉伸 vs 50mm 标准焦段自然比例透视对照",
+      "alt": "锁定同一驼色大衣女子画幅高度不变：前态 24mm 令红砖街巷与梧桐急剧向后退缩拉伸，后态 50mm 呈现从容自然的人眼透视距离。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Normal Lens Natural Perspective (50mm) (标准焦段自然透视): 锁定完全相同半身人物画幅占比，对比 24mm 广角近距拉伸与 50mm 标准焦段自然空间透视。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1906/N1429/before",
+      "file": "before-c193e7aa.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "c193e7aab77024b05ad7eeca642ae96cfadb5568a58f7054b26ca1f357e4937a",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "after",
+      "subject": "标准光学 · 午后梧桐林荫街女子肖像：24mm 广角近距背景后缩拉伸 vs 50mm 标准焦段自然比例透视对照",
+      "alt": "锁定同一驼色大衣女子画幅高度不变：前态 24mm 令红砖街巷与梧桐急剧向后退缩拉伸，后态 50mm 呈现从容自然的人眼透视距离。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Normal Lens Natural Perspective (50mm) (标准焦段自然透视): 锁定完全相同半身人物画幅占比，对比 24mm 广角近距拉伸与 50mm 标准焦段自然空间透视。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1906/N1429/after",
+      "file": "after-0668ec1d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "0668ec1d1416e2ff0b27841aedf6aa30517dcc175a693f02320a45ac08453b42",
+      "at": "2026-12-30T22:27:54"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 标准焦段自然透视",
+      "alt": "锁定同一驼色大衣女子画幅高度不变：前态 24mm 令红砖街巷与梧桐急剧向后退缩拉伸，后态 50mm 呈现从容自然的人眼透视距离。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Optical camera physics before/after comparison for Normal Lens Natural Perspective (50mm) (标准焦段自然透视): 锁定完全相同半身人物画幅占比，对比 24mm 广角近距拉伸与 50mm 标准焦段自然空间透视。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P0/W1906/N1429/example",
+      "file": "after-0668ec1d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "0668ec1d1416e2ff0b27841aedf6aa30517dcc175a693f02320a45ac08453b42",
+      "at": "2026-12-30T22:27:54"
+    }
+  ]
+}

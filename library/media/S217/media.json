@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "三色错版套印孔版印刷温室仙人掌与喷壶",
+      "alt": "孔版印刷（竖幅 3:4）独立原创示范作品：三色错版套印孔版印刷温室仙人掌与喷壶",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-015/W0259",
+      "taskId": "F01-015",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/E02/F01-015/images/01.jpg",
+      "prompt": "三色 Risograph 孔版印刷：温室仙人掌与长嘴喷壶，荧光粉/联邦蓝/向日葵黄叠印颗粒网点与轻微错位极具独立书展韵味。",
+      "file": "example-gemini-496c6ec3.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "864:1152",
+      "sha": "496c6ec3c423ccf8d8ce75a15103aad9c008958fa7c23b2b636d2d8e3b2fed0a",
+      "qualityScore": 96,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "三色 Risograph 孔版印刷：温室仙人掌与长嘴喷壶，荧光粉/联邦蓝/向日葵黄叠印颗粒网点与轻微错位极具独立书展韵味。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "等车的一排人",
       "alt": "干净的米白粗纸上仅用荧光粉红与深蓝绿双色半透明油墨印出等车队列：左侧是一块无字空白公交站牌，向右排开五位侧面行人（撑伞、牵狗、背大提琴盒、提袋与戴毛线帽），粉红与蓝绿叠印处化作深紫黑，站牌杆、衣物与脚下影子边缘有清晰微错位，墨色内部带明显孔版颗粒而留白纸面干净。",
       "tool": "Gemini 内置生图工具（image_gen:generate_image）",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3e95a2d1a1c28e241e5f83d216ee4d353ca0dc70dac18ac6222465f4b91442d8",
-      "at": "2026-12-25T11:06:01"
+      "at": "2026-12-25T11:06:01",
+      "superseded": true,
+      "supersededBy": "example-gemini-496c6ec3.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ba88e6e4c3be3315a8b3937b32c892bc68086dd37044ddae86e67adee7b897d4",
-      "at": "2026-12-25T11:06:01"
+      "at": "2026-12-25T11:06:01",
+      "superseded": true,
+      "supersededBy": "example-gemini-496c6ec3.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -47,7 +80,10 @@
       "width": 1344,
       "height": 756,
       "sha": "aeaceb1ac729230a4d8f37ece853b0f62d8813e47db017dec06a79c2f9ee359f",
-      "at": "2026-12-27T18:54:52"
+      "at": "2026-12-27T18:54:52",
+      "superseded": true,
+      "supersededBy": "example-gemini-496c6ec3.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

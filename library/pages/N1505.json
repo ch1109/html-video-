@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1505",
+  "enName": "Vertical Micro-Drama Twist",
+  "definition": "面向单手竖屏场景，以 0–2 秒近景强冲突钩子、高密度人物反差对峙与关键物证瞬时反转，打造强追更节奏。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "高张力近景对峙构图与强烈冷暖反差证据帧，紧凑完成三拍反转断章",
+  "howToMake": [
+    "第一帧直接贴脸给出悬念关系或反常道具，省掉一切慢热铺垫。",
+    "对峙反拍控制高对比明暗冷暖反差，确保小屏一眼分清敌我。",
+    "结尾定格在关键证据落地与人物惊愕一瞬干脆断章。"
+  ],
+  "commonPitfalls": [
+    "前 5 秒拍远景建筑与人物慢慢走路：小屏信息流直接被划走。",
+    "所有反转仅靠台词干喊没有视觉物证支撑：显得悬浮失真。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "冲突近景钩子 → 人物反差对峙 → 关键证据反转 → 悬念卡点断章"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「竖屏微短剧反转剧」整片风格：围绕四幕节奏（冲突近景钩子 → 人物反差对峙 → 关键证据反转 → 悬念卡点断章）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Vertical Micro-Drama Twist visual structure: 4-act pacing (冲突近景钩子, 人物反差对峙, 关键证据反转, 悬念卡点断章), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1505/video-e0c31c0b.mp4",
+      "title": "竖屏微短剧反转剧 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "品牌短片",
+      "storyNote": "高张力近景对峙构图与强烈冷暖反差证据帧，紧凑完成三拍反转断章",
+      "highlights": "冲突近景钩子 → 人物反差对峙 → 关键证据反转 → 悬念卡点断章",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "冲突近景钩子"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "人物反差对峙"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "关键证据反转"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "悬念卡点断章"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

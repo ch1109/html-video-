@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "元明文人披麻皴水墨薄染淡赭花青浅绛山水",
+      "alt": "浅绛山水（W0124）原创示范作品：元明文人披麻皴水墨薄染淡赭花青浅绛山水。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "幽淡平远的元明文人「浅绛山水（Qianjiang Light-Ochre Landscape）」纸本：**严格以苍润松秀的水墨披麻皴与线条骨法为绝对主角，仅在山坡向阳处、茅亭屋瓦与秋叶间施以极清淡薄透的暖赭石与微量花青水色轻染**，远低于青绿山水的艳丽度，散发出淡泊宁静的文人隐逸诗意，零题跋假印章。画幅 3:2 满出血无边框。\nPoetic classical Yuan/Ming literati Qianjiang (light-ochre tinted ink) landscape painting on soft warm raw paper, horizontal 3:2 full-bleed. Calm undulating river hills, rocky banks, distant tranquil mountains, and tiny humble thatched riverbank pavilions modeled primarily in delicate rhythmic hemp-fiber charcoal ink strokes (Pima Cun) and refined wet ink washes, lightly breathed over only with whisper-thin pale burnt-sienna ochre and subtle cool indigo tints. Far softer and quieter than vivid blue-and-green landscapes. Strictly ZERO calligraphy, ZERO red seals, no scroll border.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-134/W0124",
+      "taskId": "F01-134",
+      "file": "example-gemini-000b0672.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "000b06725c4f172248bc1ccefe773ffa053206cc3e87ea2595ede2c2d99142d3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "披麻皴水墨骨法主导，极淡赭石花青轻染，幽淡诗意。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "暖白宣纸浅绛山水画。以传统细密墨线与披麻皴构成群山与古松骨架，仅施以极薄透明的暖浅赭石与淡花青灰罩染，绝无厚重不透明青绿矿物色；左下木构瓦顶站亭长椅上卧着一只猫，戴帽旅人立于拉杆箱旁望向右侧蜿蜒入谷的铁轨与云雾山峰，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8de2dabaae92918a3dd26b4ed6b0b4b5f5962533c4f195cf156048d3f900df87",
-      "at": "2026-12-27T18:55:16"
+      "at": "2026-12-27T18:55:16",
+      "superseded": true,
+      "supersededBy": "F01-134",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

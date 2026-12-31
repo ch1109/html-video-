@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-10 — Frequency-Band Reactive Visualization</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111214;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    width: 1280px;
+    height: 720px;
+    display: block;
+    background: #111214;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).has("export");
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial, sans-serif';
+  const FONT_MONO = '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace';
+
+  const C_BG = "#111214";
+  const C_INK = "#F4F4F1";
+  const C_MUTED = "#7B7E87";
+  const C_RULE = "#25282F";
+  const C_RMS = "#686C76";
+  const C_BASS = "#D94228";
+  const C_MID = "#EAE8E1";
+  const C_HIGH = "#3D8BFF";
+
+  // Deterministic musical impulse envelope over 4.0s loop (120 BPM)
+  function impulseTrain(t, times, decay, weights) {
+    let sum = 0;
+    for (let i = 0; i < times.length; i++) {
+      let dt = t - times[i];
+      if (dt < 0) dt += DURATION;
+      const w = weights ? weights[i] : 1.0;
+      sum += w * Math.exp(-decay * dt);
+    }
+    return Math.min(1.0, sum);
+  }
+
+  // Kick drum hits on quarter notes (0.5s intervals)
+  const BASS_TIMES = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5];
+  const BASS_WEIGHTS = [1.0, 0.72, 0.92, 0.74, 1.0, 0.72, 0.88, 0.80];
+
+  // Mid synth/chord syncopated accents
+  const MID_TIMES = [0.25, 0.75, 1.25, 1.625, 2.25, 2.75, 3.25, 3.75];
+  const MID_WEIGHTS = [0.82, 0.96, 0.76, 0.90, 0.85, 0.98, 0.80, 0.72];
+
+  // High hi-hat crisp 16th-note subdivisions
+  const HIGH_TIMES = [];
+  const HIGH_WEIGHTS = [];
+  for (let i = 0; i < 32; i++) {
+    HIGH_TIMES.push(i * 0.125);
+    const accent = i % 4 === 2 ? 0.95 : i % 2 === 1 ? 0.62 : 0.38;
+    HIGH_WEIGHTS.push(accent);
+  }
+
+  function getSpectrum(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    // 1) BASS: slow, deep, heavy low-frequency pulse
+    const bassEnv = impulseTrain(t, BASS_TIMES, 5.2, BASS_WEIGHTS);
+    const bassSwell = 0.14 + 0.08 * Math.sin(t * Math.PI * 1.0);
+    const bassLevel = Math.min(1, bassSwell + bassEnv * 0.86);
+
+    // 2) MID: rhythmic melodic phrase modulation
+    const midEnv = impulseTrain(t, MID_TIMES, 8.5, MID_WEIGHTS);
+    const midWave = 0.16 + 0.12 * Math.sin(t * Math.PI * 2.0 - 0.6);
+    const midLevel = Math.min(1, midWave + midEnv * 0.82);
+
+    // 3) HIGH: sharp crisp rapid transients
+    const highEnv = impulseTrain(t, HIGH_TIMES, 26.0, HIGH_WEIGHTS);
+    const highLevel = Math.min(1, 0.08 + highEnv * 0.90);
+
+    // Combined flat RMS scalar (drives left rigid array)
+    const rmsLevel = Math.min(1, 0.48 * bassLevel + 0.34 * midLevel + 0.18 * highLevel);
+
+    return { t, bassLevel, midLevel, highLevel, rmsLevel };
+  }
+
+  function render(sec) {
+    const sp = getSpectrum(sec);
+
+    ctx.fillStyle = C_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    const padX = 76;
+
+    // Top Header
+    ctx.fillStyle = C_INK;
+    ctx.font = `600 21px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("10  /  FREQUENCY-BAND REACTIVE VISUALIZATION", padX, 54);
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    ctx.fillText(`120 BPM   ·   ${sp.t.toFixed(2)}s / 4.00s`, W - padX, 54);
+
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, 82);
+    ctx.lineTo(W - padX, 82);
+    ctx.stroke();
+
+    // Vertical split divider between Left (SINGLE RMS) & Right (3-BAND FFT)
+    const midX = W / 2;
+    ctx.strokeStyle = C_RULE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(midX, 118);
+    ctx.lineTo(midX, 646);
+    ctx.stroke();
+
+    const baseLineY = 564;
+    const maxBarH = 340;
+    const topRefY = baseLineY - maxBarH;
+
+    // Subtle horizontal dB grid lines across both halves
+    const dbLevels = [
+      { label: "0 dB", frac: 1.0 },
+      { label: "-6 dB", frac: 0.5 },
+      { label: "-12 dB", frac: 0.25 }
+    ];
+    dbLevels.forEach((d) => {
+      const y = baseLineY - d.frac * maxBarH;
+      ctx.save();
+      ctx.setLineDash([3, 6]);
+      ctx.strokeStyle = "#1E2127";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX, y);
+      ctx.lineTo(midX - 44, y);
+      ctx.moveTo(midX + 44, y);
+      ctx.lineTo(W - padX, y);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Baseline rules
+    ctx.strokeStyle = "#363A44";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padX, baseLineY);
+    ctx.lineTo(midX - 44, baseLineY);
+    ctx.moveTo(midX + 44, baseLineY);
+    ctx.lineTo(W - padX, baseLineY);
+    ctx.stroke();
+
+    // --- LEFT PANEL: SINGLE RMS (uniform rigid array) ---
+    const leftX0 = padX;
+    const leftW = midX - 44 - padX;
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `600 19px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.fillText("SINGLE RMS", leftX0, 138);
+
+    ctx.fillStyle = "#5B5E68";
+    ctx.font = `500 16px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    ctx.fillText(`FLAT ${(sp.rmsLevel * 100).toFixed(0)}%`, midX - 44, 138);
+
+    const rmsCount = 16;
+    const rmsGap = 10;
+    const rmsBarW = (leftW - rmsGap * (rmsCount - 1)) / rmsCount;
+    const rmsH = Math.max(8, sp.rmsLevel * maxBarH * 0.88);
+
+    ctx.fillStyle = C_RMS;
+    for (let i = 0; i < rmsCount; i++) {
+      const bx = leftX0 + i * (rmsBarW + rmsGap);
+      ctx.fillRect(bx, baseLineY - rmsH, rmsBarW, rmsH);
+    }
+
+    // Flat horizontal cap line emphasizing stiff uniform motion
+    ctx.strokeStyle = "#9EA2AD";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(leftX0, baseLineY - rmsH - 5);
+    ctx.lineTo(leftX0 + leftW, baseLineY - rmsH - 5);
+    ctx.stroke();
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `500 16px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.fillText("All channels locked to one scalar amplitude", leftX0, 616);
+
+    // --- RIGHT PANEL: 3-BAND FFT ---
+    const rightX0 = midX + 44;
+    const rightW = W - padX - rightX0;
+
+    ctx.fillStyle = C_INK;
+    ctx.font = `600 19px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.fillText("3-BAND FFT", rightX0, 138);
+
+    ctx.fillStyle = C_MUTED;
+    ctx.font = `500 16px ${FONT_MONO}`;
+    ctx.textAlign = "right";
+    ctx.fillText("BASS · MID · HIGH", W - padX, 138);
+
+    // Sub-band regions inside right panel
+    const bandGap = 24;
+    const bassW = 152;
+    const midW = 188;
+    const highW = rightW - bassW - midW - bandGap * 2;
+
+    const bassX0 = rightX0;
+    const midX0 = bassX0 + bassW + bandGap;
+    const highX0 = midX0 + midW + bandGap;
+
+    // 1) BASS: 4 thick vermilion pillars (slow heavy punch)
+    const bassBars = 4;
+    const bGap = 10;
+    const bW = (bassW - bGap * (bassBars - 1)) / bassBars;
+    for (let i = 0; i < bassBars; i++) {
+      const shape = 1.0 - Math.abs(i - 1.2) * 0.10;
+      const harmonic = 0.05 * Math.sin(sp.t * Math.PI * 2 + i * 0.7);
+      const h = Math.max(12, Math.min(1, sp.bassLevel * shape + harmonic) * maxBarH);
+      const bx = bassX0 + i * (bW + bGap);
+      ctx.fillStyle = C_BASS;
+      ctx.fillRect(bx, baseLineY - h, bW, h);
+    }
+
+    // 2) MID: 8 medium warm-white bars (melodic rhythmic wave)
+    const midBars = 8;
+    const mGap = 8;
+    const mW = (midW - mGap * (midBars - 1)) / midBars;
+    for (let i = 0; i < midBars; i++) {
+      const phase = sp.t * Math.PI * 3.0 - i * 0.65;
+      const contour = 0.68 + 0.32 * Math.sin(phase);
+      const h = Math.max(10, Math.min(1, sp.midLevel * contour) * maxBarH * 0.92);
+      const bx = midX0 + i * (mW + mGap);
+      ctx.fillStyle = C_MID;
+      ctx.fillRect(bx, baseLineY - h, mW, h);
+    }
+
+    // 3) HIGH: 14 razor-thin cobalt needles (fast crisp shimmer)
+    const highBars = 14;
+    const hGap = 6;
+    const hW = (highW - hGap * (highBars - 1)) / highBars;
+    for (let i = 0; i < highBars; i++) {
+      const shimmer = 0.45 + 0.55 * Math.abs(Math.sin(sp.t * Math.PI * 12.0 + i * 1.37));
+      const taper = 1.0 - (i / highBars) * 0.28;
+      const h = Math.max(6, Math.min(1, sp.highLevel * shimmer * taper) * maxBarH * 0.88);
+      const bx = highX0 + i * (hW + hGap);
+      ctx.fillStyle = C_HIGH;
+      ctx.fillRect(bx, baseLineY - h, hW, h);
+
+      // Tiny crisp peak cap dot above high needles
+      ctx.fillStyle = "#BBD8FF";
+      ctx.fillRect(bx, baseLineY - h - 5, hW, 2);
+    }
+
+    // Band labels below baseline
+    ctx.font = `600 18px ${FONT_SANS}`;
+    ctx.textAlign = "left";
+    ctx.fillStyle = C_BASS;
+    ctx.fillText("BASS", bassX0, 606);
+    ctx.fillStyle = C_MID;
+    ctx.fillText("MID", midX0, 606);
+    ctx.fillStyle = C_HIGH;
+    ctx.fillText("HIGH", highX0, 606);
+
+    ctx.font = `500 14px ${FONT_MONO}`;
+    ctx.fillStyle = C_MUTED;
+    ctx.fillText("20–180 Hz", bassX0, 632);
+    ctx.fillText("180–2.4 kHz", midX0, 632);
+    ctx.fillText("2.4–16 kHz", highX0, 632);
+  }
+
+  window.seekTo = function (sec) {
+    render(typeof sec === "number" && isFinite(sec) ? sec : 0);
+  };
+
+  if (IS_EXPORT) {
+    window.seekTo(0);
+  } else {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

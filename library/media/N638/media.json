@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "素绢边角留白斧劈皴斜构寒松与雪霁孤舟宋代院体山水",
+      "alt": "宋代院体画（W0417）原创示范作品：素绢边角留白斧劈皴斜构寒松与雪霁孤舟宋代院体山水。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "故宫珍藏级南宋「宋代院体画」山水：温润浅褐细密熟绢底上，严谨守法的一角边角构图——左下角峭壁岩松以刚劲利落的斜向斧劈皴刻画，一株苍劲寒松探出崖边，右上方留出**超过三分之二大片空濛水雾与诗意留白**，远水处仅点一叶淡墨微茫扁舟。绝无假题诗、绝无假印章！画幅 4:3 满出血。\nMuseum-grade Southern Song Imperial Academy landscape painting on fine aged silk, 4:3 horizontal full-bleed. Classical asymmetric 'one-corner' composition: rugged foreground cliff rendered with crisp decisive axe-cut (fupi) ink strokes and a gnarled winter pine extending rightward from the lower-left edge, dissolving into over two-thirds luminous misty empty water and ethereal negative space with one tiny distant skiff. Refined poetic silence, strictly ZERO calligraphy text, ZERO red seals, ZERO glowing AI mist.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-287/W0417",
+      "taskId": "F01-287",
+      "file": "example-gemini-ff3c8c21.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "ff3c8c218392f3f144944fa1f229fd44adb9b042e31751491a23e70661c23ea9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "南宋马夏式一角构图与刚劲斧劈皴，大片水雾留白极雅。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "细密古绢本上的南宋边角构图院体山水小车站。景物收束于左侧一角，以刚利斜切斧劈皴刻画峭岩与虬曲折枝苍松，崖下立着细笔描绘的木瓦站棚、棚内长椅上毛发细密的坐猫以及右手提旧箱子背身候车的旅人；铁轨弯向画心后淡入右侧大片空濛云雾与淡墨远山。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6384d4ffe986480bb5d6cb2d7767e99422f6a7400bec26f1f76388dc8b956687",
-      "at": "2026-12-27T18:55:41"
+      "at": "2026-12-27T18:55:41",
+      "superseded": true,
+      "supersededBy": "F01-287",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

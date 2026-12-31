@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "黑白双层极细同心波纹网格微角错位光学摩尔干涉版画",
+      "alt": "摩尔纹艺术（W0518）：纯粹锐利黑白双层同心圆细线网格错位叠加，涌现强烈波浪干涉明暗韵律，零彩色杂讯。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "黑白双层极细同心波纹网格错位叠加产生的真实光学摩尔干涉条纹，1:1 零彩色杂讯零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N698",
+      "taskId": "W10-N698",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-3/images/N698.png",
+      "file": "example-gemini-ea00147c.webp",
+      "type": "image",
+      "width": 972,
+      "height": 972,
+      "aspectRatio": "1.00",
+      "sha": "ea00147cf5c49cf565650efbc5b23381223ddfd4be0f2570f129fdbd0c5fc523",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "干涉波浪极具光学催眠张力，无损 WebP 保留每一根锐利线条零彩边。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:45"
+    },
+    {
+      "role": "example",
       "subject": "黑白同心圆摩尔干涉纹",
       "alt": "纯黑白高反差精密数学摩尔纹艺术。整张 16:9 纯白画布上满铺两套等线宽、等间距、光滑规整的纯黑正圆形同心圆环线阵，两圆心在画幅中央微幅水平偏心穿透叠合，沿四周及对角方向自然涌现出高度对称、清晰锐利的放射状与涟漪状明暗干涉条纹，四角及边缘零波浪塌陷、交叠带零断层糊脏，无任何手绘笔触或文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "a0e62b3e7da149486d21d98fda2ead3c8e3e0334cc64b663e1677c42d52de621",
-      "at": "2026-12-27T18:56:00"
+      "at": "2026-12-27T18:56:00",
+      "superseded": true
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "id": "N299",
+  "kind": "craft",
+  "revision": 4,
+  "base": 3,
+  "at": "2026-12-29T12:44:20",
+  "by": "backend-arch",
+  "basis": "human",
+  "note": "Wave 6 对齐副英文（Bloom & Halation）与正文摘要至 35mm 胶片物理高光柔光溢出雨夜影院封面（F10-001）",
+  "patch": {
+    "summary": "模拟 35mm 胶片强高光穿透乳剂层在片基反射产生的物理暖红光晕（Halation）与柔和光学溢光（Bloom），克制通透不糊主体",
+    "spec": {
+      "en": {
+        "name": "Bloom & Halation"
+      },
+      "oneLine": "模拟 35mm 胶片高光穿透乳剂反射产生的物理暖红 Halation 光晕与柔和 Bloom 溢光"
+    }
+  }
+}

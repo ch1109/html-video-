@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "极简浅灰展厅光线下铸造青铜锻打肌理绿锈包浆与焊接珠点抽象金属雕塑",
+      "alt": "金属雕塑（W0556）原创示范作品：极简浅灰展厅光线下铸造青铜锻打肌理绿锈包浆与焊接珠点抽象金属雕塑。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "当代美术馆级「金属雕塑（Metal Sculpture）」实物摄影：纯净柔和浅灰美术馆展墙前，白色方柱展台上稳稳矗立一座充满张力的抽象螺旋羽翼青铜与锻铁拼接现代雕塑——**锋利冷硬的金属高光沿手工锤击锻打凹面折跃闪烁，接合处真实清晰可见细微焊接鱼鳞珠点与氧化岁月形成的雅致铜绿包浆（Verdigris Patina）**。画幅 1:1 满出血，零文字。\nContemporary gallery fine-art photograph of an original abstract Metal Sculpture, 1:1 square full-bleed. Displayed on a clean matte off-white pedestal against neutral museum plaster stands a dynamic balanced sculpture forged and welded from cast bronze and blackened steel arcs — catching crisp sharp cool metallic highlights across hand-hammered planar dents, clearly exhibiting authentic raised weld-bead seams and subtle muted turquoise verdigris patina creeping into dark forged crevices. Crisp editorial museum lighting, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-367/W0556",
+      "taskId": "F01-367",
+      "file": "example-gemini-8d5802fc.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "8d5802fc718dc32b8c0236794f5093c3d0af0106ca21aef3678f638c22fdb082",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "锤纹锻造铜铁弯曲交错抽象雕塑与焊缝铜绿，美术馆展陈感满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "纯黑摄影棚底前由铸造青铜、锻打深铁与焊接金属板构成的金属雕塑山脚小车站：背景折面山峦由多块青铜铁板焊接拼折，棱缝间留有明显凸起焊缝珠点与青绿色铜锈包浆；前景金属车站带纤细锻铁卷草镂空悬挑雨棚、铆钉铁板站台与金属铁轨，铸铜旅人面朝右站立、左右手各提一只金属旧箱，旁侧铁艺长椅上端坐一只金属猫，全图反射锐利冷硬金属高光，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3f09279272d6f928b9d3a2e2be4d012fba25f81e4b4454daf75d626121ab6e44",
-      "at": "2026-12-27T18:56:18"
+      "at": "2026-12-27T18:56:18",
+      "superseded": true,
+      "supersededBy": "F01-367",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

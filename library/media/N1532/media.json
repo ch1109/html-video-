@@ -1,0 +1,39 @@
+{
+  "id": "N1532",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "人声与环境噪音智能分离",
+      "alt": "模拟 SNR≈0dB 高噪街头宽带噪音与人声叠加：前半段嘈杂淹没，后半段谱减/维纳抑制压低约 12–15dB",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Voice & Ambience Separation (人声与环境噪音智能分离): 模拟 SNR≈0dB 高噪街头宽带噪音与人声叠加：前半段嘈杂淹没，后半段谱减/维纳抑制压低约 12–15dB with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2167/N1532/audio",
+      "file": "audio-b13a2a53.wav",
+      "type": "audio",
+      "seconds": 7.2,
+      "lufs": -13.9,
+      "qualityScore": 96,
+      "sha": "b13a2a5333de76eb2bfb463281c647ff203b0aa3690b345673b6ec173690cefd",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "人声与环境噪音智能分离 · 声学频谱波形图",
+      "alt": "模拟 SNR≈0dB 高噪街头宽带噪音与人声叠加：前半段嘈杂淹没，后半段谱减/维纳抑制压低约 12–15dB（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Voice & Ambience Separation (人声与环境噪音智能分离): 模拟 SNR≈0dB 高噪街头宽带噪音与人声叠加：前半段嘈杂淹没，后半段谱减/维纳抑制压低约 12–15dB with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2167/N1532/spectrogram",
+      "file": "example-b91e4689.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "b91e46890104cee5acef3d8070d4dda372890d47b19f47d2296a79bf7a54ba07",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

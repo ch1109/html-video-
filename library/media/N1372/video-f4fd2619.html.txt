@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F07-P0-17 — Swiss Grid Kinetics &amp; Ordered Typography</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #F7F6F2;
+    color: #141413;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #F7F6F2;
+    overflow: hidden;
+  }
+  svg#gridCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg id="gridCanvas" viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+    <!-- 6-column Swiss grid vertical hairlines (margin 64px, colW 176px, gutter 16px) -->
+    <!-- Columns: 0:[64,240], 1:[256,432], 2:[448,624], 3:[640,816], 4:[832,1008], 5:[1024,1200] -->
+    <g stroke="rgba(20,20,19,0.09)" stroke-width="1">
+      <line x1="64" y1="0" x2="64" y2="720" />
+      <line x1="240" y1="0" x2="240" y2="720" />
+      <line x1="256" y1="0" x2="256" y2="720" />
+      <line x1="432" y1="0" x2="432" y2="720" />
+      <line x1="448" y1="0" x2="448" y2="720" />
+      <line x1="624" y1="0" x2="624" y2="720" />
+      <line x1="640" y1="0" x2="640" y2="720" />
+      <line x1="816" y1="0" x2="816" y2="720" />
+      <line x1="832" y1="0" x2="832" y2="720" />
+      <line x1="1008" y1="0" x2="1008" y2="720" />
+      <line x1="1024" y1="0" x2="1024" y2="720" />
+      <line x1="1200" y1="0" x2="1200" y2="720" />
+    </g>
+
+    <!-- Horizontal baseline rules -->
+    <g stroke="rgba(20,20,19,0.12)" stroke-width="1">
+      <line x1="64" y1="78" x2="1200" y2="78" />
+      <line x1="64" y1="644" x2="1200" y2="644" />
+    </g>
+
+    <!-- Top Swiss editorial header (>=18px) -->
+    <g font-size="18" font-weight="600" letter-spacing="1.6">
+      <text x="64" y="54" fill="#141413">02 / SWISS GRID KINETICS</text>
+      <text x="448" y="54" fill="#8A877E">6-COLUMN MODULAR SYSTEM</text>
+      <text id="timecode" x="1200" y="54" text-anchor="end" fill="#141413">0.00s / 4.00s</text>
+    </g>
+
+    <!-- 6 Sharp-Edged High-Contrast Grid Modules (01..06), strictly snapped to columns -->
+    <g id="modulesLayer"></g>
+
+    <!-- Display Swiss Typographic Stack: ORDER / GRID / MOTION -->
+    <g font-weight="800" letter-spacing="-2">
+      <text id="word0" x="64" y="240" font-size="84" fill="#141413">ORDER</text>
+      <text id="word1" x="448" y="384" font-size="84" fill="#D93025">GRID</text>
+      <text id="word2" x="256" y="528" font-size="84" fill="#141413">MOTION</text>
+    </g>
+
+    <!-- Bottom Swiss metadata bar -->
+    <g font-size="18" font-weight="500" letter-spacing="1.4">
+      <text x="64" y="684" fill="#6B6962">F07-P0-17 · MODULAR SNAP</text>
+      <text id="beatReadout" x="1200" y="684" text-anchor="end" font-weight="700" fill="#141413">BEAT 01 / 04 · COLUMN LOCK</text>
+    </g>
+    <rect x="64" y="643" width="1136" height="2" fill="rgba(20,20,19,0.12)" />
+    <rect id="progressBar" x="64" y="643" width="0" height="2" fill="#D93025" />
+  </svg>
+</div>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+  const MARGIN = 64;
+  const COL_W = 176;
+  const GUTTER = 16;
+
+  // Convert column index [0..5] and span [1..6] into exact pixel coordinates
+  function colX(c) {
+    return MARGIN + c * (COL_W + GUTTER);
+  }
+  function spanW(span) {
+    return span * COL_W + (span - 1) * GUTTER;
+  }
+
+  // 4 modular Swiss grid keyframes (1.0s per beat, looping seamlessly 0->1->2->3->0)
+  // Each module: { col, span, y, h, fill, textFill }
+  const MODULE_STATES = [
+    // Beat 0
+    [
+      { col: 0, span: 1, y: 112, h: 48,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 4, span: 2, y: 112, h: 128, fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 0, span: 2, y: 312, h: 72,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 4, span: 1, y: 312, h: 140, fill: '#141413', textFill: '#F7F6F2' },
+      { col: 0, span: 1, y: 468, h: 132, fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 4, span: 2, y: 540, h: 60,  fill: '#141413', textFill: '#F7F6F2' }
+    ],
+    // Beat 1
+    [
+      { col: 0, span: 2, y: 112, h: 48,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 5, span: 1, y: 112, h: 204, fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 0, span: 1, y: 312, h: 128, fill: '#141413', textFill: '#F7F6F2' },
+      { col: 3, span: 2, y: 312, h: 72,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 1, span: 2, y: 540, h: 60,  fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 5, span: 1, y: 468, h: 132, fill: '#141413', textFill: '#F7F6F2' }
+    ],
+    // Beat 2
+    [
+      { col: 3, span: 3, y: 112, h: 48,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 0, span: 1, y: 112, h: 148, fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 3, span: 2, y: 312, h: 72,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 5, span: 1, y: 240, h: 144, fill: '#141413', textFill: '#F7F6F2' },
+      { col: 4, span: 2, y: 468, h: 64,  fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 0, span: 2, y: 540, h: 60,  fill: '#141413', textFill: '#F7F6F2' }
+    ],
+    // Beat 3
+    [
+      { col: 1, span: 2, y: 112, h: 48,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 4, span: 1, y: 112, h: 128, fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 0, span: 1, y: 256, h: 128, fill: '#141413', textFill: '#F7F6F2' },
+      { col: 4, span: 2, y: 312, h: 72,  fill: '#141413', textFill: '#F7F6F2' },
+      { col: 0, span: 2, y: 540, h: 60,  fill: '#D93025', textFill: '#F7F6F2' },
+      { col: 5, span: 1, y: 452, h: 148, fill: '#141413', textFill: '#F7F6F2' }
+    ]
+  ];
+
+  // Display headline column alignments for each beat (strictly snapped to column left edge)
+  const WORD_COLS = [
+    [0, 2, 1], // Beat 0: ORDER col 0, GRID col 2, MOTION col 1
+    [2, 1, 0], // Beat 1: ORDER col 2, GRID col 1, MOTION col 0
+    [1, 0, 2], // Beat 2: ORDER col 1, GRID col 0, MOTION col 2
+    [0, 1, 2]  // Beat 3: ORDER col 0, GRID col 1, MOTION col 2
+  ];
+
+  // Build 6 SVG module groups (rect + crisp 2-digit index 01..06)
+  const modulesLayer = document.getElementById('modulesLayer');
+  const modEls = [];
+  for (let i = 0; i < 6; i++) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('font-size', '18');
+    txt.setAttribute('font-weight', '700');
+    txt.setAttribute('letter-spacing', '1.5');
+    txt.textContent = '0' + (i + 1);
+    g.appendChild(rect);
+    g.appendChild(txt);
+    modulesLayer.appendChild(g);
+    modEls.push({ rect, txt });
+  }
+
+  const wordEls = [
+    document.getElementById('word0'),
+    document.getElementById('word1'),
+    document.getElementById('word2')
+  ];
+  const timecodeEl = document.getElementById('timecode');
+  const beatReadoutEl = document.getElementById('beatReadout');
+  const progressBarEl = document.getElementById('progressBar');
+
+  function clamp01(x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  }
+  function easeInOutQuint(u) {
+    const t = clamp01(u);
+    return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+  }
+  function lerp(a, b, p) {
+    return a + (b - a) * p;
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    timecodeEl.textContent = t.toFixed(2) + 's / 4.00s';
+    progressBarEl.setAttribute('width', ((t / DURATION) * 1136).toFixed(2));
+
+    const beatIdx = Math.floor(t) % 4;
+    const nextIdx = (beatIdx + 1) % 4;
+    const local = t - Math.floor(t); // 0..1
+
+    // Crisp Swiss cadence: 0.44s exact grid hold + 0.56s snappy quintic column push
+    const HOLD = 0.44;
+    const moveT = local <= HOLD ? 0 : easeInOutQuint((local - HOLD) / (1 - HOLD));
+
+    // Update 6 modular blocks
+    const fromMods = MODULE_STATES[beatIdx];
+    const toMods = MODULE_STATES[nextIdx];
+    for (let i = 0; i < 6; i++) {
+      // Slight staggered modular cascade (0..0.10) within the transition window
+      const stagger = i * 0.018;
+      const localMove = local <= HOLD + stagger
+        ? 0
+        : easeInOutQuint((local - (HOLD + stagger)) / (1 - HOLD - 5 * 0.018));
+
+      const a = fromMods[i];
+      const b = toMods[i];
+      const x = lerp(colX(a.col), colX(b.col), localMove);
+      const w = lerp(spanW(a.span), spanW(b.span), localMove);
+      const y = lerp(a.y, b.y, localMove);
+      const h = lerp(a.h, b.h, localMove);
+
+      modEls[i].rect.setAttribute('x', x.toFixed(2));
+      modEls[i].rect.setAttribute('y', y.toFixed(2));
+      modEls[i].rect.setAttribute('width', w.toFixed(2));
+      modEls[i].rect.setAttribute('height', h.toFixed(2));
+      modEls[i].rect.setAttribute('fill', a.fill);
+
+      modEls[i].txt.setAttribute('x', (x + 14).toFixed(2));
+      modEls[i].txt.setAttribute('y', (y + 30).toFixed(2));
+      modEls[i].txt.setAttribute('fill', a.textFill);
+    }
+
+    // Update 3 display words strictly aligned to column left edges
+    for (let wIdx = 0; wIdx < 3; wIdx++) {
+      const xA = colX(WORD_COLS[beatIdx][wIdx]);
+      const xB = colX(WORD_COLS[nextIdx][wIdx]);
+      const x = lerp(xA, xB, moveT);
+      wordEls[wIdx].setAttribute('x', x.toFixed(2));
+    }
+
+    const activeBeat = moveT < 0.5 ? beatIdx : nextIdx;
+    beatReadoutEl.textContent = `BEAT 0${activeBeat + 1} / 04 · COLUMN LOCK`;
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+  window.render = window.seekTo;
+  window.__ready = true;
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsedSec = ((ts - startTs) / 1000) % DURATION;
+      render(elapsedSec);
+      requestAnimationFrame(loop);
+    }
+    render(0);
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

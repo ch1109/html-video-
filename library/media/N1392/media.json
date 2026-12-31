@@ -1,0 +1,62 @@
+{
+  "id": "N1392",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 暖琥珀威士忌酒吧吧台 → 清晨雾蓝灯塔碎金海面（线性光空间高光先行非对称叠化）",
+      "alt": "在线性光空间（Gamma 2.2 解码后）执行非对称叠化：前镜暖钨丝吊灯与后镜初升碎金海面高光率先融汇，暗部始终浓郁不发灰。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Film Dissolve (Linear Color Space) (胶片线性光化学叠化): 暖琥珀威士忌酒吧吧台 → 清晨雾蓝灯塔碎金海面（线性光空间高光先行非对称叠化）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1812/N1392/video",
+      "file": "video-83c76987.mp4",
+      "poster": "video-83c76987.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "83c76987825c5018d4da97e0e97234ccde196ea735926c5801944861b3ab0922",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 胶片线性光化学叠化",
+      "alt": "胶片线性光化学叠化前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Film Dissolve (Linear Color Space) (胶片线性光化学叠化): 暖琥珀威士忌酒吧吧台 → 清晨雾蓝灯塔碎金海面（线性光空间高光先行非对称叠化）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1812/N1392/a",
+      "file": "a-ecd3247d.mp4",
+      "poster": "a-ecd3247d.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "ecd3247d6bc9968fb35999b06c63ce07aa4946ccec9d55b30cd735e53cf58210",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 胶片线性光化学叠化",
+      "alt": "胶片线性光化学叠化后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Film Dissolve (Linear Color Space) (胶片线性光化学叠化): 暖琥珀威士忌酒吧吧台 → 清晨雾蓝灯塔碎金海面（线性光空间高光先行非对称叠化）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1812/N1392/b",
+      "file": "b-04f5f7d4.mp4",
+      "poster": "b-04f5f7d4.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "04f5f7d456a61e642412a21bce54cbb487b2cf228ea650e6c91a7dbc66517963",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "17世纪古典雕版铜版画浑天仪航海罗盘冷棕黑凹版压痕",
+      "alt": "铜版画（W0250）原创示范作品：17世纪古典雕版铜版画浑天仪航海罗盘冷棕黑凹版压痕。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "17世纪欧洲科学图典级古典「铜版画（Copperplate Burin Engraving）」原印扫描：厚实重磅手工棉质凹版纸上四周清晰隐约可见真实铜版金属矩形压槽痕（Platemark）；**凭借极致精密严谨、冷峻锐利的平行曲线与菱形交叉雕刀线（Burin Lines）**，一丝不苟地刻画出桌上精妙的古典黄铜浑天仪、折叠星图与复古航海罗盘静物，古雅暖黑棕凹版油墨，零文字。画幅 2:3 满出血。\nMuseum-grade 17th-century European Copperplate Burin Engraving print on heavy cream deckle-edged rag paper, vertical 2:3 full-bleed. Faint authentic embossed rectangular copper-platemark impression surrounding a razor-crisp scientific still life featuring an ornate antique armillary sphere globe, brass mariner's compass, and folded nautical calipers resting on a wooden plinth. Rendered purely through mathematically disciplined swelling-and-tapering burin lines and crisp diamond cross-hatching in deep warm sepia-black intaglio ink. Zero fuzzy wash, strictly ZERO readable Latin labels or text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-181/W0250",
+      "taskId": "F01-181",
+      "file": "example-gemini-762e93fd.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "762e93fd0be46774a2644bfebca3b974fec3f0420926a74235c356964d53ccf3",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰凹版金属压槽痕与精准菱形交叉雕刀线，零文字。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以古典金属雕版铜版画技法在米黄古纸上刻画山脚木棚小车站：画面四周保留压印机压出的规整矩形凹陷金属版痕边；全图由雕刀硬刻的两头收尖梭形平行弧线与精密菱形交叉排线塑造山崖、松林、天空云层与建筑阴影；左侧木棚前长椅上坐着一只猫，棚檐下戴礼帽围围巾的旅人右手提旧箱子立于月台，弯曲铁轨旁立着无字道岔标杆，远方群峰峻拔。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "028515712fa2f8586e42bd3ea5fc08b250fad918c7c8f9474a0fad939dce885b",
-      "at": "2026-12-27T15:02:04"
+      "at": "2026-12-27T15:02:04",
+      "superseded": true,
+      "supersededBy": "F01-181",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

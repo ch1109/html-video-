@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暖木桌面横幅微缩手工羊毛毡连绵山丘小白羊与帆布布艺拼接小屋（S043）",
+      "alt": "羊毛毡（W0546）原创示范作品：暖木桌面横幅微缩手工羊毛毡连绵山丘小白羊与帆布布艺拼接小屋（S043）。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "治愈系手工微距实拍「羊毛毡 / 布艺（Wool Felt & Fabric Craft）」（无痛置换 S043 旧小车站，保留原有副图；与 `N322` 方幅小刺猬彻底区隔）：暖色调原木桌面上横向铺展着一片由鼠尾草绿、芥末黄与乳白厚实**无纺羊毛毡层层叠剪缝合**的连绵起伏小山坡，三只蓬松软萌的针毡小白羊安静吃草，后方立着一座由亚麻碎花布艺缝缀拼贴的迷你小木屋，毛茸纤维边清晰无比。画幅 16:9 满出血，零文字。\nCharming wide macro craft photograph of handmade Wool Felt & Fabric diorama (distinct from N322 hedgehog), 16:9 horizontal full-bleed. On a warm oak craft table lies a rolling pastoral miniature landscape crafted from layered softly fuzzy matte wool-felt hills in sage green, ochre, and cream, dotted with three tiny fluffy needle-felted white sheep beside a charming cottage pieced from textured oatmeal linen fabric scraps with visible hand-sewn blanket stitches. Authentic soft tactile stray wool fibers and shallow daylight macro depth of field, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-358/W0546",
+      "taskId": "F01-358",
+      "file": "example-gemini-66fa123b.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "66fa123bb8fd996bb567277c931702f8df6152ec7271569812c4d7de370eb172",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "羊毛毡山丘小白羊与粗麻布拼贴小屋，布艺手工层次清晰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "由层层毛毡布片拼贴而成的山脚小车站场景，圆润的木棚下长椅卧着橘白毛毡猫，旁边站着穿毛毡大衣提旧箱子的小人，背景是层叠的绿褐色毛毡山峰和白色毛毡云朵；每块布片表面都有细密绒毛、边缘带白色虚线缝线，层与层之间落有柔和投影。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "83c811c480ac6a1c8dbaf3d23b40261d1817127807749a8261fc21347304699c",
-      "at": "2026-12-24T21:04:13"
+      "at": "2026-12-24T21:04:13",
+      "superseded": true,
+      "supersededBy": "F01-358",
+      "supersededAt": "2026-12-29T14:49:19"
     },
     {
       "role": "example",

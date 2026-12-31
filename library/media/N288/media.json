@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "四格霓虹撞色丝网印刷复古旋转拨盘电话波普",
+      "alt": "波普艺术（方幅 1:1）独立原创示范作品：四格霓虹撞色丝网印刷复古旋转拨盘电话波普",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B02/F01-055/W0041",
+      "taskId": "F01-055",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A04/F01-055/images/01.jpg",
+      "prompt": "安迪·沃霍尔式波普四格丝网电话：2×2 高饱和荧光撞色配粗黑网点阴影与轻微套色偏移，转盘严格无数字无品牌字样。",
+      "file": "example-gemini-26d57440.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "26d574402c6806ac82125ff0992986b8fef3b787533958a4a771749e88b91cde",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "安迪·沃霍尔式波普四格丝网电话：2×2 高饱和荧光撞色配粗黑网点阴影与轻微套色偏移，转盘严格无数字无品牌字样。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T00:16:28"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用 2×2 网格重复拼排的波普丝网套色构图，四格均呈现同一山脚小车站、提箱旅人、长椅上的猫与远山，分别切换红黄蓝、品红黄青、天蓝黄绿、紫红橙等高饱和荧光撞色，配合粗黑外轮廓线与天空、山影处密集的彩色半调印刷网点，全程无任何文字。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0a39ff571271458fb659e42d9f2ab8dcab20c8778b8abc76755692c992198303",
-      "at": "2026-12-27T01:51:33"
+      "at": "2026-12-27T01:51:33",
+      "superseded": true,
+      "supersededBy": "example-gemini-26d57440.webp",
+      "supersededAt": "2026-12-29T00:16:28"
     }
   ]
 }

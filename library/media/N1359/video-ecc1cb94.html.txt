@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>F07-P0-04 — Forward Kinematics Hierarchy</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F7F6F2;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 4.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // HiDPI scaling while preserving 1280x720 logical coordinates
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const COLOR = {
+    bg: '#F7F6F2',
+    ink: '#18191B',
+    muted: '#6E6D68',
+    hairline: '#D8D5CD',
+    subtle: '#E8E6DF',
+    accent: '#D9381E',
+    accentSoft: 'rgba(217, 56, 30, 0.16)'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace';
+
+  // Fixed robotic arm geometry
+  const BASE = { x: 410, y: 540 };
+  const L1 = 205;
+  const L2 = 160;
+  const L3 = 108;
+
+  // Pure function of time t in [0, 4.0]
+  function computeKinematics(t) {
+    const u = ((t % DURATION) + DURATION) % DURATION;
+    const phase = (u / DURATION) * Math.PI * 2;
+
+    // Local joint rotations (radians)
+    const theta1 = -Math.PI * 0.43 + 0.44 * Math.sin(phase);
+    const theta2 = 0.36 + 0.56 * Math.sin(phase - 0.65);
+    const theta3 = 0.24 + 0.48 * Math.sin(2 * phase - 0.9);
+
+    // Cumulative world angles (hierarchical inheritance)
+    const w1 = theta1;
+    const w2 = w1 + theta2;
+    const w3 = w2 + theta3;
+
+    const p0 = { x: BASE.x, y: BASE.y };
+    const p1 = { x: p0.x + L1 * Math.cos(w1), y: p0.y + L1 * Math.sin(w1) };
+    const p2 = { x: p1.x + L2 * Math.cos(w2), y: p1.y + L2 * Math.sin(w2) };
+    const p3 = { x: p2.x + L3 * Math.cos(w3), y: p2.y + L3 * Math.sin(w3) };
+
+    return { u, theta1, theta2, theta3, w1, w2, w3, p0, p1, p2, p3 };
+  }
+
+  // Pre-sample full closed trajectory loop (pure, deterministic)
+  const LOOP_SAMPLES = 360;
+  const fullLoop = [];
+  for (let i = 0; i <= LOOP_SAMPLES; i++) {
+    fullLoop.push(computeKinematics((i / LOOP_SAMPLES) * DURATION).p3);
+  }
+
+  function radToDeg(r) {
+    return (r * 180) / Math.PI;
+  }
+
+  function fmtDeg(r) {
+    const d = radToDeg(r);
+    const sign = d >= 0 ? '+' : '−';
+    return `${sign}${Math.abs(d).toFixed(1).padStart(5, ' ')}°`;
+  }
+
+  function drawLink(a, b, widthStart, widthEnd) {
+    const angle = Math.atan2(b.y - a.y, b.x - a.x);
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+
+    ctx.save();
+    ctx.translate(a.x, a.y);
+    ctx.rotate(angle);
+
+    // Subtle structural shadow
+    ctx.beginPath();
+    ctx.moveTo(0, -widthStart / 2 + 2);
+    ctx.lineTo(len, -widthEnd / 2 + 2);
+    ctx.lineTo(len, widthEnd / 2 + 2);
+    ctx.lineTo(0, widthStart / 2 + 2);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(24, 25, 27, 0.04)';
+    ctx.fill();
+
+    // Precision tapered architectural link body
+    ctx.beginPath();
+    ctx.moveTo(0, -widthStart / 2);
+    ctx.lineTo(len, -widthEnd / 2);
+    ctx.lineTo(len, widthEnd / 2);
+    ctx.lineTo(0, widthStart / 2);
+    ctx.closePath();
+    ctx.fillStyle = '#F7F6F2';
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    // Center axis hairline inside link
+    ctx.beginPath();
+    ctx.moveTo(16, 0);
+    ctx.lineTo(len - 14, 0);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawPivot(p, radius, isAccent) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = COLOR.bg;
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = isAccent ? COLOR.accent : COLOR.ink;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius * 0.34, 0, Math.PI * 2);
+    ctx.fillStyle = isAccent ? COLOR.accent : COLOR.ink;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawAngleArc(origin, startAngle, deltaAngle, radius, color) {
+    ctx.save();
+    // Dashed parent reference axis
+    ctx.beginPath();
+    ctx.setLineDash([4, 4]);
+    ctx.moveTo(origin.x, origin.y);
+    ctx.lineTo(origin.x + Math.cos(startAngle) * (radius + 26), origin.y + Math.sin(startAngle) * (radius + 26));
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Sector fill
+    ctx.beginPath();
+    ctx.moveTo(origin.x, origin.y);
+    ctx.arc(origin.x, origin.y, radius, startAngle, startAngle + deltaAngle, deltaAngle < 0);
+    ctx.closePath();
+    ctx.fillStyle = color === COLOR.accent ? 'rgba(217, 56, 30, 0.09)' : 'rgba(24, 25, 27, 0.06)';
+    ctx.fill();
+
+    // Arc stroke
+    ctx.beginPath();
+    ctx.arc(origin.x, origin.y, radius, startAngle, startAngle + deltaAngle, deltaAngle < 0);
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBasePlinth() {
+    ctx.save();
+    // Datum floor line
+    ctx.beginPath();
+    ctx.moveTo(80, BASE.y + 42);
+    ctx.lineTo(830, BASE.y + 42);
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = COLOR.hairline;
+    ctx.stroke();
+
+    // Architectural pedestal block
+    ctx.beginPath();
+    ctx.moveTo(BASE.x - 56, BASE.y + 42);
+    ctx.lineTo(BASE.x - 36, BASE.y);
+    ctx.lineTo(BASE.x + 36, BASE.y);
+    ctx.lineTo(BASE.x + 56, BASE.y + 42);
+    ctx.closePath();
+    ctx.fillStyle = '#ECEAE2';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    // Diagonal hatching marks under floor
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COLOR.hairline;
+    for (let x = BASE.x - 64; x <= BASE.x + 64; x += 14) {
+      ctx.beginPath();
+      ctx.moveTo(x, BASE.y + 42);
+      ctx.lineTo(x - 8, BASE.y + 52);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawTrajectory(u) {
+    ctx.save();
+    // Full faint closed path
+    ctx.beginPath();
+    for (let i = 0; i < fullLoop.length; i++) {
+      const pt = fullLoop[i];
+      if (i === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = COLOR.accentSoft;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Active tapered vermilion trail behind current time u
+    const TRAIL_SEC = 1.35;
+    const STEPS = 90;
+    for (let i = 0; i < STEPS; i++) {
+      const frac0 = i / STEPS;
+      const frac1 = (i + 1) / STEPS;
+      const t0 = u - TRAIL_SEC * (1 - frac0);
+      const t1 = u - TRAIL_SEC * (1 - frac1);
+      const a = computeKinematics(t0).p3;
+      const b = computeKinematics(t1).p3;
+
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.lineWidth = 1.2 + frac1 * 2.6;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = `rgba(217, 56, 30, ${(frac1 * frac1 * 0.92).toFixed(3)})`;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawAnnotations(k) {
+    ctx.save();
+
+    // Top-left Swiss title block
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText('01 / FORWARD KINEMATICS', 64, 68);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 28px ${FONT_SANS}`;
+    ctx.fillText('HIERARCHICAL INHERITANCE', 64, 104);
+
+    // Top-right timecode
+    ctx.textAlign = 'right';
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 18px ${FONT_MONO}`;
+    ctx.fillText(`${k.u.toFixed(2)} s / ${DURATION.toFixed(2)} s`, W - 64, 68);
+
+    // Minimal timeline hairline bar under timecode
+    const barW = 148;
+    const barX = W - 64 - barW;
+    const barY = 82;
+    ctx.fillStyle = COLOR.hairline;
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = COLOR.accent;
+    ctx.fillRect(barX, barY, barW * (k.u / DURATION), 2);
+    ctx.textAlign = 'left';
+
+    // Joint hierarchy labels near pivots (offset cleanly to avoid link collisions)
+    ctx.font = `600 18px ${FONT_MONO}`;
+    ctx.fillStyle = COLOR.ink;
+    ctx.fillText('PARENT · J1', k.p0.x - 165, k.p0.y + 6);
+
+    // J2 label placed left of elbow
+    ctx.fillStyle = COLOR.ink;
+    ctx.fillText('CHILD 01 · J2', k.p1.x - 178, k.p1.y - 10);
+
+    // J3 label placed above/left of wrist
+    ctx.fillStyle = COLOR.muted;
+    ctx.fillText('CHILD 02 · J3', k.p2.x - 172, k.p2.y - 22);
+
+    // End effector label
+    ctx.fillStyle = COLOR.accent;
+    ctx.font = `600 18px ${FONT_MONO}`;
+    ctx.fillText('END EFFECTOR', k.p3.x - 110, k.p3.y - 24);
+
+    // Right-side Swiss typographic telemetry column (no card borders, pure hairline rules)
+    const rx = 920;
+    const rw = 296;
+    let ry = 186;
+
+    const rows = [
+      { role: 'PARENT  · J1', sym: 'θ₁', val: fmtDeg(k.theta1), sub: `WORLD  ${fmtDeg(k.w1)}`, accent: false },
+      { role: 'CHILD 1 · J2', sym: 'θ₂', val: fmtDeg(k.theta2), sub: `WORLD  ${fmtDeg(k.w2)}`, accent: false },
+      { role: 'CHILD 2 · J3', sym: 'θ₃', val: fmtDeg(k.theta3), sub: `WORLD  ${fmtDeg(k.w3)}`, accent: true }
+    ];
+
+    rows.forEach((row) => {
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + rw, ry);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = COLOR.hairline;
+      ctx.stroke();
+
+      ctx.fillStyle = row.accent ? COLOR.accent : COLOR.muted;
+      ctx.font = `600 18px ${FONT_MONO}`;
+      ctx.fillText(row.role, rx, ry + 32);
+
+      ctx.fillStyle = COLOR.ink;
+      ctx.font = `500 22px ${FONT_MONO}`;
+      ctx.fillText(`${row.sym}  ${row.val}`, rx, ry + 66);
+
+      ctx.fillStyle = COLOR.muted;
+      ctx.font = `400 18px ${FONT_MONO}`;
+      ctx.fillText(row.sub, rx, ry + 96);
+
+      ry += 126;
+    });
+
+    // Bottom inheritance rule formula
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx + rw, ry);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = COLOR.ink;
+    ctx.stroke();
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 19px ${FONT_MONO}`;
+    ctx.fillText('W₃ = θ₁ + θ₂ + θ₃', rx, ry + 36);
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `400 18px ${FONT_SANS}`;
+    ctx.fillText('Parent rotation propagates down', rx, ry + 68);
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const k = computeKinematics(sec);
+
+    // Clear warm gallery paper background
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Swiss architectural registration crosshairs
+    ctx.save();
+    ctx.strokeStyle = COLOR.subtle;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(BASE.x, 150);
+    ctx.lineTo(BASE.x, BASE.y + 42);
+    ctx.moveTo(140, BASE.y);
+    ctx.lineTo(790, BASE.y);
+    ctx.stroke();
+    ctx.restore();
+
+    // Trajectory arc behind arm
+    drawTrajectory(k.u);
+
+    // Base plinth
+    drawBasePlinth();
+
+    // Angle inheritance arcs
+    drawAngleArc(k.p0, 0, k.theta1, 56, COLOR.ink);
+    drawAngleArc(k.p1, k.w1, k.theta2, 46, COLOR.ink);
+    drawAngleArc(k.p2, k.w2, k.theta3, 38, COLOR.accent);
+
+    // Three rigid links
+    drawLink(k.p0, k.p1, 22, 16);
+    drawLink(k.p1, k.p2, 16, 12);
+    drawLink(k.p2, k.p3, 12, 8);
+
+    // Precision pivot rings
+    drawPivot(k.p0, 14, false);
+    drawPivot(k.p1, 11, false);
+    drawPivot(k.p2, 9, false);
+
+    // End effector vermilion marker
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(k.p3.x, k.p3.y, 11, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(217, 56, 30, 0.35)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(k.p3.x, k.p3.y, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = COLOR.accent;
+    ctx.fill();
+    ctx.restore();
+
+    // Typography & telemetry
+    drawAnnotations(k);
+  }
+
+  // Deterministic global seek API
+  window.seekTo = function (sec) {
+    const s = Number.isFinite(sec) ? sec : 0;
+    render(s);
+  };
+
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+  if (isExport) {
+    window.seekTo(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+
+window.__ready = true;
+</script>
+</body>
+</html>

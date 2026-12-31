@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "博物级彩色铅笔层层叠色红石榴与晶莹籽粒研究",
+      "alt": "彩色铅笔画（W0107）原创示范作品：博物级彩色铅笔层层叠色红石榴与晶莹籽粒研究。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精致博物志「彩色铅笔画（Colored Pencil Drawing）」：纯净微粗纹棉纸上，两枚饱满赤红斑驳石榴与一旁散落的晶莹宝石籽粒；**清晰保留彩色铅芯在纸纹凹凸间层层交叉叠色出的鲜明细腻彩笔排线、温润微弱蜡质反光与高光处干净透出的纯白纸面颗粒**，绝无摄影感或水彩晕染，画面中不出现铅笔道具。画幅 3:4 满出血无边框。\nExquisite botanical-grade colored pencil illustration on finely toothed heavy white cotton paper, vertical 3:4 full-bleed. Two richly mottled ruby-red pomegranates — one whole and one split cleanly open revealing glistening jewel-like translucent aril seeds — drawn strictly with meticulous layered colored-pencil cross-strokes. Crisp visible delicate pencil grain, subtle silky wax-pencil tooth sheen, and clean untouched white paper grain providing dazzling natural highlights. Strictly NO pencils, NO hands, NO text, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-117/W0107",
+      "taskId": "F01-117",
+      "file": "example-gemini-5d66670f.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "5d66670fc1defb34acc520b96a1b2f83e6714be37bdf08974ef7ba8559a11cf1",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "细腻彩铅排线层层叠色与纸纹高光留白，无铅笔道具干扰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以干爽细腻的彩色铅笔画呈现群山环抱的木亭小车站：全图由尖细清晰的彩色铅笔排线逐层叠色绘制，天空、远山与地面轻涂处均匀透出粗糙纸纹颗粒留白，毫无液体水痕或厚涂堆脊；左侧木亭悬挂空白无字木牌，长椅上卧着一只虎斑猫，戴鸭舌帽背双肩包的旅人右手提棕色旧皮箱立于月台，弯曲铁轨通向淡青与赭黄叠色的山谷远峰。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "21832574331c1ba7c39b5c8b184fe32b4faf54f570c06d5410969cb0501486c6",
-      "at": "2026-12-27T15:02:01"
+      "at": "2026-12-27T15:02:01",
+      "superseded": true,
+      "supersededBy": "F01-117",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

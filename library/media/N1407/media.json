@@ -1,0 +1,62 @@
+{
+  "id": "N1407",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 深蓝墨海悬浮半透明白水母 → 深青暮色云海暖光热气球（同中心圆弧轮廓潜空间插值）",
+      "alt": "锁定画面正中偏上相似圆弧主体锚点，经柔焦潜空间过渡与色温渐暖演化，水母晶莹伞帽与触手优雅蜕变为漂浮云海的暖光热气球与吊篮。",
+      "tool": "Gemini App Native + Linear/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Latent Space Keyframe Interpolation Transition (首尾帧潜空间平滑插值转场): 深蓝墨海悬浮半透明白水母 → 深青暮色云海暖光热气球（同中心圆弧轮廓潜空间插值）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1848/N1407/video",
+      "file": "video-91852b69.mp4",
+      "poster": "video-91852b69.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 100,
+      "sha": "91852b69e8ddad1cbb381985b1fd2cf5f352c4e582ccf2cea12f3b0d1d5c5aa0",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 首尾帧潜空间平滑插值转场",
+      "alt": "首尾帧潜空间平滑插值转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Latent Space Keyframe Interpolation Transition (首尾帧潜空间平滑插值转场): 深蓝墨海悬浮半透明白水母 → 深青暮色云海暖光热气球（同中心圆弧轮廓潜空间插值）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1848/N1407/a",
+      "file": "a-3817e921.mp4",
+      "poster": "a-3817e921.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "3817e921ac2e14d77c79e0ecf698ec65004e2401085b797138b42b151db58d28",
+      "at": "2026-12-30T22:03:21"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 首尾帧潜空间平滑插值转场",
+      "alt": "首尾帧潜空间平滑插值转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Latent Space Keyframe Interpolation Transition (首尾帧潜空间平滑插值转场): 深蓝墨海悬浮半透明白水母 → 深青暮色云海暖光热气球（同中心圆弧轮廓潜空间插值）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P0/W1848/N1407/b",
+      "file": "b-561ebec7.mp4",
+      "poster": "b-561ebec7.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 100,
+      "sha": "561ebec7a211e4d886edcd7ed051113687efc1adb6db4f320a5aac6049ef2e31",
+      "at": "2026-12-30T22:03:21"
+    }
+  ]
+}

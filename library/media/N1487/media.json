@@ -1,0 +1,61 @@
+{
+  "id": "N1487",
+  "items": [
+    {
+      "role": "video",
+      "subject": "赛事计时与罚停状态牌",
+      "alt": "极简竞技赛道暗底左上常驻比分计时牌，下缘精准滑出黄牌警示与十分位递减罚停读秒",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sports Score & Penalty Bug (赛事计时与罚停状态牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2045/N1487/video",
+      "file": "video-4aec1fb1.mp4",
+      "poster": "video-4aec1fb1.jpg",
+      "code": "video-4aec1fb1.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "4aec1fb1143dfb842ccd978390a641d3ed2a5a248f6734c13174245464d3f658",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 赛事计时与罚停状态牌",
+      "alt": "极简竞技赛道暗底左上常驻比分计时牌，下缘精准滑出黄牌警示与十分位递减罚停读秒",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sports Score & Penalty Bug (赛事计时与罚停状态牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2045/N1487/kf1",
+      "file": "kf1-4aec1fb1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "58ec5d343670692215e8c0fc3b68603fefdf73d45853f381c769d213da5dfe1b",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 赛事计时与罚停状态牌",
+      "alt": "极简竞技赛道暗底左上常驻比分计时牌，下缘精准滑出黄牌警示与十分位递减罚停读秒",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sports Score & Penalty Bug (赛事计时与罚停状态牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2045/N1487/kf2",
+      "file": "kf2-4aec1fb1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "9bf3434f63cca9933465872dfd6eb770a276ccb7e7a524aaf4654570ed4014ad",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

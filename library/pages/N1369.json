@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "id": "N1369",
+  "enName": "Interactive State Machine & Transitions",
+  "definition": "把所有异步界面状态与过渡条件显式收敛为有限状态机，确保无论多快连续操作都不会出现逻辑冲突、卡死或样式重叠。",
+  "fitTasks": [
+    "产品动效与界面规范",
+    "动态图形教学示范",
+    "交互状态原型评审",
+    "片头包装节奏参考"
+  ],
+  "fitLimit": "不适合强写实实拍光影镜头或高前庭敏感无降级场合。",
+  "whyItWorks": "深石墨展台左半 4 节点有向状态图（IDLE→HOVER→ACTIVE→SUCCESS）连线脉冲流动，右半主控圆环随状态无缝混合形变。",
+  "howToMake": [
+    "左边用有向箭头图高亮当前触发转移线与脉冲光点，右边主控圆环实时映射微缩放与进度环。",
+    "所有视觉过渡时长与阻尼系数绑定状态转移边，而非零散堆叠布尔值 if/else。",
+    "底部清晰标注实时状态名、缩放倍率与进度百分比。"
+  ],
+  "commonPitfalls": [
+    "靠五六个互相打架的布尔标记位（isLoading/isDone/isHover）控动画：连点两下立刻卡死错位。",
+    "缺少明确的终止/复位转移边：成功态一直悬停无法回退初始态。"
+  ],
+  "by": "f07-p0-curator",
+  "at": "2026-12-30T21:31:48",
+  "interactive": {
+    "kind": "toggle-switch",
+    "title": "交互状态机条件转移切换",
+    "guide": "点击切换状态转移路径，观察主控件在空闲/悬停/执行/成功之间的无缝混合过渡。",
+    "states": [
+      "idle",
+      "dragging",
+      "hover",
+      "dropped",
+      "cancelled",
+      "error"
+    ],
+    "modes": [
+      {
+        "id": "active-ring",
+        "label": "执行进度态",
+        "theme": "default",
+        "summary": "自悬停触发有向转移，进度环平滑收拢且禁止重复提交"
+      },
+      {
+        "id": "success-done",
+        "label": "完成确认态",
+        "theme": "success",
+        "summary": "进度满格后无缝形变为确认标识并保留清晰复位边"
+      }
+    ]
+  },
+  "views": {
+    "T03": {}
+  }
+}

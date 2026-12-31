@@ -1,0 +1,43 @@
+{
+  "id": "N1491",
+  "items": [
+    {
+      "role": "video",
+      "subject": "影音细读拉片论文",
+      "alt": "经典构图帧定格叠加视线与轴线标尺，再与对偶镜头左右并置细读",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Video Essay Close-Reading (影音细读拉片论文): 1280x720 30fps 8.0s demonstrating 4-act timeline (论点抛出定调, 定格构图辅助线, 双镜并置对比, 原声留白验证).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2059/N1491/video",
+      "file": "video-8012aee2.mp4",
+      "poster": "video-8012aee2.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "8012aee2c5afee058c295038ccb7910e34e8054e66bfe3483b3e81337ce2c491",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "影音细读拉片论文 · ACT I 主幕帧",
+      "alt": "经典构图帧定格叠加视线与轴线标尺，再与对偶镜头左右并置细读",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Video Essay Close-Reading (影音细读拉片论文): 1280x720 30fps 8.0s demonstrating 4-act timeline (论点抛出定调, 定格构图辅助线, 双镜并置对比, 原声留白验证).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2059/N1491/cover",
+      "file": "example-a7277e96.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "a7277e961532b9926009e0b78a025c93fb478651b5d0879a11e451c77db90618",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

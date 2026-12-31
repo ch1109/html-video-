@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "高饱和红黄蓝绿彩虹塑料串珠笑脸雏菊积木满铺快乐儿童核静物实拍",
+      "alt": "儿童核（W0478）原创示范作品：高饱和红黄蓝绿彩虹塑料串珠笑脸雏菊积木满铺快乐儿童核静物实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "明亮纯粹毫无杂念的「儿童核（Kidcore）」实物俯拍拼贴美学：高饱和纯正红黄蓝绿彩虹配色浅底布上，欢快无序地铺陈着大量 **90 年代童年塑料串珠手链、饱满圆润的亮彩笑脸小花陶瓷珠、原色木质几何积木、透明彩虹弹簧圈与糖果色星星亮片发夹**，直闪明亮清爽光泽，满溢无忧无虑的童真能量。画幅 1:1 满出血，零字母零商标。\nVibrant joyful Kidcore flat-lay studio photograph, 1:1 square full-bleed. Bursting primary rainbow palette of glossy cherry red, sunshine yellow, cobalt blue, kelly green, and bubblegum pink packed playfully across a cheerful light sky-blue surface: chunky plastic pony beads, glossy smiling daisy charms, colorful translucent star hairclips, classic painted wooden blocks, and a rainbow plastic slinky coil. Bright playful overhead snapshot lighting with clean shadows, pure 1990s nostalgic innocence, strictly ZERO letters or logos.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-332/W0478",
+      "taskId": "F01-332",
+      "file": "example-gemini-7b4d533e.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "7b4d533e0bd398a3c3e257a345d0e3f27b2fda07d6ec04bd8aefe44f4fd2c67a",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "彩虹弹簧圈串珠笑脸雏菊与原色木积木，童真儿童核满溢。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高饱和红黄蓝绿粉彩虹撞色的儿童核密集满铺插画：山脚小车站由彩色亮面塑料拼插积木筑成，屋檐与栏杆挂满彩色塑料串珠、爱心与星星挂饰，地面与墙面贴满无字彩虹、笑脸花朵、樱桃、蘑菇与蜡笔涂鸦；圆润可爱的旅人右手提满贴无字贴纸的皮箱，积木长椅上坐着一只青白花猫，右侧彩虹轨枕上停着玩具小火车，远处是彩虹渐变群山与微笑云朵，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9618bfbd6baf3632d031649e2b95cedc205dab2577f6d4cdaa1884a0bc45dfa2",
-      "at": "2026-12-27T18:56:08"
+      "at": "2026-12-27T18:56:08",
+      "superseded": true,
+      "supersededBy": "F01-332",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "木台斜侧光纯哑光粉感红土陶泥捏塑小狐狸保留指纹压痕与微凹手捏黏土",
+      "alt": "黏土（W0552）原创示范作品：木台斜侧光纯哑光粉感红土陶泥捏塑小狐狸保留指纹压痕与微凹手捏黏土。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "充满手作温度与指尖痕迹的「黏土（Clay）」实物微距摄影（严格区隔于光滑蜡光软陶与亮釉陶瓷）：温润原木泥塑桌上静置着两只刚用**纯哑光粉感赤褐天然粗陶泥**徒手捏塑出的圆润小狐狸与小蘑菇雏形，**表面毫无玻璃釉光，清晰保留着真实的工匠指纹螺纹压痕、掌心轻揉微凹面、未完全磨平的拼接泥边与干燥微细陶土碎屑**。画幅 3:2 满出血，零文字。\nRaw tactile macro studio photograph of authentic hand-pinched matte modeling Clay sculpture (strictly ZERO glossy glaze, ZERO waxy polymer sheen!), 3:2 horizontal full-bleed. On a floury raw wood craft board sit two charming freshly sculpted unbaked terracotta-brown earthen clay fox figurines clearly displaying unmistakable human fingerprint ridges, subtle thumb-press dimples, softly rounded hand-joined seams, chalky matte mineral powderiness, and a tiny wooden sculpting rib beside scattered dry clay crumbs. Authentic artisan studio light, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-363/W0552",
+      "taskId": "F01-363",
+      "file": "example-gemini-31a71df4.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "31a71df44ca6d927b1c26b47884ceca29054f72b231045f667011701f15959b0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "哑光粉感红土手捏小狐狸与蘑菇，清晰人类指纹压痕绝佳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以未烧制纯哑光生黏土纯手工捏塑出山脚小车站微缩雕塑：全幅呈温润土褐、砖红、陶土黄与哑光灰绿粉质泥感，完全没有任何玻璃亮釉；远山坡面、树冠、瓦片、月台与泥地布满清晰可辨的指纹螺旋、拇指按压凹痕、刮刀抹痕与厚拙圆钝拼接边缘；左侧陶土长椅坐着一只圆润泥塑猫，瓦顶木亭旁戴礼帽的泥塑旅人右手提泥塑旧箱立于空白无字泥牌前，前景为泥条拼出的铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3f2de933f80391de43afb7cb3f4bb27d5fa2995f3c487f460a3b48e953ac3fa2",
-      "at": "2026-12-27T15:02:11"
+      "at": "2026-12-27T15:02:11",
+      "superseded": true,
+      "supersededBy": "F01-363",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

@@ -1,0 +1,129 @@
+{
+  "v": 1,
+  "id": "N1565",
+  "enName": "Light & Shadow Minimal",
+  "definition": "借极其真实的自然光线与建筑或植物投影作为唯一主角，搭配超过 80% 的微肌理纸本留白和极小字号排印。",
+  "fitTasks": [
+    "主视觉招贴设计",
+    "展览与刊物封面",
+    "品牌识别规范板",
+    "长短中文排印对照"
+  ],
+  "fitLimit": "不适合堆叠海量小字表格与复杂实时交互表单。",
+  "whyItWorks": "象牙棉纸墙面逾八成静谧留白，斜射午后百叶窗长影掠过单枝干草，左下极小 STILLNESS 2026",
+  "howToMake": [
+    "留出真实无涂布棉纸细腻纤维底纹，让白空间充满 tactile 温度。",
+    "阴影角度与虚实衰减须符合真实点/平行日光物理规律。",
+    "文字刻意缩小至极精致角落落款，把全部舞台还给光影。"
+  ],
+  "commonPitfalls": [
+    "用假 PS 半透明黑斜条充当百叶窗阴影：毫无真实柔边过渡。",
+    "忍不住往大片空白里乱塞装饰图标与边框：毁掉静谧意境。"
+  ],
+  "coreTraits": [
+    {
+      "label": "主语法",
+      "text": "留出真实无涂布棉纸细腻纤维底纹，让白空间充满 tactile 温度。"
+    },
+    {
+      "label": "质感控制",
+      "text": "阴影角度与虚实衰减须符合真实点/平行日光物理规律。"
+    },
+    {
+      "label": "排印层级",
+      "text": "文字刻意缩小至极精致角落落款，把全部舞台还给光影。"
+    }
+  ],
+  "generalPromptZh": "设计一张「光影留白概念海报」满出血无白边印刷级海报：留出真实无涂布棉纸细腻纤维底纹，让白空间充满 tactile 温度。 阴影角度与虚实衰减须符合真实点/平行日光物理规律。 文字刻意缩小至极精致角落落款，把全部舞台还给光影。，严禁伪字乱码、画框模拟与第三方商标。",
+  "generalPromptEn": "Full-bleed archival print poster in Light & Shadow Minimal (光影留白概念海报) style: authentic paper/ink grain, razor-sharp accurate typography, disciplined negative space, zero borders, zero mockups, zero garbled text.",
+  "cases": [
+    {
+      "id": "poster",
+      "media": "file:N1565/example-223bd323.webp",
+      "title": "光影留白概念海报 · 真排印示范",
+      "shortTitle": "真排印",
+      "topicTag": "文化",
+      "storyNote": "象牙棉纸墙面逾八成静谧留白，斜射午后百叶窗长影掠过单枝干草，左下极小 STILLNESS 2026",
+      "highlights": "真实窗影占据静谧画幅"
+    }
+  ],
+  "layoutCompare": {
+    "content": {
+      "eyebrow": "V02 · 光影留白概念海报",
+      "title": "真实窗影占据静谧画幅",
+      "longTitle": "在光影留白概念海报左下角安全微距内克制排布长中文展览副标",
+      "lead": "无需一笔繁复插画，一束诚实的自然日光就能撑满整张海报。",
+      "stat": "2K+",
+      "statLabel": "满出血原生排印分辨率",
+      "imageNote": "象牙棉纸墙面逾八成静谧留白，斜射午后百叶窗长影掠过单枝干草，左下极小 STILLNESS 2026",
+      "items": [
+        {
+          "label": "网格特征",
+          "value": "留出真实无涂布棉纸细腻纤维底纹，让白空间充满 tacti"
+        },
+        {
+          "label": "对比策略",
+          "value": "阴影角度与虚实衰减须符合真实点/平行日光物理规律。"
+        },
+        {
+          "label": "层级收口",
+          "value": "文字刻意缩小至极精致角落落款，把全部舞台还给光影。"
+        }
+      ]
+    },
+    "modes": [
+      {
+        "id": "canonical-grid",
+        "name": "光影留白概念海报正例",
+        "hint": "主标题居安全留白带，主体与辅标层次分明，长中文折行后仍不挤占视觉重心。",
+        "order": [
+          {
+            "step": 1,
+            "label": "锚定核心主标",
+            "x": 28.0,
+            "y": 18.0
+          },
+          {
+            "step": 2,
+            "label": "锁定主视觉焦点",
+            "x": 52.0,
+            "y": 50.0
+          },
+          {
+            "step": 3,
+            "label": "回扫辅助细标",
+            "x": 30.0,
+            "y": 82.0
+          }
+        ]
+      },
+      {
+        "id": "cluttered-counter",
+        "name": "杂乱平铺反例",
+        "hint": "把过多小字卖点与装饰角标平均撒满四角，主体被淹没且眼球无序跳转。",
+        "order": [
+          {
+            "step": 1,
+            "label": "被满屏零碎元素分散",
+            "x": 76.0,
+            "y": 24.0
+          },
+          {
+            "step": 2,
+            "label": "勉强辨认被遮挡主体",
+            "x": 48.0,
+            "y": 54.0
+          },
+          {
+            "step": 3,
+            "label": "回头翻找主题落款",
+            "x": 24.0,
+            "y": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "by": "agent",
+  "at": "2026-12-31T00:08:56"
+}

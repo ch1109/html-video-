@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "数百片曲率渐变纯白哑光铝肋板参数化波浪雕塑建筑实拍",
+      "alt": "参数化几何（W0520）：连续渐变铝肋片阵列在斜射日光下形成深灰韵律阴影与宏阔流畅波浪拱廊。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯白哑光建筑参数化肋片曲面雕塑，数百片曲率渐变的白色铝肋在斜射日光下投韵律阴影，16:9 零人物零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N699",
+      "taskId": "W10-N699",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-3/images/N699.jpg",
+      "file": "example-gemini-c84d25cd.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1.78",
+      "sha": "c84d25cdb3df324b5feade9a04c9e427ada04278554964e89096c5d739617834",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "建筑尺度与连续参数化曲率极干净，日光光影层层递进毫无假 CG 塑料味。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:45"
+    },
+    {
+      "role": "example",
       "subject": "参数化起伏木肋曲墙",
       "alt": "现代建筑长廊中的参数化几何原木肋条曲墙，数十片等厚浅原木竖向肋片按连续渐变的曲线深度与双曲波浪轮廓整齐排布，右侧玻璃窗透入的柔和自然光在密集木肋间隙切出节奏分明的明暗投影，整体呈流畅起伏的波浪曲面阵列，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "c9d295cc74576539a9cc50c58216cebf638a76b115a5831d89688289538930aa",
-      "at": "2026-12-27T18:56:00"
+      "at": "2026-12-27T18:56:00",
+      "superseded": true
     }
   ]
 }

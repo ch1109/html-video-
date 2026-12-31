@@ -1,0 +1,66 @@
+{
+  "id": "N1321",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T20:38:51",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F05-P0 管线 2 双图示范入库（W1620 感知均匀色空间）",
+  "patch": {
+    "name": "感知均匀色空间",
+    "summary": "使用按人眼真实亮度感知校准的 OKLCH / CIE Lab 色空间，确保同一明度值下不同色相拥有完全一致的亮暗与对比度。",
+    "lib": "V05",
+    "sub": "配色关系",
+    "also": [],
+    "origin": "本机 Gemini App 原创双图对照",
+    "sourceKey": "GEMINI-F05-P0/W1620/N1321",
+    "prompt": "Pixel-aligned before/after pair for Perceptually Uniform Color Space (OKLCH) (感知均匀色空间), identical framing and geometry with controlled color-variable transform.",
+    "spec": {
+      "oneLine": "使用按人眼真实亮度感知校准的 OKLCH / CIE Lab 色空间，确保同一明度值下不同色相拥有完全一致的亮暗与对比度。",
+      "plain": "使用按人眼真实亮度感知校准的 OKLCH / CIE Lab 色空间，确保同一明度值下不同色相拥有完全一致的亮暗与对比度。 传统 HSL 里的“50% 亮度”是数学假象，黄刺眼蓝发黑；换用 OKLCH 后改色相绝不会突然把白字按钮变糊，配色稳定性成倍跃升。",
+      "core": [
+        "建立品牌或图表多色板时统一锁死 OKLCH 的 L（感知明度）与 C（彩度）基准值，只旋转 H（色相角）。",
+        "把生成的整组色块一键去色转灰度核验，确保所有色相落入同一平整灰阶带。",
+        "界面换肤与暗房模式切换时基于 OKLCH 自动衍生阶梯，保证文字对比度跨色相始终达标。"
+      ],
+      "mistakes": [
+        "用 HSL 同 L=50% 配黄蓝两套标签：黄底白字彻底看不清，蓝底白字又太暗沉。改法：一律切回 OKLCH L 统一标定。",
+        "忽略色域边界（sRGB 溢出）：高彩度青蓝被显示器强行截断失真。改法：适度回调彩度 C 至安全色域内。"
+      ],
+      "aliases": [
+        "Perceptually Uniform Color Space (OKLCH)"
+      ],
+      "fit": {
+        "types": "设计系统语义色板、多系列等权图表配色、渐变平滑过渡防灰带、跨色相按钮对比保障"
+      },
+      "unfit": [
+        "纯印前油墨打样仍须最终落回 CMYK/专色实体色卡打样校验。"
+      ],
+      "detail": {
+        "palette": "建立品牌或图表多色板时统一锁死 OKLCH 的 L（感知明度）与 C（彩度）基准值，只旋转 H（色相角）。",
+        "area": "把生成的整组色块一键去色转灰度核验，确保所有色相落入同一平整灰阶带。",
+        "texture": "界面换肤与暗房模式切换时基于 OKLCH 自动衍生阶梯，保证文字对比度跨色相始终达标。",
+        "legible": "使用按人眼真实亮度感知校准的 OKLCH / CIE Lab 色空间，确保同一明度值下不同色相拥有完全一致的亮暗与对比度。"
+      },
+      "dims": {
+        "color": "感知均匀色空间 · 建立品牌或图表多色板时统一锁死 OKLCH 的 L（感知明度）与 C（彩度）基准值，只旋转 H（色相角）。",
+        "material": "感知均匀色空间 · 把生成的整组色块一键去色转灰度核验，确保所有色相落入同一平整灰阶带。"
+      },
+      "cases": [
+        {
+          "title": "感知均匀色空间前后对照",
+          "scene": "同坐标六大矩形色块与底部灰度实测条：HSL 亮黄刺眼、深蓝发黑；校准 OKLCH 后六色亮暗齐平、底条化为匀称中灰。",
+          "motion": "左右拖动 Before/After 滑杆实时检验单变量前后差异。"
+        }
+      ],
+      "limits": [
+        "纯印前油墨打样仍须最终落回 CMYK/专色实体色卡打样校验。",
+        "用 HSL 同 L=50% 配黄蓝两套标签：黄底白字彻底看不清，蓝底白字又太暗沉。改法：一律切回 OKLCH L 统一标定。"
+      ],
+      "en": {
+        "name": "Perceptually Uniform Color Space (OKLCH)"
+      }
+    }
+  }
+}

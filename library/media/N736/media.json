@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暴风海崖极其渺小灯塔人影直面遮天非欧几何深渊巨石幽绿紫黑宇宙恐怖",
+      "alt": "宇宙恐怖（W0510）原创示范作品：暴风海崖极其渺小灯塔人影直面遮天非欧几何深渊巨石幽绿紫黑宇宙恐怖。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "洛夫克拉夫特式宏大寒意「宇宙恐怖（Cosmic Horror）」电影原画：阴森无际的暴风黑海峭壁尽头，一位**如蝼蚁般极度渺小的黑色风衣背影**孤独站立仰望——眼前骤然劈开浓重幽绿紫黑冷雾的并非寻常云层，而是一座违背一切正常透视规律、**耸入天际无限倾斜错位的非欧几何黑色巨石神庙群与庞然模糊触须暗影**，传递人类理智难以承托的深邃敬畏与寒栗。画幅 2:3 满出血，零文字。\nAwe-inspiring Lovecraftian Cosmic Horror fine-art concept painting, 2:3 vertical full-bleed. Standing at the razor edge of a stormy dark basalt sea cliff is a single minuscule lone silhouette in a raincoat, dwarfed unimaginably before monumental impossible non-Euclidean tilted monolith spires and vast Cyclopean submerged geometric arches looming through choking bruised-teal and abyssal indigo-violet fog. Subtle colossal indistinct shadowy forms dissolving into storm clouds above, restrained psychological dread and sublime scale, strictly NO gory cartoon monsters, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-356/W0510",
+      "taskId": "F01-356",
+      "file": "example-gemini-fefa93ea.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "fefa93ea16bb130f3dc9825f68cd486062af24ec362a9263e0c9d4f80f1bdbd0",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "暴风海崖极小人影直面非欧倾斜黑石神庙巨门，宇宙恐怖尺度震撼。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "极悬殊比例对比的宇宙恐怖深渊小车站：左下角悬崖边缘孤零零立着一座渺小的锈顶木质小车站，微弱挂灯下长椅上蜷着一只小猫，孤身渺小的旅人右手提旧皮箱面朝深渊铁轨；上方与右侧拔地而起遮天蔽日、倾斜违背常规透视的非欧几何外星巨石构筑，幽暗冷青绿、深渊黑与淤紫色冷雾翻涌其间，雾气深处隐约浮现巨型缠绕触手剪影与点点幽绿微光复眼，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "7d02c9499a996487d267f1bdf0ff3c68467c1a09e83309774b281018ce69706a",
-      "at": "2026-12-27T18:56:16"
+      "at": "2026-12-27T18:56:16",
+      "superseded": true,
+      "supersededBy": "F01-356",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

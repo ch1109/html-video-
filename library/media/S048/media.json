@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "素白棉麻纸底单张朱红手工锯齿月牙纹对称祥云瑞鹤团花中国剪纸",
+      "alt": "中国剪纸（W0424）原创示范作品：素白棉麻纸底单张朱红手工锯齿月牙纹对称祥云瑞鹤团花中国剪纸。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "纯正民间非遗「中国剪纸（Chinese Paper Cutting）」实物微距平拍（无痛置换 S048 旧小车站，保留原有副图）：柔和自然侧光下，一张**单层纯正大红薄宣纸**平贴于纯净米白宣棉衬底之上，严格保持正负形处处相连不断裂，镂空剪刻出四只展翅瑞鹤环绕繁茂牡丹与云水纹的精密圆形对称团花，刀口处处清晰可见手工标志性的细密锯齿纹、月牙纹与微弱纸张起翘微影。严禁福字汉字！画幅 1:1 满出血。\nCrisp overhead studio photograph of authentic traditional Chinese Red Paper Cutting (jianzhi), 1:1 square full-bleed. A single continuous interconnected sheet of vibrant matte vermilion red thin rice paper resting flat on pale warm ivory cotton backing. Strictly symmetric circular medallion depicting four graceful soaring cranes entwined with peonies, lotus buds, and auspicious scrolling clouds — crisp unmistakable hand-cut sawtooth and crescent-notch interior patterns casting hairline tactile micro-shadows against the white paper underneath, strictly ZERO Chinese characters, ZERO glue blobs.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-294/W0424",
+      "taskId": "F01-294",
+      "file": "example-gemini-32d4b28f.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "32d4b28f4360f4b423756882d2ab6515a948c0cff7b082390a03133c5bdb0a3f",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "单张红宣纸连续相连瑞鹤牡丹团花，锯齿微影真实。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "米白底面上平放一张正红色镂空剪纸窗花，带有很轻的投影：花草纹外框内左右对称排布群山、祥云、飞鸟、松树与飞檐小车站，下方铁轨横贯，站内居中可见长椅上的猫与提箱等车的人。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "2a1fc89c2608e5f4f7b093a639922ad2395fd312c0ec9a79ad076c33f81f80ed",
-      "at": "2026-12-24T22:54:39"
+      "at": "2026-12-24T22:54:39",
+      "superseded": true,
+      "supersededBy": "F01-294",
+      "supersededAt": "2026-12-29T14:28:20"
     },
     {
       "role": "example",

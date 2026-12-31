@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "柔雾粉彩苔藓林间薄纱透明蝶翼发光小蘑菇与露珠野花仙子核梦幻实拍",
+      "alt": "仙子核（W0479）原创示范作品：柔雾粉彩苔藓林间薄纱透明蝶翼发光小蘑菇与露珠野花仙子核梦幻实拍。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "轻盈梦幻如精灵花园的「仙子核（Fairycore）」微距自然美学：柔和朦胧的森林晨雾柔光中，覆盖湿润青绿苔藓的弯曲老树根上丛生着淡粉与乳白小伞蘑菇、露珠闪烁的野铃兰与纤细蕨芽，一只拥有**极薄半透明珍珠彩虹翅脉的精致蝴蝶**轻停花尖，薄纱丝带飘散微光尘埃，柔和粉彩交织温柔苔藓大地色。画幅 2:3 满出血，零文字。\nEthereal poetic Fairycore woodland macro photograph, 2:3 vertical full-bleed. Soft diffused morning mist filtering through ancient mossy forest floor where delicate blush-pink and cream wild mushrooms, dangling lily-of-the-valley bells, and coiled fern fronds sprout from damp velvet moss; one delicate butterfly with translucent iridescent gossamer wings rests lightly on a dewdrop blossom. Harmonious dreamy palette of sage moss, muted earth brown, dusty rose, and soft pearl-white bokeh, strictly NO garish neon AI fairies, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7B/F01-333/W0479",
+      "taskId": "F01-333",
+      "file": "example-gemini-ec21764d.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "ec21764d5957a64f57a3fc5523ff46a55c52827294866c7ce7f2c3ca6981b6d9",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "露珠铃兰、半透明蝶翼与粉白小蘑菇，仙子核空灵克制。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:40:13"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "低饱和雾粉、淡紫、鼠尾草绿与苔藓暖棕交织的仙子核林间小车站：长满苔藓与藤蔓紫花的木石小屋檐下垂挂半透明白色蕾丝薄纱帘，四周散落林间蘑菇、野花、发光微尘与数只透明翅膀的浅色蝴蝶；穿雾粉蕾丝长裙的女旅人面朝右站立、左手提旧棕箱，左侧爬满青苔的铸铁长椅上卧着一只花猫，远处山峦笼罩在林间柔和逆光薄雾中，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "54cebd4329a1f0b8bbb4f3d53d766e0eca3e15498c7754fefccf76e3d1cf0142",
-      "at": "2026-12-27T18:56:09"
+      "at": "2026-12-27T18:56:09",
+      "superseded": true,
+      "supersededBy": "F01-333",
+      "supersededAt": "2026-12-29T14:40:13"
     }
   ]
 }

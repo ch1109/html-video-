@@ -1,0 +1,43 @@
+{
+  "id": "N1490",
+  "items": [
+    {
+      "role": "video",
+      "subject": "深度调查视觉特稿",
+      "alt": "卫星俯视图切入多路现场核验帧与时间轴标记，并置揭示线索因果链",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Visual Investigation Feature (深度调查视觉特稿): 1280x720 30fps 8.0s demonstrating 4-act timeline (核心悬念提出, 多源证据核验, 关键线索圈注, 时间轴收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2058/N1490/video",
+      "file": "video-e14dd641.mp4",
+      "poster": "video-e14dd641.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "e14dd6413a09c31ec2da767b94b1acc427ab269f42f20d56f96205496f4155b0",
+      "at": "2026-12-30T23:55:39"
+    },
+    {
+      "role": "example",
+      "subject": "深度调查视觉特稿 · ACT I 主幕帧",
+      "alt": "卫星俯视图切入多路现场核验帧与时间轴标记，并置揭示线索因果链",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Visual Investigation Feature (深度调查视觉特稿): 1280x720 30fps 8.0s demonstrating 4-act timeline (核心悬念提出, 多源证据核验, 关键线索圈注, 时间轴收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P0/W2058/N1490/cover",
+      "file": "example-43815a41.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "43815a417ccf6043cb38b65b3225cbcbf3fb1dfe7a5af75d030a1796532e909e",
+      "at": "2026-12-30T23:55:39"
+    }
+  ]
+}

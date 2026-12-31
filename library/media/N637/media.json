@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "熟绢底工细圆润游丝描簪花高髻执团扇朱红青绿唐代仕女画",
+      "alt": "唐代仕女画（W0416）原创示范作品：熟绢底工细圆润游丝描簪花高髻执团扇朱红青绿唐代仕女画。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "博物馆级盛唐工笔设色「唐代仕女画」原作质感：温润微黄的古熟绢帛底上，工细圆润而富有弹性的铁线墨线勾勒面颊丰腴端庄、眉眼舒缓、高髻簪折枝牡丹花的唐装贵妇半身立像，轻薄半透明朱红与石青绿纱披帛悠然飘举，手执绘淡墨小景圆绢团扇。平涂矿彩朱砂、石绿、蛤粉微晕典雅明艳，带真实千年绢纹与轻微矿物颜料斑驳（绝无 AI 网红锥子脸与塑料油光）。严禁假汉字题跋与乱码印章！画幅 3:4 满出血。\nMuseum-grade Tang dynasty court lady gongbi painting on aged warm silk, 3:4 vertical full-bleed. Fine fluid continuous ink linework depicting a graceful serene Tang noblewoman with plump rounded face, elaborate high chignon pinned with peony blossoms, holding a round silk fan; translucent vermilion red, malachite green, and lapis silk shawls drifting gently. Flat mineral pigments with delicate pale shading and authentic antique silk weave patina, strictly ZERO calligraphy text, ZERO fake red seals, ZERO modern anime beauty face.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7A/F01-286/W0416",
+      "taskId": "F01-286",
+      "file": "example-gemini-27871ad1.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "27871ad1bab15681d34b4e5ac4be3172c42df2c90b3b6fc0a2b29c87a0dd585b",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古熟绢纹与盛唐丰腴游丝描极纯正，零题跋假印零网红脸。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:28:20"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "古绢底色上的工笔唐代仕女画风小车站。木构瓦顶站棚下，面颊丰腴、眉形短阔、梳高髻插金花簪的唐装仕女身穿朱红石绿襦裙与轻透薄纱飘动披帛，双手提着旧皮箱静立候车；左侧木条凳上趴着一只三花猫，右侧铁轨伸向云雾缭绕的青绿山峰，全图以均匀柔韧细墨线勾勒。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "e95cd3bcd7cbf7c5f1f25efe1b16a95bae58102d653018252c5300dffe1b5998",
-      "at": "2026-12-27T18:55:40"
+      "at": "2026-12-27T18:55:40",
+      "superseded": true,
+      "supersededBy": "F01-286",
+      "supersededAt": "2026-12-29T14:28:20"
     }
   ]
 }

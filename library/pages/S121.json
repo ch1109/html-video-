@@ -1,10 +1,10 @@
 {
   "v": 1,
   "id": "S121",
-  "enName": "Yarn Coil Embroidery",
-  "definition": "一缕温润粉红毛线从左下角的实体毛线团顺滑引出，先沿心形轮廓绕出饱满花边外圈，再一圈圈向内紧密盘织填满心口，同时左下线团随用线量逐渐变小。",
+  "enName": "Hand-Knit Texture (Yarn Coil)",
+  "definition": "以天然羊毛粗纱织就的饱满纵向 V 形线圈与麻花绞花呈现手工针织肌理；在动态示范中，一缕温润毛线从左下角线团顺滑引出，沿轮廓绕出外圈并一圈圈向内盘织，同时线团随用线量逐渐变小。",
   "fitLimit": "追求极速锋利感或冰冷工业精度的数码硬件与硬核财经视频，因为蓬松毛线缠绕带有强烈柔软手工温度。",
-  "whyItWorks": "一根不断裂的毛线把左下角慢慢变小的线团和渐渐织满的心形连在一起，把“倾注心意、一针一线织就”的情感具象化；真实捻线肌理和线团缩小的物理联动，让观众一眼爱上这份手作诚意。",
+  "whyItWorks": "无论是微距静态下清晰可数的 V 形活套线圈与绞花起伏，还是动态中不断裂毛线把渐渐变小的线团与成形图案连为一体，都能直观传递柔软真实的手作温度与一针一线的诚意。",
   "generalPromptZh": "以【手作礼品或温情主题】创作毛线缠绕编织视觉画面。温暖素雅的浅米白棉麻底布上，左下角放着一只蓬松柔软的【毛线团主体】，一缕带有真实螺旋捻度与细腻绒毛质感的【温润毛线】从线团连续引出，正在画面中央沿【核心编织图形】先绕出柔和花边外圈、再一圈圈向内紧密盘织，线体投下轻柔贴布阴影。整体充满手工温度、色彩柔和治愈，避免生硬扁平矢量线、塑料反光与杂乱装饰。",
   "generalMotionZh": "以 4.5 秒编织过程为例：0.0–1.5 秒粉红毛线自左下线团牵出并沿心形外圈绕完花边；1.5–3.8 秒毛线顺螺旋路径一圈圈向内织满心口，同时左下线团随放线同步轻转并按比例缩小至约六成；3.8–4.5 秒收尾轻落定格。",
   "generalPromptEn": "Cozy handcrafted yarn-coil embroidery visual for [CRAFT_OR_WARM_GIFT_THEME]. Resting on a soft warm off-white linen surface, a plump textured [YARN_BALL_SOURCE] sits in the lower left feeding a single continuous strand of fuzzy twisted [SOFT_YARN_THREAD] that loops cleanly around the scalloped outer border of [CENTER_WOVEN_SHAPE] and spirals inward coil by coil, casting gentle soft shadows. Tactile handmade warmth and soft pastel palette; avoid flat untextured vector strokes, glossy plastic shine, or cluttered props.",
@@ -43,7 +43,7 @@
     }
   ],
   "by": "agent",
-  "at": "2026-12-27T18:53:19",
+  "at": "2026-12-29T19:21:34",
   "sourceKey": "Outsource-W2A/W2A-B2/S121",
   "templateMeta": {
     "slots": [
@@ -51,7 +51,7 @@
         "key": "headline",
         "label": "标题",
         "effect": "已绑定实时画布：左上安全区渲染暖粉白半透明圆角风格角标（配玫红圆点，避开左下角毛线团，最大文字宽 0.42w，超宽自动缩字），传空串自动隐藏。",
-        "example": "毛线缠绕"
+        "example": "手工针织"
       }
     ],
     "locked": [

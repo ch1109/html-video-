@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "张大千梁楷精神磅礴生宣大块泼墨翻滚云海山峰",
+      "alt": "泼墨（W0131）原创示范作品：张大千梁楷精神磅礴生宣大块泼墨翻滚云海山峰。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "气吞山河的纯水墨「泼墨（Pomo Splashed-Ink）」宣纸巨幅横构：大面积饱含丰沛水分与浓烈炭黑墨汁自由泼洒倾泻，在粗糙吸墨生宣上自然流淌冲撞出如暴风云海般翻腾的巍峨暗黑山影与虚白雾气；仅在山腰绝壁处用极具控制力的寥寥几笔干脆墨线点出孤松与飞鸟剪影，极致潇洒霸气，零色彩零印章文字。画幅 16:9 满出血无边框。\nMonumental dramatic Chinese Splashed-Ink (Pomo) panoramic landscape painting on heavy raw absorbent Xuan paper, horizontal 16:9 full-bleed. Expressive turbulent masses of dark luminous jet-black ink literally poured and swept freely across wet paper, swirling organically into brooding towering storm-swept mountain silhouettes and billowing white mist chasms. Anchored only by crisp economical minimal strokes suggesting tiny clinging cliffside pines above the abyss. Bold raw emotional grandeur contrasting pure untouched paper light with drenched ink drama. Strictly monochrome ink, ZERO color, ZERO text, ZERO red seals, no scroll frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4B/F01-139/W0131",
+      "taskId": "F01-139",
+      "file": "example-gemini-0e5943c9.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "0e5943c9cd406bde5e5ffc11bf6380dbb5ef918455e7ad53a4ca9c6356492afc",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "大块浓墨自由泼洒流动成险峰云海，寥寥松枝点睛。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:24:05"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "生宣纸泼墨画作。全图无工整封闭描边，大面积豪放倾泼的浓黑与淡灰墨团在宣纸上自然流淌渗化，夹杂飞溅墨点与云雾留白构成巍峨山势与松林；下方仅以极简写意墨笔点出木构小站、长椅上蜷伏的黑猫、提拉杆箱的旅人与蜿蜒铁轨，无题字印章与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "d9649ece87c687cb6f1aae110e7ebe841eea24bb33538ed03c4b11b96de4e34f",
-      "at": "2026-12-27T18:55:18"
+      "at": "2026-12-27T18:55:18",
+      "superseded": true,
+      "supersededBy": "F01-139",
+      "supersededAt": "2026-12-29T10:24:05"
     }
   ]
 }

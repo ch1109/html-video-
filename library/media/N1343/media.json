@@ -1,0 +1,39 @@
+{
+  "id": "N1343",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 铜质手冲壶、玻璃分享壶与尤加利叶：可见拉伸 3D 高斯椭球簇 vs 写实辐射场终渲对照",
+      "alt": "严格锁死锤纹铜手冲壶、玻璃分享壶与尤加利叶枝条位置：前态显露半透明彩色拉伸高斯椭球切片颗粒，后态平滑融合为金属反光、玻璃通透与叶片锐利的实时写实成图。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for 3D Gaussian Splatting (3DGS) (三维高斯泼溅实时辐射场), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1695/N1343/before",
+      "file": "before-9751b483.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "9751b483bbc7212ac283951c7e0fd6a1b5806e70995946333ecf3c2b75348db4",
+      "at": "2026-12-30T21:13:31"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 铜质手冲壶、玻璃分享壶与尤加利叶：可见拉伸 3D 高斯椭球簇 vs 写实辐射场终渲对照",
+      "alt": "严格锁死锤纹铜手冲壶、玻璃分享壶与尤加利叶枝条位置：前态显露半透明彩色拉伸高斯椭球切片颗粒，后态平滑融合为金属反光、玻璃通透与叶片锐利的实时写实成图。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for 3D Gaussian Splatting (3DGS) (三维高斯泼溅实时辐射场), identical framing and geometry comparing base/raw state vs final rendering.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P0/W1695/N1343/after",
+      "file": "after-8baee4d0.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "8baee4d0657be5852abdbbc63f73f00243cdde873c8bd32081f6ebe267a2f06b",
+      "at": "2026-12-30T21:13:31"
+    }
+  ]
+}

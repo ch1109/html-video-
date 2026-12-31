@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "暗松前景镜湖红舟中景晨光雪峰远景三层空间纵深",
+      "alt": "F03 前中后景分层（W0780）原创示范作品：暗松前景镜湖红舟中景晨光雪峰远景三层空间纵深。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "经典风光摄影示范「前中后景分层（Foreground / Midground / Background Layering）」：空间纵深被极其清晰地切分为三个空气感递进层次——**前景**左侧与顶部垂落暗黑清晰剪影松枝建立遮挡尺度；**中景**平静如镜的淡薄雾翠绿湖面正中央静泊一只醒目红褐小木舟；**远景**层层退远、沐浴粉金晨光与柔和空气透视的宏伟苍茫雪山峰群。画幅 3:2 满出血无边框。\nTextbook fine-art landscape photograph showcasing masterful three-plane spatial layering (foreground, midground, background), horizontal 3:2 full-bleed. Distinct aerial perspective depth: dark richly silhouetted evergreen pine branches frame the crisp near foreground; a calm mirror-like misty alpine lake anchors the midground holding one solitary rustic terracotta-red wooden rowboat; towering distant snow-capped granite peaks catch luminous soft pale rose-gold dawn light in the airy background. Effortless atmospheric separation and natural color harmony. Strictly no text, no watermark, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4C/F03-009/W0780",
+      "taskId": "F03-009",
+      "file": "example-gemini-2fa223e4.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "2fa223e4069f3d32359145e8daab6eaaa76bd4285403cdb8571a482b3f6e064c",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "前景暗松、中景红舟镜湖、远景粉金雪峰三层空气透视极清晰。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:38:16"
+    },
+    {
+      "role": "example",
       "subject": "普通拍法",
       "alt": "站在乡间米色石头小屋正前方平拍，米色石墙、深绿色木门、两扇深绿格子窗和顶部灰瓦屋檐几乎占满整幅画面，平铺直叙，看不到前景花丛也看不到屋后远山。",
       "tool": "Gemini 生图",

@@ -1,0 +1,68 @@
+{
+  "id": "N1356",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T21:31:48",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F07-P0 管线 4 60fps HTML 动效样片入库（W1738 指数反冲与三阶贝塞尔曲线）",
+  "patch": {
+    "name": "指数反冲与三阶贝塞尔曲线",
+    "summary": "利用非线性缓动曲线赋予数字运动真实惯性与重量呼吸：起步利落破空，临停温柔刹车或轻盈反冲落位。",
+    "lib": "M01",
+    "sub": "缓动",
+    "also": [],
+    "origin": "本机 Gemini App 原创零外链 HTML 动效样片",
+    "sourceKey": "GEMINI-F07-P0/W1738/N1356",
+    "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Exponential, Back & Cubic-Bezier Easing (指数反冲与三阶贝塞尔曲线) with window.seekTo(sec).",
+    "spec": {
+      "oneLine": "利用非线性缓动曲线赋予数字运动真实惯性与重量呼吸：起步利落破空，临停温柔刹车或轻盈反冲落位。",
+      "plain": "利用非线性缓动曲线赋予数字运动真实惯性与重量呼吸：起步利落破空，临停温柔刹车或轻盈反冲落位。 三轨同步竞速对照匀速、指数疾起骤刹与三阶贝塞尔反冲回落，底部实时绘制时间-位移曲线与切点光标。",
+      "core": [
+        "同一 0.2–2.2s 位移窗口并置 Linear / Ease Out Expo / Back Overshoot 三条轨道。",
+        "下方同步渲染对应数学曲线 f(t) 与移动切点光标，直观建立速度斜率直觉。",
+        "回弹幅度控制在 5%–10% 克制区间，避免像弹簧玩具一样廉价抖动。"
+      ],
+      "mistakes": [
+        "全界面弹窗与图标一律用死板 linear 匀速：机械发僵毫无生气。",
+        "反冲过冲量拉得过高（>20%）：信息阅读被剧烈晃晕。"
+      ],
+      "aliases": [
+        "Exponential, Back & Cubic-Bezier Easing"
+      ],
+      "fit": {
+        "types": "产品动效规范、动态图形样片、交互状态示范、设计评审参考"
+      },
+      "unfit": [
+        "不适合需要重度电影写实光影粒子实拍的镜头。"
+      ],
+      "detail": {
+        "object": "同一 0.2–2.2s 位移窗口并置 Linear / Ease Out Expo / Back Overshoot 三条轨道。",
+        "trigger": "下方同步渲染对应数学曲线 f(t) 与移动切点光标，直观建立速度斜率直觉。",
+        "path": "回弹幅度控制在 5%–10% 克制区间，避免像弹簧玩具一样廉价抖动。",
+        "ease": "利用非线性缓动曲线赋予数字运动真实惯性与重量呼吸：起步利落破空，临停温柔刹车或轻盈反冲落位。",
+        "hold": "利用非线性缓动曲线赋予数字运动真实惯性与重量呼吸：起步利落破空，临停温柔刹车或轻盈反冲落位。",
+        "reset": "利用非线性缓动曲线赋予数字运动真实惯性与重量呼吸：起步利落破空，临停温柔刹车或轻盈反冲落位。"
+      },
+      "dims": {
+        "motion": "指数反冲与三阶贝塞尔曲线 · 同一 0.2–2.2s 位移窗口并置 Linear / Ease Out Expo / Back Overshoot 三条轨道。",
+        "rhythm": "指数反冲与三阶贝塞尔曲线 · 下方同步渲染对应数学曲线 f(t) 与移动切点光标，直观建立速度斜率直觉。"
+      },
+      "cases": [
+        {
+          "title": "指数反冲与三阶贝塞尔曲线 4s 动态样片",
+          "scene": "三轨同步竞速对照匀速、指数疾起骤刹与三阶贝塞尔反冲回落，底部实时绘制时间-位移曲线与切点光标。",
+          "motion": "基于确定性 window.seekTo(sec) 0–4.0s 无缝循环演示。"
+        }
+      ],
+      "limits": [
+        "请勿在未留静止阅读窗的文本场景中高速循环闪动。",
+        "全界面弹窗与图标一律用死板 linear 匀速：机械发僵毫无生气。"
+      ],
+      "en": {
+        "name": "Exponential, Back & Cubic-Bezier Easing"
+      }
+    }
+  }
+}

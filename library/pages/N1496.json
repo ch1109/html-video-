@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1496",
+  "enName": "Reflexive Meta-Documentary",
+  "definition": "先建立常规纪实沉浸，随后主动拉远机位或制造声画错位揭示灯架、话筒与剪辑痕迹，邀请观众思考影像建构本身。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "从沉浸纪实镜头平稳拉远揭示灯架、收音杆与拍摄现场边界",
+  "howToMake": [
+    "前半段严格遵守常规纪实语法，令后半段揭示形成反差。",
+    "揭示动作宜克制平稳（如缓缓后拉露出收音杆边缘）。",
+    "把片场机制本身作为论据一部分，而非卖弄技巧。"
+  ],
+  "commonPitfalls": [
+    "从第一帧就把片场穿帮全抖出来：丧失沉浸—打破的张力。",
+    "刻意假造滑稽穿帮笑话：偏离反思媒介真实的严肃内核。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "常规纪实沉浸 → 机位缓拉揭示 → 声画错位转折 → 片场机制落版"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「反思式元纪录片」整片风格：围绕四幕节奏（常规纪实沉浸 → 机位缓拉揭示 → 声画错位转折 → 片场机制落版）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Reflexive Meta-Documentary visual structure: 4-act pacing (常规纪实沉浸, 机位缓拉揭示, 声画错位转折, 片场机制落版), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1496/video-075a2a47.mp4",
+      "title": "反思式元纪录片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "调查纪录",
+      "storyNote": "从沉浸纪实镜头平稳拉远揭示灯架、收音杆与拍摄现场边界",
+      "highlights": "常规纪实沉浸 → 机位缓拉揭示 → 声画错位转折 → 片场机制落版",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "常规纪实沉浸"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "机位缓拉揭示"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "声画错位转折"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "片场机制落版"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

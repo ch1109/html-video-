@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "幽绿琥珀微光潮湿半透明有机肉膜骨甲培养皿试管变异生物朋克微距",
+      "alt": "生物朋克（W0495）原创示范作品：幽绿琥珀微光潮湿半透明有机肉膜骨甲培养皿试管变异生物朋克微距。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "克制诡异而不恶心的电影级科幻概念「生物朋克（Biopunk）」：昏暗静谧的有机生物实验室里，**彻底用潮湿半透明乳白/浅琥珀生物膜、软骨肋状骨架与盘根脉络取代冰冷金属管线**；一排厚壁玻璃营养培养皿与圆柱观察仓内部泛着幽幽冷翡翠绿与暖琥珀生物荧光，隐约照亮漂浮其中的半透明海葵状共生组织与细密气泡。画幅 3:4 满出血，零文字标签。\nAtmospheric film-concept Biopunk macro environment render, 3:4 vertical full-bleed (eerily organic and non-gory). Inside a dimly lit futuristic bio-laboratory where sleek cold metal is replaced by glistening wet translucent pale amber membranes, calcified ivory rib-like bone struts, and pulsing bioluminescent root tendrils; tall curved glass culture cylinders glow softly with eerie emerald-cyan and warm amber nutrient fluids revealing floating delicate jellyfish-like engineered flora and rising micro-bubbles. Subtle cinematic fog, strictly ZERO readable labels or text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-346/W0495",
+      "taskId": "F01-346",
+      "file": "example-gemini-c7ed5259.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "c7ed5259148458c65855cb835f476bf1af1aee7113daf0f09cf8b7afd97b6a75",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "半透明骨肋支架构件与水母荧光营养仓，克制优雅不猎奇。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "惨白骨色、病态酸绿、淤紫与幽暗琥珀色主导的生物朋克山脚小车站：候车顶棚与立柱由半透明潮湿有机肉膜、骨质肋拱与脉络筋腱构筑，表面挂着黏液丝与菌丝；站内嵌有数座盛满发光酸绿与琥珀生物液体的玻璃培养槽并连接软管导管，铁轨旁丛生发光菌类；穿骨甲生物服的旅人面朝左站立、左手提几丁质纹路手提箱，右侧骨脉长椅上坐着一只面向左的猫，远处是阴雾缭绕的群山，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "054dee66130d8bcd23e4d0285489afc28b7f7c57eb33bd4a8ec1013c24873560",
-      "at": "2026-12-27T18:56:13"
+      "at": "2026-12-27T18:56:13",
+      "superseded": true,
+      "supersededBy": "F01-346",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

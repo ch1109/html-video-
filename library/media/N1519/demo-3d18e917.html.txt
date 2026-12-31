@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>F16-P0-14 · 体积云雾步进密度场</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #141d26;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.50);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+
+  // Offscreen 320x180 volumetric cloud canvas smoothly upscaled to 1280x720
+  const BW = 320;
+  const BH = 180;
+  const bufCanvas = document.createElement("canvas");
+  bufCanvas.width = BW;
+  bufCanvas.height = BH;
+  const bCtx = bufCanvas.getContext("2d");
+  const imgData = bCtx.createImageData(BW, BH);
+  const pixels = imgData.data;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", "Consolas", monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Deterministic 3D permutation table for fast smooth value noise
+  const PERM = new Uint8Array(512);
+  const VALS = new Float32Array(256);
+  (function initNoise() {
+    const rng = mulberry32(213217);
+    const p = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) {
+      p[i] = i;
+      VALS[i] = rng();
+    }
+    for (let i = 255; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = p[i]; p[i] = p[j]; p[j] = tmp;
+    }
+    for (let i = 0; i < 512; i++) PERM[i] = p[i & 255];
+  })();
+
+  // Subtle film grain
+  const grainCanvas = document.createElement("canvas");
+  grainCanvas.width = 160;
+  grainCanvas.height = 160;
+  const gCtx = grainCanvas.getContext("2d");
+  const gImg = gCtx.createImageData(160, 160);
+  const gRng = mulberry32(213288);
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 128 + (gRng() - 0.5) * 28;
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v;
+    gImg.data[i + 3] = 7;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+  function noise3(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    const xf = x - xi, yf = y - yi, zf = z - zi;
+    const u = xf * xf * (3 - 2 * xf);
+    const v = yf * yf * (3 - 2 * yf);
+    const w = zf * zf * (3 - 2 * zf);
+
+    const X = xi & 255, Y = yi & 255, Z = zi & 255;
+    const a0 = PERM[X] + Y;
+    const b0 = PERM[X + 1] + Y;
+
+    const c000 = VALS[PERM[PERM[a0] + Z]];
+    const c100 = VALS[PERM[PERM[b0] + Z]];
+    const c010 = VALS[PERM[PERM[a0 + 1] + Z]];
+    const c110 = VALS[PERM[PERM[b0 + 1] + Z]];
+    const c001 = VALS[PERM[PERM[a0] + Z + 1]];
+    const c101 = VALS[PERM[PERM[b0] + Z + 1]];
+    const c011 = VALS[PERM[PERM[a0 + 1] + Z + 1]];
+    const c111 = VALS[PERM[PERM[b0 + 1] + Z + 1]];
+
+    const x00 = c000 + (c100 - c000) * u;
+    const x10 = c010 + (c110 - c010) * u;
+    const x01 = c001 + (c101 - c001) * u;
+    const x11 = c011 + (c111 - c011) * u;
+
+    const y0 = x00 + (x10 - x00) * v;
+    const y1 = x01 + (x11 - x01) * v;
+    return y0 + (y1 - y0) * w;
+  }
+
+  // 4-octave cumulus fBM density field
+  function cloudDensity(x, y, z, drift) {
+    // Vertical cloud slab envelope: y in [1.0, 3.6]
+    const h = (y - 1.0) / 2.6;
+    if (h <= 0 || h >= 1) return 0;
+    const verticalEnv = 4.0 * h * (1.0 - h);
+
+    const sx = x * 0.42 + drift;
+    const sy = y * 0.58;
+    const sz = z * 0.42 - drift * 0.35;
+
+    let f = 0.0;
+    f += 0.54 * noise3(sx, sy, sz);
+    f += 0.27 * noise3(sx * 2.04 + 5.2, sy * 2.02, sz * 2.04 - 3.1);
+    f += 0.13 * noise3(sx * 4.12 - 2.4, sy * 4.05, sz * 4.12 + 7.3);
+    f += 0.06 * noise3(sx * 8.15 + 1.1, sy * 8.0,  sz * 8.15 - 1.9);
+
+    const d = (f * verticalEnv - 0.31) * 2.45;
+    return d > 0 ? d : 0;
+  }
+
+  // Low oblique warm sunset sun direction (restrained warm ivory-amber, zero purple-pink)
+  const SUN_LEN = Math.hypot(0.58, 0.22, 0.78);
+  const SX = 0.58 / SUN_LEN;
+  const SY = 0.22 / SUN_LEN;
+  const SZ = 0.78 / SUN_LEN;
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    const drift = t * 0.36; // Calm lateral wind drift across sky
+
+    const aspect = BW / BH;
+    const fov = 0.82;
+
+    let ptr = 0;
+    for (let py = 0; py < BH; py++) {
+      // Slightly upward-tilted sky camera looking across high-altitude cumulus layer
+      const vNorm = 1.0 - (py + 0.5) / BH; // 0 bottom -> 1 top
+      const sy = (vNorm * 2.0 - 0.82) * fov;
+
+      for (let px = 0; px < BW; px++) {
+        const sx = ((px + 0.5) / BW * 2.0 - 1.0) * aspect * fov;
+        const rLen = Math.hypot(sx, sy, 1.0);
+        const rdx = sx / rLen;
+        const rdy = sy / rLen;
+        const rdz = 1.0 / rLen;
+
+        // Restrained sunset twilight sky gradient (slate-indigo zenith -> soft dusty blue -> warm ivory horizon)
+        const skyElev = Math.max(0, Math.min(1, rdy * 1.45 + 0.14));
+        const hPow = Math.pow(1.0 - skyElev, 2.4);
+        let skyR = 42  + (118 - 42)  * (1 - skyElev) + 114 * hPow;
+        let skyG = 60  + (134 - 60)  * (1 - skyElev) +  86 * hPow;
+        let skyB = 82  + (148 - 82)  * (1 - skyElev) +  42 * hPow;
+
+        // Subtle oblique warm-ivory solar aureole near horizon (zero overexposed neon)
+        const sunDot = Math.max(0, rdx * SX + rdy * SY + rdz * SZ);
+        const sunHalo = Math.pow(sunDot, 10) * 0.36 + Math.pow(sunDot, 64) * 0.42;
+        skyR += 242 * sunHalo * 0.55;
+        skyG += 216 * sunHalo * 0.52;
+        skyB += 172 * sunHalo * 0.44;
+
+        let outR = skyR, outG = skyG, outB = skyB;
+
+        // Raymarch horizontal cloud slab y in [1.0, 3.6] for upward rays
+        if (rdy > 0.045) {
+          const tMin = Math.min(16.0, 1.0 / rdy);
+          const tMax = Math.min(22.0, 3.6 / rdy);
+          const STEPS = 14;
+          const stepSize = (tMax - tMin) / STEPS;
+
+          let trans = 1.0;
+          let accR = 0.0, accG = 0.0, accB = 0.0;
+
+          // Subtle Henyey-Greenstein forward silver-lining boost
+          const silver = 0.35 + 0.65 * Math.pow(sunDot, 5);
+
+          for (let s = 0; s < STEPS; s++) {
+            const dist = tMin + (s + 0.5) * stepSize;
+            const px3 = rdx * dist;
+            const py3 = rdy * dist;
+            const pz3 = rdz * dist;
+
+            const dens = cloudDensity(px3, py3, pz3, drift);
+            if (dens > 0.004) {
+              // 1-step directional light occlusion sample toward sunset sun
+              const lightDens = cloudDensity(
+                px3 + SX * 0.65,
+                py3 + SY * 0.65,
+                pz3 + SZ * 0.65,
+                drift
+              );
+              const sunTrans = Math.exp(-lightDens * 1.65);
+
+              // Height-based ambient sky light inside cloud (brighter top, muted cool slate-blue underside)
+              const hFrac = Math.max(0, Math.min(1, (py3 - 1.0) / 2.6));
+              const lit = sunTrans * (0.58 + 0.42 * silver);
+
+              // Warm ivory sunlit edge (#F4EAD7) vs cool slate-blue shaded belly (#5E6F80)
+              const cR = 92  + (246 - 92)  * lit + 22 * hFrac;
+              const cG = 104 + (234 - 104) * lit + 20 * hFrac;
+              const cB = 120 + (212 - 120) * lit + 16 * hFrac;
+
+              const alpha = 1.0 - Math.exp(-dens * stepSize * 1.35);
+              const contrib = trans * alpha;
+              accR += cR * contrib;
+              accG += cG * contrib;
+              accB += cB * contrib;
+              trans *= (1.0 - alpha);
+              if (trans < 0.02) break;
+            }
+          }
+
+          // Distant horizon aerial fade so clouds melt seamlessly into horizon haze
+          const distFade = Math.exp(-tMin * 0.075);
+          const cloudVis = (1.0 - trans) * distFade;
+          if (cloudVis > 0.001) {
+            const norm = 1.0 / (1.0 - trans);
+            outR = skyR * (1 - cloudVis) + (accR * norm) * cloudVis;
+            outG = skyG * (1 - cloudVis) + (accG * norm) * cloudVis;
+            outB = skyB * (1 - cloudVis) + (accB * norm) * cloudVis;
+          }
+        }
+
+        pixels[ptr++] = outR > 255 ? 255 : (outR < 0 ? 0 : outR);
+        pixels[ptr++] = outG > 255 ? 255 : (outG < 0 ? 0 : outG);
+        pixels[ptr++] = outB > 255 ? 255 : (outB < 0 ? 0 : outB);
+        pixels[ptr++] = 255;
+      }
+    }
+
+    bCtx.putImageData(imgData, 0, 0);
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bufCanvas, 0, 0, W, H);
+
+    // Subtle film grain
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+
+    // Minimalist scientific colophon
+    ctx.fillStyle = "rgba(244, 236, 222, 0.56)";
+    ctx.font = "500 11px " + FONT_MONO;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("VOLUMETRIC CLOUD RAYMARCH · 4-OCTAVE FBM · BEER-LAMBERT SCATTERING", 44, H - 24);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  let startTime = null;
+  function loop(now) {
+    if (startTime === null) startTime = now;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+
+  if (!location.search.includes("export=1")) {
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

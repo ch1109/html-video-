@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "红黑米白倾斜齿轮梁架几何先锋构成",
+      "alt": "构成主义（W0031）原创示范作品：红黑米白倾斜齿轮梁架几何先锋构成。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1920年代俄国构成主义（Constructivism）无字先锋构成海报：米白微旧棉纸底面上，极具工程力量感的朱砂红巨型楔形斜带、纯黑重工业齿轮弧片、灰色镂空钢架三角与精密圆规交叉线以强烈 35° 对角线碰撞穿插，展现机械与建筑的动势平衡，零文字零字母。画幅 2:3 满出血无边框。\nAuthentic 1920s Russian Constructivist graphic artwork with strictly zero text, vertical 2:3 full-bleed. Aged cream archival paper ground pierced by dynamic high-tension 35-degree diagonal intersections of bold signal-red geometric wedges, jet-black heavy industrial steel beams, a crisp mechanical compass arc, slate-gray perforated scaffolding triangles, and stark interlocking circles. Authentic flat letterpress lithograph ink grain, subtle natural misregistration, monumental architectural engineering energy. Strictly no Cyrillic, no Latin letters, no words, no numbers, no watermark, no border frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-064/W0031",
+      "taskId": "F01-064",
+      "file": "example-gemini-fcb4f96a.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "fcb4f96a49c3cb3f543e771f0dd937486bc41ae3def6373db1885e2fd8b789cc",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "强烈35度对角线红黑楔形、钢架桁架与印刷半调网点完美融合，无字无字母，极强先锋力量感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "采用苏联构成主义硬边黑白摄影蒙太奇与红黑米白几何海报拼接风格：黑白照片质感呈现山脚小车站、信号灯、铁轨、背身站立且右手提旧皮箱的鸭舌帽旅人、左侧长椅上的猫与远山；整幅画面被斜置的朱红与纯黑粗条带、箭头、同心圆盘与米白楔形块强力穿插切割，充满严谨的工业海报构成秩序，且全幅色块与旗帜纯色无字。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "fb9c6f03c38de89775123685c9cb2fe2c3f2252500f2f94301e7a95bba552c2d",
-      "at": "2026-12-27T15:01:58"
+      "at": "2026-12-27T15:01:58",
+      "superseded": true,
+      "supersededBy": "F01-064",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

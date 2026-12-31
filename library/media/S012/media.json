@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "雨夜立体高架下狭小赛博电路维修工坊",
+      "alt": "赛博朋克（横幅 16:9）独立原创示范作品：雨夜立体高架下狭小赛博电路维修工坊",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-026/W0490",
+      "taskId": "F01-026",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/J03/F01-026/images/01.jpg",
+      "prompt": "实景美术级赛博朋克维修工坊：高架桥底雨窗旁拆解的仿生前臂、绿波 CRT 示波器、烙铁轻烟与实用冷暖光源，彻底告别霓虹面摊陈词滥调。",
+      "file": "example-gemini-e92c9a78.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "1344:756",
+      "sha": "e92c9a78c27a50728af3904e8e3ac832a5873428528e03e603003f8f490029b8",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "实景美术级赛博朋克维修工坊：高架桥底雨窗旁拆解的仿生前臂、绿波 CRT 示波器、烙铁轻烟与实用冷暖光源，彻底告别霓虹面摊陈词滥调。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "细雨笼罩的暗紫黑色夜景中，山脚下的金属候车棚亮着青色与粉红色灯管和无字发光框，潮湿的站台地面与铁轨上倒映出模糊的青粉光斑。一名穿连帽长外套的人提着旧箱子背向站立，长椅上坐着一只猫，远处是黑紫色山影。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "0be91a128d14a11bd2836c0463633d692d03bc3bfdd943fe6b6db53f79443907",
-      "at": "2026-12-24T22:54:52"
+      "at": "2026-12-24T22:54:52",
+      "superseded": true,
+      "supersededBy": "example-gemini-e92c9a78.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c11eeef3da5603ebd89e92f0c5ec3cdf08df5e49762362647dc07b808d809e55",
-      "at": "2026-12-24T22:54:52"
+      "at": "2026-12-24T22:54:52",
+      "superseded": true,
+      "supersededBy": "example-gemini-e92c9a78.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -47,7 +80,10 @@
       "width": 1344,
       "height": 756,
       "sha": "42261de91ecc6298e067e8bd20cabd6c556a327f26c27ea8cb75d39b786f4471",
-      "at": "2026-12-27T01:51:23"
+      "at": "2026-12-27T01:51:23",
+      "superseded": true,
+      "supersededBy": "example-gemini-e92c9a78.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

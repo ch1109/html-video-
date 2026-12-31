@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F08 定格动画步进节奏示范 — 一拍一 / 一拍二 / 一拍三</title>
+  <style>
+    :root {
+      --bg: #FAFAFB;
+      --surface: #FFFFFF;
+      --border: #E6E7EB;
+      --text: #111113;
+      --muted: #5C5E66;
+      --accent: #C2410C;
+      --accent-soft: #FFF7ED;
+      --shadow: 0 12px 32px rgba(17, 17, 19, 0.06), 0 2px 6px rgba(17, 17, 19, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 20px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .exhibit {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+
+    .telemetry {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-width: 106px;
+      box-shadow: 0 2px 6px rgba(17, 17, 19, 0.02);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #F6F3EE;
+      border-bottom: 1px solid var(--border);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .controls-panel {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #F4F5F7;
+      border-color: #D2D5DC;
+    }
+
+    button.primary {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    button.primary:hover {
+      background: #27272A;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: #F3F4F6;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .seg button.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(17, 17, 19, 0.08);
+    }
+
+    .toggle-btn.active {
+      background: var(--accent-soft);
+      border-color: #FED7AA;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cards-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cadence-note {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cadence-note strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .cards-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="exhibit">
+    <header class="header">
+      <div>
+        <div class="tag">F08 · 定格动画步进节奏 STOP-MOTION CADENCE</div>
+        <h1>黏土定格动画台：一拍一 / 一拍二 / 一拍三对比</h1>
+        <p class="subtitle">
+          在统一 24fps 电影时钟下对比不同抽帧间隔：一拍一每帧重拍，顺滑细腻；一拍二每两帧换一次姿态，兼顾流畅与手工顿挫；一拍三强化跳跃节奏与黏土手作质感。
+        </p>
+      </div>
+      <div class="telemetry">
+        <div class="stat-pill">
+          <span class="stat-label">主时钟帧号</span>
+          <span class="stat-value" id="masterFrameEl">01 / 48</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">当前视图</span>
+          <span class="stat-value" id="modeBadgeEl">三列对比</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stage-card">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="1040" height="585"></canvas>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-row">
+          <div class="btn-group">
+            <button id="playPauseBtn" class="primary">暂停</button>
+            <button id="resetBtn">重置</button>
+            <button id="stepBtn">单步 +1 帧</button>
+          </div>
+
+          <div class="btn-group">
+            <div class="seg" role="group" aria-label="视图模式切换">
+              <button data-view="split" class="active">三列并排对比</button>
+              <button data-view="ones">单看一拍一 (24fps)</button>
+              <button data-view="twos">单看一拍二 (12fps)</button>
+              <button data-view="threes">单看一拍三 (8fps)</button>
+            </div>
+            <button id="textureBtn" class="toggle-btn active">黏土指纹微颤：开</button>
+          </div>
+        </div>
+
+        <div class="cards-info">
+          <div class="cadence-note">
+            <strong>一拍一 · On Ones (24 fps)</strong>
+            每 1 电影帧更新 1 次黏土形态，48 帧周期共拍摄 48 次。高速动作连贯，适合细腻微表情与快速弹跳。
+          </div>
+          <div class="cadence-note">
+            <strong>一拍二 · On Twos (12 fps)</strong>
+            每 2 电影帧保持同一造型，48 帧周期拍摄 24 次。定格动画黄金标准，自带温暖的物理停顿呼吸感。
+          </div>
+          <div class="cadence-note">
+            <strong>一拍三 · On Threes (8 fps)</strong>
+            每 3 电影帧更新一次造型，48 帧周期仅拍 16 次。步进感鲜明，适合童趣手作、实验短片与定格质感强调。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const masterFrameEl = document.getElementById('masterFrameEl');
+      const modeBadgeEl = document.getElementById('modeBadgeEl');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const stepBtn = document.getElementById('stepBtn');
+      const textureBtn = document.getElementById('textureBtn');
+      const viewButtons = document.querySelectorAll('[data-view]');
+
+      const CYCLE_FRAMES = 48; // 2.0 seconds at 24fps
+      const MASTER_FPS = 24;
+
+      let masterFrame = 0;
+      let isPlaying = true;
+      let viewMode = 'split';
+      let showClayTexture = true;
+      let lastTick = 0;
+
+      // Deterministic hash (strictly no Math.random)
+      function hash(seed) {
+        const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+        return x - Math.floor(x);
+      }
+
+      // Compute bounce height & squash-stretch for a normalized phase t in [0, 1)
+      function bounceKinematics(t) {
+        // 0..0.14 contact squash, 0.14..0.86 parabolic flight, 0.86..1.0 landing cushion
+        if (t < 0.14) {
+          const u = t / 0.14;
+          const ease = Math.sin(u * Math.PI);
+          return { y: 0, sx: 1 + ease * 0.28, sy: 1 - ease * 0.24, rot: 0 };
+        }
+        if (t > 0.86) {
+          const u = (t - 0.86) / 0.14;
+          const ease = Math.sin(u * Math.PI);
+          return { y: 0, sx: 1 + ease * 0.24, sy: 1 - ease * 0.21, rot: 0 };
+        }
+        const air = (t - 0.14) / 0.72; // 0..1
+        const h = 4 * air * (1 - air); // parabolic arc 0..1..0
+        const vel = 1 - 2 * air; // +1 launch, 0 apex, -1 landing
+        const stretch = Math.abs(vel) * 0.22;
+        return {
+          y: h,
+          sx: 1 - stretch * 0.65,
+          sy: 1 + stretch,
+          rot: vel * -0.1
+        };
+      }
+
+      // Draw organic hand-sculpted circle/blob with subtle clay fingerprint ridges
+      function drawClayBlob(cx, cy, rx, ry, baseColor, highlightColor, shadeColor, seed) {
+        const steps = 28;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const ang = (i / steps) * Math.PI * 2;
+          const wobble = showClayTexture ? (hash(seed + i * 7.3) - 0.5) * 2.2 : 0;
+          const px = cx + Math.cos(ang) * (rx + wobble);
+          const py = cy + Math.sin(ang) * (ry + wobble);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+
+        // Matte clay radial shading (warm overhead studio lamp from upper-left)
+        const grad = ctx.createRadialGradient(
+          cx - rx * 0.32, cy - ry * 0.34, rx * 0.1,
+          cx, cy, Math.max(rx, ry) * 1.15
+        );
+        grad.addColorStop(0, highlightColor);
+        grad.addColorStop(0.58, baseColor);
+        grad.addColorStop(1, shadeColor);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Subtle deterministic thumbprint arcs & matte clay speckles
+        if (showClayTexture) {
+          ctx.save();
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 1;
+          const fpX = cx - rx * 0.15 + (hash(seed + 91) - 0.5) * 6;
+          const fpY = cy - ry * 0.1 + (hash(seed + 97) - 0.5) * 6;
+          for (let r = 5; r <= 17; r += 4) {
+            ctx.beginPath();
+            ctx.arc(fpX, fpY, r, 0.2, 2.2);
+            ctx.stroke();
+          }
+          for (let k = 0; k < 18; k++) {
+            const sx = cx + (hash(seed + k * 11.1) - 0.5) * rx * 1.7;
+            const sy = cy + (hash(seed + k * 19.7) - 0.5) * ry * 1.7;
+            ctx.fillStyle = k % 2 === 0 ? 'rgba(60, 42, 30, 0.08)' : 'rgba(255, 252, 245, 0.12)';
+            ctx.fillRect(sx, sy, 1.8, 1.8);
+          }
+          ctx.restore();
+        }
+      }
+
+      // Draw a single clay stop-motion stage inside rect (x, y, w, h)
+      function drawStagePanel(x, y, w, h, holdSteps, title, subLabel) {
+        const steppedFrame = Math.floor(masterFrame / holdSteps) * holdSteps;
+        const uniquePoseIdx = Math.floor(masterFrame / holdSteps) + 1;
+        const totalPoses = Math.round(CYCLE_FRAMES / holdSteps);
+        const t = steppedFrame / CYCLE_FRAMES;
+        const seedBase = (steppedFrame + 1) * 31 + holdSteps * 1000;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+
+        // 1. Warm studio cyclorama backdrop
+        const bgGrad = ctx.createLinearGradient(x, y, x, y + h);
+        bgGrad.addColorStop(0, '#F7F5F0');
+        bgGrad.addColorStop(0.68, '#EFEBE3');
+        bgGrad.addColorStop(1, '#E5DFD3');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(x, y, w, h);
+
+        // Soft studio lamp pool of light
+        const floorY = y + h * 0.74;
+        const lampGrad = ctx.createRadialGradient(
+          x + w * 0.42, y + h * 0.26, 10,
+          x + w * 0.48, y + h * 0.52, w * 0.72
+        );
+        lampGrad.addColorStop(0, 'rgba(255, 251, 242, 0.72)');
+        lampGrad.addColorStop(1, 'rgba(255, 251, 242, 0)');
+        ctx.fillStyle = lampGrad;
+        ctx.fillRect(x, y, w, h);
+
+        // Tabletop horizon line & matte wooden/plaster stage floor
+        ctx.fillStyle = '#EAE4D9';
+        ctx.fillRect(x, floorY, w, y + h - floorY);
+        ctx.strokeStyle = 'rgba(92, 82, 68, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, floorY);
+        ctx.lineTo(x + w, floorY);
+        ctx.stroke();
+
+        const scale = Math.min(w / 340, h / 420);
+
+        // --- Character 1: Little Clay Mushroom House (left-center) ---
+        const mPhase = (t + 0.5) % 1;
+        const mKin = bounceKinematics(mPhase);
+        const mx = x + w * 0.26;
+        const my = floorY + 10 * scale - mKin.y * 28 * scale;
+
+        // Soft table lamp shadow (cast right-downward)
+        ctx.save();
+        ctx.fillStyle = 'rgba(54, 42, 32, ' + (0.16 - mKin.y * 0.08) + ')';
+        ctx.beginPath();
+        ctx.ellipse(mx + 10 * scale, floorY + 12 * scale, (34 - mKin.y * 7) * scale, (8 - mKin.y * 2) * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.scale(mKin.sx * scale, mKin.sy * scale);
+        // Mushroom stem
+        drawClayBlob(0, -18, 17, 22, '#EDE5D5', '#FAF6EE', '#CFC4B0', seedBase + 11);
+        // Arched wooden door
+        ctx.fillStyle = '#7C5A44';
+        ctx.beginPath();
+        ctx.roundRect(-5.5, -14, 11, 14, [6, 6, 1, 1]);
+        ctx.fill();
+        // Mushroom cap (warm ochre-red clay)
+        drawClayBlob(0, -40, 34, 21, '#D97757', '#F2A285', '#A94D32', seedBase + 23);
+        // Cream clay spots on cap
+        ctx.fillStyle = '#F7F1E5';
+        [[-14, -44, 4.5], [2, -50, 5.2], [15, -41, 4.0]].forEach(function (sp) {
+          ctx.beginPath();
+          ctx.ellipse(sp[0], sp[1], sp[2], sp[2] * 0.78, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // --- Character 2: Hero Terracotta Bouncing Clay Sphere (center) ---
+        const bKin = bounceKinematics(t);
+        const bx = x + w * 0.54;
+        const by = floorY + 16 * scale - bKin.y * 124 * scale;
+        const br = 28;
+
+        // Cast shadow shrinks & softens as sphere rises
+        ctx.save();
+        ctx.fillStyle = 'rgba(54, 42, 32, ' + (0.22 - bKin.y * 0.13) + ')';
+        ctx.beginPath();
+        ctx.ellipse(bx + 12 * scale, floorY + 18 * scale, (32 - bKin.y * 14) * scale, (9 - bKin.y * 4) * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(bKin.rot);
+        ctx.scale(bKin.sx * scale, bKin.sy * scale);
+        drawClayBlob(0, -br, br, br, '#C85A32', '#E88B66', '#8E3719', seedBase + 41);
+        // Cute minimal clay pin-prick eyes & tiny smile
+        ctx.fillStyle = '#2B1F1B';
+        ctx.beginPath();
+        ctx.arc(-8, -br - 2, 2.7, 0, Math.PI * 2);
+        ctx.arc(8, -br - 2, 2.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#2B1F1B';
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, -br + 2, 4.5, 0.2, Math.PI - 0.2);
+        ctx.stroke();
+        ctx.restore();
+
+        // --- Character 3: Sage-Green Clay Totem Pebble (right) ---
+        const pPhase = (t + 0.25) % 1;
+        const pKin = bounceKinematics(pPhase);
+        const px = x + w * 0.80;
+        const py = floorY + 12 * scale - pKin.y * 62 * scale;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(54, 42, 32, ' + (0.18 - pKin.y * 0.09) + ')';
+        ctx.beginPath();
+        ctx.ellipse(px + 9 * scale, floorY + 14 * scale, (22 - pKin.y * 8) * scale, (6.5 - pKin.y * 2.2) * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(pKin.rot * 0.8);
+        ctx.scale(pKin.sx * scale, pKin.sy * scale);
+        drawClayBlob(0, -18, 19, 20, '#748E76', '#9EB89F', '#4E6550', seedBase + 67);
+        // Tiny ochre clay sprout on top
+        drawClayBlob(0, -40, 6, 8, '#D6A456', '#F0C985', '#9C7130', seedBase + 79);
+        ctx.fillStyle = '#232B24';
+        ctx.beginPath();
+        ctx.arc(-5.5, -20, 2.1, 0, Math.PI * 2);
+        ctx.arc(5.5, -20, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Clean gallery panel header & live pose ticker
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+        ctx.beginPath();
+        ctx.roundRect(x + 14, y + 14, w - 28, 44, 10);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(17, 17, 19, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = '#111113';
+        ctx.font = '600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillText(title, x + 26, y + 34);
+
+        ctx.fillStyle = '#5C5E66';
+        ctx.font = '12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillText(subLabel, x + 26, y + 50);
+
+        // Pose update flash dot (lights up on the exact frame a new clay pose is captured)
+        const isFreshCapture = (masterFrame % holdSteps) === 0;
+        ctx.fillStyle = isFreshCapture ? '#C2410C' : '#D4D4D8';
+        ctx.beginPath();
+        ctx.arc(x + w - 28, y + 36, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bottom-right pose counter badge
+        const poseText = '已拍造型 ' + String(uniquePoseIdx).padStart(2, '0') + ' / ' + String(totalPoses).padStart(2, '0');
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(x + w - 134, y + h - 38, 120, 24, 7);
+        ctx.fill();
+        ctx.fillStyle = '#111113';
+        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillText(poseText, x + w - 124, y + h - 22);
+
+        ctx.restore();
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (viewMode === 'split') {
+          const pw = canvas.width / 3;
+          drawStagePanel(0, 0, pw, canvas.height, 1, '一拍一 · 24 fps', '每帧更新姿态');
+          drawStagePanel(pw, 0, pw, canvas.height, 2, '一拍二 · 12 fps', '每 2 帧步进一次');
+          drawStagePanel(pw * 2, 0, pw, canvas.height, 3, '一拍三 · 8 fps', '每 3 帧步进一次');
+
+          // Crisp vertical gallery dividers
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(pw, 0); ctx.lineTo(pw, canvas.height);
+          ctx.moveTo(pw * 2, 0); ctx.lineTo(pw * 2, canvas.height);
+          ctx.stroke();
+        } else if (viewMode === 'ones') {
+          drawStagePanel(0, 0, canvas.width, canvas.height, 1, '一拍一 · On Ones (24 fps)', '电影原生满帧 · 每 1 帧重塑一次黏土');
+        } else if (viewMode === 'twos') {
+          drawStagePanel(0, 0, canvas.width, canvas.height, 2, '一拍二 · On Twos (12 fps)', '经典定格标准 · 每 2 帧步进一次造型');
+        } else {
+          drawStagePanel(0, 0, canvas.width, canvas.height, 3, '一拍三 · On Threes (8 fps)', '强手作顿挫感 · 每 3 帧步进一次造型');
+        }
+
+        masterFrameEl.textContent = String(masterFrame + 1).padStart(2, '0') + ' / ' + CYCLE_FRAMES;
+        const labels = { split: '三列对比', ones: '一拍一 24fps', twos: '一拍二 12fps', threes: '一拍三 8fps' };
+        modeBadgeEl.textContent = labels[viewMode];
+        playPauseBtn.textContent = isPlaying ? '暂停' : '播放';
+      }
+
+      playPauseBtn.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        lastTick = performance.now();
+        render();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        masterFrame = 0;
+        lastTick = performance.now();
+        render();
+      });
+
+      stepBtn.addEventListener('click', function () {
+        isPlaying = false;
+        masterFrame = (masterFrame + 1) % CYCLE_FRAMES;
+        render();
+      });
+
+      textureBtn.addEventListener('click', function () {
+        showClayTexture = !showClayTexture;
+        textureBtn.classList.toggle('active', showClayTexture);
+        textureBtn.textContent = '黏土指纹微颤：' + (showClayTexture ? '开' : '关');
+        render();
+      });
+
+      viewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          viewMode = btn.getAttribute('data-view');
+          viewButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          render();
+        });
+      });
+
+      function loop(now) {
+        if (isPlaying) {
+          const interval = 1000 / MASTER_FPS;
+          if (now - lastTick >= interval) {
+            lastTick = now - ((now - lastTick) % interval);
+            masterFrame = (masterFrame + 1) % CYCLE_FRAMES;
+            render();
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      render();
+      lastTick = performance.now();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

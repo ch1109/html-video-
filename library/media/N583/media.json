@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "雨中废弃玻璃温室穹顶下灰绿调油画厚涂撑伞少女侧影",
+      "alt": "日系厚涂（W0215）原创示范作品：雨中废弃玻璃温室穹顶下灰绿调油画厚涂撑伞少女侧影。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "吉田明彦/米山舞级高审美「日系厚涂（Japanese Painterly Concept Painting）」：彻底告别俗艳二次元网红脸与死黑硬描边；以富有温度与肌理感的厚实数字油画笔触、莫兰迪灰绿、潮湿冷青与微弱暖琥珀环境反光，描绘一座攀满藤蔓的废弃玻璃穹顶温室中撑着透明旧伞静立眺望雨滴的短发少女侧影；**真实微粗糙笔刷痕迹、克制情绪张力与高级灰调**。画幅 2:3 满出血。\nRefined gallery-grade Japanese painterly concept illustration (no cheap glossy anime AI aesthetic), vertical 2:3 full-bleed. Quiet rainy afternoon inside an overgrown abandoned Victorian glass greenhouse where misty condensation coats cracked panes and lush ferns spill over rusted iron arches. A poised young woman in a muted olive trench coat holds a damp clear umbrella in contemplative side profile, painted with restrained painterly brushwork, soft sculpted edges rather than heavy black outlines, cool desaturated sage-blue palette touched by soft warm skin bounce light. Tangible dry-brush canvas grain, authentic emotional stillness — strictly NO plastic airbrushed face, NO neon lens flare, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-159/W0215",
+      "taskId": "F01-159",
+      "file": "example-gemini-7ab69d81.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "7ab69d8117e6e052739040b333484b5e0500c8977e78225223c9b7bff7419cfa",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "灰绿调笔刷切面质感极佳，彻底去除塑料磨皮网红脸。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版暖黄夕阳色调日系厚涂插画：右侧为木质小车站雨棚，棚内木长椅上趴着一只橘白猫；中右站着一位长棕发日系少女，穿卡其大衣与格纹围巾，双手提着一只棕色旧皮箱在身前，大眼带清晰暖色瞳孔高光、鼻唇简化，蓬松发簇边缘映出逆光暖金轮廓；左侧为杂草丛生的铁轨与层叠青绿远山及暖白云朵，全幅以不透明扁刷层叠塑形，弱化封闭粗黑轮廓线。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c5defadb78a2cc1ef8f223bb80802b54e9a2929878248c811f90a6734c9c1197",
-      "at": "2026-12-27T18:55:23"
+      "at": "2026-12-27T18:55:23",
+      "superseded": true,
+      "supersededBy": "F01-159",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

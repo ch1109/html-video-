@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "寒江孤峰残雪与枯木寒林横卷",
+      "alt": "水墨画（宽幅 21:9）独立原创示范作品：寒江孤峰残雪与枯木寒林横卷",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-006/W0117",
+      "taskId": "F01-006",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/B05/F01-006/images/01.jpg",
+      "prompt": "宋元禅意水墨横卷（21:9）：左置干笔飞白枯树险石，中逾半幅宣纸留白化烟江，右收淡墨花青雪崖，墨分五色且严格无印章题字装裱框。",
+      "file": "example-gemini-aa50c5b2.webp",
+      "type": "image",
+      "width": 1493,
+      "height": 640,
+      "aspectRatio": "1493:640",
+      "sha": "aa50c5b2667b5619a3da575527b96e057933b0471108a83835dcbf0c519c4f35",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宋元禅意水墨横卷（21:9）：左置干笔飞白枯树险石，中逾半幅宣纸留白化烟江，右收淡墨花青雪崖，墨分五色且严格无印章题字装裱框。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "带有纤维纹理的宣纸大片留白，右侧远山淡墨晕染、山脚自然虚化入空白；左侧浓墨写出瓦顶木棚小车站、长椅上蜷卧的猫与站台旁提旧箱子望向远方的人，檐下一盏朱红小灯笼成为全画唯一一处红。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "6471ad907411bdbcebd1a775426a6079b987334d51e5beea86ea8b12620fb2ab",
-      "at": "2026-12-24T22:54:38"
+      "at": "2026-12-24T22:54:38",
+      "superseded": true,
+      "supersededBy": "example-gemini-aa50c5b2.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -31,7 +61,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b32db00da26d99d0d4d73d36e5fbb01f5d40ad01f3a73f658ab8efdffc3b3aac",
-      "at": "2026-12-24T22:54:38"
+      "at": "2026-12-24T22:54:38",
+      "superseded": true,
+      "supersededBy": "example-gemini-aa50c5b2.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     },
     {
       "role": "example",
@@ -47,7 +80,10 @@
       "width": 1344,
       "height": 756,
       "sha": "63259d94f70e35d535fd35fa301d06512d4a8832c139a827b5505fe98636ebd5",
-      "at": "2026-12-27T14:13:52"
+      "at": "2026-12-27T14:13:52",
+      "superseded": true,
+      "supersededBy": "example-gemini-aa50c5b2.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

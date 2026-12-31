@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "尖锐锯齿黑钢橘红机械漩涡辐射抽象构图",
+      "alt": "漩涡主义（W0039）原创示范作品：尖锐锯齿黑钢橘红机械漩涡辐射抽象构图。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1914年英国先锋派漩涡主义（Vorticism）油画：由中心黑暗能量涡眼向外剧烈迸射的锋利锯齿状黑钢切面、橘红锐角三角、深芥末黄折线与冷铁灰梯形机械板材，交错重叠如工业涡轮撕裂空间，极具金属硬度、锐利边界与爆发性旋转动势。画幅 1:1 满出血无边框。\nAuthentic early British Vorticist oil painting (1914 machine-age avant-garde), square 1:1 full-bleed. Aggressive dynamic abstraction radiating from a tight dark central vortex: interlocking razor-sharp jagged wedges, angular black-steel plates, jagged vermilion-orange blades, mustard-ochre zigzags, and cold gunmetal-gray trapezoidal beams violently slicing inward like industrial turbine energy. Matte opaque architectural brushstrokes with brutal crisp angular edges and high visual tension. Strictly no curved organic flowers, no text, no watermark, no outer frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W3A/F01-071/W0039",
+      "taskId": "F01-071",
+      "file": "example-gemini-62d94efc.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "62d94efce27f3fac5dac1c326dc9e6d503dd63179043d633f44e70a3449b8c0e",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "锋利锯齿黑钢与橘红、铁灰、芥末黄折线由中心涡眼剧烈迸射，极具英国先锋派机械冲击力。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T09:08:58"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以漩涡主义锋利冷轧钢板般的尖锐几何楔形与向心旋涡结构重构山脚小车站：无数狭长锐利的金属灰、铁蓝、暗橙与深棕楔形条块及锯齿机械梁围绕画面正中轨道深处剧烈旋转聚拢成旋涡中心，彻底剔除运动模糊与柔和圆弧；左侧铁道旁立着折面尖锐的小站房与尖峰山峦，中下棱角分明的折面背影旅人左手提旧箱，身旁右侧木长椅上端坐一只多面体折面猫，全图刚硬紧绷，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "ee37cb16b427e395b6a55b43c00b9f951fc6c99690c1f39625116ae5d583a984",
-      "at": "2026-12-27T18:55:00"
+      "at": "2026-12-27T18:55:00",
+      "superseded": true,
+      "supersededBy": "F01-071",
+      "supersededAt": "2026-12-29T09:08:58"
     }
   ]
 }

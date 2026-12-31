@@ -1,0 +1,61 @@
+{
+  "id": "N1486",
+  "items": [
+    {
+      "role": "video",
+      "subject": "股票与金融行情滚屏",
+      "alt": "暖深石板灰财经底搭配底部高对比实色滚屏带，左侧固定锚头与右侧等宽虚构指数匀速滚屏",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Financial Market Ticker (股票与金融行情滚屏) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2043/N1486/video",
+      "file": "video-56fa50ca.mp4",
+      "poster": "video-56fa50ca.jpg",
+      "code": "video-56fa50ca.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "56fa50ca709f51cfe623cdf07f42e82b1475d8edd28e577ff7207d5226970b8f",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 股票与金融行情滚屏",
+      "alt": "暖深石板灰财经底搭配底部高对比实色滚屏带，左侧固定锚头与右侧等宽虚构指数匀速滚屏",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Financial Market Ticker (股票与金融行情滚屏) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2043/N1486/kf1",
+      "file": "kf1-56fa50ca.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "d681e371d234a1df20d906ae307a74d02b4a4c7a2a593b4021315ce4c4777b15",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 股票与金融行情滚屏",
+      "alt": "暖深石板灰财经底搭配底部高对比实色滚屏带，左侧固定锚头与右侧等宽虚构指数匀速滚屏",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Financial Market Ticker (股票与金融行情滚屏) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2043/N1486/kf2",
+      "file": "kf2-56fa50ca.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "b27017d9744139a0c6dfc5e312418d4be187d1874adcbce96be07972a9313464",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

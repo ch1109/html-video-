@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "全白重磅棉卡纸手工卷曲层叠奔涌海浪与飞鸟高雅纸雕浮雕",
+      "alt": "纸雕艺术（W0285）原创示范作品：全白重磅棉卡纸手工卷曲层叠奔涌海浪与飞鸟高雅纸雕浮雕。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "顶级画廊纯白极简「纸雕艺术（White-on-White Paper Relief Sculpture）」实拍：**全画严格仅使用纯净无瑕的单一象牙白重磅哑光棉卡纸**，手工精确裁切、卷曲、折棱与层叠堆砌出极具雕塑律动感的翻涌海浪漩涡与数只展翅翱翔的白色飞鸟浮雕；**完全依赖极低角度柔和单向侧光雕琢出千变万化的丝绸灰白渐变阴影与锐利纸刃边缘**，极致纯净震撼，零文字。画幅 2:3 满出血。\nExquisite gallery-grade monochrome White-on-White layered Paper Relief Sculpture photograph, vertical 2:3 full-bleed. Constructed strictly from pure uncoated heavy ivory cotton cardstock hand-scored, gracefully curled, folded, and stacked in deep sculptural layers evoking sweeping cresting ocean waves and soaring stylized sea birds. Low dramatic raking soft gallery sidelight carves breathtaking luminous silver-gray tonal gradations, crisp delicate shadow ridges, and serene architectural minimalism. Pure sculptural white materiality — strictly NO color, NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-204/W0285",
+      "taskId": "F01-204",
+      "file": "example-gemini-76b8a58d.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "76b8a58d84914e8127f062988b26e193b8e1f82cc2bfbafaff311cd8f9391821",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "纯白单色雕塑仅凭低侧光灰白层次呈现浪鸟律动，极高雅。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以纯白与米白哑光厚卡纸纯手工刀刻折塑出三维立体山脚小车站纸雕模型：背景层叠折起的山峰、卷曲纸云与针叶树从底纸逐层隆起并投下真实柔和侧光投影；中景立体拼装的纸雕木屋车站、瓦片、吊灯、栅栏、长椅、蜷卧纸猫及独立站立的右手提旧箱纸雕旅人皆具锋利刻刀切痕、利落折角与干净纸张纤维边缘，右下纸雕铁轨向前延伸。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "95dbfe7966bf44b158464db9ec217851e94de081b805cf5ce4a8d079d1b241f2",
-      "at": "2026-12-27T15:02:05"
+      "at": "2026-12-27T15:02:05",
+      "superseded": true,
+      "supersededBy": "F01-204",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

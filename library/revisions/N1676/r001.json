@@ -1,0 +1,66 @@
+{
+  "id": "N1676",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T07:57:11",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F04-P1 字体标本入库（W1593 标准连字、花饰与替代字形）",
+  "patch": {
+    "name": "标准连字、花饰与替代字形",
+    "summary": "通过 OpenType 标准连字特性把 `fi / fl / ff` 等易碰撞相邻字符融合成单一优雅字形，瞬间消除古典衬线体微距排印瑕疵。",
+    "lib": "V04",
+    "sub": "排印系统",
+    "also": [],
+    "origin": "本机 Gemini App >=2K 字体标本与解剖图版直出",
+    "sourceKey": "GEMINI-F04-P1/W1593/N1676",
+    "prompt": "Swiss typography museum specimen plate for OpenType Ligatures (OFF vs ON) (标准连字、花饰与替代字形): 暖象牙白上下双行微距标本板：上行 LIGATURE OFF 淡朱红圈标 fi/fl 碰撞，下行 LIGATURE ON 无缝优雅融合",
+    "spec": {
+      "oneLine": "通过 OpenType 标准连字特性把 `fi / fl / ff` 等易碰撞相邻字符融合成单一优雅字形，瞬间消除古典衬线体微距排印瑕疵。",
+      "plain": "通过 OpenType 标准连字特性把 `fi / fl / ff` 等易碰撞相邻字符融合成单一优雅字形，瞬间消除古典衬线体微距排印瑕疵。 暖象牙白上下双行微距标本板：上行 LIGATURE OFF 淡朱红圈标 fi/fl 碰撞，下行 LIGATURE ON 无缝优雅融合",
+      "core": [
+        "放大检查 `f` 的弯钩与 `i` 圆点、`l` 竖干：若发生硬碰重叠立刻开启 `liga` 连字。",
+        "正文默认开启标准连字；极宽字距追踪（Tracking）标题场景则须关闭以防间距失衡。",
+        "谨慎适量选用花饰替代字形（`swsh`），每组标题仅点缀 1 处收尾即可。"
+      ],
+      "mistakes": [
+        "给已拉开 +0.5em 宽字距的大标题强开连字：`fi` 贴死而其余字母全散开极其怪异。",
+        "整段文字滥用浮夸花饰替代字：画面花哨失读。"
+      ],
+      "aliases": [
+        "OpenType Ligatures (OFF vs ON)"
+      ],
+      "fit": {
+        "types": "字体选型、片头标题、字幕排印、印刷出版与版式教学"
+      },
+      "unfit": [
+        "不适合忽略字号下限与开源授权规范的盲目套用。"
+      ],
+      "detail": {
+        "scale": "放大检查 `f` 的弯钩与 `i` 圆点、`l` 竖干：若发生硬碰重叠立刻开启 `liga` 连字。",
+        "measure": "按展示字号与阅读距离控制单行字数与字距呼吸。",
+        "align": "锁死基线与光学居中，杜绝斜边字母视觉空洞。",
+        "fallback": "商用/跨端场景务必核对等效开源回退字族与缺字覆盖。",
+        "license": "示例图仅供字形与排印结构参考，商用前请确认授权字体文件。"
+      },
+      "dims": {
+        "type": "标准连字、花饰与替代字形 · 放大检查 `f` 的弯钩与 `i` 圆点、`l` 竖干：若发生硬碰重叠立刻开启 `liga` 连字。"
+      },
+      "cases": [
+        {
+          "title": "标准连字、花饰与替代字形标本",
+          "scene": "暖象牙白上下双行微距标本板：上行 LIGATURE OFF 淡朱红圈标 fi/fl 碰撞，下行 LIGATURE ON 无缝优雅融合",
+          "motion": "静态高保真字体结构与排印对比参考"
+        }
+      ],
+      "limits": [
+        "仅示范字形解剖与排印规律，商用项目请使用正版或开源可商用字库。",
+        "给已拉开 +0.5em 宽字距的大标题强开连字：`fi` 贴死而其余字母全散开极其怪异。"
+      ],
+      "en": {
+        "name": "OpenType Ligatures (OFF vs ON)"
+      }
+    }
+  }
+}

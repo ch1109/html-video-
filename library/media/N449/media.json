@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "雨窗水汽边白釉瓷瓶粉白洋桔梗 SX-70 柔焦即时成像",
+      "alt": "即时成像（W0354）原创示范作品：雨窗水汽边白釉瓷瓶粉白洋桔梗 SX-70 柔焦即时成像。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实宝丽来 SX-70 即时成像相纸实拍画面（不含外加白框，满出血呈像区本身）：阴天窗边白釉陶瓷花瓶插着几枝略微低垂的粉白洋桔梗，玻璃窗上留着微弱水汽。自显影乳剂特有的柔和微失焦成像、低反差奶油粉淡高光、暗部微泛温柔灰青绿，四角带自然光学暗角与细腻药膜柔雾质感。画幅 3:4 满出血，零边框零文字。\nAuthentic Polaroid SX-70 instant integral film photograph filling the full 3:4 vertical frame (strictly NO white Polaroid border or tabletop mockup). Overcast window light on a handmade off-white ceramic vase holding drooping pale blush and cream lisianthus stems behind faint condensation glass. Signature dreamy soft lens focus, low-contrast creamy pastel highlights, softly cyan-tinted murky shadows, gentle corner vignetting, real chemical emulsion texture, strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-233/W0354",
+      "taskId": "F01-233",
+      "file": "example-gemini-11aa52f9.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "11aa52f9f75ddd1821be266077655e32e06290878d886c4617a3df311837eae7",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "低反差奶油粉淡高光与自然柔焦无边框（诚实备注暗部偏青倾向较轻）。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以宽幅拍立得即时成像相纸形式呈现晨雾山脚小车站：四周带纯白相纸框且底部明显加宽、保持完全纯空白无手写日期；成像画质柔和微朦胧，四角轻带暗角，高光偏奶油暖白，屋檐暗部略抬起并泛微青褪色感；右侧木棚长椅上趴着一只虎斑猫，中右穿棕大衣的女子左手提旧皮箱望向弯入雾山的铁轨。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "3a59ae175150e9d44063a77d996ebcde65a9bb12b6ecefc21476e6ef6908e253",
-      "at": "2026-12-27T15:02:06"
+      "at": "2026-12-27T15:02:06",
+      "superseded": true,
+      "supersededBy": "F01-233",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

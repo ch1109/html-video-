@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "安娜阿特金斯级手工刷边普鲁士蓝海藻与羽毛蓝晒负像",
+      "alt": "蓝晒（W0266）原创示范作品：安娜阿特金斯级手工刷边普鲁士蓝海藻与羽毛蓝晒负像。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "1840年代安娜·阿特金斯（Anna Atkins）博物馆档案级手工「蓝晒（Cyanotype Photogram）」：重磅微糙纯白棉纸四周刻意保留**极其迷人的粗排笔手工刷涂铁氰化钾感光液的不规则深蓝羽状毛边**；深邃浓郁、层次丰富的天然普鲁士蓝（Prussian Blue）底色上，阳光曝光留白印出极其优雅轻盈、半透明纤毫毕现的野生海藻与一根白羽负像剪影，零文字。画幅 2:3 满出血。\nMuseum-archival authentic 19th-century handmade Cyanotype sun-print photogram (Anna Atkins sensibility), vertical 2:3 full-bleed. Hand-coated potassium-ferricyanide emulsion brushed loosely onto heavy rough ivory cotton rag paper, intentionally preserving expressive feathery irregular raw brush-stroke edges bleeding delicately into clean blank paper margins. Rich velvety Prussian-blue exposed ground cradling luminous translucent pure-white negative silhouettes of delicate feathery ocean algae fronds and one slender bird feather with soft semi-opaque internal light transmission. Tactile authentic cotton paper tooth, strictly NO text, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5B/F01-192/W0266",
+      "taskId": "F01-192",
+      "file": "example-gemini-00fc4347.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "2:3",
+      "sha": "00fc43476a8bb093873ebf26d67d93f2cd51c78c8f494fa3ee19940a464e9ccf",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "粗排笔不规则刷边与半透海藻白羽负像，博物馆档案级。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:49:52"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以经典普鲁士蓝单色铁盐蓝晒工艺呈现山脚乡村小车站：整幅画浸润在深普鲁士蓝至浅青蓝色阶中，厚重水彩棉纸纹理清晰透出；画面四周保留手工排刷涂布感光药液留下的不规则毛糙蓝色笔刷边界，前景底部叠印出纯白遮光蕨叶与野草负影脉络；左侧木质候车亭前长椅坐着一只猫，戴鸭舌帽旅人右手提旧皮箱立于月台，铁轨伸向层叠蓝山。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "1625c45db49c302b3cf5067846c81a150c5ee9e2fb241df596cc19a3ba6e39e5",
-      "at": "2026-12-27T15:02:05"
+      "at": "2026-12-27T15:02:05",
+      "superseded": true,
+      "supersededBy": "F01-192",
+      "supersededAt": "2026-12-29T11:49:52"
     }
   ]
 }

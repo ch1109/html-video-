@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F16-P0-07 · Worley Cellular Noise</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #142224;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 1280px; height: 720px;
+    max-width: 100vw; max-height: 100vh;
+    object-fit: contain;
+    display: block;
+    background: #1E3236;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 1280, H = 720, DUR = 5.0;
+  const TAU = Math.PI * 2;
+  const ASPECT = W / H; // 1.7778
+
+  // Smooth offscreen evaluation buffer (320x180 -> 1280x720)
+  const OW = 320, OH = 180;
+  const off = document.createElement('canvas');
+  off.width = OW;
+  off.height = OH;
+  const octx = off.getContext('2d');
+  const imgData = octx.createImageData(OW, OH);
+  const data = imgData.data;
+
+  // Deterministic Mulberry32 PRNG
+  let seed = 0x2A6F91C3;
+  function rand() {
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // 26 deterministic gently drifting cellular seeds (stratified grid + jitter)
+  const NUM = 26;
+  const seeds = [];
+  const cols = 6, rows = 5;
+  for (let i = 0; i < NUM; i++) {
+    const gx = i % cols;
+    const gy = Math.floor(i / cols);
+    const bx = ((gx + 0.22 + rand() * 0.56) / cols) * ASPECT;
+    const by = (gy + 0.22 + rand() * 0.56) / rows;
+    seeds.push({
+      bx, by,
+      rx: 0.045 + rand() * 0.055,
+      ry: 0.040 + rand() * 0.050,
+      px: rand() * TAU,
+      py: rand() * TAU,
+      fx: rand() > 0.5 ? 1 : -1,
+      fy: rand() > 0.45 ? 1 : -1,
+      tint: (rand() - 0.5) * 14 // subtle natural kiln glaze tone variation per cell
+    });
+  }
+
+  const sx = new Float32Array(NUM);
+  const sy = new Float32Array(NUM);
+
+  function smoothstep(e0, e1, x) {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function render(sec) {
+    const t = ((sec % DUR) + DUR) % DUR;
+    const phase = (t / DUR) * TAU;
+
+    for (let i = 0; i < NUM; i++) {
+      const s = seeds[i];
+      sx[i] = s.bx + Math.cos(phase * s.fx + s.px) * s.rx;
+      sy[i] = s.by + Math.sin(phase * s.fy + s.py) * s.ry;
+    }
+
+    // Evaluate F1 and F2-F1 cellular distance field
+    // Aesthetic: Song-dynasty celadon crackle glaze (青釉开片) with warm mineral gold fissures
+    for (let py = 0; py < OH; py++) {
+      const ny = py / OH;
+      const row = py * OW;
+      for (let px = 0; px < OW; px++) {
+        const nx = (px / OW) * ASPECT;
+
+        let d1 = 1e9, d2 = 1e9;
+        let id1 = 0;
+        for (let i = 0; i < NUM; i++) {
+          const dx = nx - sx[i];
+          const dy = ny - sy[i];
+          const dSq = dx * dx + dy * dy;
+          if (dSq < d1) {
+            d2 = d1;
+            d1 = dSq;
+            id1 = i;
+          } else if (dSq < d2) {
+            d2 = dSq;
+          }
+        }
+
+        const f1 = Math.sqrt(d1);
+        const f2 = Math.sqrt(d2);
+        const edge = f2 - f1; // crisp Voronoi crystal boundary metric
+
+        // Glaze body gradient inside each cell (deep celadon-teal -> luminous pale jade)
+        const cellDome = smoothstep(0.0, 0.28, f1);
+        const tint = seeds[id1].tint;
+
+        let r = 46 + cellDome * 62 + tint * 0.55;
+        let g = 78 + cellDome * 68 + tint * 0.45;
+        let b = 82 + cellDome * 60 + tint * 0.35;
+
+        // Subtle caustic sheen near crystal edges
+        const caustic = 1 - smoothstep(0.008, 0.055, edge);
+        r += caustic * 54;
+        g += caustic * 58;
+        b += caustic * 46;
+
+        // Sharp crystalline glaze crackle ridge (F2 - F1 -> 0)
+        // Outer warm ivory-gold specular rim + razor-thin dark mineral-ink crackle core
+        const warmRim = 1 - smoothstep(0.005, 0.022, edge);
+        r = r + (236 - r) * (warmRim * 0.58);
+        g = g + (228 - g) * (warmRim * 0.54);
+        b = b + (206 - b) * (warmRim * 0.44);
+
+        const crackle = 1 - smoothstep(0.0, 0.0095, edge);
+        r = r + (23 - r) * (crackle * 0.82);
+        g = g + (34 - g) * (crackle * 0.82);
+        b = b + (36 - b) * (crackle * 0.82);
+
+        const p = (row + px) * 4;
+        data[p] = r < 0 ? 0 : (r > 255 ? 255 : r);
+        data[p + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+        data[p + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+        data[p + 3] = 255;
+      }
+    }
+
+    octx.putImageData(imgData, 0, 0);
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(off, 0, 0, W, H);
+
+    // Subtle full-resolution overlay: delicate mineral nuclei markers + soft edge vignette
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, 220, W * 0.5, H * 0.5, 840);
+    vig.addColorStop(0, 'rgba(18, 30, 32, 0)');
+    vig.addColorStop(1, 'rgba(14, 24, 26, 0.42)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    for (let i = 0; i < NUM; i++) {
+      const cx = (sx[i] / ASPECT) * W;
+      const cy = sy[i] * H;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 2.2, 0, TAU);
+      ctx.fillStyle = 'rgba(242, 236, 220, 0.42)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6.5, 0, TAU);
+      ctx.strokeStyle = 'rgba(242, 236, 220, 0.14)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    // Restrained monograph typography
+    ctx.fillStyle = '#F2ECE0';
+    ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif';
+    ctx.fillText('细胞晶格 Worley 噪声', 56, 66);
+    ctx.fillStyle = 'rgba(242, 236, 220, 0.62)';
+    ctx.font = '400 11px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.fillText('WORLEY / VORONOI CELLULAR  ·  F2 − F1 CRACKLE GLAZE', 56, 86);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(242, 236, 220, 0.58)';
+    ctx.fillText(`SEEDS: ${NUM}   ·   t = ${t.toFixed(2)}s / 5.00s`, W - 56, H - 44);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+  window.__ready = true;
+
+  if (!location.search.includes('export=1')) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DUR;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

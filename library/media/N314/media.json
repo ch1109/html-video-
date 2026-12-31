@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "波斯细密画高俯视石榴庭院与青金石水池",
+      "alt": "波斯细密画（竖幅 2:3）独立原创示范作品：波斯细密画高俯视石榴庭院与青金石水池",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-024/W0440",
+      "taskId": "F01-024",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/I03/F01-024/images/01.jpg",
+      "prompt": "萨法维波斯细密画高俯视无透视构图：八角青金石水池、釉面瓷砖、石榴树、柏树与蓝孔雀描金繁而不乱，零伪阿拉伯书法边框。",
+      "file": "example-gemini-3f5de063.webp",
+      "type": "image",
+      "width": 832,
+      "height": 1248,
+      "aspectRatio": "832:1248",
+      "sha": "3f5de063cc848359bc3bff28795ffaf4fb5eec05ff116ee494b89c522f98ba9f",
+      "qualityScore": 98,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "萨法维波斯细密画高俯视无透视构图：八角青金石水池、釉面瓷砖、石榴树、柏树与蓝孔雀描金繁而不乱，零伪阿拉伯书法边框。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "高俯瞰无投影多平面叠景构图，以青金石蓝、翠绿、朱红矿物颜料与闪耀金箔天空平涂呈现：中左为穹顶拱券瓷砖小车站，后方矗立极细毛笔勾勒的粉紫青绿怪石奇峰、卷云与开花果树，右前铁轨旁立着圆脸柳眉穿朱红长袍提旧皮箱的旅人，雕花木长椅上伏着一只猫，四周饰繁复花卉卷草金边画框。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "115b4cc064512a8fefdb84817111feca8cfbf8d6e51606529d41b6dc80b59498",
-      "at": "2026-12-27T01:51:43"
+      "at": "2026-12-27T01:51:43",
+      "superseded": true,
+      "supersededBy": "example-gemini-3f5de063.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

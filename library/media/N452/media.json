@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "冷靛蓝背景浓缩咖啡机蒸汽管与滚烫马克杯 Ironbow 伪彩热成像",
+      "alt": "热成像（W0376）原创示范作品：冷靛蓝背景浓缩咖啡机蒸汽管与滚烫马克杯 Ironbow 伪彩热成像。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "真实工业红外热像仪伪彩成像图（Ironbow 色板，无任何温度数字或色标条！）：黑暗冰冷的桌面背景呈现纯深紫与深靛蓝低温色块，一台刚刚运行过的家用浓缩咖啡机金属外壳呈洋红与暗橙，刚冲好的滚烫陶瓷马克杯液体、喷出热气的蒸汽管及杯口腾起的热羽流明亮灼热成金黄与纯白，边缘呈现真实热传导柔和晕染且完全无普通可见光影。画幅 4:3 满出血，零文字零标尺。\nAuthentic industrial infrared thermal imaging camera photograph using an ironbow false-color palette, 4:3 full-bleed. A freshly brewed hot ceramic coffee mug and stainless espresso machine steam wand emitting rising heat plumes against a cold tabletop. Freezing ambient room and counter read deep indigo-purple and dark navy, warm machine chassis reads violet-crimson, and piping hot coffee surface and steam plume blaze vivid orange, glowing yellow, and core white with soft thermal diffusion edges and zero normal optical shadows, strictly ZERO numbers, ZERO temperature scales, ZERO text or HUD.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-249/W0376",
+      "taskId": "F01-249",
+      "file": "example-gemini-3365250c.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "3365250c1c4b3adabc125f9c48a4db1fc40e65c580d7113463c7fa2bd62f623e",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "热蒸汽羽流与杯体黄白炽热梯度物理可信，零多余温度数字与标尺。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以标准铁红伪彩热成像图谱呈现夜间山脚小车站：低温远山、夜空、铁轨与月台均映射为深黑、靛蓝与深紫色，完全缺乏真实光学纹理与投影；中右站立的旅人面部与衣着及右侧长椅上坐着的猫作为温血热源呈耀眼的亮白、明黄与炽橙色，脚下地面与站房窗口透出暖红热辐射，手中提着的旧皮箱因低温呈深紫灰色，轮廓柔和带等温色阶过渡，无任何标尺数字。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "c786f9638f6bd0efb9034cbaac41d35bba516171c3f1122cc1e849069e967e0a",
-      "at": "2026-12-27T15:02:07"
+      "at": "2026-12-27T15:02:07",
+      "superseded": true,
+      "supersededBy": "F01-249",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }

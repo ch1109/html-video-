@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "氧化青铜天文浑仪环刻度与琥珀透镜微距",
+      "alt": "微距材质渲染（方幅 1:1）独立原创示范作品：氧化青铜天文浑仪环刻度与琥珀透镜微距",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-022/W0386",
+      "taskId": "F01-022",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/H01/F01-022/images/01.jpg",
+      "prompt": "VFX Lookdev 微距材质渲染：氧化青铜天文浑仪环与气泡琥珀透镜，绿锈/各向异性划痕/折射焦散物理逼真，刻槽无数字乱码。",
+      "file": "example-gemini-6d4c31ed.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1024:1024",
+      "sha": "6d4c31edeab4661c21dd25cb6d06f5a33c4a9daef6816ed9149e8769b7f7c38d",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "VFX Lookdev 微距材质渲染：氧化青铜天文浑仪环与气泡琥珀透镜，绿锈/各向异性划痕/折射焦散物理逼真，刻槽无数字乱码。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "拉丝黄铜怀表与织物微距渲染",
       "alt": "极近微距铺满整张 16:9 画幅的材质特写三维渲染，主体为拉丝黄铜表壳侧面、左侧菱形滚花表冠与右侧表耳镶嵌的淡青色温润玉石凸珠，金属表面细腻拉丝划痕与微小磕碰清晰可辨，玉珠呈现柔和半透明次表面光泽；下方深灰粗纺羊毛织物的交织粗纱与细微毛羽纤维分明，极浅景深仅锁定前景表冠、玉珠与前排织物窄带，前后迅速柔焦散开，纯素表面零数字文字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "b1e2754f0c77f821ea26376b2c60926e09b6830b80e778d5f4085d9472590706",
-      "at": "2026-12-27T18:55:53"
+      "at": "2026-12-27T18:55:53",
+      "superseded": true,
+      "supersededBy": "example-gemini-6d4c31ed.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

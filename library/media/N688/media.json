@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "沿三维曲面排布粗厚刷痕暮色山坡石砌风车小屋手绘渲染",
+      "alt": "手绘渲染（W0407）原创示范作品：沿三维曲面排布粗厚刷痕暮色山坡石砌风车小屋手绘渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "类似《英雄联盟：双城之战》环境美术的「手绘渲染（Painterly 3D Rendering）」：傍晚金色微云笼罩起伏青草山坡上一座厚重石砌老风车小屋与歪斜木栅栏，整个三维场景表面覆盖**沿物体形体曲面与明暗交界排布的粗细错落数字画笔刷痕色块**，既保留严谨准确的 3D 透视连贯性，又充满生动鲜活的印象派手工涂抹笔意。画幅 3:2 满出血，零文字。\nArcane-inspired Painterly 3D environment render, 3:2 horizontal full-bleed. A rustic stone hillside windmill cottage beside crooked wooden fences and wind-tossed grasses under sweeping twilight clouds. Every 3D surface — stone blocks, tiled roof, billowing sky, and swaying turf — dissolves into layered directional chunky painterly brushstrokes aligned strictly along surface contours while preserving cohesive 3D depth and atmospheric perspective. Authentic tactile brush edges, strictly NO glossy plastic CGI sheen, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-275/W0407",
+      "taskId": "F01-275",
+      "file": "example-gemini-5cfae34c.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "5cfae34c8188f33a92840e91f0753ca1be777e7e2e5b88a66375cc8409061165",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "宽厚笔触沿 3D 曲面走向排列兼具严谨透视与手工涂抹意趣。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "非真实感三维手绘笔触渲染的山脚木构小车站，山崖岩石、云团、松林与木站棚表面覆盖大片方向有序的扁平水粉丙烯风虚拟刷痕色块，边缘略带松动刷笔质感而无厚堆油漆脊线，同时保持工整精准的三维铁轨透视与统一斜阳投影；左侧木棚长椅上坐着一只狸花猫，站台中央穿风衣戴帽的旅人侧身面向右侧、右手提旧皮箱，远方山脉在暖光下层层延展，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "69e02861e5b9e0a7b13ec6ee1979c3466d8a607124fd6efa7adf8cd869e9a300",
-      "at": "2026-12-27T18:55:57"
+      "at": "2026-12-27T18:55:57",
+      "superseded": true,
+      "supersededBy": "F01-275",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

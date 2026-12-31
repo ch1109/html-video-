@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "弯绕古树圆弧木门小屋巨型暖光蘑菇细密勾线柔水彩童话幻想绘本风",
+      "alt": "童话幻想（W0509）原创示范作品：弯绕古树圆弧木门小屋巨型暖光蘑菇细密勾线柔水彩童话幻想绘本风。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "温润典雅欧洲黄金绘本感「童话幻想（Fairy Tale Fantasy）」：手工微黄棉纸底上，细密柔和的褐色钢笔勾线配通透温暖的水彩薄染——一株弯绕盘根的参天老橡树根部藏着一扇圆弧彩绘小木门与透着金黄暖光的小圆窗，石径两侧耸立着如小伞亭般精致的红白斑点巨型蘑菇与提着萤火灯笼缓步而行的小小鼠旅行者，金色林间微光温柔洒满整个童话世界。画幅 3:4 满出血，零文字。\nEnchanting classic storybook Fairy Tale Fantasy watercolor-and-ink illustration, 3:4 vertical full-bleed. Fine delicate sepia dip-pen linework dressed in luminous warm translucent watercolor washes on cold-press cream paper: nestled among the twisted mossy roots of an ancient oak tree sits a cozy rounded timber woodland cottage with glowing mullioned windows, flanked by towering whimsical spotted toadstool mushrooms and one tiny cloaked field mouse carrying a warm firefly lantern down a pebble path. Dappled golden forest light, strictly NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7C/F01-355/W0509",
+      "taskId": "F01-355",
+      "file": "example-gemini-ac3d6def.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "sha": "ac3d6def19c08c147ab4f4d013dd40d0598b4299c1e4580ff136caa6daf28eeb",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "古树根圆门小屋巨型斑点蘑菇与提灯小鼠，童话幻想细腻可爱。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:49:19"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "精致钢笔细线轮廓配柔和透明水彩晕染的经典童话绘本风林间小车站：左侧一棵枝桠盘绕弯曲的巨型古树环抱着圆拱木顶树洞小屋车站，圆木门、圆格窗与暖黄壁灯温馨雅致，前景左右矗立巨大红底白点斑纹蘑菇，树根处探出穿衣小老鼠、刺猬与树干上的小松鼠，顶部由开花藤蔓自然环抱如绘本边框；戴圆帽的童话旅人面朝右站立、右手提绑带旧皮箱，曲木长椅上紧挨蜷睡着两只小猫（左白花猫、右棕白虎斑猫），远处是暖金色林光下的群山，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "435de925350bec9a906ffccb7ac4170c6822c0f4bc9a612448bb2147f41c1361",
-      "at": "2026-12-27T18:56:15"
+      "at": "2026-12-27T18:56:15",
+      "superseded": true,
+      "supersededBy": "F01-355",
+      "supersededAt": "2026-12-29T14:49:19"
     }
   ]
 }

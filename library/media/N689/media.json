@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "半透明湿染水渍圈与棉纸纹严谨透视运河石桥小船水彩渲染",
+      "alt": "水彩渲染（W0408）原创示范作品：半透明湿染水渍圈与棉纸纹严谨透视运河石桥小船水彩渲染。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "精巧通透的「水彩渲染（Watercolor NPR 3D Render）」：欧洲静谧运河岸边一排淡粉与鹅黄山形墙小屋、一座优雅石拱桥与一艘系泊木船。严谨工整的三维建筑透视之上套用了真实透明水彩着色器，**色块边缘清晰沉淀出微暗干燥水渍圈（Pigment Edge Darkening）**，整幅平铺细腻冷压棉纸纹理，轻盈空灵不失空间结构。画幅 4:3 满出血，零文字。\nDelicate NPR Watercolor 3D architectural render, 4:3 horizontal full-bleed. Quiet European canal townhouses in muted blush, butter-yellow, and sage reflecting gently under a graceful stone arch bridge with one moored timber rowboat. Crisp underlying 3D perspective dressed strictly in translucent wet-media shader washes featuring unmistakable dark pigment drying rings along shape edges, soft color bleeds, and consistent cold-press cotton paper grain across the canvas, strictly NO glossy 3D specular highlights, NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6B/F01-276/W0408",
+      "taskId": "F01-276",
+      "file": "example-gemini-9782cc80.webp",
+      "type": "image",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "sha": "9782cc80be0efcd95ae1977ffe9977f237e940bd08229e6a69963cc063a873e5",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "清晰水渍边缘沉淀圈与冷压棉纸肌理融合精准建筑透视。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:13:07"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "非真实感三维水彩着色器渲染的山脚木石小车站，建筑立面与双轨铁道保留精准工整的三维透视，表面覆以半透明淡雅水彩湿染效果并透出明亮浅白纸底，色块边缘可见规则微暗颜料堆积水渍圈，整幅均匀铺有细密冷压水彩纸颗粒纹；左侧木长椅上卧着一只猫，站台边缘一名戴帽旅人侧身面向右侧、右手提旧皮箱，远方山谷青绿淡雅，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "53c106750ba3963ec6aaafbeadeb850b2f0da5b23aaa86917d10fad8efe66529",
-      "at": "2026-12-27T18:55:57"
+      "at": "2026-12-27T18:55:57",
+      "superseded": true,
+      "supersededBy": "F01-276",
+      "supersededAt": "2026-12-29T13:13:07"
     }
   ]
 }

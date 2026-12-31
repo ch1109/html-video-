@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "哑光水粉厚润质感碧蓝积雨云海边坡道白色铁栏杆与自行车日系夏日治愈动画背景",
+      "alt": "日系夏日治愈动画背景（UNLINKED）原创示范作品：哑光水粉厚润质感碧蓝积雨云海边坡道白色铁栏杆与自行车日系夏日治愈动画背景。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "彻底告别旧「小车站」！吉卜力/男鹿和雄/草薙工作室级「日系夏日治愈动画背景」：温润哑光**海报水粉厚润平涂笔触（Nicker Poster Color 质感）**，湛蓝无垠的夏日晴空高耸着层叠庞大洁白透出微暖淡紫阴影的积雨云，阳光炙热清透地洒在海边青翠山坡弯曲的柏油小径、洁白护栏与静停一旁的浅蓝通勤自行车车筐草帽上，远眺闪光碧海，满溢盛夏微风 cicada 治愈感。画幅 16:9 满出血，零文字。\nMasterpiece Japanese summer healing hand-painted anime background art in the matte gouache spirit of Kazuo Oga, 16:9 horizontal full-bleed (strictly ZERO train station!). Rich tactile matte poster-color brushwork: a towering dazzling white summer cumulus cloud rising over a crisp cerulean ocean horizon; sunlit curving coastal asphalt hillside road lined with lush green grasses, white guardrails, and a parked pastel-blue bicycle with a straw hat resting in its basket, casting crisp transparent blue afternoon shadows. Strictly NO text, NO characters.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W7D/F01-377/UNLINKED",
+      "taskId": "F01-377",
+      "file": "example-gemini-575e415a.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "575e415a1377944e98559c09f0d2209ea541deeb911bff98eb9bd2f76b74c8f7",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "盛夏积雨云、海岸护栏与浅蓝自行车草帽，纯粹日系手绘动画背景。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T14:51:12"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "晴朗夏日午后的山脚无人木构小站，画面左侧木檐阴影下的木长椅上放着一只旧棕色皮箱，一只三花猫蜷卧在长椅旁的水泥月台光斑里打盹，一旁立着一块完全空白无字的木框站牌；画面中央偏右一条笔直铁轨伸向远方青山，右侧是成片翠绿稻田与电线杆，钴蓝晴空上翻涌着高耸饱满的纯白积雨云，全图无任何人物出镜。",
       "tool": "Gemini 生图",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "9dc9ba628177bcd901772b9d0e8f7f4929eefedd1ec2e6e353172bdd0602fbc6",
-      "at": "2026-12-27T14:13:53"
+      "at": "2026-12-27T14:13:53",
+      "superseded": true,
+      "supersededBy": "F01-377",
+      "supersededAt": "2026-12-29T14:51:12"
     }
   ]
 }

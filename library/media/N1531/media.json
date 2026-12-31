@@ -1,0 +1,39 @@
+{
+  "id": "N1531",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "频谱擦除与局部异响修补",
+      "alt": "温暖底床上突发 3.2kHz 提示音与滑频警笛：前半段高亮异响带显眼，后半段经 STFT 定点擦除",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Spectral Repair & Erasing (频谱擦除与局部异响修补): 温暖底床上突发 3.2kHz 提示音与滑频警笛：前半段高亮异响带显眼，后半段经 STFT 定点擦除 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2166/N1531/audio",
+      "file": "audio-e86fdb6a.wav",
+      "type": "audio",
+      "seconds": 7.0,
+      "lufs": -11.5,
+      "qualityScore": 96,
+      "sha": "e86fdb6a230a21a25f680d94c8164b9725c4cd41cf193d438a210b2438691ab4",
+      "at": "2026-12-30T23:56:58"
+    },
+    {
+      "role": "example",
+      "subject": "频谱擦除与局部异响修补 · 声学频谱波形图",
+      "alt": "温暖底床上突发 3.2kHz 提示音与滑频警笛：前半段高亮异响带显眼，后半段经 STFT 定点擦除（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Spectral Repair & Erasing (频谱擦除与局部异响修补): 温暖底床上突发 3.2kHz 提示音与滑频警笛：前半段高亮异响带显眼，后半段经 STFT 定点擦除 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P0/W2166/N1531/spectrogram",
+      "file": "example-d35df84a.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "d35df84a99e8fcb56e759b25eae4bd74372d10a9e056f4590d166adb7f185a46",
+      "at": "2026-12-30T23:56:58"
+    }
+  ]
+}

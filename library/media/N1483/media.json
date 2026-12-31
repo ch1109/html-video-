@@ -1,0 +1,61 @@
+{
+  "id": "N1483",
+  "items": [
+    {
+      "role": "video",
+      "subject": "拆解爆炸引线标签",
+      "alt": "中性纸灰底 50mm 镜头四层截面爆炸展开，四条 45° 折线引线依次生长对接严格水平中文标注",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Exploded Callout Labels (拆解爆炸引线标签) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2040/N1483/video",
+      "file": "video-cc1b9261.mp4",
+      "poster": "video-cc1b9261.jpg",
+      "code": "video-cc1b9261.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "cc1b92613bb31fe6763728ac8b27cf4790855ff298ad35e04405b8e987f3c372",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 拆解爆炸引线标签",
+      "alt": "中性纸灰底 50mm 镜头四层截面爆炸展开，四条 45° 折线引线依次生长对接严格水平中文标注",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Exploded Callout Labels (拆解爆炸引线标签) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2040/N1483/kf1",
+      "file": "kf1-cc1b9261.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "fc8a4ce12a52e80ecf7209e569fb68bc811c9f30bfa7926e09de96fd7d3881fb",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 拆解爆炸引线标签",
+      "alt": "中性纸灰底 50mm 镜头四层截面爆炸展开，四条 45° 折线引线依次生长对接严格水平中文标注",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Exploded Callout Labels (拆解爆炸引线标签) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2040/N1483/kf2",
+      "file": "kf2-cc1b9261.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "8f84d8b4af6336c1550301922fcf6e7773d7086ac0ca0697c338cc6200b8c590",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

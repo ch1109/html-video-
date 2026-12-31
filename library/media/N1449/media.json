@@ -1,0 +1,56 @@
+{
+  "id": "N1449",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态/基准 · 森林木屋窗光端咖啡杯男子：乳灰低反差直出 Log 灰片态 vs 精准 CST 还原 Rec.709 饱满层次对照",
+      "alt": "严格锁死人物、木屋窗格与咖啡杯：前态典型低反差低饱和暗部发灰雾蒙蒙 Log 原始态，后态黑位扎实回归深邃，窗棂透亮且木纹肤色鲜活。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and DI color grading before/after pair for Log-to-Display Color Space Transform (CST) (对数曲线色彩空间技术还原): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1953/N1449/before",
+      "file": "before-6e0d70cc.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "6e0d70cc00288c905d075fb743a83c79d48b4c6bb626e5270ea030763a78a949",
+      "at": "2026-12-30T22:42:36"
+    },
+    {
+      "role": "after",
+      "subject": "后态/终稿 · 森林木屋窗光端咖啡杯男子：乳灰低反差直出 Log 灰片态 vs 精准 CST 还原 Rec.709 饱满层次对照",
+      "alt": "严格锁死人物、木屋窗格与咖啡杯：前态典型低反差低饱和暗部发灰雾蒙蒙 Log 原始态，后态黑位扎实回归深邃，窗棂透亮且木纹肤色鲜活。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and DI color grading before/after pair for Log-to-Display Color Space Transform (CST) (对数曲线色彩空间技术还原): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1953/N1449/after",
+      "file": "after-acbcb6b9.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "acbcb6b98104bba7d59c21df7b6d76dd4f4c01faf87f9c9731e8d319d89deb80",
+      "at": "2026-12-30T22:42:36"
+    },
+    {
+      "role": "example",
+      "subject": "终稿成片 · 对数曲线色彩空间技术还原",
+      "alt": "严格锁死人物、木屋窗格与咖啡杯：前态典型低反差低饱和暗部发灰雾蒙蒙 Log 原始态，后态黑位扎实回归深邃，窗棂透亮且木纹肤色鲜活。",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned lighting and DI color grading before/after pair for Log-to-Display Color Space Transform (CST) (对数曲线色彩空间技术还原): identical framing comparing baseline vs controlled result.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P0/W1953/N1449/example",
+      "file": "after-acbcb6b9.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "acbcb6b98104bba7d59c21df7b6d76dd4f4c01faf87f9c9731e8d319d89deb80",
+      "at": "2026-12-30T22:42:36"
+    }
+  ]
+}

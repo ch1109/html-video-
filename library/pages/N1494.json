@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1494",
+  "enName": "Participatory Documentary",
+  "definition": "不刻意隐匿拍摄者存在，保留画外或入画的真实提问、犹豫停顿与随行行动，以坦诚的对话关系建立纪实信任。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "记录者入画提问与受访者在自然光现场的真实停顿、行动交切",
+  "howToMake": [
+    "保留关键提问原声与受访者开口前 0.5–1 秒真实思考停顿。",
+    "将坐访对话与随行现场劳作交替穿插，避免单调谈话头。",
+    "自然光线与真实同期底声贯穿，维持现场温度。"
+  ],
+  "commonPitfalls": [
+    "把提问和停顿全部剪掉只留答案：受访者像背稿机器人。",
+    "拍摄者过度抢镜卖弄观点：淹没真正的被记录主体。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "记者入画发问 → 真实停顿回应 → 随行现场行动 → 多视角交切"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「参与式纪实访谈片」整片风格：围绕四幕节奏（记者入画发问 → 真实停顿回应 → 随行现场行动 → 多视角交切）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Participatory Documentary visual structure: 4-act pacing (记者入画发问, 真实停顿回应, 随行现场行动, 多视角交切), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1494/video-084f2c46.mp4",
+      "title": "参与式纪实访谈片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "调查纪录",
+      "storyNote": "记录者入画提问与受访者在自然光现场的真实停顿、行动交切",
+      "highlights": "记者入画发问 → 真实停顿回应 → 随行现场行动 → 多视角交切",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "记者入画发问"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "真实停顿回应"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "随行现场行动"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "多视角交切"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-30T23:55:39"
+}

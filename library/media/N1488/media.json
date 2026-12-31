@@ -1,0 +1,61 @@
+{
+  "id": "N1488",
+  "items": [
+    {
+      "role": "video",
+      "subject": "气象图例与台风路径沙盘",
+      "alt": "典雅制图学深青灰海域等深线沙盘，台风涡旋沿预测概率锥西北移动并联动时间游标与气象读数",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Weather Typhoon Path Sandbox (气象图例与台风路径沙盘) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2048/N1488/video",
+      "file": "video-cd555c3c.mp4",
+      "poster": "video-cd555c3c.jpg",
+      "code": "video-cd555c3c.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "cd555c3cf6bd4c80fa2272c4c78a2e28efe9c62c909d799160805a7c42e1b01f",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 气象图例与台风路径沙盘",
+      "alt": "典雅制图学深青灰海域等深线沙盘，台风涡旋沿预测概率锥西北移动并联动时间游标与气象读数",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Weather Typhoon Path Sandbox (气象图例与台风路径沙盘) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2048/N1488/kf1",
+      "file": "kf1-cd555c3c.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "5ee29cefc3fa6254d895f94871d99590c8eacf479d870784ecc495ab7d8dc0ba",
+      "at": "2026-12-30T23:32:57"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 气象图例与台风路径沙盘",
+      "alt": "典雅制图学深青灰海域等深线沙盘，台风涡旋沿预测概率锥西北移动并联动时间游标与气象读数",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Weather Typhoon Path Sandbox (气象图例与台风路径沙盘) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P0/W2048/N1488/kf2",
+      "file": "kf2-cd555c3c.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "49784146e904e9206088e090b36f9d52257be971e9e351430d5148121e5713aa",
+      "at": "2026-12-30T23:32:57"
+    }
+  ]
+}

@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "极简纯粹单粗细流畅墨线概括展翅白鸽与橄榄枝",
+      "alt": "单线描绘（W0077）原创示范作品：极简纯粹单粗细流畅墨线概括展翅白鸽与橄榄枝。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "现代艺术极简主义单线描绘（Minimalist Single-Weight Line Drawing）：纯洁素白厚棉纸正中央，仅以极少、极其灵动流畅、粗细均一的纯黑线条，举重若轻地一气概括出一只轻盈展翅侧身的和平白鸽与口衔纤细橄榄枝；大面积纯净空旷白底呼吸感极强，零明暗零渐变零杂点。画幅 1:1 满出血无边框。\nMinimalist modernist single-weight line drawing inspired by Mid-Century fine-art gallery prints, square 1:1 full-bleed. On immaculate pure warm-white cotton paper, a graceful soaring dove carrying a delicate olive twig is distilled into only a few poetic, sweeping, confident pure-black uniform-width ink lines. Vast generous serene negative white space surrounding the airy minimal silhouette. Zero shading, zero cross-hatching, zero color, zero paper mockup edge, no text, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-094/W0077",
+      "taskId": "F01-094",
+      "file": "example-gemini-1bb8c5f7.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1:1",
+      "sha": "1bb8c5f71ad253277e9a48392c6bdf61344d79e054a1ccf45bf5413921cca945",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "均一粗细流畅墨线几笔概括白鸽，留白呼吸感极佳。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以极简清爽的纯黑单线描绘在洁白平底上勾勒山脚小车站：全图仅用清晰独立、可逐条数清的简洁黑色细线勾出左侧木顶候车棚、两根路灯、前景斜贯铁轨、中右右手提旧箱的女性旅人、右侧长椅上坐着的猫以及背景寥寥数笔起伏山脊线；所有形体内部与背景皆为绝对纯白平底，完全无排线阴影、无灰阶涂抹、无渐变，各段线条独立起落收口，无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a6941ba4ed879ad92efebb7cbadffcdfe7f6d70bab80644d61741b7d79da6b7c",
-      "at": "2026-12-27T18:55:07"
+      "at": "2026-12-27T18:55:07",
+      "superseded": true,
+      "supersededBy": "F01-094",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

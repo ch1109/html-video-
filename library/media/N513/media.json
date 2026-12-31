@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "博物馆白墙与水磨石地前纯白石膏与原木互锁极简几何体块",
+      "alt": "极简主义（W0043）：柔和斜向自然窗影扫过白石膏与原木垂直交错几何雕塑，超 70% 纯净呼吸留白。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "博物馆白墙前纯白石膏与原木极简几何体块构成，两块垂直交错体块配柔和斜向窗影，大留白，4:5 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N513",
+      "taskId": "W10-N513",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N513.jpg",
+      "file": "example-gemini-60718410.webp",
+      "type": "image",
+      "width": 895,
+      "height": 1120,
+      "aspectRatio": "0.80",
+      "sha": "60718410345c0629cc5fdb48162604e2cc5499c805bdce97b6c4c0bd6475f2d8",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "石膏粗糙肌理与原木质感克制高级，斜向窗影与超 70% 留白极具博物馆质感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "单色块与留白构成",
       "alt": "以极简主义冷峻平整的几何单色块与大面积留白呈现极度克制的抽象平面构成：整张 16:9 画布为大片均匀哑光浅米白背景，表面平整洁净且零手绘笔触与装饰纹样；中左上方水平放置一块低饱和石青蓝纯色矩形，中右以一道笔直纤细的深灰垂直线分割空间，右下方放置一块小尺寸暖灰褐纯色矩形，四周留出大片呼吸感空白，全图零具象景物、零文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "be16a65677cfd8fc7aeca9d892dc4933cf53cc6b6409b52321ad87e3a9c9724a",
-      "at": "2026-12-27T18:55:00"
+      "at": "2026-12-27T18:55:00",
+      "superseded": true
     }
   ]
 }

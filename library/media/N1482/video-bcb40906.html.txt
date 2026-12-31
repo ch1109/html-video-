@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F14-P0-09 互动投票与二选一弹卡 · Interactive Poll Card</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #121110;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  #stage {
+    width: 1280px;
+    height: 720px;
+    max-width: 100vw;
+    max-height: 100vh;
+    aspect-ratio: 16 / 9;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Helvetica Neue", -apple-system, sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function makeBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const sampleX = t => ((ax * t + bx) * t + cx) * t;
+    const sampleY = t => ((ay * t + by) * t + cy) * t;
+    const sampleDerivX = t => (3 * ax * t + 2 * bx) * t + cx;
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const err = sampleX(t) - x;
+        if (Math.abs(err) < 1e-5) break;
+        const d = sampleDerivX(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= err / d;
+      }
+      return sampleY(Math.max(0, Math.min(1, t)));
+    };
+  }
+  const easeOut = makeBezier(0.22, 1, 0.36, 1);
+  const easeIn = makeBezier(0.64, 0, 0.78, 0);
+  const easeInOut = makeBezier(0.45, 0, 0.55, 1);
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const prog = (t, a, b) => clamp01((t - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Deterministic film grain pattern
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gctx = grainCanvas.getContext('2d');
+  const gImg = gctx.createImageData(256, 256);
+  let seed = 9182736;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = Math.floor(rand() * 255);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v;
+    gImg.data[i + 3] = 12;
+  }
+  gctx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+
+    // 1. Soft deep warm-gray documentary backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#2A2724');
+    bg.addColorStop(0.5, '#201E1B');
+    bg.addColorStop(1, '#161412');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle cinema atmospheric depth (left side documentary light beam)
+    const drift = Math.sin((t / DURATION) * Math.PI * 2) * 24;
+    const beam = ctx.createRadialGradient(340 + drift, 280, 30, 380 + drift, 340, 620);
+    beam.addColorStop(0, 'rgba(214, 189, 154, 0.24)');
+    beam.addColorStop(0.5, 'rgba(130, 118, 102, 0.08)');
+    beam.addColorStop(1, 'rgba(20, 18, 16, 0)');
+    ctx.fillStyle = beam;
+    ctx.fillRect(0, 0, W, H);
+
+    // Abstract documentary side-by-side tonal swatches subtly in left background
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    const leftBW = ctx.createLinearGradient(88, 140, 370, 560);
+    leftBW.addColorStop(0, '#8A8D91');
+    leftBW.addColorStop(1, '#26282B');
+    ctx.fillStyle = leftBW;
+    ctx.fillRect(88, 140, 290, 440);
+
+    const leftWarm = ctx.createLinearGradient(392, 140, 674, 560);
+    leftWarm.addColorStop(0, '#C59A63');
+    leftWarm.addColorStop(1, '#4A311B');
+    ctx.fillStyle = leftWarm;
+    ctx.fillRect(392, 140, 290, 440);
+    ctx.restore();
+
+    // Restrained documentary caption on bottom-left
+    ctx.save();
+    ctx.fillStyle = 'rgba(244, 241, 234, 0.45)';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('DOCU FEED // LIVE AUDIENCE POLL', 64, 672);
+    ctx.restore();
+
+    // 2. Swiss High-Contrast Two-Choice Poll Card (right safe area)
+    // Enters 0.4s -> 1.15s, holds & updates 1.4s -> 4.2s, exits 4.3s -> 4.95s
+    const inP = easeOut(prog(t, 0.40, 1.15));
+    const outP = easeIn(prog(t, 4.30, 4.95));
+    const vis = inP * (1 - outP);
+
+    if (vis > 0.001) {
+      const cardW = 456, cardH = 384;
+      const targetX = 760, cardY = 168;
+      const curX = targetX + lerp(96, 0, inP) + lerp(0, 110, outP);
+
+      ctx.save();
+      ctx.globalAlpha = vis;
+
+      // Clean broadcast elevation shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 12;
+      ctx.fillStyle = '#F4F1EA';
+      ctx.fillRect(curX, cardY, cardW, cardH);
+      ctx.restore();
+
+      // Top 4px vermilion editorial accent rule
+      ctx.fillStyle = '#C8432B';
+      ctx.fillRect(curX, cardY, cardW, 4);
+
+      // Header row: Tag + Micro Countdown Ring & Bar
+      ctx.fillStyle = '#C8432B';
+      ctx.font = `600 11px ${FONT_MONO}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('POLL · 01  //  LIVE VOTE', curX + 28, cardY + 34);
+
+      // Countdown timer (0.4s -> 4.3s maps 10s -> 0s)
+      const cdFrac = 1 - prog(t, 0.40, 4.30);
+      const cdSec = Math.max(0, Math.ceil(cdFrac * 10));
+      const ringX = curX + cardW - 40, ringY = cardY + 34, ringR = 13;
+
+      ctx.strokeStyle = 'rgba(24, 23, 22, 0.14)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(ringX, ringY, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#C8432B';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(ringX, ringY, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * cdFrac);
+      ctx.stroke();
+
+      ctx.fillStyle = '#181716';
+      ctx.font = `600 10px ${FONT_MONO}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(String(cdSec).padStart(2, '0'), ringX, ringY + 0.5);
+
+      // Question headline
+      ctx.fillStyle = '#181716';
+      ctx.font = `600 22px ${FONT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('本期议题 · 你更偏向哪种影调？', curX + 28, cardY + 62);
+
+      // Subtle hairline separator
+      ctx.fillStyle = 'rgba(24, 23, 22, 0.12)';
+      ctx.fillRect(curX + 28, cardY + 106, cardW - 56, 1);
+
+      // Live vote percentages:
+      // 0.4-1.4s initial bar reveal to A=38%, B=62%
+      // 1.4-4.2s smooth shift A: 38% -> 42%, B: 62% -> 58%
+      const revealBar = easeOut(prog(t, 0.78, 1.40));
+      const shiftP = easeInOut(prog(t, 1.40, 4.20));
+      const pctA = lerp(38, 42, shiftP);
+      const pctB = 100 - pctA;
+
+      function drawOption(oy, code, title, pct, fillCol, isLeading) {
+        const bx = curX + 28, bw = cardW - 56;
+        // Option label row
+        ctx.fillStyle = isLeading ? '#C8432B' : '#4E4B46';
+        ctx.font = `600 12px ${FONT_MONO}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(code, bx, oy + 12);
+
+        ctx.fillStyle = '#181716';
+        ctx.font = `500 17px ${FONT_SANS}`;
+        ctx.fillText(title, bx + 28, oy + 12);
+
+        // Live percentage monospace readout
+        ctx.fillStyle = isLeading ? '#C8432B' : '#181716';
+        ctx.font = `600 20px ${FONT_MONO}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(`${pct.toFixed(0)}%`, bx + bw, oy + 12);
+
+        // Progress bar track
+        const barY = oy + 36, barH = 14;
+        ctx.fillStyle = 'rgba(24, 23, 22, 0.09)';
+        ctx.fillRect(bx, barY, bw, barH);
+
+        // Progress fill
+        const fillW = bw * (pct / 100) * revealBar;
+        ctx.fillStyle = fillCol;
+        ctx.fillRect(bx, barY, fillW, barH);
+      }
+
+      drawOption(cardY + 132, 'A', '冷冽银盐黑白', pctA, '#37424A', false);
+      drawOption(cardY + 224, 'B', '暖金印片色彩', pctB, '#C8432B', true);
+
+      // Footer row with live vote total & horizontal countdown hairline
+      const footY = cardY + 324;
+      ctx.fillStyle = 'rgba(24, 23, 22, 0.10)';
+      ctx.fillRect(curX + 28, footY, cardW - 56, 2);
+      ctx.fillStyle = '#C8432B';
+      ctx.fillRect(curX + 28, footY, (cardW - 56) * cdFrac, 2);
+
+      const totalVotes = Math.round(lerp(1248, 1416, shiftP));
+      ctx.fillStyle = 'rgba(24, 23, 22, 0.56)';
+      ctx.font = `500 12px ${FONT_MONO}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`TOTAL ${totalVotes.toLocaleString('en-US')} VOTES`, curX + 28, footY + 14);
+
+      ctx.textAlign = 'right';
+      ctx.font = `400 12px ${FONT_SANS}`;
+      ctx.fillText('实时统计中', curX + cardW - 28, footY + 13);
+
+      ctx.restore();
+    }
+
+    // Film grain overlay
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  let startTs = null;
+  function loop(ts) {
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    window.seekTo(elapsed);
+    requestAnimationFrame(loop);
+  }
+  window.seekTo(0);
+  window.__ready = true;
+  if (!location.search.includes("export=1")) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

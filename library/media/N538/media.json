@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "鲜活碳铅现场快速写生俯身系鞋带芭蕾舞者动势",
+      "alt": "速写（W0081）原创示范作品：鲜活碳铅现场快速写生俯身系鞋带芭蕾舞者动势。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "生动富有呼吸感的艺术学院现场「速写（Gestural Quick Sketch）」：微暖米白素描纸上，一名坐在木凳上俯身系足尖鞋丝带的芭蕾舞者，充满速度感与生命力的碳铅探索性动态曲线、大胆叠加的修正辅助线、流畅飞白的裙纱扫笔与手部肩颈重点果断加重的深黑线条，展现瞬间捕捉的松弛灵气。画幅 3:2 满出血无边框。\nEnergetic expressive live-observational gesture sketch in soft charcoal-graphite pencil on lightly textured warm cream sketch paper, horizontal 3:2 full-bleed. A ballerina leaning forward on a wooden bench tying her pointe shoe ribbons, captured in seconds with lively sweeping structural search lines, loose confident rhythmic strokes defining the tulle tutu, light overlapping movement lines, and crisp dark decisive accents around her poised shoulders and hands. Authentic unpolished immediacy, vast clean blank sketch margins. Strictly no text, no pencils visible, no frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W4A/F01-098/W0081",
+      "taskId": "F01-098",
+      "file": "example-gemini-efb19bc7.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "efb19bc73d6d0bd1123694158fb9450500326d355dd60fe26cdca543ce1e78a9",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "鲜活灵动的探索辅助线与果断重笔，捕捉瞬间生命张力。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T10:09:48"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "米黄素描纸徒手速写稿。画面保留大量试探性找型轻线与透视辅助延长线，四周边缘自然敞开并淡出留白，视觉中心聚焦在木构候车亭、背着背包右手提旧箱的站立旅人以及左侧木长椅上蜷缩的猫；远山轮廓、电线杆与弯曲铁轨以急促松散的线条快速带过，全图无文字水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "a46cf5b7309f07b307c5d0fa0486ad68a0ba358661d380650d69a78737c01718",
-      "at": "2026-12-27T18:55:08"
+      "at": "2026-12-27T18:55:08",
+      "superseded": true,
+      "supersededBy": "F01-098",
+      "supersededAt": "2026-12-29T10:09:48"
     }
   ]
 }

@@ -3,6 +3,33 @@
   "items": [
     {
       "role": "example",
+      "subject": "午夜剧院后台木梯与扭曲小号手",
+      "alt": "表现主义（竖幅 2:3）独立原创示范作品：午夜剧院后台木梯与扭曲小号手",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "sourceType": "ai-generated",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-B01/F01-001/W0027",
+      "taskId": "F01-001",
+      "originalPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/A03/F01-001/images/01.jpg",
+      "prompt": "德国桥社表现主义油画示范：低机位倾斜木梯与粗砖墙挤压空间，小号手瘦削畸变面部与酸绿/赭黄/焦土红/深群青撞色精准，粗麻布肌理与狂躁笔触极具张力，零文字水印。",
+      "file": "example-gemini-16ba9633.webp",
+      "type": "image",
+      "width": 1664,
+      "height": 2496,
+      "aspectRatio": "1664:2496",
+      "sha": "16ba9633b7a876178dc8111c279959033e82a0a8ca2841e71c85d7d00c69fec7",
+      "qualityScore": 97,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "德国桥社表现主义油画示范：低机位倾斜木梯与粗砖墙挤压空间，小号手瘦削畸变面部与酸绿/赭黄/焦土红/深群青撞色精准，粗麻布肌理与狂躁笔触极具张力，零文字水印。"
+      ],
+      "revision": 1,
+      "at": "2026-12-28T23:44:25"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "以狂躁压抑的德国表现主义油画风格绘制夜色山脚小车站：木质车站屋顶、廊柱与长椅剧烈倾斜变形，铁轨扭曲伸向锯齿状深蓝远山；天空翻涌着血红与纯黑粗犷锯齿笔触，一盏歪斜路灯投射刺眼酸黄色光晕；画面中央站着面容枯槁焦虑、身形拉长歪斜的深蓝黑大衣男子，左手提旧皮箱，右侧木长椅上蹲着一只背毛炸起、双目发酸黄光的深色猫。",
       "tool": "Gemini 生图",
@@ -15,7 +42,10 @@
       "width": 1344,
       "height": 756,
       "sha": "96bf66dc3e072609634d638b5e85beeeba5203320e7dc5e737f7c43bec5f50d1",
-      "at": "2026-12-27T15:01:57"
+      "at": "2026-12-27T15:01:57",
+      "superseded": true,
+      "supersededBy": "example-gemini-16ba9633.webp",
+      "supersededAt": "2026-12-28T23:44:25"
     }
   ]
 }

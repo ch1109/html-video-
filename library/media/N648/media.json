@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "江户蓝染粗织棉麻布上的青海波与麻叶连续几何纹样俯拍",
+      "alt": "日本和风纹样（W0437）：粗织未漂白棉麻底布清晰展现靛蓝型染渗透边缘与经纬纤维，连续青海波与麻叶母题规整。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "江户蓝染粗麻布上青海波与麻叶连续几何纹样俯拍，粗织棉麻肌理与靛蓝手工渗透，1:1 零文字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N648",
+      "taskId": "W10-N648",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-3/images/N648.jpg",
+      "file": "example-gemini-8217eca4.webp",
+      "type": "image",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": "1.00",
+      "sha": "8217eca4e10df395b5300bb5fbd265c84860f82ed3b901da2eede4cc6c474762",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "传统靛蓝渗染边缘与粗麻结节极其逼真，彻底摆脱扁平矢量印花感。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:45"
+    },
+    {
+      "role": "example",
       "subject": "和风几何母题平铺纹样",
       "alt": "满幅无接缝平铺的传统和风几何织锦纹样。斜向交错拼接的几何分区内分别规整排布青海波同心半圆、麻叶六角星、市松方格、七宝叠圆与箭羽斜纹，配色采用传统绀蓝、朱红、抹茶绿、山吹黄并配细密金线勾边，带细微织锦底纹且无单一中心主角。",
       "tool": "Gemini APP",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "9c2c94904a3f5913d12d6bb112e8d4639d47d222883717b2b9f8241a6be32538",
-      "at": "2026-12-27T18:55:44"
+      "at": "2026-12-27T18:55:44",
+      "superseded": true
     }
   ]
 }

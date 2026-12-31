@@ -1,0 +1,68 @@
+{
+  "id": "N1511",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-30T23:52:50",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P0 创意编程动态样片与可复现配方入库（W2112 分形布朗多频噪声）",
+  "patch": {
+    "name": "分形布朗多频噪声",
+    "summary": "将多层不同频率与衰减振幅的基础噪声逐层累加（Octaves），构造出自然山脉、海面与大理石般的多尺度细节。",
+    "lib": "M01",
+    "sub": "图形",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P0/W2112/N1511",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for Fractional Brownian Motion (分形布朗多频噪声), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "将多层不同频率与衰减振幅的基础噪声逐层累加（Octaves），构造出自然山脉、海面与大理石般的多尺度细节。",
+      "plain": "将多层不同频率与衰减振幅的基础噪声逐层累加（Octaves），构造出自然山脉、海面与大理石般的多尺度细节。 多倍频程平滑梯度噪声按倍频递增与振幅衰减叠加，呈现实体地形等高线与云雾纹理",
+      "core": [
+        "约定基准频率与 lacunarity（约 2.0）、persistence（约 0.5）。",
+        "每层叠加施加小角度旋转矩阵打破水平垂直网格伪影。",
+        "用平滑等高带或微光照法线凸显多尺度层次而非刺眼白噪。"
+      ],
+      "mistakes": [
+        "振幅衰减系数接近 1.0：高频炸裂退化成雪花砂纸。",
+        "未做每层偏移打散，所有波峰全挤在原点形成对称花瓣。"
+      ],
+      "aliases": [
+        "Fractional Brownian Motion"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "分形布朗多频噪声",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "多倍频程平滑梯度噪声按倍频递增与振幅衰减叠加，呈现实体地形等高线与云雾纹理",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "分形布朗多频噪声 · 约定基准频率与 lacunarity（约 2.0）、persistence（约 0.5）。",
+        "rhythm": "分形布朗多频噪声 · 每层叠加施加小角度旋转矩阵打破水平垂直网格伪影。"
+      },
+      "cases": [
+        {
+          "title": "分形布朗多频噪声确定性演算",
+          "scene": "多倍频程平滑梯度噪声按倍频递增与振幅衰减叠加，呈现实体地形等高线与云雾纹理",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-c4f9da8f.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "振幅衰减系数接近 1.0：高频炸裂退化成雪花砂纸。"
+      ],
+      "en": {
+        "name": "Fractional Brownian Motion"
+      }
+    }
+  }
+}

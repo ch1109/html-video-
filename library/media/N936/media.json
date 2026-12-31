@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "莫莱斯金速写本里斯本老街电车转角钢笔水彩旅行手账",
+      "alt": "旅行速写（W0196）原创示范作品：莫莱斯金速写本里斯本老街电车转角钢笔水彩旅行手账。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "充满真实旅途现场呼吸感的「旅行速写（Travel Sketch）」：摊平扫描的略微泛暖粗糙旅行速写纸面上，轻松随性、微有铅笔起稿轻痕的防水黑钢笔快线配自由灵动透明水彩淡彩（暖赭、钴蓝、砖红、灰绿），记录里斯本起伏老巷弯角的一台黄色复古电车、阳台上飘扬的白床单与石砌台阶，留有自然水渍边与大量透气留白，零可读文字。画幅 3:2 满出血。\nAuthentic candid on-location Travel Sketch scanned directly from a toothy cream cotton sketchbook page, horizontal 3:2 full-bleed. Loose spontaneous black waterproof fountain-pen linework layered over faint visible graphite pencil guide marks, splashed casually with luminous transparent watercolor washes of muted ochre, terracotta roof red, dusty cobalt, and pale gray. Captures a sun-dappled Lisbon uphill alley corner, a classic yellow tram rounding the bend, laundry fluttering overhead, and cobblestone shadows. Natural raw paper drying blooms and airy unfinished white margins — strictly NO readable signs, NO text, NO pens visible, NO frame.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W5A/F01-156/W0196",
+      "taskId": "F01-156",
+      "file": "example-gemini-b1c8f084.webp",
+      "type": "image",
+      "width": 1248,
+      "height": 832,
+      "aspectRatio": "3:2",
+      "sha": "b1c8f08493a6a8f91d1ab9aebeb562b822b29c5a3d34787c81b83d5c2046bc47",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "自然铅笔轻痕、防水黑线与通透水渍留白，旅途现场感满分。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T11:32:41"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "横版 16:9 满出血钢笔淡彩旅行速写画，以细黑防水钢笔勾勒轻快略带手绘抖动的线条，叠涂通透轻盈的水彩淡彩并留出暖白棉纸高光。画面右侧为带木柱与斜雨棚的乡村小车站候车廊，右下角木长椅上趴着一只闭眼晒太阳的虎斑猫；站台中央站着一名围灰围巾、斜挎棕包、手提旧棕色皮箱向左望向弯轨的短发旅人；左侧为向山谷深处弯曲延伸的铁轨、木栅栏、绿黄植被与晴朗淡蓝天空下的青山。全图直接铺满画布无画框无桌面摆拍，零文字日期与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "03964c14e904e31f2a3625c2e9eccdac10a4ceaad8261353aa9499c681eeeff2",
-      "at": "2026-12-27T21:59:56"
+      "at": "2026-12-27T21:59:56",
+      "superseded": true,
+      "supersededBy": "F01-156",
+      "supersededAt": "2026-12-29T11:32:41"
     }
   ]
 }

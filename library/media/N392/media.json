@@ -3,6 +3,32 @@
   "items": [
     {
       "role": "example",
+      "subject": "19 世纪博物学水彩钢笔细线蓝喉蜂鸟与单枚尾羽标本图",
+      "alt": "动物学插画（W0180）：温润米白棉纸上标本级精细刻画蓝喉蜂鸟羽鳞与右下放大展开单枚尾羽，零拉丁文标注。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "19 世纪博物学水彩配钢笔细线动物学插画，蓝喉蜂鸟与旁侧展开的单枚尾羽研究，米白棉纸 3:4 零假字。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W10/N392",
+      "taskId": "W10-N392",
+      "originPath": "/Users/chch/Desktop/GeminiImages/jobs/inspiration-library/01-visual-art/wave10-f01-grand-slam/batch-1/images/N392.jpg",
+      "file": "example-gemini-b9797946.webp",
+      "type": "image",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "0.75",
+      "sha": "b979794683c460f403e8b909c0a7e1717fa31fd5fd7975aba1b570c26b6decde",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "蜂鸟羽鳞光泽与分离尾羽羽枝标本精度极高，干净素纸零乱码拉丁文。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T19:38:42"
+    },
+    {
+      "role": "example",
       "subject": "山雀标本图鉴",
       "alt": "素雅浅米白纸底上，左侧以标准侧面鉴定姿态精准刻画一只停栖在带苔藓枯枝上的大山雀（朝左），黑顶白颊、黄绿胸背、蓝灰飞羽与足爪鳞片根根分明；右侧并列展开三根精细描绘羽支与斑纹的飞羽及尾羽标本，右下方为一处鸟爪解剖特写与一条无任何数字标注的细黑水平刻度比例线。水彩配彩铅细线克制写实，全图零文字水印。",
       "tool": "Gemini 生图",
@@ -15,7 +41,8 @@
       "width": 1344,
       "height": 756,
       "sha": "195c6e9fed6f93687f9a3bb166039e72b8bdcb51e0bf5171df7f4336143f79ad",
-      "at": "2026-12-27T15:01:44"
+      "at": "2026-12-27T15:01:44",
+      "superseded": true
     }
   ]
 }

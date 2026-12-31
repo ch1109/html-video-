@@ -3,6 +3,31 @@
   "items": [
     {
       "role": "example",
+      "subject": "等距平行水平明暗细线均匀切割极简晚霞海平线扫描线艺术",
+      "alt": "扫描线艺术（W0541）原创示范作品：等距平行水平明暗细线均匀切割极简晚霞海平线扫描线艺术。",
+      "tool": "Gemini App",
+      "generationProvider": "Gemini App",
+      "prompt": "极具秩序感的当代「扫描线艺术（Scanline Art）」视觉：极简宁静的晚霞海平面、几何圆日与远山剪影被整幅覆盖间距完全相等、平行贯穿左右的细密水平明暗扫描线（每隔 1 条暗线夹 1 条发光彩线），呈现老式高精密电子阴极示波器与复古合成波唱片封面般的纯净水平条纹节奏。画幅 16:9 满出血，零文字。\nClean minimalist Scanline Art composition, 16:9 horizontal full-bleed. A calm geometric coastal sunset featuring a flat glowing coral-amber sun sinking behind deep violet sea ridges is sliced uniformly edge-to-edge by razor-sharp evenly spaced parallel horizontal alternating bright and dark raster scanlines, evoking vintage electronic display precision and graphic poster elegance. Crisp horizontal banding, strictly NO CRT glass curvature here (keep scanlines flat and geometrically parallel), NO text.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-W6A/F01-259/W0541",
+      "taskId": "F01-259",
+      "file": "example-gemini-97288208.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "sha": "972882086c92718f8730c6d4f1a8c75587482fb591771a4bb85bb8ff8193dde1",
+      "qualityScore": 99,
+      "reviewStatus": "approved",
+      "reviewNotes": [
+        "平坦等距平行水平栅格条纹极规整，严格区隔于曲面 CRT。"
+      ],
+      "revision": 1,
+      "at": "2026-12-29T13:01:09"
+    },
+    {
+      "role": "example",
       "subject": "小车站",
       "alt": "山脚小车站场景从顶到底被间距均匀、笔直平行的明暗水平细扫描线完整切割：屋檐下木长椅上坐着一只猫，旅人面朝右侧站立、右手提棕色旧箱，右侧铁轨延伸，后方是连绵绿山；画面平直满出血，无弧面畸变或厚重暗角，无任何文字与水印。",
       "tool": "Gemini APP",
@@ -15,7 +40,10 @@
       "width": 1344,
       "height": 756,
       "sha": "8ead487f952fb1480595c31d4affde13da84e002ac412b33f40ab11dd1184065",
-      "at": "2026-12-27T18:56:03"
+      "at": "2026-12-27T18:56:03",
+      "superseded": true,
+      "supersededBy": "F01-259",
+      "supersededAt": "2026-12-29T13:01:09"
     }
   ]
 }
