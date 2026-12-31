@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1998",
+  "enName": "Video Podcast Visual Format",
+  "definition": "围绕高质量暖调录音室对谈画面与克制声学器物特写，为深度长音频赋予值得凝视的视觉陪伴空间。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "深胡桃木播客室动圈麦微笑对谈切黄铜电容话筒监听耳机特写",
+  "howToMake": [
+    "维持自然温暖且低刺激的木质书房色温适合长时间观看。",
+    "适时切入话筒与耳机微距静物缓冲双人对话疲劳。",
+    "保留清晰中频声场环境确保听感厚实贴耳。"
+  ],
+  "commonPitfalls": [
+    "塞满闪烁跳动的高饱和音波圆环干扰专注。",
+    "频繁硬切打断讲者自然呼吸节奏。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "双人对谈 → 焦点倾听 → 器材特写 → 余音留白"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「音频播客可视化视频」整片风格：围绕四幕节奏（双人对谈 → 焦点倾听 → 器材特写 → 余音留白）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Video Podcast Visual Format visual structure: 4-act pacing (双人对谈, 焦点倾听, 器材特写, 余音留白), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1998/video-86198ee5.mp4",
+      "title": "音频播客可视化视频 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "知识科普",
+      "storyNote": "深胡桃木播客室动圈麦微笑对谈切黄铜电容话筒监听耳机特写",
+      "highlights": "双人对谈 → 焦点倾听 → 器材特写 → 余音留白",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "双人对谈"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "焦点倾听"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "器材特写"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "余音留白"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

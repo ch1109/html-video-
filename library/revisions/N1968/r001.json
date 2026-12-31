@@ -1,0 +1,67 @@
+{
+  "id": "N1968",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2049 三维地形高程剖面浮层）",
+  "patch": {
+    "name": "三维地形高程剖面浮层",
+    "summary": "将户外行进画面与底边高程纵断面同步联动，随竖线光标移动实时刷新当前海拔与陡坡警示。",
+    "lib": "D04",
+    "sub": "地图",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2049/N1968",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Elevation Profile Bar Overlay (三维地形高程剖面浮层) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "将户外行进画面与底边高程纵断面同步联动，随竖线光标移动实时刷新当前海拔与陡坡警示。",
+      "plain": "将户外行进画面与底边高程纵断面同步联动，随竖线光标移动实时刷新当前海拔与陡坡警示。 底边山脊高程纵断面光标同步移动并高亮陡坡海拔坡度",
+      "core": [
+        "保持浮层高度克制于底边 22% 以内留足壮阔山景。",
+        "平缓段保持素雅冷白，陡坡区间渐变切换琥珀橙警示。",
+        "等宽读数稳稳跟随光标绝不剧烈抖动。"
+      ],
+      "mistakes": [
+        "把剖面图放大糊掉半个画面破坏风景沉浸感。",
+        "单位漏写或海拔变化与坡度数值相互矛盾。"
+      ],
+      "aliases": [
+        "Elevation Profile Bar Overlay"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "海拔读数 / 坡度读数",
+        "inout": "保持浮层高度克制于底边 22% 以内留足壮阔山景。",
+        "avoid": "把剖面图放大糊掉半个画面破坏风景沉浸感。"
+      },
+      "dims": {
+        "layout": "三维地形高程剖面浮层 · 保持浮层高度克制于底边 22% 以内留足壮阔山景。",
+        "type": "三维地形高程剖面浮层 · 平缓段保持素雅冷白，陡坡区间渐变切换琥珀橙警示。",
+        "motion": "三维地形高程剖面浮层 · 等宽读数稳稳跟随光标绝不剧烈抖动。"
+      },
+      "cases": [
+        {
+          "title": "三维地形高程剖面浮层包装模板",
+          "scene": "底边山脊高程纵断面光标同步移动并高亮陡坡海拔坡度",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "把剖面图放大糊掉半个画面破坏风景沉浸感。"
+      ],
+      "en": {
+        "name": "Elevation Profile Bar Overlay"
+      }
+    }
+  }
+}

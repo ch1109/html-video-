@@ -1,0 +1,67 @@
+{
+  "id": "N1966",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2046 选手能力雷达与对阵卡）",
+  "patch": {
+    "name": "选手能力雷达与对阵卡",
+    "summary": "通过左右对称阵营视觉锚定与中央四维多边形雷达图同步生长，一眼对比双方优劣分布。",
+    "lib": "D04",
+    "sub": "数据",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2046/N1966",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Competitor Radar & Versus Card (选手能力雷达与对阵卡) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "通过左右对称阵营视觉锚定与中央四维多边形雷达图同步生长，一眼对比双方优劣分布。",
+      "plain": "通过左右对称阵营视觉锚定与中央四维多边形雷达图同步生长，一眼对比双方优劣分布。 左右双阵营几何像夹拥中央动态展开四维能力雷达图",
+      "core": [
+        "严格使用高对比互补双色（如暖琥珀 vs 冷青）区分双方。",
+        "维度控制在 4–6 项并沿顶点清晰标出精确数值。",
+        "雷达展开动画与数值递增保持同一缓动节奏。"
+      ],
+      "mistakes": [
+        "塞入十个维度尖刺密集难以分辨归属。",
+        "颜色过于相近导致两块多边形叠在一起糊成一团。"
+      ],
+      "aliases": [
+        "Competitor Radar & Versus Card"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "甲队名称 / 乙队名称",
+        "inout": "严格使用高对比互补双色（如暖琥珀 vs 冷青）区分双方。",
+        "avoid": "塞入十个维度尖刺密集难以分辨归属。"
+      },
+      "dims": {
+        "layout": "选手能力雷达与对阵卡 · 严格使用高对比互补双色（如暖琥珀 vs 冷青）区分双方。",
+        "type": "选手能力雷达与对阵卡 · 维度控制在 4–6 项并沿顶点清晰标出精确数值。",
+        "motion": "选手能力雷达与对阵卡 · 雷达展开动画与数值递增保持同一缓动节奏。"
+      },
+      "cases": [
+        {
+          "title": "选手能力雷达与对阵卡包装模板",
+          "scene": "左右双阵营几何像夹拥中央动态展开四维能力雷达图",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "塞入十个维度尖刺密集难以分辨归属。"
+      ],
+      "en": {
+        "name": "Competitor Radar & Versus Card"
+      }
+    }
+  }
+}

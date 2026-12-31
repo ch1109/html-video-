@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N2000",
+  "enName": "Man-on-the-Street Vox Pop",
+  "definition": "深入充满烟火气的真实街市，通过快节奏并置不同年龄性格路人的即兴反应展现多元鲜活视角。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "黄昏灯笼街角戴帽女孩对麦大笑切提菜篮慈祥老爷爷微笑摇头",
+  "howToMake": [
+    "善用年轻与年长路人截然不同的表达形成趣味反差。",
+    "保留适度市井人群环境声增强真实在场温度。",
+    "统一在温暖黄昏时段抓取保持序列视觉连贯。"
+  ],
+  "commonPitfalls": [
+    "摆拍剧本念稿痕迹太重毫无街头鲜活气息。",
+    "背景噪声过大完全淹没路人真诚回答。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "街角抛问 → 欢笑回应 → 反差路人 → 市井收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「街头即兴随机采访片」整片风格：围绕四幕节奏（街角抛问 → 欢笑回应 → 反差路人 → 市井收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Man-on-the-Street Vox Pop visual structure: 4-act pacing (街角抛问, 欢笑回应, 反差路人, 市井收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N2000/video-01a6a15f.mp4",
+      "title": "街头即兴随机采访片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "生活记录",
+      "storyNote": "黄昏灯笼街角戴帽女孩对麦大笑切提菜篮慈祥老爷爷微笑摇头",
+      "highlights": "街角抛问 → 欢笑回应 → 反差路人 → 市井收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "街角抛问"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "欢笑回应"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "反差路人"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "市井收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

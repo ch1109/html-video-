@@ -1,0 +1,67 @@
+{
+  "id": "N1962",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2036 术语释义浮动小词典）",
+  "patch": {
+    "name": "术语释义浮动小词典",
+    "summary": "在专业科普中随口播节奏即时浮现一至两句话迷你词典卡片，让跨领域观众零暂停顺畅听懂。",
+    "lib": "D04",
+    "sub": "注释",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2036/N1962",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Glossary Popover Micro-Card (术语释义浮动小词典) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "在专业科普中随口播节奏即时浮现一至两句话迷你词典卡片，让跨领域观众零暂停顺畅听懂。",
+      "plain": "在专业科普中随口播节奏即时浮现一至两句话迷你词典卡片，让跨领域观众零暂停顺畅听懂。 口播提到专业缩写时右侧弹出极简词条释义卡并配微光阶图",
+      "core": [
+        "释义文案精炼控制在 28 字以内确保 4 秒读完。",
+        "落位于右侧偏上区域避开底边常规字幕。",
+        "适当配一枚微型示意图直观辅助抽象概念理解。"
+      ],
+      "mistakes": [
+        "复制整段百科定义塞满半个屏幕。",
+        "名词刚说完才慢半拍延迟五秒弹出。"
+      ],
+      "aliases": [
+        "Glossary Popover Micro-Card"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "术语词条 / 精炼释义",
+        "inout": "释义文案精炼控制在 28 字以内确保 4 秒读完。",
+        "avoid": "复制整段百科定义塞满半个屏幕。"
+      },
+      "dims": {
+        "layout": "术语释义浮动小词典 · 释义文案精炼控制在 28 字以内确保 4 秒读完。",
+        "type": "术语释义浮动小词典 · 落位于右侧偏上区域避开底边常规字幕。",
+        "motion": "术语释义浮动小词典 · 适当配一枚微型示意图直观辅助抽象概念理解。"
+      },
+      "cases": [
+        {
+          "title": "术语释义浮动小词典包装模板",
+          "scene": "口播提到专业缩写时右侧弹出极简词条释义卡并配微光阶图",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "复制整段百科定义塞满半个屏幕。"
+      ],
+      "en": {
+        "name": "Glossary Popover Micro-Card"
+      }
+    }
+  }
+}

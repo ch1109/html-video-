@@ -1,0 +1,67 @@
+{
+  "id": "N1958",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2029 演播室肩上大屏插窗）",
+  "patch": {
+    "name": "演播室肩上大屏插窗",
+    "summary": "在单主播演播画面中将新闻快讯与微型图表稳定落位于肩上留白区，并支持利落翻页更新。",
+    "lib": "D04",
+    "sub": "注释",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2029/N1958",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Over-the-Shoulder Graphic Box (演播室肩上大屏插窗) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "在单主播演播画面中将新闻快讯与微型图表稳定落位于肩上留白区，并支持利落翻页更新。",
+      "plain": "在单主播演播画面中将新闻快讯与微型图表稳定落位于肩上留白区，并支持利落翻页更新。 主播留白区右上精确落位肩上插窗并完成两则快讯翻转",
+      "core": [
+        "预先锁定左侧主播站位留白，插窗绝不压住脸部与耳廓。",
+        "切换条目时采用干脆利落的水平翻转或推拉。",
+        "单屏仅保留一条核心标题与一张极简图。"
+      ],
+      "mistakes": [
+        "把插窗塞进画面正中遮挡半张脸。",
+        "一屏里硬挤五条快讯字小如蚁无法阅读。"
+      ],
+      "aliases": [
+        "Over-the-Shoulder Graphic Box"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "首条快讯 / 次条快讯",
+        "inout": "预先锁定左侧主播站位留白，插窗绝不压住脸部与耳廓。",
+        "avoid": "把插窗塞进画面正中遮挡半张脸。"
+      },
+      "dims": {
+        "layout": "演播室肩上大屏插窗 · 预先锁定左侧主播站位留白，插窗绝不压住脸部与耳廓。",
+        "type": "演播室肩上大屏插窗 · 切换条目时采用干脆利落的水平翻转或推拉。",
+        "motion": "演播室肩上大屏插窗 · 单屏仅保留一条核心标题与一张极简图。"
+      },
+      "cases": [
+        {
+          "title": "演播室肩上大屏插窗包装模板",
+          "scene": "主播留白区右上精确落位肩上插窗并完成两则快讯翻转",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "把插窗塞进画面正中遮挡半张脸。"
+      ],
+      "en": {
+        "name": "Over-the-Shoulder Graphic Box"
+      }
+    }
+  }
+}

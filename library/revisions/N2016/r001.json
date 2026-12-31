@@ -1,0 +1,68 @@
+{
+  "id": "N2016",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T18:02:47",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P1 创意编程动态样片与可复现配方入库（W2124 进化遗传形态迭代）",
+  "patch": {
+    "name": "进化遗传形态迭代",
+    "summary": "把运动形态参数编码为染色体，借评估适应度、淘汰低分个体、交叉重组与微小突变自动搜索出高效行进策略。",
+    "lib": "M01",
+    "sub": "联动",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P1/W2124/N2016",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for Genetic Evolution Generations (进化遗传形态迭代), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "把运动形态参数编码为染色体，借评估适应度、淘汰低分个体、交叉重组与微小突变自动搜索出高效行进策略。",
+      "plain": "把运动形态参数编码为染色体，借评估适应度、淘汰低分个体、交叉重组与微小突变自动搜索出高效行进策略。 三拍展示多连杆步态生物从 Gen 01 盲目抽搐进化至 Gen 40 优胜步态并附适应度曲线",
+      "core": [
+        "选定明确单一量化指标（如向前净位移减去能耗惩罚）。",
+        "用同一组地形剖面并列快进展示早期/中期/晚期三代形态跃迁。",
+        "底部同步绘制适应度收敛曲线将进化收益直观量化。"
+      ],
+      "mistakes": [
+        "跨代展示时偷偷更换地形坡度失去公平对照意义。",
+        "突变率设得过高导致每一代都随机洗牌无法保留优质基因。"
+      ],
+      "aliases": [
+        "Genetic Evolution Generations"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "进化遗传形态迭代",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "三拍展示多连杆步态生物从 Gen 01 盲目抽搐进化至 Gen 40 优胜步态并附适应度曲线",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "进化遗传形态迭代 · 选定明确单一量化指标（如向前净位移减去能耗惩罚）。",
+        "rhythm": "进化遗传形态迭代 · 用同一组地形剖面并列快进展示早期/中期/晚期三代形态跃迁。"
+      },
+      "cases": [
+        {
+          "title": "进化遗传形态迭代确定性演算",
+          "scene": "三拍展示多连杆步态生物从 Gen 01 盲目抽搐进化至 Gen 40 优胜步态并附适应度曲线",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-0fe1c772.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "跨代展示时偷偷更换地形坡度失去公平对照意义。"
+      ],
+      "en": {
+        "name": "Genetic Evolution Generations"
+      }
+    }
+  }
+}

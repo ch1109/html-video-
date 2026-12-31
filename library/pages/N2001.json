@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N2001",
+  "enName": "First-Person Daily Vlog",
+  "definition": "沿清晨到深夜的自然时间线串联细腻主观视角日常切片，以温和生活质感建立真切陪伴感。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "清晨阳台端白马克杯俯望安静街区切夜晚暖黄台灯皮笔记本",
+  "howToMake": [
+    "用晨光白杯与夜灯笔记形成温暖清晰的首尾时间闭环。",
+    "克制运用多余转场让阳光变化本身完成时间推进。",
+    "保留咖啡热气与安静夜色微光传递治愈松弛情绪。"
+  ],
+  "commonPitfalls": [
+    "从头到尾碎剪喊麦装夸张兴奋令人疲惫。",
+    "色彩东拼西凑缺少统一生活影调温度。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "晨光起手 → 窗边呼吸 → 日暮转场 → 夜灯收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「第一人称日常纪实日志」整片风格：围绕四幕节奏（晨光起手 → 窗边呼吸 → 日暮转场 → 夜灯收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "First-Person Daily Vlog visual structure: 4-act pacing (晨光起手, 窗边呼吸, 日暮转场, 夜灯收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N2001/video-a7fd6341.mp4",
+      "title": "第一人称日常纪实日志 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "生活记录",
+      "storyNote": "清晨阳台端白马克杯俯望安静街区切夜晚暖黄台灯皮笔记本",
+      "highlights": "晨光起手 → 窗边呼吸 → 日暮转场 → 夜灯收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "晨光起手"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "窗边呼吸"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "日暮转场"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "夜灯收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

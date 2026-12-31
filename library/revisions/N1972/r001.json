@@ -1,0 +1,67 @@
+{
+  "id": "N1972",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2054 优惠券与限时锚点挂件）",
+  "patch": {
+    "name": "优惠券与限时锚点挂件",
+    "summary": "在合规避让带内呈现造型精巧、面额与时限清晰可辨的限时票券挂件，兼顾转化与克制美学。",
+    "lib": "D04",
+    "sub": "贴图",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2054/N1972",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Limited Coupon Anchor Widget (优惠券与限时锚点挂件) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "在合规避让带内呈现造型精巧、面额与时限清晰可辨的限时票券挂件，兼顾转化与克制美学。",
+      "plain": "在合规避让带内呈现造型精巧、面额与时限清晰可辨的限时票券挂件，兼顾转化与克制美学。 右下安全区票券挂件带锯齿撕孔细节与实时递减等宽倒计时",
+      "core": [
+        "采用微巧锯齿票券轮廓强化权益辨识度而不显廉价。",
+        "等宽倒计时数字固定字宽绝不左右跳动。",
+        "严守右下平台交互带内侧安全边距。"
+      ],
+      "mistakes": [
+        "弹出一张巨大红框挡住商品特写核心细节。",
+        "假倒计时每五分钟自动归零重置透支信任。"
+      ],
+      "aliases": [
+        "Limited Coupon Anchor Widget"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "优惠面额 / 限时时限",
+        "inout": "采用微巧锯齿票券轮廓强化权益辨识度而不显廉价。",
+        "avoid": "弹出一张巨大红框挡住商品特写核心细节。"
+      },
+      "dims": {
+        "layout": "优惠券与限时锚点挂件 · 采用微巧锯齿票券轮廓强化权益辨识度而不显廉价。",
+        "type": "优惠券与限时锚点挂件 · 等宽倒计时数字固定字宽绝不左右跳动。",
+        "motion": "优惠券与限时锚点挂件 · 严守右下平台交互带内侧安全边距。"
+      },
+      "cases": [
+        {
+          "title": "优惠券与限时锚点挂件包装模板",
+          "scene": "右下安全区票券挂件带锯齿撕孔细节与实时递减等宽倒计时",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "弹出一张巨大红框挡住商品特写核心细节。"
+      ],
+      "en": {
+        "name": "Limited Coupon Anchor Widget"
+      }
+    }
+  }
+}

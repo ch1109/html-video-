@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1999",
+  "enName": "In-Depth 1-on-1 Profile",
+  "definition": "以极简窗光中近景托举受访者真诚眼神，穿插其案头作品模型与手稿细节丰满人物精神世界。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "素色灰墙自然窗光银发女建筑师切阳光木桌缩微建筑模型草稿",
+  "howToMake": [
+    "选用干净不抢戏的素墙背景与柔和侧逆自然窗光。",
+    "在情感或观点转折点切入案头模型细节沉淀呼吸。",
+    "留足尾音后的眼神停顿让真实个性自然流露。"
+  ],
+  "commonPitfalls": [
+    "把受访者打得惨白油光像新闻通稿摆拍。",
+    "全程死死盯住正面大头一动不动过于枯燥。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "静谧肖像 → 娓娓道来 → 案头佐证 → 目光留白"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「深度一对一人物专访」整片风格：围绕四幕节奏（静谧肖像 → 娓娓道来 → 案头佐证 → 目光留白）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "In-Depth 1-on-1 Profile visual structure: 4-act pacing (静谧肖像, 娓娓道来, 案头佐证, 目光留白), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1999/video-e78800f7.mp4",
+      "title": "深度一对一人物专访 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "调查纪录",
+      "storyNote": "素色灰墙自然窗光银发女建筑师切阳光木桌缩微建筑模型草稿",
+      "highlights": "静谧肖像 → 娓娓道来 → 案头佐证 → 目光留白",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "静谧肖像"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "娓娓道来"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "案头佐证"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "目光留白"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

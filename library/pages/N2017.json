@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N2017",
+  "enName": "Chaos Multi-Double Pendulum",
+  "definition": "拉格朗日方程耦合下的双摆对初始微差呈指数级放大（蝴蝶效应），是可视化确定性混沌最经典的物理实验。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "同枢轴释放 12 组相差 0.002 rad 的双摆，从完全同步分裂绽放为矿物色谱混沌扇面",
+  "howToMake": [
+    "采用高阶 RK4 数值积分并按确定性表预计算全部 12 组轨迹。",
+    "仅改变初始上摆角 0.002 rad，锁定相同杆长质量确保变量纯粹。",
+    "用低饱和矿物色谱区分 12 枚摆锤，绽放瞬间层次极其通透。"
+  ],
+  "commonPitfalls": [
+    "偷懒用简单显式欧拉积分导致 2 秒后摆锤凭空加速甩出屏外。",
+    "尾迹过长且不衰减透明度，最后全屏缠成一团乱麻。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.2s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「刚体链条与多摆混沌」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Chaos Multi-Double Pendulum (刚体链条与多摆混沌): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N2017/video-24fbf893.mp4",
+      "title": "刚体链条与多摆混沌 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "物理",
+      "storyNote": "同枢轴释放 12 组相差 0.002 rad 的双摆，从完全同步分裂绽放为矿物色谱混沌扇面",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.2s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "deltaTheta",
+        "label": "初始微差 Δθ",
+        "effect": "相邻双摆起始夹角偏差",
+        "example": "0.002 rad"
+      },
+      {
+        "key": "pendulumCount",
+        "label": "同轴摆组数",
+        "effect": "决定扇面分裂展开丰富程度",
+        "example": "12"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.2s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「刚体链条与多摆混沌」，固定参数槽位：deltaTheta, pendulumCount。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.2s)",
+        "media": "file:N2017/example-39faedc1.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N2017/variant-7fc7d859.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "初始微差 Δθ（0.002 rad）",
+      "同轴摆组数（12）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-31T18:02:47"
+}

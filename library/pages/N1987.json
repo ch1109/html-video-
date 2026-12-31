@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1987",
+  "enName": "Architectural One-Shot Tour",
+  "definition": "沿连续物理动线先经窄暗走廊压缩视觉预期，再骤然步入开阔水庭释放空间尺度与光线反差。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "清水混凝土狭长回廊天光尽头切镜面水池倒映原木悬挑庭院",
+  "howToMake": [
+    "利用尽头亮口作为天然视线牵引锚点。",
+    "控制推进速度匀速从容保持建筑庄严尺度。",
+    "随室内外转换同步微调声场混响干湿比。"
+  ],
+  "commonPitfalls": [
+    "盲目加速狂甩镜头晕眩且看不清空间关系。",
+    "全程平亮均光毫无明暗开合戏剧层次。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "压缩暗廊 → 光口牵引 → 豁然开朗 → 倒影静观"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「建筑空间穿行一镜片」整片风格：围绕四幕节奏（压缩暗廊 → 光口牵引 → 豁然开朗 → 倒影静观）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Architectural One-Shot Tour visual structure: 4-act pacing (压缩暗廊, 光口牵引, 豁然开朗, 倒影静观), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1987/video-b8484801.mp4",
+      "title": "建筑空间穿行一镜片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "空间叙事",
+      "storyNote": "清水混凝土狭长回廊天光尽头切镜面水池倒映原木悬挑庭院",
+      "highlights": "压缩暗廊 → 光口牵引 → 豁然开朗 → 倒影静观",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "压缩暗廊"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "光口牵引"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "豁然开朗"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "倒影静观"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

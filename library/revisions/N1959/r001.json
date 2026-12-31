@@ -1,0 +1,67 @@
+{
+  "id": "N1959",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2032 多期合集编号与系列导视）",
+  "patch": {
+    "name": "多期合集编号与系列导视",
+    "summary": "以鲜明几何期号色块与专题名称组合建立连载系列识别，帮助观众一眼把握期次归属。",
+    "lib": "D04",
+    "sub": "章节",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2032/N1959",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Series Episode Number Badge (多期合集编号与系列导视) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "以鲜明几何期号色块与专题名称组合建立连载系列识别，帮助观众一眼把握期次归属。",
+      "plain": "以鲜明几何期号色块与专题名称组合建立连载系列识别，帮助观众一眼把握期次归属。 左上朱红期号色块配合横向抽出的专题名带停留收回",
+      "core": [
+        "采用色块与文字分两拍错峰滑出增强节奏利落感。",
+        "停留 2.5–3s 后沿原路径反向干净缩回。",
+        "等宽期号保持固定宽度便于跨期统一模板。"
+      ],
+      "mistakes": [
+        "整段视频全程挂死左上角占用珍贵有效画幅。",
+        "不同期次随意更换字号色块丧失系列感。"
+      ],
+      "aliases": [
+        "Series Episode Number Badge"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "期号编号 / 专题名称",
+        "inout": "采用色块与文字分两拍错峰滑出增强节奏利落感。",
+        "avoid": "整段视频全程挂死左上角占用珍贵有效画幅。"
+      },
+      "dims": {
+        "layout": "多期合集编号与系列导视 · 采用色块与文字分两拍错峰滑出增强节奏利落感。",
+        "type": "多期合集编号与系列导视 · 停留 2.5–3s 后沿原路径反向干净缩回。",
+        "motion": "多期合集编号与系列导视 · 等宽期号保持固定宽度便于跨期统一模板。"
+      },
+      "cases": [
+        {
+          "title": "多期合集编号与系列导视包装模板",
+          "scene": "左上朱红期号色块配合横向抽出的专题名带停留收回",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "整段视频全程挂死左上角占用珍贵有效画幅。"
+      ],
+      "en": {
+        "name": "Series Episode Number Badge"
+      }
+    }
+  }
+}

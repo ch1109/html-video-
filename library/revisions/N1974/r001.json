@@ -1,0 +1,67 @@
+{
+  "id": "N1974",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2056 商业植入与广告标识条）",
+  "patch": {
+    "name": "商业植入与广告标识条",
+    "summary": "遵循平台与法规透明原则，在进入商业推广口播区间时准确点亮低扰披露标识并在结束时撤除。",
+    "lib": "D04",
+    "sub": "品牌",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2056/N1974",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sponsored Disclosure Badge (商业植入与广告标识条) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "遵循平台与法规透明原则，在进入商业推广口播区间时准确点亮低扰披露标识并在结束时撤除。",
+      "plain": "遵循平台与法规透明原则，在进入商业推广口播区间时准确点亮低扰披露标识并在结束时撤除。 正片切入商业口播段落时左上披露条精准亮起并同步退场",
+      "core": [
+        "保持与主内容同样端正的字级与对比度确保真实可读。",
+        "精确匹配商业段落出入点做到起止同步。",
+        "退守左上安静角落，绝不刻意藏匿于暗纹角落。"
+      ],
+      "mistakes": [
+        "把披露文字缩成 8px 低对比灰字刻意规避阅读。",
+        "推广结束后忘记撤除误伤后续纯客观内容。"
+      ],
+      "aliases": [
+        "Sponsored Disclosure Badge"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "披露标识 / 说明后缀",
+        "inout": "保持与主内容同样端正的字级与对比度确保真实可读。",
+        "avoid": "把披露文字缩成 8px 低对比灰字刻意规避阅读。"
+      },
+      "dims": {
+        "layout": "商业植入与广告标识条 · 保持与主内容同样端正的字级与对比度确保真实可读。",
+        "type": "商业植入与广告标识条 · 精确匹配商业段落出入点做到起止同步。",
+        "motion": "商业植入与广告标识条 · 退守左上安静角落，绝不刻意藏匿于暗纹角落。"
+      },
+      "cases": [
+        {
+          "title": "商业植入与广告标识条包装模板",
+          "scene": "正片切入商业口播段落时左上披露条精准亮起并同步退场",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "把披露文字缩成 8px 低对比灰字刻意规避阅读。"
+      ],
+      "en": {
+        "name": "Sponsored Disclosure Badge"
+      }
+    }
+  }
+}

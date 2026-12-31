@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1976",
+  "enName": "Fact-Check Debunk Short",
+  "definition": "先隔离呈现待核查说法，再逐层亮出原始信源高亮比对，最后用冷静克制的演播室结论收束定性。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "暗木编辑台档案夹放大镜切冷灰理性演播室主持人定性落版",
+  "howToMake": [
+    "开场把传言置于中性边框内避免误导传播。",
+    "中段用原始档案与数据放大核验建立公信力。",
+    "结尾一句话明确判定并交代核验依据日期。"
+  ],
+  "commonPitfalls": [
+    "未核实先情绪化怒斥失掉专业客观立场。",
+    "省略原始出处截图只凭口头断言。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "隔离传言 → 检索信源 → 交叉比对 → 定性落版"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「事实核查辟谣短片」整片风格：围绕四幕节奏（隔离传言 → 检索信源 → 交叉比对 → 定性落版）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Fact-Check Debunk Short visual structure: 4-act pacing (隔离传言, 检索信源, 交叉比对, 定性落版), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1976/video-61b9d226.mp4",
+      "title": "事实核查辟谣短片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "调查纪录",
+      "storyNote": "暗木编辑台档案夹放大镜切冷灰理性演播室主持人定性落版",
+      "highlights": "隔离传言 → 检索信源 → 交叉比对 → 定性落版",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "隔离传言"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "检索信源"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "交叉比对"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "定性落版"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

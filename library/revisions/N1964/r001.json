@@ -1,0 +1,67 @@
+{
+  "id": "N1964",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2039 论文法规与原件出处卡）",
+  "patch": {
+    "name": "论文法规与原件出处卡",
+    "summary": "引用研究结论或统计口径时于左下角弹出规范结构化文献出处卡，增强内容公信力与可核查性。",
+    "lib": "D04",
+    "sub": "注释",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2039/N1964",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Citation & Source Reference Card (论文法规与原件出处卡) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "引用研究结论或统计口径时于左下角弹出规范结构化文献出处卡，增强内容公信力与可核查性。",
+      "plain": "引用研究结论或统计口径时于左下角弹出规范结构化文献出处卡，增强内容公信力与可核查性。 左下字幕上方展开清晰结构化文献出处卡并标明卷页年份",
+      "core": [
+        "固定置放于主字幕安全带正上方，层次分明不互相覆盖。",
+        "包含「标题 / 作者年份 / 卷页」完整核查三要素。",
+        "采用统一标签色区分文献、法规与公开数据。"
+      ],
+      "mistakes": [
+        "只随手飘一行模糊极小灰字让人根本看不清。",
+        "排版凌乱缺少基本标点与年份信息。"
+      ],
+      "aliases": [
+        "Citation & Source Reference Card"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "文献名称 / 卷页年份",
+        "inout": "固定置放于主字幕安全带正上方，层次分明不互相覆盖。",
+        "avoid": "只随手飘一行模糊极小灰字让人根本看不清。"
+      },
+      "dims": {
+        "layout": "论文法规与原件出处卡 · 固定置放于主字幕安全带正上方，层次分明不互相覆盖。",
+        "type": "论文法规与原件出处卡 · 包含「标题 / 作者年份 / 卷页」完整核查三要素。",
+        "motion": "论文法规与原件出处卡 · 采用统一标签色区分文献、法规与公开数据。"
+      },
+      "cases": [
+        {
+          "title": "论文法规与原件出处卡包装模板",
+          "scene": "左下字幕上方展开清晰结构化文献出处卡并标明卷页年份",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "只随手飘一行模糊极小灰字让人根本看不清。"
+      ],
+      "en": {
+        "name": "Citation & Source Reference Card"
+      }
+    }
+  }
+}

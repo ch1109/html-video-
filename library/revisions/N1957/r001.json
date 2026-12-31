@@ -1,0 +1,67 @@
+{
+  "id": "N1957",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2026 画中画反应联动框）",
+  "patch": {
+    "name": "画中画反应联动框",
+    "summary": "依据播控状态在「播放陪伴小窗」与「暂停放大拆解窗」间顺滑切换并联动状态角标。",
+    "lib": "D04",
+    "sub": "人物条",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2026/N1957",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for PiP Reaction Linked Frame (画中画反应联动框) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "依据播控状态在「播放陪伴小窗」与「暂停放大拆解窗」间顺滑切换并联动状态角标。",
+      "plain": "依据播控状态在「播放陪伴小窗」与「暂停放大拆解窗」间顺滑切换并联动状态角标。 原片播放态右上小窗陪伴与暂停拆解态顺滑放大切换状态签",
+      "core": [
+        "播放时反应窗收敛右上角避免遮挡原片细节。",
+        "暂停拆解瞬间背景压暗并放大解说窗突出焦点。",
+        "小圆点状态签同步切换播放/暂停色阶。"
+      ],
+      "mistakes": [
+        "讲解时主画面依然喧闹晃动分散听觉专注。",
+        "小窗死板硬切跳变缺乏连续空间关联感。"
+      ],
+      "aliases": [
+        "PiP Reaction Linked Frame"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "播放签 / 拆解签",
+        "inout": "播放时反应窗收敛右上角避免遮挡原片细节。",
+        "avoid": "讲解时主画面依然喧闹晃动分散听觉专注。"
+      },
+      "dims": {
+        "layout": "画中画反应联动框 · 播放时反应窗收敛右上角避免遮挡原片细节。",
+        "type": "画中画反应联动框 · 暂停拆解瞬间背景压暗并放大解说窗突出焦点。",
+        "motion": "画中画反应联动框 · 小圆点状态签同步切换播放/暂停色阶。"
+      },
+      "cases": [
+        {
+          "title": "画中画反应联动框包装模板",
+          "scene": "原片播放态右上小窗陪伴与暂停拆解态顺滑放大切换状态签",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "讲解时主画面依然喧闹晃动分散听觉专注。"
+      ],
+      "en": {
+        "name": "PiP Reaction Linked Frame"
+      }
+    }
+  }
+}

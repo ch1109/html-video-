@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1989",
+  "enName": "Public Awareness Short",
+  "definition": "先用温润日常唤起共情温度，再借冷冽视觉隐喻揭示现实痛点，克制触发公众思考与行动。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "阳光梧桐公园长椅与橘猫切冷调退潮海滩孤寂透明旧塑料瓶",
+  "howToMake": [
+    "避免居高临下说教，让真实孤物隐喻直击人心。",
+    "巧用温暖阳光与冷银黄昏形成情感警醒反差。",
+    "收尾简洁有力给出清晰可执行的微小行动。"
+  ],
+  "commonPitfalls": [
+    "过度消费苦难强行煽情引发观众逆反抵触。",
+    "结尾堆满十几条冗长口号让人记不住重点。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "温柔日常 → 反差提示 → 冷暖对冲 → 冷静留白"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「公益倡议短片」整片风格：围绕四幕节奏（温柔日常 → 反差提示 → 冷暖对冲 → 冷静留白）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Public Awareness Short visual structure: 4-act pacing (温柔日常, 反差提示, 冷暖对冲, 冷静留白), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1989/video-26896fce.mp4",
+      "title": "公益倡议短片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "品牌短片",
+      "storyNote": "阳光梧桐公园长椅与橘猫切冷调退潮海滩孤寂透明旧塑料瓶",
+      "highlights": "温柔日常 → 反差提示 → 冷暖对冲 → 冷静留白",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "温柔日常"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "反差提示"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "冷暖对冲"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "冷静留白"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "N2044",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T18:21:19",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F17-P1 声学 DSP 实测音频与频谱图入库（W2171 瞬态塑形与起音衰减控制）",
+  "patch": {
+    "name": "瞬态塑形与起音衰减控制",
+    "summary": "独立于整体电平大小，专门分离并调节声音瞬态起音（Attack）与尾段延音（Sustain），快速塑形打击冲击或房间干湿度。",
+    "lib": "A04",
+    "sub": "瞬态噪声",
+    "also": [],
+    "origin": "本机 Gemini App 编写离线 DSP Python 脚本合成（48kHz 立体声 WAV + 频谱图）",
+    "sourceKey": "GEMINI-F17-P1/W2171/N2044",
+    "prompt": "48kHz stereo acoustic DSP study for Transient Shaper Attack/Sustain (瞬态塑形与起音衰减控制): 三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音 with synchronized 1600x900 dark slate spectrogram.",
+    "spec": {
+      "oneLine": "独立于整体电平大小，专门分离并调节声音瞬态起音（Attack）与尾段延音（Sustain），快速塑形打击冲击或房间干湿度。",
+      "plain": "独立于整体电平大小，专门分离并调节声音瞬态起音（Attack）与尾段延音（Sustain），快速塑形打击冲击或房间干湿度。 三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音",
+      "core": [
+        "鼓点或脚步显得软塌时微提起音，显得拖沓吵杂时轻收延音。",
+        "注意提拉起音后需同步盯紧真峰值，防止瞬态顶爆削波。",
+        "无需设定复杂门限，适合不同强弱演奏均需一致穿透力的素材。"
+      ],
+      "mistakes": [
+        "狂拉起音增益 +15dB：敲击声刺耳炸裂且电平表疯狂红灯。",
+        "延音切太死导致原声乐器只剩干瘪塑料木鱼敲击感。"
+      ],
+      "aliases": [
+        "Transient Shaper Attack/Sustain"
+      ],
+      "fit": {
+        "types": "声音设计、混音修复、音频教学与等响度 A/B 盲听对照"
+      },
+      "unfit": [
+        "不适合无音轨的纯静态平面展示。"
+      ],
+      "detail": {
+        "problem": "独立于整体电平大小，专门分离并调节声音瞬态起音（Attack）与尾段延音（Sustain），快速塑形打击冲击或房间干湿度。",
+        "scope": "见频谱与 A/B/C 分段说明",
+        "check": "实测响度 -19.6 LUFS；建议戴监听耳机对照",
+        "limit": "狂拉起音增益 +15dB：敲击声刺耳炸裂且电平表疯狂红灯。"
+      },
+      "dims": {
+        "sound": "瞬态塑形与起音衰减控制 · 三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音"
+      },
+      "cases": [
+        {
+          "title": "瞬态塑形与起音衰减控制实测听感",
+          "scene": "三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音",
+          "motion": "时长 10.5s，实测响度 -19.6 LUFS"
+        }
+      ],
+      "limits": [
+        "为受控变量离线合成声学演示，实拍人声与真乐器请结合监听微调。",
+        "狂拉起音增益 +15dB：敲击声刺耳炸裂且电平表疯狂红灯。"
+      ],
+      "en": {
+        "name": "Transient Shaper Attack/Sustain"
+      }
+    }
+  }
+}

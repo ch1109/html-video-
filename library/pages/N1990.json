@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1990",
+  "enName": "Structuralist Experimental Film",
+  "definition": "确立单一严苛的形式规则并坚定持续推进，以极简几何重复与克制变量激发纯粹知觉体验。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "黑白对称混凝土百叶立面正拍切纯白无影棚悬浮朱红漆球",
+  "howToMake": [
+    "严格锁定机位对称性与水平基准线零晃动。",
+    "只引入单一明确变量（如黑白突转朱红单点）。",
+    "搭配同步演化极简脉冲声场强化时间感知。"
+  ],
+  "commonPitfalls": [
+    "中途耐不住寂寞乱加无关花哨转场特效。",
+    "缺乏清晰形式法则沦为随意拼贴。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "秩序建立 → 规则复现 → 视觉变量 → 纯粹终局"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「结构主义实验电影」整片风格：围绕四幕节奏（秩序建立 → 规则复现 → 视觉变量 → 纯粹终局）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Structuralist Experimental Film visual structure: 4-act pacing (秩序建立, 规则复现, 视觉变量, 纯粹终局), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1990/video-6f7dd8b3.mp4",
+      "title": "结构主义实验电影 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "实验海报",
+      "storyNote": "黑白对称混凝土百叶立面正拍切纯白无影棚悬浮朱红漆球",
+      "highlights": "秩序建立 → 规则复现 → 视觉变量 → 纯粹终局",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "秩序建立"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "规则复现"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "视觉变量"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "纯粹终局"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

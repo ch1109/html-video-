@@ -1,0 +1,67 @@
+{
+  "id": "N1971",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2053 抽奖中奖名单滚动浮层）",
+  "patch": {
+    "name": "抽奖中奖名单滚动浮层",
+    "summary": "以克制有仪式感的纵向减速滚动呈现抽奖悬念，并在定格瞬间清晰公示脱敏名单与领奖时限。",
+    "lib": "D04",
+    "sub": "游戏UI",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2053/N1971",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Giveaway Winner Roll Overlay (抽奖中奖名单滚动浮层) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "以克制有仪式感的纵向减速滚动呈现抽奖悬念，并在定格瞬间清晰公示脱敏名单与领奖时限。",
+      "plain": "以克制有仪式感的纵向减速滚动呈现抽奖悬念，并在定格瞬间清晰公示脱敏名单与领奖时限。 深炭金典雅视窗内脱敏名单高速减速定格公示三位中奖者",
+      "core": [
+        "所有用户名一律做中间星号脱敏处理保护隐私。",
+        "减速曲线采用自然缓停确保最后 0.6s 看清定格瞬态。",
+        "下方附简明核验方式与有效期消除沟通成本。"
+      ],
+      "mistakes": [
+        "使用刺眼俗气大红大紫闪烁转盘拉低调性。",
+        "直接把完整手机号或真名暴露在直播公屏。"
+      ],
+      "aliases": [
+        "Giveaway Winner Roll Overlay"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "名单示例 / 领奖提示",
+        "inout": "所有用户名一律做中间星号脱敏处理保护隐私。",
+        "avoid": "使用刺眼俗气大红大紫闪烁转盘拉低调性。"
+      },
+      "dims": {
+        "layout": "抽奖中奖名单滚动浮层 · 所有用户名一律做中间星号脱敏处理保护隐私。",
+        "type": "抽奖中奖名单滚动浮层 · 减速曲线采用自然缓停确保最后 0.6s 看清定格瞬态。",
+        "motion": "抽奖中奖名单滚动浮层 · 下方附简明核验方式与有效期消除沟通成本。"
+      },
+      "cases": [
+        {
+          "title": "抽奖中奖名单滚动浮层包装模板",
+          "scene": "深炭金典雅视窗内脱敏名单高速减速定格公示三位中奖者",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "使用刺眼俗气大红大紫闪烁转盘拉低调性。"
+      ],
+      "en": {
+        "name": "Giveaway Winner Roll Overlay"
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "N1967",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2047 实时淘汰赛对阵晋级树）",
+  "patch": {
+    "name": "实时淘汰赛对阵晋级树",
+    "summary": "用层次分明的对称树状拓扑实时高亮晋级路径并柔和压暗淘汰分支，迅速理清复杂赛事局势。",
+    "lib": "D04",
+    "sub": "数据",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2047/N1967",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Tournament Bracket Tree (实时淘汰赛对阵晋级树) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "用层次分明的对称树状拓扑实时高亮晋级路径并柔和压暗淘汰分支，迅速理清复杂赛事局势。",
+      "plain": "用层次分明的对称树状拓扑实时高亮晋级路径并柔和压暗淘汰分支，迅速理清复杂赛事局势。 对称八强至决赛晋级树伴随胜者连线流光推进与败者灰显",
+      "core": [
+        "保持节点间距充足确保连线直角折转清爽整齐。",
+        "胜者路径采用高亮琥珀细线，败者降至 40% 低饱和灰显。",
+        "每层仅呈现队伍短名与比分避免槽位膨胀。"
+      ],
+      "mistakes": [
+        "连线交叉错乱绕来绕去像电路迷宫。",
+        "胜负视觉区分过弱难以一眼顺藤摸瓜。"
+      ],
+      "aliases": [
+        "Live Tournament Bracket Tree"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "阶段标题 / 推进胜者",
+        "inout": "保持节点间距充足确保连线直角折转清爽整齐。",
+        "avoid": "连线交叉错乱绕来绕去像电路迷宫。"
+      },
+      "dims": {
+        "layout": "实时淘汰赛对阵晋级树 · 保持节点间距充足确保连线直角折转清爽整齐。",
+        "type": "实时淘汰赛对阵晋级树 · 胜者路径采用高亮琥珀细线，败者降至 40% 低饱和灰显。",
+        "motion": "实时淘汰赛对阵晋级树 · 每层仅呈现队伍短名与比分避免槽位膨胀。"
+      },
+      "cases": [
+        {
+          "title": "实时淘汰赛对阵晋级树包装模板",
+          "scene": "对称八强至决赛晋级树伴随胜者连线流光推进与败者灰显",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "连线交叉错乱绕来绕去像电路迷宫。"
+      ],
+      "en": {
+        "name": "Live Tournament Bracket Tree"
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N2027",
+  "enName": "Slit-Scan Time Displacement",
+  "definition": "把时间轴折叠进画面空间坐标：每列像素或每层同心环分别采样不同历史时刻的画面，将动作雕刻成凝固时空雕塑。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "同步记录摆动波纹源并双栏展开：左纵向线性狭缝扫描，右径向圆环时间延迟涟漪",
+  "howToMake": [
+    "维持一个轻量级环形历史帧缓冲（60–90 帧）供任意时刻回溯。",
+    "左上角常驻小窗显示实时原运动源，让观者立刻建立因果对照。",
+    "同屏对比线性 X 轴采样与径向半径采样两种截然不同的时空扭曲。"
+  ],
+  "commonPitfalls": [
+    "不给原动作源小窗，观者面对波浪扭曲图根本猜不出发生什么。",
+    "历史缓冲长度太短导致扫描结果很快重复截断形成生硬接缝。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.2s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「实时视频狭缝扫描场」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Slit-Scan Time Displacement (实时视频狭缝扫描场): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N2027/video-7f0dcf34.mp4",
+      "title": "实时视频狭缝扫描场 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "图形",
+      "storyNote": "同步记录摆动波纹源并双栏展开：左纵向线性狭缝扫描，右径向圆环时间延迟涟漪",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.2s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "scanMode",
+        "label": "延迟拓扑",
+        "effect": "对比纵向线性与径向圆环映射",
+        "example": "Linear / Radial"
+      },
+      {
+        "key": "historyDepth",
+        "label": "时间缓冲深度",
+        "effect": "决定拖延出的波纹完整周期数",
+        "example": "72f"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.2s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「实时视频狭缝扫描场」，固定参数槽位：scanMode, historyDepth。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.2s)",
+        "media": "file:N2027/example-69aed71e.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N2027/variant-d316bbd9.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "延迟拓扑（Linear / Radial）",
+      "时间缓冲深度（72f）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-31T18:02:47"
+}

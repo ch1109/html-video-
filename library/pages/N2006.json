@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N2006",
+  "enName": "Hilbert Space-Filling Curve",
+  "definition": "通过单一自相似连续折线不交叉地遍历整个二维方格区域，把二维邻近关系尽量保持在一维路径顺序之中。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "希尔伯特曲线从 1 阶递归插值展开至 5 阶，暖金探针沿完整一笔画路径保距遍历着色",
+  "howToMake": [
+    "借助递归四象限旋转翻转规则严格生成 2ⁿ×2ⁿ 个有序顶点。",
+    "低阶到高阶切换时按弧长重采样插值，令展开过程连贯可追。",
+    "用路径归一化进度驱动克制渐色，直观证明相邻点色彩接近。"
+  ],
+  "commonPitfalls": [
+    "左下与右下象限忘记镜像翻转导致折线跨格斜穿自交。",
+    "阶数盲目开太高（≥8 阶）使相邻线段挤成一团死色块。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.2s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「空间填充希尔伯特曲线」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Hilbert Space-Filling Curve (空间填充希尔伯特曲线): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N2006/video-878d8534.mp4",
+      "title": "空间填充希尔伯特曲线 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "图形",
+      "storyNote": "希尔伯特曲线从 1 阶递归插值展开至 5 阶，暖金探针沿完整一笔画路径保距遍历着色",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.2s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "order",
+        "label": "递归阶数",
+        "effect": "决定网格细密程度（每阶×4 点）",
+        "example": "5"
+      },
+      {
+        "key": "probeSpeed",
+        "label": "探针速率",
+        "effect": "控制一笔画遍历高亮推进速度",
+        "example": "1.0x"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.2s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「空间填充希尔伯特曲线」，固定参数槽位：order, probeSpeed。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.2s)",
+        "media": "file:N2006/example-abca514c.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N2006/variant-4fd70af2.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "递归阶数（5）",
+      "探针速率（1.0x）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-31T18:02:47"
+}

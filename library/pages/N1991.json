@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1991",
+  "enName": "Performance Music Video",
+  "definition": "紧密追随歌曲段落结构安排机位与灯阵密度：主歌克制单束光、副歌炸开矩阵灯墙多机位切镜。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "暗场逆光烟雾主唱握镀铬立麦切暖琥珀矩阵灯墙乐手齐奏",
+  "howToMake": [
+    "提前对齐主歌/预副歌/副歌三大光照能量阶梯。",
+    "巧用舞台逆光薄雾雕刻立体光柱轮廓。",
+    "副歌高潮切点精确踩实鼓点与情绪爆点。"
+  ],
+  "commonPitfalls": [
+    "从头到尾满灯亮瞎毫无起承转合动态。",
+    "霓虹紫粉滥溢淹没乐手真实汗水与质感。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "逆光主歌 → 光束蓄势 → 矩阵爆发 → 余烟收尾"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「演出型音乐录影带」整片风格：围绕四幕节奏（逆光主歌 → 光束蓄势 → 矩阵爆发 → 余烟收尾）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Performance Music Video visual structure: 4-act pacing (逆光主歌, 光束蓄势, 矩阵爆发, 余烟收尾), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1991/video-59b2871c.mp4",
+      "title": "演出型音乐录影带 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "动态杂志",
+      "storyNote": "暗场逆光烟雾主唱握镀铬立麦切暖琥珀矩阵灯墙乐手齐奏",
+      "highlights": "逆光主歌 → 光束蓄势 → 矩阵爆发 → 余烟收尾",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "逆光主歌"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "光束蓄势"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "矩阵爆发"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "余烟收尾"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

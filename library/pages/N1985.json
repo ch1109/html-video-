@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1985",
+  "enName": "Home Movie Memory Collage",
+  "definition": "将粗颗粒复古家庭旧影与清澈当代画面按同一空间或物件并置，温柔唤起时间流逝的厚重情感。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "暖黄 8mm 窗边一家三口切现代厨房黄昏年轻人轻抚旧瓷杯",
+  "howToMake": [
+    "忠实保留老影像暖黄胶片颗粒与现代清晰画面反差。",
+    "用同一张木桌或瓷杯完成跨十余年的无痕衔接。",
+    "保留轻声生活环境音避免浓重播音腔。"
+  ],
+  "commonPitfalls": [
+    "给现代镜头粗暴套满假划痕冒充老胶片。",
+    "背景音乐过满挤掉原本珍贵的呼吸静默。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "褪色旧影 → 时光跨步 → 物件呼应 → 暖意收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「家庭录像记忆重组片」整片风格：围绕四幕节奏（褪色旧影 → 时光跨步 → 物件呼应 → 暖意收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Home Movie Memory Collage visual structure: 4-act pacing (褪色旧影, 时光跨步, 物件呼应, 暖意收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1985/video-7a9ddf24.mp4",
+      "title": "家庭录像记忆重组片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "生活记录",
+      "storyNote": "暖黄 8mm 窗边一家三口切现代厨房黄昏年轻人轻抚旧瓷杯",
+      "highlights": "褪色旧影 → 时光跨步 → 物件呼应 → 暖意收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "褪色旧影"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "时光跨步"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "物件呼应"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "暖意收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

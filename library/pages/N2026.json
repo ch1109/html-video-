@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N2026",
+  "enName": "Hand Skeleton Gesture Driver",
+  "definition": "将手部关节点位映射为可解释的几何操作语义（指尖间距→缩放、掌面法向→旋转、食指速度→弹性拖尾）。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "暖石纸画板上 21 关键点仿真手势依次演示双指捏合缩放圆环、手腕旋转表盘与指尖拖曳光带",
+  "howToMake": [
+    "遵循真实人体手指骨节比例绘制简洁优雅的三段联动骨架。",
+    "每段只突出激活一种交互语义并在右侧辅以实时参数读数条。",
+    "加入轻度平滑低通滤波模拟真实隔空追踪的稳重跟手感。"
+  ],
+  "commonPitfalls": [
+    "所有手指同时瞎晃并叠加五种特效：观者看不懂映射关系。",
+    "骨节长度写死不随透视微变导致旋转手腕时关节脱臼拉长。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.2s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「手势骨架实时驱动图」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Hand Skeleton Gesture Driver (手势骨架实时驱动图): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N2026/video-c38f45a4.mp4",
+      "title": "手势骨架实时驱动图 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "联动",
+      "storyNote": "暖石纸画板上 21 关键点仿真手势依次演示双指捏合缩放圆环、手腕旋转表盘与指尖拖曳光带",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.2s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "gesture",
+        "label": "手势语义",
+        "effect": "切换捏合缩放 / 旋转 / 挥动拖带",
+        "example": "3-Stage"
+      },
+      {
+        "key": "smoothing",
+        "label": "滤波阻尼",
+        "effect": "消除原始关键点抖动的平滑系数",
+        "example": "0.18"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.2s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「手势骨架实时驱动图」，固定参数槽位：gesture, smoothing。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.2s)",
+        "media": "file:N2026/example-046c8ef2.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N2026/variant-1dc674de.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "手势语义（3-Stage）",
+      "滤波阻尼（0.18）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-31T18:02:47"
+}

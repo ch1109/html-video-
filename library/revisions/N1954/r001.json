@@ -1,0 +1,67 @@
+{
+  "id": "N1954",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2023 专家机构背书头衔条）",
+  "patch": {
+    "name": "专家机构背书头衔条",
+    "summary": "通过「机构 / 姓名 / 头衔」三层鲜明字号阶梯与充足阅读停留时间，清晰建立受访嘉宾权威度。",
+    "lib": "D04",
+    "sub": "人物条",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2023/N1954",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Expert Authority Lower-Third (专家机构背书头衔条) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "通过「机构 / 姓名 / 头衔」三层鲜明字号阶梯与充足阅读停留时间，清晰建立受访嘉宾权威度。",
+      "plain": "通过「机构 / 姓名 / 头衔」三层鲜明字号阶梯与充足阅读停留时间，清晰建立受访嘉宾权威度。 左下三层瑞士网格权威专家头衔条错峰滑入并避让字幕",
+      "core": [
+        "严格拉开三层字级对比，让观众先看姓名再扫机构。",
+        "预留底部主字幕独立安全带绝不上下打架。",
+        "首次亮相停留 4–6 秒确保完整扫读。"
+      ],
+      "mistakes": [
+        "姓名与机构字号几乎相等拥挤一团。",
+        "只闪两秒就匆忙收起让人记不住名字。"
+      ],
+      "aliases": [
+        "Expert Authority Lower-Third"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "机构名称 / 专家姓名",
+        "inout": "严格拉开三层字级对比，让观众先看姓名再扫机构。",
+        "avoid": "姓名与机构字号几乎相等拥挤一团。"
+      },
+      "dims": {
+        "layout": "专家机构背书头衔条 · 严格拉开三层字级对比，让观众先看姓名再扫机构。",
+        "type": "专家机构背书头衔条 · 预留底部主字幕独立安全带绝不上下打架。",
+        "motion": "专家机构背书头衔条 · 首次亮相停留 4–6 秒确保完整扫读。"
+      },
+      "cases": [
+        {
+          "title": "专家机构背书头衔条包装模板",
+          "scene": "左下三层瑞士网格权威专家头衔条错峰滑入并避让字幕",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "姓名与机构字号几乎相等拥挤一团。"
+      ],
+      "en": {
+        "name": "Expert Authority Lower-Third"
+      }
+    }
+  }
+}

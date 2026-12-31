@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1979",
+  "enName": "Workflow Motion Explainer",
+  "definition": "摒弃繁复真实截图，用抽象极简几何块与干净动作节奏快速讲透产品多节点协同逻辑。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "温润暖白瓷盘三色几何方砖切轻触银铝笔电触控板洁净交互",
+  "howToMake": [
+    "把复杂流程压缩为 3–4 个核心节点递进展开。",
+    "保持明亮克制色板与丝滑统一的缓动曲线。",
+    "每步动作留白让观众看清输入与结果因果。"
+  ],
+  "commonPitfalls": [
+    "把真实后台密密麻麻小字界面直接缩进视频。",
+    "炫技乱飞导致观众根本没看懂流程价值。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "痛点起手 → 节点激活 → 流转联动 → 秩序落版"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「软件流程动效说明片」整片风格：围绕四幕节奏（痛点起手 → 节点激活 → 流转联动 → 秩序落版）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Workflow Motion Explainer visual structure: 4-act pacing (痛点起手, 节点激活, 流转联动, 秩序落版), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1979/video-095e8471.mp4",
+      "title": "软件流程动效说明片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "产品演示",
+      "storyNote": "温润暖白瓷盘三色几何方砖切轻触银铝笔电触控板洁净交互",
+      "highlights": "痛点起手 → 节点激活 → 流转联动 → 秩序落版",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "痛点起手"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "节点激活"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "流转联动"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "秩序落版"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

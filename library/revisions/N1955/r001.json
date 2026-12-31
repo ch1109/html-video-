@@ -1,0 +1,67 @@
+{
+  "id": "N1955",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2024 历史年代与纪年锚点条）",
+  "patch": {
+    "name": "历史年代与纪年锚点条",
+    "summary": "借水平微型时间轴上的游标滑动与年份翻滚定格，让跨年代历史跳跃获得直观时空锚点。",
+    "lib": "D04",
+    "sub": "注释",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2024/N1955",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Historical Year Anchor Bar (历史年代与纪年锚点条) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "借水平微型时间轴上的游标滑动与年份翻滚定格，让跨年代历史跳跃获得直观时空锚点。",
+      "plain": "借水平微型时间轴上的游标滑动与年份翻滚定格，让跨年代历史跳跃获得直观时空锚点。 档案暖纸微型时间轴游标平滑滑动锁定至关键纪年并亮副标",
+      "core": [
+        "仅突出起点、关键节点与目标年份保持轴面清爽。",
+        "数字翻转落定后立即展出一行简洁时代副标。",
+        "保持暖纸 archives 低对比视觉语言与纪实画面和谐。"
+      ],
+      "mistakes": [
+        "塞进二十个密集年份挤成一团看不清。",
+        "只打干巴巴大数字缺少一句时代背景锚定。"
+      ],
+      "aliases": [
+        "Historical Year Anchor Bar"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "锚定年份 / 时代副标",
+        "inout": "仅突出起点、关键节点与目标年份保持轴面清爽。",
+        "avoid": "塞进二十个密集年份挤成一团看不清。"
+      },
+      "dims": {
+        "layout": "历史年代与纪年锚点条 · 仅突出起点、关键节点与目标年份保持轴面清爽。",
+        "type": "历史年代与纪年锚点条 · 数字翻转落定后立即展出一行简洁时代副标。",
+        "motion": "历史年代与纪年锚点条 · 保持暖纸 archives 低对比视觉语言与纪实画面和谐。"
+      },
+      "cases": [
+        {
+          "title": "历史年代与纪年锚点条包装模板",
+          "scene": "档案暖纸微型时间轴游标平滑滑动锁定至关键纪年并亮副标",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "塞进二十个密集年份挤成一团看不清。"
+      ],
+      "en": {
+        "name": "Historical Year Anchor Bar"
+      }
+    }
+  }
+}

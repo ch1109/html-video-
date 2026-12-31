@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1984",
+  "enName": "Livestream Screen-Life Drama",
+  "definition": "借直播连麦双窗语境推进虚构戏剧冲突，靠实时反应微表情与克制双人呼应创造强临场代入。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "暖暗书房电容麦女主播倾听连线切夜景客厅黑框男惊讶回应",
+  "howToMake": [
+    "统一两端色温层级又保持空间各自生活特征。",
+    "关键反转瞬间利落切换反应特写放大心理张力。",
+    "留出洁净边缘避免杂乱弹幕掩盖演员眼神。"
+  ],
+  "commonPitfalls": [
+    "塞满假乱码滚动弹幕挡死人脸表情。",
+    "两位连线角色光线反差割裂像强行拼贴。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "主播开场 → 连麦接通 → 反应交锋 → 悬念切出"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「虚拟直播间界面剧」整片风格：围绕四幕节奏（主播开场 → 连麦接通 → 反应交锋 → 悬念切出）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Livestream Screen-Life Drama visual structure: 4-act pacing (主播开场, 连麦接通, 反应交锋, 悬念切出), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1984/video-b761f6cc.mp4",
+      "title": "虚拟直播间界面剧 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "游戏化Vlog",
+      "storyNote": "暖暗书房电容麦女主播倾听连线切夜景客厅黑框男惊讶回应",
+      "highlights": "主播开场 → 连麦接通 → 反应交锋 → 悬念切出",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "主播开场"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "连麦接通"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "反应交锋"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "悬念切出"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

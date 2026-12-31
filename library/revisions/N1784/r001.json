@@ -1,0 +1,68 @@
+{
+  "id": "N1784",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T10:53:58",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F07-P1 管线 4 60fps HTML 动效样片入库（W1751 平滑数字滚动计数与进度仪表）",
+  "patch": {
+    "name": "平滑数字滚动计数与进度仪表",
+    "summary": "数字滚动必须启用等宽数字特性消除字宽跳动，并与进度圆弧共用同一条 Ease-Out 缓动曲线收束落地。",
+    "lib": "M01",
+    "sub": "数字",
+    "also": [],
+    "origin": "本机 Gemini App 原创零外链 HTML 动效样片",
+    "sourceKey": "GEMINI-F07-P1/W1751/N1784",
+    "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Tabular Counter & Arc Gauge (平滑数字滚动计数与进度仪表) with window.seekTo(sec).",
+    "spec": {
+      "oneLine": "数字滚动必须启用等宽数字特性消除字宽跳动，并与进度圆弧共用同一条 Ease-Out 缓动曲线收束落地。",
+      "plain": "数字滚动必须启用等宽数字特性消除字宽跳动，并与进度圆弧共用同一条 Ease-Out 缓动曲线收束落地。 纯白画册底高精度圆弧仪表同步等宽数字滚动计数器（tabular-nums 零左右晃动），Ease-Out Expo 从 0 平滑抵达 84.6% 与 1,949。",
+      "core": [
+        "务必开启 font-variant-numeric: tabular-nums 锁定每个数字占据完全相同水平宽度。",
+        "采用 Ease-Out Expo 疾起慢停，末尾小数位收敛干脆清晰。",
+        "圆弧仪表与主数字严格同相位驱动，避免数字走完弧线还在爬。"
+      ],
+      "mistakes": [
+        "使用比例字体滚数字：小数点和各位数疯狂左右抽搐抖动。",
+        "全程 linear 匀速滚动：毫无冲刺与落定节奏感。"
+      ],
+      "aliases": [
+        "Tabular Counter & Arc Gauge"
+      ],
+      "fit": {
+        "types": "产品动效规范、动态图形样片、交互状态示范、设计评审参考"
+      },
+      "unfit": [
+        "不适合需要重度写实光影粒子实拍的镜头。"
+      ],
+      "detail": {
+        "object": "务必开启 font-variant-numeric: tabular-nums 锁定每个数字占据完全相同水平宽度。",
+        "trigger": "采用 Ease-Out Expo 疾起慢停，末尾小数位收敛干脆清晰。",
+        "path": "圆弧仪表与主数字严格同相位驱动，避免数字走完弧线还在爬。",
+        "ease": "数字滚动必须启用等宽数字特性消除字宽跳动，并与进度圆弧共用同一条 Ease-Out 缓动曲线收束落地。",
+        "hold": "数字滚动必须启用等宽数字特性消除字宽跳动，并与进度圆弧共用同一条 Ease-Out 缓动曲线收束落地。",
+        "reset": "数字滚动必须启用等宽数字特性消除字宽跳动，并与进度圆弧共用同一条 Ease-Out 缓动曲线收束落地。"
+      },
+      "dims": {
+        "motion": "平滑数字滚动计数与进度仪表 · 务必开启 font-variant-numeric: tabular-nums 锁定每个数字占据完全相同水平宽度。",
+        "rhythm": "平滑数字滚动计数与进度仪表 · 采用 Ease-Out Expo 疾起慢停，末尾小数位收敛干脆清晰。"
+      },
+      "cases": [
+        {
+          "title": "平滑数字滚动计数与进度仪表 4s 动态样片",
+          "scene": "纯白画册底高精度圆弧仪表同步等宽数字滚动计数器（tabular-nums 零左右晃动），Ease-Out Expo 从 0 平滑抵达 84.6% 与 1,949。",
+          "motion": "基于确定性 window.seekTo(sec) 0–4.0s 无缝循环演示。"
+        }
+      ],
+      "limits": [
+        "请勿在未留静止阅读窗的文本场景中高速循环闪动。",
+        "使用比例字体滚数字：小数点和各位数疯狂左右抽搐抖动。"
+      ],
+      "en": {
+        "name": "Tabular Counter & Arc Gauge"
+      }
+    }
+  }
+}

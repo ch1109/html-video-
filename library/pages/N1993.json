@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1993",
+  "enName": "Audio Visualizer Film",
+  "definition": "不依赖频繁切镜，以纯净物理声学机械质感与真实流体共振波纹精确可视化声音频谱能量。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "暗房哑光开盘机黄铜导轮特写切声波激荡银白法拉第几何波纹",
+  "howToMake": [
+    "优先选用真实机械与水波干涉物理意象替代廉价条形图。",
+    "让波动幅度严格呼应低频鼓点与高频细腻余韵。",
+    "留足四周深色呼吸暗场凸显核心共振中心。"
+  ],
+  "commonPitfalls": [
+    "直接贴一条千篇一律荧光彩虹频谱条敷衍了事。",
+    "视觉起伏与声音节拍明显错位脱节。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "声学静物 → 纹路初振 → 共振几何 → 低频归寂"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「节拍可视化音频短片」整片风格：围绕四幕节奏（声学静物 → 纹路初振 → 共振几何 → 低频归寂）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Audio Visualizer Film visual structure: 4-act pacing (声学静物, 纹路初振, 共振几何, 低频归寂), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1993/video-0624d2b3.mp4",
+      "title": "节拍可视化音频短片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "动态杂志",
+      "storyNote": "暗房哑光开盘机黄铜导轮特写切声波激荡银白法拉第几何波纹",
+      "highlights": "声学静物 → 纹路初振 → 共振几何 → 低频归寂",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "声学静物"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "纹路初振"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "共振几何"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "低频归寂"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

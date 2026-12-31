@@ -1,0 +1,68 @@
+{
+  "id": "N2014",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T18:02:47",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P1 创意编程动态样片与可复现配方入库（W2121 引力星团 N 体轨道）",
+  "patch": {
+    "name": "引力星团 N 体轨道",
+    "summary": "让每个质点受其余全部天体万有引力作用并实时积分演化，展现出混沌敏感的三体舞步与壮阔的星系潮汐拉丝。",
+    "lib": "M01",
+    "sub": "物理",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P1/W2121/N2014",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for N-Body Gravitational Orbits (引力星团 N 体轨道), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "让每个质点受其余全部天体万有引力作用并实时积分演化，展现出混沌敏感的三体舞步与壮阔的星系潮汐拉丝。",
+      "plain": "让每个质点受其余全部天体万有引力作用并实时积分演化，展现出混沌敏感的三体舞步与壮阔的星系潮汐拉丝。 前半段演示等质量三体 ∞ 字周期轨道留痕，后半段切入 320 粒双星系擦肩碰撞潮汐旋臂",
+      "core": [
+        "在引力分母中添加软化项 `ε²` 防止双体极近掠过时速度无穷爆炸。",
+        "优先选用能量更守恒的 Velocity Verlet 积分避免轨道发散。",
+        "克制选用冷银—暖金—幽青星色，拒绝俗艳紫粉发光叠层。"
+      ],
+      "mistakes": [
+        "缺失软化半径令两颗星体靠近一瞬直接弹飞出宇宙画外。",
+        "全部粒子叠加过强发光混合变成刺眼白团掩盖旋臂结构。"
+      ],
+      "aliases": [
+        "N-Body Gravitational Orbits"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "引力星团 N 体轨道",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "前半段演示等质量三体 ∞ 字周期轨道留痕，后半段切入 320 粒双星系擦肩碰撞潮汐旋臂",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "引力星团 N 体轨道 · 在引力分母中添加软化项 `ε²` 防止双体极近掠过时速度无穷爆炸。",
+        "rhythm": "引力星团 N 体轨道 · 优先选用能量更守恒的 Velocity Verlet 积分避免轨道发散。"
+      },
+      "cases": [
+        {
+          "title": "引力星团 N 体轨道确定性演算",
+          "scene": "前半段演示等质量三体 ∞ 字周期轨道留痕，后半段切入 320 粒双星系擦肩碰撞潮汐旋臂",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-f87ac04b.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "缺失软化半径令两颗星体靠近一瞬直接弹飞出宇宙画外。"
+      ],
+      "en": {
+        "name": "N-Body Gravitational Orbits"
+      }
+    }
+  }
+}

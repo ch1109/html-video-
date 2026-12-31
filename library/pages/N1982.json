@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1982",
+  "enName": "Performative Autobiographical Doc",
+  "definition": "创作者以第一人称坦诚入镜，借私人旧照片、老宅空间与当下重访交织完成个体记忆叙事。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "阳光青苔老宅天井坐门槛回望切泛黄空白相纸与老磁带静物",
+  "howToMake": [
+    "保持自然生活光线与真诚松弛的肢体神态。",
+    "利用旧物静物作为连接过去与现在的视觉桥梁。",
+    "留足环境虫鸣与安静停顿承托主观独白。"
+  ],
+  "commonPitfalls": [
+    "强行煽情配过度悲伤钢琴淹没真实细节。",
+    "把私密记忆写成套路化成功学讲演。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "故地回望 → 旧物引线 → 今昔对照 → 独白落幕"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「表演式自传纪实」整片风格：围绕四幕节奏（故地回望 → 旧物引线 → 今昔对照 → 独白落幕）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Performative Autobiographical Doc visual structure: 4-act pacing (故地回望, 旧物引线, 今昔对照, 独白落幕), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1982/video-9ea4f3c0.mp4",
+      "title": "表演式自传纪实 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "生活记录",
+      "storyNote": "阳光青苔老宅天井坐门槛回望切泛黄空白相纸与老磁带静物",
+      "highlights": "故地回望 → 旧物引线 → 今昔对照 → 独白落幕",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "故地回望"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "旧物引线"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "今昔对照"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "独白落幕"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

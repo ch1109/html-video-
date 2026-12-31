@@ -1,0 +1,67 @@
+{
+  "id": "N1961",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2034 章节书签与跳转提示签）",
+  "patch": {
+    "name": "章节书签与跳转提示签",
+    "summary": "在较长铺垫或前情回顾开端弹出克制的跳转提示签，尊重观众时间并清晰告知核心段位置。",
+    "lib": "D04",
+    "sub": "章节",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2034/N1961",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Chapter Bookmark & Jump Tag (章节书签与跳转提示签) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "在较长铺垫或前情回顾开端弹出克制的跳转提示签，尊重观众时间并清晰告知核心段位置。",
+      "plain": "在较长铺垫或前情回顾开端弹出克制的跳转提示签，尊重观众时间并清晰告知核心段位置。 右上角轻巧弹出带等宽时间码的章节跳转胶囊书签签条",
+      "core": [
+        "严格使用等宽时间码并附简洁目标章节名称。",
+        "置于右上角避免遮挡底部主字幕与画面焦点。",
+        "停留 2.5s 后平滑向右收回。"
+      ],
+      "mistakes": [
+        "放在正中央做成阻塞式大按钮。",
+        "标错时间码让观众拖动后找不到目标段。"
+      ],
+      "aliases": [
+        "Chapter Bookmark & Jump Tag"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "目标时间码 / 跳转目标",
+        "inout": "严格使用等宽时间码并附简洁目标章节名称。",
+        "avoid": "放在正中央做成阻塞式大按钮。"
+      },
+      "dims": {
+        "layout": "章节书签与跳转提示签 · 严格使用等宽时间码并附简洁目标章节名称。",
+        "type": "章节书签与跳转提示签 · 置于右上角避免遮挡底部主字幕与画面焦点。",
+        "motion": "章节书签与跳转提示签 · 停留 2.5s 后平滑向右收回。"
+      },
+      "cases": [
+        {
+          "title": "章节书签与跳转提示签包装模板",
+          "scene": "右上角轻巧弹出带等宽时间码的章节跳转胶囊书签签条",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "放在正中央做成阻塞式大按钮。"
+      ],
+      "en": {
+        "name": "Chapter Bookmark & Jump Tag"
+      }
+    }
+  }
+}

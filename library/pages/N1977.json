@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1977",
+  "enName": "Macro Statistical Chronicle",
+  "definition": "以宏大城市肌理立题，再借克制几何材质与平滑演进曲线呈现跨年代宏观结构变化。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "清晨都会天际线俯瞰切半透明玻璃黄铜几何柱阵象征宏观趋势",
+  "howToMake": [
+    "统一坐标系基线确保跨年代数据对比诚实可信。",
+    "在历史拐点处放缓节奏留足观众消化时间。",
+    "收束时并置起点与终局形成完整结构对照。"
+  ],
+  "commonPitfalls": [
+    "随意截断纵坐标起点夸张波动误导判断。",
+    "一次性堆满十条曲线令人无从抓重点。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "城市建立 → 尺度展开 → 拐点对照 → 结构定格"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「宏观统计趋势年鉴片」整片风格：围绕四幕节奏（城市建立 → 尺度展开 → 拐点对照 → 结构定格）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Macro Statistical Chronicle visual structure: 4-act pacing (城市建立, 尺度展开, 拐点对照, 结构定格), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1977/video-4ba5257a.mp4",
+      "title": "宏观统计趋势年鉴片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "财经媒体",
+      "storyNote": "清晨都会天际线俯瞰切半透明玻璃黄铜几何柱阵象征宏观趋势",
+      "highlights": "城市建立 → 尺度展开 → 拐点对照 → 结构定格",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "城市建立"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "尺度展开"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "拐点对照"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "结构定格"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "N1975",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T17:12:44",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F14-P1 视频包装动态样片入库（W2057 合规免责与风险提示条）",
+  "patch": {
+    "name": "合规免责与风险提示条",
+    "summary": "在专业知识与数据类节目底边以清晰双层间距并存主字幕与免责细条，兼顾可读性与合规严谨。",
+    "lib": "D04",
+    "sub": "字幕",
+    "also": [],
+    "origin": "本机 Gemini App 编写零外链 HTML + export_html_video 导出",
+    "sourceKey": "GEMINI-F14-P1/W2057/N1975",
+    "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Compliance Disclaimer Strip (合规免责与风险提示条) with deterministic window.seekTo(sec).",
+    "spec": {
+      "oneLine": "在专业知识与数据类节目底边以清晰双层间距并存主字幕与免责细条，兼顾可读性与合规严谨。",
+      "plain": "在专业知识与数据类节目底边以清晰双层间距并存主字幕与免责细条，兼顾可读性与合规严谨。 底边低扰免责细条与上方主字幕分层清晰并存全程稳定可读",
+      "core": [
+        "主字幕与底边免责细条间留足至少 10–14px 呼吸间距。",
+        "免责文字适当降小字号并保持稳健灰度对比度。",
+        "整段关键陈述区间稳定停留避免频繁闪烁抢戏。"
+      ],
+      "mistakes": [
+        "免责条紧贴主字幕几乎叠字无法正常阅读。",
+        "把免责提示拉高占满三行挤占画面主角下巴。"
+      ],
+      "aliases": [
+        "Compliance Disclaimer Strip"
+      ],
+      "fit": {
+        "types": "栏目总包设计、信息流安全区适配、科普数据可视化与直播包装"
+      },
+      "unfit": [
+        "不适合纯静态摄影画册或无信息叠加的自然空镜。"
+      ],
+      "detail": {
+        "position": "遵循 16:9 10% 标题安全区或平台交互避让带，不遮挡核心主体。",
+        "fields": "上方主字幕 / 底边免责条",
+        "inout": "主字幕与底边免责细条间留足至少 10–14px 呼吸间距。",
+        "avoid": "免责条紧贴主字幕几乎叠字无法正常阅读。"
+      },
+      "dims": {
+        "layout": "合规免责与风险提示条 · 主字幕与底边免责细条间留足至少 10–14px 呼吸间距。",
+        "type": "合规免责与风险提示条 · 免责文字适当降小字号并保持稳健灰度对比度。",
+        "motion": "合规免责与风险提示条 · 整段关键陈述区间稳定停留避免频繁闪烁抢戏。"
+      },
+      "cases": [
+        {
+          "title": "合规免责与风险提示条包装模板",
+          "scene": "底边低扰免责细条与上方主字幕分层清晰并存全程稳定可读",
+          "motion": "确定性 5.0s 循环，暴露 window.seekTo(sec) 离线逐帧导出。"
+        }
+      ],
+      "limits": [
+        "请勿突破平台安全区或混入真实第三方商标。",
+        "免责条紧贴主字幕几乎叠字无法正常阅读。"
+      ],
+      "en": {
+        "name": "Compliance Disclaimer Strip"
+      }
+    }
+  }
+}

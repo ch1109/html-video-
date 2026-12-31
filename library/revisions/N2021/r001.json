@@ -1,0 +1,68 @@
+{
+  "id": "N2021",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T18:02:47",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P1 创意编程动态样片与可复现配方入库（W2134 有序矩阵半调网点化）",
+  "patch": {
+    "name": "有序矩阵半调网点化",
+    "summary": "借助规则阈值矩阵或等距旋转圆点面积调制，仅凭单色油墨即可在视觉混合下逼真再现连续过渡的明暗立体阶调。",
+    "lib": "M01",
+    "sub": "图形",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P1/W2134/N2021",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for Ordered Dither & Halftone Grid (有序矩阵半调网点化), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "借助规则阈值矩阵或等距旋转圆点面积调制，仅凭单色油墨即可在视觉混合下逼真再现连续过渡的明暗立体阶调。",
+      "plain": "借助规则阈值矩阵或等距旋转圆点面积调制，仅凭单色油墨即可在视觉混合下逼真再现连续过渡的明暗立体阶调。 浅暖灰印刷台三分屏实时旋转球体：连续灰度 vs Bayer 8×8 网格 vs 45° 圆点半调网屏",
+      "core": [
+        "采用标准递归生成的 8×8 Bayer 阈值矩阵并归一化至 0..1 区间。",
+        "半调网屏刻意旋转 45° 降低人眼对横竖栅格的敏感摩尔纹。",
+        "在相同旋转光源球体下三屏同帧对比，阶调损失一目了然。"
+      ],
+      "mistakes": [
+        "忘记给半调网格做 45° 倾斜，竖条横线极其刺眼僵硬。",
+        "圆点半径缩放未做平方根面积校正，导致中间灰调明显发黑。"
+      ],
+      "aliases": [
+        "Ordered Dither & Halftone Grid"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "有序矩阵半调网点化",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "浅暖灰印刷台三分屏实时旋转球体：连续灰度 vs Bayer 8×8 网格 vs 45° 圆点半调网屏",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "有序矩阵半调网点化 · 采用标准递归生成的 8×8 Bayer 阈值矩阵并归一化至 0..1 区间。",
+        "rhythm": "有序矩阵半调网点化 · 半调网屏刻意旋转 45° 降低人眼对横竖栅格的敏感摩尔纹。"
+      },
+      "cases": [
+        {
+          "title": "有序矩阵半调网点化确定性演算",
+          "scene": "浅暖灰印刷台三分屏实时旋转球体：连续灰度 vs Bayer 8×8 网格 vs 45° 圆点半调网屏",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-2c7910fb.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "忘记给半调网格做 45° 倾斜，竖条横线极其刺眼僵硬。"
+      ],
+      "en": {
+        "name": "Ordered Dither & Halftone Grid"
+      }
+    }
+  }
+}

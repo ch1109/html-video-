@@ -1,0 +1,68 @@
+{
+  "id": "N2020",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T18:02:47",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P1 创意编程动态样片与可复现配方入库（W2130 焦散折射光斑投影场）",
+  "patch": {
+    "name": "焦散折射光斑投影场",
+    "summary": "水面起伏法线对平行光线进行凹凸汇聚，能量集中处交叉叠织出明亮摇曳的焦散亮网，叠加色散更添玻璃光学真实。",
+    "lib": "M01",
+    "sub": "图形",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P1/W2130/N2020",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for Refractive Caustics Pattern (焦散折射光斑投影场), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "水面起伏法线对平行光线进行凹凸汇聚，能量集中处交叉叠织出明亮摇曳的焦散亮网，叠加色散更添玻璃光学真实。",
+      "plain": "水面起伏法线对平行光线进行凹凸汇聚，能量集中处交叉叠织出明亮摇曳的焦散亮网，叠加色散更添玻璃光学真实。 深海冷青底分屏对比单波长纯白焦散光网与带 RGB 棱镜色散偏移的动态折射光斑",
+      "core": [
+        "使用双层反相滑移的 Voronoi 脊线函数生成无缝有机水波光网。",
+        "右屏对 R/G/B 三通道施加微小坐标偏移模拟真实棱镜色散。",
+        "严格压暗底水明度并控制高光柔和衰减避免过曝刺眼白斑。"
+      ],
+      "mistakes": [
+        "色散偏移量拉得太大像廉价 3D 故障红蓝重影而非自然折射。",
+        "波纹周期太短造成画面高频闪烁令人眩晕。"
+      ],
+      "aliases": [
+        "Refractive Caustics Pattern"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "焦散折射光斑投影场",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "深海冷青底分屏对比单波长纯白焦散光网与带 RGB 棱镜色散偏移的动态折射光斑",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "焦散折射光斑投影场 · 使用双层反相滑移的 Voronoi 脊线函数生成无缝有机水波光网。",
+        "rhythm": "焦散折射光斑投影场 · 右屏对 R/G/B 三通道施加微小坐标偏移模拟真实棱镜色散。"
+      },
+      "cases": [
+        {
+          "title": "焦散折射光斑投影场确定性演算",
+          "scene": "深海冷青底分屏对比单波长纯白焦散光网与带 RGB 棱镜色散偏移的动态折射光斑",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-6d6bbcb6.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "色散偏移量拉得太大像廉价 3D 故障红蓝重影而非自然折射。"
+      ],
+      "en": {
+        "name": "Refractive Caustics Pattern"
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "N2022",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T18:02:47",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F16-P1 创意编程动态样片与可复现配方入库（W2135 误差扩散抖动像素化）",
+  "patch": {
+    "name": "误差扩散抖动像素化",
+    "summary": "逐像素执行二值阈值量化时将舍入误差按特定权重向未处理邻域传播，以有限墨白两色锁住极其细腻的渐变与轮廓。",
+    "lib": "M01",
+    "sub": "图形",
+    "also": [],
+    "origin": "本机 Gemini App 零外链 HTML/Canvas 确定性代码 + MP4 导出",
+    "sourceKey": "GEMINI-F16-P1/W2135/N2022",
+    "prompt": "Deterministic zero-external-link HTML/Canvas 60fps demo for Error Diffusion Dithering (误差扩散抖动像素化), 1280x720 5.0s with window.seekTo(sec) and window.__ready=true.",
+    "spec": {
+      "oneLine": "逐像素执行二值阈值量化时将舍入误差按特定权重向未处理邻域传播，以有限墨白两色锁住极其细腻的渐变与轮廓。",
+      "plain": "逐像素执行二值阈值量化时将舍入误差按特定权重向未处理邻域传播，以有限墨白两色锁住极其细腻的渐变与轮廓。 深炭检视台三分屏对照连续原图、Floyd-Steinberg 误差扩散与 Atkinson 单色复古抖动",
+      "core": [
+        "严格按从左到右、从上到下扫描顺序传播量化误差防止条带。",
+        "Floyd-Steinberg（分母 16）保真灰阶，Atkinson（分母 8 仅传 6/8）高光更通透。",
+        "采用放大可见真实像素点的分辨率渲染，避免浏览器双线性模糊。"
+      ],
+      "mistakes": [
+        "将画布开启平滑缩放令锋利 1-bit 抖动点糊成一片脏灰。",
+        "把 Atkinson 错写成 100% 误差传播失去其经典明快留白气质。"
+      ],
+      "aliases": [
+        "Error Diffusion Dithering"
+      ],
+      "fit": {
+        "types": "程序化动态背景、数据可视化演绎、科学原理动画、片头生成图形"
+      },
+      "unfit": [
+        "不适合强写实摄影人像或纯手绘笔触题材。"
+      ],
+      "detail": {
+        "object": "误差扩散抖动像素化",
+        "trigger": "确定性时间函数 window.seekTo(sec) 逐帧驱动",
+        "path": "深炭检视台三分屏对照连续原图、Floyd-Steinberg 误差扩散与 Atkinson 单色复古抖动",
+        "ease": "连续平滑数学插值与阻尼演进",
+        "hold": "终帧 4.0–5.0s 保持高可读稳态形态供检查",
+        "reset": "传入 seekTo(0) 即精确复位初始种子状态"
+      },
+      "dims": {
+        "motion": "误差扩散抖动像素化 · 严格按从左到右、从上到下扫描顺序传播量化误差防止条带。",
+        "rhythm": "误差扩散抖动像素化 · Floyd-Steinberg（分母 16）保真灰阶，Atkinson（分母 8 仅传 6/8）高光更通透。"
+      },
+      "cases": [
+        {
+          "title": "误差扩散抖动像素化确定性演算",
+          "scene": "深炭检视台三分屏对照连续原图、Floyd-Steinberg 误差扩散与 Atkinson 单色复古抖动",
+          "motion": "0–5.0s 可逐帧 seekTo 精确复现；源码随附 demo-941184d3.html.txt"
+        }
+      ],
+      "limits": [
+        "导出静态 MP4 固定种子；如需自定义参数请下载源码修改顶部配置常量。",
+        "将画布开启平滑缩放令锋利 1-bit 抖动点糊成一片脏灰。"
+      ],
+      "en": {
+        "name": "Error Diffusion Dithering"
+      }
+    }
+  }
+}

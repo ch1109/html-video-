@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N2002",
+  "enName": "Teardown & Engineering Review",
+  "definition": "采用洁净冷静的俯拍秩序与超高锐度微距镜头，层层剥开精密硬件内部工业设计与光学工艺。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "浅灰垫顶置俯拍打开复古相机黄铜机芯切镊子夹持光学棱镜",
+  "howToMake": [
+    "保持操作台极简灰白洁净避免杂物分散金属构件焦点。",
+    "大俯拍交代总体布局后立即切入微距展示齿轮棱镜细节。",
+    "统一中性色温准确还原黄铜与不锈钢真实材质色泽。"
+  ],
+  "commonPitfalls": [
+    "桌面堆满杂乱线材与反光指印显廉价粗糙。",
+    "过度夸张暗黑青橙光打得看不清真实结构。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "顶置开盖 → 布局总览 → 棱镜微距 → 精密收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「硬件拆机与结构评测片」整片风格：围绕四幕节奏（顶置开盖 → 布局总览 → 棱镜微距 → 精密收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Teardown & Engineering Review visual structure: 4-act pacing (顶置开盖, 布局总览, 棱镜微距, 精密收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N2002/video-b8b23ce9.mp4",
+      "title": "硬件拆机与结构评测片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "产品演示",
+      "storyNote": "浅灰垫顶置俯拍打开复古相机黄铜机芯切镊子夹持光学棱镜",
+      "highlights": "顶置开盖 → 布局总览 → 棱镜微距 → 精密收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "顶置开盖"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "布局总览"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "棱镜微距"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "精密收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

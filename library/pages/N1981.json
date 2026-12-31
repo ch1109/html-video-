@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1981",
+  "enName": "Reenactment Investigative Doc",
+  "definition": "将真实当事人冷静访谈与低饱和风格化局部情景重演交织剪辑，既还原临场感又守住事实边界。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "冷白百叶窗斜影证人侧坐切雨夜钨丝灯走廊风衣背影推门",
+  "howToMake": [
+    "重演镜头刻意保持局部逆光剪影与虚焦避免冒充真实录像。",
+    "严格保留不同证词的交叉剪辑形成悬念张力。",
+    "结尾回落安静访谈留出思考余波。"
+  ],
+  "commonPitfalls": [
+    "把重演拍得过度夸张戏剧化失掉纪实克制。",
+    "未区分实拍档案与风格化重演误导观众。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "证人访谈 → 暗廊重演 → 口供对照 → 留白收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「情景重演调查纪录片」整片风格：围绕四幕节奏（证人访谈 → 暗廊重演 → 口供对照 → 留白收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Reenactment Investigative Doc visual structure: 4-act pacing (证人访谈, 暗廊重演, 口供对照, 留白收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1981/video-f268296a.mp4",
+      "title": "情景重演调查纪录片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "调查纪录",
+      "storyNote": "冷白百叶窗斜影证人侧坐切雨夜钨丝灯走廊风衣背影推门",
+      "highlights": "证人访谈 → 暗廊重演 → 口供对照 → 留白收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "证人访谈"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "暗廊重演"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "口供对照"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "留白收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

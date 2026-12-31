@@ -1,0 +1,68 @@
+{
+  "id": "N1780",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-31T10:53:58",
+  "by": "agent",
+  "basis": "ai",
+  "note": "F07-P1 管线 4 60fps HTML 动效样片入库（W1741 体积守恒动态微幅呼吸）",
+  "patch": {
+    "name": "体积守恒动态微幅呼吸",
+    "summary": "当物体做拉伸或呼吸缩放时严守 scaleX·scaleY=1 面积守恒，既呈现柔软弹性生命感又避免物体凭空变胖或缩水。",
+    "lib": "M01",
+    "sub": "物理",
+    "also": [],
+    "origin": "本机 Gemini App 原创零外链 HTML 动效样片",
+    "sourceKey": "GEMINI-F07-P1/W1741/N1780",
+    "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Volume-Preserving Breathing (体积守恒动态微幅呼吸) with window.seekTo(sec).",
+    "spec": {
+      "oneLine": "当物体做拉伸或呼吸缩放时严守 scaleX·scaleY=1 面积守恒，既呈现柔软弹性生命感又避免物体凭空变胖或缩水。",
+      "plain": "当物体做拉伸或呼吸缩放时严守 scaleX·scaleY=1 面积守恒，既呈现柔软弹性生命感又避免物体凭空变胖或缩水。 纯白画册底并置对照均匀缩放反例（面积忽大忽小）与体积守恒呼吸（scaleX=1/scaleY，面积恒定 1.000），附实时等宽面积读数。",
+      "core": [
+        "始终将横向缩放绑定为纵向缩放的倒数（1/(1+s)）。",
+        "微幅呼吸幅度克制在 ±6%–10% 以内避免发腻抖动。",
+        "利用等宽实时面积读数直观验证体积守恒。"
+      ],
+      "mistakes": [
+        "直接同比例放大缩小 scale：看着像充气气球失真膨胀。",
+        "呼吸频率过快（<1s 周期）：让人产生焦虑窒息感。"
+      ],
+      "aliases": [
+        "Volume-Preserving Breathing"
+      ],
+      "fit": {
+        "types": "产品动效规范、动态图形样片、交互状态示范、设计评审参考"
+      },
+      "unfit": [
+        "不适合需要重度写实光影粒子实拍的镜头。"
+      ],
+      "detail": {
+        "object": "始终将横向缩放绑定为纵向缩放的倒数（1/(1+s)）。",
+        "trigger": "微幅呼吸幅度克制在 ±6%–10% 以内避免发腻抖动。",
+        "path": "利用等宽实时面积读数直观验证体积守恒。",
+        "ease": "当物体做拉伸或呼吸缩放时严守 scaleX·scaleY=1 面积守恒，既呈现柔软弹性生命感又避免物体凭空变胖或缩水。",
+        "hold": "当物体做拉伸或呼吸缩放时严守 scaleX·scaleY=1 面积守恒，既呈现柔软弹性生命感又避免物体凭空变胖或缩水。",
+        "reset": "当物体做拉伸或呼吸缩放时严守 scaleX·scaleY=1 面积守恒，既呈现柔软弹性生命感又避免物体凭空变胖或缩水。"
+      },
+      "dims": {
+        "motion": "体积守恒动态微幅呼吸 · 始终将横向缩放绑定为纵向缩放的倒数（1/(1+s)）。",
+        "rhythm": "体积守恒动态微幅呼吸 · 微幅呼吸幅度克制在 ±6%–10% 以内避免发腻抖动。"
+      },
+      "cases": [
+        {
+          "title": "体积守恒动态微幅呼吸 4s 动态样片",
+          "scene": "纯白画册底并置对照均匀缩放反例（面积忽大忽小）与体积守恒呼吸（scaleX=1/scaleY，面积恒定 1.000），附实时等宽面积读数。",
+          "motion": "基于确定性 window.seekTo(sec) 0–4.0s 无缝循环演示。"
+        }
+      ],
+      "limits": [
+        "请勿在未留静止阅读窗的文本场景中高速循环闪动。",
+        "直接同比例放大缩小 scale：看着像充气气球失真膨胀。"
+      ],
+      "en": {
+        "name": "Volume-Preserving Breathing"
+      }
+    }
+  }
+}

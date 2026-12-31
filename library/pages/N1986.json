@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1986",
+  "enName": "Supercut Motif Montage",
+  "definition": "萃取同一经典动作或构图母题，以严密同向动势高频串切并逐层提速，凝练鲜明视觉节奏。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "暖金清晨推开木框玻璃门切现代美术馆红大衣推开旋转门",
+  "howToMake": [
+    "死守每一镜核心动作方向与画面屏幕落点一致。",
+    "中后段渐进缩短镜长制造累积愉悦脉冲。",
+    "末尾留一记沉稳定格或重鼓利落刹停。"
+  ],
+  "commonPitfalls": [
+    "方向乱跳一会左推一会右拉让人眼花缭乱。",
+    "拼凑毫无共同规律的杂乱镜头丧失母题感。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "母题立点 → 同向串切 → 密度跃升 → 重拍收束"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「超级剪辑母题汇编片」整片风格：围绕四幕节奏（母题立点 → 同向串切 → 密度跃升 → 重拍收束）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Supercut Motif Montage visual structure: 4-act pacing (母题立点, 同向串切, 密度跃升, 重拍收束), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1986/video-0b7eae2d.mp4",
+      "title": "超级剪辑母题汇编片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "动态杂志",
+      "storyNote": "暖金清晨推开木框玻璃门切现代美术馆红大衣推开旋转门",
+      "highlights": "母题立点 → 同向串切 → 密度跃升 → 重拍收束",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "母题立点"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "同向串切"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "密度跃升"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "重拍收束"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

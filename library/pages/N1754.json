@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "id": "N1754",
+  "enName": "Multi-Pass AOV Render Channels",
+  "definition": "在单次渲染中同步分离输出成图、灰阶深度图、RGB 法线方向图与纯色材质 ID 遮罩，支撑后期调色、景深与精准抠像。",
+  "fitTasks": [
+    "三维造型与布线校验",
+    "空间尺度与光影设计",
+    "材质工艺与多通道合成",
+    "建筑与展陈可视化汇报"
+  ],
+  "fitLimit": "不适合忽略空间尺度、光线物理逻辑与前后留白关系的盲目堆叠。",
+  "whyItWorks": "同一建筑静物三维成图对照：单一 Beauty 彩色成品 → 2×2 四宫格 Beauty/Z-Depth/Normal/Cryptomatte",
+  "howToMake": [
+    "保持四宫格严格等比例对齐同一个机位视锥。",
+    "Z-Depth 采用近亮远暗线性灰阶精准表达空间距离。",
+    "Normal 与 Cryptomatte 各自提供准确曲面朝向与零锯齿选区。"
+  ],
+  "commonPitfalls": [
+    "后期只在单一成图上硬抠边缘：毛边穿帮耗时极高。",
+    "Z-Depth 范围截断死白死黑，无法驱动平滑景深虚化。"
+  ],
+  "camera": {
+    "kind": "static",
+    "note": "固定 static 视角锁死主体轮廓，精准比对基准态与终渲态差异。"
+  },
+  "gradeNotes": {
+    "summary": "同一建筑静物三维成图对照：单一 Beauty 彩色成品 → 2×2 四宫格 Beauty/Z-Depth/Normal/Cryptomatte",
+    "checks": [
+      {
+        "zone": "highlight",
+        "label": "Z-Depth 深度通道",
+        "before": "单张成品图无显式距离数据。",
+        "after": "右上输出近亮远暗灰阶梯度，精确编码前后距。"
+      },
+      {
+        "zone": "shadow",
+        "label": "Normal 法线通道",
+        "before": "仅有光影渲染无曲面朝向分离。",
+        "after": "左下以 RGB 色彩精确记录拱门/球体法线方向。"
+      },
+      {
+        "zone": "accent",
+        "label": "Cryptomatte ID 遮罩",
+        "before": "无独立对象选区边界。",
+        "after": "右下纯色块一键分离石膏、黄铜与玻璃材质。"
+      }
+    ]
+  },
+  "views": {
+    "T05": {}
+  },
+  "by": "agent",
+  "at": "2026-12-31T09:54:12"
+}

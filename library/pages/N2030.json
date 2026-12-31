@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "id": "N2030",
+  "enName": "Force-Directed Graph Network",
+  "definition": "模拟节点间库仑电荷排斥与连边胡克弹簧拉力，迭代趋近能量极小态，自动将复杂关系网整理为清晰可读的社群星图。",
+  "fitTasks": [
+    "程序化动态视觉生成",
+    "片头与转场算法纹理",
+    "原理科普可视化演示",
+    "参数化可复现源码模板"
+  ],
+  "fitLimit": "不适合替代真实实拍人像摄影或强手工笔墨纹理。",
+  "whyItWorks": "42 节点三大社群由杂乱堆叠自动舒展为星团，随后模拟拖拽枢纽并高亮两跳关联子网",
+  "howToMake": [
+    "加入轻微向心弱引力防止孤立小节点被斥力无限推飞出视口。",
+    "预先跑稳固定步数并支持从堆叠初态平滑展开，过程一目了然。",
+    "交互高亮阶段将非两跳节点压低透明度，聚焦关键传导路径。"
+  ],
+  "commonPitfalls": [
+    "缺少阻尼系数与最大位移钳制，节点永无止境剧烈抖动打架。",
+    "连线过粗不透明叠成乱毛线团，完全遮挡社群节点色阶。"
+  ],
+  "coreTraits": [
+    {
+      "label": "确定性演进",
+      "text": "支持 window.seekTo(sec) 逐帧精确重现任意时刻画面。"
+    },
+    {
+      "label": "零外链自包含",
+      "text": "单一 HTML/Canvas 文件无第三方脚本依赖，离线即可运行导出。"
+    },
+    {
+      "label": "双态对比",
+      "text": "同种子提供 1.2s 演进态与 4.1s 稳态对照验证算法收敛规律。"
+    }
+  ],
+  "generalPromptZh": "用零外链单文件 HTML/Canvas 2D 实现「力导向关系拓扑网络」：画幅 1280×720，暴露确定性 window.seekTo(sec) 与 window.__ready=true，?export=1 时关闭自动 rAF，克制纸本/暗岩板工业美学，严禁廉价粗框卡片。",
+  "generalPromptEn": "Build a zero-external-link single-file HTML/Canvas 2D demo for Force-Directed Graph Network (力导向关系拓扑网络): 1280x720, deterministic window.seekTo(sec), window.__ready=true, stop rAF on ?export=1, refined editorial palette.",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N2030/video-3af1c1ae.mp4",
+      "title": "力导向关系拓扑网络 · 确定性演算样片",
+      "shortTitle": "演算样片",
+      "topicTag": "布局",
+      "storyNote": "42 节点三大社群由杂乱堆叠自动舒展为星团，随后模拟拖拽枢纽并高亮两跳关联子网",
+      "highlights": "0–5.0s 零外链确定性演进，附 1.2s 与 4.1s 序列帧核验",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "label": "初始种子与启动"
+        },
+        {
+          "start": 1.6,
+          "end": 3.4,
+          "label": "规律涌现与演化"
+        },
+        {
+          "start": 3.4,
+          "end": 5.0,
+          "label": "稳态成形与读数"
+        }
+      ]
+    }
+  ],
+  "templateMeta": {
+    "slots": [
+      {
+        "key": "repulsion",
+        "label": "电荷斥力",
+        "effect": "调节节点间相互推开疏密程度",
+        "example": "4200"
+      },
+      {
+        "key": "highlightHop",
+        "label": "高亮跳数",
+        "effect": "设定枢纽关联扩散范围",
+        "example": "2 hops"
+      }
+    ],
+    "locked": [
+      "1280×720 画幅与 30fps 确定性时间轴",
+      "window.seekTo(sec) 与 ?export=1 导出守卫",
+      "零外链单文件安全运行边界"
+    ],
+    "deps": [
+      "现代桌面浏览器 Canvas 2D / WebGL",
+      "tools/export_html_video.mjs 离线导出"
+    ],
+    "outputNote": "随附 MP4 与可修改源码（.html.txt）；改参数后重新导出即可批量生成变体。"
+  },
+  "recipeProof": {
+    "mode": "sequence",
+    "tool": "本机 Gemini App 零外链 HTML/Canvas + export_html_video.mjs",
+    "modelNote": "固定伪随机种子，消除 Math.random 与 Date.now，保证跨机导出像素一致。",
+    "outputNote": "提供 1.2s 演进态与 4.1s 收敛态两帧实拍截图核验算法生长逻辑。",
+    "inputs": [
+      {
+        "role": "prompt",
+        "label": "算法规范",
+        "text": "零外链 1280×720 确定性演示「力导向关系拓扑网络」，固定参数槽位：repulsion, highlightHop。"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "演进中帧 (1.2s)",
+        "media": "file:N2030/example-896cc13a.webp",
+        "check": "确认初始规律正常展开，无空白死锁或截断穿插"
+      },
+      {
+        "label": "收敛终帧 (4.1s)",
+        "media": "file:N2030/variant-871ddbdb.webp",
+        "check": "确认形态密度充分、读数清楚且无多余噪点"
+      }
+    ],
+    "locks": [
+      "固定伪随机种子与确定性帧时钟",
+      "克制工业画册色阶与清晰边缘对比度"
+    ],
+    "freeVars": [
+      "电荷斥力（4200）",
+      "高亮跳数（2 hops）"
+    ]
+  },
+  "views": {
+    "T12": {
+      "case": "demo",
+      "line": "核对可替换参数槽位与双时刻确定性演进结果"
+    }
+  },
+  "by": "agent",
+  "at": "2026-12-31T18:02:47"
+}

@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N1997",
+  "enName": "Shadow Puppet Fable",
+  "definition": "以温润烛光背透宣纸幕布呈现精致镂空剪影，用典雅舒缓的层叠景深演绎东方寓言韵味。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "暖黄宣纸透光皮影镂空飞鸟山峦切孤舟老翁划过青灰远山圆月",
+  "howToMake": [
+    "真实还原宣纸纤维颗粒与暖黄背光柔和边缘晕染。",
+    "保持前中后多层剪影明暗虚实层级拉出纵深。",
+    "配合古朴简短停顿赋予画面书卷呼吸感。"
+  ],
+  "commonPitfalls": [
+    "做成死板纯黑矢量剪影贴白底毫无温度。",
+    "人物动作速度飞快急促违背古典寓言气质。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "暖幕初亮 → 飞鸟展翅 → 孤舟渡影 → 明月归静"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「剪影皮影寓言短片」整片风格：围绕四幕节奏（暖幕初亮 → 飞鸟展翅 → 孤舟渡影 → 明月归静）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Shadow Puppet Fable visual structure: 4-act pacing (暖幕初亮, 飞鸟展翅, 孤舟渡影, 明月归静), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N1997/video-ad339bb3.mp4",
+      "title": "剪影皮影寓言短片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "绘本",
+      "storyNote": "暖黄宣纸透光皮影镂空飞鸟山峦切孤舟老翁划过青灰远山圆月",
+      "highlights": "暖幕初亮 → 飞鸟展翅 → 孤舟渡影 → 明月归静",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "暖幕初亮"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "飞鸟展翅"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "孤舟渡影"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "明月归静"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}

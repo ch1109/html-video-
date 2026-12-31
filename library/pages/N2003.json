@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "id": "N2003",
+  "enName": "Blind Test Challenge Format",
+  "definition": "将所有对比物严格去标并置于公平一致测试环境中，靠受试者真实微表情反应拉满揭晓悬念。",
+  "fitTasks": [
+    "整片风格与节奏定位",
+    "分幕叙事骨架拉片",
+    "样片情绪与光比基准",
+    "团队沟通风格对齐"
+  ],
+  "fitLimit": "不适合脱离时间轴结构的纯静态孤立海报。",
+  "whyItWorks": "明亮测试台三只无标素白茶杯并排切年轻人闭眼端杯专注细品",
+  "howToMake": [
+    "严守三只样品外观完全一致，公平公正才有说服力。",
+    "精准捕捉闭眼轻嗅、皱眉思索的真实细微表情。",
+    "在揭晓前保持克制留白延长观众共同猜题乐趣。"
+  ],
+  "commonPitfalls": [
+    "提前露出包装细节或暗示颜色导致盲测穿帮。",
+    "过度夸张表演大惊小怪损毁真实可信度。"
+  ],
+  "coreTraits": [
+    {
+      "label": "分幕结构",
+      "text": "规则隐标 → 样品并排 → 闭眼细品 → 悬念揭晓"
+    },
+    {
+      "label": "并置对照",
+      "text": "第 III 幕左右并置 A/B 主幕帧直观校验全片统一度。"
+    },
+    {
+      "label": "声画基准",
+      "text": "内嵌 48kHz 氛围与脉冲音轨预留中频解说通道。"
+    }
+  ],
+  "generalPromptZh": "采用「盲测对照挑战实验片」整片风格：围绕四幕节奏（规则隐标 → 样品并排 → 闭眼细品 → 悬念揭晓）组织真实物理光影与克制时间轴秩序，严禁空泛装饰堆砌。",
+  "generalPromptEn": "Blind Test Challenge Format visual structure: 4-act pacing (规则隐标, 样品并排, 闭眼细品, 悬念揭晓), authentic physical lighting, disciplined editorial composition, zero synthetic gloss.",
+  "cases": [
+    {
+      "id": "acts",
+      "media": "file:N2003/video-d04ff364.mp4",
+      "title": "盲测对照挑战实验片 · 四幕拉片演示",
+      "shortTitle": "四幕拉片",
+      "topicTag": "游戏化Vlog",
+      "storyNote": "明亮测试台三只无标素白茶杯并排切年轻人闭眼端杯专注细品",
+      "highlights": "规则隐标 → 样品并排 → 闭眼细品 → 悬念揭晓",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "label": "规则隐标"
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "label": "样品并排"
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "label": "闭眼细品"
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "label": "悬念揭晓"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "T01": {
+      "case": "acts",
+      "line": "从单帧光影与构图核验整片视觉统一度"
+    },
+    "T03": {
+      "case": "acts",
+      "line": "沿底部四幕时间轴观察动态推进与转折"
+    }
+  },
+  "by": "f15-p1-curator",
+  "at": "2026-12-31T17:15:50"
+}
