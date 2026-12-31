@@ -1,0 +1,39 @@
+{
+  "id": "N2041",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "内心独白与主观混响剥离",
+      "alt": "12s 无缝转换：喧嚣城市风声与疏离远混响对白 → 平滑压暗环境与混响 → 贴耳干爽内心独白",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Internal Monologue Isolation (内心独白与主观混响剥离): 12s 无缝转换：喧嚣城市风声与疏离远混响对白 → 平滑压暗环境与混响 → 贴耳干爽内心独白 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2162/N2041/audio",
+      "file": "audio-73c6a6b3.wav",
+      "type": "audio",
+      "seconds": 12.0,
+      "lufs": -15.9,
+      "qualityScore": 96,
+      "sha": "73c6a6b3eafe54d255bea1369d1c5e20150a1e85a939b217f1c2c94cc49ac50d",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "内心独白与主观混响剥离 · 声学频谱波形图",
+      "alt": "12s 无缝转换：喧嚣城市风声与疏离远混响对白 → 平滑压暗环境与混响 → 贴耳干爽内心独白（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Internal Monologue Isolation (内心独白与主观混响剥离): 12s 无缝转换：喧嚣城市风声与疏离远混响对白 → 平滑压暗环境与混响 → 贴耳干爽内心独白 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2162/N2041/spectrogram",
+      "file": "example-596e0c91.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "596e0c912426cd9a4b1ad9283a8b87685fb567d75e8f686b97d815e102415ca8",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

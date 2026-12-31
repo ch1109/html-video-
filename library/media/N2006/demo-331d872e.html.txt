@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, height=720, initial-scale=1.0">
+<title>F16-P1-03 · Hilbert Space-Filling Curve</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #1A1B1F;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function easeInOutCubic(x) {
+    const c = clamp(x, 0, 1);
+    return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+  }
+
+  // Exact Hilbert d -> (x, y) mapping for grid size n = 2^order
+  function d2xy(n, d) {
+    let x = 0;
+    let y = 0;
+    let t = d;
+    for (let s = 1; s < n; s <<= 1) {
+      const rx = 1 & (t >> 1);
+      const ry = 1 & (t ^ rx);
+      if (ry === 0) {
+        if (rx === 1) {
+          x = s - 1 - x;
+          y = s - 1 - y;
+        }
+        const tmp = x;
+        x = y;
+        y = tmp;
+      }
+      x += s * rx;
+      y += s * ry;
+      t >>= 2;
+    }
+    return [x, y];
+  }
+
+  const BOX_SIZE = 544;
+  const BOX_X = 368;
+  const BOX_Y = 88;
+
+  function buildHilbertPts(order) {
+    const n = 1 << order;
+    const total = n * n;
+    const cell = BOX_SIZE / n;
+    const pts = new Array(total);
+    for (let d = 0; d < total; d++) {
+      const xy = d2xy(n, d);
+      pts[d] = [
+        BOX_X + (xy[0] + 0.5) * cell,
+        BOX_Y + (xy[1] + 0.5) * cell
+      ];
+    }
+    return pts;
+  }
+
+  // Precompute Orders 1..5
+  const orders = {};
+  for (let o = 1; o <= 5; o++) {
+    orders[o] = buildHilbertPts(o);
+  }
+
+  // Low-saturation museum mineral palette: indigo (#4E6794) -> moss green (#61876E) -> warm ochre (#C78E4E)
+  function localityColor(u, alpha) {
+    const c = clamp(u, 0, 1);
+    let r, g, b;
+    if (c < 0.5) {
+      const k = c * 2;
+      r = mix(78, 97, k);
+      g = mix(103, 135, k);
+      b = mix(148, 110, k);
+    } else {
+      const k = (c - 0.5) * 2;
+      r = mix(97, 199, k);
+      g = mix(135, 142, k);
+      b = mix(110, 78, k);
+    }
+    return 'rgba(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ',' + alpha + ')';
+  }
+
+  // Sample point along polyline at normalized parameter u in [0, 1]
+  function samplePoly(pts, u) {
+    const maxIdx = pts.length - 1;
+    const f = clamp(u, 0, 1) * maxIdx;
+    const i0 = Math.floor(f);
+    const i1 = Math.min(maxIdx, i0 + 1);
+    const frac = f - i0;
+    return [
+      pts[i0][0] + (pts[i1][0] - pts[i0][0]) * frac,
+      pts[i0][1] + (pts[i1][1] - pts[i0][1]) * frac
+    ];
+  }
+
+  function drawRulerFrame(gridDivs) {
+    // Background warm dark museum gray
+    ctx.fillStyle = '#1A1B1F';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle square specimen plate
+    ctx.fillStyle = '#1E2025';
+    ctx.fillRect(BOX_X, BOX_Y, BOX_SIZE, BOX_SIZE);
+
+    // Subtle grid lines matching current Hilbert order
+    ctx.strokeStyle = 'rgba(232,228,220,0.055)';
+    ctx.lineWidth = 1;
+    const step = BOX_SIZE / gridDivs;
+    for (let i = 1; i < gridDivs; i++) {
+      const x = Math.round(BOX_X + i * step) + 0.5;
+      const y = Math.round(BOX_Y + i * step) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x, BOX_Y);
+      ctx.lineTo(x, BOX_Y + BOX_SIZE);
+      ctx.moveTo(BOX_X, y);
+      ctx.lineTo(BOX_X + BOX_SIZE, y);
+      ctx.stroke();
+    }
+
+    // Precision outer frame + perimeter ruler ticks
+    ctx.strokeStyle = 'rgba(232,228,220,0.24)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(BOX_X + 0.5, BOX_Y + 0.5, BOX_SIZE - 1, BOX_SIZE - 1);
+
+    ctx.strokeStyle = 'rgba(232,228,220,0.18)';
+    for (let i = 0; i <= 16; i++) {
+      const p = BOX_X + (BOX_SIZE / 16) * i;
+      const len = (i % 4 === 0) ? 8 : 4;
+      ctx.beginPath();
+      ctx.moveTo(p + 0.5, BOX_Y);
+      ctx.lineTo(p + 0.5, BOX_Y - len);
+      ctx.moveTo(p + 0.5, BOX_Y + BOX_SIZE);
+      ctx.lineTo(p + 0.5, BOX_Y + BOX_SIZE + len);
+      ctx.stroke();
+
+      const py = BOX_Y + (BOX_SIZE / 16) * i;
+      ctx.beginPath();
+      ctx.moveTo(BOX_X, py + 0.5);
+      ctx.lineTo(BOX_X - len, py + 0.5);
+      ctx.moveTo(BOX_X + BOX_SIZE, py + 0.5);
+      ctx.lineTo(BOX_X + BOX_SIZE + len, py + 0.5);
+      ctx.stroke();
+    }
+  }
+
+  function renderFrame(rawSec) {
+    const t = clamp(Number(rawSec) || 0, 0, DURATION);
+
+    if (t < 2.8) {
+      // 0.0 -> 2.8s: Recursive topological interpolation Order 1 -> 2 -> 3 -> 4 -> 5
+      // Intervals: [0,0.65] 1->2, [0.65,1.35] 2->3, [1.35,2.05] 3->4, [2.05,2.80] 4->5
+      let fromO = 1, toO = 2, p = 0;
+      if (t < 0.65) {
+        fromO = 1; toO = 2; p = easeInOutCubic(t / 0.65);
+      } else if (t < 1.35) {
+        fromO = 2; toO = 3; p = easeInOutCubic((t - 0.65) / 0.70);
+      } else if (t < 2.05) {
+        fromO = 3; toO = 4; p = easeInOutCubic((t - 1.35) / 0.70);
+      } else {
+        fromO = 4; toO = 5; p = easeInOutCubic((t - 2.05) / 0.75);
+      }
+
+      const activeOrder = p > 0.5 ? toO : fromO;
+      drawRulerFrame(1 << activeOrder);
+
+      const ptsTo = orders[toO];
+      const ptsFrom = orders[fromO];
+      const N = ptsTo.length;
+
+      // Draw interpolated curve with subtle mineral color gradient along arc
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(1.8, 5.2 - (fromO + p) * 0.72);
+
+      // Draw in segments for smooth mineral gradient
+      const prevPt = [
+        mix(ptsFrom[0][0], ptsTo[0][0], p),
+        mix(ptsFrom[0][1], ptsTo[0][1], p)
+      ];
+      let lx = prevPt[0], ly = prevPt[1];
+
+      for (let i = 1; i < N; i++) {
+        // Each parent vertex in Order k maps to 4 child vertices in Order k+1
+        const parentIdx = i >> 2;
+        const fx = ptsFrom[parentIdx][0];
+        const fy = ptsFrom[parentIdx][1];
+        const tx = ptsTo[i][0];
+        const ty = ptsTo[i][1];
+        const x = mix(fx, tx, p);
+        const y = mix(fy, ty, p);
+
+        ctx.strokeStyle = localityColor(i / (N - 1), 0.92);
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        lx = x;
+        ly = y;
+      }
+
+      // Highlight recursive control nodes for orders 1..3
+      if (toO <= 3) {
+        ctx.fillStyle = '#E8DFCF';
+        for (let i = 0; i < N; i++) {
+          const parentIdx = i >> 2;
+          const x = mix(ptsFrom[parentIdx][0], ptsTo[i][0], p);
+          const y = mix(ptsFrom[parentIdx][1], ptsTo[i][1], p);
+          ctx.beginPath();
+          ctx.arc(x, y, toO === 2 ? 3.2 : 2.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      drawTelemetry(t, 'RECURSIVE UNFOLD', 'ORDER ' + fromO + ' → ' + toO, N, null, null);
+    } else {
+      // 2.8 -> 5.0s: Full Order 5 curve + warm gold probe racing along path
+      const pts = orders[5];
+      const N = pts.length; // 1024
+      const probeP = easeInOutCubic((t - 2.8) / 2.2);
+      const maxSeg = probeP * (N - 1);
+      const fullSegs = Math.floor(maxSeg);
+
+      drawRulerFrame(32);
+
+      // 1. Untraversed ghost path (full Order 5 subtle graphite hairline)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(226,222,214,0.16)';
+      ctx.lineWidth = 1.4;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < N; i++) {
+        ctx.lineTo(pts[i][0], pts[i][1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Traversed locality-colored path
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.4;
+      for (let i = 1; i <= fullSegs; i++) {
+        ctx.strokeStyle = localityColor(i / (N - 1), 0.96);
+        ctx.beginPath();
+        ctx.moveTo(pts[i - 1][0], pts[i - 1][1]);
+        ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+      }
+
+      // Partial last segment up to exact probe position
+      const probePt = samplePoly(pts, probeP);
+      if (fullSegs < N - 1) {
+        ctx.strokeStyle = localityColor(probeP, 0.96);
+        ctx.beginPath();
+        ctx.moveTo(pts[fullSegs][0], pts[fullSegs][1]);
+        ctx.lineTo(probePt[0], probePt[1]);
+        ctx.stroke();
+      }
+
+      // Warm gold probe with restrained concentric reticle (no neon glow)
+      ctx.save();
+      const grad = ctx.createRadialGradient(probePt[0], probePt[1], 1, probePt[0], probePt[1], 22);
+      grad.addColorStop(0, 'rgba(235,192,104,0.65)');
+      grad.addColorStop(0.5, 'rgba(235,192,104,0.18)');
+      grad.addColorStop(1, 'rgba(235,192,104,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(probePt[0], probePt[1], 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(235,192,104,0.75)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(probePt[0], probePt[1], 10, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F2CA74';
+      ctx.beginPath();
+      ctx.arc(probePt[0], probePt[1], 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const dIdx = Math.round(probeP * (N - 1));
+      drawTelemetry(t, 'LOCALITY TRAVERSAL', 'ORDER 5 · 32×32', N, probeP, dIdx);
+    }
+
+    if (!IS_EXPORT) {
+      ctx.fillStyle = 'rgba(232,185,96,0.65)';
+      ctx.fillRect(BOX_X, H - 30, BOX_SIZE * (t / DURATION), 2);
+    }
+  }
+
+  function drawTelemetry(t, stage, orderText, verts, probeP, dIdx) {
+    // Left column specimen metadata
+    const lx = 48;
+    ctx.fillStyle = '#E6E1D8';
+    ctx.font = '600 13px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('F16-03 · HILBERT CURVE', lx, 108);
+
+    ctx.fillStyle = 'rgba(230,225,216,0.58)';
+    ctx.font = '400 11.5px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('空间填充希尔伯特曲线 · 拓扑保距', lx, 130);
+
+    ctx.strokeStyle = 'rgba(230,225,216,0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(lx, 148.5);
+    ctx.lineTo(lx + 250, 148.5);
+    ctx.stroke();
+
+    ctx.fillStyle = '#E8B960';
+    ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(stage, lx, 172);
+
+    ctx.fillStyle = '#D8D4CC';
+    ctx.font = '500 12px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(orderText, lx, 196);
+    ctx.fillText('NODES  ' + String(verts).padStart(4, '0'), lx, 218);
+    ctx.fillText('TIME   ' + t.toFixed(2) + 's', lx, 240);
+
+    // Right column 1D -> 2D locality spectrum bar
+    const rx = 972;
+    const ry = 108;
+    ctx.fillStyle = 'rgba(230,225,216,0.72)';
+    ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('1D ARC INDEX → 2D LOCALITY', rx, ry);
+
+    const barW = 240;
+    const barH = 10;
+    const g = ctx.createLinearGradient(rx, 0, rx + barW, 0);
+    g.addColorStop(0, '#4E6794');
+    g.addColorStop(0.5, '#61876E');
+    g.addColorStop(1, '#C78E4E');
+    ctx.fillStyle = g;
+    ctx.fillRect(rx, ry + 14, barW, barH);
+    ctx.strokeStyle = 'rgba(230,225,216,0.25)';
+    ctx.strokeRect(rx + 0.5, ry + 14.5, barW - 1, barH - 1);
+
+    if (probeP !== null) {
+      const px = rx + barW * probeP;
+      ctx.fillStyle = '#F2CA74';
+      ctx.fillRect(px - 1.5, ry + 10, 3, barH + 8);
+
+      ctx.fillStyle = '#E6E1D8';
+      ctx.font = '500 12px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText('d = ' + String(dIdx).padStart(4, '0') + ' / 1023', rx, ry + 48);
+      ctx.fillStyle = 'rgba(230,225,216,0.62)';
+      ctx.fillText('SCAN ' + (probeP * 100).toFixed(1) + '%', rx, ry + 68);
+    } else {
+      ctx.fillStyle = 'rgba(230,225,216,0.52)';
+      ctx.font = '500 11.5px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText('d ∈ [0, ' + (verts - 1) + ']', rx, ry + 48);
+    }
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

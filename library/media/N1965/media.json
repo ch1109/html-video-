@@ -1,0 +1,61 @@
+{
+  "id": "N1965",
+  "items": [
+    {
+      "role": "video",
+      "subject": "实时折线走势浮层",
+      "alt": "底边半透明实时折线随进程向右推进并高亮峰值等宽读数",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Line Chart Overlay (实时折线走势浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2044/N1965/video",
+      "file": "video-4066a98b.mp4",
+      "poster": "video-4066a98b.jpg",
+      "code": "video-4066a98b.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "4066a98b6a4e2b1ef4737ce2c030048c9d8bf26f3533ad4f8ef09dc5a5dc140a",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 实时折线走势浮层",
+      "alt": "底边半透明实时折线随进程向右推进并高亮峰值等宽读数",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Line Chart Overlay (实时折线走势浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2044/N1965/kf1",
+      "file": "kf1-4066a98b.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "08c452001d2c95fb8df3ba7533f19d8b238765d02f900d6ca71c88277b1cfbe4",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 实时折线走势浮层",
+      "alt": "底边半透明实时折线随进程向右推进并高亮峰值等宽读数",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Line Chart Overlay (实时折线走势浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2044/N1965/kf2",
+      "file": "kf2-4066a98b.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "8047b57912e8b28b97a709d0944e729053576702009069073eceda16eb1f17c0",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

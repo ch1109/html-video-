@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-12 · 章节书签与跳转提示签</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #141E26;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+  const isExport = new URLSearchParams(location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function norm(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+
+  function bezier(x, x1, y1, x2, y2) {
+    x = clamp(x, 0, 1);
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const u = 1 - t;
+      const bx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t;
+      const dbx = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dbx) < 1e-6) break;
+      t = clamp(t - (bx - x) / dbx, 0, 1);
+    }
+    const u = 1 - t;
+    return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+  }
+  const easeOut = x => bezier(x, 0.22, 1, 0.36, 1);
+  const easeIn = x => bezier(x, 0.64, 0, 0.78, 0);
+
+  function roundRectPath(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function drawScienceTransitionBackdrop(sec) {
+    // Deep slate-teal educational documentary transition background
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#131D25');
+    bg.addColorStop(0.55, '#1B2B37');
+    bg.addColorStop(1, '#121B22');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle geometric coordinate grid
+    ctx.strokeStyle = 'rgba(210, 228, 240, 0.055)';
+    ctx.lineWidth = 1;
+    for (let x = 128; x <= W - 128; x += 128) {
+      ctx.beginPath();
+      ctx.moveTo(x, 72);
+      ctx.lineTo(x, H - 72);
+      ctx.stroke();
+    }
+    for (let y = 72; y <= H - 72; y += 115) {
+      ctx.beginPath();
+      ctx.moveTo(128, y);
+      ctx.lineTo(W - 128, y);
+      ctx.stroke();
+    }
+
+    // Minimalist scientific wave / orbital preamble visualization in center
+    ctx.save();
+    const cx = 480, cy = 384;
+    // Concentric fine measurement circles
+    [90, 155, 220].forEach((r, idx) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(180, 212, 226, ${0.14 - idx * 0.035})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Slowly rotating vector radius & harmonic wave curve
+    const theta = -0.7 + sec * 0.38;
+    const px = cx + Math.cos(theta) * 155;
+    const py = cy + Math.sin(theta) * 155;
+
+    ctx.strokeStyle = 'rgba(218, 170, 88, 0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(px, py);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(px, py, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#E0AC52';
+    ctx.fill();
+
+    // Harmonic sine curve trailing to the right
+    ctx.beginPath();
+    for (let dx = 0; dx <= 460; dx += 4) {
+      const wx = cx + 220 + dx;
+      const wy = cy + Math.sin(theta - dx * 0.024) * 92;
+      if (dx === 0) ctx.moveTo(wx, wy);
+      else ctx.lineTo(wx, wy);
+    }
+    ctx.strokeStyle = 'rgba(186, 218, 232, 0.34)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Subtle preamble section caption bottom-left
+    ctx.fillStyle = 'rgba(210, 228, 240, 0.44)';
+    ctx.font = `500 12px ${MONO}`;
+    ctx.fillText('SECTION 01 · BACKGROUND & INTUITION', 128, H - 108);
+
+    // Subtle documentary bottom progress rail showing current intro vs 03:24 chapter marker
+    const railX = 128, railY = H - 82, railW = W - 256;
+    ctx.fillStyle = 'rgba(210, 228, 240, 0.14)';
+    ctx.fillRect(railX, railY, railW, 2);
+    const curProg = lerp(0.14, 0.22, sec / DURATION);
+    ctx.fillStyle = 'rgba(224, 172, 82, 0.80)';
+    ctx.fillRect(railX, railY, railW * curProg, 2);
+    // Chapter bookmark tick at 03:24 (~46%)
+    const markX = railX + railW * 0.46;
+    ctx.fillStyle = '#F4F3EE';
+    ctx.fillRect(markX - 1, railY - 4, 2, 10);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    sec = clamp(sec, 0, DURATION);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawScienceTransitionBackdrop(sec);
+
+    // Upper-right safe area capsule bookmark jump tag
+    // 0.00 - 1.00s: Light agile pop/slide in from right
+    // 1.00 - 3.60s: Steady hold with subtle progress arc & forward arrow micro-motion
+    // 3.60 - 5.00s: Clean retraction sliding rightward & fading out
+    const enterT = easeOut(norm(sec, 0.08, 0.98));
+    const holdP = norm(sec, 1.00, 3.60);
+    const exitT = easeIn(norm(sec, 3.65, 4.88));
+
+    const vis = enterT * (1 - exitT);
+    if (vis > 0.003) {
+      const pillW = 356, pillH = 54;
+      const baseRight = W - 128; // 10% safe margin
+      const baseX = baseRight - pillW;
+      const baseY = 78;
+
+      const offsetX = lerp(52, 0, enterT) + lerp(0, 72, exitT);
+      const scale = lerp(0.95, 1.0, enterT) * lerp(1.0, 0.97, exitT);
+      const alpha = clamp(enterT * 1.15, 0, 1) * (1 - exitT);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(baseX + offsetX + pillW / 2, baseY + pillH / 2);
+      ctx.scale(scale, scale);
+      ctx.translate(-pillW / 2, -pillH / 2);
+
+      // Soft elevated shadow
+      ctx.shadowColor = 'rgba(6, 12, 18, 0.32)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      roundRectPath(ctx, 0, 0, pillW, pillH, pillH / 2);
+      ctx.fillStyle = '#F4F3EE';
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // Subtle hairline border
+      roundRectPath(ctx, 0, 0, pillW, pillH, pillH / 2);
+      ctx.strokeStyle = 'rgba(20, 30, 38, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Left miniature circular clock ring icon
+      const iconX = 29, iconY = pillH / 2, iconR = 12;
+
+      // Base ring track
+      ctx.beginPath();
+      ctx.arc(iconX, iconY, iconR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(26, 42, 54, 0.18)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Animated progress arc around clock ring
+      const ringSweep = enterT * Math.PI * 2 * lerp(0.28, 1.0, holdP);
+      ctx.beginPath();
+      ctx.arc(iconX, iconY, iconR, -Math.PI / 2, -Math.PI / 2 + ringSweep);
+      ctx.strokeStyle = '#2B6E7D';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Miniature clock hands
+      const handAngle = -Math.PI / 2 + holdP * Math.PI * 1.4;
+      ctx.strokeStyle = '#18242E';
+      ctx.lineWidth = 1.7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(iconX, iconY);
+      ctx.lineTo(iconX, iconY - 5.5);
+      ctx.moveTo(iconX, iconY);
+      ctx.lineTo(iconX + Math.cos(handAngle) * 6.5, iconY + Math.sin(handAngle) * 6.5);
+      ctx.stroke();
+
+      // Center text: "跳转至 03:24 · 核心推导"
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#536472';
+      ctx.font = `500 15px ${SANS}`;
+      ctx.fillText('跳转至', 54, iconY + 0.5);
+
+      ctx.fillStyle = '#2B6E7D';
+      ctx.font = `700 16px ${MONO}`;
+      ctx.fillText('03:24', 107, iconY + 0.5);
+
+      ctx.fillStyle = '#17232C';
+      ctx.font = `600 16px ${SANS}`;
+      ctx.fillText('· 核心推导', 166, iconY + 0.5);
+
+      // Right subtle forward arrow with gentle micro-nudge during hold
+      const arrowNudge = holdP > 0 && holdP < 1 ? Math.sin(holdP * Math.PI * 4) * 3.0 : 0;
+      const ax = pillW - 28 + arrowNudge;
+      const ay = iconY;
+
+      ctx.strokeStyle = '#2B6E7D';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(ax - 7, ay);
+      ctx.lineTo(ax + 4, ay);
+      ctx.moveTo(ax, ay - 4.5);
+      ctx.lineTo(ax + 4.5, ay);
+      ctx.lineTo(ax, ay + 4.5);
+      ctx.stroke();
+
+      // Delicate bottom inner progress indicator bar clipped to pill
+      ctx.save();
+      roundRectPath(ctx, 0, 0, pillW, pillH, pillH / 2);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(43, 110, 125, 0.14)';
+      ctx.fillRect(0, pillH - 3, pillW, 3);
+      ctx.fillStyle = '#2B6E7D';
+      ctx.fillRect(0, pillH - 3, pillW * holdP, 3);
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    if (!isExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(210, 228, 240, 0.12)';
+      ctx.lineWidth = 1;
+      const sx = 128, sy = 72, sw = W - 256, sh = H - 144, L = 12;
+      [[sx, sy, 1, 1], [sx + sw, sy, -1, 1], [sx, sy + sh, 1, -1], [sx + sw, sy + sh, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x + dx * L, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + dy * L);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const sec = ((now - start) / 1000) % DURATION;
+      render(sec);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

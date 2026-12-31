@@ -1,0 +1,39 @@
+{
+  "id": "N1723",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 天然亚麻与粗花呢肌理",
+      "alt": "处理前基准：褶皱平滑，纱线粗细隐约。 呈均质深棕混纺块面。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Slub Linen & Tweed Texture (天然亚麻与粗花呢肌理): 同一双面料样片褶皱锁死对照：柔光平顺外观 → 锐利斜侧微距光凸显亚麻竹节纱结与粗花呢杂色毛纱",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1655/N1723/before",
+      "file": "before-7c198b24.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "7c198b24d9f317087c5d05ff992a48ed0be0bc4b97524e9c582bfa926ada966e",
+      "at": "2026-12-31T09:16:49"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 天然亚麻与粗花呢肌理",
+      "alt": "处理后对照：不规则竹节纱结与透气方格织眼立体清晰。 燕麦/驼褐/深靛/赭红杂色毛纱与短绒清晰交错。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Slub Linen & Tweed Texture (天然亚麻与粗花呢肌理): 同一双面料样片褶皱锁死对照：柔光平顺外观 → 锐利斜侧微距光凸显亚麻竹节纱结与粗花呢杂色毛纱",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1655/N1723/after",
+      "file": "after-febe4364.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "febe436417122571534305e6caee818e6d2a352ec7bf32d13fd00c1e98a8c4c9",
+      "at": "2026-12-31T09:16:49"
+    }
+  ]
+}

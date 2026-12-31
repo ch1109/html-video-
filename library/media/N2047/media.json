@@ -1,0 +1,39 @@
+{
+  "id": "N2047",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "混响预延迟与清晰度分离",
+      "alt": "AB 对照：相同大厅混响下 0ms 预延迟浑浊靠后 vs 55ms 预延迟干声先跳出尾音后铺开",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Reverb Pre-Delay Clarity (混响预延迟与清晰度分离): AB 对照：相同大厅混响下 0ms 预延迟浑浊靠后 vs 55ms 预延迟干声先跳出尾音后铺开 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2175/N2047/audio",
+      "file": "audio-f0690bea.wav",
+      "type": "audio",
+      "seconds": 12.0,
+      "lufs": -12.1,
+      "qualityScore": 96,
+      "sha": "f0690beadc9452188fd54023842d1db766978edfefba84019c70e96f8568ff20",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "混响预延迟与清晰度分离 · 声学频谱波形图",
+      "alt": "AB 对照：相同大厅混响下 0ms 预延迟浑浊靠后 vs 55ms 预延迟干声先跳出尾音后铺开（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Reverb Pre-Delay Clarity (混响预延迟与清晰度分离): AB 对照：相同大厅混响下 0ms 预延迟浑浊靠后 vs 55ms 预延迟干声先跳出尾音后铺开 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2175/N2047/spectrogram",
+      "file": "example-2d9ce5d9.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "2d9ce5d92406f4d67371dd5c76eaa6cfbc97617596a8bb18d2551f1a735266cb",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

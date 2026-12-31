@@ -1,0 +1,39 @@
+{
+  "id": "N2054",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "对象式三维声场与顶置声道",
+      "alt": "沉浸空间轨迹预览：合成飞行器声效由左后低空 → 头顶 90° 掠过（顶置耳廓滤峰）→ 右前远方",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Object-Based Spatial Overhead (对象式三维声场与顶置声道): 沉浸空间轨迹预览：合成飞行器声效由左后低空 → 头顶 90° 掠过（顶置耳廓滤峰）→ 右前远方 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2184/N2054/audio",
+      "file": "audio-664b3d05.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -18.1,
+      "qualityScore": 96,
+      "sha": "664b3d05b0d361f7001d5f854cfa7330688dd817426322835023f2ec94d016fb",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "对象式三维声场与顶置声道 · 声学频谱波形图",
+      "alt": "沉浸空间轨迹预览：合成飞行器声效由左后低空 → 头顶 90° 掠过（顶置耳廓滤峰）→ 右前远方（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Object-Based Spatial Overhead (对象式三维声场与顶置声道): 沉浸空间轨迹预览：合成飞行器声效由左后低空 → 头顶 90° 掠过（顶置耳廓滤峰）→ 右前远方 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2184/N2054/spectrogram",
+      "file": "example-d4f19f56.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "d4f19f5606662c9c9f94c39dcbe59b779f2f4fc7ce3b0c879642cd450ec53b1f",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

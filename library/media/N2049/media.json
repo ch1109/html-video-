@@ -1,0 +1,39 @@
+{
+  "id": "N2049",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "节奏同步延迟与拍击回声",
+      "alt": "双技法演示：110ms 复古单次拍击短回声增厚 → 375ms 附点八分音符左右乒乓交替拉尾",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Tempo-Synced Delay & Slapback (节奏同步延迟与拍击回声): 双技法演示：110ms 复古单次拍击短回声增厚 → 375ms 附点八分音符左右乒乓交替拉尾 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2177/N2049/audio",
+      "file": "audio-14d8b217.wav",
+      "type": "audio",
+      "seconds": 12.0,
+      "lufs": -24.1,
+      "qualityScore": 96,
+      "sha": "14d8b2179d055eb71f7d5db19dddbf73230c248867f8d53f623e4bd4ec3d6252",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "节奏同步延迟与拍击回声 · 声学频谱波形图",
+      "alt": "双技法演示：110ms 复古单次拍击短回声增厚 → 375ms 附点八分音符左右乒乓交替拉尾（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Tempo-Synced Delay & Slapback (节奏同步延迟与拍击回声): 双技法演示：110ms 复古单次拍击短回声增厚 → 375ms 附点八分音符左右乒乓交替拉尾 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2177/N2049/spectrogram",
+      "file": "example-d75c5404.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "d75c5404d289851772d1a82d8ba351a7b3d3b3ad4561add0b779166d4cc81d2e",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

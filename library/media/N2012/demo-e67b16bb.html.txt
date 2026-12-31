@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>W2119 · 图像像素采样点云化</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #141518;
+    color: #EAE7DF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const COLS = 42;
+  const ROWS = 28;
+  const TOTAL = COLS * ROWS; // 1,176 points
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function smoothstep(e0, e1, x) {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  // Synthesize a high-recognition geometric alpine mountain range + sun disc relief
+  function sampleSourceScene(u, v) {
+    // u in [-1, 1] (left->right), v in [-1, 1] (top->bottom)
+    // Sky subtle gradient
+    let lum = 0.12 + 0.10 * (1.0 - (v + 1.0) * 0.5);
+    let r = 46, g = 58, b = 74;
+
+    // Warm sun disc in upper-right sky
+    const sunDx = (u - 0.42) * 1.45;
+    const sunDy = (v + 0.44);
+    const sunDist = Math.hypot(sunDx, sunDy);
+    if (sunDist < 0.25) {
+      const k = 1.0 - smoothstep(0.14, 0.25, sunDist);
+      lum = Math.max(lum, 0.94 * k + lum * (1 - k));
+      r = Math.round(r * (1 - k) + 232 * k);
+      g = Math.round(g * (1 - k) + 178 * k);
+      b = Math.round(b * (1 - k) + 118 * k);
+    } else if (sunDist < 0.55) {
+      const halo = (1.0 - (sunDist - 0.25) / 0.30);
+      const h2 = halo * halo * 0.22;
+      lum += h2;
+      r += Math.round(70 * h2);
+      g += Math.round(46 * h2);
+      b += Math.round(18 * h2);
+    }
+
+    // Back mountain range ridge line
+    const backRidge =
+      -0.08
+      - 0.36 * Math.exp(-Math.pow((u + 0.38) / 0.42, 2))
+      - 0.26 * Math.exp(-Math.pow((u - 0.22) / 0.38, 2))
+      - 0.14 * Math.exp(-Math.pow((u - 0.72) / 0.32, 2));
+
+    // Front main twin-peak ridge line
+    const peak1 = 0.54 * Math.exp(-Math.pow((u + 0.12) / 0.34, 2));
+    const peak2 = 0.40 * Math.exp(-Math.pow((u - 0.50) / 0.30, 2));
+    const peak3 = 0.32 * Math.exp(-Math.pow((u + 0.74) / 0.28, 2));
+    const frontRidge = 0.26 - peak1 - peak2 - peak3;
+
+    // Valley water/mist horizon
+    const waterLine = 0.56;
+
+    if (v > waterLine) {
+      // Dark calm reflection basin with gentle horizontal bands
+      const wave = 0.5 + 0.5 * Math.sin(v * 38.0 + u * 5.0);
+      const sunReflect = Math.exp(-Math.pow((u - 0.42) / 0.18, 2)) * (0.28 + 0.18 * wave);
+      lum = 0.16 + 0.08 * wave + sunReflect;
+      r = Math.round(52 + 150 * sunReflect);
+      g = Math.round(68 + 110 * sunReflect);
+      b = Math.round(86 + 52 * sunReflect);
+    } else if (v > frontRidge) {
+      // Sunlit right-facing vs shadowed left-facing faceted slope shading
+      const slope =
+        -0.54 * (-2 * (u + 0.12) / (0.34 * 0.34)) * Math.exp(-Math.pow((u + 0.12) / 0.34, 2))
+        - 0.40 * (-2 * (u - 0.50) / (0.30 * 0.30)) * Math.exp(-Math.pow((u - 0.50) / 0.30, 2))
+        - 0.32 * (-2 * (u + 0.74) / (0.28 * 0.28)) * Math.exp(-Math.pow((u + 0.74) / 0.28, 2));
+      const lit = clamp(0.55 + slope * 0.28, 0.15, 1.0);
+      const crest = Math.exp(-Math.pow((v - frontRidge) / 0.16, 2));
+      lum = clamp(0.32 + lit * 0.44 + crest * 0.24, 0.18, 0.98);
+      // Warm limestone & sunlit ivory crests vs cool slate shadow slopes
+      r = Math.round(58 + lum * 178);
+      g = Math.round(66 + lum * 158);
+      b = Math.round(78 + lum * 124);
+    } else if (v > backRidge) {
+      const crest = Math.exp(-Math.pow((v - backRidge) / 0.18, 2));
+      lum = clamp(0.28 + crest * 0.34 + (u > 0 ? 0.10 : 0.0), 0.22, 0.76);
+      r = Math.round(72 + lum * 116);
+      g = Math.round(84 + lum * 110);
+      b = Math.round(102 + lum * 96);
+    }
+
+    return {
+      lum: clamp(lum, 0, 1),
+      r: clamp(r, 24, 248),
+      g: clamp(g, 28, 244),
+      b: clamp(b, 34, 236)
+    };
+  }
+
+  // Precompute 42x28 = 1,176 points with deterministic radial scatter vectors
+  const rng = mulberry32(211909);
+  const points = [];
+  const WORLD_W = 738;
+  const WORLD_H = 492;
+
+  for (let row = 0; row < ROWS; row++) {
+    const v = (row / (ROWS - 1)) * 2.0 - 1.0;
+    for (let col = 0; col < COLS; col++) {
+      const u = (col / (COLS - 1)) * 2.0 - 1.0;
+      const sample = sampleSourceScene(u, v);
+      const x0 = u * (WORLD_W * 0.5);
+      const y0 = v * (WORLD_H * 0.5);
+      const z0 = (sample.lum - 0.26) * 195.0;
+
+      // Deterministic radial + gentle curl dispersion vector for 3.6-5.0s
+      const rad = Math.hypot(x0, y0) + 1e-4;
+      const rx = x0 / rad;
+      const ry = y0 / rad;
+      const jitterAng = (rng() - 0.5) * 0.75;
+      const cosJ = Math.cos(jitterAng);
+      const sinJ = Math.sin(jitterAng);
+      const dx = rx * cosJ - ry * sinJ;
+      const dy = rx * sinJ + ry * cosJ;
+      const amp = 45.0 + 135.0 * (0.35 + rng() * 0.65) * (0.45 + 0.55 * (rad / 420.0));
+      const dz = (rng() - 0.35) * 140.0;
+
+      points.push({
+        col,
+        row,
+        x0,
+        y0,
+        z0,
+        dx: dx * amp,
+        dy: dy * amp,
+        dz,
+        phase: rng() * Math.PI * 2,
+        lum: sample.lum,
+        r: sample.r,
+        g: sample.g,
+        b: sample.b
+      });
+    }
+  }
+
+  // Reusable projection buffer for z-sorting
+  const projected = new Array(TOTAL);
+  for (let i = 0; i < TOTAL; i++) {
+    projected[i] = { sx: 0, sy: 0, bx: 0, by: 0, depth: 0, scale: 1, p: points[i] };
+  }
+
+  const PAD_L = 44;
+  const PAD_R = 44;
+  const STAGE_X = PAD_L;
+  const STAGE_Y = 74;
+  const STAGE_W = W - PAD_L - PAD_R;
+  const STAGE_H = H - 74 - 52;
+  const CX = STAGE_X + STAGE_W * 0.5;
+  const CY = STAGE_Y + STAGE_H * 0.52;
+
+  function projectPoint(x, y, z, cosY, sinY, cosX, sinX, fov) {
+    // Rotate around Y (yaw)
+    const x1 = x * cosY + z * sinY;
+    const z1 = -x * sinY + z * cosY;
+    // Rotate around X (pitch)
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+
+    const camZ = 980.0;
+    const depth = camZ - z2;
+    const scale = fov / Math.max(120, depth);
+    return {
+      sx: CX + x1 * scale,
+      sy: CY + y2 * scale,
+      depth,
+      scale
+    };
+  }
+
+  function drawStageChrome(t, yawDeg, pitchDeg, extrudeAmt, scatterAmt) {
+    ctx.fillStyle = '#141518';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle radial ambient vignette
+    const grad = ctx.createRadialGradient(CX, CY, 30, CX, CY, 620);
+    grad.addColorStop(0, 'rgba(38, 43, 52, 0.36)');
+    grad.addColorStop(1, 'rgba(20, 21, 24, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(STAGE_X, STAGE_Y, STAGE_W, STAGE_H);
+
+    // Stage frame & fine corner ticks
+    ctx.strokeStyle = 'rgba(196, 202, 212, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(STAGE_X + 0.5, STAGE_Y + 0.5, STAGE_W, STAGE_H);
+
+    // Header
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 18px ${SANS}`;
+    ctx.fillStyle = '#ECE9E1';
+    ctx.fillText('图像像素采样点云化', PAD_L, 38);
+
+    ctx.font = `400 11px ${MONO}`;
+    ctx.fillStyle = 'rgba(192, 198, 208, 0.58)';
+    ctx.fillText(`W2119 · ${COLS}×${ROWS} = ${TOTAL.toLocaleString()} LUMINANCE-EXTRUDED 3D POINT CLOUD`, PAD_L, 57);
+
+    // Phase readout
+    let phaseText = '0.0–1.5s · 正面平面点阵图像';
+    let phaseColor = 'rgba(202, 210, 220, 0.78)';
+    if (t >= 1.5 && t < 3.6) {
+      phaseText = '1.5–3.6s · 45° 透视旋转揭示亮度浮雕';
+      phaseColor = '#E2BC84';
+    } else if (t >= 3.6) {
+      phaseText = '3.6–5.0s · 径向微力场轻散与弹性回聚';
+      phaseColor = '#9AC2D4';
+    }
+
+    ctx.textAlign = 'right';
+    ctx.font = `500 11.5px ${MONO}`;
+    ctx.fillStyle = '#DFDBD0';
+    ctx.fillText(`YAW ${yawDeg.toFixed(1)}°  ·  PITCH ${pitchDeg.toFixed(1)}°  ·  t = ${t.toFixed(2)}s`, W - PAD_R, 36);
+
+    ctx.font = `400 11.5px ${SANS}`;
+    ctx.fillStyle = phaseColor;
+    ctx.fillText(phaseText, W - PAD_R, 56);
+
+    // Bottom status bar
+    const by = H - 22;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `400 11px ${MONO}`;
+    ctx.fillStyle = 'rgba(192, 198, 208, 0.68)';
+    ctx.fillText(
+      `GRID ${COLS}×${ROWS}   ·   RELIEF DEPTH ${(extrudeAmt * 100).toFixed(0)}%   ·   RADIAL FIELD ${(scatterAmt * 100).toFixed(0)}%`,
+      PAD_L,
+      by
+    );
+
+    // Segmented timeline bar showing 1.5s and 3.6s phase marks
+    const barW = 240;
+    const barX = W - PAD_R - barW;
+    ctx.fillStyle = 'rgba(192, 198, 208, 0.16)';
+    ctx.fillRect(barX, by - 1, barW, 2);
+    ctx.fillStyle = '#E2BC84';
+    ctx.fillRect(barX, by - 1, barW * (t / DURATION), 2);
+
+    // Phase ticks at 1.5s & 3.6s
+    ctx.fillStyle = 'rgba(235, 232, 224, 0.55)';
+    ctx.fillRect(barX + barW * (1.5 / DURATION), by - 4, 1, 8);
+    ctx.fillRect(barX + barW * (3.6 / DURATION), by - 4, 1, 8);
+  }
+
+  function render(sec) {
+    const t = clamp(sec, 0, DURATION);
+
+    // Camera & force timeline
+    // 0.0 - 1.5s: Front-facing dot matrix (yaw 0, pitch 0, tiny depth breathe)
+    // 1.5 - 3.6s: Smooth rotation to 45 deg yaw, -18 deg pitch, full relief extrusion
+    // 3.6 - 5.0s: Radial micro-force scatter pulse + elastic snapback, yaw gently eases 45 -> 30 deg
+    const rotIn = smoothstep(1.5, 3.45, t);
+    const postEase = smoothstep(3.6, 5.0, t);
+    const yawDeg = rotIn * 45.0 - postEase * 14.0;
+    const pitchDeg = rotIn * -18.0 + postEase * 4.0;
+    const extrudeAmt = 0.04 + 0.96 * smoothstep(1.35, 3.15, t);
+
+    let scatterAmt = 0;
+    if (t > 3.6) {
+      const u = (t - 3.6) / 1.4; // 0..1
+      // Smooth pulse peaking near 4.20s and elastically returning to 0 at 5.0s
+      const env = Math.sin(u * Math.PI);
+      // Slight elastic undershoot-free smooth bell
+      scatterAmt = Math.pow(Math.max(0, env), 1.35);
+    }
+
+    drawStageChrome(t, yawDeg, pitchDeg, extrudeAmt, scatterAmt);
+
+    const yaw = (yawDeg * Math.PI) / 180;
+    const pitch = (pitchDeg * Math.PI) / 180;
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
+    const cosX = Math.cos(pitch);
+    const sinX = Math.sin(pitch);
+    const fov = 920.0;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(STAGE_X + 1, STAGE_Y + 1, STAGE_W - 2, STAGE_H - 2);
+    ctx.clip();
+
+    // Draw subtle 3D base plane reference frame when tilted
+    if (rotIn > 0.02) {
+      const hw = WORLD_W * 0.52;
+      const hh = WORLD_H * 0.52;
+      const corners = [
+        projectPoint(-hw, -hh, -45, cosY, sinY, cosX, sinX, fov),
+        projectPoint(hw, -hh, -45, cosY, sinY, cosX, sinX, fov),
+        projectPoint(hw, hh, -45, cosY, sinY, cosX, sinX, fov),
+        projectPoint(-hw, hh, -45, cosY, sinY, cosX, sinX, fov)
+      ];
+      ctx.strokeStyle = `rgba(182, 194, 210, ${(0.18 * rotIn).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(corners[0].sx, corners[0].sy);
+      ctx.lineTo(corners[1].sx, corners[1].sy);
+      ctx.lineTo(corners[2].sx, corners[2].sy);
+      ctx.lineTo(corners[3].sx, corners[3].sy);
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // Project all 1,176 points
+    for (let i = 0; i < TOTAL; i++) {
+      const p = points[i];
+      const wx = p.x0 + p.dx * scatterAmt;
+      const wy = p.y0 + p.dy * scatterAmt;
+      const wz = p.z0 * extrudeAmt + p.dz * scatterAmt;
+
+      const pr = projectPoint(wx, wy, wz, cosY, sinY, cosX, sinX, fov);
+      const basePr = projectPoint(p.x0, p.y0, -45, cosY, sinY, cosX, sinX, fov);
+
+      const item = projected[i];
+      item.sx = pr.sx;
+      item.sy = pr.sy;
+      item.bx = basePr.sx;
+      item.by = basePr.sy;
+      item.depth = pr.depth;
+      item.scale = pr.scale;
+      item.p = p;
+    }
+
+    // Painter's algorithm back-to-front sort
+    projected.sort(function (a, b) {
+      return b.depth - a.depth;
+    });
+
+    // Subtle elevation stalks on bright ridges during 3D tilt (adds crisp museum relief readability)
+    const stalkAlpha = rotIn * (1.0 - scatterAmt * 0.85) * 0.22;
+    if (stalkAlpha > 0.01) {
+      ctx.lineWidth = 0.75;
+      for (let i = 0; i < TOTAL; i++) {
+        const it = projected[i];
+        if (it.p.lum < 0.42) continue;
+        ctx.strokeStyle = `rgba(${it.p.r}, ${it.p.g}, ${it.p.b}, ${(stalkAlpha * it.p.lum).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(it.bx, it.by);
+        ctx.lineTo(it.sx, it.sy);
+        ctx.stroke();
+      }
+    }
+
+    // Render 3D point cloud spheres/discs with subtle scatter motion trail
+    for (let i = 0; i < TOTAL; i++) {
+      const it = projected[i];
+      const p = it.p;
+      const depthFade = clamp(1.38 - it.depth / 1280.0, 0.32, 1.0);
+      const baseRadius = (2.2 + p.lum * 3.1) * it.scale;
+
+      if (scatterAmt > 0.04) {
+        const tailX = it.sx - (it.sx - it.bx) * 0.14 * scatterAmt;
+        const tailY = it.sy - (it.sy - it.by) * 0.14 * scatterAmt;
+        ctx.strokeStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${(0.28 * scatterAmt * depthFade).toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.8, baseRadius * 0.45);
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(it.sx, it.sy);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${(0.95 * depthFade).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(it.sx, it.sy, Math.max(1.1, baseRadius), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!isExport) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

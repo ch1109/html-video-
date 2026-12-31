@@ -1,0 +1,56 @@
+{
+  "id": "N1878",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 杂乱全身景",
+      "alt": "胸像中近景（Before：书架走道杂物分散视觉焦点。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Medium Close-Up (MCU) (胸像中近景): 杂乱全身景 vs 胸像中近景. 85mm f/2.0，自肩胸至头顶精准收紧，背景书架柔化浅景深聚焦内心微表情。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1898/N1878/before",
+      "file": "before-75b7e561.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "7c4b33bfba3e54f98b69e5ceb4106c4871d7eb6094162a24bb6ccdcec488cd0c",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 胸像中近景",
+      "alt": "胸像中近景（After：浅景深柔化背景，注意力百分百回归主角。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Medium Close-Up (MCU) (胸像中近景): 杂乱全身景 vs 胸像中近景. 85mm f/2.0，自肩胸至头顶精准收紧，背景书架柔化浅景深聚焦内心微表情。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1898/N1878/after",
+      "file": "after-00d6115d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "aaa7542ac2703884c7b59487030eb7c572eee3e652cc77c0b2ef49d54fa98207",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 胸像中近景",
+      "alt": "胸像中近景（浅景深柔化背景，注意力百分百回归主角。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Medium Close-Up (MCU) (胸像中近景): 杂乱全身景 vs 胸像中近景. 85mm f/2.0，自肩胸至头顶精准收紧，背景书架柔化浅景深聚焦内心微表情。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1898/N1878/example",
+      "file": "after-00d6115d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "aaa7542ac2703884c7b59487030eb7c572eee3e652cc77c0b2ef49d54fa98207",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

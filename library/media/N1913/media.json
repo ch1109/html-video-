@@ -1,0 +1,39 @@
+{
+  "id": "N1913",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 灰平Log底片",
+      "alt": "色彩空间感知型曝光对比度重构（Before：灰平雾膜覆盖，黑不下白不出。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Perceptual Log-to-Filmic Contrast (色彩空间感知型曝光对比度重构): 灰平Log底片 vs 感知S曲线态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1958/N1913/before",
+      "file": "before-4941fb11.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "a43e878cef36ac9534c4a5531b0b9093e386aface502ce77f1a3b30405d5cae3",
+      "at": "2026-12-31T14:28:03"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 感知S曲线态",
+      "alt": "色彩空间感知型曝光对比度重构（After：黑点稳落白点通透，层次陡然立体。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Perceptual Log-to-Filmic Contrast (色彩空间感知型曝光对比度重构): 灰平Log底片 vs 感知S曲线态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1958/N1913/after",
+      "file": "after-b5fecf8d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "441cc21174938756b477477820c77d859531dca4b2ddb4ee2de6ffda4f7178f0",
+      "at": "2026-12-31T14:28:03"
+    }
+  ]
+}

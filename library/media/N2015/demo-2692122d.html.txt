@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-12 自主智能体避障寻路 / Autonomous Steering & Avoidance</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #ECECE8;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = window.location.search.indexOf("export=1") !== -1;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  // =========================================================================
+  // OBSTACLES (Moving Cylindrical Array) & TARGET ANCHOR
+  // =========================================================================
+  const TARGET = { x: 1138, y: 365 };
+
+  const obsDefs = [
+    { bx: 350, by: 230, r: 44, ax: 0,  ay: 58, freq: 1.15, phase: 0.2 },
+    { bx: 360, by: 490, r: 48, ax: 0,  ay: 54, freq: 1.05, phase: 2.6 },
+    { bx: 535, by: 360, r: 58, ax: 18, ay: 68, freq: 1.25, phase: 1.1 },
+    { bx: 540, by: 148, r: 36, ax: 12, ay: 28, freq: 0.95, phase: 4.1 },
+    { bx: 545, by: 582, r: 38, ax: 12, ay: 30, freq: 1.00, phase: 5.0 },
+    { bx: 725, by: 242, r: 52, ax: 16, ay: 62, freq: 1.20, phase: 3.3 },
+    { bx: 735, by: 488, r: 50, ax: 16, ay: 60, freq: 1.10, phase: 0.7 },
+    { bx: 910, by: 365, r: 56, ax: 14, ay: 72, freq: 1.30, phase: 2.1 },
+    { bx: 920, by: 160, r: 34, ax: 10, ay: 24, freq: 0.90, phase: 4.8 }
+  ];
+
+  function getObstaclesAt(t) {
+    const out = [];
+    for (let i = 0; i < obsDefs.length; i++) {
+      const o = obsDefs[i];
+      out.push({
+        x: o.bx + Math.cos(t * o.freq + o.phase) * o.ax,
+        y: o.by + Math.sin(t * o.freq + o.phase) * o.ay,
+        r: o.r
+      });
+    }
+    return out;
+  }
+
+  // =========================================================================
+  // PRECOMPUTE 36 AUTONOMOUS STEERING AGENTS (60fps * 5.0s = 301 frames)
+  // =========================================================================
+  const N_AGENTS = 36;
+  const FPS = 60;
+  const TOTAL_FRAMES = Math.round(DURATION * FPS); // 300
+  const SUBSTEPS = 2;
+  const DT = 1.0 / (FPS * SUBSTEPS);
+
+  const agentFrames = []; // [frame][agent] -> {x, y, ang, avoidX, avoidY, avoiding, arrived}
+  const agentMeta = [];
+
+  (function precomputeAgents() {
+    const rand = mulberry32(212309);
+    const agents = [];
+
+    for (let i = 0; i < N_AGENTS; i++) {
+      const row = i % 12;
+      const col = Math.floor(i / 12);
+      const x = 86 + col * 34 + (rand() - 0.5) * 14;
+      const y = 132 + row * 42 + (rand() - 0.5) * 16;
+      const speed = 228 + rand() * 34;
+      agents.push({
+        x, y,
+        vx: speed * 0.95,
+        vy: (rand() - 0.5) * 26,
+        maxSpeed: speed,
+        maxForce: 490 + rand() * 80,
+        avoidX: 0,
+        avoidY: 0,
+        avoiding: 0,
+        arrived: false
+      });
+      agentMeta.push({
+        highlight: i % 9 === 0, // 4 subtle slate-blue telemetry vanguard agents
+        scale: 0.92 + rand() * 0.22
+      });
+    }
+
+    function snapshot() {
+      const arr = new Array(N_AGENTS);
+      for (let i = 0; i < N_AGENTS; i++) {
+        const a = agents[i];
+        arr[i] = {
+          x: a.x,
+          y: a.y,
+          ang: Math.atan2(a.vy, a.vx),
+          avoidX: a.avoidX,
+          avoidY: a.avoidY,
+          avoiding: a.avoiding
+        };
+      }
+      agentFrames.push(arr);
+    }
+
+    snapshot();
+
+    for (let f = 1; f <= TOTAL_FRAMES; f++) {
+      for (let sub = 0; sub < SUBSTEPS; sub++) {
+        const t = ((f - 1) + (sub + 1) / SUBSTEPS) / FPS;
+        const obs = getObstaclesAt(t);
+
+        for (let i = 0; i < N_AGENTS; i++) {
+          const a = agents[i];
+          const spd = Math.hypot(a.vx, a.vy) || 1;
+          const hx = a.vx / spd;
+          const hy = a.vy / spd;
+
+          // 1. Seek Target Anchor (with smooth arrival orbit slowdown)
+          const tdx = TARGET.x - a.x;
+          const tdy = TARGET.y - a.y;
+          const tDist = Math.hypot(tdx, tdy) || 1;
+          let desiredSpd = a.maxSpeed;
+          if (tDist < 95) {
+            desiredSpd = a.maxSpeed * Math.max(0.18, tDist / 95);
+          }
+          let fx = (tdx / tDist) * desiredSpd - a.vx;
+          let fy = (tdy / tDist) * desiredSpd - a.vy;
+          // Limit seek force
+          const sf = Math.hypot(fx, fy);
+          if (sf > a.maxForce * 0.72) {
+            fx = (fx / sf) * a.maxForce * 0.72;
+            fy = (fy / sf) * a.maxForce * 0.72;
+          }
+
+          // 2. Multi-Ray Feeler Obstacle Avoidance
+          const feelerLen = 78;
+          let ax = 0, ay = 0;
+          let maxThreat = 0;
+
+          for (let k = 0; k < obs.length; k++) {
+            const o = obs[k];
+            const ox = o.x - a.x;
+            const oy = o.y - a.y;
+            const dist = Math.hypot(ox, oy);
+            const safeR = o.r + 22;
+
+            // Project obstacle onto heading ray
+            const proj = ox * hx + oy * hy;
+            if (proj > -o.r && proj < feelerLen + o.r) {
+              const closestX = a.x + hx * clamp(proj, 0, feelerLen);
+              const closestY = a.y + hy * clamp(proj, 0, feelerLen);
+              const cdx = closestX - o.x;
+              const cdy = closestY - o.y;
+              const cDist = Math.hypot(cdx, cdy) || 0.001;
+
+              if (cDist < safeR + 18) {
+                const urgency = 1.0 - clamp(proj / (feelerLen + o.r), 0, 1);
+                const strength = (1.0 - cDist / (safeR + 18)) * (0.65 + 1.35 * urgency);
+                // Lateral push away from obstacle center
+                let nx = cdx / cDist;
+                let ny = cdy / cDist;
+                // Break exact head-on symmetry deterministically
+                if (Math.abs(nx * (-hy) + ny * hx) < 0.05) {
+                  nx = -hy * (i % 2 === 0 ? 1 : -1);
+                  ny =  hx * (i % 2 === 0 ? 1 : -1);
+                }
+                ax += nx * strength * a.maxForce * 2.4;
+                ay += ny * strength * a.maxForce * 2.4;
+                if (strength > maxThreat) maxThreat = strength;
+              }
+            }
+
+            // Hard close-range radial repulsion so no agent ever clips inside cylinder
+            if (dist < safeR) {
+              const push = (safeR - dist) / safeR;
+              ax -= (ox / (dist || 1)) * push * a.maxForce * 4.5;
+              ay -= (oy / (dist || 1)) * push * a.maxForce * 4.5;
+              maxThreat = Math.max(maxThreat, 0.9);
+            }
+          }
+
+          // 3. Neighbor Separation
+          let sepx = 0, sepy = 0;
+          for (let j = 0; j < N_AGENTS; j++) {
+            if (i === j) continue;
+            const b = agents[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > 0.1 && d2 < 28 * 28) {
+              const d = Math.sqrt(d2);
+              const w = (28 - d) / 28;
+              sepx += (dx / d) * w * 260;
+              sepy += (dy / d) * w * 260;
+            }
+          }
+
+          // Soft arena vertical containment
+          if (a.y < 76) fy += (76 - a.y) * 14;
+          if (a.y > H - 76) fy -= (a.y - (H - 76)) * 14;
+
+          const totalFx = fx + ax + sepx;
+          const totalFy = fy + ay + sepy;
+          a.vx += totalFx * DT;
+          a.vy += totalFy * DT;
+
+          const newSpd = Math.hypot(a.vx, a.vy) || 1;
+          if (newSpd > a.maxSpeed) {
+            a.vx = (a.vx / newSpd) * a.maxSpeed;
+            a.vy = (a.vy / newSpd) * a.maxSpeed;
+          }
+
+          a.x += a.vx * DT;
+          a.y += a.vy * DT;
+
+          // Hard safety clamp outside obstacles
+          for (let k = 0; k < obs.length; k++) {
+            const o = obs[k];
+            const dx = a.x - o.x;
+            const dy = a.y - o.y;
+            const d = Math.hypot(dx, dy) || 0.001;
+            const minD = o.r + 10;
+            if (d < minD) {
+              a.x = o.x + (dx / d) * minD;
+              a.y = o.y + (dy / d) * minD;
+            }
+          }
+
+          a.avoidX = ax;
+          a.avoidY = ay;
+          a.avoiding = clamp(maxThreat, 0, 1);
+        }
+      }
+      snapshot();
+    }
+  })();
+
+  // =========================================================================
+  // RENDERING
+  // =========================================================================
+  function drawDraftingPaper() {
+    ctx.fillStyle = "#ECECE8";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle millimeter architectural drafting grid
+    ctx.save();
+    ctx.strokeStyle = "rgba(38, 42, 48, 0.045)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 50; x < W; x += 25) {
+      ctx.moveTo(x + 0.5, 52);
+      ctx.lineTo(x + 0.5, H - 52);
+    }
+    for (let y = 52; y < H - 40; y += 25) {
+      ctx.moveTo(50, y + 0.5);
+      ctx.lineTo(W - 50, y + 0.5);
+    }
+    ctx.stroke();
+
+    // Major 100px drafting lines
+    ctx.strokeStyle = "rgba(38, 42, 48, 0.085)";
+    ctx.beginPath();
+    for (let x = 100; x < W; x += 100) {
+      ctx.moveTo(x + 0.5, 52);
+      ctx.lineTo(x + 0.5, H - 52);
+    }
+    for (let y = 102; y < H - 40; y += 100) {
+      ctx.moveTo(50, y + 0.5);
+      ctx.lineTo(W - 50, y + 0.5);
+    }
+    ctx.stroke();
+
+    // Crisp outer drafting frame hairline
+    ctx.strokeStyle = "rgba(38, 42, 48, 0.22)";
+    ctx.strokeRect(50.5, 52.5, W - 101, H - 105);
+
+    // Top/bottom ruler ticks
+    ctx.beginPath();
+    for (let x = 50; x <= W - 50; x += 50) {
+      const len = x % 100 === 0 ? 7 : 4;
+      ctx.moveTo(x + 0.5, 52);
+      ctx.lineTo(x + 0.5, 52 - len);
+      ctx.moveTo(x + 0.5, H - 52);
+      ctx.lineTo(x + 0.5, H - 52 + len);
+    }
+    ctx.stroke();
+
+    // Left departure staging zone label
+    ctx.strokeStyle = "rgba(38, 42, 48, 0.18)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(188.5, 68);
+    ctx.lineTo(188.5, H - 68);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawTargetAnchor(t) {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 4.2);
+
+    // Outer subtle dashed beacon ring
+    ctx.save();
+    ctx.strokeStyle = "rgba(201, 122, 43, 0.28)";
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.arc(TARGET.x, TARGET.y, 44 + pulse * 6, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Soft warm amber fill halo
+    const g = ctx.createRadialGradient(TARGET.x, TARGET.y, 4, TARGET.x, TARGET.y, 44);
+    g.addColorStop(0, "rgba(201, 122, 43, 0.26)");
+    g.addColorStop(1, "rgba(201, 122, 43, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(TARGET.x, TARGET.y, 44, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Inner precision target rings
+    ctx.strokeStyle = "#C97A2B";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(TARGET.x, TARGET.y, 20, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "#C97A2B";
+    ctx.beginPath();
+    ctx.arc(TARGET.x, TARGET.y, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crosshairs
+    ctx.strokeStyle = "rgba(201, 122, 43, 0.55)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(TARGET.x - 30, TARGET.y);
+    ctx.lineTo(TARGET.x - 10, TARGET.y);
+    ctx.moveTo(TARGET.x + 10, TARGET.y);
+    ctx.lineTo(TARGET.x + 30, TARGET.y);
+    ctx.moveTo(TARGET.x, TARGET.y - 30);
+    ctx.lineTo(TARGET.x, TARGET.y - 10);
+    ctx.moveTo(TARGET.x, TARGET.y + 10);
+    ctx.lineTo(TARGET.x, TARGET.y + 30);
+    ctx.stroke();
+
+    ctx.fillStyle = "#9C5B1A";
+    ctx.font = "500 10px " + MONO;
+    ctx.textAlign = "center";
+    ctx.fillText("GOAL ANCHOR", TARGET.x, TARGET.y + 64);
+    ctx.restore();
+  }
+
+  function drawObstacles(obs) {
+    ctx.save();
+    for (let i = 0; i < obs.length; i++) {
+      const o = obs[i];
+      const def = obsDefs[i];
+
+      // Subtle motion rail guide
+      ctx.strokeStyle = "rgba(38, 42, 48, 0.14)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(def.bx, def.by - def.ay);
+      ctx.lineTo(def.bx, def.by + def.ay);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Soft architectural cast shadow
+      ctx.fillStyle = "rgba(24, 28, 34, 0.10)";
+      ctx.beginPath();
+      ctx.arc(o.x + 6, o.y + 8, o.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Safety clearance dashed perimeter
+      ctx.strokeStyle = "rgba(42, 46, 52, 0.18)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, o.r + 14, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Main charcoal cylinder body
+      ctx.fillStyle = "#26292E";
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inner technical drafting ring + crosshair
+      ctx.strokeStyle = "rgba(236, 236, 232, 0.24)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, o.r - 8, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(o.x - 6, o.y);
+      ctx.lineTo(o.x + 6, o.y);
+      ctx.moveTo(o.x, o.y - 6);
+      ctx.lineTo(o.x, o.y + 6);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawAgentsAndTrails(fFloat) {
+    const f0 = Math.floor(fFloat);
+    const f1 = Math.min(TOTAL_FRAMES, f0 + 1);
+    const frac = fFloat - f0;
+
+    // 1. Ultra-fine low-opacity historical trajectory silk threads
+    ctx.save();
+    for (let i = 0; i < N_AGENTS; i++) {
+      const m = agentMeta[i];
+      ctx.strokeStyle = m.highlight
+        ? "rgba(61, 100, 120, 0.24)"
+        : "rgba(42, 48, 56, 0.13)";
+      ctx.lineWidth = m.highlight ? 1.25 : 0.85;
+      ctx.beginPath();
+      for (let k = 0; k <= f0; k += 2) {
+        const pt = agentFrames[k][i];
+        if (k === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      // Connect to exact interpolated tip
+      const a0 = agentFrames[f0][i];
+      const a1 = agentFrames[f1][i];
+      const ix = a0.x + (a1.x - a0.x) * frac;
+      const iy = a0.y + (a1.y - a0.y) * frac;
+      ctx.lineTo(ix, iy);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 2. Sensing feeler fans, steering avoidance vectors & triangular agents
+    let activeAvoidCount = 0;
+    ctx.save();
+    for (let i = 0; i < N_AGENTS; i++) {
+      const a0 = agentFrames[f0][i];
+      const a1 = agentFrames[f1][i];
+      const x = a0.x + (a1.x - a0.x) * frac;
+      const y = a0.y + (a1.y - a0.y) * frac;
+
+      // Interpolate angle smoothly
+      let dAng = a1.ang - a0.ang;
+      while (dAng > Math.PI) dAng -= Math.PI * 2;
+      while (dAng < -Math.PI) dAng += Math.PI * 2;
+      const ang = a0.ang + dAng * frac;
+
+      const avoiding = a0.avoiding + (a1.avoiding - a0.avoiding) * frac;
+      const avoidX = a0.avoidX + (a1.avoidX - a0.avoidX) * frac;
+      const avoidY = a0.avoidY + (a1.avoidY - a0.avoidY) * frac;
+      if (avoiding > 0.12) activeAvoidCount++;
+
+      const m = agentMeta[i];
+      const feelerLen = 52;
+
+      // Soft sensing cone wedge
+      ctx.fillStyle = avoiding > 0.12
+        ? "rgba(198, 106, 58, " + (0.06 + avoiding * 0.10).toFixed(3) + ")"
+        : "rgba(68, 86, 102, 0.045)";
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.arc(x, y, feelerLen, ang - 0.42, ang + 0.42);
+      ctx.closePath();
+      ctx.fill();
+
+      // 3 crisp feeler whisker lines (-24deg, 0deg, +24deg)
+      ctx.strokeStyle = avoiding > 0.12
+        ? "rgba(198, 106, 58, " + (0.28 + avoiding * 0.42).toFixed(3) + ")"
+        : "rgba(74, 88, 102, 0.22)";
+      ctx.lineWidth = avoiding > 0.12 ? 1.1 : 0.8;
+      const offsets = [-0.42, 0, 0.42];
+      ctx.beginPath();
+      for (let r = 0; r < 3; r++) {
+        const ra = ang + offsets[r];
+        const len = r === 1 ? feelerLen : feelerLen * 0.82;
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(ra) * len, y + Math.sin(ra) * len);
+      }
+      ctx.stroke();
+
+      // Explicit avoidance steering force vector when actively deflecting
+      const aMag = Math.hypot(avoidX, avoidY);
+      if (avoiding > 0.12 && aMag > 20) {
+        const vLen = clamp(aMag * 0.042, 10, 34);
+        const vx = (avoidX / aMag) * vLen;
+        const vy = (avoidY / aMag) * vLen;
+        ctx.strokeStyle = "#C66A3A";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + vx, y + vy);
+        ctx.stroke();
+
+        ctx.fillStyle = "#C66A3A";
+        ctx.beginPath();
+        ctx.arc(x + vx, y + vy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Minimalist crisp triangular agent body
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      const s = 9.5 * m.scale;
+      ctx.fillStyle = avoiding > 0.22
+        ? "#B85C2E"
+        : (m.highlight ? "#345C70" : "#1F2328");
+      ctx.beginPath();
+      ctx.moveTo(s, 0);
+      ctx.lineTo(-s * 0.72, -s * 0.56);
+      ctx.lineTo(-s * 0.42, 0);
+      ctx.lineTo(-s * 0.72, s * 0.56);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    return activeAvoidCount;
+  }
+
+  function drawHUD(t, avoidCount) {
+    // Top-left Swiss architectural title
+    ctx.fillStyle = "#1E2126";
+    ctx.font = "600 18px " + SANS;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("自主智能体避障寻路", 50, 34);
+
+    ctx.fillStyle = "rgba(42, 46, 54, 0.58)";
+    ctx.font = "400 11px " + MONO;
+    ctx.fillText("F16-P1-12  /  AUTONOMOUS STEERING & AVOIDANCE", 226, 33);
+
+    // Top-right telemetry
+    ctx.fillStyle = "#3E454E";
+    ctx.font = "500 11px " + MONO;
+    ctx.textAlign = "right";
+    ctx.fillText(
+      "AGENTS: 36   OBSTACLES: 09 (DYNAMIC)   ACTIVE STEER: " + String(avoidCount).padStart(2, "0"),
+      W - 50,
+      33
+    );
+
+    // Bottom progress hairline & legend
+    const barX = 50, barY = H - 22, barW = W - 100;
+    ctx.fillStyle = "rgba(38, 42, 48, 0.12)";
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = "#C97A2B";
+    ctx.fillRect(barX, barY, barW * clamp(t / DURATION, 0, 1), 2);
+
+    ctx.fillStyle = "rgba(38, 42, 48, 0.62)";
+    ctx.font = "400 11px " + MONO;
+    ctx.textAlign = "left";
+    ctx.fillText("REYNOLDS SEEK + 3-RAY FEELER AVOIDANCE + SEPARATION", 50, H - 30);
+
+    ctx.textAlign = "right";
+    ctx.fillText("T = " + t.toFixed(2) + "s / 5.00s", W - 50, H - 30);
+  }
+
+  function renderFrame(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    const fFloat = clamp(t * FPS, 0, TOTAL_FRAMES);
+    const obs = getObstaclesAt(t);
+
+    drawDraftingPaper();
+    drawTargetAnchor(t);
+    drawObstacles(obs);
+    const avoidCount = drawAgentsAndTrails(fFloat);
+    drawHUD(t, avoidCount);
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

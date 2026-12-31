@@ -1,0 +1,39 @@
+{
+  "id": "N1856",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 三维投影线框",
+      "alt": "二点五维三维投射数字绘景（Before：青灰低面简模与视锥投影线框。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for 2.5D Camera-Projected Matte Painting (二点五维三维投射数字绘景): 三维投影线框 vs 数字绘景终稿.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1864/N1856/before",
+      "file": "before-0c487cb0.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "b48c4e4c574268d5b54a139a43e621845867bf6e66235e4e3156c329515af4db",
+      "at": "2026-12-31T12:23:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 数字绘景终稿",
+      "alt": "二点五维三维投射数字绘景（After：转化高精裸岩、积雪与石墙绘景材质。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for 2.5D Camera-Projected Matte Painting (二点五维三维投射数字绘景): 三维投影线框 vs 数字绘景终稿.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1864/N1856/after",
+      "file": "after-7fc11661.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "ca8be80e7e14df68cb44ca5582702d164528f4f728adb2e8c758953ed87a820d",
+      "at": "2026-12-31T12:23:29"
+    }
+  ]
+}

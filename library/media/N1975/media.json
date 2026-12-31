@@ -1,0 +1,61 @@
+{
+  "id": "N1975",
+  "items": [
+    {
+      "role": "video",
+      "subject": "合规免责与风险提示条",
+      "alt": "底边低扰免责细条与上方主字幕分层清晰并存全程稳定可读",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Compliance Disclaimer Strip (合规免责与风险提示条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2057/N1975/video",
+      "file": "video-80fbf61f.mp4",
+      "poster": "video-80fbf61f.jpg",
+      "code": "video-80fbf61f.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "80fbf61f902841b76829f9c5de2dcac8b36b3a891dbd50f261fff76f344a06e8",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 合规免责与风险提示条",
+      "alt": "底边低扰免责细条与上方主字幕分层清晰并存全程稳定可读",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Compliance Disclaimer Strip (合规免责与风险提示条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2057/N1975/kf1",
+      "file": "kf1-80fbf61f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "3c52285e3223706e20ffe2a8ef1e64f478e68806ebcbe0993cbd0cdee806eab4",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 合规免责与风险提示条",
+      "alt": "底边低扰免责细条与上方主字幕分层清晰并存全程稳定可读",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Compliance Disclaimer Strip (合规免责与风险提示条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2057/N1975/kf2",
+      "file": "kf2-80fbf61f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "2eb0afbfbb5fab3ba517666ed3d6fe4a1e3b9d96f76d3a9b5f5fd031dba6dfef",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

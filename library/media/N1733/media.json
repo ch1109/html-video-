@@ -1,0 +1,39 @@
+{
+  "id": "N1733",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 哑光建筑涂料与肌理灰泥",
+      "alt": "处理前基准：普通滚筒平涂，色彩均匀偏冷硬。 光影平淡直线衰减。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Limewash Plaster vs Flat Paint (哑光建筑涂料与肌理灰泥): 同一室内米白素墙与原木凳角锁死对照：普通滚筒平涂白色乳胶漆 → 交叉宽毛刷石灰灰泥暖燕麦云斑",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1665/N1733/before",
+      "file": "before-1c6b7a27.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "1c6b7a276674698968d258f400a4a4589cd2ad8f1a01bfa7e517bc345dd4a448",
+      "at": "2026-12-31T09:26:15"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 哑光建筑涂料与肌理灰泥",
+      "alt": "处理后对照：柔和交叉毛刷留出暖燕麦灰粉质云斑呼吸层次。 轻柔粉质漫射让侧光过渡更显温润静谧。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Limewash Plaster vs Flat Paint (哑光建筑涂料与肌理灰泥): 同一室内米白素墙与原木凳角锁死对照：普通滚筒平涂白色乳胶漆 → 交叉宽毛刷石灰灰泥暖燕麦云斑",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1665/N1733/after",
+      "file": "after-81a49588.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "81a49588cebd1fff4f6595e47e18093c39d96c64b9b12bd033a7069b99a2a30d",
+      "at": "2026-12-31T09:26:15"
+    }
+  ]
+}

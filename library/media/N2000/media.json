@@ -1,0 +1,43 @@
+{
+  "id": "N2000",
+  "items": [
+    {
+      "role": "video",
+      "subject": "街头即兴随机采访片",
+      "alt": "黄昏灯笼街角戴帽女孩对麦大笑切提菜篮慈祥老爷爷微笑摇头",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Man-on-the-Street Vox Pop (街头即兴随机采访片): 1280x720 30fps 8.0s demonstrating 4-act timeline (街角抛问, 欢笑回应, 反差路人, 市井收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2096/N2000/video",
+      "file": "video-01a6a15f.mp4",
+      "poster": "video-01a6a15f.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "01a6a15fba150158e8c983f46d12b072e9b821454c5457e21fef222e224d445c",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "街头即兴随机采访片 · 主幕帧",
+      "alt": "黄昏灯笼街角戴帽女孩对麦大笑切提菜篮慈祥老爷爷微笑摇头",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Man-on-the-Street Vox Pop (街头即兴随机采访片): 1280x720 30fps 8.0s demonstrating 4-act timeline (街角抛问, 欢笑回应, 反差路人, 市井收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2096/N2000/cover",
+      "file": "example-60e3bb23.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "dc93a3d730a6ab8efde90ca45214bccb00e61cb0bb976d17d08d56644811d2ab",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

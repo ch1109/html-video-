@@ -1,0 +1,39 @@
+{
+  "id": "N1771",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 无影弯弧背景棚拍空间",
+      "alt": "基准态：生硬锐利 90° 直角墙角暗线。 局促平庸的小房间角落感。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Seamless Cyclorama Studio (无影弯弧背景棚拍空间): 同一哑光黑手冲壶棚拍锁死对照：生硬 90° 直角墙角暗线 → 大半径平滑无影弯弧天幕 Cyclorama",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1725/N1771/before",
+      "file": "before-99f6ae07.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "99f6ae07125c331da443662fed9c043d2a439c1d8a03c3646970ef4fcab8429c",
+      "at": "2026-12-31T10:30:06"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 无影弯弧背景棚拍空间",
+      "alt": "终渲态：升级为平滑无缝大半径圆弧天幕，零交界折线。 纯净通透无限渐变背景令主体手冲壶跃然纸上。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Seamless Cyclorama Studio (无影弯弧背景棚拍空间): 同一哑光黑手冲壶棚拍锁死对照：生硬 90° 直角墙角暗线 → 大半径平滑无影弯弧天幕 Cyclorama",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1725/N1771/after",
+      "file": "after-4e470e9f.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "4e470e9f163edff72b04f579446cc3d54ecf2aab6ba52603d6cd0d67409b3268",
+      "at": "2026-12-31T10:30:06"
+    }
+  ]
+}

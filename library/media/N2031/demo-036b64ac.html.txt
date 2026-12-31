@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>矩阵变换线性空间网格 — Linear Matrix Transformation</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #15181C;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  // Deep slate academic palette (70/20/10)
+  const C = {
+    bg: '#15181C',
+    panelBg: '#191D23',
+    refGrid: '#252B33',
+    refAxis: '#3D4652',
+    border: '#2B323C',
+    ink: '#E7EAEE',
+    inkSoft: '#B2BAC4',
+    inkMuted: '#78828F',
+    cyan: '#4DA3C6',
+    cyanDim: 'rgba(77, 163, 198, 0.24)',
+    cyanMajor: 'rgba(77, 163, 198, 0.56)',
+    iHat: '#E05A47',   // Vermilion red
+    jHat: '#E2A83B',   // Amber gold
+    eigen1: '#5DB88A', // Sage green
+    eigen2: '#C8D0DC', // Cool silver
+    areaFill: 'rgba(226, 168, 59, 0.16)',
+    areaStroke: 'rgba(226, 168, 59, 0.72)'
+  };
+
+  // Viewport for linear space
+  const VIEW = { x: 36, y: 78, w: 880, h: 576 };
+  const OX = VIEW.x + VIEW.w * 0.5;
+  const OY = VIEW.y + VIEW.h * 0.5;
+  const UNIT = 78; // px per math unit
+
+  // Fixed eigenvectors for exact Phase 2 & Phase 3 algebra:
+  // v1 = (2, 1), v2 = (-1, 1)
+  // P = [[2, -1], [1, 1]], P^-1 = (1/3) * [[1, 1], [-1, 2]]
+  const V1 = { x: 2, y: 1 };
+  const V2 = { x: -1, y: 1 };
+  const V1_NORM = Math.hypot(V1.x, V1.y);
+  const V2_NORM = Math.hypot(V2.x, V2.y);
+
+  function matrixFromEigen(l1, l2) {
+    // M = P * diag(l1, l2) * P^-1
+    return {
+      a: (2 * l1 + l2) / 3,
+      b: (2 * l1 - 2 * l2) / 3,
+      c: (l1 - l2) / 3,
+      d: (l1 + 2 * l2) / 3
+    };
+  }
+
+  function easeInOutCubic(u) {
+    const x = Math.max(0, Math.min(1, u));
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+
+  function lerp(a, b, u) {
+    return a + (b - a) * u;
+  }
+
+  function lerpMat(m1, m2, u) {
+    return {
+      a: lerp(m1.a, m2.a, u),
+      b: lerp(m1.b, m2.b, u),
+      c: lerp(m1.c, m2.c, u),
+      d: lerp(m1.d, m2.d, u)
+    };
+  }
+
+  // Exact target matrix at end of Phase 1 (t = 1.8s): l1 = 1.75, l2 = 0.70
+  const M_ID = { a: 1, b: 0, c: 0, d: 1 };
+  const M_MID = { a: 0.92, b: 0.78, c: 0.36, d: 1.04 }; // rotation + shear waypoint at ~0.9s
+  const M_P1_END = matrixFromEigen(1.75, 0.70);
+
+  function getStateAt(t) {
+    let mat;
+    let l1 = null;
+    let l2 = null;
+    let phase = 1;
+    let eigenAlpha = 0;
+    let collapseAlpha = 0;
+
+    if (t <= 1.8) {
+      phase = 1;
+      if (t <= 0.9) {
+        const u = easeInOutCubic(t / 0.9);
+        mat = lerpMat(M_ID, M_MID, u);
+      } else {
+        const u = easeInOutCubic((t - 0.9) / 0.9);
+        mat = lerpMat(M_MID, M_P1_END, u);
+      }
+    } else if (t <= 3.4) {
+      phase = 2;
+      const u = (t - 1.8) / 1.6;
+      // Smooth oscillation of eigenvalues along locked invariant eigenspaces
+      const wave = Math.sin(u * Math.PI);
+      l1 = 1.75 + 0.42 * wave;
+      l2 = 0.70 - 0.24 * Math.sin(u * Math.PI * 1.25);
+      mat = matrixFromEigen(l1, l2);
+      eigenAlpha = Math.min(1, u / 0.16) * (u > 0.90 ? (1 - u) / 0.10 : 1);
+      eigenAlpha = Math.max(0.25, Math.min(1, easeInOutCubic(Math.min(1, (t - 1.8) / 0.25))));
+    } else {
+      phase = 3;
+      const u = (t - 3.4) / 1.6;
+      // 3.4s -> 4.22s: collapse l2 -> 0 (det -> 0); 4.22s -> 5.0s: recover to full rank
+      const split = 0.51; // ~4.216s
+      const startL1 = 1.75;
+      const startL2 = 0.70 - 0.24 * Math.sin(Math.PI * 1.25);
+      if (u <= split) {
+        const k = easeInOutCubic(u / split);
+        l1 = lerp(startL1, 1.55, k);
+        l2 = lerp(startL2, 0.0, k);
+      } else {
+        const k = easeInOutCubic((u - split) / (1 - split));
+        l1 = lerp(1.55, 1.12, k);
+        l2 = lerp(0.0, 0.92, k);
+      }
+      mat = matrixFromEigen(l1, l2);
+      eigenAlpha = Math.max(0, 1 - u * 1.6) * 0.45;
+      collapseAlpha = Math.max(0, 1 - Math.abs(l2) / 0.35);
+    }
+
+    const det = mat.a * mat.d - mat.b * mat.c;
+    return { mat, det, l1, l2, phase, eigenAlpha, collapseAlpha };
+  }
+
+  function applyMat(m, x, y) {
+    return {
+      x: m.a * x + m.b * y,
+      y: m.c * x + m.d * y
+    };
+  }
+
+  function toScreen(mx, my) {
+    return {
+      x: OX + mx * UNIT,
+      y: OY - my * UNIT
+    };
+  }
+
+  function drawVector(x0, y0, x1, y1, color, width, headSize) {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ux = dx / len;
+    const uy = dy / len;
+    const hs = Math.min(headSize, len * 0.45);
+    const hw = hs * 0.52;
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1 - ux * (hs * 0.7), y1 - uy * (hs * 0.7));
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - ux * hs - uy * hw, y1 - uy * hs + ux * hw);
+    ctx.lineTo(x1 - ux * hs + uy * hw, y1 - uy * hs - ux * hw);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawReferenceGrid() {
+    ctx.save();
+    ctx.fillStyle = C.panelBg;
+    ctx.fillRect(VIEW.x, VIEW.y, VIEW.w, VIEW.h);
+
+    ctx.beginPath();
+    ctx.rect(VIEW.x + 1, VIEW.y + 1, VIEW.w - 2, VIEW.h - 2);
+    ctx.clip();
+
+    // Minor fixed grid (0.5 units)
+    ctx.strokeStyle = '#1E232A';
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    for (let i = -7; i <= 7; i += 0.5) {
+      const p1 = toScreen(i, -5);
+      const p2 = toScreen(i, 5);
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+    }
+    for (let j = -5; j <= 5; j += 0.5) {
+      const p1 = toScreen(-7, j);
+      const p2 = toScreen(7, j);
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+    }
+    ctx.stroke();
+
+    // Major fixed integer grid
+    ctx.strokeStyle = C.refGrid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = -6; i <= 6; i++) {
+      const p1 = toScreen(i, -5);
+      const p2 = toScreen(i, 5);
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+    }
+    for (let j = -4; j <= 4; j++) {
+      const p1 = toScreen(-7, j);
+      const p2 = toScreen(7, j);
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+    }
+    ctx.stroke();
+
+    // Fixed reference axes
+    ctx.strokeStyle = C.refAxis;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(VIEW.x, OY);
+    ctx.lineTo(VIEW.x + VIEW.w, OY);
+    ctx.moveTo(OX, VIEW.y);
+    ctx.lineTo(OX, VIEW.y + VIEW.h);
+    ctx.stroke();
+
+    // Subtle integer tick labels on fixed axes
+    ctx.fillStyle = '#535D6B';
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let i = -5; i <= 5; i++) {
+      if (i === 0) continue;
+      const p = toScreen(i, 0);
+      ctx.fillText(String(i), p.x, OY + 6);
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let j = -3; j <= 3; j++) {
+      if (j === 0) continue;
+      const p = toScreen(0, j);
+      ctx.fillText(String(j), OX - 7, p.y);
+    }
+
+    ctx.restore();
+  }
+
+  function drawTransformedSpace(st) {
+    const m = st.mat;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(VIEW.x + 1, VIEW.y + 1, VIEW.w - 2, VIEW.h - 2);
+    ctx.clip();
+
+    const range = 10;
+
+    // Transformed minor grid
+    ctx.strokeStyle = C.cyanDim;
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let i = -range; i <= range; i++) {
+      const a = applyMat(m, i, -range);
+      const b = applyMat(m, i, range);
+      const pa = toScreen(a.x, a.y);
+      const pb = toScreen(b.x, b.y);
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+
+      const c = applyMat(m, -range, i);
+      const d = applyMat(m, range, i);
+      const pc = toScreen(c.x, c.y);
+      const pd = toScreen(d.x, d.y);
+      ctx.moveTo(pc.x, pc.y);
+      ctx.lineTo(pd.x, pd.y);
+    }
+    ctx.stroke();
+
+    // Transformed integer axes (stronger cerulean)
+    ctx.strokeStyle = C.cyanMajor;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    {
+      const a = applyMat(m, 0, -range);
+      const b = applyMat(m, 0, range);
+      const pa = toScreen(a.x, a.y);
+      const pb = toScreen(b.x, b.y);
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+
+      const c = applyMat(m, -range, 0);
+      const d = applyMat(m, range, 0);
+      const pc = toScreen(c.x, c.y);
+      const pd = toScreen(d.x, d.y);
+      ctx.moveTo(pc.x, pc.y);
+      ctx.lineTo(pd.x, pd.y);
+    }
+    ctx.stroke();
+
+    // Reference unit circle (faint dotted) & transformed unit circle (ellipse -> 1D line when det=0)
+    ctx.strokeStyle = 'rgba(130, 145, 165, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.arc(OX, OY, UNIT, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = 'rgba(77, 163, 198, 0.85)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let s = 0; s <= 72; s++) {
+      const th = (s / 72) * Math.PI * 2;
+      const tr = applyMat(m, Math.cos(th), Math.sin(th));
+      const pt = toScreen(tr.x, tr.y);
+      if (s === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+
+    // Translucent unit-area parallelogram (O, iHat, iHat+jHat, jHat)
+    const pO = toScreen(0, 0);
+    const pI = toScreen(m.a, m.c);
+    const pJ = toScreen(m.b, m.d);
+    const pIJ = toScreen(m.a + m.b, m.c + m.d);
+
+    ctx.fillStyle = st.collapseAlpha > 0.5 ? 'rgba(224, 90, 71, 0.22)' : C.areaFill;
+    ctx.strokeStyle = st.collapseAlpha > 0.5 ? 'rgba(224, 90, 71, 0.85)' : C.areaStroke;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(pO.x, pO.y);
+    ctx.lineTo(pI.x, pI.y);
+    ctx.lineTo(pIJ.x, pIJ.y);
+    ctx.lineTo(pJ.x, pJ.y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Area label inside parallelogram when large enough
+    if (Math.abs(st.det) > 0.22) {
+      const midX = (pO.x + pIJ.x) * 0.5;
+      const midY = (pO.y + pIJ.y) * 0.5;
+      ctx.fillStyle = 'rgba(226, 168, 59, 0.92)';
+      ctx.font = `600 11px ${FONT_MONO}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`S = ${Math.abs(st.det).toFixed(2)}`, midX, midY);
+    }
+
+    // Phase 2: Eigenvector invariant spans & vectors
+    if (st.eigenAlpha > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = st.eigenAlpha;
+
+      const u1 = { x: V1.x / V1_NORM, y: V1.y / V1_NORM };
+      const u2 = { x: V2.x / V2_NORM, y: V2.y / V2_NORM };
+
+      // Infinite eigen-span lines
+      drawSpanLine(u1, C.eigen1, [6, 5]);
+      drawSpanLine(u2, C.eigen2, [6, 5]);
+
+      // Transformed eigenvectors A*u1 = l1*u1 and A*u2 = l2*u2
+      const av1 = applyMat(m, u1.x, u1.y);
+      const av2 = applyMat(m, u2.x, u2.y);
+      const pAv1 = toScreen(av1.x, av1.y);
+      const pAv2 = toScreen(av2.x, av2.y);
+      const pU1 = toScreen(u1.x, u1.y);
+      const pU2 = toScreen(u2.x, u2.y);
+
+      drawVector(pO.x, pO.y, pAv1.x, pAv1.y, C.eigen1, 2.6, 11);
+      drawVector(pO.x, pO.y, pAv2.x, pAv2.y, C.eigen2, 2.2, 10);
+
+      // Original unit eigenvector markers (hollow rings on the exact same line!)
+      ctx.strokeStyle = C.eigen1;
+      ctx.fillStyle = C.panelBg;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pU1.x, pU1.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = C.eigen2;
+      ctx.beginPath();
+      ctx.arc(pU2.x, pU2.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Eigen labels
+      ctx.font = `600 12px ${FONT_MONO}`;
+      ctx.fillStyle = C.eigen1;
+      ctx.textAlign = 'left';
+      ctx.fillText(`Av₁ = ${st.l1.toFixed(2)}v₁`, pAv1.x + 10, pAv1.y - 6);
+
+      ctx.fillStyle = C.eigen2;
+      ctx.textAlign = 'right';
+      ctx.fillText(`Av₂ = ${st.l2.toFixed(2)}v₂`, pAv2.x - 10, pAv2.y - 10);
+      ctx.restore();
+    }
+
+    // Phase 3: 1D Column Space collapse highlight when det -> 0
+    if (st.collapseAlpha > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = st.collapseAlpha * 0.9;
+      const u1 = { x: V1.x / V1_NORM, y: V1.y / V1_NORM };
+      const pa = toScreen(-u1.x * 7, -u1.y * 7);
+      const pb = toScreen(u1.x * 7, u1.y * 7);
+      ctx.strokeStyle = '#E05A47';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.stroke();
+
+      // Floating callout near upper-right of the 1D span
+      const tagP = toScreen(u1.x * 3.1, u1.y * 3.1);
+      ctx.fillStyle = 'rgba(21, 24, 28, 0.92)';
+      ctx.strokeStyle = '#E05A47';
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(tagP.x - 95, tagP.y - 44, 190, 28);
+      ctx.strokeRect(tagP.x - 95, tagP.y - 44, 190, 28);
+      ctx.fillStyle = '#F28B7D';
+      ctx.font = `600 11px ${FONT_MONO}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('det(A) → 0 · 降维塌缩为 1D', tagP.x, tagP.y - 30);
+      ctx.restore();
+    }
+
+    // Basis vectors i-hat (vermilion) & j-hat (amber gold) on top
+    drawVector(pO.x, pO.y, pI.x, pI.y, C.iHat, 3.2, 13);
+    drawVector(pO.x, pO.y, pJ.x, pJ.y, C.jHat, 3.2, 13);
+
+    // Origin dot
+    ctx.fillStyle = C.ink;
+    ctx.beginPath();
+    ctx.arc(pO.x, pO.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Basis vector tip labels (offset cleanly along vector direction)
+    drawTipLabel(pO, pI, 'î', C.iHat);
+    drawTipLabel(pO, pJ, 'ĵ', C.jHat);
+
+    ctx.restore();
+
+    // Viewport crisp hairline border + ruler ticks
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(VIEW.x + 0.5, VIEW.y + 0.5, VIEW.w - 1, VIEW.h - 1);
+  }
+
+  function drawSpanLine(u, color, dash) {
+    const p1 = toScreen(-u.x * 8, -u.y * 8);
+    const p2 = toScreen(u.x * 8, u.y * 8);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawTipLabel(pO, pT, text, color) {
+    const dx = pT.x - pO.x;
+    const dy = pT.y - pO.y;
+    const len = Math.hypot(dx, dy) + 1e-4;
+    const lx = pT.x + (dx / len) * 16;
+    const ly = pT.y + (dy / len) * 16;
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.font = `700 15px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, lx, ly);
+    ctx.restore();
+  }
+
+  function drawSidebar(t, st) {
+    const sx = 944;
+    const sw = 300;
+    const sy = 78;
+
+    // Section 1: 2x2 Transformation Matrix A(t)
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillText('01 / TRANSFORMATION MATRIX A(t)', sx, sy);
+
+    // Bracketed 2x2 matrix
+    const mx = sx + 38;
+    const my = sy + 32;
+    const mw = 210;
+    const mh = 86;
+
+    ctx.strokeStyle = C.inkSoft;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    // Left bracket
+    ctx.moveTo(mx + 12, my); ctx.lineTo(mx, my); ctx.lineTo(mx, my + mh); ctx.lineTo(mx + 12, my + mh);
+    // Right bracket
+    ctx.moveTo(mx + mw - 12, my); ctx.lineTo(mx + mw, my); ctx.lineTo(mx + mw, my + mh); ctx.lineTo(mx + mw - 12, my + mh);
+    ctx.stroke();
+
+    ctx.font = `600 22px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    // Column 1 (i-hat, vermilion)
+    ctx.fillStyle = C.iHat;
+    ctx.fillText(fmtNum(st.mat.a), mx + 92, my + 26);
+    ctx.fillText(fmtNum(st.mat.c), mx + 92, my + 60);
+    // Column 2 (j-hat, amber gold)
+    ctx.fillStyle = C.jHat;
+    ctx.fillText(fmtNum(st.mat.b), mx + 194, my + 26);
+    ctx.fillText(fmtNum(st.mat.d), mx + 194, my + 60);
+
+    // Column captions
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = C.iHat;
+    ctx.fillText('T(î)', mx + 56, my + mh + 16);
+    ctx.fillStyle = C.jHat;
+    ctx.fillText('T(ĵ)', mx + 158, my + mh + 16);
+
+    // Divider hairline
+    drawRule(sx, sy + 150, sw);
+
+    // Section 2: Determinant & Area Scaling
+    const dy = sy + 168;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillText('02 / DETERMINANT · AREA SCALE', sx, dy);
+
+    const isSingular = Math.abs(st.det) < 0.08;
+    ctx.fillStyle = isSingular ? C.iHat : C.ink;
+    ctx.font = `700 32px ${FONT_MONO}`;
+    ctx.fillText(`det = ${st.det.toFixed(2)}`, sx, dy + 26);
+
+    // Determinant bar gauge [0 .. 2.0]
+    const gx = sx;
+    const gy = dy + 74;
+    const gw = sw;
+    ctx.fillStyle = '#232931';
+    ctx.fillRect(gx, gy, gw, 7);
+    const fillW = Math.min(gw, (Math.abs(st.det) / 2.0) * gw);
+    ctx.fillStyle = isSingular ? C.iHat : C.jHat;
+    ctx.fillRect(gx, gy, fillW, 7);
+    // Tick at det = 1.0
+    ctx.strokeStyle = C.inkSoft;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(gx + gw * 0.5, gy - 4);
+    ctx.lineTo(gx + gw * 0.5, gy + 11);
+    ctx.stroke();
+
+    ctx.fillStyle = isSingular ? '#F28B7D' : C.inkMuted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(isSingular ? 'RANK 1 · SINGULAR COLLAPSE' : 'RANK 2 · INVERTIBLE 2D SPACE', sx, gy + 18);
+
+    drawRule(sx, sy + 286, sw);
+
+    // Section 3: Eigenstructure / Basis Telemetry
+    const ey = sy + 304;
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillText('03 / EIGENSTRUCTURE & BASIS', sx, ey);
+
+    ctx.font = `500 13px ${FONT_MONO}`;
+    ctx.fillStyle = C.iHat;
+    ctx.fillText(`î' = (${fmtNum(st.mat.a)}, ${fmtNum(st.mat.c)})`, sx, ey + 26);
+    ctx.fillStyle = C.jHat;
+    ctx.fillText(`ĵ' = (${fmtNum(st.mat.b)}, ${fmtNum(st.mat.d)})`, sx, ey + 50);
+
+    if (st.l1 !== null) {
+      ctx.fillStyle = C.eigen1;
+      ctx.fillText(`λ₁ = ${st.l1.toFixed(2)}   v₁ = (2, 1)`, sx, ey + 82);
+      ctx.fillStyle = C.eigen2;
+      ctx.fillText(`λ₂ = ${st.l2.toFixed(2)}   v₂ = (−1, 1)`, sx, ey + 106);
+    } else {
+      ctx.fillStyle = C.inkMuted;
+      ctx.fillText('λ₁, λ₂  旋转剪切连续演进中', sx, ey + 82);
+      ctx.fillText('面积倍率 = |ad − bc|', sx, ey + 106);
+    }
+
+    drawRule(sx, sy + 448, sw);
+
+    // Section 4: Current Phase Explanation
+    const py = sy + 466;
+    const phaseInfo = st.phase === 1
+      ? { tag: 'PHASE 01 · 0.0–1.8s', title: '旋转 + 剪切变换', desc: '基向量 î、ĵ 偏转拉伸，单位正方形\n变形为平行四边形，面积即 |det(A)|。', col: C.cyan }
+      : st.phase === 2
+      ? { tag: 'PHASE 02 · 1.8–3.4s', title: '特征向量不变方向锚定', desc: 'v₁、v₂ 严格留在原张成直线上，\n仅沿自身方向按特征值 λ₁、λ₂ 伸缩。', col: C.eigen1 }
+      : { tag: 'PHASE 03 · 3.4–5.0s', title: '奇异压缩 det → 0 再恢复', desc: 'λ₂ 归零瞬间空间拍扁为 1D 直线，\n随后行列式回升并重建二维满秩空间。', col: C.iHat };
+
+    ctx.fillStyle = phaseInfo.col;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillText(phaseInfo.tag, sx, py);
+
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillText(phaseInfo.title, sx, py + 22);
+
+    ctx.fillStyle = C.inkSoft;
+    ctx.font = `400 12px ${FONT_SANS}`;
+    const lines = phaseInfo.desc.split('\n');
+    lines.forEach((ln, idx) => {
+      ctx.fillText(ln, sx, py + 48 + idx * 20);
+    });
+  }
+
+  function drawRule(x, y, w) {
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + w, y);
+    ctx.stroke();
+  }
+
+  function fmtNum(v) {
+    const s = Math.abs(v) < 0.005 ? 0 : v;
+    return (s < 0 ? '−' : '') + Math.abs(s).toFixed(2);
+  }
+
+  function drawChrome(t, st) {
+    // Header
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 20px ${FONT_SANS}`;
+    ctx.fillText('矩阵变换线性空间网格', 36, 30);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText('LINEAR TRANSFORMATION · BASIS VECTORS · EIGENSPACE · DETERMINANT COLLAPSE', 36, 54);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 14px ${FONT_MONO}`;
+    ctx.fillText(`t = ${t.toFixed(2)}s / 5.00s`, W - 36, 30);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(`det(A) = ${st.det.toFixed(2)}   ·   PHASE 0${st.phase}`, W - 36, 54);
+
+    // Bottom timeline ruler
+    const barX = 36;
+    const barW = 1208;
+    const barY = 678;
+
+    ctx.strokeStyle = '#2A313B';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW, barY);
+    ctx.stroke();
+
+    const prog = Math.max(0, Math.min(1, t / DURATION));
+    ctx.strokeStyle = C.cyan;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW * prog, barY);
+    ctx.stroke();
+
+    const marks = [
+      { s: 0.0, txt: '0.0s 单位矩阵 I' },
+      { s: 1.8, txt: '1.8s 特征向量锚定' },
+      { s: 3.4, txt: '3.4s 奇异降维 det→0' },
+      { s: 5.0, txt: '5.0s' }
+    ];
+    ctx.font = `500 11px ${FONT_MONO}`;
+    marks.forEach((m, idx) => {
+      const mx = barX + (m.s / DURATION) * barW;
+      ctx.strokeStyle = '#4B5564';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(mx, barY - 5);
+      ctx.lineTo(mx, barY + 5);
+      ctx.stroke();
+
+      ctx.fillStyle = C.inkMuted;
+      ctx.textAlign = idx === marks.length - 1 ? 'right' : 'left';
+      ctx.fillText(m.txt, mx, barY + 18);
+    });
+
+    ctx.fillStyle = C.jHat;
+    ctx.beginPath();
+    ctx.arc(barX + barW * prog, barY, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function renderAt(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    const st = getStateAt(t);
+
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawReferenceGrid();
+    drawTransformedSpace(st);
+    drawSidebar(t, st);
+    drawChrome(t, st);
+  }
+
+  window.seekTo = function (sec) {
+    renderAt(sec);
+  };
+
+  renderAt(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderAt(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

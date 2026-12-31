@@ -1,0 +1,39 @@
+{
+  "id": "N1703",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 高调与低调固有色调搭配",
+      "alt": "处理前基准：哑光象牙白与奶白瓷器轻盈通透。 浅燕麦粗陶杯柔和融入亮调背景。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for High-Key vs Low-Key Intrinsic (高调与低调固有色调搭配): 同一北窗漫射光静物桌与三器皿坐标锁死对照：全员象牙白浅燕麦高调瓷器 → 深炭黑铸铁/墨绿釉/深胡桃低调器物",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1631/N1703/before",
+      "file": "before-f4e40a18.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "f4e40a1842dc8d0d0ba115b75a5723589bfddf2b8491d0eac076095e7a1fa339",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 高调与低调固有色调搭配",
+      "alt": "处理后对照：置换为深炭黑铸铁与深褐哑光陶碟，沉稳厚重。 置换为深墨绿窑变釉杯，于暗调中泛出克制微光。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for High-Key vs Low-Key Intrinsic (高调与低调固有色调搭配): 同一北窗漫射光静物桌与三器皿坐标锁死对照：全员象牙白浅燕麦高调瓷器 → 深炭黑铸铁/墨绿釉/深胡桃低调器物",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1631/N1703/after",
+      "file": "after-80f2f62b.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "80f2f62b32f48bf3c587457602a63e444439269ab0c95b87db08e6f26f520476",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

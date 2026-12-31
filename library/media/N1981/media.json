@@ -1,0 +1,43 @@
+{
+  "id": "N1981",
+  "items": [
+    {
+      "role": "video",
+      "subject": "情景重演调查纪录片",
+      "alt": "冷白百叶窗斜影证人侧坐切雨夜钨丝灯走廊风衣背影推门",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Reenactment Investigative Doc (情景重演调查纪录片): 1280x720 30fps 8.0s demonstrating 4-act timeline (证人访谈, 暗廊重演, 口供对照, 留白收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2072/N1981/video",
+      "file": "video-f268296a.mp4",
+      "poster": "video-f268296a.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "f268296a9008c060c1dca27c927946af6dffb5c47d2c8ff96cae56f2ac0db678",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "情景重演调查纪录片 · 主幕帧",
+      "alt": "冷白百叶窗斜影证人侧坐切雨夜钨丝灯走廊风衣背影推门",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Reenactment Investigative Doc (情景重演调查纪录片): 1280x720 30fps 8.0s demonstrating 4-act timeline (证人访谈, 暗廊重演, 口供对照, 留白收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2072/N1981/cover",
+      "file": "example-2a9c8b72.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "68e0bd0890178e114faf0a3d301ff99f941b4845d0e942f0fc25ce3c154143bf",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

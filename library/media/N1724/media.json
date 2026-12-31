@@ -1,0 +1,39 @@
+{
+  "id": "N1724",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 天鹅绒与灯芯绒方向绒光",
+      "alt": "处理前基准：普通深墨绿哑光棉布，正反亮度一致。 均匀平坦无纵向条纹结构。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Velvet Sheen & Corduroy Wales (天鹅绒与灯芯绒方向绒光): 同一双深墨绿褶皱面料锁死对照：普通平纹哑光棉布 → 重磅真丝天鹅绒掠射宝石绿绒光 + 宽条灯芯绒顺逆色差",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1656/N1724/before",
+      "file": "before-a6852bdb.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "a6852bdb125898e46cc21322c706460f314ddb28b76d7df370e5e805793dd56b",
+      "at": "2026-12-31T09:16:49"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 天鹅绒与灯芯绒方向绒光",
+      "alt": "处理后对照：迎光面沉暗近黑，折脊边缘掠射明亮宝石绿绒光。 平行圆润纵向绒条清晰立体，顺逆抚痕明暗分明。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Velvet Sheen & Corduroy Wales (天鹅绒与灯芯绒方向绒光): 同一双深墨绿褶皱面料锁死对照：普通平纹哑光棉布 → 重磅真丝天鹅绒掠射宝石绿绒光 + 宽条灯芯绒顺逆色差",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1656/N1724/after",
+      "file": "after-24e48f3d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "24e48f3d4f9961113eb1a485a59d727b88d4879d7439cf7554555afca8ddea27",
+      "at": "2026-12-31T09:16:49"
+    }
+  ]
+}

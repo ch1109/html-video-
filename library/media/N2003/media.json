@@ -1,0 +1,43 @@
+{
+  "id": "N2003",
+  "items": [
+    {
+      "role": "video",
+      "subject": "盲测对照挑战实验片",
+      "alt": "明亮测试台三只无标素白茶杯并排切年轻人闭眼端杯专注细品",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Blind Test Challenge Format (盲测对照挑战实验片): 1280x720 30fps 8.0s demonstrating 4-act timeline (规则隐标, 样品并排, 闭眼细品, 悬念揭晓).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2101/N2003/video",
+      "file": "video-d04ff364.mp4",
+      "poster": "video-d04ff364.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "d04ff364ea79022c9f340f21a23c4e777695b789d82d9872fc4d79956602d7c6",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "盲测对照挑战实验片 · 主幕帧",
+      "alt": "明亮测试台三只无标素白茶杯并排切年轻人闭眼端杯专注细品",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Blind Test Challenge Format (盲测对照挑战实验片): 1280x720 30fps 8.0s demonstrating 4-act timeline (规则隐标, 样品并排, 闭眼细品, 悬念揭晓).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2101/N2003/cover",
+      "file": "example-7a533030.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "30dc2eb953d9c22c43d6f56a1bea2cc6585b0ac140d7cd9cbee09edd345fd0b3",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

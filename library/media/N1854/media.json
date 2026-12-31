@@ -1,0 +1,39 @@
+{
+  "id": "N1854",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 倾斜失稳原片",
+      "alt": "实拍机位稳定与虚拟运镜重投影（Before：滚转倾斜 12° 带来强烈眩晕失稳。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for 3D Camera Stabilization & Reprojection (实拍机位稳定与虚拟运镜重投影): 倾斜失稳原片 vs 三维稳定成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1861/N1854/before",
+      "file": "before-0696a91d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "4dd42a9b093f1ac437b3d56671df756de9ddc80bc1906cc83a142e30a67235b8",
+      "at": "2026-12-31T12:29:53"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 三维稳定成片",
+      "alt": "实拍机位稳定与虚拟运镜重投影（After：海岸地平线严格水平笔直沉稳通透。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for 3D Camera Stabilization & Reprojection (实拍机位稳定与虚拟运镜重投影): 倾斜失稳原片 vs 三维稳定成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1861/N1854/after",
+      "file": "after-57140073.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "39d323d16c40976c5b2810e5a3808900e6491af1b750f0fdf3386da41acf799d",
+      "at": "2026-12-31T12:29:53"
+    }
+  ]
+}

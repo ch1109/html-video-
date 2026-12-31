@@ -1,0 +1,43 @@
+{
+  "id": "N1993",
+  "items": [
+    {
+      "role": "video",
+      "subject": "节拍可视化音频短片",
+      "alt": "暗房哑光开盘机黄铜导轮特写切声波激荡银白法拉第几何波纹",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Audio Visualizer Film (节拍可视化音频短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (声学静物, 纹路初振, 共振几何, 低频归寂).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2089/N1993/video",
+      "file": "video-0624d2b3.mp4",
+      "poster": "video-0624d2b3.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "0624d2b3c7c3c1a4c20355a44c44c783b72dba3b58891912c37456f126011f45",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "节拍可视化音频短片 · 主幕帧",
+      "alt": "暗房哑光开盘机黄铜导轮特写切声波激荡银白法拉第几何波纹",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Audio Visualizer Film (节拍可视化音频短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (声学静物, 纹路初振, 共振几何, 低频归寂).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2089/N1993/cover",
+      "file": "example-5de3e62d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "63eecf2e179a10375c5171bbb11ed8a94f155f93407e92059967be93622779f8",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

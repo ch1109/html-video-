@@ -1,0 +1,39 @@
+{
+  "id": "N1721",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 青瓷冰裂纹厚润釉面",
+      "alt": "处理前基准：温润半透明龙泉粉青厚釉。 平滑如冰无任何裂纹。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Celadon Glaze & Crackle Lines (青瓷冰裂纹厚润釉面): 同一青瓷杯腹超微距锁死对照：龙泉粉青无开片玉质厚釉 → 传世哥窑金丝铁线纵横开片釉",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1653/N1721/before",
+      "file": "before-b51a31a7.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "b51a31a7656c9d6f3609fb4ce66ddec0ff54a504b5922865893498898eb1227b",
+      "at": "2026-12-31T09:16:49"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 青瓷冰裂纹厚润釉面",
+      "alt": "处理后对照：浅米灰青玻化厚釉，层层入骨晶莹柔和。 深黑粗铁线与淡琥珀细金丝交错叠加自然延展。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Celadon Glaze & Crackle Lines (青瓷冰裂纹厚润釉面): 同一青瓷杯腹超微距锁死对照：龙泉粉青无开片玉质厚釉 → 传世哥窑金丝铁线纵横开片釉",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1653/N1721/after",
+      "file": "after-ef84c1dd.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "ef84c1ddbcd63476d527f98f658f545481ca4af98fd547dc77cdb415759bd1e7",
+      "at": "2026-12-31T09:16:49"
+    }
+  ]
+}

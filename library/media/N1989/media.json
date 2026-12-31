@@ -1,0 +1,43 @@
+{
+  "id": "N1989",
+  "items": [
+    {
+      "role": "video",
+      "subject": "公益倡议短片",
+      "alt": "阳光梧桐公园长椅与橘猫切冷调退潮海滩孤寂透明旧塑料瓶",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Public Awareness Short (公益倡议短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (温柔日常, 反差提示, 冷暖对冲, 冷静留白).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2085/N1989/video",
+      "file": "video-26896fce.mp4",
+      "poster": "video-26896fce.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "26896fce7b4c38869869951ab48df73e180545cba3611ad2f480ffc173585cdb",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "公益倡议短片 · 主幕帧",
+      "alt": "阳光梧桐公园长椅与橘猫切冷调退潮海滩孤寂透明旧塑料瓶",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Public Awareness Short (公益倡议短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (温柔日常, 反差提示, 冷暖对冲, 冷静留白).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2085/N1989/cover",
+      "file": "example-0fba24d9.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "6ddfaf892d24082967c7806338a96958053dd62ba724463b6673117a0a07002b",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

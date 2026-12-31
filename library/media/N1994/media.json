@@ -1,0 +1,43 @@
+{
+  "id": "N1994",
+  "items": [
+    {
+      "role": "video",
+      "subject": "伪新闻突发播报片",
+      "alt": "冷灰演播室白发主播直视镜头切暴雨夜黄雨衣记者手持话筒",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Mock News Broadcast Short (伪新闻突发播报片): 1280x720 30fps 8.0s demonstrating 4-act timeline (严肃开播, 切入连线, 雨夜异动, 信号定格).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2090/N1994/video",
+      "file": "video-c1d11698.mp4",
+      "poster": "video-c1d11698.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "c1d11698f45a866cb5c7f89b201a515c670294225743e5c1c4d1ac927b7ec745",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "伪新闻突发播报片 · 主幕帧",
+      "alt": "冷灰演播室白发主播直视镜头切暴雨夜黄雨衣记者手持话筒",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Mock News Broadcast Short (伪新闻突发播报片): 1280x720 30fps 8.0s demonstrating 4-act timeline (严肃开播, 切入连线, 雨夜异动, 信号定格).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2090/N1994/cover",
+      "file": "example-adb30e92.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "b0ec108022be3edc86b47de44dcb47d13d20cf98b84d69032b064b86dbc370fd",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

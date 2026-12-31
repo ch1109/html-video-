@@ -1,0 +1,43 @@
+{
+  "id": "N2001",
+  "items": [
+    {
+      "role": "video",
+      "subject": "第一人称日常纪实日志",
+      "alt": "清晨阳台端白马克杯俯望安静街区切夜晚暖黄台灯皮笔记本",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for First-Person Daily Vlog (第一人称日常纪实日志): 1280x720 30fps 8.0s demonstrating 4-act timeline (晨光起手, 窗边呼吸, 日暮转场, 夜灯收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2099/N2001/video",
+      "file": "video-a7fd6341.mp4",
+      "poster": "video-a7fd6341.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "a7fd634145f0e5ec5dba556c980817b987efc96b093e3a87b3e18eca059e2e82",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "第一人称日常纪实日志 · 主幕帧",
+      "alt": "清晨阳台端白马克杯俯望安静街区切夜晚暖黄台灯皮笔记本",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for First-Person Daily Vlog (第一人称日常纪实日志): 1280x720 30fps 8.0s demonstrating 4-act timeline (晨光起手, 窗边呼吸, 日暮转场, 夜灯收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2099/N2001/cover",
+      "file": "example-5966a035.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "f606acf679c477db74aeadab45e69975ca49b496fcc9edfeed28770f814192fe",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

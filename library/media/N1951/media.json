@@ -1,0 +1,61 @@
+{
+  "id": "N1951",
+  "items": [
+    {
+      "role": "video",
+      "subject": "节目分级与内容预警牌",
+      "alt": "深炭黑高对比分级与光敏提示预警牌停留后切入正片",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Content Rating & Warning Slate (节目分级与内容预警牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2018/N1951/video",
+      "file": "video-d6f8f8b1.mp4",
+      "poster": "video-d6f8f8b1.jpg",
+      "code": "video-d6f8f8b1.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "d6f8f8b1bab416d522a01fa3d21c656fa2e984f10b1640820b503abef76b136a",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 节目分级与内容预警牌",
+      "alt": "深炭黑高对比分级与光敏提示预警牌停留后切入正片",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Content Rating & Warning Slate (节目分级与内容预警牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2018/N1951/kf1",
+      "file": "kf1-d6f8f8b1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "5072a2e2301f5036e5efee585f6d346a4f9ba7c5e4de446e2452f98b7c254a7e",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 节目分级与内容预警牌",
+      "alt": "深炭黑高对比分级与光敏提示预警牌停留后切入正片",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Content Rating & Warning Slate (节目分级与内容预警牌) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2018/N1951/kf2",
+      "file": "kf2-d6f8f8b1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "bb64dde0602fc58973091ff3398f19d9ade3a3c4ca349e28e85fc14a0bb209f2",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

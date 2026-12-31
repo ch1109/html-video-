@@ -1,0 +1,39 @@
+{
+  "id": "N1741",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 千鸟格与格纹交错图案",
+      "alt": "处理前基准：平直僵硬普通黑白棋盘方格。 缺乏经纬交错中间灰度阶梯。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Houndstooth & Vichy Plaid (千鸟格与格纹交错图案): 同一黑白毛呢织物俯拍锁死对照：单调生硬等宽棋盘方格 → 左正负形咬合千鸟格 + 右层次丰富复古维希格纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1674/N1741/before",
+      "file": "before-64445d2f.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "64445d2f271eb086c001e2ade1ac65a8d652767628d0f1bb919db8520616460f",
+      "at": "2026-12-31T09:28:21"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 千鸟格与格纹交错图案",
+      "alt": "处理后对照：演化为经典犬牙正负形精确咬合的千鸟格纹。 经纬叠色呈现出黑白灰三阶层次丰富的复古格纹。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Houndstooth & Vichy Plaid (千鸟格与格纹交错图案): 同一黑白毛呢织物俯拍锁死对照：单调生硬等宽棋盘方格 → 左正负形咬合千鸟格 + 右层次丰富复古维希格纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1674/N1741/after",
+      "file": "after-3c26ab69.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3c26ab6945a1cece1815f1b0df1da6bc9583d8e9660247c1c2c1295253691f2d",
+      "at": "2026-12-31T09:28:21"
+    }
+  ]
+}

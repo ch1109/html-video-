@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-22 抽奖中奖名单滚动浮层</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #181715;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    function sampleX(t) {
+      return ((1 - 3 * p2x + 3 * p1x) * t + (3 * p2x - 6 * p1x)) * t * t + 3 * p1x * t;
+    }
+    function sampleY(t) {
+      return ((1 - 3 * p2y + 3 * p1y) * t + (3 * p2y - 6 * p1y)) * t * t + 3 * p1y * t;
+    }
+    function sampleDX(t) {
+      return (3 * (1 - 3 * p2x + 3 * p1x) * t + 2 * (3 * p2x - 6 * p1x)) * t + 3 * p1x;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleDX(t);
+        if (Math.abs(dx) < 1e-6) break;
+        t -= (sampleX(t) - x) / dx;
+      }
+      return sampleY(clamp(t, 0, 1));
+    };
+  }
+
+  const easeOut = cubicBezier(0.22, 1, 0.36, 1);
+  const easeBrake = cubicBezier(0.12, 0.94, 0.24, 1);
+
+  const NAMES = [
+    '林*舟', '陈*宁', '周*远', '顾*白', '陆*安',
+    '许*青', '沈*微', '宋*明', '江*岚', '唐*川',
+    '苏*言', '叶*清'
+  ];
+
+  // 3 reels land on 林*舟 (0), 陈*宁 (1), 顾*白 (3)
+  const REELS = [
+    { targetIdx: 0, spins: 2, stopAt: 2.38, idTag: 'NO.01' },
+    { targetIdx: 1, spins: 2, stopAt: 2.49, idTag: 'NO.02' },
+    { targetIdx: 3, spins: 2, stopAt: 2.60, idTag: 'NO.03' }
+  ];
+
+  function drawBackground(sec) {
+    // Deep charcoal studio backdrop with subtle warm gold ambient vignette
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 80, W * 0.5, H * 0.5, 760);
+    bg.addColorStop(0, '#26231F');
+    bg.addColorStop(0.6, '#1B1917');
+    bg.addColorStop(1, '#121110');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm studio key light arcs (very restrained)
+    const drift = Math.sin(sec * 0.8) * 14;
+    const glow = ctx.createRadialGradient(W * 0.5 + drift, 180, 20, W * 0.5, 220, 440);
+    glow.addColorStop(0, 'rgba(204, 166, 98, 0.14)');
+    glow.addColorStop(1, 'rgba(204, 166, 98, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Swiss architectural framing hairlines
+    ctx.strokeStyle = 'rgba(218, 198, 162, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(128, 72, 1024, 576);
+  }
+
+  function drawOverlay(sec) {
+    const pIn = easeOut(clamp(sec / 0.45, 0, 1));
+    const pLockAll = easeOut(clamp((sec - 2.60) / 0.50, 0, 1));
+    const pHint = easeOut(clamp((sec - 2.75) / 0.55, 0, 1));
+
+    const panelW = 860;
+    const panelH = 340;
+    const panelX = (W - panelW) * 0.5;
+    const panelY = 186 + (1 - pIn) * 16;
+
+    ctx.save();
+    ctx.globalAlpha = pIn;
+
+    // Main charcoal-gold floating viewport
+    ctx.fillStyle = 'rgba(24, 22, 20, 0.94)';
+    ctx.fillRect(panelX, panelY, panelW, panelH);
+
+    // Crisp hairline border transitioning to warm amber on winner lock
+    ctx.strokeStyle = pLockAll > 0.05
+      ? 'rgba(210, 168, 96,' + (0.28 + 0.52 * pLockAll).toFixed(3) + ')'
+      : 'rgba(235, 226, 210, 0.16)';
+    ctx.lineWidth = 1.25;
+    ctx.strokeRect(panelX + 0.5, panelY + 0.5, panelW - 1, panelH - 1);
+
+    // Top thin champagne-gold accent bar
+    ctx.fillStyle = '#C9A15A';
+    ctx.fillRect(panelX, panelY, panelW * (0.22 + 0.78 * pLockAll), 2.5);
+
+    // Header row inside overlay
+    const headerY = panelY + 38;
+    ctx.fillStyle = '#C9A15A';
+    ctx.font = '600 13px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(sec >= 2.60 ? 'DRAW COMPLETE  //  3 WINNERS LOCKED' : 'LIVE DRAW  //  ROLLING SELECTION', panelX + 36, headerY);
+
+    ctx.fillStyle = '#F2EDE4';
+    ctx.font = '600 20px ' + FONT_SANS;
+    ctx.textAlign = 'right';
+    ctx.fillText('本场幸运观众名单', panelX + panelW - 36, headerY);
+
+    // Divider line
+    ctx.fillStyle = 'rgba(235, 226, 210, 0.10)';
+    ctx.fillRect(panelX + 36, panelY + 64, panelW - 72, 1);
+
+    // Central horizontal 3-slot rolling window
+    const winX = panelX + 36;
+    const winY = panelY + 86;
+    const winW = panelW - 72;
+    const winH = 166;
+    const colGap = 20;
+    const colW = (winW - colGap * 2) / 3;
+    const rowH = 62;
+
+    for (let r = 0; r < REELS.length; r++) {
+      const reel = REELS[r];
+      const cx = winX + r * (colW + colGap);
+      const tNorm = clamp(sec / reel.stopAt, 0, 1);
+      const eased = easeBrake(tNorm);
+      const isStopped = sec >= reel.stopAt;
+      const lockLocal = easeOut(clamp((sec - reel.stopAt) / 0.35, 0, 1));
+
+      // Velocity estimate for subtle rolling blur feel
+      const nextEased = easeBrake(clamp((sec + 0.016) / reel.stopAt, 0, 1));
+      const speed = isStopped ? 0 : Math.abs(nextEased - eased) * 60;
+
+      // Slot background
+      ctx.save();
+      ctx.fillStyle = isStopped ? 'rgba(201, 161, 90, 0.09)' : 'rgba(255, 250, 240, 0.03)';
+      ctx.fillRect(cx, winY, colW, winH);
+
+      // Clip inside slot window
+      ctx.beginPath();
+      ctx.rect(cx, winY, colW, winH);
+      ctx.clip();
+
+      // Total item travel distance
+      const totalItems = reel.spins * NAMES.length + reel.targetIdx + (r * 3);
+      const startOffset = r * 3;
+      const posFloat = startOffset + (totalItems - startOffset) * eased;
+      const centerY = winY + winH * 0.5;
+
+      // Draw visible items around posFloat
+      const baseIdx = Math.floor(posFloat);
+      const frac = posFloat - baseIdx;
+
+      for (let d = -2; d <= 2; d++) {
+        const idx = ((baseIdx + d) % NAMES.length + NAMES.length) % NAMES.length;
+        const itemY = centerY + (d - frac) * rowH;
+        const dist = Math.abs(itemY - centerY);
+        const proximity = clamp(1 - dist / (winH * 0.56), 0, 1);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Center locked winner is bright champagne ivory; adjacent faded
+        const isCenter = dist < 14 && isStopped;
+        ctx.font = (isCenter ? '700 32px ' : '500 26px ') + FONT_SANS;
+
+        if (speed > 0.35) {
+          // Subtle vertical motion echo while rolling fast
+          ctx.fillStyle = 'rgba(242, 237, 228,' + (proximity * 0.25).toFixed(3) + ')';
+          ctx.fillText(NAMES[idx], cx + colW * 0.5, itemY - 8);
+          ctx.fillText(NAMES[idx], cx + colW * 0.5, itemY + 8);
+        }
+
+        ctx.fillStyle = isCenter
+          ? '#F6EFE0'
+          : 'rgba(235, 226, 210,' + (proximity * (isStopped ? 0.22 : 0.78)).toFixed(3) + ')';
+        ctx.fillText(NAMES[idx], cx + colW * 0.5, itemY);
+      }
+
+      // Top & bottom soft gradient masks inside slot
+      const topMask = ctx.createLinearGradient(cx, winY, cx, winY + 46);
+      topMask.addColorStop(0, 'rgba(24, 22, 20, 0.96)');
+      topMask.addColorStop(1, 'rgba(24, 22, 20, 0)');
+      ctx.fillStyle = topMask;
+      ctx.fillRect(cx, winY, colW, 46);
+
+      const botMask = ctx.createLinearGradient(cx, winY + winH - 46, cx, winY + winH);
+      botMask.addColorStop(0, 'rgba(24, 22, 20, 0)');
+      botMask.addColorStop(1, 'rgba(24, 22, 20, 0.96)');
+      ctx.fillStyle = botMask;
+      ctx.fillRect(cx, winY + winH - 46, colW, 46);
+
+      // Center lock highlight band inside slot
+      const bandH = 60;
+      const bandY = centerY - bandH * 0.5;
+      ctx.strokeStyle = isStopped
+        ? 'rgba(214, 172, 98,' + (0.4 + 0.55 * lockLocal).toFixed(3) + ')'
+        : 'rgba(235, 226, 210, 0.14)';
+      ctx.lineWidth = isStopped ? 1.5 : 1;
+      ctx.strokeRect(cx + 10, bandY, colW - 20, bandH);
+
+      // Small corner index label
+      ctx.fillStyle = isStopped ? '#D6AC62' : 'rgba(235, 226, 210, 0.36)';
+      ctx.font = '500 11px ' + FONT_MONO;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(reel.idTag, cx + 12, winY + 10);
+
+      ctx.restore();
+    }
+
+    // Bottom claim instruction bar (reveals after 2.60s lock)
+    const footY = panelY + 286;
+    if (pHint > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = pHint;
+      ctx.fillStyle = 'rgba(201, 161, 90, 0.14)';
+      ctx.fillRect(panelX + 36, footY - 18, panelW - 72, 36);
+
+      // Left warm amber accent tick
+      ctx.fillStyle = '#D6AC62';
+      ctx.fillRect(panelX + 36, footY - 18, 3, 36);
+
+      ctx.fillStyle = '#E8CFA0';
+      ctx.font = '500 15.5px ' + FONT_SANS;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('恭喜以上 3 位中奖观众 · 请于 24 小时内私信核验', panelX + panelW * 0.5, footY + 0.5);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = 'rgba(235, 226, 210, 0.38)';
+      ctx.font = '400 14px ' + FONT_SANS;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('系统正在随机抽取本场中奖名单…', panelX + panelW * 0.5, footY);
+    }
+
+    ctx.restore();
+  }
+
+  function drawGuide(sec) {
+    if (isExport) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(235, 226, 210, 0.42)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s', 128, 656);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground(t);
+    drawOverlay(t);
+    drawGuide(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

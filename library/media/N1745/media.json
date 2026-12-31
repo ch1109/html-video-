@@ -1,0 +1,39 @@
+{
+  "id": "N1745",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 击凸压凹无墨浮雕肌理",
+      "alt": "处理前基准：正面平光下几乎完全隐身。 纸面素白平坦难辨高低。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Blind Emboss & Deboss Relief (击凸压凹无墨浮雕肌理): 同一 400g 象牙白纯棉特种纸锁死对照：正面平光浮雕隐身 → 18° 掠射侧光亮脊鼓起击凸与沉谷聚影压凹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1678/N1745/before",
+      "file": "before-6b02b190.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "6b02b190aed295918ea6b79a78a2960d7a0d7071ce6e4b41e3f0d8d304e1520c",
+      "at": "2026-12-31T09:52:39"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 击凸压凹无墨浮雕肌理",
+      "alt": "处理后对照：受光侧亮脊清晰鼓起，背光侧落下柔和挺拔微影。 沉入纸芯形成清晰阴影槽谷，锐利呈现压印厚度。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Blind Emboss & Deboss Relief (击凸压凹无墨浮雕肌理): 同一 400g 象牙白纯棉特种纸锁死对照：正面平光浮雕隐身 → 18° 掠射侧光亮脊鼓起击凸与沉谷聚影压凹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1678/N1745/after",
+      "file": "after-1492e1a6.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "1492e1a602794efab7870bb9723bee8cef427d7a18bc65c02df5eaee6ba1066f",
+      "at": "2026-12-31T09:52:39"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "N1980",
+  "items": [
+    {
+      "role": "video",
+      "subject": "医学与生态机理演示片",
+      "alt": "翡翠绿叶脉晨露背光微距切琉璃培养皿悬浮琥珀微珠结构",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Bio & Ecology Mechanism Demo (医学与生态机理演示片): 1280x720 30fps 8.0s demonstrating 4-act timeline (宏观切入, 微观推进, 机制交互, 结构总览).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2066/N1980/video",
+      "file": "video-0d493bee.mp4",
+      "poster": "video-0d493bee.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "0d493beef97bc4f62502c761845e39a498686857f10d50976576846c1a816970",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "医学与生态机理演示片 · 主幕帧",
+      "alt": "翡翠绿叶脉晨露背光微距切琉璃培养皿悬浮琥珀微珠结构",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Bio & Ecology Mechanism Demo (医学与生态机理演示片): 1280x720 30fps 8.0s demonstrating 4-act timeline (宏观切入, 微观推进, 机制交互, 结构总览).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2066/N1980/cover",
+      "file": "example-80c03312.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "31c72540e323a7e4a76140dd8d17396a42175c16a6106d5ab01a38ab2915f39b",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

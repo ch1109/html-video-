@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-24 Slit-Scan Time Displacement</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #18191C;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280, H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = window.location.search.indexOf('export=1') !== -1;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Offscreen pixel buffers for fast, buttery-smooth analytical slit-scan rendering
+  const SRC_W = 140, SRC_H = 110;
+  const LIN_W = 240, LIN_H = 260;
+  const RAD_W = 250, RAD_H = 250;
+
+  function makeBuf(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const g = c.getContext('2d');
+    return { canvas: c, ctx: g, img: g.createImageData(w, h), w, h };
+  }
+
+  const srcBuf = makeBuf(SRC_W, SRC_H);
+  const linBuf = makeBuf(LIN_W, LIN_H);
+  const radBuf = makeBuf(RAD_W, RAD_H);
+
+  // Analytical motion source evaluated at normalized coordinates u,v in [-1, 1] and ANY time t
+  // Combines an articulated pendulum bob, luminous concentric wave rings, and phase-evolving harmonic sweep
+  // Distinct evolution across 0.90s, 2.50s, 4.20s
+  function sampleSourceRGB(u, v, t, out, idx) {
+    // Base dark charcoal optical chamber
+    let r = 24, g = 26, b = 31;
+
+    // Harmonic frequency modulation over time for distinct 0.90s / 2.50s / 4.20s signatures
+    const freqMod = 1.0 + 0.35 * Math.sin(t * 0.65);
+
+    // 1. Concentric oscillating wave rings centered on a gently orbiting focal point
+    const wcx = Math.sin(t * 1.45) * 0.34;
+    const wcy = Math.cos(t * 1.15) * 0.24;
+    const dw = Math.hypot(u - wcx, v - wcy);
+    const wave = Math.sin(dw * 16.5 * freqMod - t * 6.2);
+    const waveEnv = Math.exp(-dw * 1.45);
+    const ringBand = Math.max(0, wave) * waveEnv;
+
+    // Slate-teal & silver-ivory interference rings
+    r += ringBand * 84;
+    g += ringBand * 124;
+    b += ringBand * 136;
+
+    // 2. Primary swinging pendulum bob (warm ivory + ochre core)
+    const swingAng = Math.sin(t * 2.55) * 0.92 + Math.sin(t * 5.1) * 0.14;
+    const px = Math.sin(swingAng) * 0.66;
+    const py = -0.78 + Math.cos(swingAng) * 1.24;
+    const dp = Math.hypot(u - px, v - py);
+
+    // Pendulum arm (thin luminous ivory filament from pivot (0, -0.78) to (px, py))
+    const ax = px, ay = py + 0.78;
+    const al2 = ax * ax + ay * ay + 1e-5;
+    let proj = ((u) * ax + (v + 0.78) * ay) / al2;
+    if (proj >= 0 && proj <= 1) {
+      const lx = ax * proj;
+      const ly = -0.78 + ay * proj;
+      const dl = Math.hypot(u - lx, v - ly);
+      const armGlow = Math.exp(-(dl * dl) / 0.00055);
+      r += armGlow * 170;
+      g += armGlow * 165;
+      b += armGlow * 155;
+    }
+
+    // Pendulum bob body (warm parchment ivory + amber rim)
+    const bobCore = Math.exp(-(dp * dp) / 0.022);
+    const bobRim = Math.exp(-Math.pow(dp - 0.21, 2) / 0.0022);
+    r += bobCore * 224 + bobRim * 210;
+    g += bobCore * 204 + bobRim * 140;
+    b += bobCore * 172 + bobRim * 76;
+
+    // 3. Secondary counter-phase orbital ribbon bead (terracotta-amber)
+    const ox = Math.cos(t * 3.1 + 0.7) * 0.56;
+    const oy = Math.sin(t * 2.05) * 0.54;
+    const do2 = Math.hypot(u - ox, v - oy);
+    const orbCore = Math.exp(-(do2 * do2) / 0.015);
+    r += orbCore * 214;
+    g += orbCore * 132;
+    b += orbCore * 74;
+
+    // Subtle fine scanline texture for optical instrument feel
+    const grain = 0.96 + 0.04 * Math.sin(v * 64);
+
+    out[idx]     = r * grain > 255 ? 255 : (r * grain) | 0;
+    out[idx + 1] = g * grain > 255 ? 255 : (g * grain) | 0;
+    out[idx + 2] = b * grain > 255 ? 255 : (b * grain) | 0;
+    out[idx + 3] = 255;
+  }
+
+  function renderSourceBuffer(t) {
+    const data = srcBuf.img.data;
+    for (let y = 0; y < SRC_H; y++) {
+      const v = (y / (SRC_H - 1)) * 2 - 1;
+      for (let x = 0; x < SRC_W; x++) {
+        const u = (x / (SRC_W - 1)) * 2 - 1;
+        sampleSourceRGB(u, v, t, data, (y * SRC_W + x) * 4);
+      }
+    }
+    srcBuf.ctx.putImageData(srcBuf.img, 0, 0);
+  }
+
+  // Linear Slit-Scan: X axis unfolds time window [t - TAU_LIN, t] sampling central vertical slit u = 0
+  const TAU_LIN = 2.6;
+  function renderLinearSlitBuffer(t) {
+    const data = linBuf.img.data;
+    for (let x = 0; x < LIN_W; x++) {
+      const uTime = x / (LIN_W - 1); // 0 = oldest (left), 1 = newest (right)
+      const sampleT = t - (1 - uTime) * TAU_LIN;
+      // Subtle slit offset scan drift for silk weave depth
+      const slitU = Math.sin(sampleT * 0.4) * 0.06;
+      for (let y = 0; y < LIN_H; y++) {
+        const v = (y / (LIN_H - 1)) * 2 - 1;
+        sampleSourceRGB(slitU, v, sampleT, data, (y * LIN_W + x) * 4);
+      }
+    }
+    linBuf.ctx.putImageData(linBuf.img, 0, 0);
+  }
+
+  // Radial Time Displacement: concentric rings from center (delay=0) to outer rim (delay=TAU_RAD)
+  const TAU_RAD = 2.2;
+  function renderRadialBuffer(t) {
+    const data = radBuf.img.data;
+    for (let y = 0; y < RAD_H; y++) {
+      const v = (y / (RAD_H - 1)) * 2 - 1;
+      for (let x = 0; x < RAD_W; x++) {
+        const u = (x / (RAD_W - 1)) * 2 - 1;
+        const r = Math.hypot(u, v);
+        const delay = Math.min(1.45, r) * TAU_RAD;
+        const sampleT = t - delay;
+        sampleSourceRGB(u, v, sampleT, data, (y * RAD_W + x) * 4);
+      }
+    }
+    radBuf.ctx.putImageData(radBuf.img, 0, 0);
+  }
+
+  function drawFrameBox(x, y, w, h, code, cn, en) {
+    ctx.fillStyle = '#1E2025';
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = '#2E323A';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+
+    ctx.textAlign = 'left';
+    ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#C99252';
+    ctx.fillText(code, x, y - 10);
+
+    ctx.font = '500 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#E4E7EE';
+    ctx.fillText(cn, x + 28, y - 10);
+
+    ctx.textAlign = 'right';
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#737B8A';
+    ctx.fillText(en, x + w, y - 10);
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, sec));
+
+    renderSourceBuffer(t);
+    renderLinearSlitBuffer(t);
+    renderRadialBuffer(t);
+
+    // Background
+    ctx.fillStyle = '#18191C';
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.textAlign = 'left';
+    ctx.font = '600 14px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#E8EBF0';
+    ctx.fillText('实时视频狭缝扫描与时空延迟实验台', 40, 34);
+
+    ctx.font = '11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#707886';
+    ctx.fillText('SLIT-SCAN TIME DISPLACEMENT  ·  LINEAR & RADIAL TEMPORAL FIELDS', 284, 34);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#A0A8B6';
+    ctx.fillText('T = ' + t.toFixed(2) + 's / 5.00s', W - 40, 34);
+
+    // --- LEFT COLUMN: Miniature Source Monitor (top) + Telemetry & Delay Curve (bottom) ---
+    const srcX = 40, srcY = 82, srcW = 248, srcH = 194;
+    drawFrameBox(srcX, srcY, srcW, srcH, '00', '原运动源', 'LIVE SOURCE');
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(srcBuf.canvas, srcX + 1, srcY + 1, srcW - 2, srcH - 2);
+
+    // Slit line indicator on source monitor
+    const slitLineX = srcX + srcW * 0.5;
+    ctx.strokeStyle = 'rgba(214, 136, 76, 0.85)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(slitLineX, srcY + 2);
+    ctx.lineTo(slitLineX, srcY + srcH - 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Concentric radial scan guide rings on source monitor
+    ctx.strokeStyle = 'rgba(124, 174, 188, 0.38)';
+    ctx.lineWidth = 1;
+    for (let r = 24; r <= 72; r += 24) {
+      ctx.beginPath();
+      ctx.arc(srcX + srcW * 0.5, srcY + srcH * 0.5, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Left bottom: Clean mathematical specification & temporal window telemetry
+    const infoY = srcY + srcH + 28;
+    ctx.strokeStyle = '#2A2E36';
+    ctx.beginPath();
+    ctx.moveTo(srcX, infoY);
+    ctx.lineTo(srcX + srcW, infoY);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.font = '600 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#C99252';
+    ctx.fillText('TEMPORAL SAMPLING KERNELS', srcX, infoY + 24);
+
+    ctx.font = '11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#C8CFD9';
+    ctx.fillText('LINEAR:  I(x,y) = S(0, y, t - Δt_x)', srcX, infoY + 50);
+    ctx.fillText('         Δt_x ∈ [0.00s, 2.60s]', srcX, infoY + 70);
+    ctx.fillText('RADIAL:  I(r,θ) = S(r, θ, t - Δt_r)', srcX, infoY + 102);
+    ctx.fillText('         Δt_r = (r / R) · 2.20s', srcX, infoY + 122);
+
+    // Visual delay curve diagram
+    const diagY = infoY + 156;
+    const diagH = 128;
+    ctx.fillStyle = '#1C1E23';
+    ctx.fillRect(srcX, diagY, srcW, diagH);
+    ctx.strokeStyle = '#2B2F37';
+    ctx.strokeRect(srcX + 0.5, diagY + 0.5, srcW - 1, diagH - 1);
+
+    // Plot live pendulum phase wave inside mini oscilloscope
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const u = i / 120;
+      const st = t - (1 - u) * TAU_LIN;
+      const val = Math.sin(st * 2.55) * 0.72 + Math.sin(st * 5.1) * 0.14;
+      const px = srcX + 12 + u * (srcW - 24);
+      const py = diagY + diagH * 0.5 - val * (diagH * 0.34);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = '#C99252';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Secondary orbital wave
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const u = i / 120;
+      const st = t - (1 - u) * TAU_LIN;
+      const val = Math.cos(st * 3.1 + 0.7) * 0.55;
+      const px = srcX + 12 + u * (srcW - 24);
+      const py = diagY + diagH * 0.5 - val * (diagH * 0.34);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = '#6D9DA9';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#737B8A';
+    ctx.fillText('PHASE OSCILLOSCOPE  [t-2.6s → t]', srcX + 10, diagY + 18);
+
+    // --- CENTER-LEFT PANEL: Linear Slit-Scan ---
+    const linX = 316, linY = 82, linW = 444, linH = 574;
+    drawFrameBox(linX, linY, linW, linH, '01', '纵向线性狭缝扫描', 'LINEAR SLIT-SCAN · X = TIME');
+    ctx.drawImage(linBuf.canvas, linX + 1, linY + 1, linW - 2, linH - 2);
+
+    // Time axis ruler along bottom of linear slit-scan
+    ctx.strokeStyle = 'rgba(232, 235, 240, 0.25)';
+    ctx.beginPath();
+    for (let k = 0; k <= 4; k++) {
+      const rx = linX + (k / 4) * linW;
+      ctx.moveTo(rx + 0.5, linY + linH - 8);
+      ctx.lineTo(rx + 0.5, linY + linH);
+    }
+    ctx.stroke();
+
+    // Leading-edge live slit cursor at right boundary
+    ctx.strokeStyle = 'rgba(214, 136, 76, 0.85)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(linX + linW - 2, linY + 1);
+    ctx.lineTo(linX + linW - 2, linY + linH - 1);
+    ctx.stroke();
+
+    // --- RIGHT PANEL: Radial Time Displacement ---
+    const radX = 784, radY = 82, radW = 456, radH = 574;
+    drawFrameBox(radX, radY, radW, radH, '02', '径向圆环时间延迟', 'RADIAL TIME DISPLACEMENT · R = DELAY');
+
+    // Draw square-aspect radial field centered inside right panel
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(radX + 1, radY + 1, radW - 2, radH - 2);
+    ctx.clip();
+    ctx.fillStyle = '#181A1F';
+    ctx.fillRect(radX + 1, radY + 1, radW - 2, radH - 2);
+
+    const sq = Math.min(radW - 24, radH - 24);
+    const rx0 = radX + (radW - sq) * 0.5;
+    const ry0 = radY + (radH - sq) * 0.5;
+    ctx.drawImage(radBuf.canvas, rx0, ry0, sq, sq);
+
+    // Subtle concentric delay calibration rings
+    const rcx = radX + radW * 0.5;
+    const rcy = radY + radH * 0.5;
+    ctx.strokeStyle = 'rgba(232, 235, 240, 0.14)';
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= 3; k++) {
+      ctx.beginPath();
+      ctx.arc(rcx, rcy, (sq * 0.5) * (k / 3), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // Center t=0 marker
+    ctx.beginPath();
+    ctx.arc(rcx, rcy, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#C99252';
+    ctx.fill();
+    ctx.restore();
+
+    // Footer ruler
+    ctx.textAlign = 'left';
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6B7382';
+    ctx.fillText('LEFT: Δt(x) SILK WAVEFORM   |   RIGHT: Δt(r) SPACETIME SPIRAL RIPPLE', 40, 692);
+
+    const barW = 220;
+    ctx.fillStyle = '#262A32';
+    ctx.fillRect(W - 40 - barW, 686, barW, 3);
+    ctx.fillStyle = '#C99252';
+    ctx.fillRect(W - 40 - barW, 686, barW * (t / DURATION), 3);
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(loop);
+    }
+    window.requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

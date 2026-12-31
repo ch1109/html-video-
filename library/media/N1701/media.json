@@ -1,0 +1,39 @@
+{
+  "id": "N1701",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 同相跨彩度阶梯配色",
+      "alt": "处理前基准：与右侧完全同为刺眼满饱和青绿。 毫无过渡阶梯差异，整体平面发闷死板。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Monochromatic Chroma Ramp (同相跨彩度阶梯配色): 同一象牙白棉纸 4 矩形色卡坐标锁死对照：四块刺眼均质高饱和青绿 → 同色相 L=0.65 下四档彩度阶梯递增",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1628/N1701/before",
+      "file": "before-1a5ccd3d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "1a5ccd3d87a235022df586d83f8136bcc051b27d56006cb38b8a5488c248b364",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 同相跨彩度阶梯配色",
+      "alt": "处理后对照：收敛为素灰绿与鼠尾草绿，胜任柔和背景与容器。 落位柔和青绿过渡阶，承接常规交互与辅助标注。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Monochromatic Chroma Ramp (同相跨彩度阶梯配色): 同一象牙白棉纸 4 矩形色卡坐标锁死对照：四块刺眼均质高饱和青绿 → 同色相 L=0.65 下四档彩度阶梯递增",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1628/N1701/after",
+      "file": "after-ec04d602.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "ec04d6026d25b76fa0dd4bff0ba6f8d52381677f101d3656b83ef4d5bedb0b8d",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

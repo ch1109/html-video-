@@ -1,0 +1,43 @@
+{
+  "id": "N1987",
+  "items": [
+    {
+      "role": "video",
+      "subject": "建筑空间穿行一镜片",
+      "alt": "清水混凝土狭长回廊天光尽头切镜面水池倒映原木悬挑庭院",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Architectural One-Shot Tour (建筑空间穿行一镜片): 1280x720 30fps 8.0s demonstrating 4-act timeline (压缩暗廊, 光口牵引, 豁然开朗, 倒影静观).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2083/N1987/video",
+      "file": "video-b8484801.mp4",
+      "poster": "video-b8484801.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "b8484801b4491cfe02c0eff1a63716042fc310b5926151dc11155ca7906ec01a",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "建筑空间穿行一镜片 · 主幕帧",
+      "alt": "清水混凝土狭长回廊天光尽头切镜面水池倒映原木悬挑庭院",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Architectural One-Shot Tour (建筑空间穿行一镜片): 1280x720 30fps 8.0s demonstrating 4-act timeline (压缩暗廊, 光口牵引, 豁然开朗, 倒影静观).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2083/N1987/cover",
+      "file": "example-9aec011f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "706d7d3310eca46bdf16cf38ab95097c5ec512aadcf322bb44248fd3c88238d6",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

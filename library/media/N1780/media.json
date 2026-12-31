@@ -1,0 +1,27 @@
+{
+  "id": "N1780",
+  "items": [
+    {
+      "role": "video",
+      "subject": "体积守恒动态微幅呼吸",
+      "alt": "纯白画册底并置对照均匀缩放反例（面积忽大忽小）与体积守恒呼吸（scaleX=1/scaleY，面积恒定 1.000），附实时等宽面积读数。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Volume-Preserving Breathing (体积守恒动态微幅呼吸) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P1/W1741/N1780/video",
+      "file": "video-ff2c5aa2.mp4",
+      "poster": "video-ff2c5aa2.jpg",
+      "code": "video-ff2c5aa2.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "ff2c5aa226350e2181c8274e0eca82da6da894d493282f1e9f8a56512cda588a",
+      "at": "2026-12-31T10:53:58"
+    }
+  ]
+}

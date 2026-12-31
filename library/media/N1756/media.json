@@ -1,0 +1,39 @@
+{
+  "id": "N1756",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 极简留白画廊与光井中庭",
+      "alt": "基准态：均质平光缺少天窗方向性。 均质基础灰白粘土面。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Minimalist Lightwell Atrium (极简留白画廊与光井中庭): 同一美术馆光井中庭白模锁死对照：平光均质灰模 → 统一微水泥清澈天光斜切柔影",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1707/N1756/before",
+      "file": "before-723448ab.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "723448ab5521ff3cf84a48c4dda145422200434d712aaca71bbcef0ba0524229",
+      "at": "2026-12-31T10:09:56"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 极简留白画廊与光井中庭",
+      "alt": "终渲态：清澈自然日光自顶部斜切而入，拖出利落柔影。 统一哑光微水泥微弱明度差，安静纯粹耐看。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Minimalist Lightwell Atrium (极简留白画廊与光井中庭): 同一美术馆光井中庭白模锁死对照：平光均质灰模 → 统一微水泥清澈天光斜切柔影",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1707/N1756/after",
+      "file": "after-499c4557.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "499c45570e4d1fa44f85919c2e498133bdc09a155a9af96747745b325304c642",
+      "at": "2026-12-31T10:09:56"
+    }
+  ]
+}

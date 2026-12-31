@@ -1,0 +1,39 @@
+{
+  "id": "N1925",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 线性炸黄白",
+      "alt": "实时引擎电影级影调映射与片场对色（Before：高光硬生生截断成刺眼死黄白块。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for ACES Filmic Tone Mapping (实时引擎电影级影调映射与片场对色): 线性炸黄白 vs ACES滚降态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1975/N1925/before",
+      "file": "before-9898538f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "35d3ca5612b14d5a13826dc413e1ca24c92bdf55f85904b400c7bacc0195b4dc",
+      "at": "2026-12-31T14:35:43"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · ACES滚降态",
+      "alt": "实时引擎电影级影调映射与片场对色（After：丝滑褪至温润杏金与琥珀橙层次。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for ACES Filmic Tone Mapping (实时引擎电影级影调映射与片场对色): 线性炸黄白 vs ACES滚降态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1975/N1925/after",
+      "file": "after-21e795eb.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "4793e901eb0877fa0f0486239fa5ae5835d1e29e60febd6b3ed04676b0d57a6e",
+      "at": "2026-12-31T14:35:43"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1922",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 过暗糊轮廓",
+      "alt": "暗环境与亮环境监看伽马校准（Before：过暗发闷侦探大衣几乎融死背景。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Viewing Gamma 2.4 vs 2.2 Match (暗环境与亮环境监看伽马校准): 过暗糊轮廓 vs Gamma2.2适配.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1972/N1922/before",
+      "file": "before-c452249f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "fcd738c0a1d1b186548eee6d977b2c163355356ca7d4882ed3db293ee62f84da",
+      "at": "2026-12-31T14:29:38"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · Gamma2.2适配",
+      "alt": "暗环境与亮环境监看伽马校准（After：适度抬升暗部清晰托出砖缝与衣褶。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Viewing Gamma 2.4 vs 2.2 Match (暗环境与亮环境监看伽马校准): 过暗糊轮廓 vs Gamma2.2适配.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1972/N1922/after",
+      "file": "after-dc9352f1.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "b17a18208a91d6aa7660fcd370e66b3cdce73025b266252cf1f47c302f37163a",
+      "at": "2026-12-31T14:29:38"
+    }
+  ]
+}

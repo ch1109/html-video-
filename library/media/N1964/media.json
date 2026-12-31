@@ -1,0 +1,61 @@
+{
+  "id": "N1964",
+  "items": [
+    {
+      "role": "video",
+      "subject": "论文法规与原件出处卡",
+      "alt": "左下字幕上方展开清晰结构化文献出处卡并标明卷页年份",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Citation & Source Reference Card (论文法规与原件出处卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2039/N1964/video",
+      "file": "video-8a0ebe62.mp4",
+      "poster": "video-8a0ebe62.jpg",
+      "code": "video-8a0ebe62.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "8a0ebe62cf2a5ad8f22dadde028c8964953283f57079080f3e7910667cf24842",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 论文法规与原件出处卡",
+      "alt": "左下字幕上方展开清晰结构化文献出处卡并标明卷页年份",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Citation & Source Reference Card (论文法规与原件出处卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2039/N1964/kf1",
+      "file": "kf1-8a0ebe62.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "dac9b2231ddfed1efd21ad442f909c4b30567aa6c75492293581ae5b59757aec",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 论文法规与原件出处卡",
+      "alt": "左下字幕上方展开清晰结构化文献出处卡并标明卷页年份",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Citation & Source Reference Card (论文法规与原件出处卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2039/N1964/kf2",
+      "file": "kf2-8a0ebe62.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "832c643ab42adbeff92357b4541068c5390de810a29a7fb7024a064032af2d19",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

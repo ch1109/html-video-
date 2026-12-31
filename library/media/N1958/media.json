@@ -1,0 +1,61 @@
+{
+  "id": "N1958",
+  "items": [
+    {
+      "role": "video",
+      "subject": "演播室肩上大屏插窗",
+      "alt": "主播留白区右上精确落位肩上插窗并完成两则快讯翻转",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Over-the-Shoulder Graphic Box (演播室肩上大屏插窗) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2029/N1958/video",
+      "file": "video-875c302b.mp4",
+      "poster": "video-875c302b.jpg",
+      "code": "video-875c302b.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "875c302bc50b2eabf72543f2c38160efae5e2a9cc8404f3b7574e0aa049dac50",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 演播室肩上大屏插窗",
+      "alt": "主播留白区右上精确落位肩上插窗并完成两则快讯翻转",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Over-the-Shoulder Graphic Box (演播室肩上大屏插窗) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2029/N1958/kf1",
+      "file": "kf1-875c302b.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "e691e6c48b652cbd291352d1de4a00ad83f9f2896bf801b0b993b5214904776e",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 演播室肩上大屏插窗",
+      "alt": "主播留白区右上精确落位肩上插窗并完成两则快讯翻转",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Over-the-Shoulder Graphic Box (演播室肩上大屏插窗) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2029/N1958/kf2",
+      "file": "kf2-875c302b.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "ff1371185788cb4a4427d95903498be61693d8e23855aea8f8346d1310b49ac7",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

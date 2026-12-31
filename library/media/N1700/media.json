@@ -1,0 +1,39 @@
+{
+  "id": "N1700",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 冷暖色温固有对比",
+      "alt": "处理前基准：与前景圆球同属冷灰蓝，前后空间平缓黏连。 冷灰蓝球体悄然融入背景缺乏前进张力。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Warm-Cold Intrinsic Depth (冷暖色温固有对比): 同一均匀中性光石膏几何静物锁死对照：全员冷灰蓝平缓层次 → 背景冷蓝灰退后 + 前景圆球暖琥珀赭石跃出",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1627/N1700/before",
+      "file": "before-7bf11ed7.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "7bf11ed75851f3230292e723785887c194d70cb97cca14e1cb0b2038fc4bf0e9",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 冷暖色温固有对比",
+      "alt": "处理后对照：保持清冷蓝灰退后属性，安静铺开景深底幕。 转为温润暖琥珀赭石，零光影改动即跃向前景。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Warm-Cold Intrinsic Depth (冷暖色温固有对比): 同一均匀中性光石膏几何静物锁死对照：全员冷灰蓝平缓层次 → 背景冷蓝灰退后 + 前景圆球暖琥珀赭石跃出",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1627/N1700/after",
+      "file": "after-0f845e63.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "0f845e634795dcb0e0616d3b7649bbebf940b867f34fd7b1e97caffdfb3f886e",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

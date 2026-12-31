@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-14 刚体链条与多摆混沌 / Chaos Multi-Double Pendulum</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #121316;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = window.location.search.indexOf("export=1") !== -1;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  // =========================================================================
+  // PRECOMPUTE 12 COUPLED DOUBLE PENDULUMS VIA DETERMINISTIC RK4
+  // Initial angle separation: exactly 0.002 rad between adjacent pendulums
+  // =========================================================================
+  const N_PEND = 12;
+  const FPS = 60;
+  const TOTAL_FRAMES = Math.round(DURATION * FPS); // 300
+  const SUBSTEPS = 10;
+  const TIME_SCALE = 1.68; // tuned so 0-1.5s sync, 1.5-3.2s split, 3.2-5.0s full bloom
+  const DT = (1.0 / (FPS * SUBSTEPS)) * TIME_SCALE;
+
+  const G = 16.5;
+  const L1 = 1.0;
+  const L2 = 1.0;
+  const M1 = 1.0;
+  const M2 = 1.0;
+
+  const PIVOT_X = W * 0.5;
+  const PIVOT_Y = 278;
+  const ARM_PX = 148;
+
+  // Store snapshots [frame][pend] -> {x1, y1, x2, y2, th1, th2}
+  const frames = [];
+
+  // Mineral spectrum palette: cool slate-cyan -> pearl silver -> warm copper
+  const mineralPalette = (function buildPalette() {
+    const stops = [
+      [104, 168, 184], // cool mineral cyan
+      [154, 186, 198], // mist slate-blue
+      [212, 217, 224], // pearl silver-gray
+      [216, 178, 134], // brushed bronze-sand
+      [204, 128, 84]   // warm oxidized copper
+    ];
+    const out = [];
+    for (let i = 0; i < N_PEND; i++) {
+      const u = i / (N_PEND - 1);
+      const pos = u * (stops.length - 1);
+      const idx = Math.min(stops.length - 2, Math.floor(pos));
+      const f = pos - idx;
+      const c0 = stops[idx], c1 = stops[idx + 1];
+      const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+      const g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+      const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
+      out.push({
+        rgb: r + "," + g + "," + b,
+        hex: "rgb(" + r + "," + g + "," + b + ")"
+      });
+    }
+    return out;
+  })();
+
+  function deriv(s) {
+    const th1 = s[0], th2 = s[1], w1 = s[2], w2 = s[3];
+    const d = th1 - th2;
+    const sinD = Math.sin(d);
+    const cosD = Math.cos(d);
+    const den1 = (2 * M1 + M2 - M2 * Math.cos(2 * d));
+
+    const dw1 = (
+      -G * (2 * M1 + M2) * Math.sin(th1)
+      - M2 * G * Math.sin(th1 - 2 * th2)
+      - 2 * sinD * M2 * (w2 * w2 * L2 + w1 * w1 * L1 * cosD)
+    ) / (L1 * den1);
+
+    const dw2 = (
+      2 * sinD * (
+        w1 * w1 * L1 * (M1 + M2)
+        + G * (M1 + M2) * Math.cos(th1)
+        + w2 * w2 * L2 * M2 * cosD
+      )
+    ) / (L2 * den1);
+
+    return [w1, w2, dw1, dw2];
+  }
+
+  function rk4Step(s, dt) {
+    const k1 = deriv(s);
+    const s2 = [s[0] + 0.5 * dt * k1[0], s[1] + 0.5 * dt * k1[1], s[2] + 0.5 * dt * k1[2], s[3] + 0.5 * dt * k1[3]];
+    const k2 = deriv(s2);
+    const s3 = [s[0] + 0.5 * dt * k2[0], s[1] + 0.5 * dt * k2[1], s[2] + 0.5 * dt * k2[2], s[3] + 0.5 * dt * k2[3]];
+    const k3 = deriv(s3);
+    const s4 = [s[0] + dt * k3[0], s[1] + dt * k3[1], s[2] + dt * k3[2], s[3] + dt * k3[3]];
+    const k4 = deriv(s4);
+    return [
+      s[0] + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+      s[1] + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
+      s[2] + (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]),
+      s[3] + (dt / 6) * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3])
+    ];
+  }
+
+  (function precomputePendulums() {
+    const states = [];
+    for (let i = 0; i < N_PEND; i++) {
+      // Exact 0.002 rad offset across 12 pendulums (high-energy chaotic release)
+      states.push([2.24 + i * 0.002, 2.12, 0.0, 0.0]);
+    }
+
+    function pushSnap() {
+      const arr = new Array(N_PEND);
+      for (let i = 0; i < N_PEND; i++) {
+        const th1 = states[i][0];
+        const th2 = states[i][1];
+        const x1 = PIVOT_X + Math.sin(th1) * ARM_PX;
+        const y1 = PIVOT_Y + Math.cos(th1) * ARM_PX;
+        const x2 = x1 + Math.sin(th2) * ARM_PX;
+        const y2 = y1 + Math.cos(th2) * ARM_PX;
+        arr[i] = { x1, y1, x2, y2, th1, th2 };
+      }
+      frames.push(arr);
+    }
+
+    pushSnap();
+    for (let f = 1; f <= TOTAL_FRAMES; f++) {
+      for (let sub = 0; sub < SUBSTEPS; sub++) {
+        for (let i = 0; i < N_PEND; i++) {
+          states[i] = rk4Step(states[i], DT);
+        }
+      }
+      pushSnap();
+    }
+  })();
+
+  // =========================================================================
+  // RENDERING
+  // =========================================================================
+  function drawApparatusBackdrop() {
+    ctx.fillStyle = "#121316";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle museum spotlight centered on pivot apparatus
+    const bgGrad = ctx.createRadialGradient(PIVOT_X, PIVOT_Y + 40, 40, PIVOT_X, PIVOT_Y + 40, 620);
+    bgGrad.addColorStop(0, "rgba(32, 36, 44, 0.38)");
+    bgGrad.addColorStop(1, "rgba(10, 11, 14, 0.55)");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    // Precision concentric protractor dial
+    ctx.strokeStyle = "rgba(216, 222, 232, 0.065)";
+    ctx.lineWidth = 1;
+    [ARM_PX, ARM_PX * 2, ARM_PX * 2.25].forEach((r, idx) => {
+      if (idx === 2) ctx.setLineDash([3, 6]);
+      else ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(PIVOT_X, PIVOT_Y, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // Degree ticks around outer calibration ring (R = ARM_PX * 2.08)
+    const tickR = ARM_PX * 2.08;
+    ctx.beginPath();
+    for (let deg = 0; deg < 360; deg += 5) {
+      const rad = (deg * Math.PI) / 180;
+      const major = deg % 30 === 0;
+      const len = major ? 10 : (deg % 15 === 0 ? 6 : 3);
+      ctx.moveTo(PIVOT_X + Math.cos(rad) * tickR, PIVOT_Y + Math.sin(rad) * tickR);
+      ctx.lineTo(PIVOT_X + Math.cos(rad) * (tickR + len), PIVOT_Y + Math.sin(rad) * (tickR + len));
+    }
+    ctx.strokeStyle = "rgba(216, 222, 232, 0.14)";
+    ctx.stroke();
+
+    // Vertical & horizontal precision axis hairlines
+    ctx.strokeStyle = "rgba(216, 222, 232, 0.06)";
+    ctx.beginPath();
+    ctx.moveTo(PIVOT_X + 0.5, 56);
+    ctx.lineTo(PIVOT_X + 0.5, H - 56);
+    ctx.moveTo(140, PIVOT_Y + 0.5);
+    ctx.lineTo(W - 140, PIVOT_Y + 0.5);
+    ctx.stroke();
+
+    // Minimalist structural mounting strut above pivot
+    ctx.strokeStyle = "rgba(216, 222, 232, 0.18)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(PIVOT_X, 64);
+    ctx.lineTo(PIVOT_X, PIVOT_Y - 12);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPendulums(fFloat) {
+    const f0 = Math.floor(fFloat);
+    const f1 = Math.min(TOTAL_FRAMES, f0 + 1);
+    const frac = fFloat - f0;
+
+    // 1. Draw smooth luminous mineral-spectrum trails for tip bob (x2, y2)
+    const trailWindow = 96; // 1.6s ribbon history
+    const startF = Math.max(0, f0 - trailWindow);
+    const totalSegs = f0 - startF;
+
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    if (totalSegs > 1) {
+      const buckets = 22;
+      for (let i = 0; i < N_PEND; i++) {
+        const col = mineralPalette[i];
+        for (let b = 0; b < buckets; b++) {
+          const k0 = startF + Math.floor((b / buckets) * totalSegs);
+          const k1 = startF + Math.floor(((b + 1) / buckets) * totalSegs);
+          const u = (b + 1) / buckets;
+          ctx.strokeStyle = "rgba(" + col.rgb + "," + (0.03 + 0.64 * u * u).toFixed(3) + ")";
+          ctx.lineWidth = 0.75 + 2.35 * u;
+          ctx.beginPath();
+          for (let k = k0; k <= k1; k++) {
+            const p = frames[k][i];
+            if (k === k0) ctx.moveTo(p.x2, p.y2);
+            else ctx.lineTo(p.x2, p.y2);
+          }
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+
+    // 2. Draw articulated rigid arms & bob masses
+    let minTh2 = Infinity, maxTh2 = -Infinity;
+    ctx.save();
+    for (let i = 0; i < N_PEND; i++) {
+      const a = frames[f0][i];
+      const b = frames[f1][i];
+      const x1 = a.x1 + (b.x1 - a.x1) * frac;
+      const y1 = a.y1 + (b.y1 - a.y1) * frac;
+      const x2 = a.x2 + (b.x2 - a.x2) * frac;
+      const y2 = a.y2 + (b.y2 - a.y2) * frac;
+      const th2 = a.th2 + (b.th2 - a.th2) * frac;
+      if (th2 < minTh2) minTh2 = th2;
+      if (th2 > maxTh2) maxTh2 = th2;
+
+      const col = mineralPalette[i];
+
+      // Upper arm (pivot -> joint 1)
+      ctx.strokeStyle = "rgba(" + col.rgb + ", 0.42)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(PIVOT_X, PIVOT_Y);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+
+      // Lower arm (joint 1 -> tip bob 2)
+      ctx.strokeStyle = "rgba(" + col.rgb + ", 0.72)";
+      ctx.lineWidth = 1.75;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      // Joint 1 pin
+      ctx.fillStyle = "rgba(" + col.rgb + ", 0.85)";
+      ctx.beginPath();
+      ctx.arc(x1, y1, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Restrained soft glow on tip bob
+      const hg = ctx.createRadialGradient(x2, y2, 1, x2, y2, 14);
+      hg.addColorStop(0, "rgba(" + col.rgb + ", 0.45)");
+      hg.addColorStop(1, "rgba(" + col.rgb + ", 0)");
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(x2, y2, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tip bob core
+      ctx.fillStyle = col.hex;
+      ctx.beginPath();
+      ctx.arc(x2, y2, 4.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Precision central pivot bearing
+    ctx.fillStyle = "#121316";
+    ctx.beginPath();
+    ctx.arc(PIVOT_X, PIVOT_Y, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(220, 226, 234, 0.75)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(PIVOT_X, PIVOT_Y, 10, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#E6EAF0";
+    ctx.beginPath();
+    ctx.arc(PIVOT_X, PIVOT_Y, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    return ((maxTh2 - minTh2) * 180) / Math.PI;
+  }
+
+  function drawHUD(t, spreadDeg) {
+    // Top-left title
+    ctx.fillStyle = "#ECEFF4";
+    ctx.font = "500 18px " + SANS;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("刚体链条与多摆混沌", 52, 36);
+
+    ctx.fillStyle = "rgba(184, 194, 206, 0.56)";
+    ctx.font = "400 11px " + MONO;
+    ctx.fillText("F16-P1-14  /  CHAOS MULTI-DOUBLE PENDULUM", 228, 35);
+
+    // Top-right telemetry
+    let regime = "01 · COHERENT SYNC";
+    let regCol = "#96B8C6";
+    if (t >= 3.2) { regime = "03 · LYAPUNOV CHAOTIC BLOOM"; regCol = "#CC8C5A"; }
+    else if (t >= 1.5) { regime = "02 · PHASE BIFURCATION"; regCol = "#D4D9E0"; }
+
+    ctx.fillStyle = regCol;
+    ctx.font = "500 11px " + MONO;
+    ctx.textAlign = "right";
+    ctx.fillText(regime + "   |   N=12   Δθ₀=0.002 rad   RK4", W - 52, 35);
+
+    // Bottom-left phase dispersion readout & mineral palette legend
+    ctx.fillStyle = "rgba(184, 194, 206, 0.62)";
+    ctx.font = "400 11px " + MONO;
+    ctx.textAlign = "left";
+    ctx.fillText(
+      "PHASE SPREAD Δθ₂ = " + spreadDeg.toFixed(1) + "°",
+      52,
+      H - 36
+    );
+
+    // Compact mineral spectrum swatch bar
+    for (let i = 0; i < N_PEND; i++) {
+      ctx.fillStyle = mineralPalette[i].hex;
+      ctx.fillRect(238 + i * 10, H - 44, 8, 8);
+    }
+
+    // Bottom timeline bar
+    const barX = 52, barY = H - 22, barW = W - 104;
+    ctx.fillStyle = "rgba(216, 222, 232, 0.10)";
+    ctx.fillRect(barX, barY, barW, 2);
+
+    [1.5, 3.2].forEach((ts) => {
+      const sx = barX + (ts / DURATION) * barW;
+      ctx.fillStyle = "rgba(216, 222, 232, 0.42)";
+      ctx.fillRect(sx, barY - 4, 1, 10);
+    });
+
+    ctx.fillStyle = regCol;
+    ctx.fillRect(barX, barY, barW * clamp(t / DURATION, 0, 1), 2);
+
+    ctx.fillStyle = "rgba(184, 194, 206, 0.62)";
+    ctx.textAlign = "right";
+    ctx.fillText("T = " + t.toFixed(2) + "s / 5.00s", W - 52, H - 36);
+  }
+
+  function renderFrame(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    const fFloat = clamp(t * FPS, 0, TOTAL_FRAMES);
+
+    drawApparatusBackdrop();
+    const spreadDeg = drawPendulums(fFloat);
+    drawHUD(t, spreadDeg);
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

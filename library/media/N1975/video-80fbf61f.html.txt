@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-26 合规免责与风险提示条</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #16191D;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    function sampleX(t) {
+      return ((1 - 3 * p2x + 3 * p1x) * t + (3 * p2x - 6 * p1x)) * t * t + 3 * p1x * t;
+    }
+    function sampleY(t) {
+      return ((1 - 3 * p2y + 3 * p1y) * t + (3 * p2y - 6 * p1y)) * t * t + 3 * p1y * t;
+    }
+    function sampleDX(t) {
+      return (3 * (1 - 3 * p2x + 3 * p1x) * t + 2 * (3 * p2x - 6 * p1x)) * t + 3 * p1x;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleDX(t);
+        if (Math.abs(dx) < 1e-6) break;
+        t -= (sampleX(t) - x) / dx;
+      }
+      return sampleY(clamp(t, 0, 1));
+    };
+  }
+
+  const easeOut = cubicBezier(0.22, 1, 0.36, 1);
+
+  // Sample normalized financial/scientific historical interval data (illustrative)
+  const SAMPLES = [
+    0.34, 0.39, 0.36, 0.44, 0.49, 0.45, 0.52, 0.58,
+    0.55, 0.62, 0.68, 0.64, 0.71, 0.75, 0.72, 0.79, 0.84
+  ];
+  const BAND_HALF = [
+    0.09, 0.10, 0.09, 0.11, 0.10, 0.12, 0.11, 0.10,
+    0.11, 0.12, 0.11, 0.10, 0.12, 0.11, 0.10, 0.11, 0.10
+  ];
+
+  function drawBackground() {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#1A1E23');
+    bg.addColorStop(0.65, '#15181C');
+    bg.addColorStop(1, '#111317');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawUpperChartVisual(sec) {
+    // Upper 78% visual zone: y = 72..484 (safe left/right = 128..1152)
+    const left = 148;
+    const right = 1132;
+    const top = 128;
+    const bottom = 446;
+    const chartW = right - left;
+    const chartH = bottom - top;
+
+    // Header metadata inside top safe zone
+    ctx.save();
+    ctx.fillStyle = '#C8A86B';
+    ctx.fillRect(left, 78, 28, 2.5);
+
+    ctx.fillStyle = 'rgba(232, 229, 222, 0.88)';
+    ctx.font = '600 18px ' + FONT_SANS;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('周期波动与历史区间样本示意', left + 40, 79);
+
+    ctx.fillStyle = 'rgba(216, 214, 208, 0.44)';
+    ctx.font = '500 12px ' + FONT_MONO;
+    ctx.textAlign = 'right';
+    ctx.fillText('INTERVAL MODEL  //  ILLUSTRATIVE DATA', right, 79);
+
+    // Subtle horizontal grid lines & y-axis labels
+    const rows = 4;
+    for (let i = 0; i <= rows; i++) {
+      const gy = top + (chartH / rows) * i;
+      ctx.strokeStyle = i === rows ? 'rgba(232, 229, 222, 0.20)' : 'rgba(232, 229, 222, 0.07)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(left, gy);
+      ctx.lineTo(right, gy);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(216, 214, 208, 0.36)';
+      ctx.font = '400 11px ' + FONT_MONO;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(100 - i * 25) + '%', left - 12, gy);
+    }
+
+    // Subtle vertical period ticks
+    const labels = ['T-01', 'T-05', 'T-09', 'T-13', 'T-17'];
+    for (let i = 0; i < labels.length; i++) {
+      const gx = left + (chartW / (labels.length - 1)) * i;
+      ctx.strokeStyle = 'rgba(232, 229, 222, 0.05)';
+      ctx.beginPath();
+      ctx.moveTo(gx, top);
+      ctx.lineTo(gx, bottom);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(216, 214, 208, 0.38)';
+      ctx.font = '400 11px ' + FONT_MONO;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(labels[i], gx, bottom + 10);
+    }
+
+    // Progressive curve reveal across 0.0 -> 3.6s
+    const drawProg = easeOut(clamp(sec / 3.6, 0, 1));
+    const maxStep = (SAMPLES.length - 1) * drawProg;
+    const breath = Math.sin(sec * 1.4) * 0.008;
+
+    function getPoint(idxFloat) {
+      const i0 = Math.floor(idxFloat);
+      const i1 = Math.min(SAMPLES.length - 1, i0 + 1);
+      const f = idxFloat - i0;
+      const val = SAMPLES[i0] + (SAMPLES[i1] - SAMPLES[i0]) * f + breath;
+      const band = BAND_HALF[i0] + (BAND_HALF[i1] - BAND_HALF[i0]) * f;
+      const x = left + (idxFloat / (SAMPLES.length - 1)) * chartW;
+      const y = bottom - val * chartH;
+      return { x: x, y: y, yTop: bottom - (val + band) * chartH, yBot: bottom - (val - band) * chartH, val: val };
+    }
+
+    if (drawProg > 0.01) {
+      const steps = Math.max(2, Math.floor(maxStep * 8));
+      const pts = [];
+      for (let s = 0; s <= steps; s++) {
+        pts.push(getPoint((s / steps) * maxStep));
+      }
+
+      // Shaded historical confidence interval band
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].yTop);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].yTop);
+      for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i].x, pts[i].yBot);
+      ctx.closePath();
+      const bandGrad = ctx.createLinearGradient(0, top, 0, bottom);
+      bandGrad.addColorStop(0, 'rgba(110, 154, 140, 0.22)');
+      bandGrad.addColorStop(1, 'rgba(110, 154, 140, 0.04)');
+      ctx.fillStyle = bandGrad;
+      ctx.fill();
+
+      // Main refined champagne-gold curve
+      ctx.strokeStyle = '#D4B272';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+
+      // Active leading sample head & vertical hairline drop
+      const head = pts[pts.length - 1];
+      ctx.strokeStyle = 'rgba(212, 178, 114, 0.32)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(head.x, head.y);
+      ctx.lineTo(head.x, bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#16191D';
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#E6C88C';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Compact floating value readout beside head
+      const pctText = Math.round(head.val * 100) + '.0';
+      const labelX = head.x > right - 76 ? head.x - 56 : head.x + 12;
+      ctx.fillStyle = 'rgba(232, 229, 222, 0.85)';
+      ctx.font = '600 12px ' + FONT_MONO;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('IDX ' + pctText, labelX, head.y - 14);
+    }
+
+    ctx.restore();
+  }
+
+  function drawSubtitleAndDisclaimer(sec) {
+    // Tier 2: High-legibility centered primary subtitle (y = 548)
+    const pSub = easeOut(clamp((sec - 0.35) / 0.60, 0, 1));
+    if (pSub > 0.001) {
+      const subText = '本片仅展示行业通用原理与历史区间样本';
+      const subY = 550 + (1 - pSub) * 10;
+
+      ctx.save();
+      ctx.globalAlpha = pSub;
+      ctx.font = '500 26px ' + FONT_SANS;
+      const tw = ctx.measureText(subText).width;
+      const padX = 28;
+      const boxH = 48;
+
+      // Subtle restrained dark translucent backing for broadcast subtitle readability
+      ctx.fillStyle = 'rgba(12, 14, 17, 0.72)';
+      ctx.fillRect((W - tw) * 0.5 - padX, subY - boxH * 0.5, tw + padX * 2, boxH);
+
+      ctx.fillStyle = '#F2EFE8';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(subText, W * 0.5, subY + 0.5);
+      ctx.restore();
+    }
+
+    // Tier 3: Bottom safe-margin low-distraction compliance disclaimer strip (y = 636)
+    // Clean >60px breathing separation from primary subtitle — zero collision!
+    const pDisc = easeOut(clamp((sec - 0.80) / 0.65, 0, 1));
+    if (pDisc > 0.001) {
+      const discY = 636;
+      ctx.save();
+      ctx.globalAlpha = pDisc;
+
+      // Subtle hairline divider above disclaimer strip
+      ctx.fillStyle = 'rgba(232, 229, 222, 0.10)';
+      ctx.fillRect(148, discY - 18, 984, 1);
+
+      ctx.fillStyle = 'rgba(218, 215, 208, 0.58)';
+      ctx.font = '400 13px ' + FONT_SANS;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('* 示例内容不构成任何投资或专业建议 · 数据均为示意', W * 0.5, discY);
+      ctx.restore();
+    }
+  }
+
+  function drawGuide(sec) {
+    if (isExport) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(218, 215, 208, 0.36)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s', 148, 666);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground();
+    drawUpperChartVisual(t);
+    drawSubtitleAndDisclaimer(t);
+    drawGuide(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

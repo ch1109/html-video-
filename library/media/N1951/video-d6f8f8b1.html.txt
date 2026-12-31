@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-02 · 节目分级与内容预警牌</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #111214;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  function easeInOut(t) {
+    return cubicBezier(0.65, 0, 0.35, 1, t);
+  }
+
+  function drawWarmPaperOpening(sec, revealP) {
+    // Bright warm paper-tone main program opening revealed after 3.6s
+    const paperGrad = ctx.createLinearGradient(0, 0, W, H);
+    paperGrad.addColorStop(0, '#F5F1E9');
+    paperGrad.addColorStop(0.6, '#EFE9DD');
+    paperGrad.addColorStop(1, '#E7DFD0');
+    ctx.fillStyle = paperGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm sunlit architectural diagonal wash
+    const sunGrad = ctx.createRadialGradient(W * 0.78, H * 0.22, 40, W * 0.78, H * 0.22, 660);
+    sunGrad.addColorStop(0, 'rgba(255, 252, 244, 0.75)');
+    sunGrad.addColorStop(1, 'rgba(245, 241, 233, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Swiss architectural grid lines on warm paper
+    ctx.strokeStyle = 'rgba(30, 32, 36, 0.06)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(128.5, 72);
+    ctx.lineTo(128.5, H - 72);
+    ctx.moveTo(W - 128.5, 72);
+    ctx.lineTo(W - 128.5, H - 72);
+    ctx.moveTo(128, 72.5);
+    ctx.lineTo(W - 128, 72.5);
+    ctx.moveTo(128, H - 72.5);
+    ctx.lineTo(W - 128, H - 72.5);
+    ctx.stroke();
+
+    // Opening title choreography
+    const titleP = easeOut(norm(sec, 3.85, 4.85));
+    const liftY = (1 - titleP) * 18;
+    ctx.save();
+    ctx.globalAlpha = clamp(titleP, 0, 1);
+
+    ctx.font = '500 12px ' + MONO;
+    ctx.fillStyle = '#7A7266';
+    ctx.textBaseline = 'top';
+    ctx.fillText('CHAPTER 04  ·  MAIN FEATURE', 128, 286 + liftY);
+
+    ctx.font = '600 44px ' + SANS;
+    ctx.fillStyle = '#181A1D';
+    ctx.fillText('光影结构与空间叙事', 128, 316 + liftY);
+
+    // Hairline rule
+    ctx.fillStyle = '#B85D3B';
+    ctx.fillRect(128, 382 + liftY, 64 * titleP, 2);
+
+    ctx.font = '400 16px ' + SANS;
+    ctx.fillStyle = '#57524A';
+    ctx.fillText('正片开场 · 暖纸影调基准画面', 128, 400 + liftY);
+
+    ctx.restore();
+  }
+
+  function drawWarningSlate(sec, exitP) {
+    const enterBadge = easeOut(norm(sec, 0.0, 0.55));
+    const enterCopy = easeOut(norm(sec, 0.16, 0.78));
+    const enterRule = easeOut(norm(sec, 0.08, 0.65));
+
+    // Progress bar fills cleanly during hold phase 0.80s -> 3.60s
+    const readProgress = clamp(norm(sec, 0.80, 3.60), 0, 1);
+
+    // Clean vertical push-up + fade transition on exit (3.60s -> 5.00s)
+    const wipeY = -exitP * H;
+    const slateAlpha = 1 - clamp((exitP - 0.55) / 0.45, 0, 1);
+
+    ctx.save();
+    ctx.translate(0, wipeY);
+    ctx.globalAlpha = slateAlpha;
+
+    // Deep charcoal #111214 Swiss grid backdrop
+    ctx.fillStyle = '#111214';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle precision Swiss grid hairlines (10% safe area: 128..1152, 72..648)
+    const mx = 128;
+    const my = 72;
+    const innerW = W - mx * 2;
+    const innerH = H - my * 2;
+
+    ctx.strokeStyle = 'rgba(244, 240, 232, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(mx, my + 0.5);
+    ctx.lineTo(W - mx, my + 0.5);
+    ctx.moveTo(mx, H - my - 0.5);
+    ctx.lineTo(W - mx, H - my - 0.5);
+    ctx.moveTo(mx + 296.5, my);
+    ctx.lineTo(mx + 296.5, H - my);
+    ctx.stroke();
+
+    // Top metadata line inside safe margin
+    ctx.save();
+    ctx.globalAlpha = enterRule * slateAlpha;
+    ctx.font = '500 11px ' + MONO;
+    ctx.fillStyle = 'rgba(244, 240, 232, 0.46)';
+    ctx.textBaseline = 'top';
+    ctx.fillText('BROADCAST ADVISORY SLATE', mx, my + 16);
+    ctx.textAlign = 'right';
+    ctx.fillText('STANDARD · 16:9 / 60FPS', W - mx, my + 16);
+    ctx.restore();
+
+    // Left column: Minimalist geometric square rating badge ("PG-12")
+    const badgeX = mx;
+    const badgeY = 232;
+    const badgeSize = 232;
+
+    ctx.save();
+    const bSlide = (1 - enterBadge) * 16;
+    ctx.translate(0, bSlide);
+    ctx.globalAlpha = enterBadge * slateAlpha;
+
+    // Crisp outer white architectural border
+    ctx.strokeStyle = '#F4F0E8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(badgeX + 1, badgeY + 1, badgeSize - 2, badgeSize - 2);
+
+    // Top solid accent header strip (restrained amber-ochre broadcast cue)
+    ctx.fillStyle = '#D48A3B';
+    ctx.fillRect(badgeX + 1, badgeY + 1, badgeSize - 2, 42);
+
+    ctx.font = '600 14px ' + SANS;
+    ctx.fillStyle = '#111214';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillText('观 影 提 示', badgeX + badgeSize / 2, badgeY + 22);
+
+    // Large high-contrast rating code
+    ctx.font = '700 62px ' + MONO;
+    ctx.fillStyle = '#F4F0E8';
+    ctx.fillText('PG-12', badgeX + badgeSize / 2, badgeY + 132);
+
+    // Fine inner rule + sub-caption
+    ctx.strokeStyle = 'rgba(244, 240, 232, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(badgeX + 26, badgeY + 184.5);
+    ctx.lineTo(badgeX + badgeSize - 26, badgeY + 184.5);
+    ctx.stroke();
+
+    ctx.font = '400 11.5px ' + MONO;
+    ctx.fillStyle = 'rgba(244, 240, 232, 0.56)';
+    ctx.fillText('PARENTAL GUIDANCE', badgeX + badgeSize / 2, badgeY + 206);
+    ctx.restore();
+
+    // Right column: High-contrast two-line photosensitive / content advisory copy
+    const copyX = mx + 344;
+    const copyY = 250;
+
+    ctx.save();
+    const cSlide = (1 - enterCopy) * 18;
+    ctx.translate(0, cSlide);
+    ctx.globalAlpha = enterCopy * slateAlpha;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+
+    // Category eyebrow
+    ctx.font = '600 13px ' + SANS;
+    ctx.fillStyle = '#D48A3B';
+    ctx.fillText('光敏与画面内容预警', copyX, copyY);
+
+    // Primary high-contrast two-line notice
+    ctx.font = '600 30px ' + SANS;
+    ctx.fillStyle = '#F4F0E8';
+    ctx.fillText('本节目包含快速明暗切换与局部高反差闪烁画面，', copyX, copyY + 38);
+    ctx.fillText('光敏性观众及十二岁以下观众请在陪同下观看。', copyX, copyY + 86);
+
+    // Horizontal hairline divider
+    ctx.fillStyle = 'rgba(244, 240, 232, 0.2)';
+    ctx.fillRect(copyX, copyY + 148, 680 * enterRule, 1);
+
+    // Concise English secondary advisory line
+    ctx.font = '400 13.5px ' + MONO;
+    ctx.fillStyle = 'rgba(244, 240, 232, 0.52)';
+    ctx.fillText('VIEWER DISCRETION ADVISED · CONTAINS BRIEF HIGH-CONTRAST LIGHT SEQUENCES', copyX, copyY + 168);
+    ctx.restore();
+
+    // Bottom ultra-thin 2px reading progress bar inside safe margin
+    const barY = H - my - 26;
+    ctx.fillStyle = 'rgba(244, 240, 232, 0.14)';
+    ctx.fillRect(mx, barY, innerW, 2);
+
+    ctx.fillStyle = '#D48A3B';
+    ctx.fillRect(mx, barY, innerW * readProgress, 2);
+
+    // Subtle progress readout
+    ctx.font = '400 11px ' + MONO;
+    ctx.fillStyle = 'rgba(244, 240, 232, 0.42)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    const pct = Math.round(readProgress * 100);
+    ctx.fillText('READING HOLD · ' + String(pct).padStart(3, '0') + '%', mx, barY + 10);
+
+    ctx.textAlign = 'right';
+    ctx.fillText('FEATURE BEGINS SHORTLY', W - mx, barY + 10);
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const exitP = easeInOut(norm(t, 3.60, 4.75));
+    drawWarmPaperOpening(t, exitP);
+    if (exitP < 0.999) {
+      drawWarningSlate(t, exitP);
+    }
+
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "N1862",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 高快门凝固态",
+      "alt": "运动矢量后期运动模糊合成（Before：1/4000s 凝固辐条仿佛停车摆拍。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Motion-Vector Post Motion Blur (运动矢量后期运动模糊合成): 高快门凝固态 vs 运动模糊成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1876/N1862/before",
+      "file": "before-49f0a7e8.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "9d17d1c29c281003698a1a5815cdab1758743b370aad94f64c132e2236153e79",
+      "at": "2026-12-31T12:35:38"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 运动模糊成片",
+      "alt": "运动矢量后期运动模糊合成（After：车轮辐条化作高速旋转平滑圆盘。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Motion-Vector Post Motion Blur (运动矢量后期运动模糊合成): 高快门凝固态 vs 运动模糊成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1876/N1862/after",
+      "file": "after-f5e4cd71.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "43f005aa0226d816a03d7df6ecc7b5a357be3b848193da261f0d6a07bb682af6",
+      "at": "2026-12-31T12:35:38"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "N1972",
+  "items": [
+    {
+      "role": "video",
+      "subject": "优惠券与限时锚点挂件",
+      "alt": "右下安全区票券挂件带锯齿撕孔细节与实时递减等宽倒计时",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Limited Coupon Anchor Widget (优惠券与限时锚点挂件) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2054/N1972/video",
+      "file": "video-f9cb508f.mp4",
+      "poster": "video-f9cb508f.jpg",
+      "code": "video-f9cb508f.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "f9cb508f5b58d7fd5a79bd6012c3875533bc42a56992b7bd2a98aed69c216875",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 优惠券与限时锚点挂件",
+      "alt": "右下安全区票券挂件带锯齿撕孔细节与实时递减等宽倒计时",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Limited Coupon Anchor Widget (优惠券与限时锚点挂件) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2054/N1972/kf1",
+      "file": "kf1-f9cb508f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "5933d360c81d3808cf1d136becd82d1bbc10dae92ccafd3cfb06db74fe3a6595",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 优惠券与限时锚点挂件",
+      "alt": "右下安全区票券挂件带锯齿撕孔细节与实时递减等宽倒计时",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Limited Coupon Anchor Widget (优惠券与限时锚点挂件) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2054/N1972/kf2",
+      "file": "kf2-f9cb508f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "0d4eed6d36e4621fd4a4fc8158444e43c471bb8f2793134faf47bb6bbc5c30c4",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

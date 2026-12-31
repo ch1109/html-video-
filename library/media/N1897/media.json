@@ -1,0 +1,56 @@
+{
+  "id": "N1897",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 快门凝固人群",
+      "alt": "慢门抽帧拖影实拍（Before：四周路人清晰锐利抢走焦点。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Slow Shutter Crowd Drag (慢门抽帧拖影实拍): 快门凝固人群 vs 1/4s 慢门拖影. 35mm 1/4s 慢门实拍，静默主角刀锋锐利，匆匆通勤人群全数拖成光影绸带。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1929/N1897/before",
+      "file": "before-5ac1a30b.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "54d70eb6def44d943c43cd553a591dacc659346147ea0c58a727a6c64fa967cd",
+      "at": "2026-12-31T14:18:04"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 1/4s 慢门拖影",
+      "alt": "慢门抽帧拖影实拍（After：主角纹丝不动清澈锐利，人群化作流动绸带。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Slow Shutter Crowd Drag (慢门抽帧拖影实拍): 快门凝固人群 vs 1/4s 慢门拖影. 35mm 1/4s 慢门实拍，静默主角刀锋锐利，匆匆通勤人群全数拖成光影绸带。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1929/N1897/after",
+      "file": "after-d29cd482.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "a34b4118267a234c31b5050b7bda7cf2e3f444402a7c0fe2bd6221eb2ec12b8e",
+      "at": "2026-12-31T14:18:04"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 1/4s 慢门拖影",
+      "alt": "慢门抽帧拖影实拍（主角纹丝不动清澈锐利，人群化作流动绸带。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Slow Shutter Crowd Drag (慢门抽帧拖影实拍): 快门凝固人群 vs 1/4s 慢门拖影. 35mm 1/4s 慢门实拍，静默主角刀锋锐利，匆匆通勤人群全数拖成光影绸带。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1929/N1897/example",
+      "file": "after-d29cd482.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "a34b4118267a234c31b5050b7bda7cf2e3f444402a7c0fe2bd6221eb2ec12b8e",
+      "at": "2026-12-31T14:18:04"
+    }
+  ]
+}

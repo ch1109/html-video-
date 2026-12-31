@@ -1,0 +1,62 @@
+{
+  "id": "N1821",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 翻滚倒置与重力翻转转场",
+      "alt": "镜面盐湖对称日出 → 玻璃摩天楼运河黄昏倒影（地平线 180° 翻转衔接）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Roll Inversion & Gravity Flip (翻滚倒置与重力翻转转场): 镜面盐湖对称日出 → 玻璃摩天楼运河黄昏倒影（地平线 180° 翻转衔接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1821/N1821/video",
+      "file": "video-883137e2.mp4",
+      "poster": "video-883137e2.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "883137e27ee7d000f06e81c605455648031cdf5a3464320d0cd87a018376204d",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 翻滚倒置与重力翻转转场",
+      "alt": "翻滚倒置与重力翻转转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Roll Inversion & Gravity Flip (翻滚倒置与重力翻转转场): 镜面盐湖对称日出 → 玻璃摩天楼运河黄昏倒影（地平线 180° 翻转衔接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1821/N1821/a",
+      "file": "a-153203ad.mp4",
+      "poster": "a-153203ad.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "153203adb83a3007d8cf1f68d2dfef4384e2dfc18e8ef971ff38756bed84218d",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 翻滚倒置与重力翻转转场",
+      "alt": "翻滚倒置与重力翻转转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Roll Inversion & Gravity Flip (翻滚倒置与重力翻转转场): 镜面盐湖对称日出 → 玻璃摩天楼运河黄昏倒影（地平线 180° 翻转衔接）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1821/N1821/b",
+      "file": "b-46c5709a.mp4",
+      "poster": "b-46c5709a.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "46c5709a6af159bf1a6923b614b5445bf7fb6f0684e6c682f7093c67a43a6c21",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

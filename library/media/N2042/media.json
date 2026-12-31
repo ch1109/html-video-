@@ -1,0 +1,39 @@
+{
+  "id": "N2042",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "交流电哼声与窄带谐波消除",
+      "alt": "前后对照：含显著 50/100/150/200/250Hz 接地电流亮线嗡声 → 高 Q 值窄带谐波陷波精准消除",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for 50Hz Hum & Harmonic Notch (交流电哼声与窄带谐波消除): 前后对照：含显著 50/100/150/200/250Hz 接地电流亮线嗡声 → 高 Q 值窄带谐波陷波精准消除 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2165/N2042/audio",
+      "file": "audio-397746cf.wav",
+      "type": "audio",
+      "seconds": 10.0,
+      "lufs": -13.3,
+      "qualityScore": 96,
+      "sha": "397746cf106c93005599b2c259447d3280adf48bc43f4b89d984a93f0c0ffffc",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "交流电哼声与窄带谐波消除 · 声学频谱波形图",
+      "alt": "前后对照：含显著 50/100/150/200/250Hz 接地电流亮线嗡声 → 高 Q 值窄带谐波陷波精准消除（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for 50Hz Hum & Harmonic Notch (交流电哼声与窄带谐波消除): 前后对照：含显著 50/100/150/200/250Hz 接地电流亮线嗡声 → 高 Q 值窄带谐波陷波精准消除 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2165/N2042/spectrogram",
+      "file": "example-c105c278.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "c105c278ddd84bd2cf00fea4d9ce4d6f18eef7383041c242f1416092fca70c9b",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

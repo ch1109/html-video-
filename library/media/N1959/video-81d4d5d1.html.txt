@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-10 · 多期合集编号与系列导视</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #EAE5DC;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+  const isExport = new URLSearchParams(location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function norm(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+
+  function bezier(x, x1, y1, x2, y2) {
+    x = clamp(x, 0, 1);
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const u = 1 - t;
+      const bx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t;
+      const dbx = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dbx) < 1e-6) break;
+      t = clamp(t - (bx - x) / dbx, 0, 1);
+    }
+    const u = 1 - t;
+    return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+  }
+  const easeOut = x => bezier(x, 0.22, 1, 0.36, 1);
+  const easeIn = x => bezier(x, 0.64, 0, 0.78, 0);
+
+  // Deterministic subtle paper grain texture offscreen
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 160;
+  grainCanvas.height = 160;
+  const gctx = grainCanvas.getContext('2d');
+  const gImg = gctx.createImageData(160, 160);
+  let seed = 4219;
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    seed = (seed * 16807) % 2147483647;
+    const v = 120 + (seed % 32);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v - 3;
+    gImg.data[i + 2] = v - 8;
+    gImg.data[i + 3] = 14;
+  }
+  gctx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  function drawStonePaperBackdrop(sec) {
+    // Bright warm stone-paper studio daylight backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#F1ECE3');
+    bg.addColorStop(0.55, '#E7E0D4');
+    bg.addColorStop(1, '#DBD2C4');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft oblique natural sunlight window shaft across right side
+    const sunShift = Math.sin(sec * 0.45) * 10;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(560 + sunShift, 0);
+    ctx.lineTo(1060 + sunShift, 0);
+    ctx.lineTo(860 + sunShift, H);
+    ctx.lineTo(360 + sunShift, H);
+    ctx.closePath();
+    const sunGrad = ctx.createLinearGradient(420, 0, 960, H);
+    sunGrad.addColorStop(0, 'rgba(255, 250, 240, 0.42)');
+    sunGrad.addColorStop(0.6, 'rgba(255, 248, 236, 0.16)');
+    sunGrad.addColorStop(1, 'rgba(255, 248, 236, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.fill();
+    ctx.restore();
+
+    // Minimalist architectural studio backdrop silhouette (soft plaster arch & plinth in background)
+    ctx.save();
+    ctx.fillStyle = 'rgba(196, 186, 170, 0.34)';
+    ctx.beginPath();
+    ctx.arc(960, 420, 210, Math.PI, 0, false);
+    ctx.lineTo(1170, 720);
+    ctx.lineTo(750, 720);
+    ctx.closePath();
+    ctx.fill();
+
+    // Soft sunlit shadow edge inside arch
+    ctx.fillStyle = 'rgba(164, 152, 134, 0.22)';
+    ctx.beginPath();
+    ctx.arc(984, 424, 182, Math.PI, 0, false);
+    ctx.lineTo(1166, 720);
+    ctx.lineTo(802, 720);
+    ctx.closePath();
+    ctx.fill();
+
+    // Minimalist tabletop horizon line
+    ctx.fillStyle = 'rgba(150, 138, 122, 0.18)';
+    ctx.fillRect(0, 588, W, 1);
+    ctx.restore();
+
+    // Subtle stone paper grain overlay
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function render(sec) {
+    sec = clamp(sec, 0, DURATION);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawStonePaperBackdrop(sec);
+
+    // Upper-left 10% safe area anchor
+    const x0 = 128;
+    const y0 = 84;
+    const badgeW = 148;
+    const badgeH = 74;
+    const ribbonW = 398;
+
+    // Phase timings:
+    // 0.00 - 0.52s: Vermilion EP.07 block slides in
+    // 0.42 - 1.10s: Charcoal title ribbon pulls out horizontally
+    // 1.10 - 3.80s: Steady hold with ultra-fine countdown progress edge
+    // 3.80 - 4.42s: Charcoal title ribbon retracts cleanly behind vermilion block
+    // 4.38 - 4.92s: Vermilion block retracts cleanly back into hairline
+    const epIn = easeOut(norm(sec, 0.06, 0.52));
+    const ribIn = easeOut(norm(sec, 0.42, 1.10));
+    const holdP = norm(sec, 1.10, 3.80);
+    const ribOut = easeIn(norm(sec, 3.80, 4.42));
+    const epOut = easeIn(norm(sec, 4.38, 4.92));
+
+    const epProgress = epIn * (1 - epOut);
+    const ribProgress = ribIn * (1 - ribOut);
+
+    // Left vertical anchor hairline (appears first, stays while badge exists, vanishes cleanly)
+    const lineAlpha = clamp(norm(sec, 0.0, 0.14) * (1 - norm(sec, 4.84, 5.0)), 0, 1);
+    if (lineAlpha > 0.005) {
+      ctx.save();
+      ctx.globalAlpha = lineAlpha;
+      ctx.fillStyle = '#C83E2B';
+      const lh = badgeH * easeOut(norm(sec, 0.0, 0.22)) * (1 - easeIn(norm(sec, 4.78, 4.98)));
+      ctx.fillRect(x0 - 3, y0 + (badgeH - lh) / 2, 3, lh);
+      ctx.restore();
+    }
+
+    // 1. Deep charcoal series title ribbon (clipped to start at x0 + badgeW)
+    if (ribProgress > 0.002) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0 + badgeW, y0 - 4, ribbonW + 8, badgeH + 16);
+      ctx.clip();
+
+      const curX = x0 + badgeW - ribbonW * (1 - ribProgress);
+
+      // Subtle paper-surface shadow
+      ctx.shadowColor = 'rgba(34, 28, 22, 0.12)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = '#1D1F22';
+      ctx.fillRect(curX, y0, ribbonW, badgeH);
+      ctx.shadowColor = 'transparent';
+
+      // Series label (top small mono)
+      ctx.fillStyle = 'rgba(242, 236, 226, 0.56)';
+      ctx.font = `500 11px ${MONO}`;
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SERIES GUIDE // VOLUME 02', curX + 26, y0 + 23);
+
+      // Main Chinese title
+      ctx.fillStyle = '#F7F4EE';
+      ctx.font = `600 22px ${SANS}`;
+      ctx.fillText('光影构图手册 · 逆光塑形', curX + 26, y0 + 49);
+
+      // Ultra-fine bottom countdown hairline track during 1.1–3.8s hold
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.fillRect(curX, y0 + badgeH - 3, ribbonW, 3);
+      if (holdP > 0 && ribOut < 0.99) {
+        ctx.fillStyle = '#C83E2B';
+        ctx.fillRect(curX, y0 + badgeH - 3, ribbonW * (1 - holdP), 3);
+      }
+
+      ctx.restore();
+    }
+
+    // 2. Vermilion solid EP.07 block (clipped to x >= x0)
+    if (epProgress > 0.002) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y0 - 4, badgeW + 2, badgeH + 16);
+      ctx.clip();
+
+      const epX = x0 - badgeW * (1 - epProgress);
+
+      ctx.shadowColor = 'rgba(130, 32, 18, 0.18)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = '#C83E2B';
+      ctx.fillRect(epX, y0, badgeW, badgeH);
+      ctx.shadowColor = 'transparent';
+
+      // Monospace EP.07 text
+      ctx.fillStyle = '#FAF8F4';
+      ctx.font = `700 32px ${MONO}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('EP.07', epX + badgeW / 2, y0 + badgeH / 2 + 1);
+      ctx.textAlign = 'left';
+
+      ctx.restore();
+    }
+
+    // Subtle editorial bottom-left framing caption (quietly anchors stone-paper scene)
+    ctx.save();
+    ctx.fillStyle = 'rgba(42, 38, 34, 0.36)';
+    ctx.font = `500 12px ${MONO}`;
+    ctx.fillText('01 / NATURAL BACKLIGHTING STUDY', 128, H - 78);
+    ctx.restore();
+
+    if (!isExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(29, 31, 34, 0.12)';
+      ctx.lineWidth = 1;
+      const sx = 128, sy = 72, sw = W - 256, sh = H - 144, L = 12;
+      [[sx, sy, 1, 1], [sx + sw, sy, -1, 1], [sx, sy + sh, 1, -1], [sx + sw, sy + sh, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x + dx * L, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + dy * L);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const sec = ((now - start) / 1000) % DURATION;
+      render(sec);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

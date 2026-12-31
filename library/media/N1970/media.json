@@ -1,0 +1,61 @@
+{
+  "id": "N1970",
+  "items": [
+    {
+      "role": "video",
+      "subject": "直播间观众提问队列条",
+      "alt": "三行提问队列在 Q1 打勾收起后由 Q2 自动丝滑上移接棒",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Q&A Queue Strip (直播间观众提问队列条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2052/N1970/video",
+      "file": "video-86a17159.mp4",
+      "poster": "video-86a17159.jpg",
+      "code": "video-86a17159.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "86a171595fd0a7e43b0d2fc0272ff687201c3dcd3b7671bcfa20b26c68990243",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 直播间观众提问队列条",
+      "alt": "三行提问队列在 Q1 打勾收起后由 Q2 自动丝滑上移接棒",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Q&A Queue Strip (直播间观众提问队列条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2052/N1970/kf1",
+      "file": "kf1-86a17159.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "94f49636204c061639f90be947ce8b4530a9757e2901de78e4b6b83c785c08a0",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 直播间观众提问队列条",
+      "alt": "三行提问队列在 Q1 打勾收起后由 Q2 自动丝滑上移接棒",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Q&A Queue Strip (直播间观众提问队列条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2052/N1970/kf2",
+      "file": "kf2-86a17159.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "9d0aac0a79a011bbd09d0b3b5593f81cc4a72f42b32dd99277752ce37e9a8915",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

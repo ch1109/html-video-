@@ -1,0 +1,62 @@
+{
+  "id": "N1827",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 镜头内实景隐形偷换",
+      "alt": "固定机位白墙美术馆木椅干花 → 同机位墨绿丝绒长凳与青铜雕塑（零漂移隐形偷换）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for In-Camera Hidden Swap Transition (镜头内实景隐形偷换): 固定机位白墙美术馆木椅干花 → 同机位墨绿丝绒长凳与青铜雕塑（零漂移隐形偷换）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1827/N1827/video",
+      "file": "video-b49a56d3.mp4",
+      "poster": "video-b49a56d3.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "b49a56d317921a188fc569f84c55e2fbd50e079c48835a98d7c1887af809036a",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 镜头内实景隐形偷换",
+      "alt": "镜头内实景隐形偷换前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for In-Camera Hidden Swap Transition (镜头内实景隐形偷换): 固定机位白墙美术馆木椅干花 → 同机位墨绿丝绒长凳与青铜雕塑（零漂移隐形偷换）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1827/N1827/a",
+      "file": "a-b5609143.mp4",
+      "poster": "a-b5609143.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "b5609143794bfbc9da37c77fbcf21bc9049c87e332fd7186e65fc75c19902fac",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 镜头内实景隐形偷换",
+      "alt": "镜头内实景隐形偷换后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for In-Camera Hidden Swap Transition (镜头内实景隐形偷换): 固定机位白墙美术馆木椅干花 → 同机位墨绿丝绒长凳与青铜雕塑（零漂移隐形偷换）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1827/N1827/b",
+      "file": "b-84538011.mp4",
+      "poster": "b-84538011.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "84538011a35e4e157ea0e05a842ab22e3583fdd61b0fb5b9c12eca859edd5017",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

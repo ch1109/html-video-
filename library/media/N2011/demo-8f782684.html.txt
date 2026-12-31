@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>W2118 · 扩散限制凝聚枝晶生长</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #151619;
+    color: #E8E4DC;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const TARGET_COUNT = 1350;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  // Deterministic lattice DLA precomputation (fast, zero runtime stutter)
+  const GRID_N = 171;
+  const HALF = 85;
+  const DIRS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const DIRS8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+
+  function precomputeDLA(stickProb, count, seed, useDiagStick) {
+    const rng = mulberry32(seed);
+    const grid = new Uint8Array(GRID_N * GRID_N);
+    const nodes = [];
+
+    grid[HALF * GRID_N + HALF] = 1;
+    nodes.push({ x: 0, y: 0, px: 0, py: 0, r: 0 });
+    let maxR = 2;
+    const neighborDirs = useDiagStick ? DIRS8 : DIRS4;
+
+    while (nodes.length < count) {
+      const spawnR = Math.min(HALF - 4, maxR + 5);
+      const killR = Math.min(HALF - 1, spawnR + 14);
+      const killR2 = killR * killR;
+
+      const ang = rng() * Math.PI * 2;
+      let wx = Math.round(Math.cos(ang) * spawnR);
+      let wy = Math.round(Math.sin(ang) * spawnR);
+      if (wx < -HALF + 2 || wx > HALF - 2 || wy < -HALF + 2 || wy > HALF - 2) continue;
+      if (grid[(wy + HALF) * GRID_N + (wx + HALF)]) continue;
+
+      let steps = 0;
+      const maxSteps = 2200;
+      while (steps++ < maxSteps) {
+        // Check if adjacent to occupied cell
+        let parentX = 0;
+        let parentY = 0;
+        let adj = false;
+        for (let d = 0; d < neighborDirs.length; d++) {
+          const nx = wx + neighborDirs[d][0];
+          const ny = wy + neighborDirs[d][1];
+          if (grid[(ny + HALF) * GRID_N + (nx + HALF)]) {
+            parentX = nx;
+            parentY = ny;
+            adj = true;
+            break;
+          }
+        }
+
+        if (adj && (stickProb >= 1.0 || rng() < stickProb)) {
+          grid[(wy + HALF) * GRID_N + (wx + HALF)] = 1;
+          const rr = Math.hypot(wx, wy);
+          if (rr > maxR) maxR = rr;
+          nodes.push({ x: wx, y: wy, px: parentX, py: parentY, r: rr });
+          break;
+        }
+
+        // Random step into an unoccupied neighbor
+        const dir = DIRS4[(rng() * 4) | 0];
+        const nx = wx + dir[0];
+        const ny = wy + dir[1];
+        if (nx <= -HALF + 1 || nx >= HALF - 1 || ny <= -HALF + 1 || ny >= HALF - 1) break;
+        if (!grid[(ny + HALF) * GRID_N + (nx + HALF)]) {
+          wx = nx;
+          wy = ny;
+        }
+
+        if (wx * wx + wy * wy > killR2) break;
+      }
+    }
+    return nodes;
+  }
+
+  // Left: sticking probability 1.0 -> delicate lightning-like dendrite
+  const dendriteNodes = precomputeDLA(1.0, TARGET_COUNT, 211801, false);
+  // Right: sticking probability 0.15 -> dense compact coral cluster
+  const coralNodes = precomputeDLA(0.15, TARGET_COUNT, 211802, true);
+
+  // Compute max extent for optimal scale in each panel
+  let maxRLeft = 1;
+  let maxRRight = 1;
+  for (let i = 0; i < TARGET_COUNT; i++) {
+    if (dendriteNodes[i].r > maxRLeft) maxRLeft = dendriteNodes[i].r;
+    if (coralNodes[i].r > maxRRight) maxRRight = coralNodes[i].r;
+  }
+  const SHARED_SCALE = Math.min(212 / maxRLeft, 212 / Math.max(maxRRight, maxRLeft * 0.72));
+
+  // Color ramp: birth generation 0 -> 1 mapped from warm burnished copper -> champagne -> silver-white
+  function genColor(u, alpha) {
+    let r, g, b;
+    if (u < 0.5) {
+      const k = u * 2.0;
+      r = Math.round(188 + (220 - 188) * k);
+      g = Math.round(108 + (174 - 108) * k);
+      b = Math.round(68 + (128 - 68) * k);
+    } else {
+      const k = (u - 0.5) * 2.0;
+      r = Math.round(220 + (242 - 220) * k);
+      g = Math.round(174 + (240 - 174) * k);
+      b = Math.round(128 + (236 - 128) * k);
+    }
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  const PANEL_W = 564;
+  const PANEL_H = 500;
+  const PANEL_Y = 122;
+  const LEFT_X = 48;
+  const RIGHT_X = 668;
+  const LEFT_CX = LEFT_X + PANEL_W * 0.5;
+  const RIGHT_CX = RIGHT_X + PANEL_W * 0.5;
+  const PANEL_CY = PANEL_Y + PANEL_H * 0.5;
+
+  function drawPanelChrome(ox, cx, title, subTitle, accent) {
+    // Panel recessed dark plate
+    ctx.fillStyle = '#191B1F';
+    ctx.fillRect(ox, PANEL_Y, PANEL_W, PANEL_H);
+
+    // Polar measurement rings
+    ctx.strokeStyle = 'rgba(210, 216, 224, 0.065)';
+    ctx.lineWidth = 1;
+    const radii = [55, 110, 165, 220];
+    for (let i = 0; i < radii.length; i++) {
+      ctx.beginPath();
+      ctx.arc(cx, PANEL_CY, radii[i], 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Subtle crosshairs
+    ctx.strokeStyle = 'rgba(210, 216, 224, 0.07)';
+    ctx.setLineDash([3, 6]);
+    ctx.beginPath();
+    ctx.moveTo(cx, PANEL_Y + 14);
+    ctx.lineTo(cx, PANEL_Y + PANEL_H - 14);
+    ctx.moveTo(ox + 14, PANEL_CY);
+    ctx.lineTo(ox + PANEL_W - 14, PANEL_CY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Border & ticks
+    ctx.strokeStyle = 'rgba(214, 218, 224, 0.18)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(ox + 0.5, PANEL_Y + 0.5, PANEL_W, PANEL_H);
+
+    // Label
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = accent;
+    ctx.fillRect(ox, PANEL_Y - 24, 3, 14);
+
+    ctx.font = `600 14px ${SANS}`;
+    ctx.fillStyle = '#EAE6DE';
+    ctx.fillText(title, ox + 10, PANEL_Y - 12);
+
+    ctx.textAlign = 'right';
+    ctx.font = `400 10.5px ${MONO}`;
+    ctx.fillStyle = 'rgba(202, 208, 216, 0.55)';
+    ctx.fillText(subTitle, ox + PANEL_W, PANEL_Y - 12);
+  }
+
+  function drawCluster(nodes, cx, cy, count, scale, isCoral) {
+    let curMaxR = 0;
+    let sumR2 = 0;
+    const nodeRadius = isCoral ? Math.max(2.1, scale * 0.68) : Math.max(1.65, scale * 0.52);
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    // Draw parent-child filaments first
+    for (let i = 1; i < count; i++) {
+      const n = nodes[i];
+      if (n.r > curMaxR) curMaxR = n.r;
+      sumR2 += n.r * n.r;
+      const u = i / TARGET_COUNT;
+      ctx.strokeStyle = genColor(u, 0.78);
+      ctx.lineWidth = isCoral ? scale * 0.92 : scale * 0.64;
+      ctx.beginPath();
+      ctx.moveTo(cx + n.px * scale, cy + n.py * scale);
+      ctx.lineTo(cx + n.x * scale, cy + n.y * scale);
+      ctx.stroke();
+    }
+
+    // Draw crystalline nodes
+    for (let i = 0; i < count; i++) {
+      const n = nodes[i];
+      const u = i / TARGET_COUNT;
+      const isFrontier = i >= count - 36;
+      ctx.fillStyle = isFrontier ? 'rgba(248, 246, 240, 0.96)' : genColor(u, 0.92);
+      ctx.beginPath();
+      ctx.arc(cx + n.x * scale, cy + n.y * scale, isFrontier ? nodeRadius * 1.15 : nodeRadius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Active growth frontier dashed circle
+    const frontierR = curMaxR * scale + 10;
+    ctx.strokeStyle = 'rgba(220, 174, 128, 0.24)';
+    ctx.setLineDash([2.5, 4.5]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, frontierR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    const rg = Math.sqrt(sumR2 / Math.max(1, count));
+    return { curMaxR, rg };
+  }
+
+  function render(sec) {
+    const t = clamp(sec, 0, DURATION);
+    const p = t / DURATION;
+    // Slight ease so early branching and late blooming both read clearly at 0.9s, 2.5s, 4.2s
+    const eased = Math.pow(p, 0.92);
+    const count = Math.min(TARGET_COUNT, Math.max(48, Math.round(48 + (TARGET_COUNT - 48) * eased)));
+
+    ctx.fillStyle = '#151619';
+    ctx.fillRect(0, 0, W, H);
+
+    // Center divider
+    ctx.strokeStyle = 'rgba(216, 220, 228, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 + 0.5, 84);
+    ctx.lineTo(W * 0.5 + 0.5, H - 46);
+    ctx.stroke();
+
+    // Header
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 18px ${SANS}`;
+    ctx.fillStyle = '#ECE8DF';
+    ctx.fillText('扩散限制凝聚枝晶生长', LEFT_X, 38);
+
+    ctx.font = `400 11px ${MONO}`;
+    ctx.fillStyle = 'rgba(196, 202, 212, 0.58)';
+    ctx.fillText('W2118 · DIFFUSION-LIMITED AGGREGATION (DLA) · GENERATION MORPHOLOGY', LEFT_X, 58);
+
+    ctx.textAlign = 'right';
+    ctx.font = `500 11.5px ${MONO}`;
+    ctx.fillStyle = '#DCD6CA';
+    ctx.fillText(`PARTICLES: ${String(count).padStart(4, '0')} / ${TARGET_COUNT}   ·   t = ${t.toFixed(2)}s`, RIGHT_X + PANEL_W, 38);
+
+    ctx.font = `400 10.5px ${MONO}`;
+    ctx.fillStyle = 'rgba(220, 174, 128, 0.78)';
+    ctx.fillText('AGE RAMP: COPPER (CORE) → SILVER-WHITE (FRONTIER)', RIGHT_X + PANEL_W, 58);
+
+    // Panels
+    drawPanelChrome(LEFT_X, LEFT_CX, '粘附率 1.0 · 纤细闪电枝晶', 'STICKING p = 1.00 · D_f ≈ 1.71', '#D89668');
+    drawPanelChrome(RIGHT_X, RIGHT_CX, '粘附率 0.15 · 致密珊瑚簇', 'STICKING p = 0.15 · D_f ≈ 1.89', '#DFDCD4');
+
+    const statL = drawCluster(dendriteNodes, LEFT_CX, PANEL_CY, count, SHARED_SCALE, false);
+    const statR = drawCluster(coralNodes, RIGHT_CX, PANEL_CY, count, SHARED_SCALE, true);
+
+    // Bottom metrics + color legend
+    const my = PANEL_Y + PANEL_H + 30;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `500 11px ${MONO}`;
+    ctx.fillStyle = 'rgba(220, 216, 208, 0.78)';
+    ctx.fillText(`R_max = ${statL.curMaxR.toFixed(1)}   ·   R_g = ${statL.rg.toFixed(1)}   ·   高分形分支度`, LEFT_X, my);
+    ctx.fillText(`R_max = ${statR.curMaxR.toFixed(1)}   ·   R_g = ${statR.rg.toFixed(1)}   ·   低粘附深入内填`, RIGHT_X, my);
+
+    // Color scale bar on bottom right
+    const gradX = W - LEFT_X - 150;
+    const grad = ctx.createLinearGradient(gradX, 0, gradX + 150, 0);
+    grad.addColorStop(0, '#BC6C44');
+    grad.addColorStop(0.5, '#DCAE80');
+    grad.addColorStop(1, '#F2F0EC');
+    ctx.fillStyle = grad;
+    ctx.fillRect(gradX, my - 3, 150, 6);
+
+    // Bottom timeline hairline
+    const barY = H - 22;
+    ctx.fillStyle = 'rgba(214, 218, 224, 0.14)';
+    ctx.fillRect(LEFT_X, barY, W - LEFT_X * 2, 2);
+    ctx.fillStyle = '#DCAE80';
+    ctx.fillRect(LEFT_X, barY, (W - LEFT_X * 2) * p, 2);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!isExport) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

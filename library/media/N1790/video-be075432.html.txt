@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1763 — 规范化进出场方向与层级动效</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F7F6F2;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+
+  const C = {
+    bg: '#F7F6F2',
+    paper: '#FDFCF9',
+    panel: '#F1EFE8',
+    ink: '#111113',
+    sub: '#64625C',
+    muted: '#9D9A90',
+    rule: '#D8D5CC',
+    hairline: '#E6E3DB',
+    vermilion: '#D93829',
+    cobalt: '#1D56C8'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeInOutQuart(t) {
+    t = clamp(t, 0, 1);
+    return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+  }
+  function easeOutQuint(t) {
+    t = clamp(t, 0, 1);
+    return 1 - Math.pow(1 - t, 5);
+  }
+  function easeInOutCubic(t) {
+    t = clamp(t, 0, 1);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  // Synchronized 4.0s choreography:
+  // 0.00 -> 0.45: rest at 0
+  // 0.45 -> 1.40: forward transition (0 -> 1)
+  // 1.40 -> 2.35: hold at 1
+  // 2.35 -> 3.30: reverse transition (1 -> 0)
+  // 3.30 -> 4.00: rest at 0
+  function getPhase(t) {
+    if (t < 0.45) return { p: 0, dir: 0, label: 'REST · STATE A' };
+    if (t < 1.40) {
+      const u = (t - 0.45) / 0.95;
+      return { p: easeInOutQuart(u), dir: 1, label: 'FORWARD · ENTER' };
+    }
+    if (t < 2.35) return { p: 1, dir: 0, label: 'HOLD · STATE B' };
+    if (t < 3.30) {
+      const u = (t - 2.35) / 0.95;
+      return { p: 1 - easeInOutQuart(u), dir: -1, label: 'REVERSE · EXIT' };
+    }
+    return { p: 0, dir: 0, label: 'REST · STATE A' };
+  }
+
+  function roundedRectPath(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawArrow(x1, y1, x2, y2, color, lw, headLen) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const hl = headLen || 6.5;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = lw || 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - Math.PI / 6), y2 - hl * Math.sin(ang - Math.PI / 6));
+    ctx.lineTo(x2 - hl * Math.cos(ang + Math.PI / 6), y2 - hl * Math.sin(ang + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Shared minimalist phone wireframe chrome
+  function drawPhoneChrome(x, y, w, h, renderInside) {
+    const r = 24;
+
+    // Subtle crisp architectural drop line (no blurry SaaS shadow)
+    roundedRectPath(x + 5, y + 6, w, h, r);
+    ctx.fillStyle = 'rgba(17, 17, 19, 0.05)';
+    ctx.fill();
+
+    // Viewport base paper
+    roundedRectPath(x, y, w, h, r);
+    ctx.fillStyle = C.paper;
+    ctx.fill();
+
+    // Clipped interior
+    ctx.save();
+    roundedRectPath(x + 1, y + 1, w - 2, h - 2, r - 1);
+    ctx.clip();
+
+    // Top status bar region (y..y+28)
+    renderInside(x, y + 28, w, h - 28);
+
+    // Status bar overlay
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(x, y, w, 28);
+    ctx.fillStyle = C.ink;
+    roundedRectPath(x + w / 2 - 22, y + 10, 44, 6, 3);
+    ctx.fill();
+    ctx.strokeStyle = C.hairline;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y + 28.5);
+    ctx.lineTo(x + w, y + 28.5);
+    ctx.stroke();
+
+    // Bottom home indicator bar
+    roundedRectPath(x + w / 2 - 32, y + h - 10, 64, 3, 1.5);
+    ctx.fillStyle = 'rgba(17, 17, 19, 0.25)';
+    ctx.fill();
+
+    ctx.restore();
+
+    // Crisp outer wireframe border
+    roundedRectPath(x + 0.5, y + 0.5, w - 1, h - 1, r);
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  // Exhibit 1: Peer Lateral Slide (Same Z-level)
+  function drawPeerContent(x, y, w, h, p) {
+    // Fixed segmented tab header (h=40)
+    const tabH = 40;
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(x, y, w, tabH);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y + tabH + 0.5);
+    ctx.lineTo(x + w, y + tabH + 0.5);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `600 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = p < 0.5 ? C.ink : C.muted;
+    ctx.fillText('TAB 01 · INDEX', x + w * 0.25, y + tabH / 2);
+    ctx.fillStyle = p >= 0.5 ? C.ink : C.muted;
+    ctx.fillText('TAB 02 · GRID', x + w * 0.75, y + tabH / 2);
+
+    // Sliding cobalt active indicator bar
+    const barW = w * 0.36;
+    const barX = lerp(x + w * 0.25 - barW / 2, x + w * 0.75 - barW / 2, p);
+    ctx.fillStyle = C.cobalt;
+    ctx.fillRect(barX, y + tabH - 2, barW, 2.5);
+
+    // Content area below tab bar
+    const cy = y + tabH + 1;
+    const ch = h - tabH - 1;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, cy, w, ch);
+    ctx.clip();
+
+    const offset = -p * w;
+
+    // --- Page A (Index editorial list) ---
+    const ax = x + offset;
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(ax, cy, w, ch);
+
+    ctx.fillStyle = C.cobalt;
+    ctx.fillRect(ax + 18, cy + 20, w - 36, 92);
+    ctx.fillStyle = '#FDFCF9';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('PEER VIEW A · Z=0', ax + 30, cy + 34);
+    ctx.font = `700 18px ${FONT_SANS}`;
+    ctx.fillText('同级视图甲', ax + 30, cy + 54);
+    ctx.font = `400 10px ${FONT_MONO}`;
+    ctx.fillStyle = 'rgba(253,252,249,0.75)';
+    ctx.fillText('LATERAL AXIS 0%', ax + 30, cy + 84);
+
+    // Clean wire rows
+    for (let i = 0; i < 4; i++) {
+      const ry = cy + 132 + i * 44;
+      ctx.fillStyle = C.panel;
+      ctx.fillRect(ax + 18, ry, w - 36, 32);
+      ctx.fillStyle = C.ink;
+      ctx.fillRect(ax + 28, ry + 11, 56 + (i % 2) * 34, 4);
+      ctx.fillStyle = C.muted;
+      ctx.fillRect(ax + 28, ry + 20, 92, 3);
+    }
+
+    // --- Page B (Grid view) ---
+    const bx = x + w + offset;
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(bx, cy, w, ch);
+
+    // Hairline seam between peer pages
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(bx + 0.5, cy);
+    ctx.lineTo(bx + 0.5, cy + ch);
+    ctx.stroke();
+
+    ctx.fillStyle = C.ink;
+    ctx.fillRect(bx + 18, cy + 20, w - 36, 62);
+    ctx.fillStyle = '#FDFCF9';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('PEER VIEW B · Z=0', bx + 30, cy + 32);
+    ctx.font = `700 16px ${FONT_SANS}`;
+    ctx.fillText('同级视图乙', bx + 30, cy + 50);
+
+    // 2x3 Swiss grid cards
+    const gw = (w - 48) / 2;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 2; c++) {
+        const gx = bx + 18 + c * (gw + 12);
+        const gy = cy + 98 + r * 72;
+        ctx.fillStyle = (r === 0 && c === 1) ? C.vermilion : C.panel;
+        ctx.fillRect(gx, gy, gw, 58);
+        ctx.fillStyle = (r === 0 && c === 1) ? '#FDFCF9' : C.muted;
+        ctx.font = `500 9.5px ${FONT_MONO}`;
+        ctx.fillText(`0${r * 2 + c + 1}`, gx + 8, gy + 8);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // Exhibit 2: Hierarchical Push + 30% Parallax
+  function drawPushContent(x, y, w, h, p) {
+    // Parent View (recedes left by 30% width + slight dim scrim)
+    const parentX = x - p * w * 0.30;
+
+    ctx.save();
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(parentX, y, w, h);
+
+    // Parent Nav Header
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `700 12px ${FONT_MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('ARCHIVE INDEX', parentX + 18, y + 22);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(parentX, y + 40.5);
+    ctx.lineTo(parentX + w, y + 40.5);
+    ctx.stroke();
+
+    // Parent list items (Row 2 highlighted in vermilion as trigger)
+    for (let i = 0; i < 5; i++) {
+      const ry = y + 54 + i * 58;
+      const active = i === 1;
+      ctx.fillStyle = active ? 'rgba(217, 56, 41, 0.10)' : C.panel;
+      ctx.fillRect(parentX + 16, ry, w - 32, 46);
+      if (active) {
+        ctx.fillStyle = C.vermilion;
+        ctx.fillRect(parentX + 16, ry, 3.5, 46);
+      }
+      ctx.font = `600 10px ${FONT_MONO}`;
+      ctx.fillStyle = active ? C.vermilion : C.sub;
+      ctx.fillText(`ITEM 0${i + 1}`, parentX + 28, ry + 15);
+      ctx.fillStyle = C.ink;
+      ctx.fillRect(parentX + 28, ry + 26, active ? 112 : 84, 4);
+
+      // Right chevron
+      ctx.strokeStyle = active ? C.vermilion : C.muted;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(parentX + w - 30, ry + 18);
+      ctx.lineTo(parentX + w - 25, ry + 23);
+      ctx.lineTo(parentX + w - 30, ry + 28);
+      ctx.stroke();
+    }
+
+    // Dimming overlay on parent as child pushes over it
+    if (p > 0.005) {
+      ctx.fillStyle = `rgba(17, 17, 19, ${p * 0.18})`;
+      ctx.fillRect(x, y, w, h);
+    }
+    ctx.restore();
+
+    // Child View (pushes in from right edge 100% -> 0% on Z+1)
+    const childX = x + (1 - p) * w;
+    if (childX < x + w + 2) {
+      ctx.save();
+      // Subtle edge shadow gradient to signify Z+1 layering
+      const edgeGrad = ctx.createLinearGradient(childX - 18, 0, childX, 0);
+      edgeGrad.addColorStop(0, 'rgba(17, 17, 19, 0)');
+      edgeGrad.addColorStop(1, `rgba(17, 17, 19, ${0.18 * (1 - Math.abs(p - 0.5) * 0.4)})`);
+      ctx.fillStyle = edgeGrad;
+      ctx.fillRect(childX - 18, y, 18, h);
+
+      ctx.fillStyle = C.paper;
+      ctx.fillRect(childX, y, w, h);
+
+      // Crisp left border of pushed sheet
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(childX + 0.5, y);
+      ctx.lineTo(childX + 0.5, y + h);
+      ctx.stroke();
+
+      // Child Back Header
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = `600 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = C.vermilion;
+      ctx.fillText('← BACK', childX + 16, y + 22);
+      ctx.fillStyle = C.ink;
+      ctx.textAlign = 'right';
+      ctx.fillText('DETAIL 02', childX + w - 16, y + 22);
+
+      ctx.strokeStyle = C.rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(childX, y + 40.5);
+      ctx.lineTo(childX + w, y + 40.5);
+      ctx.stroke();
+
+      // Child Hero Block
+      ctx.fillStyle = C.vermilion;
+      ctx.fillRect(childX + 18, y + 56, w - 36, 124);
+      ctx.fillStyle = '#FDFCF9';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `600 10px ${FONT_MONO}`;
+      ctx.fillText('CHILD LAYER · Z+1', childX + 30, y + 70);
+      ctx.font = `700 20px ${FONT_SANS}`;
+      ctx.fillText('子页详情层级', childX + 30, y + 92);
+      ctx.font = `400 10px ${FONT_MONO}`;
+      ctx.fillStyle = 'rgba(253,252,249,0.8)';
+      ctx.fillText('PUSH 100% / PARALLAX -30%', childX + 30, y + 126);
+
+      // Editorial detail paragraphs
+      for (let l = 0; l < 6; l++) {
+        const ly = y + 200 + l * 18;
+        ctx.fillStyle = l === 0 ? C.ink : C.muted;
+        ctx.fillRect(childX + 18, ly, l === 5 ? 92 : (w - 36), l === 0 ? 5 : 3);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  // Exhibit 3: Modal Scale + Fade + Light Scrim
+  function drawModalContent(x, y, w, h, p) {
+    // Base canvas (stays strictly anchored at X=0, Y=0)
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(x, y, w, h);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `700 12px ${FONT_MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('WORKSPACE', x + 18, y + 22);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y + 40.5);
+    ctx.lineTo(x + w, y + 40.5);
+    ctx.stroke();
+
+    // Base layout blocks
+    ctx.fillStyle = C.panel;
+    ctx.fillRect(x + 18, y + 56, w - 36, 98);
+    ctx.fillStyle = C.ink;
+    ctx.fillRect(x + 30, y + 74, 88, 5);
+    ctx.fillStyle = C.muted;
+    ctx.fillRect(x + 30, y + 88, 132, 3);
+    ctx.fillRect(x + 30, y + 98, 110, 3);
+
+    for (let i = 0; i < 3; i++) {
+      const ry = y + 172 + i * 54;
+      ctx.fillStyle = C.panel;
+      ctx.fillRect(x + 18, ry, w - 36, 40);
+      ctx.fillStyle = C.muted;
+      ctx.fillRect(x + 30, ry + 14, 70 + i * 16, 4);
+      ctx.fillRect(x + 30, ry + 24, 120, 3);
+    }
+
+    // Translucent light-graphite scrim
+    if (p > 0.005) {
+      ctx.fillStyle = `rgba(17, 17, 19, ${p * 0.34})`;
+      ctx.fillRect(x, y, w, h);
+
+      // Modal dialog (scale 0.88 -> 1.00, opacity 0 -> 1, slight Y lift)
+      const mScale = lerp(0.88, 1.00, p);
+      const mYOffset = lerp(14, 0, p);
+      const mw = w - 36;
+      const mh = 186;
+      const mcx = x + w / 2;
+      const mcy = y + h * 0.48 + mYOffset;
+
+      ctx.save();
+      ctx.globalAlpha = clamp(p * 1.25, 0, 1);
+      ctx.translate(mcx, mcy);
+      ctx.scale(mScale, mScale);
+
+      // Crisp elevation offset plate
+      roundedRectPath(-mw / 2 + 4, -mh / 2 + 6, mw, mh, 10);
+      ctx.fillStyle = 'rgba(17, 17, 19, 0.14)';
+      ctx.fill();
+
+      // Modal card surface
+      roundedRectPath(-mw / 2, -mh / 2, mw, mh, 10);
+      ctx.fillStyle = C.paper;
+      ctx.fill();
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Accent top bar
+      ctx.fillStyle = C.cobalt;
+      ctx.fillRect(-mw / 2 + 16, -mh / 2 + 16, 26, 4);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `600 9.5px ${FONT_MONO}`;
+      ctx.fillStyle = C.cobalt;
+      ctx.fillText('MODAL · Z+2', -mw / 2 + 16, -mh / 2 + 28);
+
+      ctx.font = `700 15px ${FONT_SANS}`;
+      ctx.fillStyle = C.ink;
+      ctx.fillText('模态确认弹窗', -mw / 2 + 16, -mh / 2 + 46);
+
+      ctx.fillStyle = C.muted;
+      ctx.fillRect(-mw / 2 + 16, -mh / 2 + 76, mw - 32, 3.5);
+      ctx.fillRect(-mw / 2 + 16, -mh / 2 + 88, mw - 64, 3.5);
+
+      // Action buttons inside modal
+      const bw = (mw - 42) / 2;
+      roundedRectPath(-mw / 2 + 16, mh / 2 - 44, bw, 28, 4);
+      ctx.strokeStyle = C.rule;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `600 10px ${FONT_MONO}`;
+      ctx.fillStyle = C.sub;
+      ctx.fillText('CANCEL', -mw / 2 + 16 + bw / 2, mh / 2 - 30);
+
+      roundedRectPath(-mw / 2 + 26 + bw, mh / 2 - 44, bw, 28, 4);
+      ctx.fillStyle = C.ink;
+      ctx.fill();
+      ctx.fillStyle = C.paper;
+      ctx.fillText('CONFIRM', -mw / 2 + 26 + bw + bw / 2, mh / 2 - 30);
+
+      ctx.restore();
+    }
+  }
+
+  function drawDirectionDiagram(cx, y, kind, p, dir) {
+    const w = 280;
+    const x0 = cx - w / 2;
+
+    // Fine top divider
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x0, y);
+    ctx.lineTo(x0 + w, y);
+    ctx.stroke();
+
+    const ay = y + 26;
+    if (kind === 'peer') {
+      // Bidirectional horizontal arrow
+      const activeColor = dir !== 0 ? C.cobalt : C.ink;
+      drawArrow(cx - 8, ay, cx - 76, ay, dir === 1 ? C.cobalt : C.muted, 1.6, 7);
+      drawArrow(cx + 8, ay, cx + 76, ay, dir === -1 ? C.cobalt : C.muted, 1.6, 7);
+      ctx.beginPath();
+      ctx.arc(cx, ay, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = activeColor;
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.font = `600 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = C.ink;
+      ctx.fillText('HORIZONTAL SLIDE · ΔX = ±100% · Z = 0', cx, ay + 16);
+    } else if (kind === 'push') {
+      // Layered parallax + push arrows
+      drawArrow(cx - 10, ay - 5, cx - 54, ay - 5, dir === 1 ? C.sub : C.muted, 1.2, 5.5);
+      drawArrow(cx + 76, ay + 5, cx - 10, ay + 5, dir === 1 ? C.vermilion : (dir === -1 ? C.ink : C.vermilion), 1.8, 7);
+      if (dir === -1) {
+        drawArrow(cx - 10, ay + 5, cx + 76, ay + 5, C.vermilion, 1.8, 7);
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.font = `600 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = C.ink;
+      ctx.fillText('PUSH 100% + PARALLAX -30% · Z + 1', cx, ay + 16);
+    } else {
+      // Radial scale expansion arrows
+      const col = dir !== 0 ? C.cobalt : C.ink;
+      drawArrow(cx - 12, ay, cx - 44, ay - 10, col, 1.5, 6);
+      drawArrow(cx + 12, ay, cx + 44, ay - 10, col, 1.5, 6);
+      drawArrow(cx - 12, ay, cx - 44, ay + 10, col, 1.5, 6);
+      drawArrow(cx + 12, ay, cx + 44, ay + 10, col, 1.5, 6);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(cx - 9, ay - 6, 18, 12);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.font = `600 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = C.ink;
+      ctx.fillText('SCALE 0.88→1.00 + SCRIM · Z + 2', cx, ay + 16);
+    }
+  }
+
+  function drawHeaderFooter(t, phase) {
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(48, 64);
+    ctx.lineTo(1232, 64);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `700 13px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.fillText('W1763', 48, 46);
+
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('规范化进出场方向与层级动效', 112, 46);
+
+    ctx.font = `400 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText('SPATIAL HIERARCHY & DIRECTIONAL GRAMMAR', 328, 46);
+
+    ctx.textAlign = 'right';
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(`${phase.label}   ·   p=${phase.p.toFixed(2)}   ·   t=${t.toFixed(2)}s`, 1232, 46);
+
+    // Bottom folio
+    ctx.font = `400 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.textAlign = 'left';
+    ctx.fillText('FIG. 11 — SYNCHRONIZED TRIPTYCH: PEER SLIDE / HIERARCHICAL PUSH / MODAL ELEVATION', 48, 698);
+    ctx.textAlign = 'right';
+    ctx.fillText('SWISS MOTION ARCHIVE / F07-P1-11', 1232, 698);
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const phase = getPhase(t);
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawHeaderFooter(t, phase);
+
+    const cols = [
+      {
+        cx: 244,
+        idx: '01 / SAME LEVEL',
+        title: '同级切页（水平滑动）',
+        kind: 'peer',
+        accent: C.cobalt,
+        fn: drawPeerContent
+      },
+      {
+        cx: 640,
+        idx: '02 / PARENT → CHILD',
+        title: '进出子页（右侧压入视差）',
+        kind: 'push',
+        accent: C.vermilion,
+        fn: drawPushContent
+      },
+      {
+        cx: 1036,
+        idx: '03 / OVERLAY ELEVATION',
+        title: '模态弹窗（缩放淡入浅遮罩）',
+        kind: 'modal',
+        accent: C.cobalt,
+        fn: drawModalContent
+      }
+    ];
+
+    // Subtle vertical column dividers
+    ctx.strokeStyle = C.hairline;
+    ctx.lineWidth = 1;
+    for (const dx of [442, 838]) {
+      ctx.beginPath();
+      ctx.moveTo(dx + 0.5, 86);
+      ctx.lineTo(dx + 0.5, 668);
+      ctx.stroke();
+    }
+
+    const phoneW = 236;
+    const phoneH = 424;
+    const phoneY = 152;
+
+    for (const col of cols) {
+      // Column title block
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.font = `700 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = col.accent;
+      ctx.fillText(col.idx, col.cx, 92);
+
+      ctx.font = `700 16px ${FONT_SANS}`;
+      ctx.fillStyle = C.ink;
+      ctx.fillText(col.title, col.cx, 112);
+
+      // Wireframe phone exhibit
+      drawPhoneChrome(col.cx - phoneW / 2, phoneY, phoneW, phoneH, (ix, iy, iw, ih) => {
+        col.fn(ix, iy, iw, ih, phase.p);
+      });
+
+      // Bottom directional grammar diagram
+      drawDirectionDiagram(col.cx, 600, col.kind, phase.p, phase.dir);
+    }
+  }
+
+  let manualMode = false;
+  let rafId = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+
+  const startTime = performance.now();
+  function loop(now) {
+    if (manualMode) return;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(loop);
+  }
+  rafId = requestAnimationFrame(loop);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>W2120 · 弹簧阻尼拖尾轨迹</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #F3F0E9;
+    color: #1F2329;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DT = 0.002; // 500 Hz exact RK4 integration
+  const STEPS = Math.round(DURATION / DT);
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  // Dual horizontal precision tracks
+  const PAD_L = 54;
+  const PAD_R = 54;
+  const TRACK_W = W - PAD_L - PAD_R; // 1172
+  const TRACK_H = 234;
+  const TOP_Y = 126;
+  const BOT_Y = 408;
+
+  // Waypoints in normalized track coordinates (x in px relative to PAD_L, y in px relative to track mid)
+  // 3 discrete step jumps across 0..5.0s -> clear morphological contrast at 0.90s, 2.50s, 4.20s
+  const WAYPOINTS = [
+    { t: 0.00, x: 76,   y:  52, label: 'P0' },
+    { t: 0.35, x: 392,  y: -58, label: 'P1' },
+    { t: 1.85, x: 748,  y:  58, label: 'P2' },
+    { t: 3.35, x: 1094, y: -50, label: 'P3' }
+  ];
+
+  function getTargetAt(t) {
+    let active = WAYPOINTS[0];
+    let stepIdx = 0;
+    for (let i = 1; i < WAYPOINTS.length; i++) {
+      if (t >= WAYPOINTS[i].t) {
+        active = WAYPOINTS[i];
+        stepIdx = i;
+      }
+    }
+    return { x: active.x, y: active.y, idx: stepIdx };
+  }
+
+  // Exact RK4 integration of 2nd-order spring-damper ODE:
+  // x'' + 2 * zeta * omega * x' + omega^2 * (x - target) = 0
+  function simulateSpring(zeta, omega) {
+    const xs = new Float64Array(STEPS + 1);
+    const ys = new Float64Array(STEPS + 1);
+    const vxs = new Float64Array(STEPS + 1);
+    const vys = new Float64Array(STEPS + 1);
+
+    let x = WAYPOINTS[0].x;
+    let y = WAYPOINTS[0].y;
+    let vx = 0;
+    let vy = 0;
+
+    xs[0] = x;
+    ys[0] = y;
+    vxs[0] = vx;
+    vys[0] = vy;
+
+    const k = omega * omega;
+    const c = 2.0 * zeta * omega;
+
+    function accel(px, py, pvx, pvy, tx, ty) {
+      return [
+        -k * (px - tx) - c * pvx,
+        -k * (py - ty) - c * pvy
+      ];
+    }
+
+    for (let i = 0; i < STEPS; i++) {
+      const t = i * DT;
+      const tgt = getTargetAt(t);
+
+      const a1 = accel(x, y, vx, vy, tgt.x, tgt.y);
+      const k1x = vx, k1y = vy, k1vx = a1[0], k1vy = a1[1];
+
+      const a2 = accel(x + 0.5 * DT * k1x, y + 0.5 * DT * k1y, vx + 0.5 * DT * k1vx, vy + 0.5 * DT * k1vy, tgt.x, tgt.y);
+      const k2x = vx + 0.5 * DT * k1vx, k2y = vy + 0.5 * DT * k1vy, k2vx = a2[0], k2vy = a2[1];
+
+      const a3 = accel(x + 0.5 * DT * k2x, y + 0.5 * DT * k2y, vx + 0.5 * DT * k2vx, vy + 0.5 * DT * k2vy, tgt.x, tgt.y);
+      const k3x = vx + 0.5 * DT * k2vx, k3y = vy + 0.5 * DT * k2vy, k3vx = a3[0], k3vy = a3[1];
+
+      const a4 = accel(x + DT * k3x, y + DT * k3y, vx + DT * k3vx, vy + DT * k3vy, tgt.x, tgt.y);
+      const k4x = vx + DT * k3vx, k4y = vy + DT * k3vy, k4vx = a4[0], k4vy = a4[1];
+
+      x += (DT / 6.0) * (k1x + 2 * k2x + 2 * k3x + k4x);
+      y += (DT / 6.0) * (k1y + 2 * k2y + 2 * k3y + k4y);
+      vx += (DT / 6.0) * (k1vx + 2 * k2vx + 2 * k3vx + k4vx);
+      vy += (DT / 6.0) * (k1vy + 2 * k2vy + 2 * k3vy + k4vy);
+
+      xs[i + 1] = x;
+      ys[i + 1] = y;
+      vxs[i + 1] = vx;
+      vys[i + 1] = vy;
+    }
+    return { xs, ys, vxs, vys };
+  }
+
+  const OMEGA = 8.4;
+  const simUnder = simulateSpring(0.22, OMEGA); // Underdamped: clear overshoot & ribbon whip
+  const simCrit  = simulateSpring(1.00, OMEGA); // Critically damped: crisp zero-overshoot settle
+
+  function drawTrackBase(y0, title, subTitle, accentColor) {
+    // Archival paper track recess
+    ctx.fillStyle = '#FAF8F2';
+    ctx.fillRect(PAD_L, y0, TRACK_W, TRACK_H);
+
+    // Millimeter grid
+    ctx.strokeStyle = 'rgba(42, 46, 52, 0.055)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let gx = 40; gx < TRACK_W; gx += 40) {
+      ctx.moveTo(PAD_L + gx + 0.5, y0);
+      ctx.lineTo(PAD_L + gx + 0.5, y0 + TRACK_H);
+    }
+    for (let gy = 39; gy < TRACK_H; gy += 39) {
+      ctx.moveTo(PAD_L, y0 + gy + 0.5);
+      ctx.lineTo(PAD_L + TRACK_W, y0 + gy + 0.5);
+    }
+    ctx.stroke();
+
+    // Horizontal centerline
+    const midY = y0 + TRACK_H * 0.5;
+    ctx.strokeStyle = 'rgba(42, 46, 52, 0.13)';
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.moveTo(PAD_L, midY + 0.5);
+    ctx.lineTo(PAD_L + TRACK_W, midY + 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Border + fine ruler ticks
+    ctx.strokeStyle = 'rgba(34, 38, 44, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(PAD_L + 0.5, y0 + 0.5, TRACK_W, TRACK_H);
+
+    ctx.strokeStyle = 'rgba(34, 38, 44, 0.26)';
+    ctx.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const tx = PAD_L + (TRACK_W * i) / 24;
+      const len = i % 4 === 0 ? 5 : 2.5;
+      ctx.moveTo(tx, y0);
+      ctx.lineTo(tx, y0 - len);
+    }
+    ctx.stroke();
+
+    // Track title above box
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = accentColor;
+    ctx.fillRect(PAD_L, y0 - 23, 3, 14);
+
+    ctx.font = `600 14px ${SANS}`;
+    ctx.fillStyle = '#1D2127';
+    ctx.fillText(title, PAD_L + 10, y0 - 11);
+
+    ctx.textAlign = 'right';
+    ctx.font = `400 10.5px ${MONO}`;
+    ctx.fillStyle = 'rgba(42, 48, 56, 0.58)';
+    ctx.fillText(subTitle, PAD_L + TRACK_W, y0 - 11);
+  }
+
+  function drawTrackSimulation(y0, sim, t, rgb, hexColor) {
+    const midY = y0 + TRACK_H * 0.5;
+    const step = Math.min(STEPS, Math.max(0, Math.round(t / DT)));
+    const tgt = getTargetAt(t);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(PAD_L + 1, y0 + 1, TRACK_W - 2, TRACK_H - 2);
+    ctx.clip();
+
+    // 1. Target step polyline guide
+    ctx.strokeStyle = 'rgba(132, 126, 114, 0.42)';
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let i = 0; i < WAYPOINTS.length; i++) {
+      const wx = PAD_L + WAYPOINTS[i].x;
+      const wy = midY + WAYPOINTS[i].y;
+      if (i === 0) ctx.moveTo(wx, wy);
+      else ctx.lineTo(wx, wy);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Waypoint target markers
+    for (let i = 0; i < WAYPOINTS.length; i++) {
+      const wp = WAYPOINTS[i];
+      const wx = PAD_L + wp.x;
+      const wy = midY + wp.y;
+      const isReached = i <= tgt.idx;
+      const isActive = i === tgt.idx;
+
+      if (isActive) {
+        ctx.strokeStyle = `rgba(${rgb}, 0.32)`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(wx, wy, 13, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = isActive ? '#FAF8F2' : (isReached ? '#8F897D' : '#CFC9BC');
+      ctx.strokeStyle = isActive ? hexColor : '#8F897D';
+      ctx.lineWidth = isActive ? 1.8 : 1.1;
+      ctx.beginPath();
+      ctx.arc(wx, wy, isActive ? 5.5 : 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = `500 10px ${MONO}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isActive ? '#1F2329' : 'rgba(66, 62, 54, 0.56)';
+      ctx.fillText(wp.label, wx, wy + (wp.y < 0 ? -18 : 18));
+    }
+
+    // 2. Full calligraphic ribbon trajectory from 0..step (variable width by velocity)
+    if (step >= 2) {
+      const stride = 2; // 250 Hz polyline sampling -> silky smooth curves
+      // Soft translucent ribbon fill under-layer
+      ctx.strokeStyle = `rgba(${rgb}, 0.22)`;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 10.5;
+      ctx.beginPath();
+      ctx.moveTo(PAD_L + sim.xs[0], midY + sim.ys[0]);
+      for (let i = stride; i <= step; i += stride) {
+        ctx.lineTo(PAD_L + sim.xs[i], midY + sim.ys[i]);
+      }
+      ctx.lineTo(PAD_L + sim.xs[step], midY + sim.ys[step]);
+      ctx.stroke();
+
+      // Velocity-modulated ribbon segments (recent tail richer & crisper)
+      for (let i = stride; i <= step; i += stride) {
+        const iPrev = i - stride;
+        const speed = Math.hypot(sim.vxs[i], sim.vys[i]);
+        const ageSec = (step - i) * DT;
+        const recency = clamp(1.0 - ageSec / 3.8, 0.28, 1.0);
+        const w = clamp(1.6 + speed * 0.0046, 1.6, 5.8);
+        ctx.strokeStyle = `rgba(${rgb}, ${(0.28 + 0.68 * recency).toFixed(3)})`;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(PAD_L + sim.xs[iPrev], midY + sim.ys[iPrev]);
+        ctx.lineTo(PAD_L + sim.xs[i], midY + sim.ys[i]);
+        ctx.stroke();
+      }
+    }
+
+    // 3. Subtle motion afterimage ghost rings trailing behind current mass
+    const echoOffsets = [16, 34, 56, 82, 114];
+    for (let e = 0; e < echoOffsets.length; e++) {
+      const idx = step - echoOffsets[e];
+      if (idx < 0) continue;
+      const alpha = (1.0 - e / echoOffsets.length) * 0.34;
+      const r = 7.5 - e * 0.85;
+      ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(PAD_L + sim.xs[idx], midY + sim.ys[idx], r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 4. Live spring tether connecting mass to current target
+    const curX = PAD_L + sim.xs[step];
+    const curY = midY + sim.ys[step];
+    const tgtX = PAD_L + tgt.x;
+    const tgtY = midY + tgt.y;
+    const err = Math.hypot(curX - tgtX, curY - tgtY);
+
+    if (err > 3.0) {
+      ctx.strokeStyle = `rgba(${rgb}, 0.55)`;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([2.5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(curX, curY);
+      ctx.lineTo(tgtX, tgtY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // 5. Current moving mass bead
+    ctx.fillStyle = hexColor;
+    ctx.beginPath();
+    ctx.arc(curX, curY, 7.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#FAF8F2';
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+
+    // Live per-track telemetry badge in top-right corner of track
+    const curSpeed = Math.hypot(sim.vxs[step], sim.vys[step]);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.font = `500 10.5px ${MONO}`;
+    ctx.fillStyle = 'rgba(34, 38, 44, 0.72)';
+    ctx.fillText(
+      `|Δx| = ${err.toFixed(1)} px   ·   |v| = ${curSpeed.toFixed(0)} px/s`,
+      PAD_L + TRACK_W - 14,
+      y0 + 11
+    );
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(sec, 0, DURATION);
+    const tgt = getTargetAt(t);
+
+    // Paper canvas base
+    ctx.fillStyle = '#F3F0E9';
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 18px ${SANS}`;
+    ctx.fillStyle = '#1D2026';
+    ctx.fillText('弹簧阻尼拖尾轨迹', PAD_L, 38);
+
+    ctx.font = `400 11px ${MONO}`;
+    ctx.fillStyle = 'rgba(38, 42, 48, 0.60)';
+    ctx.fillText('W2120 · SECOND-ORDER SPRING-DAMPER ODE · x″ + 2ζω₀x′ + ω₀²(x − x_t) = 0', PAD_L, 58);
+
+    ctx.textAlign = 'right';
+    ctx.font = `500 11.5px ${MONO}`;
+    ctx.fillStyle = '#23272E';
+    ctx.fillText(`STEP TARGET: P${tgt.idx} / P3   ·   ω₀ = ${OMEGA.toFixed(1)} rad/s   ·   t = ${t.toFixed(2)}s`, W - PAD_R, 38);
+
+    ctx.font = `400 11px ${SANS}`;
+    ctx.fillStyle = 'rgba(42, 46, 52, 0.65)';
+    ctx.fillText('同步 3 次阶跃折线位移（0.35s / 1.85s / 3.35s）', W - PAD_R, 58);
+
+    // Upper track: Underdamped (zeta = 0.22)
+    drawTrackBase(
+      TOP_Y,
+      '欠阻尼 ζ = 0.22 · 明显回弹甩尾',
+      'UNDERDAMPED · ELASTIC OVERSHOOT & RINGING',
+      '#C85A32'
+    );
+    drawTrackSimulation(TOP_Y, simUnder, t, '200, 90, 50', '#C85A32');
+
+    // Lower track: Critically damped (zeta = 1.00)
+    drawTrackBase(
+      BOT_Y,
+      '临界阻尼 ζ = 1.00 · 干脆收敛',
+      'CRITICALLY DAMPED · ZERO-OVERSHOOT SETTLE',
+      '#1E5462'
+    );
+    drawTrackSimulation(BOT_Y, simCrit, t, '30, 84, 98', '#1E5462');
+
+    // Bottom footer & timeline with step markers
+    const footY = H - 32;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `400 11px ${SANS}`;
+    ctx.fillStyle = 'rgba(38, 42, 48, 0.72)';
+    ctx.fillText('虚线为阶跃目标折线（P0 → P1 → P2 → P3），丝带宽度映射瞬时速度 |v|，尾迹圆环标示等时残影。', PAD_L, footY);
+
+    const barW = 240;
+    const barX = W - PAD_R - barW;
+    ctx.fillStyle = 'rgba(38, 42, 48, 0.14)';
+    ctx.fillRect(barX, footY - 1, barW, 2);
+    ctx.fillStyle = '#C85A32';
+    ctx.fillRect(barX, footY - 1, barW * (t / DURATION), 2);
+
+    // Step ticks on timeline
+    ctx.fillStyle = 'rgba(38, 42, 48, 0.45)';
+    for (let i = 1; i < WAYPOINTS.length; i++) {
+      const tx = barX + barW * (WAYPOINTS[i].t / DURATION);
+      ctx.fillRect(tx, footY - 4, 1, 8);
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!isExport) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "N1908",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 死黑无细节",
+      "alt": "模拟月光高空漫射布光（Before：死黑一片石井与修竹细节全无。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Simulated Diffused Moonlight (模拟月光高空漫射布光): 死黑无细节 vs 冷银月光漫.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1947/N1908/before",
+      "file": "before-7db4329f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f5823031bc919177552c8cf517c174dca0d81932fdf3e4082197f29ba39e0a12",
+      "at": "2026-12-31T14:21:12"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 冷银月光漫",
+      "alt": "模拟月光高空漫射布光（After：银蓝弱冷月光勾亮井沿与竹叶。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Simulated Diffused Moonlight (模拟月光高空漫射布光): 死黑无细节 vs 冷银月光漫.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1947/N1908/after",
+      "file": "after-c46a3171.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "7eaf38dc6d8d3e6826db85571af7e37ff299edb3ac9ee8430bcfceba2004cda5",
+      "at": "2026-12-31T14:21:12"
+    }
+  ]
+}

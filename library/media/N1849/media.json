@@ -1,0 +1,62 @@
+{
+  "id": "N1849",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 语义条件引导跨场景生成变形",
+      "alt": "逆光晨雾蒲公英绒球微距 → 深蓝夜空金色烟火放射星芒（语义放射结构变形）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Semantic-Guided Generative Morph (语义条件引导跨场景生成变形): 逆光晨雾蒲公英绒球微距 → 深蓝夜空金色烟火放射星芒（语义放射结构变形）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1849/N1849/video",
+      "file": "video-e5dd4c89.mp4",
+      "poster": "video-e5dd4c89.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "e5dd4c89535d9ed4ca3f604657bb280ab2fb3b7d93af0143dc85f213d081be6b",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 语义条件引导跨场景生成变形",
+      "alt": "语义条件引导跨场景生成变形前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Semantic-Guided Generative Morph (语义条件引导跨场景生成变形): 逆光晨雾蒲公英绒球微距 → 深蓝夜空金色烟火放射星芒（语义放射结构变形）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1849/N1849/a",
+      "file": "a-8aa6f1f4.mp4",
+      "poster": "a-8aa6f1f4.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "8aa6f1f46ee8fa59c81e99425a66e195ea773f0dde90724d295f64a5f421132e",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 语义条件引导跨场景生成变形",
+      "alt": "语义条件引导跨场景生成变形后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Semantic-Guided Generative Morph (语义条件引导跨场景生成变形): 逆光晨雾蒲公英绒球微距 → 深蓝夜空金色烟火放射星芒（语义放射结构变形）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1849/N1849/b",
+      "file": "b-3d637e5f.mp4",
+      "poster": "b-3d637e5f.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "3d637e5fef82f690989ae27d70225f60735c588f6acb7a7470f66a074e8f8f26",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

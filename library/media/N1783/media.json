@@ -1,0 +1,27 @@
+{
+  "id": "N1783",
+  "items": [
+    {
+      "role": "video",
+      "subject": "柏林噪声与有机漂移驱动",
+      "alt": "深石墨展台左右对照机械正弦周期往复晃动 vs 双层连续值噪声二维有机漂移路径尾迹（确定性种子可复现）。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Perlin Noise Organic Drift (柏林噪声与有机漂移驱动) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P1/W1747/N1783/video",
+      "file": "video-1741e763.mp4",
+      "poster": "video-1741e763.jpg",
+      "code": "video-1741e763.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "1741e76377cf5ffea612cf01c0f7ab9901006ba55488983db311d7a35b1c7c64",
+      "at": "2026-12-31T10:53:58"
+    }
+  ]
+}

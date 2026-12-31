@@ -1,0 +1,43 @@
+{
+  "id": "N1988",
+  "items": [
+    {
+      "role": "video",
+      "subject": "品牌形象宣言短片",
+      "alt": "黎明高海拔山脊独行旅人切暖光微尘工作室双手打磨胡桃木",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Brand Manifesto Short (品牌形象宣言短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (旷野立意, 群像递进, 匠心聚焦, 克制落版).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2084/N1988/video",
+      "file": "video-070308fd.mp4",
+      "poster": "video-070308fd.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "070308fdaea58561f2abea74b931ec3fdd35c34c4418d4d8b17f8d0a0f5526c2",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "品牌形象宣言短片 · 主幕帧",
+      "alt": "黎明高海拔山脊独行旅人切暖光微尘工作室双手打磨胡桃木",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Brand Manifesto Short (品牌形象宣言短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (旷野立意, 群像递进, 匠心聚焦, 克制落版).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2084/N1988/cover",
+      "file": "example-ea570cfc.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "5be54ef3f2ee74f451bf32f44cf053971d17ba2b8265367cd8fc9f3b57b584a4",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

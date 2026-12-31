@@ -1,0 +1,39 @@
+{
+  "id": "N1860",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 全深焦无景深",
+      "alt": "物理镜头呼吸与散景景深合成（Before：暖黄灯点锐利抢眼干扰主角视线。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Optical Breathing & Anamorphic Bokeh (物理镜头呼吸与散景景深合成): 全深焦无景深 vs 变形散景成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1874/N1860/before",
+      "file": "before-78172902.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "ce9f0e79b76f054f2d20e21d628cbb9b11348d53906031846bb8d33645bbfa1d",
+      "at": "2026-12-31T12:35:38"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 变形散景成片",
+      "alt": "物理镜头呼吸与散景景深合成（After：化作迷人纵向椭圆变形散景光斑。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Optical Breathing & Anamorphic Bokeh (物理镜头呼吸与散景景深合成): 全深焦无景深 vs 变形散景成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1874/N1860/after",
+      "file": "after-a21cd5e5.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "00d31cf2734db2db4524cdfa8cf59e149bd1009e39a7a21673640ff0e581a79f",
+      "at": "2026-12-31T12:35:38"
+    }
+  ]
+}

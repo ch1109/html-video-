@@ -1,0 +1,39 @@
+{
+  "id": "N1708",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 语义色彩令牌与明暗主题映射",
+      "alt": "处理前基准：象牙白画布托起纯白轻盈内容卡片。 深炭灰标题配浅暖灰辅助条，阅读柔和。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Semantic Tokens (Light vs Dark) (语义色彩令牌与明暗主题映射): 同一极简设计系统面板块面坐标锁死对照：Light Mode 象牙白画布×深靛蓝主按钮 → Dark Mode 深岩灰画布×柔和提亮靛蓝按钮",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1640/N1708/before",
+      "file": "before-587e2cdb.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "587e2cdbcc93710da96a7e7326e9f6de1478878e96fd43ffa5a23fb2dac7902d",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 语义色彩令牌与明暗主题映射",
+      "alt": "处理后对照：无缝映射为深石板炭灰画布托起略浅深岩灰容器。 映射为浅暖白标题与柔和中灰辅助条，杜绝刺眼。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Semantic Tokens (Light vs Dark) (语义色彩令牌与明暗主题映射): 同一极简设计系统面板块面坐标锁死对照：Light Mode 象牙白画布×深靛蓝主按钮 → Dark Mode 深岩灰画布×柔和提亮靛蓝按钮",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1640/N1708/after",
+      "file": "after-a368f0f2.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "a368f0f2fba329f11ac2b3cd13b78c6dcb82c38bf729e117d838c740bd3a5082",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

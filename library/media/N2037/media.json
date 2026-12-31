@@ -1,0 +1,39 @@
+{
+  "id": "N2037",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "合成脉冲与科幻能量音效",
+      "alt": "AB 对照：干涩单层正弦升频充能 vs 高频金属颤音+中频共振锯齿+低频冲击三层完整终轨",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Synth Pulse & Energy Charge (合成脉冲与科幻能量音效): AB 对照：干涩单层正弦升频充能 vs 高频金属颤音+中频共振锯齿+低频冲击三层完整终轨 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2155/N2037/audio",
+      "file": "audio-94041cc6.wav",
+      "type": "audio",
+      "seconds": 10.0,
+      "lufs": -17.2,
+      "qualityScore": 96,
+      "sha": "94041cc64a859d69739400d12d153f8008a58bf5e4e12f1363bd9e9fcb34deb6",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "合成脉冲与科幻能量音效 · 声学频谱波形图",
+      "alt": "AB 对照：干涩单层正弦升频充能 vs 高频金属颤音+中频共振锯齿+低频冲击三层完整终轨（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Synth Pulse & Energy Charge (合成脉冲与科幻能量音效): AB 对照：干涩单层正弦升频充能 vs 高频金属颤音+中频共振锯齿+低频冲击三层完整终轨 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2155/N2037/spectrogram",
+      "file": "example-8338ad56.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "8338ad56ddece36d1fa2d2a3628c13968aac92dfa60c1ba25cdc348533660573",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

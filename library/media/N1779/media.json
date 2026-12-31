@@ -1,0 +1,39 @@
+{
+  "id": "N1779",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 角色形体剪影与比例定型",
+      "alt": "基准态：100% 纯黑剪影清晰呈现草帽/披风/手杖。 纯黑平面无内部转折。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Character Silhouette & Clay Form (角色形体剪影与比例定型): 同一游牧旅人角色姿态锁死对照：100% 纯黑实体剪影 → 精雕哑光灰模大形定型",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1733/N1779/before",
+      "file": "before-d9b0d46b.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "d9b0d46bbd7b05d8ca7ee175f34cc61917b55711121da2ddb6f98d92cc52e85e",
+      "at": "2026-12-31T10:31:38"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 角色形体剪影与比例定型",
+      "alt": "终渲态：外轮廓丝毫不差，一秒锁住角色剪影特征。 填充哑光灰模清晰交代肩甲、衣褶大面与布带。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Character Silhouette & Clay Form (角色形体剪影与比例定型): 同一游牧旅人角色姿态锁死对照：100% 纯黑实体剪影 → 精雕哑光灰模大形定型",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1733/N1779/after",
+      "file": "after-de07bc24.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "de07bc247a8a8d3fe428e7348b9729b19f52a69f429df5220fd5261469c0af38",
+      "at": "2026-12-31T10:31:38"
+    }
+  ]
+}

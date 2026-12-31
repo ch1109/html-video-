@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-18 · 实时淘汰赛对阵晋级树</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #0F131C;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  function easeInOut(t) {
+    return cubicBezier(0.65, 0, 0.35, 1, t);
+  }
+
+  const GOLD = '#DCA24B';
+
+  // Symmetric Quarterfinals -> Semifinals -> Final layout inside 10% safe area (128..1152)
+  const SLOT_W = 148;
+  const SLOT_H = 44;
+
+  // Left side QF (4 teams -> 2 SF slots)
+  const LEFT_QF = [
+    { name: '北辰', score: '2', win: true,  y: 190 },
+    { name: '青岚', score: '0', win: false, y: 248 },
+    { name: '南岳', score: '1', win: false, y: 422 },
+    { name: '松风', score: '2', win: true,  y: 480 }
+  ];
+  const LEFT_SF = [
+    { name: '北辰', y: 219, fromIdx: 0 },
+    { name: '松风', y: 451, fromIdx: 3 }
+  ];
+
+  // Right side QF (4 teams -> 2 SF slots)
+  const RIGHT_QF = [
+    { name: '赤焰', score: '2', win: true,  y: 190 },
+    { name: '沧海', score: '1', win: false, y: 248 },
+    { name: '明石', score: '0', win: false, y: 422 },
+    { name: '星野', score: '2', win: true,  y: 480 }
+  ];
+  const RIGHT_SF = [
+    { name: '赤焰', y: 219, fromIdx: 0 },
+    { name: '星野', y: 451, fromIdx: 3 }
+  ];
+
+  const X_L_QF = 128;
+  const X_L_SF = 336;
+  const X_FINAL = 556; // width 168 -> center 640
+  const X_R_SF = 796;
+  const X_R_QF = 1004;
+
+  function drawBackdrop() {
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0.0, '#111622');
+    bg.addColorStop(0.5, '#0D111A');
+    bg.addColorStop(1.0, '#111520');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Swiss architectural grid lines
+    const mx = 128, my = 72;
+    ctx.strokeStyle = 'rgba(236, 234, 228, 0.07)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(mx, my + 0.5);
+    ctx.lineTo(W - mx, my + 0.5);
+    ctx.moveTo(mx, H - my - 0.5);
+    ctx.lineTo(W - mx, H - my - 0.5);
+    ctx.moveTo(W / 2 + 0.5, my + 56);
+    ctx.lineTo(W / 2 + 0.5, H - my - 24);
+    ctx.stroke();
+
+    // Header
+    ctx.font = '500 11.5px ' + MONO;
+    ctx.fillStyle = 'rgba(236, 234, 228, 0.52)';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('LIVE TOURNAMENT BRACKET  ·  实时淘汰赛晋级树', mx, my + 14);
+
+    ctx.textAlign = 'right';
+    ctx.fillText('QUARTERFINALS  →  SEMIFINALS  →  FINAL', W - mx, my + 14);
+
+    // Column stage labels
+    const labelY = 142;
+    ctx.font = '500 11px ' + MONO;
+    ctx.fillStyle = 'rgba(236, 234, 228, 0.36)';
+    ctx.textAlign = 'center';
+    ctx.fillText('八强 · QF', X_L_QF + SLOT_W / 2, labelY);
+    ctx.fillText('四强 · SF', X_L_SF + SLOT_W / 2, labelY);
+    ctx.fillText('决赛 · FINAL', W / 2, labelY);
+    ctx.fillText('四强 · SF', X_R_SF + SLOT_W / 2, labelY);
+    ctx.fillText('八强 · QF', X_R_QF + SLOT_W / 2, labelY);
+  }
+
+  function drawSlot(x, y, w, h, name, score, state, alpha) {
+    // state: 'normal' | 'winner' | 'loser' | 'pending'
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    let bg = 'rgba(236, 234, 228, 0.045)';
+    let border = 'rgba(236, 234, 228, 0.16)';
+    let textCol = '#ECEAE4';
+    let scoreCol = 'rgba(236, 234, 228, 0.65)';
+
+    if (state === 'winner') {
+      bg = 'rgba(220, 162, 75, 0.12)';
+      border = 'rgba(220, 162, 75, 0.72)';
+      textCol = '#F6F1E7';
+      scoreCol = GOLD;
+    } else if (state === 'loser') {
+      bg = 'rgba(236, 234, 228, 0.02)';
+      border = 'rgba(236, 234, 228, 0.08)';
+      textCol = 'rgba(236, 234, 228, 0.30)';
+      scoreCol = 'rgba(236, 234, 228, 0.22)';
+    } else if (state === 'pending') {
+      bg = 'rgba(236, 234, 228, 0.025)';
+      border = 'rgba(236, 234, 228, 0.12)';
+      textCol = 'rgba(236, 234, 228, 0.28)';
+    }
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(x, y, w, h);
+
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+
+    if (state === 'winner') {
+      ctx.fillStyle = GOLD;
+      ctx.fillRect(x, y, 3, h);
+    }
+
+    ctx.font = '500 16px ' + SANS;
+    ctx.fillStyle = textCol;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText(name, x + 16, y + h / 2 + 0.5);
+
+    if (score !== null && score !== undefined) {
+      ctx.font = '600 14px ' + MONO;
+      ctx.fillStyle = scoreCol;
+      ctx.textAlign = 'right';
+      ctx.fillText(score, x + w - 14, y + h / 2 + 0.5);
+    }
+
+    ctx.restore();
+  }
+
+  function drawOrthogonalConnector(x1, y1, x2, y2, progress, isWinner, baseAlpha) {
+    const midX = (x1 + x2) / 2;
+
+    // Base faint connector
+    ctx.save();
+    ctx.globalAlpha = baseAlpha;
+    ctx.strokeStyle = 'rgba(236, 234, 228, 0.14)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(midX, y1);
+    ctx.lineTo(midX, y2);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    // Animated amber-gold trace for winners
+    if (isWinner && progress > 0.005) {
+      const seg1 = Math.abs(midX - x1);
+      const seg2 = Math.abs(y2 - y1);
+      const seg3 = Math.abs(x2 - midX);
+      const total = seg1 + seg2 + seg3;
+      let rem = total * progress;
+
+      ctx.strokeStyle = GOLD;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+
+      // Segment 1
+      const d1 = Math.min(rem, seg1);
+      const sx1 = x1 + Math.sign(midX - x1) * d1;
+      ctx.lineTo(sx1, y1);
+      rem -= d1;
+
+      let tipX = sx1, tipY = y1;
+      // Segment 2
+      if (rem > 0) {
+        const d2 = Math.min(rem, seg2);
+        const sy2 = y1 + Math.sign(y2 - y1) * d2;
+        ctx.lineTo(midX, sy2);
+        rem -= d2;
+        tipX = midX;
+        tipY = sy2;
+      }
+      // Segment 3
+      if (rem > 0) {
+        const d3 = Math.min(rem, seg3);
+        const sx3 = midX + Math.sign(x2 - midX) * d3;
+        ctx.lineTo(sx3, y2);
+        tipX = sx3;
+        tipY = y2;
+      }
+      ctx.stroke();
+
+      // Subtle glowing amber-gold leading spark while advancing
+      if (progress > 0.02 && progress < 0.98) {
+        const glow = ctx.createRadialGradient(tipX, tipY, 1, tipX, tipY, 14);
+        glow.addColorStop(0, 'rgba(248, 224, 176, 0.95)');
+        glow.addColorStop(0.45, 'rgba(220, 162, 75, 0.45)');
+        glow.addColorStop(1, 'rgba(220, 162, 75, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, 14, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    drawBackdrop();
+
+    // Timeline phases:
+    // 0.00 - 1.00s: bracket structure & 8 QF teams settle in cleanly
+    // 1.20 - 3.50s: winners trace amber-gold path to SF slots, losers smoothly dim
+    // 3.50 - 5.00s: SF locked with subtle gold pulse, Final crest ready
+    const introP = easeOut(norm(t, 0.05, 0.95));
+    const traceP = easeInOut(norm(t, 1.20, 3.10));
+    const sfFillP = easeOut(norm(t, 2.75, 3.55));
+    const loserDimP = easeInOut(norm(t, 1.45, 2.85));
+
+    // Connectors QF -> SF (Left)
+    for (let i = 0; i < 4; i++) {
+      const q = LEFT_QF[i];
+      const sf = LEFT_SF[i < 2 ? 0 : 1];
+      drawOrthogonalConnector(
+        X_L_QF + SLOT_W, q.y + SLOT_H / 2,
+        X_L_SF, sf.y + SLOT_H / 2,
+        traceP, q.win, introP
+      );
+    }
+
+    // Connectors QF -> SF (Right)
+    for (let i = 0; i < 4; i++) {
+      const q = RIGHT_QF[i];
+      const sf = RIGHT_SF[i < 2 ? 0 : 1];
+      drawOrthogonalConnector(
+        X_R_QF, q.y + SLOT_H / 2,
+        X_R_SF + SLOT_W, sf.y + SLOT_H / 2,
+        traceP, q.win, introP
+      );
+    }
+
+    // Connectors SF -> Final
+    const finalCenterY = 357;
+    drawOrthogonalConnector(X_L_SF + SLOT_W, LEFT_SF[0].y + SLOT_H / 2, X_FINAL, finalCenterY, 0, false, introP * 0.85);
+    drawOrthogonalConnector(X_L_SF + SLOT_W, LEFT_SF[1].y + SLOT_H / 2, X_FINAL, finalCenterY, 0, false, introP * 0.85);
+    drawOrthogonalConnector(X_R_SF, RIGHT_SF[0].y + SLOT_H / 2, X_FINAL + 168, finalCenterY, 0, false, introP * 0.85);
+    drawOrthogonalConnector(X_R_SF, RIGHT_SF[1].y + SLOT_H / 2, X_FINAL + 168, finalCenterY, 0, false, introP * 0.85);
+
+    // Draw Left & Right QF slots
+    for (let i = 0; i < 4; i++) {
+      const ql = LEFT_QF[i];
+      const qr = RIGHT_QF[i];
+      const stL = t < 1.2 ? 'normal' : (ql.win ? 'winner' : 'loser');
+      const stR = t < 1.2 ? 'normal' : (qr.win ? 'winner' : 'loser');
+      const aL = introP * (ql.win ? 1 : (1 - 0.35 * loserDimP));
+      const aR = introP * (qr.win ? 1 : (1 - 0.35 * loserDimP));
+      const scoreL = t < 1.2 ? '—' : ql.score;
+      const scoreR = t < 1.2 ? '—' : qr.score;
+
+      drawSlot(X_L_QF, ql.y, SLOT_W, SLOT_H, ql.name, scoreL, stL, aL);
+      drawSlot(X_R_QF, qr.y, SLOT_W, SLOT_H, qr.name, scoreR, stR, aR);
+    }
+
+    // Draw Left & Right SF slots
+    for (let i = 0; i < 2; i++) {
+      const sl = LEFT_SF[i];
+      const sr = RIGHT_SF[i];
+      const ready = sfFillP > 0.15;
+      drawSlot(X_L_SF, sl.y, SLOT_W, SLOT_H, ready ? sl.name : '待晋级', ready ? '晋级' : null, ready ? 'winner' : 'pending', introP * (ready ? 0.5 + 0.5 * sfFillP : 1));
+      drawSlot(X_R_SF, sr.y, SLOT_W, SLOT_H, ready ? sr.name : '待晋级', ready ? '晋级' : null, ready ? 'winner' : 'pending', introP * (ready ? 0.5 + 0.5 * sfFillP : 1));
+    }
+
+    // Center Final championship box
+    const fx = X_FINAL, fy = 312, fw = 168, fh = 90;
+    ctx.save();
+    ctx.globalAlpha = introP;
+    ctx.fillStyle = 'rgba(220, 162, 75, 0.06)';
+    ctx.fillRect(fx, fy, fw, fh);
+    ctx.strokeStyle = 'rgba(220, 162, 75, ' + (0.32 + 0.25 * sfFillP).toFixed(3) + ')';
+    ctx.lineWidth = 1.25;
+    ctx.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '500 10.5px ' + MONO;
+    ctx.fillStyle = GOLD;
+    ctx.fillText('CHAMPIONSHIP', fx + fw / 2, fy + 26);
+
+    ctx.font = '600 20px ' + SANS;
+    ctx.fillStyle = '#F2EDE4';
+    ctx.fillText('总决赛席位', fx + fw / 2, fy + 56);
+    ctx.restore();
+
+    // Bottom status line
+    const statusY = H - 72 - 22;
+    ctx.font = '400 12px ' + SANS;
+    ctx.fillStyle = 'rgba(236, 234, 228, 0.56)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const phaseLabel = t < 1.2
+      ? '阶段状态：八强赛果核验中'
+      : t < 3.4
+        ? '阶段状态：四强晋级通道实时更新'
+        : '阶段状态：四强席位已落位（北辰 / 松风 / 赤焰 / 星野）';
+    ctx.fillText(phaseLabel, 128, statusY);
+
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

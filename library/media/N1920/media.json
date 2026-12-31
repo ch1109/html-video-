@@ -1,0 +1,39 @@
+{
+  "id": "N1920",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 暗紫亮炸色",
+      "alt": "亮度与饱和度曲线分区控制（Before：暗部泛紫蓝脏色失去沉稳底盘。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Luma vs Saturation Curve Control (亮度与饱和度曲线分区控制): 暗紫亮炸色 vs 分区曲线控.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1969/N1920/before",
+      "file": "before-93a8bd18.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "034904d7eaeccfa08fe362f019eea82637c18caf6493fec5937fa9cd7e45eb75",
+      "at": "2026-12-31T14:28:50"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 分区曲线控",
+      "alt": "亮度与饱和度曲线分区控制（After：暗部饱和度归零呈纯净中性深黑。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Luma vs Saturation Curve Control (亮度与饱和度曲线分区控制): 暗紫亮炸色 vs 分区曲线控.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1969/N1920/after",
+      "file": "after-86922683.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "78b9519dd2e0408e2093028f2ed84754eec9e0cd91c483391da683866e1a3ffa",
+      "at": "2026-12-31T14:28:50"
+    }
+  ]
+}

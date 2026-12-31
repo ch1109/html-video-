@@ -1,0 +1,39 @@
+{
+  "id": "N1772",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 工业设计三视图与正交展示",
+      "alt": "基准态：严格共线的正/侧/俯正交白模线框。 纯黑白线框毫无质感提示。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Orthographic Three-View Sheet (工业设计三视图与正交展示): 同一暖白图纸正/侧/俯三视图锁死对照：对齐正交白模线框图 → 银灰拉丝铝与暖棕皮革 CMF 终渲",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1726/N1772/before",
+      "file": "before-8f4d5589.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "8f4d55893d5559dec1addb9f4a62632aff0f493dc6fc562fcd5ad4f1c228dc56",
+      "at": "2026-12-31T10:30:06"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 工业设计三视图与正交展示",
+      "alt": "终渲态：像素级对齐原投影辅助线，比例零误差。 赋哑光拉丝铝、暖棕皮革与炭灰网布精准质感。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Orthographic Three-View Sheet (工业设计三视图与正交展示): 同一暖白图纸正/侧/俯三视图锁死对照：对齐正交白模线框图 → 银灰拉丝铝与暖棕皮革 CMF 终渲",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1726/N1772/after",
+      "file": "after-b7beb230.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "b7beb230bce7a81a3b053c3b603b78508b6de54a1f41d683abffacb318b0a53f",
+      "at": "2026-12-31T10:30:06"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, height=720, initial-scale=1.0">
+<title>F16-P1-02 · Parametric Hexagonal Matrix</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #181A1E;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic PRNG (Mulberry32)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function easeOutCubic(x) {
+    const c = clamp(x, 0, 1);
+    return 1 - Math.pow(1 - c, 3);
+  }
+
+  function easeInOutCubic(x) {
+    const c = clamp(x, 0, 1);
+    return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+  }
+
+  function mix(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  // Color ramp: cool slate-cyan valley -> mineral stone mid -> warm amber peak
+  function sampleColor(normH, shadeMul) {
+    const h = clamp(normH, 0, 1);
+    let r, g, b;
+    if (h < 0.5) {
+      const k = h * 2;
+      // Valley #2A434D -> Mid #5C6B73
+      r = mix(42, 92, k);
+      g = mix(67, 107, k);
+      b = mix(77, 115, k);
+    } else {
+      const k = (h - 0.5) * 2;
+      // Mid #5C6B73 -> Peak warm amber #DE9E54
+      r = mix(92, 222, k);
+      g = mix(107, 158, k);
+      b = mix(115, 84, k);
+    }
+    return 'rgb(' +
+      Math.round(clamp(r * shadeMul, 0, 255)) + ',' +
+      Math.round(clamp(g * shadeMul, 0, 255)) + ',' +
+      Math.round(clamp(b * shadeMul, 0, 255)) + ')';
+  }
+
+  // Build hexagonal honeycomb cells in axial coords (q, r) with radius GRID_R
+  const GRID_R = 6;
+  const HEX_SIZE = 32; // world radius of each hex
+  const ISO_X = 1.0;
+  const ISO_Y = 0.54; // isometric vertical squash
+  const ORIGIN_X = 665;
+  const ORIGIN_Y = 405;
+
+  const cells = [];
+  const rng = mulberry32(210402);
+
+  for (let q = -GRID_R; q <= GRID_R; q++) {
+    const r1 = Math.max(-GRID_R, -q - GRID_R);
+    const r2 = Math.min(GRID_R, -q + GRID_R);
+    for (let r = r1; r <= r2; r++) {
+      // Pointy-top hex center in 2D plane
+      const wx = HEX_SIZE * Math.sqrt(3) * (q + r * 0.5);
+      const wy = HEX_SIZE * 1.5 * r;
+      // Isometric rotation by 30 deg for architectural perspective
+      const cosA = Math.cos(Math.PI / 12);
+      const sinA = Math.sin(Math.PI / 12);
+      const rx = wx * cosA - wy * sinA;
+      const ry = wx * sinA + wy * cosA;
+      const sx = ORIGIN_X + rx * ISO_X;
+      const sy = ORIGIN_Y + ry * ISO_Y;
+      const hexDist = Math.max(Math.abs(q), Math.abs(r), Math.abs(-q - r));
+      // Distance to two wave sources for interference
+      const d1 = Math.hypot(q + 3.2, r + 1.4);
+      const d2 = Math.hypot(q - 3.4, r - 1.8);
+      cells.push({
+        q: q,
+        r: r,
+        sx: sx,
+        sy: sy,
+        depth: sy,
+        hexDist: hexDist,
+        d1: d1,
+        d2: d2,
+        microPhase: rng() * 0.12
+      });
+    }
+  }
+
+  // Sort back-to-front by screen Y for crisp painter's occlusion
+  cells.sort(function (a, b) {
+    return a.depth - b.depth;
+  });
+
+  // Precompute 6 unit corners of a pointy-top hex rotated by 15 deg and projected isometrically
+  const HEX_CORNERS = [];
+  for (let i = 0; i < 6; i++) {
+    const ang = (Math.PI / 3) * i - Math.PI / 6 + Math.PI / 12;
+    HEX_CORNERS.push([
+      Math.cos(ang) * HEX_SIZE * 0.91 * ISO_X,
+      Math.sin(ang) * HEX_SIZE * 0.91 * ISO_Y
+    ]);
+  }
+
+  // Subtle background drafting grid offscreen
+  const bgCanvas = document.createElement('canvas');
+  bgCanvas.width = W;
+  bgCanvas.height = H;
+  const bctx = bgCanvas.getContext('2d');
+  (function initBg() {
+    const grad = bctx.createRadialGradient(ORIGIN_X, ORIGIN_Y - 40, 40, ORIGIN_X, ORIGIN_Y, 720);
+    grad.addColorStop(0, '#20242A');
+    grad.addColorStop(1, '#14161A');
+    bctx.fillStyle = grad;
+    bctx.fillRect(0, 0, W, H);
+
+    // Subtle drafting border & ticks
+    bctx.strokeStyle = 'rgba(220,226,232,0.08)';
+    bctx.lineWidth = 1;
+    bctx.strokeRect(32.5, 32.5, W - 65, H - 65);
+
+    for (let x = 80; x <= W - 80; x += 40) {
+      const len = (x % 160 === 0) ? 7 : 3;
+      bctx.beginPath();
+      bctx.moveTo(x + 0.5, H - 32.5);
+      bctx.lineTo(x + 0.5, H - 32.5 - len);
+      bctx.stroke();
+    }
+    for (let y = 80; y <= H - 80; y += 40) {
+      const len = (y % 160 === 0) ? 7 : 3;
+      bctx.beginPath();
+      bctx.moveTo(W - 32.5, y + 0.5);
+      bctx.lineTo(W - 32.5 - len, y + 0.5);
+      bctx.stroke();
+    }
+
+    // Isometric floor axis hairlines
+    bctx.strokeStyle = 'rgba(220,226,232,0.05)';
+    bctx.beginPath();
+    bctx.moveTo(ORIGIN_X - 540, ORIGIN_Y - 140);
+    bctx.lineTo(ORIGIN_X + 540, ORIGIN_Y + 140);
+    bctx.moveTo(ORIGIN_X - 540, ORIGIN_Y + 140);
+    bctx.lineTo(ORIGIN_X + 540, ORIGIN_Y - 140);
+    bctx.stroke();
+  })();
+
+  function drawHexPrism(cx, cy, scale, height, normH) {
+    const ptsTop = [];
+    const ptsBot = [];
+    for (let i = 0; i < 6; i++) {
+      const dx = HEX_CORNERS[i][0] * scale;
+      const dy = HEX_CORNERS[i][1] * scale;
+      ptsTop.push([cx + dx, cy + dy - height]);
+      ptsBot.push([cx + dx, cy + dy]);
+    }
+
+    // Draw visible front side faces (edges where bottom face is lower in screen Y)
+    if (height > 1.2) {
+      for (let i = 0; i < 6; i++) {
+        const j = (i + 1) % 6;
+        const midY = (HEX_CORNERS[i][1] + HEX_CORNERS[j][1]) * 0.5;
+        const midX = (HEX_CORNERS[i][0] + HEX_CORNERS[j][0]) * 0.5;
+        if (midY > -2) {
+          // Left-facing vs right-facing subtle architectural shade difference
+          const shade = midX < 0 ? 0.72 : 0.48;
+          ctx.beginPath();
+          ctx.moveTo(ptsTop[i][0], ptsTop[i][1]);
+          ctx.lineTo(ptsTop[j][0], ptsTop[j][1]);
+          ctx.lineTo(ptsBot[j][0], ptsBot[j][1]);
+          ctx.lineTo(ptsBot[i][0], ptsBot[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = sampleColor(normH, shade);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(18,20,24,0.45)';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw top hexagonal cap
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      if (i === 0) ctx.moveTo(ptsTop[i][0], ptsTop[i][1]);
+      else ctx.lineTo(ptsTop[i][0], ptsTop[i][1]);
+    }
+    ctx.closePath();
+    ctx.fillStyle = sampleColor(normH, 1.0);
+    ctx.fill();
+
+    // Subtle specular rim on top cap
+    ctx.strokeStyle = normH > 0.65 ? 'rgba(255,226,184,0.42)' : 'rgba(210,224,232,0.18)';
+    ctx.lineWidth = 0.85;
+    ctx.stroke();
+  }
+
+  function renderFrame(rawSec) {
+    const t = clamp(Number(rawSec) || 0, 0, DURATION);
+
+    ctx.drawImage(bgCanvas, 0, 0);
+
+    // Phase 1 (0.0 -> 2.0s): Flat hexes scale & extrude radially into 3D hexagonal prisms
+    // Phase 2 (2.0 -> 5.0s): Dual-frequency wave interference drives elevation
+    const waveBlend = t < 2.0 ? 0 : easeInOutCubic((t - 2.0) / 0.55);
+    const waveT = Math.max(0, t - 2.0);
+    const f1 = 1.45;
+    const f2 = 2.15;
+    const ampPx = 76;
+
+    let maxH = 0;
+    let minH = 999;
+
+    for (let i = 0; i < cells.length; i++) {
+      const c = cells[i];
+
+      // Radial unfold during 0..2.0s
+      const delay = (c.hexDist / GRID_R) * 0.85 + c.microPhase;
+      const extrudeP = easeOutCubic((t - delay * 0.72) / 0.95);
+      const scale = mix(0.68, 1.0, easeOutCubic((t - delay * 0.4) / 0.7));
+      const baseH = mix(2, 46 - c.hexDist * 2.2, extrudeP);
+
+      // Dual-wave interference elevation
+      const w1 = Math.sin(c.d1 * 0.88 - waveT * f1 * Math.PI * 1.15);
+      const w2 = Math.cos(c.d2 * 1.05 + waveT * f2 * Math.PI * 0.85);
+      const interference = (w1 * 0.56 + w2 * 0.44); // in [-1, 1]
+      const waveH = 54 + interference * ampPx * 0.68;
+
+      const h = mix(baseH, waveH, waveBlend);
+      if (h > maxH) maxH = h;
+      if (h < minH) minH = h;
+
+      // Normalize height for mineral color mapping
+      const normH = clamp((h - 8) / 102, 0, 1);
+      drawHexPrism(c.sx, c.sy, scale, h, normH);
+    }
+
+    // Top-left monospace telemetry (frequencies, amplitude, stage)
+    const phaseName = t < 2.0 ? 'EXTRUDE MATRIX' : 'DUAL-WAVE INTERFERENCE';
+    const curAmp = t < 2.0 ? (mix(0.0, 0.42, clamp(t / 2.0, 0, 1))) : (0.42 + 0.58 * waveBlend);
+
+    ctx.fillStyle = 'rgba(24,26,30,0.82)';
+    ctx.fillRect(48, 48, 340, 96);
+    ctx.strokeStyle = 'rgba(220,226,232,0.18)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(48.5, 48.5, 339, 95);
+
+    ctx.fillStyle = '#E2A65C';
+    ctx.font = '600 12px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('F16-02 · PARAMETRIC HEX MATRIX', 62, 70);
+
+    ctx.fillStyle = 'rgba(226,230,235,0.62)';
+    ctx.font = '400 11px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('等轴测蜂窝六棱柱 · ' + phaseName, 62, 88);
+
+    ctx.strokeStyle = 'rgba(220,226,232,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(62, 98.5);
+    ctx.lineTo(372, 98.5);
+    ctx.stroke();
+
+    ctx.fillStyle = '#D7DCE2';
+    ctx.font = '500 11.5px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(
+      'f1 ' + f1.toFixed(2) + 'Hz   f2 ' + f2.toFixed(2) + 'Hz   AMP ' + (curAmp * 100).toFixed(0) + '%',
+      62,
+      117
+    );
+    ctx.fillStyle = 'rgba(215,220,226,0.72)';
+    ctx.fillText(
+      'CELLS ' + cells.length + '   ΔZ ' + Math.round(maxH - minH) + 'px   t ' + t.toFixed(2) + 's',
+      62,
+      134
+    );
+
+    // Bottom-left restrained elevation gradient bar
+    const barX = 48;
+    const barY = H - 64;
+    const barW = 160;
+    const barH = 7;
+    const g = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+    g.addColorStop(0, '#2A434D');
+    g.addColorStop(0.5, '#5C6B73');
+    g.addColorStop(1, '#DE9E54');
+    ctx.fillStyle = g;
+    ctx.fillRect(barX, barY, barW, barH);
+    ctx.strokeStyle = 'rgba(220,226,232,0.25)';
+    ctx.strokeRect(barX + 0.5, barY + 0.5, barW - 1, barH - 1);
+
+    ctx.fillStyle = 'rgba(215,220,226,0.65)';
+    ctx.font = '500 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('VALLEY', barX, barY - 6);
+    ctx.fillText('PEAK', barX + barW - 26, barY - 6);
+
+    if (!IS_EXPORT) {
+      ctx.fillStyle = 'rgba(222,158,84,0.65)';
+      ctx.fillRect(32, H - 33, (W - 64) * (t / DURATION), 2);
+    }
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

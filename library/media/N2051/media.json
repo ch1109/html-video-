@@ -1,0 +1,39 @@
+{
+  "id": "N2051",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "动态范围控制与响度起伏",
+      "alt": "AB 对照：耳语→爆发 22 LU 过宽动态原版 → 多段温和压控至移动端友好 6–8 LU 清晰平稳版",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Dynamic Range & Loudness Control (动态范围控制与响度起伏): AB 对照：耳语→爆发 22 LU 过宽动态原版 → 多段温和压控至移动端友好 6–8 LU 清晰平稳版 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2180/N2051/audio",
+      "file": "audio-3a7a4a68.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -13.3,
+      "qualityScore": 96,
+      "sha": "3a7a4a685a8bb9980aae78066c25af6ca645692bb33ed764ae1fc4e0c012cbc7",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "动态范围控制与响度起伏 · 声学频谱波形图",
+      "alt": "AB 对照：耳语→爆发 22 LU 过宽动态原版 → 多段温和压控至移动端友好 6–8 LU 清晰平稳版（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Dynamic Range & Loudness Control (动态范围控制与响度起伏): AB 对照：耳语→爆发 22 LU 过宽动态原版 → 多段温和压控至移动端友好 6–8 LU 清晰平稳版 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2180/N2051/spectrogram",
+      "file": "example-98ba633e.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "98ba633e9647db6769512e9a1c3d8ff7559cc202afa6af04ed2eacffbbeb2e25",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

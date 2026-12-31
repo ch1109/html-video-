@@ -1,0 +1,39 @@
+{
+  "id": "N1704",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 高对比波普与霓虹撞色",
+      "alt": "处理前基准：柔和浅象牙灰底导致前景几何温和发闷。 低饱和灰蓝与米灰彼此融混缺乏锋芒。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Pop & Acid High-Contrast (高对比波普与霓虹撞色): 同一抽象几何平面构图边界锁死对照：温和低反差浅灰蓝/浅米灰 → 深纯黑底承托酸性柠檬黄/电光品红/钴蓝锐利平涂",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1632/N1704/before",
+      "file": "before-feb8bd5e.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "feb8bd5efec4b808adf585feda8ce875c6067ad23ccab71587f6798149e979b5",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 高对比波普与霓虹撞色",
+      "alt": "处理后对照：压暗为纯粹深炭黑，构建极高明度反差舞台。 切为高纯钴蓝与电光品红锐利撞色，边界刀刻清晰。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Pop & Acid High-Contrast (高对比波普与霓虹撞色): 同一抽象几何平面构图边界锁死对照：温和低反差浅灰蓝/浅米灰 → 深纯黑底承托酸性柠檬黄/电光品红/钴蓝锐利平涂",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1632/N1704/after",
+      "file": "after-5c1a234b.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "5c1a234bc462f90a3a50065fbe49dcdcdb877cf6469952363018c0ed85cd59df",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

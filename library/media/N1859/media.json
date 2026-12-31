@@ -1,0 +1,39 @@
+{
+  "id": "N1859",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 原实拍面容",
+      "alt": "数字替身与面部减龄替换合成（Before：60 岁岁月皱纹与白发状态。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Digital Double & Face De-Aging Comp (数字替身与面部减龄替换合成): 原实拍面容 vs 数字减龄成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1871/N1859/before",
+      "file": "before-f3d8547f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "8bfd18047e23c37879482848e1f23415790d609eb5ce5aedf1727880af9bb907",
+      "at": "2026-12-31T12:35:38"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 数字减龄成片",
+      "alt": "数字替身与面部减龄替换合成（After：还原 30 岁紧致真实肤质零塑料磨皮。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Digital Double & Face De-Aging Comp (数字替身与面部减龄替换合成): 原实拍面容 vs 数字减龄成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1871/N1859/after",
+      "file": "after-3b0b51fa.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "6acbfeccac918099ad12230b120742892f0c086059f4b337bed6faf7a64be0ed",
+      "at": "2026-12-31T12:35:38"
+    }
+  ]
+}

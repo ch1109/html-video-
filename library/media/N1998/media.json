@@ -1,0 +1,43 @@
+{
+  "id": "N1998",
+  "items": [
+    {
+      "role": "video",
+      "subject": "音频播客可视化视频",
+      "alt": "深胡桃木播客室动圈麦微笑对谈切黄铜电容话筒监听耳机特写",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Video Podcast Visual Format (音频播客可视化视频): 1280x720 30fps 8.0s demonstrating 4-act timeline (双人对谈, 焦点倾听, 器材特写, 余音留白).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2094/N1998/video",
+      "file": "video-86198ee5.mp4",
+      "poster": "video-86198ee5.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "86198ee5319609e83dc5ad35a5f93f1a74e8b59342fe45db67060031bcef37c8",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "音频播客可视化视频 · 主幕帧",
+      "alt": "深胡桃木播客室动圈麦微笑对谈切黄铜电容话筒监听耳机特写",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Video Podcast Visual Format (音频播客可视化视频): 1280x720 30fps 8.0s demonstrating 4-act timeline (双人对谈, 焦点倾听, 器材特写, 余音留白).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2094/N1998/cover",
+      "file": "example-51f63796.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "2c6d7ed1d03a17480e7d927bfe3f6ca96f04ba5de9b7dba7c712dd9d510ace10",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

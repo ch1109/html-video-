@@ -1,0 +1,39 @@
+{
+  "id": "N1851",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 无抠像原片",
+      "alt": "发丝级语义视频抠像（Before：杂乱灰走廊背景紧贴飞扬发丝。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Hair-Level Semantic Video Matting (发丝级语义视频抠像): 无抠像原片 vs 发丝级合成.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1854/N1851/before",
+      "file": "before-5e1c4178.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "909613794fedf4e15f6468243011ee09efbcc6d1d90c2e9e456795993ca64dcb",
+      "at": "2026-12-31T12:29:53"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 发丝级合成",
+      "alt": "发丝级语义视频抠像（After：半透明细发逐根保留零锯齿融入暮海。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Hair-Level Semantic Video Matting (发丝级语义视频抠像): 无抠像原片 vs 发丝级合成.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1854/N1851/after",
+      "file": "after-cde84cd5.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f6d6ef15ac36bc373f94a5d9b2bf5b5ea1f9d9d45b6d878be7ca18c37f9fd6b3",
+      "at": "2026-12-31T12:29:53"
+    }
+  ]
+}

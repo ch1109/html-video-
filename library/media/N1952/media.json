@@ -1,0 +1,61 @@
+{
+  "id": "N1952",
+  "items": [
+    {
+      "role": "video",
+      "subject": "版权归属与水印保护条",
+      "alt": "角落低扰版权条并在切换引用档案时自动显隐来源签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Copyright & Watermark Bar (版权归属与水印保护条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2019/N1952/video",
+      "file": "video-e1a30713.mp4",
+      "poster": "video-e1a30713.jpg",
+      "code": "video-e1a30713.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "e1a30713cb7a527bc6023dde244117a6cbc184c8a2de866add6746638b5ce1ea",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 版权归属与水印保护条",
+      "alt": "角落低扰版权条并在切换引用档案时自动显隐来源签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Copyright & Watermark Bar (版权归属与水印保护条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2019/N1952/kf1",
+      "file": "kf1-e1a30713.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "bbeaab614bbf3b7504233b4292a9314ea8e4f0369b00cfb1e67da535302a2703",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 版权归属与水印保护条",
+      "alt": "角落低扰版权条并在切换引用档案时自动显隐来源签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Copyright & Watermark Bar (版权归属与水印保护条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2019/N1952/kf2",
+      "file": "kf2-e1a30713.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "7c6e6d8aa5187289448c20eb465087c62fdd603f340a168b6899689bf7f46413",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1916",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 花哨喧哗背",
+      "alt": "背景定向压暗与杂色收敛（Before：五颜六色背景过亮吞没女主角。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Background Falloff & Desaturation (背景定向压暗与杂色收敛): 花哨喧哗背 vs 压暗降噪背.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1965/N1916/before",
+      "file": "before-4954022e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f99cf374bed99aab3a29cce9fe52dcadbd91a815c4d6ffff4fa9b1055453eb05",
+      "at": "2026-12-31T14:28:03"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 压暗降噪背",
+      "alt": "背景定向压暗与杂色收敛（After：背景退暗 1 档，女主清晰挺拔剥离。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Background Falloff & Desaturation (背景定向压暗与杂色收敛): 花哨喧哗背 vs 压暗降噪背.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1965/N1916/after",
+      "file": "after-24ea6a5e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d5478d7f1df90e15e480136cb914708fbc856378bb0b999994d370774d99995c",
+      "at": "2026-12-31T14:28:03"
+    }
+  ]
+}

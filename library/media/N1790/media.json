@@ -1,0 +1,27 @@
+{
+  "id": "N1790",
+  "items": [
+    {
+      "role": "video",
+      "subject": "规范化进出场方向与层级动效",
+      "alt": "纯白画册底三联移动视口线框同步示范三种空间层级语法：同级水平滑动、进出子页右侧压入视差、模态弹窗缩放淡入。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Directional Navigation Choreography (规范化进出场方向与层级动效) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P1/W1763/N1790/video",
+      "file": "video-be075432.mp4",
+      "poster": "video-be075432.jpg",
+      "code": "video-be075432.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "be0754325a354ab27d67140048b426df16f9bd92420609d26a9c1a95ba1bb2d9",
+      "at": "2026-12-31T10:53:58"
+    }
+  ]
+}

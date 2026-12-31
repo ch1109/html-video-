@@ -1,0 +1,56 @@
+{
+  "id": "N1888",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 广角静态全景",
+      "alt": "快速急推变焦（Before：广角平缓静态展示整个会议室。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Crash Zoom (Snap Zoom) (快速急推变焦): 广角静态全景 vs 急推放射聚焦. 24→135mm 极速推进变焦瞬间，四周放射缩放模糊将眼神砸至画幅中心。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1918/N1888/before",
+      "file": "before-aaa2680b.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "fe5bd85655d002c1972584648fabd6efb2e59fca2e57404ab5defe7873c7c538",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 急推放射聚焦",
+      "alt": "快速急推变焦（After：瞬间急推双眼占据绝对中心焦点。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Crash Zoom (Snap Zoom) (快速急推变焦): 广角静态全景 vs 急推放射聚焦. 24→135mm 极速推进变焦瞬间，四周放射缩放模糊将眼神砸至画幅中心。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1918/N1888/after",
+      "file": "after-da61c29f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "5db5603d96d84894cb89d963f6a1875aa4edbbe2d27bf00e895c312a18288346",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 急推放射聚焦",
+      "alt": "快速急推变焦（瞬间急推双眼占据绝对中心焦点。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Crash Zoom (Snap Zoom) (快速急推变焦): 广角静态全景 vs 急推放射聚焦. 24→135mm 极速推进变焦瞬间，四周放射缩放模糊将眼神砸至画幅中心。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1918/N1888/example",
+      "file": "after-da61c29f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "5db5603d96d84894cb89d963f6a1875aa4edbbe2d27bf00e895c312a18288346",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

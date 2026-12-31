@@ -1,0 +1,39 @@
+{
+  "id": "N1869",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 纯写实街景",
+      "alt": "神经风格迁移与实拍局部转绘（Before：树冠与落叶为普通写实自然照片。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Local Neural Style Transfer Comp (神经风格迁移与实拍局部转绘): 纯写实街景 vs 局部破壁转绘.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1884/N1869/before",
+      "file": "before-f1522f64.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "2e125eae7c19cb7c32e52bd5e409783d9d0c1064b1c176cc0b297e2b09285418",
+      "at": "2026-12-31T12:47:55"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 局部破壁转绘",
+      "alt": "神经风格迁移与实拍局部转绘（After：化作浓烈厚涂印象派笔触充满表现力。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Local Neural Style Transfer Comp (神经风格迁移与实拍局部转绘): 纯写实街景 vs 局部破壁转绘.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1884/N1869/after",
+      "file": "after-2b71b541.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "dd3e4429aeb90748b63f917ef1d87c6d885beb5c0db84690a72e0c519b87a39e",
+      "at": "2026-12-31T12:47:55"
+    }
+  ]
+}

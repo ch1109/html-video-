@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-25 Meteorological Wind Flow Map</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #111922;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280, H = 720;
+  const DURATION = 5.0;
+  const FPS = 60;
+  const DT = 1 / FPS;
+  const PREWARM_STEPS = 75;
+  const TOTAL_STEPS = Math.round(DURATION * FPS);
+  const SNAP_INTERVAL = 15;
+  const N = 1600;
+  const TRAIL_LEN = 14;
+  const IS_EXPORT = window.location.search.indexOf('export=1') !== -1;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic Mulberry32 PRNG
+  function createRNG(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Abstract stylized oceanic basin & continental coastline silhouettes (zero real political names/borders)
+  const LANDMASSES = [
+    // Western continental shelf
+    [
+      [0, 60], [115, 72], [178, 128], [214, 194], [192, 268], [236, 338],
+      [208, 412], [148, 466], [174, 548], [132, 628], [62, 682], [0, 720]
+    ],
+    // Northern polar-subtropical cape
+    [
+      [285, 0], [342, 46], [430, 76], [548, 62], [652, 92], [744, 58],
+      [848, 86], [964, 48], [1048, 0]
+    ],
+    // Eastern maritime peninsula
+    [
+      [1280, 120], [1192, 162], [1148, 232], [1174, 308], [1128, 378],
+      [1156, 468], [1214, 524], [1188, 616], [1280, 668]
+    ],
+    // Southern abstract archipelago 1
+    [
+      [352, 646], [418, 612], [504, 628], [552, 672], [492, 720], [364, 720]
+    ],
+    // Southern abstract archipelago 2
+    [
+      [786, 636], [858, 602], [936, 624], [978, 668], [912, 704], [818, 692]
+    ],
+    // Mid-basin small atoll
+    [
+      [626, 548], [658, 536], [682, 558], [656, 576]
+    ]
+  ];
+
+  // Synoptic wind field: Dual cyclone vortex cores + subtropical westerly jet stream
+  function getSynopticState(t) {
+    const p = t / DURATION; // 0..1
+
+    // Primary Cyclone A (stronger, tracks NW across central-west basin)
+    const c1x = 492 - p * 124 + Math.sin(t * 0.9) * 18;
+    const c1y = 434 - p * 98 + Math.cos(t * 0.7) * 14;
+    const c1Str = 340 + 55 * Math.sin(t * 1.1);
+    const c1Hpa = Math.round(968 - 10 * Math.sin(t * 1.05));
+
+    // Secondary Cyclone B (tracks NNE across east basin)
+    const c2x = 842 + p * 98 - Math.cos(t * 0.8) * 16;
+    const c2y = 468 - p * 136 + Math.sin(t * 1.0) * 12;
+    const c2Str = 290 + 45 * Math.cos(t * 0.95);
+    const c2Hpa = Math.round(978 - 7 * Math.cos(t * 0.95));
+
+    // Subtropical westerly jet latitude & Rossby wave phase
+    const jetY = 178 + Math.sin(t * 0.75) * 18;
+    const rossbyPhase = t * 1.15;
+
+    return {
+      c1: { x: c1x, y: c1y, str: c1Str, hpa: c1Hpa, rCore: 66 },
+      c2: { x: c2x, y: c2y, str: c2Str, hpa: c2Hpa, rCore: 58 },
+      jetY, rossbyPhase
+    };
+  }
+
+  function sampleWind(x, y, syn, t) {
+    // 1. Subtropical westerly jet stream with gentle Rossby wave undulation
+    const rossby = Math.sin(x * 0.0068 - syn.rossbyPhase) * 38;
+    const dyJet = y - (syn.jetY + rossby);
+    const jetBand = Math.exp(-(dyJet * dyJet) / (2 * 64 * 64));
+    const jetSlope = Math.cos(x * 0.0068 - syn.rossbyPhase) * 38 * 0.0068;
+
+    let vx = 42 + jetBand * 215;
+    let vy = jetBand * 215 * jetSlope + Math.sin(x * 0.004 + y * 0.005 + t * 0.5) * 14;
+
+    // 2. Trade-wind gentle easterly return flow near bottom latitude
+    const tradeBand = Math.exp(-Math.pow(y - 620, 2) / (2 * 95 * 95));
+    vx -= tradeBand * 68;
+
+    // 3. Cyclone A (Northern Hemisphere counter-clockwise with slight inward convergence)
+    {
+      const dx = x - syn.c1.x;
+      const dy = y - syn.c1.y;
+      const r2 = dx * dx + dy * dy + 1e-4;
+      const r = Math.sqrt(r2);
+      const rc = syn.c1.rCore;
+      // Rankine-like smooth tangential profile: peaks near r = rc, decays smoothly
+      const tang = syn.c1.str * (r / (r2 / rc + rc * 0.85)) * Math.exp(-r / 320);
+      const inflow = tang * 0.16;
+      vx += (dy / r) * tang - (dx / r) * inflow;
+      vy += (-dx / r) * tang - (dy / r) * inflow;
+    }
+
+    // 4. Cyclone B (counter-clockwise vortex)
+    {
+      const dx = x - syn.c2.x;
+      const dy = y - syn.c2.y;
+      const r2 = dx * dx + dy * dy + 1e-4;
+      const r = Math.sqrt(r2);
+      const rc = syn.c2.rCore;
+      const tang = syn.c2.str * (r / (r2 / rc + rc * 0.85)) * Math.exp(-r / 290);
+      const inflow = tang * 0.15;
+      vx += (dy / r) * tang - (dx / r) * inflow;
+      vy += (-dx / r) * tang - (dy / r) * inflow;
+    }
+
+    return { vx, vy, speed: Math.hypot(vx, vy) };
+  }
+
+  // Low-saturation mineral wind-speed color scale:
+  // Cool teal-cyan (breeze) -> pale warm sand (moderate) -> amber-orange (strong gale)
+  function speedToMineralColor(speed, alpha) {
+    const u = Math.max(0, Math.min(1, (speed - 35) / 225));
+    let r, g, b;
+    if (u < 0.5) {
+      const f = u * 2;
+      // #4B8FA0 (75,143,160) -> #D8D1BE (216,209,190)
+      r = Math.round(75 + (216 - 75) * f);
+      g = Math.round(143 + (209 - 143) * f);
+      b = Math.round(160 + (190 - 160) * f);
+    } else {
+      const f = (u - 0.5) * 2;
+      // #D8D1BE (216,209,190) -> #D97B38 (217,123,56)
+      r = Math.round(216 + (217 - 216) * f);
+      g = Math.round(209 + (123 - 209) * f);
+      b = Math.round(190 + (56 - 190) * f);
+    }
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(3) + ')';
+  }
+
+  // Deterministic particle streamlines with trail history
+  function createInitialParticles() {
+    const rng = createRNG(214305);
+    const px = new Float32Array(N);
+    const py = new Float32Array(N);
+    const age = new Float32Array(N);
+    const life = new Float32Array(N);
+    const spd = new Float32Array(N);
+    const tx = new Float32Array(N * TRAIL_LEN);
+    const ty = new Float32Array(N * TRAIL_LEN);
+
+    for (let i = 0; i < N; i++) {
+      const x = rng() * W;
+      const y = rng() * H;
+      px[i] = x;
+      py[i] = y;
+      life[i] = 1.4 + rng() * 2.0;
+      age[i] = rng() * life[i];
+      spd[i] = 60;
+      for (let k = 0; k < TRAIL_LEN; k++) {
+        tx[i * TRAIL_LEN + k] = x;
+        ty[i * TRAIL_LEN + k] = y;
+      }
+    }
+    return { px, py, age, life, spd, tx, ty, rngState: 214399 };
+  }
+
+  function cloneState(s) {
+    return {
+      px: new Float32Array(s.px),
+      py: new Float32Array(s.py),
+      age: new Float32Array(s.age),
+      life: new Float32Array(s.life),
+      spd: new Float32Array(s.spd),
+      tx: new Float32Array(s.tx),
+      ty: new Float32Array(s.ty),
+      rngState: s.rngState
+    };
+  }
+
+  function nextRand(state) {
+    let a = (state.rngState + 0x6D2B79F5) | 0;
+    state.rngState = a;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function stepParticles(state, t) {
+    const syn = getSynopticState(t);
+    for (let i = 0; i < N; i++) {
+      state.age[i] += DT;
+      if (state.age[i] >= state.life[i] ||
+          state.px[i] < -16 || state.px[i] > W + 16 ||
+          state.py[i] < -16 || state.py[i] > H + 16) {
+        const sx = nextRand(state) * W;
+        const sy = nextRand(state) * H;
+        state.px[i] = sx;
+        state.py[i] = sy;
+        state.age[i] = 0;
+        state.life[i] = 1.4 + nextRand(state) * 2.0;
+        for (let k = 0; k < TRAIL_LEN; k++) {
+          state.tx[i * TRAIL_LEN + k] = sx;
+          state.ty[i * TRAIL_LEN + k] = sy;
+        }
+        continue;
+      }
+
+      const w = sampleWind(state.px[i], state.py[i], syn, t);
+      state.spd[i] = w.speed;
+      const nx = state.px[i] + w.vx * DT * 0.68;
+      const ny = state.py[i] + w.vy * DT * 0.68;
+      state.px[i] = nx;
+      state.py[i] = ny;
+
+      const base = i * TRAIL_LEN;
+      for (let k = TRAIL_LEN - 1; k > 0; k--) {
+        state.tx[base + k] = state.tx[base + k - 1];
+        state.ty[base + k] = state.ty[base + k - 1];
+      }
+      state.tx[base] = nx;
+      state.ty[base] = ny;
+    }
+  }
+
+  const snapshots = [];
+  (function buildSnapshots() {
+    const s = createInitialParticles();
+    for (let k = -PREWARM_STEPS; k < 0; k++) {
+      stepParticles(s, k * DT);
+    }
+    snapshots.push(cloneState(s));
+    for (let step = 1; step <= TOTAL_STEPS; step++) {
+      stepParticles(s, step * DT);
+      if (step % SNAP_INTERVAL === 0) snapshots.push(cloneState(s));
+    }
+  })();
+
+  function getStateAt(sec) {
+    const clamped = Math.max(0, Math.min(DURATION, sec));
+    const targetStep = Math.round(clamped * FPS);
+    const snapIdx = Math.min(snapshots.length - 1, Math.floor(targetStep / SNAP_INTERVAL));
+    const startStep = snapIdx * SNAP_INTERVAL;
+    const s = cloneState(snapshots[snapIdx]);
+    for (let step = startStep + 1; step <= targetStep; step++) {
+      stepParticles(s, step * DT);
+    }
+    return s;
+  }
+
+  function formatSimUTC(t) {
+    // Advance simulated meteorological synoptic time across 12 hours (06:00:00 -> 18:00:00 UTC)
+    const totalSec = Math.round(6 * 3600 + (t / DURATION) * 12 * 3600);
+    const hh = String(Math.floor(totalSec / 3600) % 24).padStart(2, '0');
+    const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const ss = String(totalSec % 60).padStart(2, '0');
+    return 'UTC ' + hh + ':' + mm + ':' + ss;
+  }
+
+  function drawCoastlines() {
+    for (let i = 0; i < LANDMASSES.length; i++) {
+      const poly = LANDMASSES[i];
+      ctx.beginPath();
+      ctx.moveTo(poly[0][0], poly[0][1]);
+      for (let j = 1; j < poly.length; j++) {
+        ctx.lineTo(poly[j][0], poly[j][1]);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#182430';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(138, 168, 190, 0.28)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+  }
+
+  function drawCycloneMarker(c, label) {
+    // Concentric isobar rings
+    ctx.strokeStyle = 'rgba(216, 209, 190, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    for (let r = 34; r <= 102; r += 34) {
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Core crosshair
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#D97B38';
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.font = '600 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#E6D9C3';
+    ctx.fillText(label + '  ' + c.hpa + ' hPa', c.x + 12, c.y - 6);
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, sec));
+    const syn = getSynopticState(t);
+    const state = getStateAt(t);
+
+    // Deep ocean slate-blue background
+    ctx.fillStyle = '#111922';
+    ctx.fillRect(0, 0, W, H);
+
+    // Equidistant lat/lon graticule grid
+    ctx.strokeStyle = 'rgba(136, 168, 194, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let gx = 80; gx < W; gx += 120) {
+      ctx.moveTo(gx + 0.5, 0);
+      ctx.lineTo(gx + 0.5, H);
+    }
+    for (let gy = 80; gy < H; gy += 100) {
+      ctx.moveTo(0, gy + 0.5);
+      ctx.lineTo(W, gy + 0.5);
+    }
+    ctx.stroke();
+
+    // Degree tick labels along outer margin (abstract coordinates)
+    ctx.font = '9px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = 'rgba(136, 168, 194, 0.36)';
+    ctx.textAlign = 'center';
+    const lons = ['120°', '135°', '150°', '165°', '180°', '165°', '150°', '135°', '120°', '105°'];
+    for (let i = 0; i < lons.length; i++) {
+      ctx.fillText(lons[i], 80 + i * 120, H - 10);
+    }
+    ctx.textAlign = 'right';
+    const lats = ['45°N', '35°N', '25°N', '15°N', '05°N', '05°S'];
+    for (let j = 0; j < lats.length; j++) {
+      ctx.fillText(lats[j], W - 12, 83 + j * 100);
+    }
+
+    // Abstract stylized coastlines
+    drawCoastlines();
+
+    // Subtle jet-stream axis indicator
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 24) {
+      const jy = syn.jetY + Math.sin(x * 0.0068 - syn.rossbyPhase) * 38;
+      if (x === 0) ctx.moveTo(x, jy);
+      else ctx.lineTo(x, jy);
+    }
+    ctx.strokeStyle = 'rgba(216, 209, 190, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([8, 6]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Draw 1,600 deterministic wind streamlines
+    ctx.lineCap = 'round';
+    for (let i = 0; i < N; i++) {
+      const lifeRatio = state.age[i] / state.life[i];
+      const env = Math.sin(Math.min(1, lifeRatio) * Math.PI);
+      const speed = state.spd[i];
+      const alpha = env * (0.28 + Math.min(0.66, speed / 260));
+      if (alpha < 0.04) continue;
+
+      const base = i * TRAIL_LEN;
+      ctx.beginPath();
+      ctx.moveTo(state.tx[base], state.ty[base]);
+      for (let k = 1; k < TRAIL_LEN; k++) {
+        ctx.lineTo(state.tx[base + k], state.ty[base + k]);
+      }
+      ctx.strokeStyle = speedToMineralColor(speed, alpha);
+      ctx.lineWidth = speed > 175 ? 1.85 : (speed > 110 ? 1.35 : 0.95);
+      ctx.stroke();
+    }
+
+    // Cyclone core markers & isobars
+    drawCycloneMarker(syn.c1, 'L-01');
+    drawCycloneMarker(syn.c2, 'L-02');
+
+    // Top-left simulated UTC clock & title (clean museum HUD, zero heavy box)
+    ctx.textAlign = 'left';
+    ctx.font = '600 20px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#EAE4D8';
+    ctx.fillText(formatSimUTC(t), 34, 42);
+
+    ctx.font = '500 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#A8B8C6';
+    ctx.fillText('实时气象流场与双气旋西风带推演', 34, 64);
+
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6B7E8E';
+    ctx.fillText('SYNOPTIC WIND FLOW  ·  1,600 STREAMLINES  ·  ISOBARIC LAYER', 34, 82);
+
+    // Bottom-left mineral wind-speed legend bar
+    const legX = 34, legY = H - 52, legW = 216, legH = 7;
+    const grad = ctx.createLinearGradient(legX, 0, legX + legW, 0);
+    grad.addColorStop(0.0, '#4B8FA0');
+    grad.addColorStop(0.5, '#D8D1BE');
+    grad.addColorStop(1.0, '#D97B38');
+    ctx.fillStyle = grad;
+    ctx.fillRect(legX, legY, legW, legH);
+
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#96A8B8';
+    ctx.textAlign = 'left';
+    ctx.fillText('5 m/s 微风', legX, legY - 7);
+    ctx.textAlign = 'center';
+    ctx.fillText('28 m/s 中风', legX + legW * 0.5, legY - 7);
+    ctx.textAlign = 'right';
+    ctx.fillText('55+ m/s 强风', legX + legW, legY - 7);
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(loop);
+    }
+    window.requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "id": "N1956",
+  "items": [
+    {
+      "role": "video",
+      "subject": "资料来源与档案日期标",
+      "alt": "现代访谈切入历史档案时右上资料标同步亮起与撤除",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Archive Source & Date Stamp (资料来源与档案日期标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2025/N1956/video",
+      "file": "video-ea557519.mp4",
+      "poster": "video-ea557519.jpg",
+      "code": "video-ea557519.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "ea5575193cb9e7ac2050b7fe6ce9a9e1984bdd2aaaf684cf85efbde26b57df1c",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 资料来源与档案日期标",
+      "alt": "现代访谈切入历史档案时右上资料标同步亮起与撤除",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Archive Source & Date Stamp (资料来源与档案日期标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2025/N1956/kf1",
+      "file": "kf1-ea557519.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "c519dc90aa5f59d7a3b9b2120d90a7015fbf3ef02eb865ad4a91474a386615e5",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 资料来源与档案日期标",
+      "alt": "现代访谈切入历史档案时右上资料标同步亮起与撤除",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Archive Source & Date Stamp (资料来源与档案日期标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2025/N1956/kf2",
+      "file": "kf2-ea557519.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "a44bc29e3a5f074ef9c06f4eee2a778cd3f3eb05cb764a303d172fdd2a26ecde",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

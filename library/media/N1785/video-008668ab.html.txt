@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1752 地图路径推进与地理轨迹追踪</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #121316;
+    color: #F2F1EC;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Subtle geometric beacon halo (crisp, non-neon) -->
+    <radialGradient id="beaconHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7F6F2" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#4B8BFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4B8BFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="mapClip">
+      <rect x="64" y="102" width="1152" height="532"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep Graphite Stage -->
+  <rect width="1280" height="720" fill="#121316"/>
+
+  <!-- Top Swiss Editorial Header -->
+  <g id="header">
+    <rect x="64" y="32" width="54" height="22" fill="#D93829"/>
+    <text x="91" y="47" text-anchor="middle" fill="#F7F6F2" font-size="11" font-weight="600" letter-spacing="0.08em" class="mono">W1752</text>
+    <text x="132" y="49" fill="#F2F1EC" font-size="20" font-weight="600" letter-spacing="-0.01em">地图路径推进与地理轨迹追踪</text>
+    <text x="412" y="48" fill="#7D818C" font-size="12" letter-spacing="0.06em" class="mono">CARTOGRAPHIC TRAJECTORY · STROKE-DASHOFFSET</text>
+
+    <text x="1216" y="47" text-anchor="end" fill="#8B8F9A" font-size="12" letter-spacing="0.04em" class="mono">
+      <tspan id="coordReadout">31.23°N 121.47°E</tspan>
+      <tspan dx="16" fill="#F2F1EC" font-weight="600" id="timeReadout">T = 0.00s</tspan>
+    </text>
+    <line x1="64" y1="72" x2="1216" y2="72" stroke="#2D313B" stroke-width="1"/>
+  </g>
+
+  <!-- Map Coordinate Rulers -->
+  <g id="rulers" fill="#616570" font-size="10" class="mono">
+    <!-- Longitude labels -->
+    <text x="120" y="94" text-anchor="middle">120°E</text>
+    <text x="344" y="94" text-anchor="middle">125°E</text>
+    <text x="568" y="94" text-anchor="middle">130°E</text>
+    <text x="792" y="94" text-anchor="middle">135°E</text>
+    <text x="1016" y="94" text-anchor="middle">140°E</text>
+    <text x="1184" y="94" text-anchor="middle">144°E</text>
+    <!-- Latitude labels -->
+    <text x="54" y="160" text-anchor="end">40°N</text>
+    <text x="54" y="294" text-anchor="end">36°N</text>
+    <text x="54" y="428" text-anchor="end">32°N</text>
+    <text x="54" y="562" text-anchor="end">28°N</text>
+  </g>
+
+  <!-- Cartographic Viewport -->
+  <rect x="64" y="102" width="1152" height="532" fill="#15171C" stroke="#272A33" stroke-width="1"/>
+
+  <g clip-path="url(#mapClip)">
+    <!-- Fine Latitude / Longitude Graticule -->
+    <g id="graticule" stroke="#1E2129" stroke-width="1">
+      <line x1="120" y1="102" x2="120" y2="634"/>
+      <line x1="232" y1="102" x2="232" y2="634" stroke-dasharray="2 6"/>
+      <line x1="344" y1="102" x2="344" y2="634"/>
+      <line x1="456" y1="102" x2="456" y2="634" stroke-dasharray="2 6"/>
+      <line x1="568" y1="102" x2="568" y2="634"/>
+      <line x1="680" y1="102" x2="680" y2="634" stroke-dasharray="2 6"/>
+      <line x1="792" y1="102" x2="792" y2="634"/>
+      <line x1="904" y1="102" x2="904" y2="634" stroke-dasharray="2 6"/>
+      <line x1="1016" y1="102" x2="1016" y2="634"/>
+      <line x1="1128" y1="102" x2="1128" y2="634" stroke-dasharray="2 6"/>
+
+      <line x1="64" y1="156" x2="1216" y2="156"/>
+      <line x1="64" y1="223" x2="1216" y2="223" stroke-dasharray="2 6"/>
+      <line x1="64" y1="290" x2="1216" y2="290"/>
+      <line x1="64" y1="357" x2="1216" y2="357" stroke-dasharray="2 6"/>
+      <line x1="64" y1="424" x2="1216" y2="424"/>
+      <line x1="64" y1="491" x2="1216" y2="491" stroke-dasharray="2 6"/>
+      <line x1="64" y1="558" x2="1216" y2="558"/>
+    </g>
+
+    <!-- Swiss Abstract Topographic Bezier Contours -->
+    <g id="contours" fill="none" stroke-linecap="round">
+      <!-- Western Continental Ridge -->
+      <path d="M 30,220 C 120,210 210,270 265,345 C 320,420 330,520 260,645" stroke="#222630" stroke-width="1.2"/>
+      <path d="M 30,265 C 105,260 180,310 225,380 C 270,450 272,535 205,645" stroke="#2A2F3B" stroke-width="1.2"/>
+      <path d="M 30,315 C 92,315 152,355 184,415 C 216,475 212,550 152,645" stroke="#313745" stroke-width="1.2"/>
+      <path d="M 42,375 C 88,382 126,412 145,458 C 164,504 152,562 104,630" stroke="#252934" stroke-width="1"/>
+
+      <!-- Northern Peninsula Contour System -->
+      <path d="M 430,85 C 495,120 555,155 620,170 C 685,185 745,150 785,220 C 825,290 770,380 680,400 C 590,420 510,365 480,295 C 450,225 390,150 430,85 Z" stroke="#232731" stroke-width="1.2"/>
+      <path d="M 472,118 C 525,148 575,180 628,192 C 680,204 725,182 752,236 C 780,290 736,356 668,370 C 600,384 538,342 514,284 C 490,226 445,165 472,118 Z" stroke="#2B303D" stroke-width="1.2"/>
+      <path d="M 522,162 C 562,184 600,208 638,216 C 676,224 704,212 720,250 C 736,288 704,330 656,338 C 608,346 566,316 548,274 C 530,232 500,190 522,162 Z" stroke="#343A4A" stroke-width="1.2"/>
+      <path d="M 578,220 C 606,228 635,236 658,242 C 682,248 692,268 680,290 C 668,312 630,312 604,296 C 578,280 562,246 578,220 Z" stroke="#3C4354" stroke-width="1"/>
+
+      <!-- Eastern Archipelago Contour System -->
+      <path d="M 860,360 C 915,280 1005,215 1105,188 C 1185,166 1230,200 1240,260 C 1250,320 1190,415 1110,468 C 1030,520 925,532 872,482 C 820,432 825,410 860,360 Z" stroke="#232731" stroke-width="1.2"/>
+      <path d="M 906,366 C 952,302 1022,250 1104,228 C 1166,212 1198,238 1204,284 C 1210,330 1162,402 1098,442 C 1034,482 954,488 914,452 C 874,416 878,406 906,366 Z" stroke="#2C313E" stroke-width="1.2"/>
+      <path d="M 956,368 C 990,324 1044,284 1104,268 C 1148,256 1168,274 1170,308 C 1172,342 1136,390 1090,416 C 1044,442 986,444 960,418 C 934,392 936,394 956,368 Z" stroke="#353B4B" stroke-width="1.2"/>
+      <path d="M 1014,358 C 1038,330 1072,310 1106,304 C 1130,300 1140,314 1134,336 C 1128,358 1098,384 1068,392 C 1038,400 1012,388 1014,358 Z" stroke="#3E4558" stroke-width="1"/>
+
+      <!-- Southern Bathymetry Arcs -->
+      <path d="M 380,636 C 460,560 580,535 710,555 C 840,575 940,615 1030,636" stroke="#21252E" stroke-width="1"/>
+      <path d="M 455,636 C 525,585 620,570 725,586 C 815,600 885,620 945,636" stroke="#272C37" stroke-width="1"/>
+    </g>
+
+    <!-- Subtle Elevation Markers -->
+    <g fill="#454A59" font-size="9" class="mono">
+      <text x="612" y="272">1200m</text>
+      <text x="1062" y="352">1600m</text>
+      <text x="132" y="486">800m</text>
+      <text x="678" y="576">−400m</text>
+    </g>
+
+    <!-- Planned Route (Faint Dashed Base) -->
+    <path id="routeBase"
+          d="M 196,466 C 340,320 486,264 636,282 C 786,300 924,386 1084,322"
+          fill="none" stroke="#323847" stroke-width="1.5" stroke-dasharray="5 6"/>
+
+    <!-- Active Route Path (Animated via stroke-dashoffset) -->
+    <path id="routeActive"
+          d="M 196,466 C 340,320 486,264 636,282 C 786,300 924,386 1084,322"
+          fill="none" stroke="#4B8BFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Crisp Leading Trail Highlight -->
+    <path id="routeTrail"
+          d="M 196,466 C 340,320 486,264 636,282 C 786,300 924,386 1084,322"
+          fill="none" stroke="#F7F6F2" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Waypoint 1: Origin (p = 0.0) -->
+    <g id="wp0">
+      <circle id="wp0Ring1" cx="196" cy="466" r="6" fill="none" stroke="#4B8BFF" stroke-width="1.2" opacity="0"/>
+      <circle id="wp0Ring2" cx="196" cy="466" r="6" fill="none" stroke="#F7F6F2" stroke-width="1" opacity="0"/>
+      <circle id="wp0Dot" cx="196" cy="466" r="4.5" fill="#2A2F3B" stroke="#7D818C" stroke-width="1.5"/>
+      <g id="wp0Tag" opacity="0">
+        <polyline points="196,466 220,510 388,510" fill="none" stroke="#8B8F9A" stroke-width="1"/>
+        <rect x="220" y="516" width="168" height="44" fill="#181B22" stroke="#303543" stroke-width="1"/>
+        <text x="230" y="534" fill="#F2F1EC" font-size="11" font-weight="600" letter-spacing="0.06em" class="mono">WP-01 · SHANGHAI</text>
+        <text x="230" y="550" fill="#8B8F9A" font-size="10" class="mono">31.23°N · 121.47°E</text>
+      </g>
+    </g>
+
+    <!-- Waypoint 2: Mid Anchor (p ≈ 0.495) -->
+    <g id="wp1">
+      <circle id="wp1Ring1" cx="636" cy="282" r="6" fill="none" stroke="#4B8BFF" stroke-width="1.2" opacity="0"/>
+      <circle id="wp1Ring2" cx="636" cy="282" r="6" fill="none" stroke="#F7F6F2" stroke-width="1" opacity="0"/>
+      <circle id="wp1Dot" cx="636" cy="282" r="4.5" fill="#2A2F3B" stroke="#7D818C" stroke-width="1.5"/>
+      <g id="wp1Tag" opacity="0">
+        <polyline points="636,282 660,214 832,214" fill="none" stroke="#8B8F9A" stroke-width="1"/>
+        <rect x="660" y="164" width="172" height="44" fill="#181B22" stroke="#303543" stroke-width="1"/>
+        <text x="670" y="182" fill="#F2F1EC" font-size="11" font-weight="600" letter-spacing="0.06em" class="mono">WP-02 · BUSAN STRAIT</text>
+        <text x="670" y="198" fill="#8B8F9A" font-size="10" class="mono">35.18°N · 129.07°E</text>
+      </g>
+    </g>
+
+    <!-- Waypoint 3: Destination (p = 1.0) -->
+    <g id="wp2">
+      <circle id="wp2Ring1" cx="1084" cy="322" r="6" fill="none" stroke="#D93829" stroke-width="1.4" opacity="0"/>
+      <circle id="wp2Ring2" cx="1084" cy="322" r="6" fill="none" stroke="#F7F6F2" stroke-width="1" opacity="0"/>
+      <circle id="wp2Dot" cx="1084" cy="322" r="4.5" fill="#2A2F3B" stroke="#7D818C" stroke-width="1.5"/>
+      <g id="wp2Tag" opacity="0">
+        <polyline points="1084,322 1058,412 886,412" fill="none" stroke="#D93829" stroke-width="1"/>
+        <rect x="886" y="418" width="172" height="44" fill="#181B22" stroke="#D93829" stroke-width="1"/>
+        <text x="896" y="436" fill="#F2F1EC" font-size="11" font-weight="600" letter-spacing="0.06em" class="mono">WP-03 · TOKYO BAY</text>
+        <text x="896" y="452" fill="#E39B94" font-size="10" class="mono">35.68°N · 139.69°E</text>
+      </g>
+    </g>
+
+    <!-- Moving Geometric Beacon -->
+    <g id="beacon" transform="translate(196, 466)">
+      <circle cx="0" cy="0" r="24" fill="url(#beaconHalo)"/>
+      <line x1="-12" y1="0" x2="-6" y2="0" stroke="#F7F6F2" stroke-width="1" opacity="0.7"/>
+      <line x1="6" y1="0" x2="12" y2="0" stroke="#F7F6F2" stroke-width="1" opacity="0.7"/>
+      <line x1="0" y1="-12" x2="0" y2="-6" stroke="#F7F6F2" stroke-width="1" opacity="0.7"/>
+      <line x1="0" y1="6" x2="0" y2="12" stroke="#F7F6F2" stroke-width="1" opacity="0.7"/>
+      <circle cx="0" cy="0" r="5" fill="#F7F6F2" stroke="#121316" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="2" fill="#D93829"/>
+    </g>
+
+    <!-- Minimal Scale & Legend inside Map Bottom-Left -->
+    <g transform="translate(86, 594)">
+      <line x1="0" y1="16" x2="88" y2="16" stroke="#616570" stroke-width="1"/>
+      <line x1="0" y1="12" x2="0" y2="16" stroke="#616570" stroke-width="1"/>
+      <line x1="44" y1="13" x2="44" y2="16" stroke="#616570" stroke-width="1"/>
+      <line x1="88" y1="12" x2="88" y2="16" stroke="#616570" stroke-width="1"/>
+      <text x="0" y="8" fill="#7D818C" font-size="9" class="mono">0</text>
+      <text x="44" y="8" text-anchor="middle" fill="#7D818C" font-size="9" class="mono">250</text>
+      <text x="88" y="8" text-anchor="end" fill="#7D818C" font-size="9" class="mono">500 km</text>
+    </g>
+  </g>
+
+  <!-- Bottom Telemetry Strip -->
+  <g id="footer">
+    <text x="64" y="666" fill="#8B8F9A" font-size="11" letter-spacing="0.06em" class="mono">
+      <tspan>TRACKED DISTANCE</tspan>
+      <tspan dx="10" fill="#F2F1EC" font-weight="600" id="distReadout">0 km</tspan>
+      <tspan dx="12" fill="#5E626E">/ 1,768 km</tspan>
+    </text>
+    <text x="640" y="666" text-anchor="middle" fill="#8B8F9A" font-size="11" letter-spacing="0.06em" class="mono" id="phaseReadout">PHASE · DEPARTURE STANDBY</text>
+    <text x="1216" y="666" text-anchor="end" fill="#616570" font-size="11" letter-spacing="0.06em" class="mono">F07-P1-06 · 1280×720</text>
+
+    <!-- Progress track with 3 waypoint ticks -->
+    <rect x="64" y="684" width="1152" height="3" fill="#23262F"/>
+    <rect id="progressBar" x="64" y="684" width="0" height="3" fill="#4B8BFF"/>
+    <circle cx="136" cy="685.5" r="3" fill="#4B8BFF"/>
+    <circle cx="576" cy="685.5" r="3" fill="#4B8BFF"/>
+    <circle cx="1016" cy="685.5" r="3" fill="#D93829"/>
+  </g>
+</svg>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+  const MOVE_START = 0.25;
+  const MOVE_END = 3.25;
+  const TOTAL_KM = 1768;
+
+  const routeActive = document.getElementById('routeActive');
+  const routeTrail = document.getElementById('routeTrail');
+  const totalLen = routeActive.getTotalLength();
+
+  // Compute exact path fraction for WP-02 (636, 282) deterministically
+  let wp1Frac = 0.5;
+  let bestDist = Infinity;
+  for (let i = 0; i <= 400; i++) {
+    const f = i / 400;
+    const pt = routeActive.getPointAtLength(f * totalLen);
+    const d = Math.hypot(pt.x - 636, pt.y - 282);
+    if (d < bestDist) {
+      bestDist = d;
+      wp1Frac = f;
+    }
+  }
+
+  const waypoints = [
+    { frac: 0.0, tTrigger: MOVE_START, color: '#4B8BFF', ring1: document.getElementById('wp0Ring1'), ring2: document.getElementById('wp0Ring2'), dot: document.getElementById('wp0Dot'), tag: document.getElementById('wp0Tag') },
+    { frac: wp1Frac, tTrigger: null, color: '#4B8BFF', ring1: document.getElementById('wp1Ring1'), ring2: document.getElementById('wp1Ring2'), dot: document.getElementById('wp1Dot'), tag: document.getElementById('wp1Tag') },
+    { frac: 1.0, tTrigger: MOVE_END, color: '#D93829', ring1: document.getElementById('wp2Ring1'), ring2: document.getElementById('wp2Ring2'), dot: document.getElementById('wp2Dot'), tag: document.getElementById('wp2Tag') }
+  ];
+
+  function easeInOutSine(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    return -(Math.cos(Math.PI * u) - 1) / 2;
+  }
+
+  function easeOutCubic(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    return 1 - Math.pow(1 - u, 3);
+  }
+
+  // Exact trigger time for WP-02 by inverting easeInOutSine
+  const uWp1 = Math.acos(1 - 2 * wp1Frac) / Math.PI;
+  waypoints[1].tTrigger = MOVE_START + uWp1 * (MOVE_END - MOVE_START);
+
+  const beacon = document.getElementById('beacon');
+  const timeReadout = document.getElementById('timeReadout');
+  const coordReadout = document.getElementById('coordReadout');
+  const distReadout = document.getElementById('distReadout');
+  const phaseReadout = document.getElementById('phaseReadout');
+  const progressBar = document.getElementById('progressBar');
+
+  function formatInt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function renderWaypoint(wp, t) {
+    const dt = t - wp.tTrigger;
+    if (dt < 0) {
+      wp.ring1.setAttribute('opacity', '0');
+      wp.ring2.setAttribute('opacity', '0');
+      wp.dot.setAttribute('fill', '#2A2F3B');
+      wp.dot.setAttribute('stroke', '#7D818C');
+      wp.tag.setAttribute('opacity', '0');
+      wp.tag.setAttribute('transform', 'translate(0, 8)');
+      return;
+    }
+
+    // Active anchor dot
+    wp.dot.setAttribute('fill', wp.color);
+    wp.dot.setAttribute('stroke', '#F7F6F2');
+
+    // Two staggered ripple rings
+    const r1u = Math.min(1, dt / 0.85);
+    const r1e = easeOutCubic(r1u);
+    wp.ring1.setAttribute('r', (6 + r1e * 38).toFixed(2));
+    wp.ring1.setAttribute('opacity', (r1u < 1 ? (1 - r1u) * 0.85 : 0).toFixed(3));
+
+    const dt2 = dt - 0.16;
+    if (dt2 > 0) {
+      const r2u = Math.min(1, dt2 / 0.85);
+      const r2e = easeOutCubic(r2u);
+      wp.ring2.setAttribute('r', (6 + r2e * 30).toFixed(2));
+      wp.ring2.setAttribute('opacity', (r2u < 1 ? (1 - r2u) * 0.65 : 0).toFixed(3));
+    } else {
+      wp.ring2.setAttribute('opacity', '0');
+    }
+
+    // Coordinate short tag pop-in
+    const tagU = Math.min(1, dt / 0.32);
+    const tagE = easeOutCubic(tagU);
+    wp.tag.setAttribute('opacity', tagE.toFixed(3));
+    wp.tag.setAttribute('transform', `translate(0, ${((1 - tagE) * 8).toFixed(2)})`);
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    timeReadout.textContent = `T = ${t.toFixed(2)}s`;
+    progressBar.setAttribute('width', ((t / DURATION) * 1152).toFixed(2));
+
+    let u = 0;
+    if (t <= MOVE_START) u = 0;
+    else if (t >= MOVE_END) u = 1;
+    else u = (t - MOVE_START) / (MOVE_END - MOVE_START);
+
+    const p = easeInOutSine(u);
+    const drawn = p * totalLen;
+
+    // Stroke-dashoffset progression
+    routeActive.setAttribute('stroke-dasharray', `${totalLen.toFixed(2)}`);
+    routeActive.setAttribute('stroke-dashoffset', (totalLen - drawn).toFixed(2));
+
+    // Leading white highlight segment (up to 64px behind beacon)
+    const trailLen = Math.min(64, drawn);
+    if (trailLen > 1 && p < 1) {
+      routeTrail.setAttribute('opacity', '0.9');
+      routeTrail.setAttribute('stroke-dasharray', `${trailLen.toFixed(2)} ${totalLen.toFixed(2)}`);
+      routeTrail.setAttribute('stroke-dashoffset', (-(drawn - trailLen)).toFixed(2));
+    } else {
+      routeTrail.setAttribute('opacity', '0');
+    }
+
+    // Beacon exact point
+    const pt = routeActive.getPointAtLength(drawn);
+    beacon.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
+
+    // Live telemetry coordinates interpolated cleanly
+    const lat = 31.23 + (35.68 - 31.23) * Math.pow(p, 0.72);
+    const lon = 121.47 + (139.69 - 121.47) * p;
+    coordReadout.textContent = `${lat.toFixed(2)}°N ${lon.toFixed(2)}°E`;
+    distReadout.textContent = `${formatInt(TOTAL_KM * p)} km`;
+
+    if (t < MOVE_START) {
+      phaseReadout.textContent = 'PHASE · DEPARTURE STANDBY';
+    } else if (t < waypoints[1].tTrigger) {
+      phaseReadout.textContent = 'LEG 01 · SHANGHAI → BUSAN STRAIT';
+    } else if (t < MOVE_END) {
+      phaseReadout.textContent = 'LEG 02 · BUSAN STRAIT → TOKYO BAY';
+    } else {
+      phaseReadout.textContent = 'ARRIVED · WP-03 TOKYO BAY LOCKED';
+    }
+
+    // Render all 3 waypoint anchors
+    for (let i = 0; i < waypoints.length; i++) {
+      renderWaypoint(waypoints[i], t);
+    }
+  }
+
+  let autoPlay = true;
+  let rafId = null;
+  let startTs = null;
+
+  window.seekTo = function (sec) {
+    autoPlay = false;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(sec);
+  };
+
+  function tick(ts) {
+    if (!autoPlay) return;
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  render(0);
+  rafId = requestAnimationFrame(tick);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

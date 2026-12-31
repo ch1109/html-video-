@@ -1,0 +1,39 @@
+{
+  "id": "N2035",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "颗粒合成纹理声景",
+      "alt": "前后对照：孤立干净钢琴/玻璃敲击单音 → 切分微粒叠加汉宁窗抖动展开为宽广流动纹理云层",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Granular Synthesis Soundscape (颗粒合成纹理声景): 前后对照：孤立干净钢琴/玻璃敲击单音 → 切分微粒叠加汉宁窗抖动展开为宽广流动纹理云层 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2153/N2035/audio",
+      "file": "audio-1c1bad55.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -14.7,
+      "qualityScore": 96,
+      "sha": "1c1bad55aba5647843ad765c65f082043287bbba65e5490b28f165625aa5511b",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "颗粒合成纹理声景 · 声学频谱波形图",
+      "alt": "前后对照：孤立干净钢琴/玻璃敲击单音 → 切分微粒叠加汉宁窗抖动展开为宽广流动纹理云层（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Granular Synthesis Soundscape (颗粒合成纹理声景): 前后对照：孤立干净钢琴/玻璃敲击单音 → 切分微粒叠加汉宁窗抖动展开为宽广流动纹理云层 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2153/N2035/spectrogram",
+      "file": "example-da19b9e8.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "da19b9e899864807c22bba5043ff1c060cec65517374fc9a26467b0db1166547",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

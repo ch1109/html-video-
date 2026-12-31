@@ -1,0 +1,39 @@
+{
+  "id": "N1728",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 植鞣粒面皮革与自然包浆",
+      "alt": "处理前基准：全新浅粉米原色哑光嫩皮。 浅米锐利边缘与米白干净蜡线。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Natural Veg-Tan Leather Patina (植鞣粒面皮革与自然包浆): 同一圆角矩形植鞣头层牛皮样片锁死对照：全新浅原色嫩肉粉米 → 三年自然摩挲日晒焦糖琥珀栗色包浆",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1660/N1728/before",
+      "file": "before-6169018c.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "6169018c8bb5738eab442a106823382d4333ee3f06912faeae25f60fd06af4e6",
+      "at": "2026-12-31T09:17:30"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 植鞣粒面皮革与自然包浆",
+      "alt": "处理后对照：自然氧化加深为温润焦糖琥珀栗色。 棱边泛出柔润油脂光泽，针脚微沉并贴合皮面。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Natural Veg-Tan Leather Patina (植鞣粒面皮革与自然包浆): 同一圆角矩形植鞣头层牛皮样片锁死对照：全新浅原色嫩肉粉米 → 三年自然摩挲日晒焦糖琥珀栗色包浆",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1660/N1728/after",
+      "file": "after-26a1c268.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "26a1c26880dd30148504e93b5600e965c9238dd20895a1a312deb41aeb8fa4c4",
+      "at": "2026-12-31T09:17:30"
+    }
+  ]
+}

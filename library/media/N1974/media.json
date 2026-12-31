@@ -1,0 +1,61 @@
+{
+  "id": "N1974",
+  "items": [
+    {
+      "role": "video",
+      "subject": "商业植入与广告标识条",
+      "alt": "正片切入商业口播段落时左上披露条精准亮起并同步退场",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sponsored Disclosure Badge (商业植入与广告标识条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2056/N1974/video",
+      "file": "video-851dd027.mp4",
+      "poster": "video-851dd027.jpg",
+      "code": "video-851dd027.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "851dd027613ed56087c4c287172b9c35a3edb37f94a61e181beea0479de7e089",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 商业植入与广告标识条",
+      "alt": "正片切入商业口播段落时左上披露条精准亮起并同步退场",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sponsored Disclosure Badge (商业植入与广告标识条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2056/N1974/kf1",
+      "file": "kf1-851dd027.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "778d8d356b043465167d03fa5c4fc83a9f4c7c770dd7d544dd0c0c7f206e441a",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 商业植入与广告标识条",
+      "alt": "正片切入商业口播段落时左上披露条精准亮起并同步退场",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sponsored Disclosure Badge (商业植入与广告标识条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2056/N1974/kf2",
+      "file": "kf2-851dd027.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "3fd7be78435f1f7452c8acb163f034cbbcdc88c75f9f3c14e0346eb8900beba6",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

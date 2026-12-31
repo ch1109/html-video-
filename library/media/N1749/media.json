@@ -1,0 +1,39 @@
+{
+  "id": "N1749",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 部件拼装与表面机械细节密铺",
+      "alt": "基准态：光洁哑光灰基础白盒素体。 空白平缓过渡带毫无功能线索。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Greeble & Kitbash Detailing (部件拼装与表面机械细节密铺): 同一工业探测器舱体锁死对照：光洁大块面素体 → 70% 留白装甲面 + 30% 凹槽高密机械细节",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1693/N1749/before",
+      "file": "before-1e953ed3.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "1e953ed36f0249b6a111e1e0ef84650e411acf3ad82aa3adcbb14281a8c4403d",
+      "at": "2026-12-31T09:52:43"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 部件拼装与表面机械细节密铺",
+      "alt": "终渲态：保留 70% 沉静大块面呼吸区，锚定宏大体量。 嵌套 30% 高密管线、百叶与螺栓群，工程感扎实。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Greeble & Kitbash Detailing (部件拼装与表面机械细节密铺): 同一工业探测器舱体锁死对照：光洁大块面素体 → 70% 留白装甲面 + 30% 凹槽高密机械细节",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1693/N1749/after",
+      "file": "after-fa963a2d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "fa963a2d16f7e4692d464ef8278637e1daadf63f2796642f2603bbe5eadafb0e",
+      "at": "2026-12-31T09:52:43"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "N1834",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 通道色差分离与脉冲抖动",
+      "alt": "黑白极简几何玻璃幕墙仰拍 → 暗调聚光灯哑光黑电吉他（RGB 三色脉冲分离）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for RGB Channel Split & Pulse Jitter (通道色差分离与脉冲抖动): 黑白极简几何玻璃幕墙仰拍 → 暗调聚光灯哑光黑电吉他（RGB 三色脉冲分离）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1834/N1834/video",
+      "file": "video-5a5cf55c.mp4",
+      "poster": "video-5a5cf55c.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "5a5cf55cb84f4b90e5790022442b7acffb5ba52038b80c9004c98205c1d64f94",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 通道色差分离与脉冲抖动",
+      "alt": "通道色差分离与脉冲抖动前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for RGB Channel Split & Pulse Jitter (通道色差分离与脉冲抖动): 黑白极简几何玻璃幕墙仰拍 → 暗调聚光灯哑光黑电吉他（RGB 三色脉冲分离）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1834/N1834/a",
+      "file": "a-61b59bd7.mp4",
+      "poster": "a-61b59bd7.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "61b59bd767c559de7c560ec0025cde0144c4cf7c87c0b34a15e2fda31d40df7c",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 通道色差分离与脉冲抖动",
+      "alt": "通道色差分离与脉冲抖动后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for RGB Channel Split & Pulse Jitter (通道色差分离与脉冲抖动): 黑白极简几何玻璃幕墙仰拍 → 暗调聚光灯哑光黑电吉他（RGB 三色脉冲分离）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1834/N1834/b",
+      "file": "b-a295b18d.mp4",
+      "poster": "b-a295b18d.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "a295b18dec906b834435788618b2c2653fdd32c68713df2aec18e41a58ff6c45",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1755",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 东方庭院借景与框景空间",
+      "alt": "基准态：无影平缓灰白粘土素模。 灰色素体缺少日光呼吸。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Eastern Courtyard Framed Depth (东方庭院借景与框景空间): 同一白墙黑瓦回廊与月洞门锁死对照：灰白粘土素模 → 室内暗廊过渡明亮青苔庭院三重借景",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1706/N1755/before",
+      "file": "before-06bd392b.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "06bd392babc0b213934f42e40f517f89c3bad09718be58a56df430bbfdc01d22",
+      "at": "2026-12-31T09:54:12"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 东方庭院借景与框景空间",
+      "alt": "终渲态：压暗为柔和室内原木阴影框，自然引导视线。 明亮日光洒向白墙青苔与修竹，内外明暗动人。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Eastern Courtyard Framed Depth (东方庭院借景与框景空间): 同一白墙黑瓦回廊与月洞门锁死对照：灰白粘土素模 → 室内暗廊过渡明亮青苔庭院三重借景",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1706/N1755/after",
+      "file": "after-7ac4e718.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "7ac4e7182c4241304ac88157b6b5d6f15890b3909c13f3928df385fffd34d127",
+      "at": "2026-12-31T09:54:12"
+    }
+  ]
+}

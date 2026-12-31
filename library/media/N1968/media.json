@@ -1,0 +1,61 @@
+{
+  "id": "N1968",
+  "items": [
+    {
+      "role": "video",
+      "subject": "三维地形高程剖面浮层",
+      "alt": "底边山脊高程纵断面光标同步移动并高亮陡坡海拔坡度",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Elevation Profile Bar Overlay (三维地形高程剖面浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2049/N1968/video",
+      "file": "video-b3c903f3.mp4",
+      "poster": "video-b3c903f3.jpg",
+      "code": "video-b3c903f3.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "b3c903f3d7067f77437dbec8004becda4eff9b972f98d71228ae86e30b2b1f3b",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 三维地形高程剖面浮层",
+      "alt": "底边山脊高程纵断面光标同步移动并高亮陡坡海拔坡度",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Elevation Profile Bar Overlay (三维地形高程剖面浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2049/N1968/kf1",
+      "file": "kf1-b3c903f3.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "5dced75c1172bcbde204cc2e79ebd7c025847146559de1a455a8e6d595e76613",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 三维地形高程剖面浮层",
+      "alt": "底边山脊高程纵断面光标同步移动并高亮陡坡海拔坡度",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Elevation Profile Bar Overlay (三维地形高程剖面浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2049/N1968/kf2",
+      "file": "kf2-b3c903f3.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "bdbd0cc910df43d94ef15faf227ad2ff5d7c1a7a1d9fe51ce241f92b1616a582",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

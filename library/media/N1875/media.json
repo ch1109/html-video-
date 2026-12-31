@@ -1,0 +1,39 @@
+{
+  "id": "N1875",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 无反光裸窗",
+      "alt": "物理镜面反射与折射玻璃层合成（Before：仿佛毫无玻璃阻隔的裸露画面。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Fresnel Mirror Reflection & Glass Layer (物理镜面反射与折射玻璃层合成): 无反光裸窗 vs 物理玻璃反射.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1893/N1875/before",
+      "file": "before-8629d1cb.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "732d62bb75060ce811af8bd8c58a08dd3c52c8c9b5ad02f654d8e03e2c8f56b2",
+      "at": "2026-12-31T12:47:55"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 物理玻璃反射",
+      "alt": "物理镜面反射与折射玻璃层合成（After：斜角自然浮现街灯与室内仪表虚像。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Fresnel Mirror Reflection & Glass Layer (物理镜面反射与折射玻璃层合成): 无反光裸窗 vs 物理玻璃反射.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1893/N1875/after",
+      "file": "after-0aa4d3aa.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "5565a3ebf003e30b6e3b01b6d3e2d03c706d3ba67c970a5e64fefec513da1ecb",
+      "at": "2026-12-31T12:47:55"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "N2002",
+  "items": [
+    {
+      "role": "video",
+      "subject": "硬件拆机与结构评测片",
+      "alt": "浅灰垫顶置俯拍打开复古相机黄铜机芯切镊子夹持光学棱镜",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Teardown & Engineering Review (硬件拆机与结构评测片): 1280x720 30fps 8.0s demonstrating 4-act timeline (顶置开盖, 布局总览, 棱镜微距, 精密收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2100/N2002/video",
+      "file": "video-b8b23ce9.mp4",
+      "poster": "video-b8b23ce9.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "b8b23ce93c0392001051782638284950b2db3c05334ff5d48ab3b7961122065b",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "硬件拆机与结构评测片 · 主幕帧",
+      "alt": "浅灰垫顶置俯拍打开复古相机黄铜机芯切镊子夹持光学棱镜",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Teardown & Engineering Review (硬件拆机与结构评测片): 1280x720 30fps 8.0s demonstrating 4-act timeline (顶置开盖, 布局总览, 棱镜微距, 精密收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2100/N2002/cover",
+      "file": "example-4eaf2f7d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "36996b484d273865f932e97a325fad4ea0fac4aeef6facb8ce576e442c0441c0",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

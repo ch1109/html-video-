@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-23 Hand Skeleton Gesture Driver</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F2EFEA;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280, H = 720;
+  const DURATION = 5.0;
+  const FPS = 60;
+  const DT = 1 / FPS;
+  const TOTAL_STEPS = Math.round(DURATION * FPS);
+  const SNAP_INTERVAL = 15;
+  const IS_EXPORT = window.location.search.indexOf('export=1') !== -1;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Smoothstep helper
+  function smoothstep(a, b, x) {
+    const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+    return u * u * (3 - 2 * u);
+  }
+
+  // Hand bone connections (standard 21 landmarks: 0 wrist, 1-4 thumb, 5-8 index, 9-12 middle, 13-16 ring, 17-20 pinky)
+  const BONES = [
+    [0, 1], [1, 2], [2, 3], [3, 4],
+    [0, 5], [5, 6], [6, 7], [7, 8],
+    [0, 9], [9, 10], [10, 11], [11, 12],
+    [0, 13], [13, 14], [14, 15], [15, 16],
+    [0, 17], [17, 18], [18, 19], [19, 20],
+    [5, 9], [9, 13], [13, 17]
+  ];
+
+  // Compute deterministic 21-point hand skeleton & gesture metrics at time t
+  function getHandState(t) {
+    let phase = 0;
+    if (t >= 3.3) phase = 2;
+    else if (t >= 1.6) phase = 1;
+
+    // Smooth blend weights
+    const wPinch = 1 - smoothstep(1.45, 1.75, t);
+    const wRotate = smoothstep(1.45, 1.75, t) * (1 - smoothstep(3.15, 3.45, t));
+    const wWave = smoothstep(3.15, 3.45, t);
+
+    // Phase 1: Pinch factor (0 = open, 1 = tight pinch)
+    // Open at 0s -> tight pinch near 0.90s -> expand back
+    const pinchAmt = 0.5 - 0.46 * Math.cos(t * Math.PI * 1.35);
+
+    // Phase 2: Wrist rotation angle in radians
+    const rotLocal = Math.max(0, Math.min(1.7, t - 1.6)) / 1.7;
+    const wristAngle = wRotate * (Math.sin(rotLocal * Math.PI * 1.5 - 0.55) * 0.95)
+                     + wWave * (Math.sin((t - 3.3) * 3.1) * 0.22);
+
+    // Phase 3: Fingertip wave sweep offset
+    const waveT = Math.max(0, t - 3.3);
+    const waveX = wWave * (Math.sin(waveT * 3.6) * 115 + Math.cos(waveT * 1.8) * 35);
+    const waveY = wWave * (Math.sin(waveT * 7.2) * 58 - 18);
+
+    // Hand wrist anchor on left-side drafting zone
+    const wx = 310 + waveX * 0.45;
+    const wy = 472 + waveY * 0.35;
+
+    function rotPt(lx, ly) {
+      const c = Math.cos(wristAngle);
+      const s = Math.sin(wristAngle);
+      return { x: wx + lx * c - ly * s, y: wy + lx * s + ly * c };
+    }
+
+    // Build local coordinates (wrist at 0,0, fingers pointing up -Y)
+    const pts = new Array(21);
+    pts[0] = rotPt(0, 0);
+
+    // Thumb (1..4): curves inward toward index during pinch
+    const tCurl = wPinch * pinchAmt * 0.72;
+    const thumbAngles = [-0.88 + tCurl * 0.55, -0.58 + tCurl * 0.65, -0.30 + tCurl * 0.80, -0.10 + tCurl * 0.95];
+    const thumbLens = [48, 44, 38, 32];
+    let tx = 0, ty = 0;
+    for (let i = 0; i < 4; i++) {
+      tx += Math.sin(thumbAngles[i]) * thumbLens[i];
+      ty -= Math.cos(thumbAngles[i]) * thumbLens[i];
+      pts[1 + i] = rotPt(tx, ty);
+    }
+
+    // Index (5..8): pinches toward thumb in phase 1, extends straight in phase 3
+    const idxCurl = wPinch * pinchAmt * 0.62;
+    const idxBase = { x: -42, y: -112 };
+    pts[5] = rotPt(idxBase.x, idxBase.y);
+    const idxAngles = [-0.14 - idxCurl * 0.35, -0.08 - idxCurl * 0.65, -0.04 - idxCurl * 0.85];
+    const idxLens = [52, 38, 30];
+    let ix = idxBase.x, iy = idxBase.y;
+    for (let i = 0; i < 3; i++) {
+      ix += Math.sin(idxAngles[i]) * idxLens[i];
+      iy -= Math.cos(idxAngles[i]) * idxLens[i];
+      pts[6 + i] = rotPt(ix, iy);
+    }
+
+    // Middle, Ring, Pinky (slightly curled in phase 1 & 3, poised open in phase 2)
+    const otherCurl = wPinch * 0.25 + wWave * 0.58;
+    const fingerSpecs = [
+      { start: 9, bx: -8, by: -120, ang0: 0.0, lens: [56, 40, 30] },
+      { start: 13, bx: 26, by: -112, ang0: 0.14, lens: [50, 36, 28] },
+      { start: 17, bx: 56, by: -96, ang0: 0.28, lens: [40, 30, 24] }
+    ];
+    for (let f = 0; f < fingerSpecs.length; f++) {
+      const sp = fingerSpecs[f];
+      pts[sp.start] = rotPt(sp.bx, sp.by);
+      let fx = sp.bx, fy = sp.by;
+      for (let j = 0; j < 3; j++) {
+        const lenScale = 1 - otherCurl * (0.28 + j * 0.14);
+        const a = sp.ang0 + otherCurl * 0.08 * (j + 1);
+        fx += Math.sin(a) * sp.lens[j] * lenScale;
+        fy -= Math.cos(a) * sp.lens[j] * lenScale;
+        pts[sp.start + 1 + j] = rotPt(fx, fy);
+      }
+    }
+
+    const pinchDist = Math.hypot(pts[4].x - pts[8].x, pts[4].y - pts[8].y);
+    const ringScale = Math.max(0.45, Math.min(1.42, (pinchDist - 22) / 96 + 0.45));
+
+    // Mapped target cursor on right interactive stage for Phase 3 ribbon
+    const stageCX = 865, stageCY = 365;
+    const cursorX = stageCX + waveX * 1.65;
+    const cursorY = stageCY + waveY * 1.75;
+
+    return {
+      phase, pts, pinchDist, ringScale, wristAngle,
+      wPinch, wRotate, wWave,
+      stageCX, stageCY, cursorX, cursorY
+    };
+  }
+
+  // Elastic spring-damped ribbon chain (28 nodes) for Phase 3
+  const RIBBON_N = 28;
+  function createRibbon() {
+    const x = new Float32Array(RIBBON_N);
+    const y = new Float32Array(RIBBON_N);
+    const vx = new Float32Array(RIBBON_N);
+    const vy = new Float32Array(RIBBON_N);
+    const h0 = getHandState(0);
+    for (let i = 0; i < RIBBON_N; i++) {
+      x[i] = h0.stageCX - i * 4;
+      y[i] = h0.stageCY;
+    }
+    return { x, y, vx, vy };
+  }
+
+  function cloneRibbon(r) {
+    return {
+      x: new Float32Array(r.x),
+      y: new Float32Array(r.y),
+      vx: new Float32Array(r.vx),
+      vy: new Float32Array(r.vy)
+    };
+  }
+
+  function stepRibbon(r, t) {
+    const hs = getHandState(t);
+    // Node 0 tracks cursor with tight spring
+    const k0 = 180, d0 = 14;
+    r.vx[0] += ((hs.cursorX - r.x[0]) * k0 - r.vx[0] * d0) * DT;
+    r.vy[0] += ((hs.cursorY - r.y[0]) * k0 - r.vy[0] * d0) * DT;
+    r.x[0] += r.vx[0] * DT;
+    r.y[0] += r.vy[0] * DT;
+
+    // Subsequent nodes follow predecessor with elastic spring-damper
+    const k = 155, d = 11.5;
+    for (let i = 1; i < RIBBON_N; i++) {
+      const tx = r.x[i - 1];
+      const ty = r.y[i - 1];
+      const ax = (tx - r.x[i]) * k - r.vx[i] * d;
+      const ay = (ty - r.y[i]) * k - r.vy[i] * d;
+      r.vx[i] += ax * DT;
+      r.vy[i] += ay * DT;
+      r.x[i] += r.vx[i] * DT;
+      r.y[i] += r.vy[i] * DT;
+    }
+  }
+
+  const snapshots = [];
+  (function buildSnapshots() {
+    const r = createRibbon();
+    snapshots.push(cloneRibbon(r));
+    for (let step = 1; step <= TOTAL_STEPS; step++) {
+      stepRibbon(r, step * DT);
+      if (step % SNAP_INTERVAL === 0) snapshots.push(cloneRibbon(r));
+    }
+  })();
+
+  function getRibbonAt(sec) {
+    const clamped = Math.max(0, Math.min(DURATION, sec));
+    const targetStep = Math.round(clamped * FPS);
+    const snapIdx = Math.min(snapshots.length - 1, Math.floor(targetStep / SNAP_INTERVAL));
+    const startStep = snapIdx * SNAP_INTERVAL;
+    const r = cloneRibbon(snapshots[snapIdx]);
+    for (let step = startStep + 1; step <= targetStep; step++) {
+      stepRibbon(r, step * DT);
+    }
+    return r;
+  }
+
+  const PHASE_INFO = [
+    { code: '01', cn: '双指捏合 · 几何圆环缩放', en: 'PINCH SCALE · CONCENTRIC RING' },
+    { code: '02', cn: '手腕旋转 · 精密刻度盘联动', en: 'WRIST ROTATION · VERNIER DIAL' },
+    { code: '03', cn: '指尖挥动 · 弹性阻尼光带', en: 'FINGERTIP WAVE · SPRING RIBBON' }
+  ];
+
+  function drawHandSkeleton(hs) {
+    const pts = hs.pts;
+
+    // Subtle palm polygon fill
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    ctx.lineTo(pts[1].x, pts[1].y);
+    ctx.lineTo(pts[5].x, pts[5].y);
+    ctx.lineTo(pts[9].x, pts[9].y);
+    ctx.lineTo(pts[13].x, pts[13].y);
+    ctx.lineTo(pts[17].x, pts[17].y);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(25, 50, 60, 0.06)';
+    ctx.fill();
+
+    // Mechanical bone linkages (double-line drafting style)
+    ctx.lineCap = 'round';
+    for (let i = 0; i < BONES.length; i++) {
+      const a = pts[BONES[i][0]];
+      const b = pts[BONES[i][1]];
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = '#19323C';
+      ctx.lineWidth = i >= 20 ? 1.4 : 2.8;
+      ctx.stroke();
+    }
+
+    // Pinch measurement caliper between landmarks 4 & 8 in Phase 1
+    if (hs.wPinch > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = hs.wPinch;
+      ctx.strokeStyle = '#B85A3A';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pts[4].x, pts[4].y);
+      ctx.lineTo(pts[8].x, pts[8].y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const mx = (pts[4].x + pts[8].x) * 0.5;
+      const my = (pts[4].y + pts[8].y) * 0.5;
+      ctx.fillStyle = '#B85A3A';
+      ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('d=' + Math.round(hs.pinchDist) + 'px', mx - 38, my + 4);
+      ctx.restore();
+    }
+
+    // Wrist rotation arc indicator in Phase 2
+    if (hs.wRotate > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = hs.wRotate;
+      ctx.strokeStyle = '#B85A3A';
+      ctx.lineWidth = 1.4;
+      const a0 = -Math.PI * 0.5;
+      const a1 = a0 + hs.wristAngle;
+      ctx.beginPath();
+      ctx.arc(pts[0].x, pts[0].y, 64, Math.min(a0, a1), Math.max(a0, a1));
+      ctx.stroke();
+      ctx.fillStyle = '#B85A3A';
+      ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText((hs.wristAngle * 180 / Math.PI).toFixed(1) + '°', pts[0].x, pts[0].y + 28);
+      ctx.restore();
+    }
+
+    // 21 landmark joints
+    for (let i = 0; i < 21; i++) {
+      const p = pts[i];
+      const isKey = (i === 0 || i === 4 || i === 8);
+      const isActive = (hs.phase === 0 && (i === 4 || i === 8))
+                    || (hs.phase === 1 && i === 0)
+                    || (hs.phase === 2 && i === 8);
+      const rad = isKey ? 6.2 : 3.8;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+      ctx.fillStyle = isActive ? '#B85A3A' : '#F2EFEA';
+      ctx.fill();
+      ctx.lineWidth = isActive ? 2 : 1.6;
+      ctx.strokeStyle = isActive ? '#8C3B20' : '#19323C';
+      ctx.stroke();
+
+      if (isKey) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad + 4.5, 0, Math.PI * 2);
+        ctx.strokeStyle = isActive ? 'rgba(184,90,58,0.45)' : 'rgba(25,50,60,0.22)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawStageWidgets(hs, ribbon) {
+    const cx = hs.stageCX;
+    const cy = hs.stageCY;
+
+    // Crosshair reference axes on right stage
+    ctx.strokeStyle = 'rgba(25, 50, 60, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - 245, cy + 0.5); ctx.lineTo(cx + 245, cy + 0.5);
+    ctx.moveTo(cx + 0.5, cy - 235); ctx.lineTo(cx + 0.5, cy + 235);
+    ctx.stroke();
+
+    // 1. Central Geometric Ring (Active in Phase 1, subtle baseline otherwise)
+    const ringAlpha = 0.22 + 0.78 * hs.wPinch;
+    ctx.save();
+    ctx.globalAlpha = ringAlpha;
+    const baseR = 132 * hs.ringScale;
+
+    // Outer precision ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+    ctx.strokeStyle = '#19323C';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    // Inner harmonic ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, baseR * 0.72, 0, Math.PI * 2);
+    ctx.strokeStyle = '#B85A3A';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([6, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 12 radial division ticks on ring
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (baseR - 7), cy + Math.sin(a) * (baseR - 7));
+      ctx.lineTo(cx + Math.cos(a) * (baseR + 7), cy + Math.sin(a) * (baseR + 7));
+      ctx.strokeStyle = '#19323C';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+    }
+
+    // Diameter dimension callout when active
+    if (hs.wPinch > 0.2) {
+      ctx.fillStyle = '#B85A3A';
+      ctx.font = '600 12px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCALE ×' + hs.ringScale.toFixed(2), cx, cy + 4);
+    }
+    ctx.restore();
+
+    // 2. Multi-Layer Precision Vernier Dial (Active in Phase 2)
+    if (hs.wRotate > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = hs.wRotate;
+      ctx.translate(cx, cy);
+
+      // Static outer degree ring
+      const R0 = 198;
+      ctx.beginPath();
+      ctx.arc(0, 0, R0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(25, 50, 60, 0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Rotating vernier layers
+      ctx.save();
+      ctx.rotate(hs.wristAngle);
+
+      // 72 fine vernier ticks
+      for (let i = 0; i < 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const major = i % 6 === 0;
+        const rIn = major ? R0 - 18 : R0 - 9;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * rIn, Math.sin(a) * rIn);
+        ctx.lineTo(Math.cos(a) * R0, Math.sin(a) * R0);
+        ctx.strokeStyle = major ? '#19323C' : 'rgba(25,50,60,0.42)';
+        ctx.lineWidth = major ? 1.8 : 1;
+        ctx.stroke();
+      }
+
+      // Mid counter-rotating architectural ring
+      ctx.beginPath();
+      ctx.arc(0, 0, 142, 0, Math.PI * 2);
+      ctx.strokeStyle = '#19323C';
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+
+      // Pointer needle
+      ctx.beginPath();
+      ctx.moveTo(0, 26);
+      ctx.lineTo(0, -R0 + 4);
+      ctx.strokeStyle = '#B85A3A';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, -R0 + 18, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#B85A3A';
+      ctx.fill();
+
+      ctx.restore();
+
+      // Center readout
+      ctx.fillStyle = '#19323C';
+      ctx.font = '600 16px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText((hs.wristAngle * 180 / Math.PI).toFixed(1) + '°', 0, 6);
+      ctx.restore();
+    }
+
+    // 3. Elastic Spring-Damped Ribbon (Active in Phase 3)
+    if (hs.wWave > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = hs.wWave;
+
+      // Draw tapered ribbon body with cross-ribs
+      for (let i = 0; i < RIBBON_N - 1; i++) {
+        const u = i / (RIBBON_N - 1);
+        const w = (1 - u) * 26 + 2;
+        const x0 = ribbon.x[i], y0 = ribbon.y[i];
+        const x1 = ribbon.x[i + 1], y1 = ribbon.y[i + 1];
+        const dx = x1 - x0, dy = y1 - y0;
+        const len = Math.hypot(dx, dy) + 1e-4;
+        const nx = -dy / len, ny = dx / len;
+
+        // Blend terracotta head -> deep ink-teal tail
+        const r = Math.round(184 * (1 - u) + 25 * u);
+        const g = Math.round(90 * (1 - u) + 50 * u);
+        const b = Math.round(58 * (1 - u) + 60 * u);
+        const a = (1 - u * 0.82) * 0.88;
+
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(3) + ')';
+        ctx.lineWidth = w;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // Precision drafting cross-rib every 2 segments
+        if (i % 2 === 0) {
+          ctx.beginPath();
+          ctx.moveTo(x0 - nx * (w * 0.65), y0 - ny * (w * 0.65));
+          ctx.lineTo(x0 + nx * (w * 0.65), y0 + ny * (w * 0.65));
+          ctx.strokeStyle = 'rgba(242, 239, 234, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      // Live fingertip cursor node
+      ctx.beginPath();
+      ctx.arc(ribbon.x[0], ribbon.y[0], 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#B85A3A';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ribbon.x[0], ribbon.y[0], 13, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(184, 90, 58, 0.5)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, sec));
+    const hs = getHandState(t);
+    const ribbon = getRibbonAt(t);
+
+    // Warm stone paper background
+    ctx.fillStyle = '#F2EFEA';
+    ctx.fillRect(0, 0, W, H);
+
+    // Architectural drafting grid
+    ctx.strokeStyle = 'rgba(25, 50, 60, 0.055)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let gx = 40; gx < W; gx += 40) {
+      ctx.moveTo(gx + 0.5, 58);
+      ctx.lineTo(gx + 0.5, H - 56);
+    }
+    for (let gy = 60; gy < H - 56; gy += 40) {
+      ctx.moveTo(40, gy + 0.5);
+      ctx.lineTo(W - 40, gy + 0.5);
+    }
+    ctx.stroke();
+
+    // Vertical divider separating Hand Sensor Stage & Precision Output Stage
+    ctx.strokeStyle = 'rgba(25, 50, 60, 0.18)';
+    ctx.beginPath();
+    ctx.moveTo(540.5, 74);
+    ctx.lineTo(540.5, H - 72);
+    ctx.stroke();
+
+    // Header
+    ctx.textAlign = 'left';
+    ctx.font = '600 14px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#19323C';
+    ctx.fillText('21 关键点手势骨架精密驱动实验台', 44, 38);
+
+    ctx.font = '11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#687982';
+    ctx.fillText('HAND SKELETON GESTURE DRIVER  ·  21 LANDMARKS', 284, 38);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#4B606A';
+    ctx.fillText('T = ' + t.toFixed(2) + 's / 5.00s', W - 44, 38);
+
+    // Sub-labels for left & right zones
+    ctx.textAlign = 'left';
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#687982';
+    ctx.fillText('INPUT / 21-PT KINEMATIC HAND', 44, 86);
+    ctx.fillText('OUTPUT / COUPLED PRECISION MECHANISM', 572, 86);
+
+    // Draw Hand Skeleton (left) & Coupled Mechanism (right)
+    drawHandSkeleton(hs);
+    drawStageWidgets(hs, ribbon);
+
+    // Footer phase bar
+    const meta = PHASE_INFO[hs.phase];
+    ctx.textAlign = 'left';
+    ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#B85A3A';
+    ctx.fillText('STAGE ' + meta.code, 44, H - 24);
+
+    ctx.font = '500 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#19323C';
+    ctx.fillText(meta.cn, 114, H - 24);
+
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#687982';
+    ctx.fillText(meta.en, 310, H - 24);
+
+    // 3-stage hairline progress bar
+    const segW = 84, gap = 8;
+    const bx0 = W - 44 - (segW * 3 + gap * 2);
+    const bounds = [[0, 1.6], [1.6, 3.3], [3.3, 5.0]];
+    for (let m = 0; m < 3; m++) {
+      const bx = bx0 + m * (segW + gap);
+      ctx.fillStyle = '#DCD6CC';
+      ctx.fillRect(bx, H - 30, segW, 3);
+      const b0 = bounds[m][0], b1 = bounds[m][1];
+      let f = t >= b1 ? 1 : (t > b0 ? (t - b0) / (b1 - b0) : 0);
+      if (f > 0) {
+        ctx.fillStyle = m === hs.phase ? '#B85A3A' : '#586D76';
+        ctx.fillRect(bx, H - 30, segW * f, 3);
+      }
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(loop);
+    }
+    window.requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

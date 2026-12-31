@@ -1,0 +1,39 @@
+{
+  "id": "N1764",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 网格密度热力与布线检视渲染",
+      "alt": "基准态：纯净平滑无网格线粘土白模。 均质哑光中性灰。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Topology & Density Heatmap (网格密度热力与布线检视渲染): 同一石膏模型四分之三机位锁死对照：纯净哑光灰粘土白模 → 四边循环布线与面密度青黄朱热力分区",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1716/N1764/before",
+      "file": "before-50cb634d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "50cb634de134eb47631398199cb9822db042dcdcbdd85592ea75c0ed56b4be8e",
+      "at": "2026-12-31T10:13:48"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 网格密度热力与布线检视渲染",
+      "alt": "终渲态：精准描绘整齐顺滑的四边循环布线流向。 青蓝→暖黄→暗朱清晰指示疏密分布与瓶颈区。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Topology & Density Heatmap (网格密度热力与布线检视渲染): 同一石膏模型四分之三机位锁死对照：纯净哑光灰粘土白模 → 四边循环布线与面密度青黄朱热力分区",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1716/N1764/after",
+      "file": "after-ef56cef5.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "ef56cef533c19fdad39ac243c6dfc0abf38a3ae112cf63f480991b7c5745a219",
+      "at": "2026-12-31T10:13:48"
+    }
+  ]
+}

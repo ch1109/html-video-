@@ -1,0 +1,39 @@
+{
+  "id": "N1739",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 微光栅猫眼与双色珠光云母",
+      "alt": "处理前基准：哑光深绿石材，无游彩光学带。 普通单一哑光灰紫漆片。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Chatoyancy & Dual-Tone Mica (微光栅猫眼与双色珠光云母): 同一深炭灰绒布托盘晶石与弯折样片锁死对照：普通哑光绿玉石与灰紫漆片 → 锋利狭长猫眼光带 + 绿紫金双色偏光云母",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1672/N1739/before",
+      "file": "before-9c957e13.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "9c957e13f3a340b114f788a5b7541e4a7cabd8de90d5d32ecf0417973875224d",
+      "at": "2026-12-31T09:27:35"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 微光栅猫眼与双色珠光云母",
+      "alt": "处理后对照：浮现如丝绸般锋利明亮的狭长游彩猫眼光带。 随曲面转折从翡翠绿平滑过渡至古紫金偏光微闪。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Chatoyancy & Dual-Tone Mica (微光栅猫眼与双色珠光云母): 同一深炭灰绒布托盘晶石与弯折样片锁死对照：普通哑光绿玉石与灰紫漆片 → 锋利狭长猫眼光带 + 绿紫金双色偏光云母",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1672/N1739/after",
+      "file": "after-0648ddc4.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "0648ddc49cf69910c4826b63c70c9f308d7d51fbd95c4b53b1cc1c650897f658",
+      "at": "2026-12-31T09:27:35"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1777",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 全景室内漫游与建筑渲染定帧",
+      "alt": "基准态：清澈明亮白昼自然光涌入。 仅靠窗外天光柔和漫射。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Architectural Day vs Dusk Still (全景室内漫游与建筑渲染定帧): 同一极简客厅两点透视定帧锁死对照：清澈明亮日景自然光 → 深靛青蓝调暮色室内暖灯包裹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1731/N1777/before",
+      "file": "before-b707ec32.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "b707ec329066e187202474962ecfa29f1ca00d7349e403b2f201553496fbe974",
+      "at": "2026-12-31T10:31:38"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 全景室内漫游与建筑渲染定帧",
+      "alt": "终渲态：转为深靛青蓝调暮色，奠定安静冷暖对比基底。 落地灯与隐藏灯带点亮温暖低色温柔光包裹木质。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Architectural Day vs Dusk Still (全景室内漫游与建筑渲染定帧): 同一极简客厅两点透视定帧锁死对照：清澈明亮日景自然光 → 深靛青蓝调暮色室内暖灯包裹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1731/N1777/after",
+      "file": "after-864f956a.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "864f956aedda5ab0e36da9512d4c9dc173719913b0e402844a445d3fb538f3a2",
+      "at": "2026-12-31T10:31:38"
+    }
+  ]
+}

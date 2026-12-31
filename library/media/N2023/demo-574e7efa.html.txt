@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>立体声李萨如相位图 · Stereo Lissajous Phase Scope</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #131516;
+    color: #DCE2DC;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const PI = Math.PI;
+  const TWO_PI = PI * 2;
+
+  function smoothstep(e0, e1, x) {
+    const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+    return u * u * (3 - 2 * u);
+  }
+
+  function lerp(a, b, u) {
+    return a + (b - a) * u;
+  }
+
+  // Deterministic stereo oscillator model across 0..5.0s:
+  // 0.0 - 1.6s: 1:1 stable phase circle / ellipse
+  // 1.6 - 3.2s: smooth transition through 3:2 and 4:3 classic Lissajous knots
+  // 3.2 - 5.0s: dual-channel harmonic modulation phase bloom
+  function getScopeState(t) {
+    let fx, fy, deltaPhi, modDepth, modFreq, ratioLabel, stageZh;
+
+    if (t < 1.6) {
+      // Stage 1: 1:1 stable phase circle (sweeping smoothly from 65° -> 90° -> 125°)
+      const u = t / 1.6;
+      fx = 1.0;
+      fy = 1.0;
+      deltaPhi = lerp(PI * 0.36, PI * 0.68, smoothstep(0.0, 1.0, u));
+      modDepth = 0.0;
+      modFreq = 0.0;
+      ratioLabel = '1 : 1';
+      stageZh = '一阶同频 · 稳定立体声相位环';
+    } else if (t < 3.2) {
+      // Stage 2: 1:1 -> 3:2 (around 2.0-2.55s) -> 4:3 (around 2.8-3.2s)
+      const u1 = smoothstep(1.6, 2.05, t);
+      const u2 = smoothstep(2.55, 3.05, t);
+      fx = lerp(lerp(1.0, 3.0, u1), 4.0, u2);
+      fy = lerp(lerp(1.0, 2.0, u1), 3.0, u2);
+      deltaPhi = PI * 0.5 + Math.sin((t - 1.6) * 2.2) * 0.42;
+      modDepth = 0.0;
+      modFreq = 0.0;
+      if (t < 2.65) {
+        ratioLabel = '3 : 2';
+        stageZh = '经典谐波 · 3:2 利萨如相位结';
+      } else {
+        ratioLabel = '4 : 3';
+        stageZh = '经典谐波 · 4:3 利萨如相位结';
+      }
+    } else {
+      // Stage 3: 3.2 - 5.0s Dual-channel harmonic modulation bloom
+      const u = smoothstep(3.2, 4.1, t);
+      const uEnd = (t - 3.2) / 1.8;
+      fx = lerp(4.0, 5.0, u);
+      fy = lerp(3.0, 4.0, u);
+      deltaPhi = PI * 0.5 + uEnd * PI * 0.85;
+      modDepth = 0.28 * smoothstep(3.2, 3.9, t) + 0.06 * Math.sin(uEnd * TWO_PI);
+      modFreq = 2.0;
+      ratioLabel = '5 : 4 + FM';
+      stageZh = '双声道谐波调制 · 立体声相位绽放';
+    }
+
+    return { fx, fy, deltaPhi, modDepth, modFreq, ratioLabel, stageZh };
+  }
+
+  function sampleStereo(theta, st, t) {
+    // Primary carrier + smooth harmonic overtone modulation in Stage 3
+    const fmEnv = st.modDepth > 0 ? Math.sin(theta * st.modFreq + t * 1.4) * st.modDepth : 0;
+    const amL = 1.0 - st.modDepth * 0.45 + fmEnv * 0.55;
+    const amR = 1.0 - st.modDepth * 0.45 - fmEnv * 0.55;
+
+    const x = amL * Math.sin(st.fx * theta + st.deltaPhi + fmEnv * 1.15);
+    const y = amR * Math.sin(st.fy * theta - fmEnv * 0.85);
+    return { x, y };
+  }
+
+  function drawGraticule(cx, cy, radius) {
+    ctx.save();
+    // Subtle recessed CRT phosphor glass vignette (strictly matte & restrained, zero neon)
+    const crtGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, radius * 1.12);
+    crtGrad.addColorStop(0, '#181C1B');
+    crtGrad.addColorStop(0.75, '#141717');
+    crtGrad.addColorStop(1, '#111314');
+    ctx.fillStyle = crtGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, TWO_PI);
+    ctx.fill();
+
+    // Clip grid inside circular oscilloscope aperture
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, TWO_PI);
+    ctx.clip();
+
+    // Fine 10x10 calibration grid (muted dark sage-gray)
+    const div = radius / 5;
+    ctx.strokeStyle = 'rgba(138, 162, 148, 0.11)';
+    ctx.lineWidth = 1;
+    for (let i = -5; i <= 5; i++) {
+      const pos = i * div;
+      ctx.beginPath();
+      ctx.moveTo(cx + pos, cy - radius);
+      ctx.lineTo(cx + pos, cy + radius);
+      ctx.moveTo(cx - radius, cy + pos);
+      ctx.lineTo(cx + radius, cy + pos);
+      ctx.stroke();
+    }
+
+    // Concentric reference amplitude rings (0.5x and 0.85x)
+    ctx.strokeStyle = 'rgba(138, 162, 148, 0.10)';
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 0.5, 0, TWO_PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 0.85, 0, TWO_PI);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 45-degree Stereo Mid/Side (M/S) reference axes
+    ctx.strokeStyle = 'rgba(138, 162, 148, 0.09)';
+    ctx.beginPath();
+    ctx.moveTo(cx - radius * 0.72, cy - radius * 0.72);
+    ctx.lineTo(cx + radius * 0.72, cy + radius * 0.72);
+    ctx.moveTo(cx - radius * 0.72, cy + radius * 0.72);
+    ctx.lineTo(cx + radius * 0.72, cy - radius * 0.72);
+    ctx.stroke();
+
+    // Primary X/Y crosshair axes with millimeter subdivisions
+    ctx.strokeStyle = 'rgba(156, 178, 164, 0.24)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - radius, cy);
+    ctx.lineTo(cx + radius, cy);
+    ctx.moveTo(cx, cy - radius);
+    ctx.lineTo(cx, cy + radius);
+    ctx.stroke();
+
+    const subStep = div / 5;
+    ctx.strokeStyle = 'rgba(156, 178, 164, 0.26)';
+    for (let i = -24; i <= 24; i++) {
+      if (i === 0) continue;
+      const p = i * subStep;
+      const len = (i % 5 === 0) ? 5 : 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + p, cy - len);
+      ctx.lineTo(cx + p, cy + len);
+      ctx.moveTo(cx - len, cy + p);
+      ctx.lineTo(cx + len, cy + p);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Crisp instrument bezel ring & degree ticks
+    ctx.save();
+    ctx.strokeStyle = 'rgba(196, 206, 198, 0.28)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, TWO_PI);
+    ctx.stroke();
+
+    for (let deg = 0; deg < 360; deg += 15) {
+      const a = (deg * PI) / 180;
+      const major = deg % 45 === 0;
+      const r0 = radius + 2;
+      const r1 = radius + (major ? 10 : 5);
+      ctx.strokeStyle = major ? 'rgba(196, 206, 198, 0.38)' : 'rgba(196, 206, 198, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      ctx.stroke();
+    }
+
+    // Axis endpoint labels (L / R / +M / -S)
+    ctx.fillStyle = '#7E8C84';
+    ctx.font = '400 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('+Y (R)', cx, cy - radius - 16);
+    ctx.fillText('-Y', cx, cy + radius + 24);
+    ctx.textAlign = 'right';
+    ctx.fillText('-X', cx - radius - 16, cy + 4);
+    ctx.textAlign = 'left';
+    ctx.fillText('+X (L)', cx + radius + 16, cy + 4);
+    ctx.restore();
+  }
+
+  function renderFrame(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const st = getScopeState(t);
+
+    // Matte charcoal oscilloscope chassis (#131516)
+    ctx.fillStyle = '#131516';
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = 640;
+    const cy = 368;
+    const R = 264;
+    const AMP = R * 0.78;
+
+    drawGraticule(cx, cy, R);
+
+    // Trace Lissajous curve with authentic physical phosphor persistence (multiple faint decaying passes + crisp beam core)
+    // Strictly restrained sage-ivory CRT trace — no cheap neon halo!
+    const STEPS = 1400;
+    const SPAN = TWO_PI * 2.0; // Cover full harmonic period smoothly
+    const headPhase = t * 1.85;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R - 1, 0, TWO_PI);
+    ctx.clip();
+
+    // Subtle phosphor afterglow persistence pass (2 slight time-lagged echoes)
+    const echoes = [
+      { dt: -0.06, stroke: 'rgba(134, 178, 152, 0.14)', width: 3.2 },
+      { dt: -0.025, stroke: 'rgba(164, 206, 178, 0.28)', width: 2.0 },
+      { dt: 0.0, stroke: 'rgba(226, 240, 229, 0.94)', width: 1.45 }
+    ];
+
+    let corrNum = 0, corrX2 = 0, corrY2 = 0;
+
+    for (let e = 0; e < echoes.length; e++) {
+      const et = Math.max(0, t + echoes[e].dt);
+      const est = getScopeState(et);
+      const eHead = et * 1.85;
+
+      ctx.beginPath();
+      for (let i = 0; i <= STEPS; i++) {
+        const theta = eHead + (i / STEPS) * SPAN;
+        const pt = sampleStereo(theta, est, et);
+        const px = cx + pt.x * AMP;
+        const py = cy - pt.y * AMP;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+
+        if (e === 2 && (i & 3) === 0) {
+          corrNum += pt.x * pt.y;
+          corrX2 += pt.x * pt.x;
+          corrY2 += pt.y * pt.y;
+        }
+      }
+      ctx.strokeStyle = echoes[e].stroke;
+      ctx.lineWidth = echoes[e].width;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    // Crisp leading electron-beam spot along the trajectory
+    const headPt = sampleStereo(headPhase + SPAN, st, t);
+    const hx = cx + headPt.x * AMP;
+    const hy = cy - headPt.y * AMP;
+    ctx.fillStyle = '#F4FAF5';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 2.6, 0, TWO_PI);
+    ctx.fill();
+    ctx.restore();
+
+    // Compute live stereo correlation (-1..+1)
+    const corr = (corrX2 > 1e-6 && corrY2 > 1e-6)
+      ? Math.max(-1, Math.min(1, corrNum / Math.sqrt(corrX2 * corrY2)))
+      : 0;
+
+    // --- LEFT COLUMN: Title & Dual-Channel L/R Waveform Monitor ---
+    const leftX = 52;
+    ctx.save();
+    ctx.fillStyle = '#E4E9E4';
+    ctx.font = '500 18px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('立体声李萨如相位图', leftX, 54);
+
+    ctx.fillStyle = '#7A8780';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('STEREO LISSAJOUS PHASE SCOPE  ·  XY MODE', leftX, 75);
+
+    ctx.strokeStyle = 'rgba(220, 226, 220, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(leftX, 90);
+    ctx.lineTo(leftX + 240, 90);
+    ctx.stroke();
+
+    // Stage indicator on left
+    ctx.fillStyle = '#7A8780';
+    ctx.font = '400 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('ACTIVE STAGE', leftX, 120);
+    ctx.fillStyle = '#CBD6CE';
+    ctx.font = '400 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText(st.stageZh, leftX, 142);
+
+    // Compact dual-channel L & R time-domain oscilloscope strips (bottom left)
+    const stripW = 224;
+    const stripH = 44;
+    const stripY1 = 548;
+    const stripY2 = 612;
+
+    function drawMiniWave(yTop, label, isLeft) {
+      ctx.strokeStyle = 'rgba(156, 178, 164, 0.16)';
+      ctx.strokeRect(leftX + 0.5, yTop + 0.5, stripW - 1, stripH - 1);
+      ctx.beginPath();
+      ctx.moveTo(leftX, yTop + stripH * 0.5);
+      ctx.lineTo(leftX + stripW, yTop + stripH * 0.5);
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let i = 0; i <= 112; i++) {
+        const u = i / 112;
+        const th = headPhase + u * TWO_PI * 1.5;
+        const pt = sampleStereo(th, st, t);
+        const val = isLeft ? pt.x : pt.y;
+        const wx = leftX + u * stripW;
+        const wy = yTop + stripH * 0.5 - val * (stripH * 0.38);
+        if (i === 0) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.strokeStyle = isLeft ? 'rgba(216, 232, 220, 0.82)' : 'rgba(162, 194, 174, 0.78)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#7A8780';
+      ctx.font = '400 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText(label, leftX + 6, yTop + 13);
+    }
+
+    drawMiniWave(stripY1, 'CH-L (X)', true);
+    drawMiniWave(stripY2, 'CH-R (Y)', false);
+
+    // --- TOP-RIGHT TELEMETRY: Frequency Ratio & Phase Angle Δφ ---
+    const rightX = W - 52;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#7A8780';
+    ctx.font = '400 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('FREQUENCY RATIO   fL : fR', rightX, 50);
+
+    ctx.fillStyle = '#ECF2EC';
+    ctx.font = '400 30px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(st.ratioLabel, rightX, 84);
+
+    const degPhi = Math.round(((st.deltaPhi * 180 / PI) % 360 + 360) % 360);
+    ctx.fillStyle = '#7A8780';
+    ctx.font = '400 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('PHASE DIFFERENCE   Δφ', rightX, 118);
+
+    ctx.fillStyle = '#D4E0D6';
+    ctx.font = '400 22px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(degPhi.toString().padStart(3, '0') + '°', rightX, 146);
+
+    // Stereo Correlation Meter (bottom right)
+    const meterW = 210;
+    const meterX = rightX - meterW;
+    const meterY = 626;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#7A8780';
+    ctx.font = '400 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('CORRELATION   ' + (corr >= 0 ? '+' : '') + corr.toFixed(2), rightX, meterY - 10);
+
+    ctx.strokeStyle = 'rgba(156, 178, 164, 0.24)';
+    ctx.strokeRect(meterX + 0.5, meterY + 0.5, meterW - 1, 8);
+    // Center zero tick
+    const midM = meterX + meterW * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(midM, meterY - 3);
+    ctx.lineTo(midM, meterY + 12);
+    ctx.stroke();
+
+    const indX = midM + corr * (meterW * 0.48);
+    ctx.fillStyle = '#D8E8DC';
+    ctx.fillRect(Math.min(midM, indX), meterY + 2, Math.abs(indX - midM), 5);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#6B7770';
+    ctx.fillText('-1', meterX, meterY + 22);
+    ctx.textAlign = 'center';
+    ctx.fillText('0', midM, meterY + 22);
+    ctx.textAlign = 'right';
+    ctx.fillText('+1', rightX, meterY + 22);
+
+    // Timecode readout
+    ctx.fillStyle = '#7A8780';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('t = ' + t.toFixed(2) + ' s / 5.00 s', rightX, 682);
+
+    // Subtle 3-stage timeline ruler at bottom center
+    const barW = 420;
+    const barX = cx - barW * 0.5;
+    const barY = 678;
+    ctx.fillStyle = 'rgba(156, 178, 164, 0.14)';
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = 'rgba(216, 232, 220, 0.72)';
+    ctx.fillRect(barX, barY, barW * (t / DURATION), 2);
+    // Stage boundary ticks (1.6s and 3.2s)
+    ctx.fillStyle = 'rgba(156, 178, 164, 0.5)';
+    ctx.fillRect(barX + barW * (1.6 / DURATION), barY - 3, 1, 8);
+    ctx.fillRect(barX + barW * (3.2 / DURATION), barY - 3, 1, 8);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    const s = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    renderFrame(s);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

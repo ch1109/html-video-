@@ -1,0 +1,39 @@
+{
+  "id": "N1855",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 穿帮原片",
+      "alt": "生成式视频局部重绘与扩画（Before：明黄交通锥与粗黑电源线闯入前景。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Generative Video Inpainting & Outpainting (生成式视频局部重绘与扩画): 穿帮原片 vs 生成式擦除.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1863/N1855/before",
+      "file": "before-9dacb06e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f0e14b09167795bed339cd59372ba58afa67040d186e5780bdee9620bc66e6e7",
+      "at": "2026-12-31T12:23:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 生成式擦除",
+      "alt": "生成式视频局部重绘与扩画（After：彻底清除杂物零残留污迹。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Generative Video Inpainting & Outpainting (生成式视频局部重绘与扩画): 穿帮原片 vs 生成式擦除.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1863/N1855/after",
+      "file": "after-b7b34012.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "4e976edb635714d25176ce5a7c856f9dd02cc16b8f101d220d5ac7396955c9a4",
+      "at": "2026-12-31T12:23:29"
+    }
+  ]
+}

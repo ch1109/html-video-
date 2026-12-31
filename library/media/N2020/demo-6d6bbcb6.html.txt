@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>焦散折射光斑投影场 · Refractive Caustics Pattern</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0D2430;
+    color: #E4ECEF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Split-screen optical tank dimensions
+  const PAD_X = 48;
+  const TOP_Y = 86;
+  const PANEL_W = 576;
+  const PANEL_H = 548;
+  const GAP = 32;
+  const LEFT_X = PAD_X;
+  const RIGHT_X = PAD_X + PANEL_W + GAP;
+
+  // Internal simulation resolution per panel (half-res scaled smoothly for silky 60fps optical caustics)
+  const BW = 288;
+  const BH = 274;
+
+  const leftOff = document.createElement('canvas');
+  leftOff.width = BW;
+  leftOff.height = BH;
+  const lCtx = leftOff.getContext('2d');
+  const lImg = lCtx.createImageData(BW, BH);
+  const lData = lImg.data;
+
+  const rightOff = document.createElement('canvas');
+  rightOff.width = BW;
+  rightOff.height = BH;
+  const rCtx = rightOff.getContext('2d');
+  const rImg = rCtx.createImageData(BW, BH);
+  const rData = rImg.data;
+
+  // Deterministic 2D water-surface wave train parameters (seamless period over 5.0s)
+  const TWO_PI = Math.PI * 2;
+  const WAVES = [
+    { kx: 2.4, ky: 1.5, w: 1, amp: 1.00, ph: 0.3 },
+    { kx: -1.8, ky: 2.6, w: 2, amp: 0.85, ph: 1.7 },
+    { kx: 3.1, ky: -2.2, w: -1, amp: 0.72, ph: 2.9 },
+    { kx: -2.9, ky: -1.7, w: 2, amp: 0.65, ph: 4.1 },
+    { kx: 0.8, ky: 3.9, w: -2, amp: 0.55, ph: 0.9 },
+    { kx: 4.2, ky: 0.9, w: 3, amp: 0.42, ph: 3.5 }
+  ];
+
+  // Evaluate caustic light intensity at normalized coordinates (u, v) and time t
+  // Uses iterative phase-warped wave ridge convergence (approximates Voronoi-like optical caustics)
+  function causticIntensity(u, v, phaseT) {
+    // Domain warp via layered wave gradients to form authentic pinched focal filaments
+    let px = u * 3.15;
+    let py = v * 3.00;
+
+    let gx = 0.0;
+    let gy = 0.0;
+    let lap = 0.0;
+
+    for (let i = 0; i < WAVES.length; i++) {
+      const wv = WAVES[i];
+      const arg = wv.kx * px + wv.ky * py + wv.w * phaseT + wv.ph;
+      const c = Math.cos(arg);
+      const s = Math.sin(arg);
+      gx += c * wv.kx * wv.amp * 0.055;
+      gy += c * wv.ky * wv.amp * 0.055;
+      lap -= s * (wv.kx * wv.kx + wv.ky * wv.ky) * wv.amp * 0.018;
+    }
+
+    // Secondary refracted coordinate after surface normal deflection
+    const rx = px + gx * 1.45;
+    const ry = py + gy * 1.45;
+
+    // Multi-angle caustic ridge network on refracted plane
+    let c1 = Math.abs(Math.sin(rx * 1.7 + Math.cos(ry * 1.9 + phaseT) * 0.85 + phaseT * 0.5));
+    let c2 = Math.abs(Math.sin(ry * 1.85 - Math.cos(rx * 1.6 - phaseT) * 0.85 - phaseT * 0.5));
+    let c3 = Math.abs(Math.sin((rx * 1.25 + ry * 1.35) + Math.sin(rx * 1.4 - ry * 1.2 + phaseT) * 0.75));
+
+    // Sharp optical filament concentration (1 / (ridge + eps))
+    const f1 = Math.pow(Math.max(0, 1.0 - c1), 4.2);
+    const f2 = Math.pow(Math.max(0, 1.0 - c2), 4.2);
+    const f3 = Math.pow(Math.max(0, 1.0 - c3), 4.8);
+
+    // Combine converging wave filaments + positive Laplacian focusing nodes
+    const nodeBoost = Math.max(0, lap) * 0.55;
+    const web = (f1 + f2) * 0.62 + f3 * 0.48 + (f1 * f2) * 1.65 + nodeBoost * (f1 + f2 + 0.35);
+
+    return Math.min(1.45, web);
+  }
+
+  function renderFrame(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    // Smooth angular phase over 5.0s (one full seamless cycle)
+    const phaseT = (t / DURATION) * TWO_PI;
+
+    // Subtle refraction depth drift across 0..5.0s so 0.90s, 2.50s, 4.20s have distinct focal sharpness
+    const dispScale = 0.017 + 0.004 * Math.sin(phaseT * 0.5);
+
+    // Base deep ocean floor color (#0D2430 -> R:13, G:36, B:48)
+    for (let y = 0; y < BH; y++) {
+      const v = (y / BH) * 2.0 - 1.0;
+      const vigY = 1.0 - 0.22 * v * v;
+      for (let x = 0; x < BW; x++) {
+        const u = (x / BW) * 2.0 - 1.0;
+        const vig = vigY * (1.0 - 0.16 * u * u);
+        const idx = (y * BW + x) * 4;
+
+        // Subtle seabed depth gradient
+        const baseR = 11 + 7 * vig;
+        const baseG = 34 + 18 * vig;
+        const baseB = 47 + 24 * vig;
+
+        // --- LEFT PANEL: Monochrome (Zero Dispersion) ---
+        const intenM = causticIntensity(u, v, phaseT) * vig;
+        const coreM = Math.pow(Math.min(1.0, intenM), 1.35);
+        const hiM = Math.max(0, intenM - 0.72) * 1.15;
+
+        lData[idx]     = Math.min(255, Math.round(baseR + coreM * 176 + hiM * 95));
+        lData[idx + 1] = Math.min(255, Math.round(baseG + coreM * 198 + hiM * 85));
+        lData[idx + 2] = Math.min(255, Math.round(baseB + coreM * 204 + hiM * 78));
+        lData[idx + 3] = 255;
+
+        // --- RIGHT PANEL: Chromatic Dispersion (RGB Slight Refractive Offset) ---
+        // Direction of dispersion subtly follows local radial & wave refraction vector
+        const offX = dispScale * (0.78 + 0.22 * Math.cos(phaseT));
+        const offY = dispScale * (0.62 + 0.22 * Math.sin(phaseT));
+
+        const intenR = causticIntensity(u - offX, v - offY, phaseT) * vig;
+        const intenG = intenM; // Shared center wavelength (550nm)
+        const intenB = causticIntensity(u + offX, v + offY, phaseT) * vig;
+
+        const cR = Math.pow(Math.min(1.15, intenR), 1.30);
+        const cG = Math.pow(Math.min(1.15, intenG), 1.32);
+        const cB = Math.pow(Math.min(1.15, intenB), 1.30);
+
+        const hotCore = Math.max(0, Math.min(intenR, Math.min(intenG, intenB)) - 0.62) * 1.15;
+
+        // Restrained physical prism fringe: warm amber-red on R edge, crisp cyan-blue on B edge, white core
+        rData[idx]     = Math.min(255, Math.round(baseR + cR * 212 + cG * 14 + hotCore * 75));
+        rData[idx + 1] = Math.min(255, Math.round(baseG + cG * 196 + cR * 12 + cB * 14 + hotCore * 72));
+        rData[idx + 2] = Math.min(255, Math.round(baseB + cB * 218 + cG * 16 + hotCore * 68));
+        rData[idx + 3] = 255;
+      }
+    }
+
+    lCtx.putImageData(lImg, 0, 0);
+    rCtx.putImageData(rImg, 0, 0);
+
+    // Paint main canvas backdrop
+    ctx.fillStyle = '#0D2430';
+    ctx.fillRect(0, 0, W, H);
+
+    // Composite both caustic chambers with smooth interpolation
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(leftOff, LEFT_X, TOP_Y, PANEL_W, PANEL_H);
+    ctx.drawImage(rightOff, RIGHT_X, TOP_Y, PANEL_W, PANEL_H);
+    ctx.restore();
+
+    // Precision architectural framing hairlines
+    ctx.save();
+    ctx.strokeStyle = 'rgba(216, 232, 238, 0.24)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(LEFT_X + 0.5, TOP_Y + 0.5, PANEL_W - 1, PANEL_H - 1);
+    ctx.strokeRect(RIGHT_X + 0.5, TOP_Y + 0.5, PANEL_W - 1, PANEL_H - 1);
+
+    // Subtle measurement ticks along top edges of both panels
+    ctx.strokeStyle = 'rgba(216, 232, 238, 0.20)';
+    for (let i = 1; i < 8; i++) {
+      const txL = LEFT_X + (PANEL_W / 8) * i;
+      const txR = RIGHT_X + (PANEL_W / 8) * i;
+      ctx.beginPath();
+      ctx.moveTo(txL, TOP_Y);
+      ctx.lineTo(txL, TOP_Y + 6);
+      ctx.moveTo(txR, TOP_Y);
+      ctx.lineTo(txR, TOP_Y + 6);
+      ctx.stroke();
+    }
+
+    // Center comparison hairline divider
+    const midX = W * 0.5;
+    ctx.strokeStyle = 'rgba(216, 232, 238, 0.14)';
+    ctx.beginPath();
+    ctx.moveTo(midX, TOP_Y - 12);
+    ctx.lineTo(midX, TOP_Y + PANEL_H + 12);
+    ctx.stroke();
+
+    // Header Title & Telemetry
+    ctx.fillStyle = '#E6EFF2';
+    ctx.font = '500 18px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('焦散折射光斑投影场', PAD_X, 44);
+
+    ctx.fillStyle = '#7DA0AE';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('REFRACTIVE CAUSTICS PATTERN  ·  DUAL-CHANNEL OPTICAL BENCH', PAD_X, 65);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#9BBAC6';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('n(R)=1.331   n(G)=1.334   n(B)=1.338   ·   t = ' + t.toFixed(2) + ' s', W - PAD_X, 54);
+
+    // Bottom comparison labels (clean, zero overlap, museum caption style)
+    const capY = TOP_Y + PANEL_H + 30;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#E6EFF2';
+    ctx.font = '500 14px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('无色散 · 单波长纯白焦散网', LEFT_X, capY);
+    ctx.fillStyle = '#7DA0AE';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('λ = 550 nm   Δn = 0.000   MONOCHROMATIC FOCUS', LEFT_X, capY + 20);
+
+    ctx.fillStyle = '#E6EFF2';
+    ctx.font = '500 14px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('棱镜色散 · RGB 轻微折射偏移彩边焦散', RIGHT_X, capY);
+    ctx.fillStyle = '#7DA0AE';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('λ = 656 / 550 / 486 nm   Δn = 0.007   CHROMATIC DISPERSION', RIGHT_X, capY + 20);
+
+    // Minimalist progress hairline at very bottom
+    ctx.fillStyle = 'rgba(216, 232, 238, 0.12)';
+    ctx.fillRect(PAD_X, H - 14, W - PAD_X * 2, 2);
+    ctx.fillStyle = 'rgba(216, 232, 238, 0.58)';
+    ctx.fillRect(PAD_X, H - 14, (W - PAD_X * 2) * (t / DURATION), 2);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    const s = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    renderFrame(s);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

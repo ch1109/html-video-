@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-15 断裂破碎动态解算 / Voronoi Fracture Shatter</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #E8E5DF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = window.location.search.indexOf("export=1") !== -1;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  // =========================================================================
+  // MONOLITH GEOMETRY & EXACT POLYGON CLIPPING (Sutherland-Hodgman)
+  // =========================================================================
+  const CX = 640;
+  const CY = 296;
+  const MONO_R = 148;
+  const FLOOR_Y = 602;
+  const IMPACT_LOCAL = { x: -26, y: -16 };
+
+  // Build 48-gon circle approximation for the terracotta disc monolith
+  const baseDiscPoly = [];
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    baseDiscPoly.push({ x: Math.cos(a) * MONO_R, y: Math.sin(a) * MONO_R });
+  }
+
+  // Clip convex polygon against half-plane: (p - pt) · normal <= 0
+  function clipHalfPlane(poly, px, py, nx, ny) {
+    const out = [];
+    const n = poly.length;
+    if (n === 0) return out;
+    for (let i = 0; i < n; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % n];
+      const da = (a.x - px) * nx + (a.y - py) * ny;
+      const db = (b.x - px) * nx + (b.y - py) * ny;
+      const inA = da <= 0;
+      const inB = db <= 0;
+      if (inA && inB) {
+        out.push(b);
+      } else if (inA && !inB) {
+        const t = da / (da - db);
+        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      } else if (!inA && inB) {
+        const t = da / (da - db);
+        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+        out.push(b);
+      }
+    }
+    return out;
+  }
+
+  function polyAreaCentroid(poly) {
+    let area = 0, cx = 0, cy = 0;
+    const n = poly.length;
+    for (let i = 0; i < n; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % n];
+      const cross = a.x * b.y - b.x * a.y;
+      area += cross;
+      cx += (a.x + b.x) * cross;
+      cy += (a.y + b.y) * cross;
+    }
+    area *= 0.5;
+    if (Math.abs(area) < 1e-5) return { area: 0, cx: 0, cy: 0 };
+    return { area: Math.abs(area), cx: cx / (6 * area), cy: cy / (6 * area) };
+  }
+
+  // =========================================================================
+  // BUILD SHARD SETS: (1) UNIFORM GRID vs (2) RADIAL VORONOI FOCUS
+  // =========================================================================
+  function buildShardsFromPolys(polys, seed, isVoronoi) {
+    const rand = mulberry32(seed);
+    const shards = [];
+    for (let i = 0; i < polys.length; i++) {
+      const poly = polys[i];
+      if (poly.length < 3) continue;
+      const ac = polyAreaCentroid(poly);
+      if (ac.area < 18) continue;
+
+      // Recenter vertices around centroid
+      let maxR = 0;
+      const localVerts = poly.map((p) => {
+        const lx = p.x - ac.cx;
+        const ly = p.y - ac.cy;
+        const d = Math.hypot(lx, ly);
+        if (d > maxR) maxR = d;
+        return { x: lx, y: ly };
+      });
+
+      // Distance from impact epicenter
+      const dx = ac.cx - IMPACT_LOCAL.x;
+      const dy = ac.cy - IMPACT_LOCAL.y;
+      const dist = Math.hypot(dx, dy) + 1e-4;
+      const ux = dx / dist;
+      const uy = dy / dist;
+
+      // Physics impulse: fine epicenter shards blast faster, heavy outer chunks move slower
+      const massNorm = clamp(ac.area / 1800, 0.15, 2.2);
+      const radialSpeed = isVoronoi
+        ? (290 / (0.35 + dist / 90) + 55 + rand() * 55) / Math.pow(massNorm, 0.28)
+        : (145 + (1.0 - clamp(dist / 220, 0, 1)) * 120 + rand() * 55);
+
+      const vx = ux * radialSpeed + (rand() - 0.5) * 42;
+      const vy = uy * radialSpeed - (48 + rand() * 68);
+      const omega = ((rand() - 0.5) * (isVoronoi ? 11.5 : 6.2)) / Math.pow(massNorm, 0.35);
+
+      // Terracotta mineral shade variation (warm earthy clay tones)
+      const tone = (rand() - 0.5) * 18;
+      const r = Math.round(clamp(158 + tone, 130, 182));
+      const g = Math.round(clamp(74 + tone * 0.55, 58, 96));
+      const b = Math.round(clamp(52 + tone * 0.4, 38, 70));
+
+      shards.push({
+        verts: localVerts,
+        radius: maxR,
+        area: ac.area,
+        x0: CX + ac.cx,
+        y0: CY + ac.cy,
+        vx0: vx,
+        vy0: vy,
+        omega0: omega,
+        fill: "rgb(" + r + "," + g + "," + b + ")",
+        bevel: "rgb(" + Math.max(40, r - 48) + "," + Math.max(20, g - 28) + "," + Math.max(15, b - 20) + ")",
+        isCoreDebris: isVoronoi && dist < 56
+      });
+    }
+    return shards;
+  }
+
+  // 1) Uniform Grid Fracture (6x6 clipped to disc)
+  const gridPolys = [];
+  (function buildUniformGrid() {
+    const N = 6;
+    const cell = (MONO_R * 2) / N;
+    for (let gy = 0; gy < N; gy++) {
+      for (let gx = 0; gx < N; gx++) {
+        const x0 = -MONO_R + gx * cell;
+        const y0 = -MONO_R + gy * cell;
+        const x1 = x0 + cell;
+        const y1 = y0 + cell;
+        let poly = baseDiscPoly.slice();
+        poly = clipHalfPlane(poly, x0, 0, -1, 0);
+        poly = clipHalfPlane(poly, x1, 0,  1, 0);
+        poly = clipHalfPlane(poly, 0, y0, 0, -1);
+        poly = clipHalfPlane(poly, 0, y1, 0,  1);
+        if (poly.length >= 3) gridPolys.push(poly);
+      }
+    }
+  })();
+
+  // 2) Radial Voronoi Focus Fracture (58 sites densely concentrated at impact epicenter)
+  const voronoiPolys = [];
+  (function buildRadialVoronoi() {
+    const rand = mulberry32(212604);
+    const sites = [];
+    // Dense inner shatter rings near IMPACT_LOCAL
+    for (let i = 0; i < 32; i++) {
+      const ang = (i / 32) * Math.PI * 2 + (rand() - 0.5) * 0.18;
+      const rad = 6 + Math.pow(rand(), 1.85) * 58;
+      sites.push({
+        x: IMPACT_LOCAL.x + Math.cos(ang) * rad,
+        y: IMPACT_LOCAL.y + Math.sin(ang) * rad
+      });
+    }
+    // Mid ring
+    for (let i = 0; i < 15; i++) {
+      const ang = (i / 15) * Math.PI * 2 + (rand() - 0.5) * 0.22;
+      const rad = 66 + rand() * 44;
+      sites.push({
+        x: IMPACT_LOCAL.x + Math.cos(ang) * rad,
+        y: IMPACT_LOCAL.y + Math.sin(ang) * rad
+      });
+    }
+    // Outer heavy perimeter chunks (sparse!)
+    for (let i = 0; i < 11; i++) {
+      const ang = (i / 11) * Math.PI * 2 + (rand() - 0.5) * 0.18;
+      const rad = 116 + rand() * 28;
+      sites.push({
+        x: Math.cos(ang) * rad,
+        y: Math.sin(ang) * rad
+      });
+    }
+
+    // Exact Voronoi cell for each site via half-plane clipping
+    for (let i = 0; i < sites.length; i++) {
+      let poly = baseDiscPoly.slice();
+      const si = sites[i];
+      for (let j = 0; j < sites.length; j++) {
+        if (i === j) continue;
+        const sj = sites[j];
+        const mx = 0.5 * (si.x + sj.x);
+        const my = 0.5 * (si.y + sj.y);
+        const nx = sj.x - si.x;
+        const ny = sj.y - si.y;
+        poly = clipHalfPlane(poly, mx, my, nx, ny);
+        if (poly.length < 3) break;
+      }
+      if (poly.length >= 3) voronoiPolys.push(poly);
+    }
+  })();
+
+  const gridShards = buildShardsFromPolys(gridPolys, 3001, false);
+  const voronoiShards = buildShardsFromPolys(voronoiPolys, 4009, true);
+
+  // =========================================================================
+  // PRECOMPUTE DETERMINISTIC RIGID-BODY SHATTER + GRAVITY + FLOOR BOUNCE
+  // =========================================================================
+  const FPS = 60;
+  const SIM_DURATION = 2.4;
+  const SIM_FRAMES = Math.round(SIM_DURATION * FPS); // 144 frames per beat
+  const GRAV = 620.0;
+
+  function simulateBeat(shards, impactSec) {
+    const snaps = [];
+    const bodies = shards.map((s) => ({
+      x: s.x0, y: s.y0,
+      vx: s.vx0, vy: s.vy0,
+      ang: 0, omega: s.omega0
+    }));
+
+    const dt = 1.0 / FPS;
+
+    for (let f = 0; f <= SIM_FRAMES; f++) {
+      const localT = f * dt;
+      if (localT > impactSec) {
+        // Slow-motion easing right at shatter (0.48x -> 1.0x)
+        const postT = localT - impactSec;
+        const timeScale = postT < 0.25 ? 0.52 + 1.92 * postT : 1.0;
+        const effDt = dt * timeScale;
+
+        for (let i = 0; i < bodies.length; i++) {
+          const b = bodies[i];
+          const s = shards[i];
+          b.vy += GRAV * effDt;
+          b.x += b.vx * effDt;
+          b.y += b.vy * effDt;
+          b.ang += b.omega * effDt;
+
+          // Floor bounce with realistic restitution & tangential damping
+          const floorLimit = FLOOR_Y - s.radius * 0.58;
+          if (b.y > floorLimit) {
+            b.y = floorLimit;
+            if (b.vy > 28) {
+              b.vy = -b.vy * 0.44;
+              b.vx *= 0.80;
+              b.omega *= 0.72;
+            } else {
+              b.vy = 0;
+              b.vx *= 0.88;
+              b.omega *= 0.82;
+            }
+          }
+        }
+      }
+
+      const arr = new Array(bodies.length);
+      for (let i = 0; i < bodies.length; i++) {
+        arr[i] = { x: bodies[i].x, y: bodies[i].y, ang: bodies[i].ang };
+      }
+      snaps.push(arr);
+    }
+    return snaps;
+  }
+
+  const IMPACT_DELAY = 0.28;
+  const gridSnaps = simulateBeat(gridShards, IMPACT_DELAY);
+  const voronoiSnaps = simulateBeat(voronoiShards, IMPACT_DELAY);
+
+  // =========================================================================
+  // RENDERING
+  // =========================================================================
+  function drawStudioBackdrop() {
+    ctx.fillStyle = "#E8E5DF";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle overhead studio light gradient
+    const g = ctx.createRadialGradient(CX, CY - 40, 40, CX, CY + 40, 740);
+    g.addColorStop(0, "rgba(255, 253, 248, 0.48)");
+    g.addColorStop(1, "rgba(186, 180, 170, 0.26)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle stone studio floor plane
+    ctx.fillStyle = "#DDD9D1";
+    ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
+
+    ctx.strokeStyle = "rgba(58, 52, 46, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(52, FLOOR_Y + 0.5);
+    ctx.lineTo(W - 52, FLOOR_Y + 0.5);
+    ctx.stroke();
+
+    // Precision architectural calibration ticks on studio floor & wall
+    ctx.strokeStyle = "rgba(58, 52, 46, 0.14)";
+    ctx.beginPath();
+    for (let x = 80; x <= W - 80; x += 40) {
+      const len = x % 160 === 0 ? 8 : 4;
+      ctx.moveTo(x + 0.5, FLOOR_Y);
+      ctx.lineTo(x + 0.5, FLOOR_Y + len);
+    }
+    ctx.stroke();
+
+    // Subtle vertical plumb-line behind monolith
+    ctx.strokeStyle = "rgba(58, 52, 46, 0.08)";
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.moveTo(CX + 0.5, 76);
+    ctx.lineTo(CX + 0.5, FLOOR_Y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawShards(shards, snaps, localT, isVoronoi) {
+    const fFloat = clamp(localT * FPS, 0, SIM_FRAMES);
+    const f0 = Math.floor(fFloat);
+    const f1 = Math.min(SIM_FRAMES, f0 + 1);
+    const frac = fFloat - f0;
+
+    const preImpact = localT <= IMPACT_DELAY;
+    const postT = Math.max(0, localT - IMPACT_DELAY);
+
+    // 1. Floor contact shadows for every shard
+    ctx.save();
+    for (let i = 0; i < shards.length; i++) {
+      const s = shards[i];
+      const a = snaps[f0][i];
+      const b = snaps[f1][i];
+      const sx = a.x + (b.x - a.x) * frac;
+      const sy = a.y + (b.y - a.y) * frac;
+      const hAbove = Math.max(0, FLOOR_Y - sy);
+      const shAlpha = clamp(0.16 - hAbove * 0.00034, 0.025, 0.16);
+      const shRx = Math.max(4, s.radius * (0.72 + hAbove * 0.0012));
+      const shRy = Math.max(2, shRx * 0.18);
+
+      ctx.fillStyle = "rgba(48, 38, 32," + shAlpha.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.ellipse(sx, FLOOR_Y + 4, shRx, shRy, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 2. Draw shards (with subtle 3D ceramic thickness bevel)
+    ctx.save();
+    for (let i = 0; i < shards.length; i++) {
+      const s = shards[i];
+      const a = snaps[f0][i];
+      const b = snaps[f1][i];
+      const sx = a.x + (b.x - a.x) * frac;
+      const sy = a.y + (b.y - a.y) * frac;
+      const ang = a.ang + (b.ang - a.ang) * frac;
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(ang);
+
+      // Subtle thickness shadow bevel (+3px, +4px)
+      ctx.fillStyle = s.bevel;
+      ctx.beginPath();
+      for (let v = 0; v < s.verts.length; v++) {
+        const pt = s.verts[v];
+        if (v === 0) ctx.moveTo(pt.x + 2.5, pt.y + 3.5);
+        else ctx.lineTo(pt.x + 2.5, pt.y + 3.5);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Main terracotta shard face
+      ctx.fillStyle = s.fill;
+      ctx.beginPath();
+      for (let v = 0; v < s.verts.length; v++) {
+        const pt = s.verts[v];
+        if (v === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Crisp fracture seam hairline (subtle before impact, sharp on shatter)
+      ctx.strokeStyle = preImpact
+        ? "rgba(240, 232, 222, " + (0.06 + (localT / IMPACT_DELAY) * 0.34).toFixed(3) + ")"
+        : "rgba(62, 28, 18, 0.55)";
+      ctx.lineWidth = preImpact ? 0.85 : 1.05;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // 3. Impact reticle & restrained shockwave ring at epicenter
+    const ix = CX + IMPACT_LOCAL.x;
+    const iy = CY + IMPACT_LOCAL.y;
+
+    if (preImpact) {
+      // Approaching kinetic marker converging onto impact point
+      const u = clamp(localT / IMPACT_DELAY, 0, 1);
+      const rRing = 56 * (1 - u) + 8;
+      ctx.save();
+      ctx.strokeStyle = "rgba(42, 38, 34, " + (0.25 + 0.55 * u).toFixed(3) + ")";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(ix, iy, rRing, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(ix - 14, iy); ctx.lineTo(ix + 14, iy);
+      ctx.moveTo(ix, iy - 14); ctx.lineTo(ix, iy + 14);
+      ctx.stroke();
+      ctx.restore();
+    } else if (postT < 0.35) {
+      // Subtle architectural shockwave ring expanding from impact point
+      const u = postT / 0.35;
+      ctx.save();
+      ctx.strokeStyle = "rgba(58, 46, 38, " + (0.42 * (1 - u)).toFixed(3) + ")";
+      ctx.lineWidth = 1.5 * (1 - u * 0.5);
+      ctx.beginPath();
+      ctx.arc(ix, iy, 12 + u * 165, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawHUD(t, isBeat2) {
+    // Top-left Swiss title
+    ctx.fillStyle = "#22201E";
+    ctx.font = "600 18px " + SANS;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("断裂破碎动态解算", 52, 38);
+
+    ctx.fillStyle = "rgba(52, 48, 44, 0.58)";
+    ctx.font = "400 11px " + MONO;
+    ctx.fillText("F16-P1-15  /  VORONOI FRACTURE SHATTER", 212, 37);
+
+    // Stage indicator callout
+    const title = isBeat2
+      ? "02 · 撞击点径向 Voronoi 聚焦切分"
+      : "01 · 均匀网格切分对照";
+    const sub = isBeat2
+      ? "RADIAL VORONOI FOCUS  ·  58 SITES  ·  FINE CORE DEBRIS + HEAVY PERIMETER"
+      : "UNIFORM 6×6 GRID SLICING  ·  ISOTROPIC ARTIFICIAL SHARDS";
+    const accent = isBeat2 ? "#9C4A32" : "#5A554E";
+
+    ctx.fillStyle = accent;
+    ctx.font = "600 20px " + SANS;
+    ctx.fillText(title, 52, 86);
+
+    ctx.fillStyle = "rgba(52, 48, 44, 0.62)";
+    ctx.font = "400 11px " + MONO;
+    ctx.fillText(sub, 52, 106);
+
+    // Top-right 2-beat indicator
+    ctx.textAlign = "right";
+    ctx.fillStyle = !isBeat2 ? "#22201E" : "rgba(52, 48, 44, 0.35)";
+    ctx.font = (!isBeat2 ? "600" : "400") + " 11px " + MONO;
+    ctx.fillText("01 UNIFORM GRID", W - 180, 37);
+
+    ctx.fillStyle = isBeat2 ? "#9C4A32" : "rgba(52, 48, 44, 0.35)";
+    ctx.font = (isBeat2 ? "600" : "400") + " 11px " + MONO;
+    ctx.fillText("02 RADIAL VORONOI", W - 52, 37);
+
+    // Bottom progress hairline
+    const barX = 52, barY = H - 24, barW = W - 104;
+    ctx.fillStyle = "rgba(48, 44, 40, 0.14)";
+    ctx.fillRect(barX, barY, barW, 2);
+
+    const splitX = barX + (2.4 / DURATION) * barW;
+    ctx.fillStyle = "rgba(48, 44, 40, 0.45)";
+    ctx.fillRect(splitX, barY - 4, 1, 10);
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(barX, barY, barW * clamp(t / DURATION, 0, 1), 2);
+
+    ctx.fillStyle = "rgba(52, 48, 44, 0.62)";
+    ctx.font = "400 11px " + MONO;
+    ctx.textAlign = "left";
+    ctx.fillText(
+      "RIGID BODY GRAVITY + ANGULAR MOMENTUM + FLOOR RESTITUTION (e=0.44)",
+      52,
+      H - 34
+    );
+    ctx.textAlign = "right";
+    ctx.fillText("T = " + t.toFixed(2) + "s / 5.00s", W - 52, H - 34);
+  }
+
+  function renderFrame(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    const isBeat2 = t >= 2.4;
+    const localT = isBeat2 ? (t - 2.4) : t;
+
+    drawStudioBackdrop();
+    if (!isBeat2) {
+      drawShards(gridShards, gridSnaps, localT, false);
+    } else {
+      drawShards(voronoiShards, voronoiSnaps, localT, true);
+    }
+    drawHUD(t, isBeat2);
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-16 · 实时折线走势浮层</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #121A20;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+  const isExport = new URLSearchParams(location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function norm(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+
+  function bezier(x, x1, y1, x2, y2) {
+    x = clamp(x, 0, 1);
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const u = 1 - t;
+      const bx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t;
+      const dbx = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dbx) < 1e-6) break;
+      t = clamp(t - (bx - x) / dbx, 0, 1);
+    }
+    const u = 1 - t;
+    return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+  }
+  const easeOut = x => bezier(x, 0.22, 1, 0.36, 1);
+
+  function roundRectPath(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  // Deterministic series keyframes (u in [0, 1] maps to sec in [0, 4.2s]; peak 94.2 at 3.1s -> u = 3.1/4.2 = 0.7381)
+  const PEAK_U = 3.1 / 4.2;
+  const SERIES = [
+    [0.00, 12.0],
+    [0.08, 19.4],
+    [0.16, 16.8],
+    [0.24, 31.5],
+    [0.32, 38.2],
+    [0.40, 34.6],
+    [0.48, 52.8],
+    [0.56, 64.5],
+    [0.64, 71.2],
+    [PEAK_U, 94.2],
+    [0.82, 84.6],
+    [0.91, 88.9],
+    [1.00, 86.4]
+  ];
+
+  function sampleSeries(u) {
+    u = clamp(u, 0, 1);
+    for (let i = 0; i < SERIES.length - 1; i++) {
+      const [u0, v0] = SERIES[i];
+      const [u1, v1] = SERIES[i + 1];
+      if (u >= u0 && u <= u1) {
+        const f = (u - u0) / (u1 - u0);
+        // Smooth cosine interpolation for organic telemetry feel while preserving exact peak 94.2
+        const s = 0.5 - 0.5 * Math.cos(f * Math.PI);
+        return lerp(v0, v1, s);
+      }
+    }
+    return SERIES[SERIES.length - 1][1];
+  }
+
+  function drawDocumentaryCityBackdrop(sec) {
+    // Dark slate-teal documentary city atmosphere
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#101920');
+    bg.addColorStop(0.55, '#192731');
+    bg.addColorStop(1, '#0F171D');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle atmospheric dusk glow near distant city horizon
+    const haze = ctx.createRadialGradient(840, 290, 20, 840, 310, 520);
+    haze.addColorStop(0, 'rgba(130, 168, 184, 0.14)');
+    haze.addColorStop(0.6, 'rgba(92, 128, 146, 0.05)');
+    haze.addColorStop(1, 'rgba(16, 25, 32, 0)');
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle minimalist out-of-focus city skyline silhouettes in background
+    const drift = sec * 2.2;
+    const buildings = [
+      [80, 250, 72], [162, 198, 92], [268, 280, 64], [344, 168, 108],
+      [468, 240, 78], [562, 146, 86], [662, 224, 96], [774, 178, 114],
+      [902, 252, 82], [998, 162, 94], [1106, 232, 112]
+    ];
+    ctx.fillStyle = 'rgba(11, 18, 24, 0.56)';
+    buildings.forEach(([bx, topY, bw]) => {
+      ctx.fillRect(bx - drift, topY, bw, H - topY);
+    });
+
+    // Soft muted warm architectural window specks
+    ctx.fillStyle = 'rgba(232, 204, 152, 0.14)';
+    for (let i = 0; i < buildings.length; i++) {
+      const [bx, topY, bw] = buildings[i];
+      for (let r = 0; r < 5; r++) {
+        if ((i + r) % 2 === 0) {
+          ctx.fillRect(bx - drift + 14 + (r % 3) * 18, topY + 26 + r * 24, 8, 3);
+        }
+      }
+    }
+
+    // Lower atmospheric gradient so translucent overlay stays crisp and unobstructed
+    const lowFade = ctx.createLinearGradient(0, 320, 0, H);
+    lowFade.addColorStop(0, 'rgba(12, 19, 25, 0)');
+    lowFade.addColorStop(0.55, 'rgba(12, 19, 25, 0.55)');
+    lowFade.addColorStop(1, 'rgba(10, 15, 20, 0.88)');
+    ctx.fillStyle = lowFade;
+    ctx.fillRect(0, 320, W, H - 320);
+  }
+
+  function render(sec) {
+    sec = clamp(sec, 0, DURATION);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawDocumentaryCityBackdrop(sec);
+
+    // Chart geometry: lower-left to lower-center safe zone (no heavy frame, only baseline + fine white grid)
+    const chartX = 166;
+    const chartY = 396;
+    const chartW = 790;
+    const chartH = 224;
+    const baseY = chartY + chartH;
+
+    // Subtle header label above chart
+    ctx.save();
+    ctx.fillStyle = 'rgba(236, 242, 246, 0.55)';
+    ctx.font = `500 12px ${MONO}`;
+    ctx.textBaseline = 'middle';
+    ctx.fillText('LIVE TELEMETRY // 城市能效负荷指数 (0.0 — 100.0)', chartX, chartY - 26);
+
+    // Fine white horizontal grid lines + mono Y-axis ticks (0, 25, 50, 75, 100)
+    const ticks = [0, 25, 50, 75, 100];
+    ticks.forEach(val => {
+      const gy = baseY - (val / 100) * chartH;
+      ctx.strokeStyle = val === 0
+        ? 'rgba(240, 245, 248, 0.52)'
+        : 'rgba(240, 245, 248, 0.11)';
+      ctx.lineWidth = val === 0 ? 1.5 : 1;
+      ctx.beginPath();
+      ctx.moveTo(chartX, gy);
+      ctx.lineTo(chartX + chartW, gy);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(220, 232, 238, 0.48)';
+      ctx.font = `500 12px ${MONO}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(val.toFixed(0), chartX - 14, gy + 0.5);
+    });
+    ctx.textAlign = 'left';
+
+    // Subtle vertical time ticks along baseline
+    for (let i = 0; i <= 4; i++) {
+      const tx = chartX + (chartW * i) / 4;
+      ctx.fillStyle = 'rgba(240, 245, 248, 0.35)';
+      ctx.fillRect(tx, baseY, 1, 5);
+      ctx.fillStyle = 'rgba(220, 232, 238, 0.40)';
+      ctx.font = `500 11px ${MONO}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(`T+${i * 15}s`, tx, baseY + 18);
+    }
+    ctx.textAlign = 'left';
+
+    // Live line progress: 0.0 -> 4.2s grows from u=0 to u=1; 4.2 -> 5.0s holds steady at u=1
+    const drawU = clamp(sec / 4.2, 0, 1);
+    const steps = Math.max(2, Math.round(drawU * 140));
+
+    if (drawU > 0.002) {
+      // Build polyline points
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const u = (drawU * i) / steps;
+        const v = sampleSeries(u);
+        pts.push([chartX + u * chartW, baseY - (v / 100) * chartH, v]);
+      }
+
+      // Subtle translucent area fill beneath curve
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], baseY);
+      pts.forEach(([px, py]) => ctx.lineTo(px, py));
+      ctx.lineTo(pts[pts.length - 1][0], baseY);
+      ctx.closePath();
+      const areaGrad = ctx.createLinearGradient(0, chartY, 0, baseY);
+      areaGrad.addColorStop(0, 'rgba(226, 178, 96, 0.24)');
+      areaGrad.addColorStop(1, 'rgba(226, 178, 96, 0.01)');
+      ctx.fillStyle = areaGrad;
+      ctx.fill();
+
+      // Crisp main live line
+      ctx.beginPath();
+      pts.forEach(([px, py], idx) => {
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = '#E6B660';
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Peak micro-annotation at 3.1s ("峰值 94.2")
+      const peakPop = easeOut(norm(sec, 3.08, 3.55));
+      if (peakPop > 0.01) {
+        const pkX = chartX + PEAK_U * chartW;
+        const pkY = baseY - (94.2 / 100) * chartH;
+
+        ctx.save();
+        ctx.globalAlpha = peakPop;
+
+        // Vertical hairline stem
+        const stemH = 26 * peakPop;
+        ctx.strokeStyle = 'rgba(246, 243, 236, 0.65)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pkX, pkY - 5);
+        ctx.lineTo(pkX, pkY - 5 - stemH);
+        ctx.stroke();
+
+        // Peak marker ring
+        ctx.beginPath();
+        ctx.arc(pkX, pkY, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#F6F3EC';
+        ctx.fill();
+        ctx.strokeStyle = '#C84E32';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Minimalist peak callout pill "峰值 94.2"
+        const tagW = 104, tagH = 28;
+        const tagX = pkX - tagW / 2;
+        const tagY = pkY - 5 - stemH - tagH;
+        roundRectPath(ctx, tagX, tagY, tagW, tagH, 4);
+        ctx.fillStyle = '#F5F3EE';
+        ctx.fill();
+
+        ctx.fillStyle = '#C84E32';
+        ctx.font = `600 12px ${SANS}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('峰值', tagX + 12, tagY + tagH / 2 + 0.5);
+
+        ctx.fillStyle = '#151B22';
+        ctx.font = `700 14px ${MONO}`;
+        ctx.fillText('94.2', tagX + 46, tagY + tagH / 2 + 0.5);
+        ctx.restore();
+      }
+
+      // Live leading endpoint glowing dot + live mono numeric readout
+      const [endX, endY, endVal] = pts[pts.length - 1];
+      const pulse = 0.5 + 0.5 * Math.sin(sec * Math.PI * 3.5);
+
+      ctx.beginPath();
+      ctx.arc(endX, endY, 8 + pulse * 4, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(230, 182, 96, ${0.28 - pulse * 0.14})`;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(endX, endY, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#FAF8F4';
+      ctx.fill();
+      ctx.strokeStyle = '#E6B660';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Live numeric readout cleanly placed to right of endpoint
+      const readX = endX + 16;
+      const readY = clamp(endY, chartY + 14, baseY - 14);
+      roundRectPath(ctx, readX, readY - 14, 72, 28, 4);
+      ctx.fillStyle = 'rgba(18, 28, 36, 0.86)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(230, 182, 96, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = '#F7F4EC';
+      ctx.font = `700 15px ${MONO}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(endVal.toFixed(1), readX + 36, readY + 0.5);
+      ctx.textAlign = 'left';
+    }
+
+    ctx.restore();
+
+    if (!isExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(240, 245, 248, 0.12)';
+      ctx.lineWidth = 1;
+      const sx = 128, sy = 72, sw = W - 256, sh = H - 144, L = 12;
+      [[sx, sy, 1, 1], [sx + sw, sy, -1, 1], [sx, sy + sh, 1, -1], [sx + sw, sy + sh, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x + dx * L, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + dy * L);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const sec = ((now - start) / 1000) % DURATION;
+      render(sec);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

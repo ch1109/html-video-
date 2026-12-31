@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1768 — 复古逐拍抽帧与手工肌理混合动效</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F2EFE6;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+
+  const C = {
+    paper: '#F2EFE6',
+    paperWarm: '#E9E4D6',
+    kraft: '#DDD6C3',
+    ink: '#111113',
+    sub: '#5E5B53',
+    muted: '#999488',
+    rule: '#CFC9B8',
+    vermilion: '#D93829',
+    cobalt: '#1D56C8'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  // Pure deterministic hash in [0, 1)
+  function hash1(n) {
+    let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b);
+    x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+  }
+  function hash2(a, b) {
+    return hash1(Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263));
+  }
+  function signedHash(a, b) {
+    return hash2(a, b) * 2 - 1;
+  }
+
+  // Pre-bake deterministic fine cotton-rag paper texture (subtle tooth & organic fibers, no harsh noise)
+  const paperCanvas = document.createElement('canvas');
+  paperCanvas.width = W;
+  paperCanvas.height = H;
+  (function buildPaperTexture() {
+    const pctx = paperCanvas.getContext('2d');
+    pctx.fillStyle = C.paper;
+    pctx.fillRect(0, 0, W, H);
+
+    // Subtle paper tooth stipple (very gentle tonal variation)
+    for (let i = 0; i < 4200; i++) {
+      const x = hash2(i, 11) * W;
+      const y = hash2(i, 23) * H;
+      const r = 0.4 + hash2(i, 37) * 1.1;
+      const warm = hash2(i, 53) > 0.45;
+      pctx.fillStyle = warm
+        ? `rgba(176, 166, 144, ${0.06 + hash2(i, 71) * 0.08})`
+        : `rgba(255, 253, 248, ${0.14 + hash2(i, 89) * 0.12})`;
+      pctx.beginPath();
+      pctx.arc(x, y, r, 0, Math.PI * 2);
+      pctx.fill();
+    }
+
+    // Fine cotton paper fibers
+    pctx.lineCap = 'round';
+    for (let i = 0; i < 360; i++) {
+      const x = hash2(i + 5000, 17) * W;
+      const y = hash2(i + 5000, 31) * H;
+      const len = 4 + hash2(i + 5000, 43) * 14;
+      const ang = hash2(i + 5000, 61) * Math.PI * 2;
+      const bend = signedHash(i + 5000, 79) * 3.5;
+      const mx = x + Math.cos(ang) * len * 0.5 - Math.sin(ang) * bend;
+      const my = y + Math.sin(ang) * len * 0.5 + Math.cos(ang) * bend;
+      const ex = x + Math.cos(ang) * len;
+      const ey = y + Math.sin(ang) * len;
+
+      pctx.strokeStyle = i % 3 === 0
+        ? 'rgba(138, 128, 108, 0.13)'
+        : 'rgba(194, 185, 164, 0.16)';
+      pctx.lineWidth = 0.55;
+      pctx.beginPath();
+      pctx.moveTo(x, y);
+      pctx.quadraticCurveTo(mx, my, ex, ey);
+      pctx.stroke();
+    }
+  })();
+
+  // Hand-inked boiling line helper (deterministic per quantized frame)
+  function drawBoilLine(x1, y1, x2, y2, frameIdx, seed, amp, color, lw) {
+    const segs = 6;
+    ctx.beginPath();
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const bx = x1 + (x2 - x1) * u;
+      const by = y1 + (y2 - y1) * u;
+      const jx = signedHash(frameIdx * 97 + seed * 13 + i, 101) * amp;
+      const jy = signedHash(frameIdx * 97 + seed * 13 + i, 211) * amp;
+      if (i === 0) ctx.moveTo(bx + jx, by + jy);
+      else ctx.lineTo(bx + jx, by + jy);
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+
+  // Hand-cut polygon ring (slightly faceted cut-paper aesthetic)
+  function drawCutPaperArc(cx, cy, rOuter, rInner, startA, endA, frameIdx, seed, fill, shadowOffset) {
+    const steps = 22;
+    function tracePath(ox, oy) {
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const a = startA + (endA - startA) * u;
+        const jitter = signedHash(frameIdx * 31 + seed * 17 + i, 307) * 1.4;
+        const r = rOuter + jitter;
+        const x = cx + ox + Math.cos(a) * r;
+        const y = cy + oy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const u = i / steps;
+        const a = startA + (endA - startA) * u;
+        const jitter = signedHash(frameIdx * 31 + seed * 19 + i, 409) * 1.2;
+        const r = rInner + jitter;
+        const x = cx + ox + Math.cos(a) * r;
+        const y = cy + oy + Math.sin(a) * r;
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+
+    // Crisp cut-paper drop shadow
+    if (shadowOffset > 0) {
+      tracePath(shadowOffset, shadowOffset + 1.5);
+      ctx.fillStyle = 'rgba(17, 17, 19, 0.14)';
+      ctx.fill();
+    }
+
+    tracePath(0, 0);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(17, 17, 19, 0.22)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
+  // --- EXHIBIT 1: Cut-Paper Geometric Rings (8 FPS / ON 3s) ---
+  function drawPaperCutRings(frame8) {
+    const phase8 = (frame8 / 32) * Math.PI * 2; // exact 32-frame loop
+    const cx = 256 + signedHash(frame8, 11) * 1.6;
+    const cy = 368 + signedHash(frame8, 19) * 1.6;
+
+    // Subtle matte craft mat behind left exhibit
+    ctx.fillStyle = C.paperWarm;
+    ctx.fillRect(62, 126, 388, 456);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(62.5, 126.5, 387, 455);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.font = `700 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.cobalt;
+    ctx.fillText('LAYER A · 8 FPS (ON 3s · 一拍三)', 80, 144);
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('几何剪纸圆环', 80, 164);
+
+    // Outer kraft split ring
+    const rot1 = phase8;
+    drawCutPaperArc(cx, cy, 134, 96, rot1, rot1 + Math.PI * 1.38, frame8, 1, C.kraft, 4);
+
+    // Mid cobalt arc (counter-rotating stepped)
+    const rot2 = -phase8 + 0.5;
+    const breathe = Math.sin(phase8 * 2) * 8;
+    drawCutPaperArc(cx, cy, 94 + breathe, 62 + breathe * 0.6, rot2, rot2 + Math.PI * 1.22, frame8, 2, C.cobalt, 3.5);
+
+    // Inner carbon black crescent
+    const rot3 = phase8 * 2 + 1.2;
+    drawCutPaperArc(cx, cy, 52, 26, rot3, rot3 + Math.PI * 1.45, frame8, 3, C.ink, 3);
+
+    // Center vermilion punched dot
+    const dotOx = Math.cos(phase8) * 6;
+    const dotOy = Math.sin(phase8) * 6;
+    ctx.beginPath();
+    ctx.arc(cx + dotOx + 2, cy + dotOy + 2.5, 11, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(17, 17, 19, 0.16)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx + dotOx, cy + dotOy, 11, 0, Math.PI * 2);
+    ctx.fillStyle = C.vermilion;
+    ctx.fill();
+
+    // Small registration crosshairs (boiled per 8fps)
+    drawBoilLine(cx - 148, cy, cx - 138, cy, frame8, 10, 0.5, C.sub, 1);
+    drawBoilLine(cx + 138, cy, cx + 148, cy, frame8, 11, 0.5, C.sub, 1);
+    drawBoilLine(cx, cy - 148, cx, cy - 138, frame8, 12, 0.5, C.sub, 1);
+    drawBoilLine(cx, cy + 138, cx, cy + 148, frame8, 13, 0.5, C.sub, 1);
+
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(`STEPPED FRAME ${String(frame8 + 1).padStart(2, '0')} / 32`, 80, 554);
+  }
+
+  // --- EXHIBIT 2: Retro Monochrome Line-Art Architectural Blocks (8 FPS / ON 3s) ---
+  function drawHatchedBlock(x, y, w, h, frameIdx, seed, hatchStep, fill) {
+    // Solid fill with slight hand-cut jitter
+    const j = (k) => signedHash(frameIdx * 41 + seed * 29 + k, 503) * 1.1;
+    ctx.beginPath();
+    ctx.moveTo(x + j(1), y + j(2));
+    ctx.lineTo(x + w + j(3), y + j(4));
+    ctx.lineTo(x + w + j(5), y + h + j(6));
+    ctx.lineTo(x + j(7), y + h + j(8));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+
+    // Diagonal architectural pen hatching inside clipped rect
+    if (hatchStep > 0) {
+      ctx.save();
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(17, 17, 19, 0.36)';
+      ctx.lineWidth = 0.85;
+      for (let d = -h; d < w + h; d += hatchStep) {
+        const hj = signedHash(frameIdx * 17 + seed * 31 + d, 601) * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(x + d + hj, y);
+        ctx.lineTo(x + d - h + hj, y + h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Double-pass hand-inked outline
+    drawBoilLine(x, y, x + w, y, frameIdx, seed * 4 + 1, 0.9, C.ink, 1.9);
+    drawBoilLine(x + w, y, x + w, y + h, frameIdx, seed * 4 + 2, 0.9, C.ink, 1.9);
+    drawBoilLine(x + w, y + h, x, y + h, frameIdx, seed * 4 + 3, 0.9, C.ink, 1.9);
+    drawBoilLine(x, y + h, x, y, frameIdx, seed * 4 + 4, 0.9, C.ink, 1.9);
+  }
+
+  function drawArchitecturalBlocks(frame8) {
+    const phase8 = (frame8 / 32) * Math.PI * 2;
+    const bx = 466, by = 126, bw = 348, bh = 456;
+
+    ctx.fillStyle = C.paperWarm;
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.font = `700 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('LAYER B · 8 FPS (ON 3s · 一拍三)', bx + 18, by + 18);
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('复古黑白线条建筑块', bx + 18, by + 38);
+
+    // Architectural baseline
+    const baseY = 516;
+    drawBoilLine(bx + 28, baseY, bx + bw - 28, baseY, frame8, 40, 0.8, C.ink, 2.0);
+
+    // Stepped stop-motion lifts for 3 architectural towers
+    const lift1 = Math.sin(phase8) * 18;
+    const lift2 = Math.sin(phase8 + 2.09) * 24;
+    const lift3 = Math.sin(phase8 + 4.18) * 16;
+
+    // Left stepped tower (hatched white)
+    drawHatchedBlock(bx + 46, baseY - 172 - lift1, 76, 172 + lift1, frame8, 10, 8, C.paper);
+    // Window slits on left tower
+    for (let r = 0; r < 4; r++) {
+      ctx.fillStyle = C.ink;
+      ctx.fillRect(bx + 62, baseY - 150 - lift1 + r * 30, 44, 7);
+    }
+
+    // Center tall monolith (solid carbon black with white arch cutout)
+    const midH = 236 + lift2;
+    drawHatchedBlock(bx + 136, baseY - midH, 86, midH, frame8, 11, 0, C.ink);
+    // White architectural arch doorway
+    ctx.beginPath();
+    ctx.arc(bx + 179, baseY - 56, 22, Math.PI, 0);
+    ctx.lineTo(bx + 201, baseY - 2);
+    ctx.lineTo(bx + 157, baseY - 2);
+    ctx.closePath();
+    ctx.fillStyle = C.paper;
+    ctx.fill();
+    // Stepped cantilever roof block sliding horizontally on 8fps
+    const slideX = Math.cos(phase8) * 18;
+    drawHatchedBlock(bx + 114 + slideX, baseY - midH - 34, 130, 34, frame8, 12, 6, C.paper);
+
+    // Right geometric stair block
+    const rH = 148 + lift3;
+    drawHatchedBlock(bx + 236, baseY - rH, 68, rH, frame8, 13, 10, C.paper);
+    // Rotating architectural sun/clock disc above right tower
+    const discX = bx + 270;
+    const discY = 238 + Math.cos(phase8 * 2) * 10;
+    ctx.beginPath();
+    ctx.arc(discX, discY, 22, 0, Math.PI * 2);
+    ctx.fillStyle = C.paper;
+    ctx.fill();
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    const handA = phase8;
+    drawBoilLine(discX, discY, discX + Math.cos(handA) * 16, discY + Math.sin(handA) * 16, frame8, 45, 0.5, C.ink, 2);
+
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(`INK BOIL SEED #${String(frame8 + 1).padStart(2, '0')} · HATCHED`, bx + 18, 554);
+  }
+
+  // --- EXHIBIT 3: Vermilion Hand-Drawn Dry-Brush Waves (12 FPS / ON 2s) ---
+  function drawDryBrushWave(x0, x1, baseY, amp, freq, phase, frame12, waveIdx) {
+    const bristles = 7;
+    const samples = 44;
+
+    for (let b = 0; b < bristles; b++) {
+      const bOff = (b - (bristles - 1) / 2) * 2.4;
+      const bWidth = 1.6 + hash2(waveIdx * 31 + b, 701) * 2.6;
+      const bAlpha = 0.68 + hash2(waveIdx * 31 + b, 709) * 0.30;
+
+      ctx.beginPath();
+      let penDown = false;
+      for (let i = 0; i <= samples; i++) {
+        const u = i / samples;
+        const x = x0 + (x1 - x0) * u;
+        // Envelope tapers slightly at ends
+        const env = Math.sin(u * Math.PI);
+        const yWave = Math.sin(u * Math.PI * freq - phase) * amp * (0.45 + 0.55 * env);
+        // Deterministic dry-brush hand-drawn jitter per 12fps frame
+        const jy = signedHash(frame12 * 53 + waveIdx * 19 + b * 7 + i, 811) * 1.6;
+        const y = baseY + yWave + bOff + jy;
+
+        // Occasional dry-brush bristle skip near outer bristles
+        const skip = (b === 0 || b === bristles - 1) && hash2(frame12 * 23 + i + b * 11, 823) < 0.24;
+        if (skip) {
+          penDown = false;
+          continue;
+        }
+        if (!penDown) {
+          ctx.moveTo(x, y);
+          penDown = true;
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.strokeStyle = `rgba(217, 56, 41, ${bAlpha.toFixed(2)})`;
+      ctx.lineWidth = bWidth;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+  }
+
+  function drawBrushWavePanel(frame12) {
+    const phase12 = (frame12 / 48) * Math.PI * 2; // exact 48-frame loop over 4.0s
+    const px = 830, py = 126, pw = 388, ph = 456;
+
+    ctx.fillStyle = C.paperWarm;
+    ctx.fillRect(px, py, pw, ph);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.font = `700 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.fillText('LAYER C · 12 FPS (ON 2s · 一拍二)', px + 18, py + 18);
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('朱红手绘波浪笔触', px + 18, py + 38);
+
+    // Subtle hand-ruled horizontal staves
+    for (let s = 0; s < 4; s++) {
+      const sy = 256 + s * 74;
+      drawBoilLine(px + 24, sy, px + pw - 24, sy, frame12, 70 + s, 0.45, C.rule, 1);
+    }
+
+    // 4 stacked vermilion calligraphic dry-brush wave strokes
+    drawDryBrushWave(px + 28, px + pw - 28, 256, 20, 2.5, phase12, frame12, 1);
+    drawDryBrushWave(px + 28, px + pw - 28, 330, 24, 2.0, phase12 * 2 + 1.1, frame12, 2);
+    drawDryBrushWave(px + 28, px + pw - 28, 404, 18, 3.0, phase12 + 2.4, frame12, 3);
+    drawDryBrushWave(px + 28, px + pw - 28, 478, 22, 2.2, phase12 * 2 + 3.6, frame12, 4);
+
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(`STEPPED FRAME ${String(frame12 + 1).padStart(2, '0')} / 48 · DRY BRUSH`, px + 18, 554);
+  }
+
+  // --- EXPOSURE SHEET (X-SHEET) STEPPED CADENCE TIMELINE ---
+  function drawExposureSheet(t, frame8, frame12) {
+    const x0 = 62, x1 = 1218;
+    const w = x1 - x0;
+
+    // 8 FPS stepped track (32 cells)
+    const y8 = 608;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `700 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.cobalt;
+    ctx.fillText('8 FPS (ON 3s)', x0, y8 + 6);
+
+    const tx0 = x0 + 104;
+    const tw = w - 104;
+    const cellW8 = tw / 32;
+    for (let i = 0; i < 32; i++) {
+      const cx = tx0 + i * cellW8;
+      ctx.fillStyle = i === frame8 ? C.cobalt : (i < frame8 ? 'rgba(29, 86, 200, 0.20)' : C.paperWarm);
+      ctx.fillRect(cx + 1, y8, cellW8 - 2, 12);
+      ctx.strokeStyle = C.rule;
+      ctx.lineWidth = 0.75;
+      ctx.strokeRect(cx + 1, y8, cellW8 - 2, 12);
+    }
+
+    // 12 FPS stepped track (48 cells)
+    const y12 = 630;
+    ctx.font = `700 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.fillText('12 FPS (ON 2s)', x0, y12 + 6);
+
+    const cellW12 = tw / 48;
+    for (let i = 0; i < 48; i++) {
+      const cx = tx0 + i * cellW12;
+      ctx.fillStyle = i === frame12 ? C.vermilion : (i < frame12 ? 'rgba(217, 56, 41, 0.22)' : C.paperWarm);
+      ctx.fillRect(cx + 0.8, y12, cellW12 - 1.6, 12);
+      ctx.strokeStyle = C.rule;
+      ctx.lineWidth = 0.7;
+      ctx.strokeRect(cx + 0.8, y12, cellW12 - 1.6, 12);
+    }
+
+    // Continuous playhead hairline showing how 60fps time quantizes into stepped frames
+    const headX = tx0 + (t / DURATION) * tw;
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(headX, y8 - 4);
+    ctx.lineTo(headX, y12 + 16);
+    ctx.stroke();
+  }
+
+  function drawHeaderFooter(t, frame8, frame12) {
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(62, 66);
+    ctx.lineTo(1218, 66);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `700 13px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.fillText('W1768', 62, 46);
+
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('复古逐拍抽帧与手工肌理混合动效', 126, 46);
+
+    ctx.font = `400 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText('QUANTIZED STOP-MOTION · 8FPS / 12FPS', 376, 46);
+
+    ctx.textAlign = 'right';
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(`F8:${String(frame8 + 1).padStart(2, '0')}/32   ·   F12:${String(frame12 + 1).padStart(2, '0')}/48   ·   t=${t.toFixed(2)}s`, 1218, 46);
+
+    ctx.font = `400 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.textAlign = 'left';
+    ctx.fillText('FIG. 13 — HANDCRAFTED COTTON PAPER + BOILING INK + STEPPED EXPOSURE SHEET (4.0s LOOP)', 62, 694);
+    ctx.textAlign = 'right';
+    ctx.fillText('SWISS MOTION ARCHIVE / F07-P1-13', 1218, 694);
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const frame8 = Math.floor(t * 8) % 32;
+    const frame12 = Math.floor(t * 12) % 48;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // Blit pre-baked deterministic warm paper texture
+    ctx.drawImage(paperCanvas, 0, 0, W, H);
+
+    drawHeaderFooter(t, frame8, frame12);
+    drawPaperCutRings(frame8);
+    drawArchitecturalBlocks(frame8);
+    drawBrushWavePanel(frame12);
+    drawExposureSheet(t, frame8, frame12);
+  }
+
+  let manualMode = false;
+  let rafId = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+
+  const startTime = performance.now();
+  function loop(now) {
+    if (manualMode) return;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(loop);
+  }
+  rafId = requestAnimationFrame(loop);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

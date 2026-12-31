@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-20 · 直播打赏与目标进度条</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #1E1C1A;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  // Deterministic contribution pings pushing progress from 68% -> 100% by 2.80s
+  const PINGS = [
+    { t0: 0.45, delta: 8,  label: '+8  ·  林溪' },
+    { t0: 1.25, delta: 11, label: '+11 ·  周屿' },
+    { t0: 2.05, delta: 13, label: '+13 ·  陈墨' }
+  ];
+
+  function getProgress(sec) {
+    let pct = 68;
+    for (const p of PINGS) {
+      const k = easeOut(norm(sec, p.t0, p.t0 + 0.72));
+      pct += p.delta * k;
+    }
+    return clamp(pct, 68, 100);
+  }
+
+  function drawBackdrop(sec) {
+    // Warm dark-gray creator livestream backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0.0, '#272421');
+    bg.addColorStop(0.55, '#1E1C1A');
+    bg.addColorStop(1.0, '#161513');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm studio practical lamp bokeh in background
+    const breath = 0.5 + 0.5 * Math.sin((sec / DURATION) * Math.PI * 2);
+    const lamp = ctx.createRadialGradient(W * 0.74, H * 0.40, 20, W * 0.74, H * 0.40, 480);
+    lamp.addColorStop(0.0, 'rgba(224, 194, 152, ' + (0.14 + 0.03 * breath).toFixed(3) + ')');
+    lamp.addColorStop(0.5, 'rgba(182, 156, 126, 0.04)');
+    lamp.addColorStop(1.0, 'rgba(22, 21, 19, 0)');
+    ctx.fillStyle = lamp;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft out-of-focus studio desk silhouette at bottom
+    ctx.fillStyle = 'rgba(14, 13, 12, 0.52)';
+    ctx.fillRect(0, H * 0.74, W, H * 0.26);
+    ctx.fillStyle = 'rgba(232, 216, 194, 0.08)';
+    ctx.fillRect(0, H * 0.74, W, 1);
+
+    // Subtle studio monitor ambient glow on left
+    const mon = ctx.createRadialGradient(W * 0.25, H * 0.58, 10, W * 0.25, H * 0.58, 340);
+    mon.addColorStop(0, 'rgba(150, 166, 178, 0.08)');
+    mon.addColorStop(1, 'rgba(22, 21, 19, 0)');
+    ctx.fillStyle = mon;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawGoalBar(sec) {
+    // Top-left-centered restrained translucent frosted goal bar inside 10% safe area (y = 72)
+    const barW = 540;
+    const barH = 82;
+    const bx = 128;
+    const by = 72;
+
+    const enterP = easeOut(norm(sec, 0.0, 0.60));
+    const pct = getProgress(sec);
+    const doneP = easeOut(norm(sec, 2.78, 3.35));
+    const sheenT = norm(sec, 2.78, 3.70);
+    const sheenActive = sec >= 2.78 && sec <= 3.70;
+
+    ctx.save();
+    ctx.translate(bx, by - (1 - enterP) * 10);
+    ctx.globalAlpha = enterP;
+
+    // Restrained translucent frosted container (no heavy SaaS border)
+    ctx.fillStyle = 'rgba(28, 26, 24, 0.72)';
+    ctx.fillRect(0, 0, barW, barH);
+
+    // Ultra-fine hairline border, subtly warming to gold-white on completion
+    ctx.strokeStyle = doneP > 0.05
+      ? 'rgba(235, 210, 168, ' + (0.20 + 0.35 * doneP).toFixed(3) + ')'
+      : 'rgba(242, 236, 226, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, 0.5, barW - 1, barH - 1);
+
+    // Left 3px accent bar
+    ctx.fillStyle = doneP > 0.5 ? '#E6C994' : '#C9A46E';
+    ctx.fillRect(0, 0, 3, barH);
+
+    // Top row: Title smoothly crossfades to completion badge at 2.8s
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+
+    if (doneP < 0.99) {
+      ctx.save();
+      ctx.globalAlpha = enterP * (1 - doneP);
+      ctx.font = '500 15px ' + SANS;
+      ctx.fillStyle = '#F2ECE2';
+      ctx.fillText('本场创作目标 · 3D 素材共创', 20, 16);
+      ctx.restore();
+    }
+
+    if (doneP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = enterP * doneP;
+      ctx.font = '600 15px ' + SANS;
+      ctx.fillStyle = '#EED5A4';
+      ctx.fillText('✓  目标达成 · 感谢支持', 20, 16);
+      ctx.restore();
+    }
+
+    // Top-right percentage readout
+    ctx.textAlign = 'right';
+    ctx.font = '600 16px ' + MONO;
+    ctx.fillStyle = doneP > 0.5 ? '#F5E4C2' : '#E2C391';
+    ctx.fillText(Math.round(pct) + '%', barW - 20, 15);
+
+    // Progress track
+    const tx = 20;
+    const ty = 48;
+    const tw = barW - 40;
+    const th = 8;
+
+    ctx.fillStyle = 'rgba(242, 236, 226, 0.12)';
+    ctx.fillRect(tx, ty, tw, th);
+
+    // Progress fill gradient
+    const fillW = tw * (pct / 100);
+    const fillGrad = ctx.createLinearGradient(tx, 0, tx + tw, 0);
+    fillGrad.addColorStop(0.0, '#B88F56');
+    fillGrad.addColorStop(0.75, '#D8B47A');
+    fillGrad.addColorStop(1.0, doneP > 0.2 ? '#F6E7C8' : '#E4C592');
+    ctx.fillStyle = fillGrad;
+    ctx.fillRect(tx, ty, fillW, th);
+
+    // Subtle tip highlight
+    ctx.fillStyle = '#FFF7E8';
+    ctx.fillRect(tx + fillW - 2, ty, 2, th);
+
+    // Subtle caption underneath progress bar
+    ctx.textAlign = 'left';
+    ctx.font = '400 11px ' + MONO;
+    ctx.fillStyle = 'rgba(242, 236, 226, 0.44)';
+    ctx.fillText('CO-CREATION MILESTONE', tx, 63);
+
+    ctx.textAlign = 'right';
+    ctx.fillText(Math.round(pct) + ' / 100 PTS', barW - 20, 63);
+
+    // Warm gold-white sheen sweep across the entire bar at 2.8s (zero cheap confetti)
+    if (sheenActive) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, barW, barH);
+      ctx.clip();
+      const sx = -100 + sheenT * (barW + 200);
+      const sGrad = ctx.createLinearGradient(sx - 65, 0, sx + 65, barH);
+      sGrad.addColorStop(0, 'rgba(255, 246, 224, 0)');
+      sGrad.addColorStop(0.5, 'rgba(255, 246, 224, 0.28)');
+      sGrad.addColorStop(1, 'rgba(255, 246, 224, 0)');
+      ctx.fillStyle = sGrad;
+      ctx.fillRect(sx - 80, 0, 160, barH);
+      ctx.restore();
+    }
+
+    // Subtle floating micro-contribution pings below the bar
+    for (let i = 0; i < PINGS.length; i++) {
+      const p = PINGS[i];
+      const age = sec - p.t0;
+      if (age >= 0 && age <= 1.05) {
+        const up = easeOut(norm(age, 0, 1.05));
+        const fadeIn = norm(age, 0, 0.16);
+        const fadeOut = 1 - norm(age, 0.62, 1.05);
+        const pAlpha = fadeIn * fadeOut;
+
+        const px = tx + tw * ((68 + i * 10) / 100);
+        const py = barH + 18 - up * 12;
+
+        ctx.save();
+        ctx.globalAlpha = pAlpha * enterP;
+        ctx.font = '500 12px ' + MONO;
+        ctx.fillStyle = '#E8CEA0';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(p.label, clamp(px, 70, barW - 70), py);
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawBackdrop(t);
+    drawGoalBar(t);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "N1719",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 洞石多孔与天然板岩裂面",
+      "alt": "处理前基准：顶光下孔洞灰浅缺乏进深。 劈裂阶梯感较平弱。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Travertine Pores & Slate Cleavage (洞石多孔与天然板岩裂面): 同一并置石材切片锁死对照：柔和顶光孔隙平坦 → 强低角度掠射侧光显现洞石深邃黑腔与板岩锋利云母劈裂层",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1651/N1719/before",
+      "file": "before-575b8ecb.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "575b8ecbf3d74ce4a7a06d3158f17f2e11b9de1c189f522532f6a9319fd18783",
+      "at": "2026-12-31T09:12:24"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 洞石多孔与天然板岩裂面",
+      "alt": "处理后对照：水平开孔投射深邃立体暗腔，层理厚重。 锋利层状裂面形成明暗刀削起伏与云母微闪。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Travertine Pores & Slate Cleavage (洞石多孔与天然板岩裂面): 同一并置石材切片锁死对照：柔和顶光孔隙平坦 → 强低角度掠射侧光显现洞石深邃黑腔与板岩锋利云母劈裂层",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1651/N1719/after",
+      "file": "after-b0e9ac57.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "b0e9ac572202e72b38b18c08358bd522b5abbcae6debc7a8f556a872424c22fc",
+      "at": "2026-12-31T09:12:24"
+    }
+  ]
+}

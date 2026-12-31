@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-24 商品讲解号与购物车弹标</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #EAE8E3;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    function sampleX(t) {
+      return ((1 - 3 * p2x + 3 * p1x) * t + (3 * p2x - 6 * p1x)) * t * t + 3 * p1x * t;
+    }
+    function sampleY(t) {
+      return ((1 - 3 * p2y + 3 * p1y) * t + (3 * p2y - 6 * p1y)) * t * t + 3 * p1y * t;
+    }
+    function sampleDX(t) {
+      return (3 * (1 - 3 * p2x + 3 * p1x) * t + 2 * (3 * p2x - 6 * p1x)) * t + 3 * p1x;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleDX(t);
+        if (Math.abs(dx) < 1e-6) break;
+        t -= (sampleX(t) - x) / dx;
+      }
+      return sampleY(clamp(t, 0, 1));
+    };
+  }
+
+  const easeOut = cubicBezier(0.22, 1, 0.36, 1);
+  const easeInOut = cubicBezier(0.45, 0.05, 0.55, 0.95);
+
+  function drawBackground(sec) {
+    const drift = Math.sin(sec * 0.8) * 8;
+
+    // Bright warm light-gray studio backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#F1EFEA');
+    bg.addColorStop(0.55, '#E4E0D8');
+    bg.addColorStop(1, '#D3CEC4');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft studio softbox glow
+    const sb = ctx.createRadialGradient(840 + drift, 260, 40, 820, 300, 460);
+    sb.addColorStop(0, 'rgba(255, 253, 248, 0.72)');
+    sb.addColorStop(1, 'rgba(255, 253, 248, 0)');
+    ctx.fillStyle = sb;
+    ctx.fillRect(0, 0, W, H);
+
+    // Minimalist studio tabletop & soft architectural plinth on right side
+    ctx.fillStyle = 'rgba(130, 124, 114, 0.12)';
+    ctx.fillRect(0, 510, W, 210);
+    ctx.fillStyle = 'rgba(110, 104, 96, 0.16)';
+    ctx.fillRect(0, 509, W, 1.5);
+
+    // Abstract studio prop pedestal on right
+    ctx.fillStyle = 'rgba(176, 170, 160, 0.32)';
+    ctx.fillRect(790 + drift * 0.25, 360, 220, 150);
+    ctx.fillStyle = 'rgba(255, 252, 246, 0.42)';
+    ctx.fillRect(790 + drift * 0.25, 360, 220, 10);
+  }
+
+  // Original geometric vessel thumbnail 1: Stoneware Pour-Over Coffee Pot
+  function drawCeramicPotThumb(x, y, size) {
+    ctx.save();
+    ctx.fillStyle = '#EAE4DA';
+    ctx.fillRect(x, y, size, size);
+
+    const cx = x + size * 0.5;
+    const cy = y + size * 0.56;
+
+    // Soft shadow
+    ctx.fillStyle = 'rgba(42, 36, 30, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 32, 30, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stoneware server body (trapezoid + rounded base)
+    ctx.fillStyle = '#A87654';
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, cy - 8);
+    ctx.lineTo(cx + 18, cy - 8);
+    ctx.lineTo(cx + 25, cy + 28);
+    ctx.quadraticCurveTo(cx, cy + 34, cx - 25, cy + 28);
+    ctx.closePath();
+    ctx.fill();
+
+    // Matte glaze upper dripper cone
+    ctx.fillStyle = '#D9CFC1';
+    ctx.beginPath();
+    ctx.moveTo(cx - 24, cy - 30);
+    ctx.lineTo(cx + 24, cy - 30);
+    ctx.lineTo(cx + 12, cy - 8);
+    ctx.lineTo(cx - 12, cy - 8);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ceramic handle
+    ctx.strokeStyle = '#8F6142';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.arc(cx + 20, cy + 10, 12, -Math.PI * 0.5, Math.PI * 0.5);
+    ctx.stroke();
+
+    // Crisp specular highlight line
+    ctx.fillStyle = 'rgba(255, 250, 242, 0.35)';
+    ctx.fillRect(cx - 12, cy - 4, 4, 28);
+    ctx.restore();
+  }
+
+  // Original geometric vessel thumbnail 2: Brass Gooseneck Kettle
+  function drawBrassKettleThumb(x, y, size) {
+    ctx.save();
+    ctx.fillStyle = '#E6E2D8';
+    ctx.fillRect(x, y, size, size);
+
+    const cx = x + size * 0.52;
+    const cy = y + size * 0.58;
+
+    // Soft shadow
+    ctx.fillStyle = 'rgba(42, 36, 30, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 29, 32, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gooseneck spout (left curved S-tube)
+    ctx.strokeStyle = '#C49A4B';
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, cy + 16);
+    ctx.bezierCurveTo(cx - 34, cy + 16, cx - 28, cy - 18, cx - 39, cy - 22);
+    ctx.stroke();
+
+    // Satin brass kettle body
+    const kGrad = ctx.createLinearGradient(cx - 22, cy, cx + 22, cy);
+    kGrad.addColorStop(0, '#B3883A');
+    kGrad.addColorStop(0.35, '#DFBA6E');
+    kGrad.addColorStop(0.75, '#C49A4B');
+    kGrad.addColorStop(1, '#98712C');
+    ctx.fillStyle = kGrad;
+    ctx.beginPath();
+    ctx.moveTo(cx - 16, cy - 18);
+    ctx.lineTo(cx + 16, cy - 18);
+    ctx.lineTo(cx + 22, cy + 26);
+    ctx.lineTo(cx - 22, cy + 26);
+    ctx.closePath();
+    ctx.fill();
+
+    // Brass lid & dark walnut knob
+    ctx.fillStyle = '#9E7730';
+    ctx.fillRect(cx - 15, cy - 22, 30, 4);
+    ctx.fillStyle = '#3B2B20';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 26, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dark walnut handle on right
+    ctx.strokeStyle = '#3B2B20';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx + 16, cy - 10);
+    ctx.bezierCurveTo(cx + 34, cy - 10, cx + 34, cy + 18, cx + 20, cy + 20);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCartIcon(cx, cy, accentColor) {
+    ctx.save();
+    ctx.strokeStyle = accentColor;
+    ctx.lineWidth = 1.8;
+    ctx.strokeRect(cx - 8, cy - 4, 16, 13);
+    ctx.beginPath();
+    ctx.arc(cx, cy - 4, 4.5, Math.PI, 0);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawProductCard(sec) {
+    const pIn = easeOut(clamp(sec / 0.55, 0, 1));
+
+    // Y-axis flip between 2.20s and 2.90s
+    const flipRaw = clamp((sec - 2.20) / 0.70, 0, 1);
+    const flipEased = easeInOut(flipRaw);
+    const flipAngle = flipEased * Math.PI; // 0 -> PI
+    const scaleX = Math.max(0.03, Math.abs(Math.cos(flipAngle)));
+    const isSecond = flipEased >= 0.5;
+
+    const cardW = 456;
+    const cardH = 136;
+    const cardX = 128;
+    const cardY = 512 + (1 - pIn) * 24;
+    const centerX = cardX + cardW * 0.5;
+    const centerY = cardY + cardH * 0.5;
+
+    const item = isSecond
+      ? {
+          num: '05 号',
+          title: '黄铜鹅颈细口壶',
+          price: '¥348',
+          badgeBg: '#B88D3E',
+          tagText: '新品讲解中',
+          thumb: drawBrassKettleThumb
+        }
+      : {
+          num: '04 号',
+          title: '粗陶手冲咖啡壶',
+          price: '¥268',
+          badgeBg: '#A66343',
+          tagText: '当前讲解中',
+          thumb: drawCeramicPotThumb
+        };
+
+    ctx.save();
+    ctx.globalAlpha = pIn;
+    ctx.translate(centerX, centerY);
+    ctx.scale(scaleX, 1);
+    ctx.translate(-centerX, -centerY);
+
+    // Subtle elevation shadow
+    ctx.save();
+    ctx.shadowColor = 'rgba(28, 24, 20, 0.14)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FAF8F4';
+    ctx.fillRect(cardX, cardY, cardW, cardH);
+    ctx.restore();
+
+    // Crisp hairline border
+    ctx.strokeStyle = 'rgba(30, 26, 22, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1);
+
+    // Left accent edge bar
+    ctx.fillStyle = item.badgeBg;
+    ctx.fillRect(cardX, cardY, 3.5, cardH);
+
+    // Left original geometric vessel thumbnail
+    const thumbSize = 104;
+    const thumbX = cardX + 18;
+    const thumbY = cardY + 16;
+    item.thumb(thumbX, thumbY, thumbSize);
+
+    // Subtle border around thumbnail
+    ctx.strokeStyle = 'rgba(30, 26, 22, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(thumbX + 0.5, thumbY + 0.5, thumbSize - 1, thumbSize - 1);
+
+    // Right info column
+    const infoX = thumbX + thumbSize + 20;
+
+    // Top row: Number badge + soft status indicator
+    ctx.fillStyle = item.badgeBg;
+    ctx.fillRect(infoX, cardY + 20, 56, 22);
+    ctx.fillStyle = '#FFFDF9';
+    ctx.font = '600 12.5px ' + FONT_MONO + ',' + FONT_SANS;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(item.num, infoX + 28, cardY + 31.5);
+
+    // Soft indicator dot & status
+    const dotPulse = 0.55 + 0.45 * Math.sin(sec * 5.0);
+    ctx.fillStyle = isSecond
+      ? 'rgba(184, 141, 62,' + dotPulse.toFixed(2) + ')'
+      : 'rgba(166, 99, 67,' + dotPulse.toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.arc(infoX + 70, cardY + 31, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#6B645C';
+    ctx.font = '500 12.5px ' + FONT_SANS;
+    ctx.textAlign = 'left';
+    ctx.fillText(item.tagText, infoX + 80, cardY + 31.5);
+
+    // Middle row: Product Title
+    ctx.fillStyle = '#181614';
+    ctx.font = '700 22px ' + FONT_SANS;
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(item.title, infoX, cardY + 76);
+
+    // Bottom row: Monospaced Price + Cart Badge
+    ctx.fillStyle = '#26221E';
+    ctx.font = '700 24px ' + FONT_MONO;
+    ctx.fillText(item.price, infoX, cardY + 114);
+
+    // Minimalist cart button pill on bottom-right
+    const btnW = 92;
+    const btnH = 30;
+    const btnX = cardX + cardW - btnW - 18;
+    const btnY = cardY + cardH - btnH - 18;
+    ctx.fillStyle = 'rgba(24, 22, 20, 0.06)';
+    ctx.fillRect(btnX, btnY, btnW, btnH);
+    ctx.strokeStyle = 'rgba(24, 22, 20, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(btnX + 0.5, btnY + 0.5, btnW - 1, btnH - 1);
+
+    drawCartIcon(btnX + 20, btnY + btnH * 0.5, item.badgeBg);
+    ctx.fillStyle = '#1E1B18';
+    ctx.font = '600 12.5px ' + FONT_SANS;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('加购', btnX + 38, btnY + btnH * 0.5 + 0.5);
+
+    // Subtle specular shading sweep during Y-axis flip
+    if (flipRaw > 0 && flipRaw < 1) {
+      const shade = Math.sin(flipAngle) * 0.14;
+      ctx.fillStyle = 'rgba(20, 16, 12,' + shade.toFixed(3) + ')';
+      ctx.fillRect(cardX, cardY, cardW, cardH);
+    }
+
+    ctx.restore();
+  }
+
+  function drawGuide(sec) {
+    if (isExport) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(42, 37, 31, 0.42)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s', 128, 660);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground(t);
+    drawProductCard(t);
+    drawGuide(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

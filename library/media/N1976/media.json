@@ -1,0 +1,43 @@
+{
+  "id": "N1976",
+  "items": [
+    {
+      "role": "video",
+      "subject": "事实核查辟谣短片",
+      "alt": "暗木编辑台档案夹放大镜切冷灰理性演播室主持人定性落版",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Fact-Check Debunk Short (事实核查辟谣短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (隔离传言, 检索信源, 交叉比对, 定性落版).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2060/N1976/video",
+      "file": "video-61b9d226.mp4",
+      "poster": "video-61b9d226.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "61b9d2269a6ec10cca652c637bee1762d3162eea07c019b4f137e97bf2126b51",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "事实核查辟谣短片 · 主幕帧",
+      "alt": "暗木编辑台档案夹放大镜切冷灰理性演播室主持人定性落版",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Fact-Check Debunk Short (事实核查辟谣短片): 1280x720 30fps 8.0s demonstrating 4-act timeline (隔离传言, 检索信源, 交叉比对, 定性落版).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2060/N1976/cover",
+      "file": "example-fe6c3273.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "c8b1dd85d48dea409076607c7a4bd3461f30efe5eb4ff99e8cf3ecbe12ebb00b",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

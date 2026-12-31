@@ -1,0 +1,39 @@
+{
+  "id": "N1915",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 面部偏暗闷",
+      "alt": "眼部微提亮与主体塑形窗口（Before：面容偏暗发闷被四周灯光掩盖。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Power Window Face Sculpting (眼部微提亮与主体塑形窗口): 面部偏暗闷 vs 塑形窗提亮.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1964/N1915/before",
+      "file": "before-653f6f0d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "93fc65defe629e5bc8c9f3446d379ff77263093606f4bd3a882b7529bb85cfdd",
+      "at": "2026-12-31T14:28:50"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 塑形窗提亮",
+      "alt": "眼部微提亮与主体塑形窗口（After：隐形窗口轻提眉眼半档清晰动人。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Power Window Face Sculpting (眼部微提亮与主体塑形窗口): 面部偏暗闷 vs 塑形窗提亮.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1964/N1915/after",
+      "file": "after-6fe75194.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "e6871a140cc56978f4568cf984ab2cb3bbd9806c1a789cf9d1093ad5bdb3c6ff",
+      "at": "2026-12-31T14:28:50"
+    }
+  ]
+}

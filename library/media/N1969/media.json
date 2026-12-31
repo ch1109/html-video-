@@ -1,0 +1,61 @@
+{
+  "id": "N1969",
+  "items": [
+    {
+      "role": "video",
+      "subject": "直播打赏与目标进度条",
+      "alt": "顶部透明目标进度条平滑推进并在 100% 触顶亮出扫光达成签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Stream Goal Progress Bar (直播打赏与目标进度条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2051/N1969/video",
+      "file": "video-7cea965f.mp4",
+      "poster": "video-7cea965f.jpg",
+      "code": "video-7cea965f.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "7cea965fd6f2d5fac658adaf20579e15603e84519778a60602b0acabb7a31c5d",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 直播打赏与目标进度条",
+      "alt": "顶部透明目标进度条平滑推进并在 100% 触顶亮出扫光达成签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Stream Goal Progress Bar (直播打赏与目标进度条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2051/N1969/kf1",
+      "file": "kf1-7cea965f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "f2f6b8bb390e349aa6d0b2f6ab5b93ce423f8fa9adb035b07f7adc345055d714",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 直播打赏与目标进度条",
+      "alt": "顶部透明目标进度条平滑推进并在 100% 触顶亮出扫光达成签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Stream Goal Progress Bar (直播打赏与目标进度条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2051/N1969/kf2",
+      "file": "kf2-7cea965f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "5c503c4b57cbb72957336efc28968dd9db3d80680456ae3d783c57a239a157ec",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

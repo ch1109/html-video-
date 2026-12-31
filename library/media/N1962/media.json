@@ -1,0 +1,61 @@
+{
+  "id": "N1962",
+  "items": [
+    {
+      "role": "video",
+      "subject": "术语释义浮动小词典",
+      "alt": "口播提到专业缩写时右侧弹出极简词条释义卡并配微光阶图",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Glossary Popover Micro-Card (术语释义浮动小词典) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2036/N1962/video",
+      "file": "video-4b43741c.mp4",
+      "poster": "video-4b43741c.jpg",
+      "code": "video-4b43741c.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "4b43741c31ae6d926a68155873460d15feae77e88a6a442b7b25fc6d72cc6940",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 术语释义浮动小词典",
+      "alt": "口播提到专业缩写时右侧弹出极简词条释义卡并配微光阶图",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Glossary Popover Micro-Card (术语释义浮动小词典) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2036/N1962/kf1",
+      "file": "kf1-4b43741c.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "7ead52062a393ad543f2ef71629a786dae179fa54ed2c5470b2cb3c5bd7fc345",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 术语释义浮动小词典",
+      "alt": "口播提到专业缩写时右侧弹出极简词条释义卡并配微光阶图",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Glossary Popover Micro-Card (术语释义浮动小词典) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2036/N1962/kf2",
+      "file": "kf2-4b43741c.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "664cc57e4619b5125f6ff230999925bcbc39a424491685709021da40d8be5612",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

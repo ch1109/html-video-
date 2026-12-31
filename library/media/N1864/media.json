@@ -1,0 +1,39 @@
+{
+  "id": "N1864",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 逐行高清原片",
+      "alt": "隔行扫描拉丝与色度亚采样劣化（Before：逐行原片所有边缘清晰锐利无拉丝。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Interlacing Comb & Chroma Subsampling (隔行扫描拉丝与色度亚采样劣化): 逐行高清原片 vs 隔行拉丝劣化.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1878/N1864/before",
+      "file": "before-f69686ca.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "def0bf06cfa038c95161cb6f0e82dbc31fe145e6d9af01026a57b35ce7df403e",
+      "at": "2026-12-31T12:31:21"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 隔行拉丝劣化",
+      "alt": "隔行扫描拉丝与色度亚采样劣化（After：横向运动处现清晰奇偶场水平拉丝。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Interlacing Comb & Chroma Subsampling (隔行扫描拉丝与色度亚采样劣化): 逐行高清原片 vs 隔行拉丝劣化.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1878/N1864/after",
+      "file": "after-496d218c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "c9cf25696e965279ed53720b6f6e081bcf52b8017fb8995cee81588126ece977",
+      "at": "2026-12-31T12:31:21"
+    }
+  ]
+}

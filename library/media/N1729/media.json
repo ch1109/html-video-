@@ -1,0 +1,39 @@
+{
+  "id": "N1729",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 磨砂麂皮与反绒革哑光面",
+      "alt": "处理前基准：全粒面光皮表面微反柔和漫射高光。 平顺均一无任何方向色差。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Suede Matte Nap Contrast (磨砂麂皮与反绒革哑光面): 同一暖驼色方形皮革平铺锁死对照：光滑全粒面微反柔光 → 零镜面反光磨砂麂皮顺逆指抹浅暖与深焦糖色差",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1661/N1729/before",
+      "file": "before-090a14e5.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "090a14e5afaaf40b359b9c90efd287dd98ed7edd4a46210946bb8d9f13d859f0",
+      "at": "2026-12-31T09:22:34"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 磨砂麂皮与反绒革哑光面",
+      "alt": "处理后对照：完全零镜面反光，柔和吸收全部光线。 清晰显现顺毛浅暖亮驼与逆毛深焦糖暗绒对比。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Suede Matte Nap Contrast (磨砂麂皮与反绒革哑光面): 同一暖驼色方形皮革平铺锁死对照：光滑全粒面微反柔光 → 零镜面反光磨砂麂皮顺逆指抹浅暖与深焦糖色差",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1661/N1729/after",
+      "file": "after-d3ece63e.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "d3ece63eadc2af1a45bbdaa90eea972ebe65e42fdaf793739caeece4cd6e0e3a",
+      "at": "2026-12-31T09:22:34"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "N1999",
+  "items": [
+    {
+      "role": "video",
+      "subject": "深度一对一人物专访",
+      "alt": "素色灰墙自然窗光银发女建筑师切阳光木桌缩微建筑模型草稿",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for In-Depth 1-on-1 Profile (深度一对一人物专访): 1280x720 30fps 8.0s demonstrating 4-act timeline (静谧肖像, 娓娓道来, 案头佐证, 目光留白).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2095/N1999/video",
+      "file": "video-e78800f7.mp4",
+      "poster": "video-e78800f7.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "e78800f75d54522fb2396736a69cbdbb6c3c307d73594653f0e3d23456c189a8",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "深度一对一人物专访 · 主幕帧",
+      "alt": "素色灰墙自然窗光银发女建筑师切阳光木桌缩微建筑模型草稿",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for In-Depth 1-on-1 Profile (深度一对一人物专访): 1280x720 30fps 8.0s demonstrating 4-act timeline (静谧肖像, 娓娓道来, 案头佐证, 目光留白).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2095/N1999/cover",
+      "file": "example-9004380c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "aff17b1168f763199fffb685f12f2ddd178d8471c70c14168c6829a1fb4f3da2",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

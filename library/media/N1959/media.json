@@ -1,0 +1,61 @@
+{
+  "id": "N1959",
+  "items": [
+    {
+      "role": "video",
+      "subject": "多期合集编号与系列导视",
+      "alt": "左上朱红期号色块配合横向抽出的专题名带停留收回",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Series Episode Number Badge (多期合集编号与系列导视) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2032/N1959/video",
+      "file": "video-81d4d5d1.mp4",
+      "poster": "video-81d4d5d1.jpg",
+      "code": "video-81d4d5d1.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "81d4d5d11cea94305487d88d070072d9bf9241b9ae4db4a4fa9b63751afd2bfa",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 多期合集编号与系列导视",
+      "alt": "左上朱红期号色块配合横向抽出的专题名带停留收回",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Series Episode Number Badge (多期合集编号与系列导视) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2032/N1959/kf1",
+      "file": "kf1-81d4d5d1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "9e1f75b5d1721595f6a772d96626244396f66c3ff3809cdef02727b3eb50994a",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 多期合集编号与系列导视",
+      "alt": "左上朱红期号色块配合横向抽出的专题名带停留收回",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Series Episode Number Badge (多期合集编号与系列导视) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2032/N1959/kf2",
+      "file": "kf2-81d4d5d1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "8c5519073b43fc3399a16942ddcf6e6e0ddc994c4ab55726052fd4b9a8d44a52",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

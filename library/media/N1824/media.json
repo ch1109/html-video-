@@ -1,0 +1,62 @@
+{
+  "id": "N1824",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 构图锚点与视线落点匹配",
+      "alt": "书房右三分之一橙光小台灯 → 大海右三分之一橙光孤岛灯塔（像素重合落点匹配）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Anchor Point & Eyeline Match Cut (构图锚点与视线落点匹配): 书房右三分之一橙光小台灯 → 大海右三分之一橙光孤岛灯塔（像素重合落点匹配）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1824/N1824/video",
+      "file": "video-d8d538c1.mp4",
+      "poster": "video-d8d538c1.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "d8d538c185b68ad4d833a72fb82e609b2acde2abe14b139460754dde8fd0ab30",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 构图锚点与视线落点匹配",
+      "alt": "构图锚点与视线落点匹配前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Anchor Point & Eyeline Match Cut (构图锚点与视线落点匹配): 书房右三分之一橙光小台灯 → 大海右三分之一橙光孤岛灯塔（像素重合落点匹配）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1824/N1824/a",
+      "file": "a-0d59652f.mp4",
+      "poster": "a-0d59652f.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "0d59652f2e3079a82c55c0163e7e01a3f3ec16094cf5c969cf347395e04826a5",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 构图锚点与视线落点匹配",
+      "alt": "构图锚点与视线落点匹配后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Anchor Point & Eyeline Match Cut (构图锚点与视线落点匹配): 书房右三分之一橙光小台灯 → 大海右三分之一橙光孤岛灯塔（像素重合落点匹配）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1824/N1824/b",
+      "file": "b-a5abb549.mp4",
+      "poster": "b-a5abb549.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "a5abb549d1563055f9c9cae3f821634d74610d5c82db5c42817eb414ee955eb1",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>薄膜光学干涉彩虹场 · Thin-Film Interference Optics</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #111215;
+    color: #E8E6E1;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Offscreen buffer for physical thin-film interference field (high-craft optical specimen)
+  const SPEC_D = 432; // Rendered diameter on screen
+  const BUF_S = 360;  // Internal pixel buffer resolution (fast & smooth)
+  const offCanvas = document.createElement('canvas');
+  offCanvas.width = BUF_S;
+  offCanvas.height = BUF_S;
+  const offCtx = offCanvas.getContext('2d');
+  const offImg = offCtx.createImageData(BUF_S, BUF_S);
+  const offData = offImg.data;
+
+  // Spectral integration table: 9 visible wavelengths (nm) with CIE-inspired RGB weights
+  // Calibrated for restrained, physically authentic soap/oil film tones (no neon clipping)
+  const SPECTRA = [
+    { wl: 410, r: 0.14, g: 0.02, b: 0.42 },
+    { wl: 445, r: 0.06, g: 0.10, b: 0.62 },
+    { wl: 480, r: 0.02, g: 0.34, b: 0.48 },
+    { wl: 515, r: 0.08, g: 0.56, b: 0.18 },
+    { wl: 550, r: 0.32, g: 0.58, b: 0.04 },
+    { wl: 580, r: 0.56, g: 0.44, b: 0.01 },
+    { wl: 610, r: 0.62, g: 0.22, b: 0.01 },
+    { wl: 645, r: 0.48, g: 0.06, b: 0.02 },
+    { wl: 680, r: 0.22, g: 0.01, b: 0.02 }
+  ];
+
+  // Normalize weights so white (R=1 across all lambda) maps cleanly to ~1.0
+  let sumR = 0, sumG = 0, sumB = 0;
+  for (let i = 0; i < SPECTRA.length; i++) {
+    sumR += SPECTRA[i].r;
+    sumG += SPECTRA[i].g;
+    sumB += SPECTRA[i].b;
+  }
+  const WL_COUNT = SPECTRA.length;
+  const WL_ARR = new Float32Array(WL_COUNT);
+  const WR_ARR = new Float32Array(WL_COUNT);
+  const WG_ARR = new Float32Array(WL_COUNT);
+  const WB_ARR = new Float32Array(WL_COUNT);
+  for (let i = 0; i < WL_COUNT; i++) {
+    WL_ARR[i] = SPECTRA[i].wl;
+    WR_ARR[i] = SPECTRA[i].r / sumR;
+    WG_ARR[i] = SPECTRA[i].g / sumG;
+    WB_ARR[i] = SPECTRA[i].b / sumB;
+  }
+
+  // Precompute Lookup Table for OPD (optical path difference 2*n*d*cosTheta) from 0..2600 nm
+  const LUT_MAX = 2600;
+  const LUT_R = new Uint8Array(LUT_MAX + 1);
+  const LUT_G = new Uint8Array(LUT_MAX + 1);
+  const LUT_B = new Uint8Array(LUT_MAX + 1);
+
+  const PI = Math.PI;
+  for (let opd = 0; opd <= LUT_MAX; opd++) {
+    let r = 0, g = 0, b = 0;
+    for (let k = 0; k < WL_COUNT; k++) {
+      // Phase shift pi at air-film interface => constructive interference when sin^2(pi * opd / wl) = 1
+      // Coherence envelope subtly damps very high orders as in real white-light interferometry
+      const phase = (PI * opd) / WL_ARR[k];
+      const s = Math.sin(phase);
+      const coh = Math.exp(-opd * 0.00022);
+      const refl = 0.5 + (s * s - 0.5) * coh;
+      r += refl * WR_ARR[k];
+      g += refl * WG_ARR[k];
+      b += refl * WB_ARR[k];
+    }
+    // Restrained museum-grade desaturation & tonal curve (cool silver -> champagne -> teal -> muted rose)
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    const sat = 0.84;
+    r = lum + (r - lum) * sat;
+    g = lum + (g - lum) * sat;
+    b = lum + (b - lum) * sat;
+
+    // Soft S-curve gamma for authentic metallic-iridescent sheen
+    r = Math.pow(Math.max(0, Math.min(1, r * 1.12)), 0.88);
+    g = Math.pow(Math.max(0, Math.min(1, g * 1.12)), 0.88);
+    b = Math.pow(Math.max(0, Math.min(1, b * 1.12)), 0.88);
+
+    LUT_R[opd] = Math.round(r * 242);
+    LUT_G[opd] = Math.round(g * 242);
+    LUT_B[opd] = Math.round(b * 246);
+  }
+
+  // Precompute optical wedge strip canvas (120nm -> 680nm at normal incidence, n=1.333)
+  const RULER_W = 860;
+  const RULER_H = 26;
+  const wedgeCanvas = document.createElement('canvas');
+  wedgeCanvas.width = RULER_W;
+  wedgeCanvas.height = RULER_H;
+  const wCtx = wedgeCanvas.getContext('2d');
+  const wImg = wCtx.createImageData(RULER_W, RULER_H);
+  const wData = wImg.data;
+  const N_FILM = 1.333;
+  const D_MIN = 120;
+  const D_MAX = 680;
+
+  for (let x = 0; x < RULER_W; x++) {
+    const u = x / (RULER_W - 1);
+    const dNm = D_MIN + u * (D_MAX - D_MIN);
+    const opd = Math.min(LUT_MAX, Math.round(2 * N_FILM * dNm));
+    const cr = LUT_R[opd];
+    const cg = LUT_G[opd];
+    const cb = LUT_B[opd];
+    for (let y = 0; y < RULER_H; y++) {
+      const idx = (y * RULER_W + x) * 4;
+      // Subtle vertical sheen on the optical scale bar
+      const vShade = 0.84 + 0.16 * Math.sin((y / RULER_H) * PI);
+      wData[idx] = Math.round(cr * vShade);
+      wData[idx + 1] = Math.round(cg * vShade);
+      wData[idx + 2] = Math.round(cb * vShade);
+      wData[idx + 3] = 255;
+    }
+  }
+  wCtx.putImageData(wImg, 0, 0);
+
+  // Precompute geometry map for the circular thin-film specimen
+  const radMap = new Float32Array(BUF_S * BUF_S);
+  const cosMap = new Float32Array(BUF_S * BUF_S);
+  const nxMap = new Float32Array(BUF_S * BUF_S);
+  const nyMap = new Float32Array(BUF_S * BUF_S);
+  const fresnelMap = new Float32Array(BUF_S * BUF_S);
+
+  const half = BUF_S * 0.5;
+  for (let y = 0; y < BUF_S; y++) {
+    const dy = (y + 0.5 - half) / half;
+    for (let x = 0; x < BUF_S; x++) {
+      const dx = (x + 0.5 - half) / half;
+      const r2 = dx * dx + dy * dy;
+      const idx = y * BUF_S + x;
+      const r = Math.sqrt(r2);
+      radMap[idx] = r;
+      nxMap[idx] = dx;
+      nyMap[idx] = dy;
+      if (r < 1.0) {
+        // Spherical thin-film dome incidence angle theta_i => refracted cos(theta_t) via Snell's law
+        const sinTi = r * 0.94;
+        const sinTt = sinTi / N_FILM;
+        const cosTt = Math.sqrt(Math.max(0.01, 1.0 - sinTt * sinTt));
+        cosMap[idx] = cosTt;
+        // Schlick-inspired Fresnel reflectance boost near limb + subtle dark-field studio rim
+        const cosTi = Math.sqrt(Math.max(0.0, 1.0 - sinTi * sinTi));
+        const schlick = 0.16 + 0.84 * Math.pow(1.0 - cosTi, 2.6);
+        fresnelMap[idx] = schlick;
+      } else {
+        cosMap[idx] = 0;
+        fresnelMap[idx] = 0;
+      }
+    }
+  }
+
+  function renderFrame(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const u = Math.max(0, Math.min(1, sec / DURATION));
+    // Smooth continuous sweep from 120nm to 680nm over 0..5.0s
+    const dBase = D_MIN + u * (D_MAX - D_MIN);
+
+    // 1. Darkroom studio backdrop (#111215)
+    ctx.fillStyle = '#111215';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle radial optical vignette around specimen center
+    const cx = 640;
+    const cy = 342;
+    const bgGrad = ctx.createRadialGradient(cx, cy, 80, cx, cy, 460);
+    bgGrad.addColorStop(0, 'rgba(34, 38, 46, 0.42)');
+    bgGrad.addColorStop(0.65, 'rgba(20, 22, 27, 0.18)');
+    bgGrad.addColorStop(1, 'rgba(17, 18, 21, 0)');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Compute thin-film interference buffer
+    const phase1 = t * 1.15;
+    const phase2 = t * 0.82;
+    const swirlA = Math.sin(t * 0.65);
+    const swirlB = Math.cos(t * 0.65);
+
+    for (let i = 0; i < BUF_S * BUF_S; i++) {
+      const r = radMap[i];
+      const p4 = i * 4;
+      if (r >= 1.0) {
+        offData[p4] = 17;
+        offData[p4 + 1] = 18;
+        offData[p4 + 2] = 21;
+        offData[p4 + 3] = 0;
+        continue;
+      }
+
+      const x = nxMap[i];
+      const y = nyMap[i];
+      // Organic gravity-drainage gradient (thicker at bottom, thinner at apex) + Marangoni fluid swirls
+      const rx = x * swirlB - y * swirlA;
+      const ry = x * swirlA + y * swirlB;
+      const wave1 = Math.sin(rx * 3.1 + phase1) * Math.cos(ry * 2.7 - phase2);
+      const wave2 = Math.sin((x * 4.4 - y * 3.8) + phase2 * 1.3 + wave1 * 0.9);
+      const drainage = (y * 0.55 + 0.15 * x) * 95.0;
+      const localD = Math.max(45, dBase + drainage + wave1 * 48.0 + wave2 * 22.0);
+
+      // Physical optical path difference: delta = 2 * n * d * cos(theta_t)
+      const opd = Math.min(LUT_MAX, Math.max(0, Math.round(2.0 * N_FILM * localD * cosMap[i])));
+
+      // Subtle softbox specular key-light highlight on upper-left dome curvature
+      const lx = x + 0.42;
+      const ly = y + 0.44;
+      const specDist = lx * lx + ly * ly;
+      const softKey = Math.exp(-specDist * 6.5) * 34;
+
+      // Combine Fresnel intensity and base internal illumination so center stays legible and rim gleams
+      const intensity = 0.48 + 0.52 * fresnelMap[i];
+      // Smooth anti-aliased edge
+      const edgeAlpha = r > 0.985 ? Math.max(0, (1.0 - r) / 0.015) : 1.0;
+
+      const rVal = Math.min(255, Math.round(LUT_R[opd] * intensity + softKey));
+      const gVal = Math.min(255, Math.round(LUT_G[opd] * intensity + softKey * 0.98));
+      const bVal = Math.min(255, Math.round(LUT_B[opd] * intensity + softKey * 0.95));
+
+      offData[p4] = rVal;
+      offData[p4 + 1] = gVal;
+      offData[p4 + 2] = bVal;
+      offData[p4 + 3] = Math.round(edgeAlpha * 255);
+    }
+
+    offCtx.putImageData(offImg, 0, 0);
+
+    // 3. Draw precision optical mount rings & hairline reticle behind specimen
+    ctx.save();
+    ctx.strokeStyle = 'rgba(226, 224, 218, 0.14)';
+    ctx.lineWidth = 1;
+    const outerR = SPEC_D * 0.5 + 24;
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerR, 0, PI * 2);
+    ctx.stroke();
+
+    // Degree tick marks around outer optical goniometer ring
+    for (let deg = 0; deg < 360; deg += 5) {
+      const ang = (deg * PI) / 180;
+      const major = deg % 30 === 0;
+      const r0 = outerR;
+      const r1 = outerR + (major ? 9 : 4);
+      ctx.strokeStyle = major ? 'rgba(226, 224, 218, 0.34)' : 'rgba(226, 224, 218, 0.13)';
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+      ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+      ctx.stroke();
+    }
+
+    // Subtle horizontal & vertical optical axis hairlines outside ring
+    ctx.strokeStyle = 'rgba(226, 224, 218, 0.10)';
+    ctx.beginPath();
+    ctx.moveTo(cx - outerR - 46, cy);
+    ctx.lineTo(cx - outerR - 14, cy);
+    ctx.moveTo(cx + outerR + 14, cy);
+    ctx.lineTo(cx + outerR + 46, cy);
+    ctx.moveTo(cx, cy - outerR - 26);
+    ctx.lineTo(cx, cy - outerR - 12);
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Composite thin-film specimen onto main canvas
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(offCanvas, cx - SPEC_D * 0.5, cy - SPEC_D * 0.5, SPEC_D, SPEC_D);
+
+    // Ultra-crisp inner bezel rim around specimen
+    ctx.strokeStyle = 'rgba(240, 238, 232, 0.24)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, SPEC_D * 0.5, 0, PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. Left-side optical equation & live parameter column (restrained museum typography)
+    ctx.save();
+    const leftX = 56;
+    ctx.fillStyle = '#E8E6E1';
+    ctx.font = '500 18px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('薄膜光学干涉彩虹场', leftX, 58);
+
+    ctx.fillStyle = '#7F848E';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('THIN-FILM INTERFERENCE OPTICS  ·  SPECIMEN 01', leftX, 79);
+
+    // Hairline rule under title
+    ctx.strokeStyle = 'rgba(232, 230, 225, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(leftX, 94);
+    ctx.lineTo(leftX + 260, 94);
+    ctx.stroke();
+
+    // Left optical telemetry block (aligned cleanly away from central dome)
+    ctx.fillStyle = '#7F848E';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('OPTICAL PATH DIFFERENCE', leftX, 248);
+    ctx.fillStyle = '#DCD9D2';
+    ctx.font = '400 15px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('δ = 2 n d · cos θ', leftX, 272);
+
+    ctx.fillStyle = '#7F848E';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('REFRACTIVE INDEX', leftX, 318);
+    ctx.fillStyle = '#DCD9D2';
+    ctx.font = '400 14px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('n = 1.333  (AQUEOUS FILM)', leftX, 340);
+
+    const opdCenter = Math.round(2 * N_FILM * dBase);
+    const orderNum = (opdCenter / 550).toFixed(2);
+    ctx.fillStyle = '#7F848E';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('INTERFERENCE ORDER (550nm)', leftX, 386);
+    ctx.fillStyle = '#DCD9D2';
+    ctx.font = '400 14px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('m = ' + orderNum + ' λ', leftX, 408);
+
+    // 6. Right-side live thickness readout
+    const rightX = 1224;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#7F848E';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('FILM THICKNESS  d(t)', rightX, 56);
+
+    ctx.fillStyle = '#F0EEE9';
+    ctx.font = '400 32px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(Math.round(dBase).toString().padStart(3, '0') + ' nm', rightX, 92);
+
+    ctx.fillStyle = '#7F848E';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('CENTRAL OPD  δ₀ = ' + opdCenter + ' nm', rightX, 114);
+
+    // Right side order legend
+    const orderLabel = dBase < 260 ? '一阶干涉 · 冷银至香槟金'
+      : (dBase < 470 ? '二阶干涉 · 幽青至品红过渡' : '三阶干涉 · 柔青铜与淡紫环');
+    ctx.fillStyle = '#A8ACB4';
+    ctx.font = '400 12px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText(orderLabel, rightX, 342);
+    ctx.fillStyle = '#6D727B';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('t = ' + t.toFixed(2) + ' s / 5.00 s', rightX, 364);
+    ctx.restore();
+
+    // 7. Bottom Optical Thickness Scale Bar (120nm -> 680nm)
+    const barX = (W - RULER_W) * 0.5;
+    const barY = 626;
+
+    ctx.save();
+    // Draw precomputed physical Newton interference color wedge
+    ctx.drawImage(wedgeCanvas, barX, barY);
+
+    // Crisp hairline border around scale bar
+    ctx.strokeStyle = 'rgba(232, 230, 225, 0.25)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(barX + 0.5, barY + 0.5, RULER_W - 1, RULER_H - 1);
+
+    // Ruler ticks & nanometer labels
+    const ticks = [120, 200, 280, 360, 440, 520, 600, 680];
+    ctx.textAlign = 'center';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    for (let i = 0; i < ticks.length; i++) {
+      const nm = ticks[i];
+      const tx = barX + ((nm - D_MIN) / (D_MAX - D_MIN)) * RULER_W;
+      ctx.strokeStyle = 'rgba(232, 230, 225, 0.32)';
+      ctx.beginPath();
+      ctx.moveTo(tx, barY + RULER_H);
+      ctx.lineTo(tx, barY + RULER_H + 6);
+      ctx.stroke();
+      ctx.fillStyle = '#8A8F99';
+      ctx.fillText(nm + 'nm', tx, barY + RULER_H + 20);
+    }
+
+    // Active optical thickness indicator cursor
+    const curX = barX + u * RULER_W;
+    ctx.strokeStyle = '#F5F3EE';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(curX, barY - 8);
+    ctx.lineTo(curX, barY + RULER_H + 6);
+    ctx.stroke();
+
+    // Small downward triangle marker above bar
+    ctx.fillStyle = '#F5F3EE';
+    ctx.beginPath();
+    ctx.moveTo(curX, barY - 2);
+    ctx.lineTo(curX - 4.5, barY - 9);
+    ctx.lineTo(curX + 4.5, barY - 9);
+    ctx.closePath();
+    ctx.fill();
+
+    // Scale label on left of bar
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9A9EA6';
+    ctx.font = '400 11px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('光学厚度标尺  120–680 nm', barX, barY - 12);
+    ctx.restore();
+  }
+
+  // Deterministic export API
+  window.seekTo = function (sec) {
+    const s = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    renderFrame(s);
+  };
+
+  // Render initial frame synchronously before signaling ready
+  renderFrame(0);
+  window.__ready = true;
+
+  // Interactive loop when not in ?export=1 mode
+  if (!IS_EXPORT) {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

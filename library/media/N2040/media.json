@@ -1,0 +1,39 @@
+{
+  "id": "N2040",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "无线电与扬声器介质化滤波",
+      "alt": "四档介质对照：全频干声 → 电话听筒带通 → 战术对讲机咔哒底噪 → 大厅广播喇叭腔体反射",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Radio & Speaker Media Filtering (无线电与扬声器介质化滤波): 四档介质对照：全频干声 → 电话听筒带通 → 战术对讲机咔哒底噪 → 大厅广播喇叭腔体反射 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2160/N2040/audio",
+      "file": "audio-1bba22a4.wav",
+      "type": "audio",
+      "seconds": 15.0,
+      "lufs": -10.6,
+      "qualityScore": 96,
+      "sha": "1bba22a4d95bbf87a40810a004ee11b96d8ffcf59d72898ef797a918aec9b71f",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "无线电与扬声器介质化滤波 · 声学频谱波形图",
+      "alt": "四档介质对照：全频干声 → 电话听筒带通 → 战术对讲机咔哒底噪 → 大厅广播喇叭腔体反射（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Radio & Speaker Media Filtering (无线电与扬声器介质化滤波): 四档介质对照：全频干声 → 电话听筒带通 → 战术对讲机咔哒底噪 → 大厅广播喇叭腔体反射 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2160/N2040/spectrogram",
+      "file": "example-931c6784.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "931c67842b196c730cd9d4b49687b6fe3c0c0167ece9981e9a61937825bcedb8",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

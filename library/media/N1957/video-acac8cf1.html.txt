@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-08 画中画反应联动框</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #1E1915;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    function sampleX(t) {
+      return ((1 - 3 * p2x + 3 * p1x) * t + (3 * p2x - 6 * p1x)) * t * t + 3 * p1x * t;
+    }
+    function sampleY(t) {
+      return ((1 - 3 * p2y + 3 * p1y) * t + (3 * p2y - 6 * p1y)) * t * t + 3 * p1y * t;
+    }
+    function sampleDX(t) {
+      return (3 * (1 - 3 * p2x + 3 * p1x) * t + 2 * (3 * p2x - 6 * p1x)) * t + 3 * p1x;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleDX(t);
+        if (Math.abs(dx) < 1e-6) break;
+        t -= (sampleX(t) - x) / dx;
+      }
+      return sampleY(clamp(t, 0, 1));
+    };
+  }
+
+  const easeSmooth = cubicBezier(0.22, 1, 0.36, 1);
+
+  // Compute playback clock for source film:
+  // 0.0 - 2.0s: plays continuously (filmT = sec)
+  // 2.0 - 4.0s: frozen at filmT = 2.0
+  // 4.0 - 5.0s: resumes smoothly from 2.0 -> 3.0
+  function getFilmTime(sec) {
+    if (sec <= 2.0) return sec;
+    if (sec <= 4.0) return 2.0;
+    return 2.0 + (sec - 4.0);
+  }
+
+  // Compute PiP expand factor (0 = compact top-right playing, 1 = dominant right paused breakdown)
+  function getExpandFactor(sec) {
+    if (sec < 2.0) return 0;
+    if (sec < 4.0) return easeSmooth(clamp((sec - 2.0) / 0.55, 0, 1));
+    return 1 - easeSmooth(clamp((sec - 4.0) / 0.55, 0, 1));
+  }
+
+  function drawSourceFilm(filmT, expandF) {
+    // Warm amber editorial geometric animation backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#2B2118');
+    bg.addColorStop(0.55, '#3E2E20');
+    bg.addColorStop(1, '#231A13');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Warm radial studio glow centered in left-main area
+    const cx = lerp(520, 355, expandF * 0.45);
+    const cy = 360;
+    const glow = ctx.createRadialGradient(cx, cy, 40, cx, cy, 440);
+    glow.addColorStop(0, 'rgba(238, 174, 88, 0.36)');
+    glow.addColorStop(0.55, 'rgba(196, 118, 56, 0.14)');
+    glow.addColorStop(1, 'rgba(196, 118, 56, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Swiss background geometric grid lines inside source film
+    ctx.save();
+    ctx.strokeStyle = 'rgba(246, 228, 198, 0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 128; x <= 1152; x += 128) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (let y = 72; y <= 648; y += 144) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    // Kinetic Bauhaus / Swiss amber geometric animation driven by filmT
+    ctx.translate(cx, cy);
+
+    // Outer calibrated ring
+    const rot1 = filmT * 0.85;
+    ctx.strokeStyle = 'rgba(244, 219, 178, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, 215, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Rotating warm amber thick arc
+    ctx.save();
+    ctx.rotate(rot1);
+    ctx.strokeStyle = '#E59F49';
+    ctx.lineWidth = 22;
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.arc(0, 0, 178, -0.4, 2.05);
+    ctx.stroke();
+
+    // Counter-balanced cream bar
+    ctx.fillStyle = '#F3E5CE';
+    ctx.fillRect(-165, -7, 118, 14);
+    ctx.restore();
+
+    // Inner counter-rotating terracotta semicircle & architectural block
+    ctx.save();
+    ctx.rotate(-filmT * 1.25 + 0.5);
+    ctx.fillStyle = '#C96838';
+    ctx.beginPath();
+    ctx.arc(0, 0, 112, 0, Math.PI);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#F4C57A';
+    ctx.beginPath();
+    ctx.arc(0, 0, 52, Math.PI, Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Orbiting cream satellite & hairline axis
+    const orbAngle = filmT * 1.75 - 0.6;
+    const ox = Math.cos(orbAngle) * 215;
+    const oy = Math.sin(orbAngle) * 215;
+    ctx.strokeStyle = 'rgba(245, 229, 206, 0.45)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(ox, oy);
+    ctx.stroke();
+
+    ctx.fillStyle = '#F5E7CF';
+    ctx.beginPath();
+    ctx.arc(ox, oy, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Center pivot
+    ctx.fillStyle = '#1E1915';
+    ctx.beginPath();
+    ctx.arc(0, 0, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#F5E7CF';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Subtle animated progress bar at bottom-left safe zone for source film
+    ctx.restore();
+    ctx.save();
+    const barX = 128;
+    const barY = 636;
+    const barW = lerp(520, 380, expandF);
+    ctx.fillStyle = 'rgba(245, 231, 207, 0.16)';
+    ctx.fillRect(barX, barY, barW, 3);
+    ctx.fillStyle = expandF > 0.5 ? '#C83E2B' : '#E59F49';
+    ctx.fillRect(barX, barY, barW * clamp(filmT / 3.0, 0, 1), 3);
+
+    ctx.fillStyle = 'rgba(245, 231, 207, 0.65)';
+    ctx.font = '500 12px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('SOURCE CLIP  00:0' + filmT.toFixed(2), barX, barY - 10);
+    ctx.restore();
+
+    // Gentle dimming veil when paused for breakdown
+    if (expandF > 0.001) {
+      ctx.fillStyle = 'rgba(16, 13, 10,' + (0.42 * expandF).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle keyframe freeze crosshair on the frozen geometric subject
+      ctx.save();
+      ctx.globalAlpha = expandF * 0.72;
+      ctx.strokeStyle = '#F3E5CE';
+      ctx.lineWidth = 1;
+      const fx = cx;
+      const fy = cy;
+      ctx.beginPath();
+      ctx.moveTo(fx - 26, fy);
+      ctx.lineTo(fx - 10, fy);
+      ctx.moveTo(fx + 10, fy);
+      ctx.lineTo(fx + 26, fy);
+      ctx.moveTo(fx, fy - 26);
+      ctx.lineTo(fx, fy - 10);
+      ctx.moveTo(fx, fy + 10);
+      ctx.lineTo(fx, fy + 26);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawPipWindow(sec, expandF) {
+    // 16:9 compact top-right: 304x171 at (848, 72) -> right edge 1152 (10% safe)
+    // 16:9 dominant right:    560x315 at (592, 202) -> right edge 1152 (10% safe)
+    const w = lerp(304, 560, expandF);
+    const h = w * 9 / 16;
+    const x = lerp(848, 592, expandF);
+    const y = lerp(72, 202, expandF);
+
+    const isPaused = expandF >= 0.45;
+
+    // Subtle leader line connecting frozen source frame to enlarged reaction window
+    if (expandF > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = expandF * 0.55;
+      ctx.strokeStyle = '#E59F49';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(470, 360);
+      ctx.lineTo(x, y + h * 0.5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#E59F49';
+      ctx.beginPath();
+      ctx.arc(470, 360, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Soft elevation shadow under PiP frame
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0,' + lerp(0.32, 0.52, expandF).toFixed(2) + ')';
+    ctx.shadowBlur = lerp(18, 36, expandF);
+    ctx.shadowOffsetY = lerp(8, 16, expandF);
+    ctx.fillStyle = '#2A2724';
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+
+    // Clip inside PiP 16:9 viewport
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+
+    // Reaction host studio backdrop inside PiP
+    const pBg = ctx.createLinearGradient(x, y, x + w, y + h);
+    pBg.addColorStop(0, '#DED8CE');
+    pBg.addColorStop(1, '#BFB7A9');
+    ctx.fillStyle = pBg;
+    ctx.fillRect(x, y, w, h);
+
+    // Subtle warm key-light glow inside reaction room
+    const pGlow = ctx.createRadialGradient(x + w * 0.25, y + h * 0.2, 10, x + w * 0.3, y + h * 0.3, w * 0.75);
+    pGlow.addColorStop(0, 'rgba(255, 249, 238, 0.55)');
+    pGlow.addColorStop(1, 'rgba(255, 249, 238, 0)');
+    ctx.fillStyle = pGlow;
+    ctx.fillRect(x, y, w, h);
+
+    // Abstract host/commentator bust silhouette with subtle natural motion
+    const nod = Math.sin(sec * 2.4) * (isPaused ? 3.5 : 1.5);
+    const scale = w / 304;
+    ctx.save();
+    ctx.translate(x + w * 0.52, y + h * 0.62 + nod * 0.4);
+    ctx.scale(scale, scale);
+
+    // Shoulders
+    ctx.fillStyle = '#3B3632';
+    ctx.beginPath();
+    ctx.moveTo(-105, 95);
+    ctx.bezierCurveTo(-92, 26, -54, 6, -18, 2);
+    ctx.lineTo(18, 2);
+    ctx.bezierCurveTo(54, 6, 92, 26, 105, 95);
+    ctx.closePath();
+    ctx.fill();
+
+    // Head
+    ctx.fillStyle = '#4A433D';
+    ctx.beginPath();
+    ctx.ellipse(0, -34 + nod * 0.3, 28, 35, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle warm key-light rim on face
+    ctx.strokeStyle = 'rgba(250, 240, 224, 0.42)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(0, -34 + nod * 0.3, 27, 2.2, 3.9);
+    ctx.stroke();
+
+    // Minimalist broadcast microphone boom silhouette on lower right
+    ctx.strokeStyle = '#24211E';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(96, 85);
+    ctx.lineTo(44, 24);
+    ctx.stroke();
+    ctx.fillStyle = '#1E1C1A';
+    ctx.beginPath();
+    ctx.ellipse(40, 20, 7, 11, -0.7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle bottom scrim inside PiP for status pill legibility
+    const bScrim = ctx.createLinearGradient(x, y + h - 54, x, y + h);
+    bScrim.addColorStop(0, 'rgba(20, 18, 16, 0)');
+    bScrim.addColorStop(1, 'rgba(20, 18, 16, 0.48)');
+    ctx.fillStyle = bScrim;
+    ctx.fillRect(x, y + h - 54, w, 54);
+    ctx.restore();
+
+    // Crisp hairline border around PiP frame (shifts subtly to warm vermilion accent on pause)
+    ctx.save();
+    ctx.strokeStyle = isPaused ? 'rgba(200, 62, 43, 0.92)' : 'rgba(246, 242, 234, 0.72)';
+    ctx.lineWidth = isPaused ? 2 : 1.25;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+
+    // Status pill at bottom-left inside PiP frame
+    const badgeLabel = isPaused ? '暂停拆解 · 关键帧' : '播放中 · 同步';
+    const fontSize = Math.round(lerp(13, 15, expandF));
+    ctx.font = '600 ' + fontSize + 'px ' + FONT_SANS;
+    const tw = ctx.measureText(badgeLabel).width;
+    const padX = lerp(12, 15, expandF);
+    const pillH = lerp(26, 32, expandF);
+    const pillW = tw + padX * 2 + 16;
+    const pillX = x + lerp(12, 18, expandF);
+    const pillY = y + h - pillH - lerp(12, 18, expandF);
+
+    ctx.fillStyle = 'rgba(20, 18, 16, 0.88)';
+    ctx.fillRect(pillX, pillY, pillW, pillH);
+
+    // Status dot: green (#2E9E5B) when playing, vermilion (#D13B2C) when paused
+    const dotPulse = isPaused ? 1 : (0.72 + 0.28 * Math.sin(sec * 6.5));
+    ctx.fillStyle = isPaused ? '#D13B2C' : 'rgba(46, 178, 98,' + dotPulse.toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.arc(pillX + 13, pillY + pillH * 0.5, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#F6F3EC';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badgeLabel, pillX + 24, pillY + pillH * 0.5 + 0.5);
+
+    ctx.restore();
+  }
+
+  function drawSafeGuide(sec) {
+    if (isExport) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 231, 207, 0.48)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s', 128, 52);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    const filmT = getFilmTime(t);
+    const expandF = getExpandFactor(t);
+    drawSourceFilm(filmT, expandF);
+    drawPipWindow(t, expandF);
+    drawSafeGuide(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

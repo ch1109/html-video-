@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>W1744 · 路径切线朝向与约束跟随</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #121316;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  const COLOR = {
+    bg: '#121316',
+    ink: '#F4F5F7',
+    sub: '#8E929E',
+    muted: '#555966',
+    grid: '#1C1E24',
+    line: '#262932',
+    track: '#313542',
+    trackCenter: '#464C5E',
+    red: '#D93829',
+    redSoft: 'rgba(217, 56, 41, 0.25)',
+    blue: '#4B82F0',
+    ghostFill: 'rgba(148, 154, 170, 0.24)',
+    ghostStroke: 'rgba(176, 182, 198, 0.62)'
+  };
+
+  // Closed smooth double-lobe cubic Bezier track (4 symmetric C2 segments)
+  // Centered at (640, 356), spanning roughly x: [145, 1135], y: [185, 527]
+  const CX = 640;
+  const CY = 356;
+  const RX = 468;
+  const RY = 178;
+
+  // Smooth closed figure-eight curve with rounded lobes (Gerono-like refined parametric spline)
+  function evalRawCurve(u) {
+    const t = u * Math.PI * 2;
+    const x = CX + RX * Math.sin(t);
+    const y = CY + RY * Math.sin(t) * Math.cos(t) * 1.92;
+    return { x, y };
+  }
+
+  // Arc-length parameterization lookup table for perfectly uniform speed
+  const LUT_N = 1200;
+  const lutPts = [];
+  const lutLen = new Float64Array(LUT_N + 1);
+  {
+    let acc = 0;
+    let prev = evalRawCurve(0);
+    lutPts.push(prev);
+    lutLen[0] = 0;
+    for (let i = 1; i <= LUT_N; i++) {
+      const p = evalRawCurve(i / LUT_N);
+      acc += Math.hypot(p.x - prev.x, p.y - prev.y);
+      lutPts.push(p);
+      lutLen[i] = acc;
+      prev = p;
+    }
+    const totalLen = acc;
+    for (let i = 0; i <= LUT_N; i++) {
+      lutLen[i] /= totalLen;
+    }
+  }
+
+  function sampleTrack(sNorm) {
+    const s = ((sNorm % 1) + 1) % 1;
+    // Binary search in lutLen
+    let lo = 0;
+    let hi = LUT_N;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (lutLen[mid] < s) lo = mid + 1;
+      else hi = mid;
+    }
+    const idx = Math.max(1, lo);
+    const l0 = lutLen[idx - 1];
+    const l1 = lutLen[idx];
+    const f = (l1 > l0) ? (s - l0) / (l1 - l0) : 0;
+    const u = ((idx - 1) + f) / LUT_N;
+
+    const p = evalRawCurve(u);
+    const eps = 1e-4;
+    const pPrev = evalRawCurve(u - eps);
+    const pNext = evalRawCurve(u + eps);
+    const dx = pNext.x - pPrev.x;
+    const dy = pNext.y - pPrev.y;
+    const mag = Math.hypot(dx, dy) || 1;
+    const tx = dx / mag;
+    const ty = dy / mag;
+    const angle = Math.atan2(ty, tx);
+
+    // Second derivative for curvature indication
+    const ddx = (pNext.x - 2 * p.x + pPrev.x) / (eps * eps);
+    const ddy = (pNext.y - 2 * p.y + pPrev.y) / (eps * eps);
+    const speed = mag / (2 * eps);
+    const kappa = (dx * ddy - dy * ddx) / (Math.pow(speed, 3) * (2 * eps) || 1);
+
+    return { x: p.x, y: p.y, tx, ty, angle, kappa };
+  }
+
+  function drawPaperPlane(x, y, angle, style) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    // Sleek Swiss geometric dart / paper-plane silhouette pointing along +X
+    if (style === 'active') {
+      // Upper wing
+      ctx.beginPath();
+      ctx.moveTo(28, 0);
+      ctx.lineTo(-22, -16);
+      ctx.lineTo(-12, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      // Lower wing (slightly shaded for sculptural depth)
+      ctx.beginPath();
+      ctx.moveTo(28, 0);
+      ctx.lineTo(-12, 0);
+      ctx.lineTo(-22, 16);
+      ctx.closePath();
+      ctx.fillStyle = '#D5D8E0';
+      ctx.fill();
+
+      // Vermilion center spine & tail accent
+      ctx.beginPath();
+      ctx.moveTo(28, 0);
+      ctx.lineTo(-15, 0);
+      ctx.strokeStyle = COLOR.red;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Subtle center dot at pivot
+      ctx.fillStyle = COLOR.red;
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Ghost FIXED 0° dart
+      ctx.beginPath();
+      ctx.moveTo(26, 0);
+      ctx.lineTo(-20, -15);
+      ctx.lineTo(-11, 0);
+      ctx.lineTo(-20, 15);
+      ctx.closePath();
+      ctx.fillStyle = COLOR.ghostFill;
+      ctx.fill();
+      ctx.strokeStyle = COLOR.ghostStroke;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Fixed 0° horizontal spine
+      ctx.beginPath();
+      ctx.moveTo(-20, 0);
+      ctx.lineTo(26, 0);
+      ctx.strokeStyle = 'rgba(176, 182, 198, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = COLOR.sub;
+      ctx.beginPath();
+      ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawHeader(sec) {
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('F07-P1-02  /  W1744', 56, 40);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 22px ${FONT_SANS}`;
+    ctx.fillText('路径切线朝向与约束跟随', 56, 70);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText('ORIENT ALONG PATH  ·  θ = atan2(dy, dx)', 322, 70);
+
+    const tStr = sec.toFixed(2).padStart(4, '0');
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(`t = ${tStr}s / 4.00s`, W - 56, 54);
+
+    const barW = 160;
+    const barX = W - 56 - barW;
+    const barY = 66;
+    ctx.fillStyle = COLOR.line;
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = COLOR.red;
+    ctx.fillRect(barX, barY, barW * (sec / DURATION), 2);
+
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 92);
+    ctx.lineTo(W - 56, 92);
+    ctx.stroke();
+  }
+
+  function drawGrid() {
+    ctx.save();
+    ctx.strokeStyle = COLOR.grid;
+    ctx.lineWidth = 1;
+    const step = 64;
+    for (let x = 64; x < W; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 108);
+      ctx.lineTo(x, 588);
+      ctx.stroke();
+    }
+    for (let y = 132; y < 588; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(56, y);
+      ctx.lineTo(W - 56, y);
+      ctx.stroke();
+    }
+
+    // Center axes crosshair
+    ctx.strokeStyle = '#22252E';
+    ctx.beginPath();
+    ctx.moveTo(56, CY);
+    ctx.lineTo(W - 56, CY);
+    ctx.moveTo(CX, 114);
+    ctx.lineTo(CX, 584);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTrack(activeS) {
+    ctx.save();
+
+    // Soft track channel
+    ctx.beginPath();
+    for (let i = 0; i <= 360; i++) {
+      const p = evalRawCurve(i / 360);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+    ctx.lineWidth = 18;
+    ctx.stroke();
+
+    // Crisp main spline
+    ctx.strokeStyle = COLOR.track;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Subtle tick marks along the loop
+    ctx.strokeStyle = '#2B2F3C';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 48; i++) {
+      const st = sampleTrack(i / 48);
+      const nx = -st.ty;
+      const ny = st.tx;
+      ctx.beginPath();
+      ctx.moveTo(st.x - nx * 4, st.y - ny * 4);
+      ctx.lineTo(st.x + nx * 4, st.y + ny * 4);
+      ctx.stroke();
+    }
+
+    // Active glider trailing wake along the path
+    const trailSteps = 60;
+    const trailLen = 0.14;
+    for (let i = 0; i < trailSteps; i++) {
+      const f0 = i / trailSteps;
+      const f1 = (i + 1) / trailSteps;
+      const p0 = sampleTrack(activeS - trailLen * (1 - f0));
+      const p1 = sampleTrack(activeS - trailLen * (1 - f1));
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.strokeStyle = `rgba(217, 56, 41, ${(f1 * f1 * 0.85).toFixed(3)})`;
+      ctx.lineWidth = 1.5 + f1 * 1.5;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function formatDeg(rad) {
+    let deg = (rad * 180) / Math.PI;
+    if (deg > 180) deg -= 360;
+    if (deg <= -180) deg += 360;
+    const sign = deg >= 0 ? '+' : '';
+    return `${sign}${deg.toFixed(1)}°`;
+  }
+
+  function render(rawSec) {
+    const sec = ((rawSec % DURATION) + DURATION) % DURATION;
+    const progress = sec / DURATION;
+
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawHeader(sec);
+    drawGrid();
+
+    const activeS = progress;
+    const ghostS = (progress + 0.5) % 1;
+
+    drawTrack(activeS);
+
+    const active = sampleTrack(activeS);
+    const ghost = sampleTrack(ghostS);
+
+    // --- GHOST GLIDER (FIXED 0°) ---
+    // Draw dashed horizontal 0° reference line & faint true tangent mismatch
+    ctx.save();
+    ctx.strokeStyle = 'rgba(176, 182, 198, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(ghost.x - 36, ghost.y);
+    ctx.lineTo(ghost.x + 58, ghost.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Ghost's true path tangent (subtle dashed vector to highlight slip)
+    ctx.strokeStyle = 'rgba(142, 146, 158, 0.38)';
+    ctx.beginPath();
+    ctx.moveTo(ghost.x, ghost.y);
+    ctx.lineTo(ghost.x + ghost.tx * 50, ghost.y + ghost.ty * 50);
+    ctx.stroke();
+    ctx.restore();
+
+    drawPaperPlane(ghost.x, ghost.y, 0, 'ghost');
+
+    // Floating micro-label for ghost
+    const ghostLabelY = ghost.y < CY ? ghost.y - 34 : ghost.y + 34;
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('FIXED 0°', ghost.x, ghostLabelY);
+
+    // --- ACTIVE GLIDER (ORIENT ALONG PATH) ---
+    ctx.save();
+    // Reference horizontal line from pivot to visualize angle theta
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath();
+    ctx.moveTo(active.x, active.y);
+    ctx.lineTo(active.x + 48, active.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Angle arc between 0° and active.angle
+    ctx.beginPath();
+    ctx.arc(active.x, active.y, 34, 0, active.angle, active.angle < 0);
+    ctx.strokeStyle = 'rgba(217, 56, 41, 0.72)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Tangent vector needle extending ahead
+    const vecLen = 78;
+    const tipX = active.x + active.tx * vecLen;
+    const tipY = active.y + active.ty * vecLen;
+
+    ctx.strokeStyle = COLOR.red;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(active.x + active.tx * 24, active.y + active.ty * 24);
+    ctx.lineTo(tipX, tipY);
+    ctx.stroke();
+
+    // Arrowhead on tangent vector
+    const headLen = 8;
+    const a1 = active.angle + Math.PI * 0.82;
+    const a2 = active.angle - Math.PI * 0.82;
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY);
+    ctx.lineTo(tipX + Math.cos(a1) * headLen, tipY + Math.sin(a1) * headLen);
+    ctx.moveTo(tipX, tipY);
+    ctx.lineTo(tipX + Math.cos(a2) * headLen, tipY + Math.sin(a2) * headLen);
+    ctx.stroke();
+
+    // Short normal vector tick
+    const nx = -active.ty;
+    const ny = active.tx;
+    ctx.strokeStyle = 'rgba(244, 245, 247, 0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(active.x, active.y);
+    ctx.lineTo(active.x + nx * 26, active.y + ny * 26);
+    ctx.stroke();
+    ctx.restore();
+
+    drawPaperPlane(active.x, active.y, active.angle, 'active');
+
+    // Crisp angle tag next to active glider
+    const tagOffY = active.y < CY ? -42 : 42;
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`ORIENT  θ ${formatDeg(active.angle)}`, active.x, active.y + tagOffY);
+
+    // --- LEGEND TOP-LEFT OF STAGE ---
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    // Fixed legend
+    ctx.fillStyle = COLOR.ghostStroke;
+    ctx.fillRect(56, 118, 12, 3);
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 11px ${FONT_SANS}`;
+    ctx.fillText('无朝向僵硬滑行 (FIXED 0°)', 76, 120);
+
+    // Active legend
+    ctx.fillStyle = COLOR.red;
+    ctx.fillRect(280, 118, 12, 3);
+    ctx.fillStyle = COLOR.ink;
+    ctx.fillText('严格沿瞬时切线转向 (ORIENT ALONG PATH)', 300, 120);
+
+    // --- BOTTOM TELEMETRY BAR ---
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 594);
+    ctx.lineTo(W - 56, 594);
+    ctx.stroke();
+
+    // Column dividers
+    ctx.beginPath();
+    ctx.moveTo(436, 610);
+    ctx.lineTo(436, 684);
+    ctx.moveTo(852, 610);
+    ctx.lineTo(852, 684);
+    ctx.stroke();
+
+    const ty1 = 626;
+    const ty2 = 660;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    // Col 1: Fixed 0°
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('A · FIXED 0° HEADING', 56, ty1);
+    ctx.fillStyle = '#9EA3B0';
+    ctx.font = `600 22px ${FONT_MONO}`;
+    ctx.fillText('0.0°', 56, ty2);
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText(`SLIP Δθ ${formatDeg(ghost.angle)}`, 148, ty2);
+
+    // Col 2: Unit Tangent Vector
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('INSTANTANEOUS TANGENT  T = (dx, dy)', 468, ty1);
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 20px ${FONT_MONO}`;
+    const txS = (active.tx >= 0 ? '+' : '') + active.tx.toFixed(3);
+    const tyS = (active.ty >= 0 ? '+' : '') + active.ty.toFixed(3);
+    ctx.fillText(`(${txS}, ${tyS})`, 468, ty2);
+
+    // Col 3: Orient Along Path
+    ctx.fillStyle = COLOR.red;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('B · ORIENT ALONG PATH  atan2(dy, dx)', 884, ty1);
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 22px ${FONT_MONO}`;
+    ctx.fillText(formatDeg(active.angle), 884, ty2);
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    const radStr = (active.angle >= 0 ? '+' : '') + active.angle.toFixed(2) + ' rad';
+    ctx.fillText(radStr, 1022, ty2);
+  }
+
+  let manualMode = false;
+  let startTime = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    render(Number(sec) || 0);
+  };
+
+  function tick(ts) {
+    if (manualMode) return;
+    if (startTime === null) startTime = ts;
+    const elapsed = ((ts - startTime) / 1000) % DURATION;
+    render(elapsed);
+    requestAnimationFrame(tick);
+  }
+
+  render(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

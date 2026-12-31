@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, height=720, initial-scale=1.0">
+<title>F16-P1-05 · Iterated Function System (Barnsley Fern)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #141917;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic Mulberry32 PRNG (strictly fixed seed)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function easeOutQuart(x) {
+    const c = clamp(x, 0, 1);
+    return 1 - Math.pow(1 - c, 4);
+  }
+
+  function easeInOutSine(x) {
+    const c = clamp(x, 0, 1);
+    return -(Math.cos(Math.PI * c) - 1) * 0.5;
+  }
+
+  // Precompute deterministic transform choice tape for 28,000 chaos-game points
+  const TOTAL_POINTS = 28000;
+  const choices = new Uint8Array(TOTAL_POINTS);
+  (function initChoiceTape() {
+    const rng = mulberry32(0x5F3759DF);
+    for (let i = 0; i < TOTAL_POINTS; i++) {
+      const r = rng();
+      if (r < 0.01) choices[i] = 0;      // f1: stem
+      else if (r < 0.86) choices[i] = 1; // f2: successively smaller leaflets
+      else if (r < 0.93) choices[i] = 2; // f3: largest left-hand leaflet
+      else choices[i] = 3;               // f4: largest right-hand leaflet
+    }
+  })();
+
+  // Pre-render botanical dark-slate specimen plate background
+  const plateCanvas = document.createElement('canvas');
+  plateCanvas.width = W;
+  plateCanvas.height = H;
+  const pctx = plateCanvas.getContext('2d');
+  (function initPlate() {
+    const grad = pctx.createRadialGradient(640, 380, 40, 640, 360, 740);
+    grad.addColorStop(0, '#1A221E');
+    grad.addColorStop(1, '#111614');
+    pctx.fillStyle = grad;
+    pctx.fillRect(0, 0, W, H);
+
+    // Subtle botanical herbarium grid & hairline border
+    pctx.strokeStyle = 'rgba(205,218,195,0.055)';
+    pctx.lineWidth = 1;
+    for (let x = 160; x < W; x += 160) {
+      pctx.beginPath();
+      pctx.moveTo(x + 0.5, 36);
+      pctx.lineTo(x + 0.5, H - 36);
+      pctx.stroke();
+    }
+    for (let y = 120; y < H; y += 120) {
+      pctx.beginPath();
+      pctx.moveTo(36, y + 0.5);
+      pctx.lineTo(W - 36, y + 0.5);
+      pctx.stroke();
+    }
+
+    pctx.strokeStyle = 'rgba(205,218,195,0.16)';
+    pctx.strokeRect(32.5, 32.5, W - 65, H - 65);
+
+    // Fine vertical height calibration ruler along right side
+    for (let i = 0; i <= 20; i++) {
+      const y = 652 - i * 29;
+      const len = (i % 5 === 0) ? 9 : 4;
+      pctx.strokeStyle = (i % 5 === 0) ? 'rgba(205,218,195,0.28)' : 'rgba(205,218,195,0.14)';
+      pctx.beginPath();
+      pctx.moveTo(W - 32.5, y + 0.5);
+      pctx.lineTo(W - 32.5 - len, y + 0.5);
+      pctx.stroke();
+    }
+  })();
+
+  // Precomputed 8 mineral botanical color buckets (deep moss green -> sage -> tender yellow-green tip)
+  const PALETTE = [
+    'rgba(46, 94, 68, 0.78)',   // 0: stem & base deep moss
+    'rgba(62, 114, 78, 0.80)',  // 1: lower frond moss
+    'rgba(82, 134, 86, 0.82)',  // 2: mid-lower fern green
+    'rgba(106, 154, 92, 0.84)', // 3: mid sage green
+    'rgba(134, 174, 98, 0.86)', // 4: upper sage-olive
+    'rgba(162, 192, 106, 0.88)',// 5: bright botanical chartreuse
+    'rgba(190, 208, 116, 0.90)',// 6: tender sprout yellow-green
+    'rgba(216, 222, 134, 0.94)' // 7: luminous apex tip
+  ];
+
+  // Reusable flat typed arrays for fast bucketed plotting (zero GC churn per frame)
+  const bucketX = [];
+  const bucketY = [];
+  const bucketCount = new Int32Array(PALETTE.length);
+  for (let b = 0; b < PALETTE.length; b++) {
+    bucketX.push(new Float32Array(TOTAL_POINTS));
+    bucketY.push(new Float32Array(TOTAL_POINTS));
+  }
+
+  function renderFrame(rawSec) {
+    const t = clamp(Number(rawSec) || 0, 0, DURATION);
+
+    ctx.drawImage(plateCanvas, 0, 0);
+
+    // 0.0 -> 2.5s: Chaos game point cloud condenses smoothly from 450 -> 28,000 points
+    // 2.5 -> 5.0s: Full 28,000 points + smooth affine rotation perturbation (gentle breeze sway)
+    let activeN = TOTAL_POINTS;
+    let dTheta = 0;
+    let leafletCurl = 0;
+    let stageLabel = 'CHAOS GAME CONDENSATION';
+
+    if (t < 2.5) {
+      const p = clamp(t / 2.5, 0, 1);
+      // Perceptual growth curve: clearly sparse at 0.90s (~4,500 pts), lush at 2.50s (28,000 pts)
+      activeN = Math.round(450 + (TOTAL_POINTS - 450) * Math.pow(p, 1.85));
+    } else {
+      stageLabel = 'AFFINE BREEZE PERTURBATION';
+      const bp = (t - 2.5) / 2.5; // 0..1
+      const env = easeInOutSine(Math.min(1, bp * 3.2));
+      // Smooth continuous oscillation of f2 rotation angle (-0.095..+0.095 rad)
+      dTheta = Math.sin(bp * Math.PI * 1.65) * 0.088 * env;
+      leafletCurl = Math.sin(bp * Math.PI * 1.65 - 0.5) * 0.045 * env;
+    }
+
+    // Standard Barnsley Fern affine matrices with smooth angular perturbation on f2, f3, f4
+    const baseAngle = -0.047; // approx atan2(-0.04, 0.85)
+    const ang2 = baseAngle + dTheta;
+    const scale2 = 0.851;
+    const a2 = scale2 * Math.cos(ang2);
+    const b2 = -scale2 * Math.sin(ang2);
+    const c2 = scale2 * Math.sin(ang2);
+    const d2 = scale2 * Math.cos(ang2);
+
+    const a3 = 0.20 + leafletCurl * 0.25;
+    const b3 = -0.26 - leafletCurl * 0.35;
+    const c3 = 0.23 + leafletCurl * 0.30;
+    const d3 = 0.22;
+
+    const a4 = -0.15 - leafletCurl * 0.20;
+    const b4 = 0.28 + leafletCurl * 0.32;
+    const c4 = 0.26 - leafletCurl * 0.25;
+    const d4 = 0.24;
+
+    // Reset bucket counters
+    for (let b = 0; b < PALETTE.length; b++) bucketCount[b] = 0;
+
+    // Run deterministic chaos game
+    let x = 0.0;
+    let y = 0.0;
+    const scalePx = 58.5;
+    const originX = 660;
+    const originY = 656;
+
+    // Warm up 20 iterations so initial point is strictly on the attractor
+    for (let w = 0; w < 20; w++) {
+      const ch = choices[w];
+      let nx, ny;
+      if (ch === 0) {
+        nx = 0;
+        ny = 0.16 * y;
+      } else if (ch === 1) {
+        nx = a2 * x + b2 * y;
+        ny = c2 * x + d2 * y + 1.60;
+      } else if (ch === 2) {
+        nx = a3 * x + b3 * y;
+        ny = c3 * x + d3 * y + 1.60;
+      } else {
+        nx = a4 * x + b4 * y;
+        ny = c4 * x + d4 * y + 0.44;
+      }
+      x = nx;
+      y = ny;
+    }
+
+    for (let i = 0; i < activeN; i++) {
+      const ch = choices[i];
+      let nx, ny;
+      if (ch === 0) {
+        nx = 0;
+        ny = 0.16 * y;
+      } else if (ch === 1) {
+        nx = a2 * x + b2 * y;
+        ny = c2 * x + d2 * y + 1.60;
+      } else if (ch === 2) {
+        nx = a3 * x + b3 * y;
+        ny = c3 * x + d3 * y + 1.60;
+      } else {
+        nx = a4 * x + b4 * y;
+        ny = c4 * x + d4 * y + 0.44;
+      }
+      x = nx;
+      y = ny;
+
+      // Map mathematical coords (x in [-2.6, 2.7], y in [0, 10.2]) onto canvas
+      // Tilt slightly for graceful botanical silhouette composition
+      const sx = originX + x * scalePx * 1.12;
+      const sy = originY - y * scalePx;
+
+      // Color index driven by normalized height + subtle radial leaflet tip brightening
+      const normY = clamp(y / 10.0, 0, 1);
+      const tipBoost = clamp(Math.abs(x) / 3.2, 0, 1) * 0.22;
+      const bIdx = Math.min(PALETTE.length - 1, Math.floor(clamp(normY * 0.85 + tipBoost, 0, 0.999) * PALETTE.length));
+      const cIdx = bucketCount[bIdx];
+      bucketX[bIdx][cIdx] = sx;
+      bucketY[bIdx][cIdx] = sy;
+      bucketCount[bIdx] = cIdx + 1;
+    }
+
+    // Draw points bucket by bucket (slightly larger dot size when sparse for crisp visibility)
+    const dotSize = t < 1.2 ? 1.85 : (t < 2.2 ? 1.45 : 1.25);
+    for (let b = 0; b < PALETTE.length; b++) {
+      const cnt = bucketCount[b];
+      if (cnt === 0) continue;
+      const xs = bucketX[b];
+      const ys = bucketY[b];
+      ctx.fillStyle = PALETTE[b];
+      for (let i = 0; i < cnt; i++) {
+        ctx.fillRect(xs[i], ys[i], dotSize, dotSize);
+      }
+    }
+
+    // Top-left museum specimen header
+    ctx.fillStyle = '#DCE4D6';
+    ctx.font = '600 13px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('F16-05 · BARNSLEY FERN IFS', 56, 70);
+    ctx.fillStyle = 'rgba(220,228,214,0.58)';
+    ctx.font = '400 11.5px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('迭代函数系统自相似 · 仿射变换混沌游戏', 56, 90);
+
+    // Bottom-left affine matrix & PRNG telemetry
+    const lx = 56;
+    const ly = H - 154;
+    ctx.fillStyle = 'rgba(20,25,23,0.78)';
+    ctx.fillRect(lx, ly, 274, 100);
+    ctx.strokeStyle = 'rgba(205,218,195,0.18)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(lx + 0.5, ly + 0.5, 273, 99);
+
+    ctx.fillStyle = '#B8C978';
+    ctx.font = '600 10.5px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(stageLabel, lx + 14, ly + 21);
+
+    ctx.strokeStyle = 'rgba(205,218,195,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(lx + 14, ly + 29.5);
+    ctx.lineTo(lx + 260, ly + 29.5);
+    ctx.stroke();
+
+    const degPerturb = (dTheta * 180 / Math.PI);
+    ctx.fillStyle = '#DCE4D6';
+    ctx.font = '500 11.5px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('POINTS  ' + String(activeN).padStart(5, ' ') + ' / ' + TOTAL_POINTS, lx + 14, ly + 50);
+    ctx.fillText('f2 Δθ   ' + (degPerturb >= 0 ? '+' : '') + degPerturb.toFixed(2) + '°   SEED 5F3759DF', lx + 14, ly + 69);
+    ctx.fillStyle = 'rgba(220,228,214,0.62)';
+    ctx.fillText('M(f2)   [' + a2.toFixed(2) + ', ' + b2.toFixed(2) + ']  t ' + t.toFixed(2) + 's', lx + 14, ly + 88);
+
+    // Bottom-right restrained botanical mineral color ramp
+    const rx = W - 216;
+    const ry = H - 64;
+    const rw = 152;
+    const g = ctx.createLinearGradient(rx, 0, rx + rw, 0);
+    g.addColorStop(0, '#2E5E44');
+    g.addColorStop(0.5, '#6A9A5C');
+    g.addColorStop(1, '#D8DE86');
+    ctx.fillStyle = g;
+    ctx.fillRect(rx, ry, rw, 7);
+    ctx.strokeStyle = 'rgba(205,218,195,0.22)';
+    ctx.strokeRect(rx + 0.5, ry + 0.5, rw - 1, 6);
+    ctx.fillStyle = 'rgba(220,228,214,0.62)';
+    ctx.font = '500 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('STEM', rx, ry - 6);
+    ctx.fillText('APEX', rx + rw - 26, ry - 6);
+
+    if (!IS_EXPORT) {
+      ctx.fillStyle = 'rgba(184,201,120,0.65)';
+      ctx.fillRect(32, H - 33, (W - 64) * (t / DURATION), 2);
+    }
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

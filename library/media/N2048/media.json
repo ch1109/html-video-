@@ -1,0 +1,39 @@
+{
+  "id": "N2048",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "早期反射与声场景深定位",
+      "alt": "AB 对照：声源由 8m 走近 1m——仅线性拉大音量假推进 vs 联动早反射比与高频空气衰减真纵深",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Early Reflections & Depth Cue (早期反射与声场景深定位): AB 对照：声源由 8m 走近 1m——仅线性拉大音量假推进 vs 联动早反射比与高频空气衰减真纵深 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2176/N2048/audio",
+      "file": "audio-62d1ba7f.wav",
+      "type": "audio",
+      "seconds": 12.0,
+      "lufs": -23.1,
+      "qualityScore": 96,
+      "sha": "62d1ba7ff72b354ecbfff79437a17d945343ca31ac0621b21bb5d6071674be23",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "早期反射与声场景深定位 · 声学频谱波形图",
+      "alt": "AB 对照：声源由 8m 走近 1m——仅线性拉大音量假推进 vs 联动早反射比与高频空气衰减真纵深（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Early Reflections & Depth Cue (早期反射与声场景深定位): AB 对照：声源由 8m 走近 1m——仅线性拉大音量假推进 vs 联动早反射比与高频空气衰减真纵深 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2176/N2048/spectrogram",
+      "file": "example-066c2ece.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "066c2ece0100aab927050e9ef3484122f9cd28d7305c680bc3b93c3e4b7acf83",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

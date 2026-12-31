@@ -1,0 +1,39 @@
+{
+  "id": "N1753",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 屏幕空间与烘焙环境光遮蔽",
+      "alt": "基准态：发灰漂浮缺乏清晰接触暗线。 面面过渡平弱缺少拐角进深。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Ambient Occlusion Grounding (屏幕空间与烘焙环境光遮蔽): 同一暖白墙角木椅陶瓶锁死对照：关闭 AO 漂浮发灰 → 叠加 AO 收紧接触暗影稳稳落地",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1702/N1753/before",
+      "file": "before-3342ce1f.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3342ce1f69657e6b2b6622c606fe87a2752083d6f8c1db92d7855c4e1d297b5b",
+      "at": "2026-12-31T09:54:12"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 屏幕空间与烘焙环境光遮蔽",
+      "alt": "终渲态：精准收紧细腻自然的深灰接触暗影，稳稳落地。 自然暗带勾勒建筑直角缝隙与真实空间咬合。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Ambient Occlusion Grounding (屏幕空间与烘焙环境光遮蔽): 同一暖白墙角木椅陶瓶锁死对照：关闭 AO 漂浮发灰 → 叠加 AO 收紧接触暗影稳稳落地",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1702/N1753/after",
+      "file": "after-92e877b4.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "92e877b4eeef5aa34350f7444a557e962db7b57b6ab7efc445f7ea7442d6ab89",
+      "at": "2026-12-31T09:54:12"
+    }
+  ]
+}

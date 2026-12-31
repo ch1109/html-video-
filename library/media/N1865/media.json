@@ -1,0 +1,39 @@
+{
+  "id": "N1865",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 未扭曲直廊",
+      "alt": "局部液化与置换贴图空间扭曲（Before：混凝土墙面与地面线条笔直刚硬。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Displacement Map Space Distortion (局部液化与置换贴图空间扭曲): 未扭曲直廊 vs 空间波纹扭曲.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1879/N1865/before",
+      "file": "before-b5e877aa.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "926991c1d502f0fe6619718eac69289de22d904dde75364ca923f1a4fc56035e",
+      "at": "2026-12-31T12:31:21"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 空间波纹扭曲",
+      "alt": "局部液化与置换贴图空间扭曲（After：同心波纹将直线温柔拉弯呈引力场。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Displacement Map Space Distortion (局部液化与置换贴图空间扭曲): 未扭曲直廊 vs 空间波纹扭曲.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1879/N1865/after",
+      "file": "after-2dabbe7d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "dcaab9f1a1be2f60f9852ce4cd404c3be55b7447183dfd439f36fde7a2861b20",
+      "at": "2026-12-31T12:31:21"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1712",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 分类与发散数据色谱",
+      "alt": "处理前基准：同色深浅蓝混在一起，暗示虚假顺序。 彩虹杂色淹没正负值与中心零点。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Qualitative & Diverging Palettes (分类与发散数据色谱): 同一暖白展板柱图与 8×8 相关矩阵锁死对照：误用同色渐变与彩虹杂色 → 分类 6 色独立辨识 + RdBu 红白蓝对称发散",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1644/N1712/before",
+      "file": "before-7bde303f.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "7bde303fa4583042f0a6af1b41ecbe46ec67d2df75cf64dbcda3b7fa4b7c42e3",
+      "at": "2026-12-31T09:16:12"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 分类与发散数据色谱",
+      "alt": "处理后对照：替换为 6 支辨识度清晰的低刺眼分类色。 改为红—纯白零点—蓝对称发散色谱，极值立辨。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Qualitative & Diverging Palettes (分类与发散数据色谱): 同一暖白展板柱图与 8×8 相关矩阵锁死对照：误用同色渐变与彩虹杂色 → 分类 6 色独立辨识 + RdBu 红白蓝对称发散",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1644/N1712/after",
+      "file": "after-fbb2f716.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "fbb2f7160d677a022b69a6eb4bf495b12e280616ecf1c8ebc683a698fd3aa909",
+      "at": "2026-12-31T09:16:12"
+    }
+  ]
+}

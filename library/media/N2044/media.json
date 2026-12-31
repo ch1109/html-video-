@@ -1,0 +1,39 @@
+{
+  "id": "N2044",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "瞬态塑形与起音衰减控制",
+      "alt": "三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Transient Shaper Attack/Sustain (瞬态塑形与起音衰减控制): 三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2171/N2044/audio",
+      "file": "audio-1477e3d2.wav",
+      "type": "audio",
+      "seconds": 10.5,
+      "lufs": -19.6,
+      "qualityScore": 96,
+      "sha": "1477e3d2b5dfae97a0ea4c5639c683cee56b5656b5680fd6d554bd6bf55cdc10",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "瞬态塑形与起音衰减控制 · 声学频谱波形图",
+      "alt": "三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Transient Shaper Attack/Sustain (瞬态塑形与起音衰减控制): 三档敲击对照：原声默认态 → 起音锐度 +8dB 干脆穿透 → 收紧延音 -12dB 短促利落消音 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2171/N2044/spectrogram",
+      "file": "example-e05efa6a.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "e05efa6a656b12bbcfd6f996235f22437975f8188c5a43dba4bbe08d877233c6",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

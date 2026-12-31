@@ -1,0 +1,63 @@
+{
+  "id": "N1840",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 强音冲击与推升遮蔽转场",
+      "alt": "暴风雨乌云草原孤风车 → 巨浪狠拍黑礁激起雪白浪花（48kHz 推升蓄力 + 2.0s 低音重击）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Riser & Sub-Impact Masking Transition (强音冲击与推升遮蔽转场): 暴风雨乌云草原孤风车 → 巨浪狠拍黑礁激起雪白浪花（48kHz 推升蓄力 + 2.0s 低音重击）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1840/N1840/video",
+      "file": "video-1d425c41.mp4",
+      "poster": "video-1d425c41.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "1d425c41118f78cf9b60835faded0d0a498554009850853a882b969ebe0d7814",
+      "at": "2026-12-31T12:05:01",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 强音冲击与推升遮蔽转场",
+      "alt": "强音冲击与推升遮蔽转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Riser & Sub-Impact Masking Transition (强音冲击与推升遮蔽转场): 暴风雨乌云草原孤风车 → 巨浪狠拍黑礁激起雪白浪花（48kHz 推升蓄力 + 2.0s 低音重击）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1840/N1840/a",
+      "file": "a-7d41352e.mp4",
+      "poster": "a-7d41352e.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "7d41352eb6c661f6d716458fe531bbd565934c1268248a62e3f3c8ef607773d2",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 强音冲击与推升遮蔽转场",
+      "alt": "强音冲击与推升遮蔽转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Riser & Sub-Impact Masking Transition (强音冲击与推升遮蔽转场): 暴风雨乌云草原孤风车 → 巨浪狠拍黑礁激起雪白浪花（48kHz 推升蓄力 + 2.0s 低音重击）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1840/N1840/b",
+      "file": "b-a8c4e419.mp4",
+      "poster": "b-a8c4e419.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "a8c4e4193ca00647301cc084536e919eaf19ec42d8eb02c9d9e2375da3d84653",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

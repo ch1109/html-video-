@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-21 Dense Optical Flow Field</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #16181C;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280, H = 720;
+  const DURATION = 5.0;
+  const FPS = 60;
+  const DT = 1 / FPS;
+  const PREWARM_STEPS = 45;
+  const TOTAL_STEPS = Math.round(DURATION * FPS);
+  const SNAP_INTERVAL = 15;
+  const IS_EXPORT = window.location.search.indexOf('export=1') !== -1;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic Mulberry32 PRNG
+  function createRNG(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Layout constants
+  const PAD_X = 40;
+  const TOP_Y = 58;
+  const PANEL_W = 1200;
+  const PANEL_H = 296;
+  const GAP_Y = 20;
+  const BOT_Y = TOP_Y + PANEL_H + GAP_Y;
+
+  // Articulated procedural upper-body skeleton (normalized inside panel 1200x296)
+  // Performs choreographed wave + torso turn across 0..5.0s
+  function getPose(t) {
+    const cx = PANEL_W * 0.5 + Math.sin(t * 1.15) * 85 + Math.sin(t * 2.1) * 18;
+    const turn = Math.sin(t * 1.35 - 0.4); // -1..1 shoulder foreshortening
+    const shoulderHalf = 54 * (0.68 + 0.32 * Math.cos(turn * 1.1));
+    const lean = Math.sin(t * 1.25) * 14;
+
+    const hipX = cx;
+    const hipY = PANEL_H + 18;
+    const neckX = cx + lean;
+    const neckY = 128 + Math.sin(t * 2.5) * 4;
+    const headX = neckX + lean * 0.35;
+    const headY = neckY - 34;
+
+    const lShX = neckX - shoulderHalf;
+    const lShY = neckY + 12 + turn * 5;
+    const rShX = neckX + shoulderHalf;
+    const rShY = neckY + 12 - turn * 5;
+
+    // Choreographed arm angles (distinct at 0.90s, 2.50s, 4.20s)
+    // Right arm: sweeps high & wide around 0.9s, crosses torso at 2.5s, drops low at 4.2s
+    const rUpperAng = -0.35 - 1.15 * Math.sin(t * 1.25 + 0.35) + 0.25 * Math.cos(t * 2.4);
+    const rForeAng = rUpperAng - 0.65 - 0.55 * Math.sin(t * 2.6 + 0.2);
+
+    // Left arm: stays poised early, sweeps strongly across at 2.5s, waves high at 4.2s
+    const lUpperAng = Math.PI + 0.45 + 1.15 * Math.sin(t * 1.18 - 1.65) - 0.2 * Math.sin(t * 2.2);
+    const lForeAng = lUpperAng + 0.55 + 0.6 * Math.cos(t * 2.5 - 0.8);
+
+    const upperLen = 78;
+    const foreLen = 74;
+
+    const rElX = rShX + Math.cos(rUpperAng) * upperLen;
+    const rElY = rShY + Math.sin(rUpperAng) * upperLen;
+    const rHaX = rElX + Math.cos(rForeAng) * foreLen;
+    const rHaY = rElY + Math.sin(rForeAng) * foreLen;
+
+    const lElX = lShX + Math.cos(lUpperAng) * upperLen;
+    const lElY = lShY + Math.sin(lUpperAng) * upperLen;
+    const lHaX = lElX + Math.cos(lForeAng) * foreLen;
+    const lHaY = lElY + Math.sin(lForeAng) * foreLen;
+
+    return {
+      cx, turn,
+      head: { x: headX, y: headY, r: 28 },
+      neck: { x: neckX, y: neckY },
+      hip: { x: hipX, y: hipY },
+      lSh: { x: lShX, y: lShY },
+      rSh: { x: rShX, y: rShY },
+      lEl: { x: lElX, y: lElY },
+      rEl: { x: rElX, y: rElY },
+      lHa: { x: lHaX, y: lHaY },
+      rHa: { x: rHaX, y: rHaY },
+      segments: [
+        { a: { x: hipX, y: hipY }, b: { x: neckX, y: neckY }, r0: 46, r1: 42 },
+        { a: { x: lShX, y: lShY }, b: { x: lElX, y: lElY }, r0: 18, r1: 14 },
+        { a: { x: lElX, y: lElY }, b: { x: lHaX, y: lHaY }, r0: 13, r1: 11 },
+        { a: { x: rShX, y: rShY }, b: { x: rElX, y: rElY }, r0: 18, r1: 14 },
+        { a: { x: rElX, y: rElY }, b: { x: rHaX, y: rHaY }, r0: 13, r1: 11 }
+      ]
+    };
+  }
+
+  // Distance & velocity field from kinematic segments
+  function sampleFlow(x, y, poseNow, posePrev, invDt) {
+    let vx = 0, vy = 0, wSum = 0;
+    let inside = false;
+    let minD = 9999;
+
+    // Head contribution
+    const hdx = x - poseNow.head.x;
+    const hdy = y - poseNow.head.y;
+    const hd = Math.hypot(hdx, hdy);
+    const headDist = hd - poseNow.head.r;
+    if (headDist < minD) minD = headDist;
+    if (headDist <= 0) inside = true;
+    {
+      const hvx = (poseNow.head.x - posePrev.head.x) * invDt;
+      const hvy = (poseNow.head.y - posePrev.head.y) * invDt;
+      const sigma = 46;
+      const w = Math.exp(-(Math.max(0, headDist) * Math.max(0, headDist)) / (2 * sigma * sigma));
+      vx += hvx * w;
+      vy += hvy * w;
+      wSum += w;
+    }
+
+    // Limb & torso segments
+    for (let i = 0; i < poseNow.segments.length; i++) {
+      const sN = poseNow.segments[i];
+      const sP = posePrev.segments[i];
+      const abx = sN.b.x - sN.a.x;
+      const aby = sN.b.y - sN.a.y;
+      const abLen2 = abx * abx + aby * aby + 1e-6;
+      let u = ((x - sN.a.x) * abx + (y - sN.a.y) * aby) / abLen2;
+      if (u < 0) u = 0;
+      else if (u > 1) u = 1;
+
+      const px = sN.a.x + abx * u;
+      const py = sN.a.y + aby * u;
+      const rad = sN.r0 + (sN.r1 - sN.r0) * u;
+      const dist = Math.hypot(x - px, y - py) - rad;
+      if (dist < minD) minD = dist;
+      if (dist <= 0) inside = true;
+
+      const prevX = sP.a.x + (sP.b.x - sP.a.x) * u;
+      const prevY = sP.a.y + (sP.b.y - sP.a.y) * u;
+      const svx = (px - prevX) * invDt;
+      const svy = (py - prevY) * invDt;
+
+      const sigma = i === 0 ? 54 : 44;
+      const dPos = Math.max(0, dist);
+      const w = Math.exp(-(dPos * dPos) / (2 * sigma * sigma));
+      vx += svx * w;
+      vy += svy * w;
+      wSum += w;
+    }
+
+    // Normalize with soft ambient floor so flow decays naturally outside wake
+    const denom = wSum + 0.18;
+    vx /= denom;
+    vy /= denom;
+
+    return { vx, vy, inside, minD };
+  }
+
+  // Scientific cyclic mineral palette for optical flow angle (no garish neon)
+  function angleToColor(angle, alpha) {
+    // Map -PI..PI to 0..1
+    let u = (angle + Math.PI) / (2 * Math.PI);
+    u = ((u % 1) + 1) % 1;
+    // 4-stop refined cyclic palette: teal-slate -> sage-olive -> warm ochre -> muted terracotta -> teal-slate
+    const stops = [
+      [98, 152, 168],  // 0.00 teal-slate
+      [134, 168, 136], // 0.25 muted sage
+      [214, 162, 92],  // 0.50 warm amber
+      [196, 114, 92],  // 0.75 terracotta
+      [98, 152, 168]   // 1.00 teal-slate
+    ];
+    const scaled = u * 4;
+    const idx = Math.floor(scaled);
+    const f = scaled - idx;
+    const c0 = stops[idx];
+    const c1 = stops[idx + 1];
+    const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+    const g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+    const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(3) + ')';
+  }
+
+  // Smoke particle system for bottom viewport (advected by exact optical flow field)
+  const NUM_SMOKE = 760;
+  const TRAIL_LEN = 10;
+
+  function createInitialSmoke() {
+    const rng = createRNG(213801);
+    const px = new Float32Array(NUM_SMOKE);
+    const py = new Float32Array(NUM_SMOKE);
+    const pvx = new Float32Array(NUM_SMOKE);
+    const pvy = new Float32Array(NUM_SMOKE);
+    const age = new Float32Array(NUM_SMOKE);
+    const life = new Float32Array(NUM_SMOKE);
+    const kind = new Uint8Array(NUM_SMOKE); // 0 = warm amber, 1 = teal-slate
+    const size = new Float32Array(NUM_SMOKE);
+    const tx = new Float32Array(NUM_SMOKE * TRAIL_LEN);
+    const ty = new Float32Array(NUM_SMOKE * TRAIL_LEN);
+
+    for (let i = 0; i < NUM_SMOKE; i++) {
+      const x = 180 + rng() * (PANEL_W - 360);
+      const y = 30 + rng() * (PANEL_H - 50);
+      px[i] = x;
+      py[i] = y;
+      pvx[i] = 0;
+      pvy[i] = 0;
+      life[i] = 1.6 + rng() * 2.2;
+      age[i] = rng() * life[i];
+      kind[i] = rng() < 0.54 ? 0 : 1;
+      size[i] = 2.2 + rng() * 5.2;
+      for (let k = 0; k < TRAIL_LEN; k++) {
+        tx[i * TRAIL_LEN + k] = x;
+        ty[i * TRAIL_LEN + k] = y;
+      }
+    }
+    return { px, py, pvx, pvy, age, life, kind, size, tx, ty, rngState: 213899 };
+  }
+
+  function cloneState(s) {
+    return {
+      px: new Float32Array(s.px),
+      py: new Float32Array(s.py),
+      pvx: new Float32Array(s.pvx),
+      pvy: new Float32Array(s.pvy),
+      age: new Float32Array(s.age),
+      life: new Float32Array(s.life),
+      kind: new Uint8Array(s.kind),
+      size: new Float32Array(s.size),
+      tx: new Float32Array(s.tx),
+      ty: new Float32Array(s.ty),
+      rngState: s.rngState
+    };
+  }
+
+  function nextRand(state) {
+    let a = (state.rngState + 0x6D2B79F5) | 0;
+    state.rngState = a;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function stepSmoke(state, t) {
+    const poseNow = getPose(t);
+    const posePrev = getPose(t - DT);
+    const invDt = 1 / DT;
+
+    for (let i = 0; i < NUM_SMOKE; i++) {
+      state.age[i] += DT;
+      if (state.age[i] >= state.life[i] ||
+          state.px[i] < -40 || state.px[i] > PANEL_W + 40 ||
+          state.py[i] < -40 || state.py[i] > PANEL_H + 40) {
+        // Respawn near active moving silhouette or limbs
+        const r = nextRand(state);
+        let sx, sy;
+        if (r < 0.72) {
+          const seg = poseNow.segments[Math.floor(nextRand(state) * poseNow.segments.length)];
+          const u = nextRand(state);
+          sx = seg.a.x + (seg.b.x - seg.a.x) * u + (nextRand(state) - 0.5) * 70;
+          sy = seg.a.y + (seg.b.y - seg.a.y) * u + (nextRand(state) - 0.5) * 60;
+        } else {
+          sx = poseNow.cx + (nextRand(state) - 0.5) * 520;
+          sy = 40 + nextRand(state) * (PANEL_H - 60);
+        }
+        state.px[i] = sx;
+        state.py[i] = sy;
+        state.pvx[i] = 0;
+        state.pvy[i] = 0;
+        state.age[i] = 0;
+        state.life[i] = 1.5 + nextRand(state) * 2.1;
+        for (let k = 0; k < TRAIL_LEN; k++) {
+          state.tx[i * TRAIL_LEN + k] = sx;
+          state.ty[i * TRAIL_LEN + k] = sy;
+        }
+        continue;
+      }
+
+      const x = state.px[i];
+      const y = state.py[i];
+      const f = sampleFlow(x, y, poseNow, posePrev, invDt);
+
+      // Add subtle deterministic curl vorticity so smoke rolls into graceful eddies
+      const curl = Math.sin(x * 0.018 + t * 1.4) * Math.cos(y * 0.022 - t * 1.1);
+      const swirlX = -f.vy * 0.24 + Math.cos(curl * 3.14) * 14;
+      const swirlY = f.vx * 0.24 + Math.sin(curl * 3.14) * 14 - 8;
+
+      state.pvx[i] = state.pvx[i] * 0.88 + (f.vx * 0.92 + swirlX) * 0.12;
+      state.pvy[i] = state.pvy[i] * 0.88 + (f.vy * 0.92 + swirlY) * 0.12;
+
+      const nx = x + state.pvx[i] * DT;
+      const ny = y + state.pvy[i] * DT;
+      state.px[i] = nx;
+      state.py[i] = ny;
+
+      // Shift trail
+      const base = i * TRAIL_LEN;
+      for (let k = TRAIL_LEN - 1; k > 0; k--) {
+        state.tx[base + k] = state.tx[base + k - 1];
+        state.ty[base + k] = state.ty[base + k - 1];
+      }
+      state.tx[base] = nx;
+      state.ty[base] = ny;
+    }
+  }
+
+  // Precompute deterministic snapshots every SNAP_INTERVAL frames
+  const snapshots = [];
+  (function buildSnapshots() {
+    const s = createInitialSmoke();
+    for (let k = -PREWARM_STEPS; k < 0; k++) {
+      stepSmoke(s, k * DT);
+    }
+    snapshots.push(cloneState(s)); // step 0
+    for (let step = 1; step <= TOTAL_STEPS; step++) {
+      stepSmoke(s, step * DT);
+      if (step % SNAP_INTERVAL === 0) {
+        snapshots.push(cloneState(s));
+      }
+    }
+  })();
+
+  function getSmokeAt(sec) {
+    const clamped = Math.max(0, Math.min(DURATION, sec));
+    const targetStep = Math.round(clamped * FPS);
+    const snapIdx = Math.min(snapshots.length - 1, Math.floor(targetStep / SNAP_INTERVAL));
+    const startStep = snapIdx * SNAP_INTERVAL;
+    const s = cloneState(snapshots[snapIdx]);
+    for (let step = startStep + 1; step <= targetStep; step++) {
+      stepSmoke(s, step * DT);
+    }
+    return s;
+  }
+
+  function drawSilhouette(ox, oy, pose, fillStyle, strokeStyle) {
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Draw torso & limbs as smooth tapered capsules
+    for (let i = 0; i < pose.segments.length; i++) {
+      const seg = pose.segments[i];
+      ctx.beginPath();
+      ctx.moveTo(seg.a.x, seg.a.y);
+      ctx.lineTo(seg.b.x, seg.b.y);
+      ctx.lineWidth = (seg.r0 + seg.r1);
+      ctx.strokeStyle = fillStyle;
+      ctx.stroke();
+    }
+
+    // Shoulder bridge
+    ctx.beginPath();
+    ctx.moveTo(pose.lSh.x, pose.lSh.y);
+    ctx.lineTo(pose.rSh.x, pose.rSh.y);
+    ctx.lineWidth = 36;
+    ctx.strokeStyle = fillStyle;
+    ctx.stroke();
+
+    // Head
+    ctx.beginPath();
+    ctx.arc(pose.head.x, pose.head.y, pose.head.r, 0, Math.PI * 2);
+    ctx.fillStyle = fillStyle;
+    ctx.fill();
+
+    // Subtle joint markers
+    if (strokeStyle) {
+      const joints = [pose.head, pose.lSh, pose.rSh, pose.lEl, pose.rEl, pose.lHa, pose.rHa];
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = 1;
+      for (let j = 0; j < joints.length; j++) {
+        ctx.beginPath();
+        ctx.arc(joints[j].x, joints[j].y, 3.2, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawAngleWheel(cx, cy, r) {
+    const steps = 36;
+    for (let i = 0; i < steps; i++) {
+      const a0 = (i / steps) * Math.PI * 2 - Math.PI;
+      const a1 = ((i + 1.15) / steps) * Math.PI * 2 - Math.PI;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, a0, a1);
+      ctx.strokeStyle = angleToColor(a0, 0.85);
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(216,222,232,0.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = '#8C95A4';
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('θ', cx, cy + 3.5);
+  }
+
+  function drawPanelFrame(x, y, w, h, code, titleCn, titleEn) {
+    ctx.fillStyle = '#1B1E24';
+    ctx.fillRect(x, y, w, h);
+
+    // Subtle millimeter grid
+    ctx.strokeStyle = 'rgba(220, 228, 240, 0.045)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let gx = x + 40; gx < x + w; gx += 40) {
+      ctx.moveTo(gx + 0.5, y);
+      ctx.lineTo(gx + 0.5, y + h);
+    }
+    for (let gy = y + 40; gy < y + h; gy += 40) {
+      ctx.moveTo(x, gy + 0.5);
+      ctx.lineTo(x + w, gy + 0.5);
+    }
+    ctx.stroke();
+
+    // Hairline border
+    ctx.strokeStyle = '#2B303A';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+
+    // Corner ticks
+    ctx.strokeStyle = '#566070';
+    ctx.beginPath();
+    const tk = 7;
+    ctx.moveTo(x, y + tk); ctx.lineTo(x, y); ctx.lineTo(x + tk, y);
+    ctx.moveTo(x + w - tk, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + tk);
+    ctx.moveTo(x, y + h - tk); ctx.lineTo(x, y + h); ctx.lineTo(x + tk, y + h);
+    ctx.moveTo(x + w - tk, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - tk);
+    ctx.stroke();
+
+    // Panel label
+    ctx.textAlign = 'left';
+    ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#D4945A';
+    ctx.fillText(code, x + 16, y + 22);
+
+    ctx.font = '500 12px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#DCE2EC';
+    ctx.fillText(titleCn, x + 44, y + 22);
+
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6D7686';
+    ctx.fillText(titleEn, x + 16, y + 38);
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, sec));
+    const poseNow = getPose(t);
+    const posePrev = getPose(t - DT);
+    const invDt = 1 / DT;
+    const smoke = getSmokeAt(t);
+
+    // Background
+    ctx.fillStyle = '#16181C';
+    ctx.fillRect(0, 0, W, H);
+
+    // Top Header
+    ctx.textAlign = 'left';
+    ctx.font = '600 14px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#E6EAF0';
+    ctx.fillText('稠密光流矢量推演与速度场平流检视台', PAD_X, 34);
+
+    ctx.font = '11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#757F90';
+    ctx.fillText('DENSE OPTICAL FLOW  /  FARNEBACK KINEMATIC FIELD  ·  1280×720', PAD_X + 276, 34);
+
+    ctx.textAlign = 'right';
+    ctx.font = '11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#9BA5B6';
+    ctx.fillText('T = ' + t.toFixed(2) + 's / 5.00s', W - PAD_X, 34);
+
+    // --- TOP VIEWPORT: Silhouette + Dense Optical Flow Vectors ---
+    drawPanelFrame(PAD_X, TOP_Y, PANEL_W, PANEL_H, '01', '剪影稠密光流矢量场', 'DIRECTIONAL FLOW VECTORS · HUE-CODED ANGLE');
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(PAD_X + 1, TOP_Y + 1, PANEL_W - 2, PANEL_H - 2);
+    ctx.clip();
+
+    drawSilhouette(PAD_X, TOP_Y, poseNow, '#252A34', 'rgba(216,224,236,0.22)');
+
+    // Dense vector grid
+    const stepX = 20;
+    const stepY = 18;
+    let maxMag = 0;
+    let activeVecs = 0;
+
+    for (let gy = 18; gy < PANEL_H - 8; gy += stepY) {
+      for (let gx = 20; gx < PANEL_W - 20; gx += stepX) {
+        const f = sampleFlow(gx, gy, poseNow, posePrev, invDt);
+        const mag = Math.hypot(f.vx, f.vy);
+        if (mag > maxMag) maxMag = mag;
+        if (mag < 6 && !f.inside) continue;
+
+        const alpha = f.inside ? Math.min(0.95, 0.35 + mag / 180) : Math.min(0.75, mag / 220);
+        if (alpha < 0.08) continue;
+        activeVecs++;
+
+        const ang = Math.atan2(f.vy, f.vx);
+        const len = Math.min(26, 3.5 + mag * 0.085);
+        const sx = PAD_X + gx;
+        const sy = TOP_Y + gy;
+        const ex = sx + Math.cos(ang) * len;
+        const ey = sy + Math.sin(ang) * len;
+
+        const col = angleToColor(ang, alpha);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = f.inside ? 1.55 : 1.15;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+
+        // Arrowhead
+        if (len > 5) {
+          const head = Math.min(5.2, len * 0.34);
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex - head * Math.cos(ang - 0.5), ey - head * Math.sin(ang - 0.5));
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex - head * Math.cos(ang + 0.5), ey - head * Math.sin(ang + 0.5));
+          ctx.stroke();
+        }
+      }
+    }
+
+    drawAngleWheel(PAD_X + PANEL_W - 44, TOP_Y + 42, 20);
+    ctx.restore();
+
+    // --- BOTTOM VIEWPORT: Advected Amber & Teal-Slate Smoke Vortices ---
+    drawPanelFrame(PAD_X, BOT_Y, PANEL_W, PANEL_H, '02', '速度场平流烟雾涡旋', 'LAGRANGIAN ADVECTION · AMBER & SLATE-TEAL VORTICITY');
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(PAD_X + 1, BOT_Y + 1, PANEL_W - 2, PANEL_H - 2);
+    ctx.clip();
+
+    // Faint ghost reference of silhouette for clear spatial lock
+    drawSilhouette(PAD_X, BOT_Y, poseNow, 'rgba(38, 44, 54, 0.42)', null);
+
+    // Draw advected smoke ribbons & puffs
+    for (let i = 0; i < NUM_SMOKE; i++) {
+      const lifeRatio = smoke.age[i] / smoke.life[i];
+      const env = Math.sin(Math.min(1, lifeRatio) * Math.PI);
+      const speed = Math.hypot(smoke.pvx[i], smoke.pvy[i]);
+      const intensity = Math.min(1, 0.25 + speed / 210);
+      const alpha = env * intensity * 0.56;
+      if (alpha < 0.025) continue;
+
+      const base = i * TRAIL_LEN;
+      const isAmber = smoke.kind[i] === 0;
+      const strokeCol = isAmber
+        ? 'rgba(216, 152, 92, ' + alpha.toFixed(3) + ')'
+        : 'rgba(104, 154, 168, ' + alpha.toFixed(3) + ')';
+
+      ctx.beginPath();
+      ctx.moveTo(PAD_X + smoke.tx[base], BOT_Y + smoke.ty[base]);
+      for (let k = 1; k < TRAIL_LEN; k++) {
+        ctx.lineTo(PAD_X + smoke.tx[base + k], BOT_Y + smoke.ty[base + k]);
+      }
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = smoke.size[i] * (0.42 + 0.58 * env);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Soft core puff at head
+      ctx.beginPath();
+      ctx.arc(PAD_X + smoke.tx[base], BOT_Y + smoke.ty[base], smoke.size[i] * 0.85, 0, Math.PI * 2);
+      ctx.fillStyle = isAmber
+        ? 'rgba(232, 178, 122, ' + (alpha * 0.38).toFixed(3) + ')'
+        : 'rgba(136, 184, 198, ' + (alpha * 0.34).toFixed(3) + ')';
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Footer bar & timeline ruler
+    const footY = BOT_Y + PANEL_H + 26;
+    ctx.textAlign = 'left';
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6D7686';
+    const phaseText = t < 1.7 ? 'PHASE 01 · RIGHT-ARM SWEEP' : (t < 3.4 ? 'PHASE 02 · TORSO TURN & COUNTER-SHEAR' : 'PHASE 03 · LEFT-ARM WAVE VORTEX');
+    ctx.fillText(phaseText + '   |   V_MAX ' + Math.round(maxMag) + ' px/s   |   ACTIVE VECTORS ' + activeVecs, PAD_X, footY);
+
+    // Subtle hairline progress bar
+    const barW = 220;
+    const barX = W - PAD_X - barW;
+    ctx.fillStyle = '#262B34';
+    ctx.fillRect(barX, footY - 6, barW, 3);
+    ctx.fillStyle = '#D4945A';
+    ctx.fillRect(barX, footY - 6, barW * (t / DURATION), 3);
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  // Initial deterministic render
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(loop);
+    }
+    window.requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

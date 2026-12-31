@@ -1,0 +1,39 @@
+{
+  "id": "N1852",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 无雾深焦原图",
+      "alt": "深度通道遮挡与空气衰减蒙版（Before：远山石柱与前景同样锐利死黑。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Z-Depth Occlusion & Aerial Attenuation (深度通道遮挡与空气衰减蒙版): 无雾深焦原图 vs 深度雾层合成.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1856/N1852/before",
+      "file": "before-f762ce88.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "6635f8a63c19a4c93a8b67f72b5ee8b99baacc5711445eb74fb731a3d6c13832",
+      "at": "2026-12-31T12:29:53"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 深度雾层合成",
+      "alt": "深度通道遮挡与空气衰减蒙版（After：远山逐级淡入柔和青灰空气透视。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Z-Depth Occlusion & Aerial Attenuation (深度通道遮挡与空气衰减蒙版): 无雾深焦原图 vs 深度雾层合成.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1856/N1852/after",
+      "file": "after-26609a2c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "7613b2c615b893533d25d3cb8cb0cd67d395a88225cb60d346f9a529a4cbc56c",
+      "at": "2026-12-31T12:29:53"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "N1950",
+  "items": [
+    {
+      "role": "video",
+      "subject": "赞助冠名与联合出品标",
+      "alt": "左上安全区克制双层几何冠名角标淡入停留并淡出",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sponsor & Co-Production Bug (赞助冠名与联合出品标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2017/N1950/video",
+      "file": "video-2f08fe65.mp4",
+      "poster": "video-2f08fe65.jpg",
+      "code": "video-2f08fe65.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "2f08fe65a41b7d5da64cca6990cee58694c2a55fe0866b67ca148bee2f6d2802",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 赞助冠名与联合出品标",
+      "alt": "左上安全区克制双层几何冠名角标淡入停留并淡出",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sponsor & Co-Production Bug (赞助冠名与联合出品标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2017/N1950/kf1",
+      "file": "kf1-2f08fe65.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "add8272f98472574526b9bc23fdaec0ded55e9284c9a5ae273b0d4be8b76174c",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 赞助冠名与联合出品标",
+      "alt": "左上安全区克制双层几何冠名角标淡入停留并淡出",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Sponsor & Co-Production Bug (赞助冠名与联合出品标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2017/N1950/kf2",
+      "file": "kf2-2f08fe65.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "629a781e7cc104eb1cab21624dc39cd71bc5bbd0fa5ee7dfdacebef68ae911fd",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

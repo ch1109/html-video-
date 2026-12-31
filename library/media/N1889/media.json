@@ -1,0 +1,56 @@
+{
+  "id": "N1889",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 24mm 宽景全貌",
+      "alt": "变焦同步跟焦（Before：24mm 下远方雪山显小且距人物遥远。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Parfocal Optical Zoom (变焦同步跟焦): 24mm 宽景全貌 vs 135mm 齐焦压缩. 24→135mm 齐焦无级拉近，背景雪峰强压缩逼近双肩且焦点全程清晰。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1919/N1889/before",
+      "file": "before-f911f87e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "4c23fee0c8603a17a67b9db8d750ca9bfacbd39ec13299f4c3d06101c54c76e9",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 135mm 齐焦压缩",
+      "alt": "变焦同步跟焦（After：135mm 强力拉近压缩逼贴人物双肩。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Parfocal Optical Zoom (变焦同步跟焦): 24mm 宽景全貌 vs 135mm 齐焦压缩. 24→135mm 齐焦无级拉近，背景雪峰强压缩逼近双肩且焦点全程清晰。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1919/N1889/after",
+      "file": "after-822a1a0a.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "118bda4b876577d7245f10b7014abff23d06aa644f1c80ee2809c4ea0f470306",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 135mm 齐焦压缩",
+      "alt": "变焦同步跟焦（135mm 强力拉近压缩逼贴人物双肩。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Parfocal Optical Zoom (变焦同步跟焦): 24mm 宽景全貌 vs 135mm 齐焦压缩. 24→135mm 齐焦无级拉近，背景雪峰强压缩逼近双肩且焦点全程清晰。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1919/N1889/example",
+      "file": "after-822a1a0a.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "118bda4b876577d7245f10b7014abff23d06aa644f1c80ee2809c4ea0f470306",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

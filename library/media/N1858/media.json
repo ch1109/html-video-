@@ -1,0 +1,39 @@
+{
+  "id": "N1858",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 棚拍微缩模型",
+      "alt": "实拍微缩模型与物理特效合成（Before：露出黑绒幕布与灯架微距质感。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Practical Miniature & FX Integration (实拍微缩模型与物理特效合成): 棚拍微缩模型 vs 宏观发射成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1870/N1858/before",
+      "file": "before-36b44723.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "bd3024f827dd2239db677821b831ea32ed22698253d1a26b679c68f33c17f5e1",
+      "at": "2026-12-31T12:23:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 宏观发射成片",
+      "alt": "实拍微缩模型与物理特效合成（After：无缝拓展广袤戈壁远山与晴朗天际。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Practical Miniature & FX Integration (实拍微缩模型与物理特效合成): 棚拍微缩模型 vs 宏观发射成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1870/N1858/after",
+      "file": "after-01fdc749.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "38ebafea2bbb1eba3e0d9514a506423d355763a6bbc44f827cec1f3d6017479a",
+      "at": "2026-12-31T12:23:29"
+    }
+  ]
+}

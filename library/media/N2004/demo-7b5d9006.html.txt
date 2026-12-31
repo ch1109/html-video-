@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, height=720, initial-scale=1.0">
+<title>F16-P1-01 · Penrose P3 Quasicrystal Tiling</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F4F0E8;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic PRNG (Mulberry32) - no nondeterministic calls
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const INV_PHI = 1 / PHI;
+
+  const CX = 660;
+  const CY = 360;
+  const RADIUS = 540;
+
+  // Build initial 10 Robinson triangles (Type 0 = acute/thin half-rhomb, Type 1 = obtuse/thick half-rhomb)
+  // Using standard P3 kite/dart? Here we use P3 Rhombi via Robinson triangles:
+  // Type 0 (Thick half-rhomb: 36-72-72?): Let's use exact P3 rhombus Robinson subdivision:
+  // A-triangle (type 0, half of THIN rhomb, apex 36 deg, base angles 72 deg):
+  //   subdivides into 1 A-tri + 1 B-tri
+  // B-triangle (type 1, half of THICK rhomb, apex 108 deg, base angles 36 deg):
+  //   subdivides into 2 B-tris + 1 A-tri
+  // Shared diagonal of each rhomb is segment (B, C) for both types!
+  function createInitialWheel() {
+    const tris = [];
+    for (let i = 0; i < 10; i++) {
+      const a1 = (2 * i - 1) * Math.PI / 10;
+      const a2 = (2 * i + 1) * Math.PI / 10;
+      const pA = [CX, CY];
+      const pB = [CX + RADIUS * Math.cos(a1), CY + RADIUS * Math.sin(a1)];
+      const pC = [CX + RADIUS * Math.cos(a2), CY + RADIUS * Math.sin(a2)];
+      if (i % 2 === 0) {
+        tris.push({ type: 0, a: pA, b: pC, c: pB });
+      } else {
+        tris.push({ type: 0, a: pA, b: pB, c: pC });
+      }
+    }
+    return tris;
+  }
+
+  function lerpPt(p1, p2, t) {
+    return [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
+  }
+
+  function subdivide(tris) {
+    const out = [];
+    for (let i = 0; i < tris.length; i++) {
+      const tri = tris[i];
+      if (tri.type === 0) {
+        // Thin half-rhomb (36 at A, 72 at B, C)
+        const P = lerpPt(tri.a, tri.b, INV_PHI);
+        out.push({ type: 0, a: tri.c, b: P, c: tri.b });
+        out.push({ type: 1, a: P, b: tri.c, c: tri.a });
+      } else {
+        // Thick half-rhomb (108 at A, 36 at B, C)
+        const Q = lerpPt(tri.b, tri.a, INV_PHI);
+        const R = lerpPt(tri.b, tri.c, INV_PHI);
+        out.push({ type: 1, a: R, b: tri.c, c: tri.a });
+        out.push({ type: 1, a: Q, b: R, c: tri.b });
+        out.push({ type: 0, a: R, b: Q, c: tri.a });
+      }
+    }
+    return out;
+  }
+
+  // Pair triangles sharing diagonal (b, c) into complete P3 rhombi
+  function keyPt(p) {
+    return Math.round(p[0] * 10) + ',' + Math.round(p[1] * 10);
+  }
+
+  function buildRhombi(tris) {
+    const map = new Map();
+    const rhombi = [];
+    for (let i = 0; i < tris.length; i++) {
+      const t = tris[i];
+      const kb = keyPt(t.b);
+      const kc = keyPt(t.c);
+      const edgeKey = kb < kc ? kb + '|' + kc : kc + '|' + kb;
+      if (map.has(edgeKey)) {
+        const other = map.get(edgeKey);
+        map.delete(edgeKey);
+        // Rhombus vertices in order: t.a, t.b, other.a, t.c
+        const cx = (t.a[0] + t.b[0] + other.a[0] + t.c[0]) * 0.25;
+        const cy = (t.a[1] + t.b[1] + other.a[1] + t.c[1]) * 0.25;
+        const dist = Math.hypot(cx - CX, cy - CY);
+        rhombi.push({
+          type: t.type, // 0 = thin (36/144), 1 = thick (72/108)
+          pts: [t.a, t.b, other.a, t.c],
+          cx: cx,
+          cy: cy,
+          dist: dist
+        });
+      } else {
+        map.set(edgeKey, t);
+      }
+    }
+    // Keep unmatched boundary half-rhombi as triangles for clean full-bleed framing
+    const halfs = [];
+    map.forEach(function (t) {
+      const cx = (t.a[0] + t.b[0] + t.c[0]) / 3;
+      const cy = (t.a[1] + t.b[1] + t.c[1]) / 3;
+      halfs.push({ type: t.type, pts: [t.a, t.b, t.c], cx: cx, cy: cy, dist: Math.hypot(cx - CX, cy - CY) });
+    });
+    return { rhombi: rhombi, halfs: halfs };
+  }
+
+  // Precompute generations 2..5
+  const genTris = [];
+  let cur = createInitialWheel();
+  genTris[0] = cur;
+  for (let g = 1; g <= 5; g++) {
+    cur = subdivide(cur);
+    genTris[g] = cur;
+  }
+
+  const genData = {};
+  for (let g = 2; g <= 5; g++) {
+    genData[g] = buildRhombi(genTris[g]);
+  }
+
+  // Detect authentic phason-flip sites (degree-3 interior vertices shared by 3 rhombi forming a hexagon) in Gen 5
+  function buildPhasonSites(rhombi) {
+    const vToR = new Map();
+    const vCoord = new Map();
+    for (let i = 0; i < rhombi.length; i++) {
+      const pts = rhombi[i].pts;
+      for (let j = 0; j < 4; j++) {
+        const k = keyPt(pts[j]);
+        if (!vToR.has(k)) {
+          vToR.set(k, []);
+          vCoord.set(k, pts[j]);
+        }
+        vToR.get(k).push({ rIdx: i, vIdx: j });
+      }
+    }
+
+    const usedRhombus = new Set();
+    const sites = [];
+    const rng = mulberry32(210305);
+
+    vToR.forEach(function (list, k) {
+      if (list.length !== 3) return;
+      for (let i = 0; i < 3; i++) {
+        if (usedRhombus.has(list[i].rIdx)) return;
+      }
+      const centerV = vCoord.get(k);
+      // Verify within visible stage
+      if (centerV[0] < 40 || centerV[0] > W - 40 || centerV[1] < 40 || centerV[1] > H - 40) return;
+
+      // Compute the 3 opposite vertices (each rhombus's (vIdx+2)%4)
+      const opp = [];
+      let sumX = 0, sumY = 0;
+      for (let i = 0; i < 3; i++) {
+        const r = rhombi[list[i].rIdx];
+        const ov = r.pts[(list[i].vIdx + 2) % 4];
+        opp.push(ov);
+        sumX += ov[0];
+        sumY += ov[1];
+      }
+      // In any 3-rhombus hexagon, the flipped interior vertex V' = (o0 + o1 + o2) - 2 * V
+      // Wait: if the 3 spokes from V are u, v, w, then opposite vertices are V+u+v, V+v+w, V+w+u.
+      // Their sum is 3V + 2(u+v+w), so V' = V + u + v + w = (o0 + o1 + o2 - V) / 2!
+      const flippedV = [
+        (sumX - centerV[0]) * 0.5,
+        (sumY - centerV[1]) * 0.5
+      ];
+
+      // Mark rhombi as belonging to this flip site so neighboring hexagons don't collide
+      for (let i = 0; i < 3; i++) usedRhombus.add(list[i].rIdx);
+
+      // Build hexagon outer boundary (6 vertices sorted by angle around midpoint)
+      const mx = (centerV[0] + flippedV[0]) * 0.5;
+      const my = (centerV[1] + flippedV[1]) * 0.5;
+      const outerMap = new Map();
+      for (let i = 0; i < 3; i++) {
+        const r = rhombi[list[i].rIdx];
+        for (let j = 0; j < 4; j++) {
+          const pk = keyPt(r.pts[j]);
+          if (pk !== k) outerMap.set(pk, r.pts[j]);
+        }
+      }
+      const hexPts = Array.from(outerMap.values()).sort(function (p1, p2) {
+        return Math.atan2(p1[1] - my, p1[0] - mx) - Math.atan2(p2[1] - my, p2[0] - mx);
+      });
+
+      sites.push({
+        key: k,
+        origin: centerV,
+        target: flippedV,
+        mid: [mx, my],
+        hexPts: hexPts,
+        refs: list,
+        phaseOffset: (mx * 0.0014 + my * 0.0006) + rng() * 0.18
+      });
+    });
+
+    return { sites: sites, usedRhombus: usedRhombus };
+  }
+
+  const phasonInfo = buildPhasonSites(genData[5].rhombi);
+
+  // Subtle paper grain pre-rendered onto offscreen canvas using deterministic PRNG
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = W;
+  grainCanvas.height = H;
+  const gctx = grainCanvas.getContext('2d');
+  (function initPaperGrain() {
+    gctx.fillStyle = '#F4F0E8';
+    gctx.fillRect(0, 0, W, H);
+    const rng = mulberry32(99103);
+    for (let i = 0; i < 5200; i++) {
+      const x = rng() * W;
+      const y = rng() * H;
+      const a = 0.015 + rng() * 0.03;
+      gctx.fillStyle = rng() > 0.5 ? 'rgba(30,32,36,' + a.toFixed(3) + ')' : 'rgba(184,83,62,' + (a * 0.7).toFixed(3) + ')';
+      gctx.fillRect(x, y, 1.2, 1.2);
+    }
+    // Fine drafting registration marks
+    gctx.strokeStyle = 'rgba(30,32,36,0.10)';
+    gctx.lineWidth = 1;
+    // Outer subtle margin guide
+    gctx.strokeRect(28.5, 28.5, W - 57, H - 57);
+    // Ruler ticks along top and right margins
+    for (let x = 60; x <= W - 60; x += 40) {
+      const len = (x % 160 === 0) ? 7 : 3.5;
+      gctx.beginPath();
+      gctx.moveTo(x + 0.5, 28.5);
+      gctx.lineTo(x + 0.5, 28.5 + len);
+      gctx.stroke();
+    }
+    for (let y = 60; y <= H - 60; y += 40) {
+      const len = (y % 160 === 0) ? 7 : 3.5;
+      gctx.beginPath();
+      gctx.moveTo(W - 28.5, y + 0.5);
+      gctx.lineTo(W - 28.5 - len, y + 0.5);
+      gctx.stroke();
+    }
+  })();
+
+  function easeInOutCubic(x) {
+    const c = Math.max(0, Math.min(1, x));
+    return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+  }
+
+  function fillStyleForType(type, highlight) {
+    if (type === 1) {
+      // Thick rhombus: warm mineral terracotta
+      if (highlight > 0.01) {
+        const r = Math.round(186 + highlight * 24);
+        const g = Math.round(92 + highlight * 22);
+        const b = Math.round(70 + highlight * 12);
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+      return '#BC6550';
+    } else {
+      // Thin rhombus: restrained slate-teal mineral gray
+      if (highlight > 0.01) {
+        const r = Math.round(112 + highlight * 36);
+        const g = Math.round(132 + highlight * 32);
+        const b = Math.round(138 + highlight * 20);
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+      return '#6F838A';
+    }
+  }
+
+  function drawGenSet(data, alpha, lineW, radialClipMax) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = lineW;
+    ctx.strokeStyle = '#1E2024';
+
+    const rhombi = data.rhombi;
+    for (let i = 0; i < rhombi.length; i++) {
+      const r = rhombi[i];
+      if (radialClipMax !== null && r.dist > radialClipMax) continue;
+      const pts = r.pts;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[1][0], pts[1][1]);
+      ctx.lineTo(pts[2][0], pts[2][1]);
+      ctx.lineTo(pts[3][0], pts[3][1]);
+      ctx.closePath();
+      ctx.fillStyle = r.type === 1 ? '#C6745E' : '#85989E';
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    const halfs = data.halfs;
+    for (let i = 0; i < halfs.length; i++) {
+      const h = halfs[i];
+      if (radialClipMax !== null && h.dist > radialClipMax) continue;
+      const pts = h.pts;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[1][0], pts[1][1]);
+      ctx.lineTo(pts[2][0], pts[2][1]);
+      ctx.closePath();
+      ctx.fillStyle = h.type === 1 ? '#C6745E' : '#85989E';
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPhasonGen5(phasonT) {
+    // phasonT in [0, 1] over t = 2.4..5.0s
+    const rhombi = genData[5].rhombi;
+    const halfs = genData[5].halfs;
+    const used = phasonInfo.usedRhombus;
+    const sites = phasonInfo.sites;
+
+    // 1. Draw static non-flipping rhombi & boundary halfs
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 1.05;
+    ctx.strokeStyle = '#1E2024';
+
+    for (let i = 0; i < rhombi.length; i++) {
+      if (used.has(i)) continue;
+      const r = rhombi[i];
+      const pts = r.pts;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[1][0], pts[1][1]);
+      ctx.lineTo(pts[2][0], pts[2][1]);
+      ctx.lineTo(pts[3][0], pts[3][1]);
+      ctx.closePath();
+      ctx.fillStyle = r.type === 1 ? '#C4715B' : '#81949A';
+      ctx.fill();
+      ctx.stroke();
+    }
+    for (let i = 0; i < halfs.length; i++) {
+      const h = halfs[i];
+      const pts = h.pts;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[1][0], pts[1][1]);
+      ctx.lineTo(pts[2][0], pts[2][1]);
+      ctx.closePath();
+      ctx.fillStyle = h.type === 1 ? '#C4715B' : '#81949A';
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 2. Draw phason-flipping hexagonal sites
+    // A travelling phason wavefront sweeps across x from left to right
+    const waveFrontX = 120 + phasonT * 1120;
+    let activeFlipCount = 0;
+
+    for (let s = 0; s < sites.length; s++) {
+      const site = sites[s];
+      const localProgress = (waveFrontX - site.mid[0]) / 240;
+      const flip = easeInOutCubic(localProgress);
+      const activity = Math.sin(Math.max(0, Math.min(1, localProgress)) * Math.PI);
+      if (activity > 0.08) activeFlipCount++;
+
+      const curV = [
+        site.origin[0] + (site.target[0] - site.origin[0]) * flip,
+        site.origin[1] + (site.target[1] - site.origin[1]) * flip
+      ];
+
+      // Draw each of the 3 rhombi attached to this interior vertex
+      for (let m = 0; m < 3; m++) {
+        const ref = site.refs[m];
+        const r = rhombi[ref.rIdx];
+        const pts = r.pts;
+        ctx.beginPath();
+        for (let j = 0; j < 4; j++) {
+          const p = (j === ref.vIdx) ? curV : pts[j];
+          if (j === 0) ctx.moveTo(p[0], p[1]);
+          else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.closePath();
+        // Blend slightly warmer terracotta/cream during active flip
+        const flippedTone = flip > 0.5 ? (r.type === 1 ? '#B65A43' : '#6A7F87') : (r.type === 1 ? '#C4715B' : '#81949A');
+        ctx.fillStyle = activity > 0.05 ? fillStyleForType(r.type, activity * 0.85) : flippedTone;
+        ctx.fill();
+        ctx.strokeStyle = activity > 0.1 ? '#1E2024' : '#1E2024';
+        ctx.lineWidth = activity > 0.1 ? 1.35 : 1.05;
+        ctx.stroke();
+      }
+
+      // Draw subtle architectural motion vector inside actively flipping hexagons
+      if (activity > 0.05 && site.hexPts.length === 6) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(244,240,232,' + (activity * 0.85).toFixed(3) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(site.origin[0], site.origin[1]);
+        ctx.lineTo(site.target[0], site.target[1]);
+        ctx.stroke();
+
+        ctx.fillStyle = '#F4F0E8';
+        ctx.beginPath();
+        ctx.arc(curV[0], curV[1], 2.6 * activity + 1.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Subtle vertical phason wavefront hairline indicator
+    if (phasonT > 0.01 && phasonT < 0.99) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(184,83,62,0.28)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(waveFrontX, 42);
+      ctx.lineTo(waveFrontX, H - 42);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
+    return activeFlipCount;
+  }
+
+  function renderFrame(rawSec) {
+    const t = Math.max(0, Math.min(DURATION, Number(rawSec) || 0));
+
+    // Background paper + subtle registration marks
+    ctx.drawImage(grainCanvas, 0, 0);
+
+    // Clip tiling neatly inside museum plate window
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(40, 40, W - 80, H - 80);
+    ctx.clip();
+
+    // Subtle concentric 5-fold symmetry reference rings
+    ctx.strokeStyle = 'rgba(30,32,36,0.06)';
+    ctx.lineWidth = 1;
+    for (let r = 110; r <= 440; r += 110) {
+      ctx.beginPath();
+      ctx.arc(CX, CY, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    let stageLabel = '';
+    let genReadout = '';
+    let tileCount = 0;
+    let phasonVal = 0;
+
+    if (t < 2.4) {
+      // 0.0 -> 2.4s: Gen 2 -> Gen 3 -> Gen 4 -> Gen 5
+      // Intervals: [0, 0.75] G2->G3, [0.75, 1.55] G3->G4, [1.55, 2.35] G4->G5
+      let baseG = 2;
+      let nextG = 3;
+      let p = 0;
+      if (t < 0.75) {
+        baseG = 2; nextG = 3; p = easeInOutCubic(t / 0.75);
+      } else if (t < 1.55) {
+        baseG = 3; nextG = 4; p = easeInOutCubic((t - 0.75) / 0.80);
+      } else {
+        baseG = 4; nextG = 5; p = easeInOutCubic((t - 1.55) / 0.80);
+      }
+
+      const lwBase = 2.2 - (baseG - 2) * 0.35;
+      const lwNext = 2.2 - (nextG - 2) * 0.35;
+      drawGenSet(genData[baseG], 1.0, lwBase, null);
+
+      const waveR = p * 600;
+      drawGenSet(genData[nextG], Math.min(1, p * 1.45), lwNext, waveR);
+
+      // Expanding subdivision wavefront circle
+      if (p > 0.02 && p < 0.98) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30,32,36,0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.arc(CX, CY, waveR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const shownG = p > 0.5 ? nextG : baseG;
+      stageLabel = 'SUBDIVISION RECURSION';
+      genReadout = 'GEN ' + baseG + ' → ' + nextG;
+      tileCount = Math.round(genData[baseG].rhombi.length + (genData[nextG].rhombi.length - genData[baseG].rhombi.length) * p);
+    } else {
+      const phasonT = (t - 2.4) / 2.6;
+      phasonVal = phasonT * Math.PI * 2;
+      drawPhasonGen5(phasonT);
+      stageLabel = '5D PHASON DRIFT';
+      genReadout = 'GEN 5 · FLIP';
+      tileCount = genData[5].rhombi.length;
+    }
+
+    ctx.restore();
+
+    // Crisp hairline frame around plate
+    ctx.strokeStyle = 'rgba(30,32,36,0.32)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(40.5, 40.5, W - 81, H - 81);
+
+    // Top-left museum specimen title (clean typography, zero heavy boxes)
+    ctx.fillStyle = '#F4F0E8';
+    ctx.fillRect(54, 54, 336, 48);
+    ctx.strokeStyle = 'rgba(30,32,36,0.22)';
+    ctx.strokeRect(54.5, 54.5, 335, 47);
+
+    ctx.fillStyle = '#1E2024';
+    ctx.font = '600 13px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('F16-01 · PENROSE P3 QUASICRYSTAL', 68, 75);
+    ctx.fillStyle = 'rgba(30,32,36,0.62)';
+    ctx.font = '400 11px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('非周期准晶镶嵌 · 黄金比例 φ = 1.61803', 68, 92);
+
+    // Bottom-left compact monospace phase annotation
+    ctx.fillStyle = '#F4F0E8';
+    ctx.fillRect(54, H - 102, 344, 48);
+    ctx.strokeStyle = 'rgba(30,32,36,0.25)';
+    ctx.strokeRect(54.5, H - 101.5, 343, 47);
+
+    ctx.fillStyle = '#B8533E';
+    ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(stageLabel, 68, H - 82);
+
+    ctx.fillStyle = '#1E2024';
+    ctx.font = '500 12px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText(
+      genReadout + '   TILES ' + String(tileCount).padStart(3, '0') + '   Δφ ' + phasonVal.toFixed(2) + '   ' + t.toFixed(2) + 's',
+      68,
+      H - 64
+    );
+
+    // Bottom-right tiny legend swatches
+    ctx.fillStyle = '#F4F0E8';
+    ctx.fillRect(W - 234, H - 86, 180, 32);
+    ctx.strokeStyle = 'rgba(30,32,36,0.22)';
+    ctx.strokeRect(W - 233.5, H - 85.5, 179, 31);
+
+    ctx.fillStyle = '#C4715B';
+    ctx.fillRect(W - 220, H - 75, 10, 10);
+    ctx.fillStyle = '#1E2024';
+    ctx.font = '500 10.5px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('72° THICK', W - 204, H - 66);
+
+    ctx.fillStyle = '#81949A';
+    ctx.fillRect(W - 134, H - 75, 10, 10);
+    ctx.fillStyle = '#1E2024';
+    ctx.fillText('36° THIN', W - 118, H - 66);
+
+    // Progress hairline along bottom border (hidden in export? Keep ultra subtle or hide if export)
+    if (!IS_EXPORT) {
+      ctx.fillStyle = 'rgba(184,83,62,0.55)';
+      ctx.fillRect(40, H - 41, (W - 80) * (t / DURATION), 2);
+    }
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  // Initial synchronous render & readiness signal
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

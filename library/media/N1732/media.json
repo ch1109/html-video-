@@ -1,0 +1,39 @@
+{
+  "id": "N1732",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 喷涂粉末哑光与金属珠光漆",
+      "alt": "处理前基准：普通平涂哑光绿漆较单调。 无锐利外层高光或内部金属颗粒。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Powder Coat vs Metallic Clearcoat (喷涂粉末哑光与金属珠光漆): 同一深墨绿曲面金属样板锁死对照：平涂普通哑光绿漆 → 左细砂粉末哑光烤漆橘皮微粒 + 右汽车双层金属珠光漆",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1664/N1732/before",
+      "file": "before-6770f4c0.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "6770f4c0ee16b38141f6c136cdedc3d20a015bfb22c49f64af99fe7e15e241d3",
+      "at": "2026-12-31T09:22:34"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 喷涂粉末哑光与金属珠光漆",
+      "alt": "处理后对照：显现均匀细密橘皮砂粒感与全哑温柔漫反射。 清漆表层拉锋利高光，内层密集闪烁银白铝粉。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Powder Coat vs Metallic Clearcoat (喷涂粉末哑光与金属珠光漆): 同一深墨绿曲面金属样板锁死对照：平涂普通哑光绿漆 → 左细砂粉末哑光烤漆橘皮微粒 + 右汽车双层金属珠光漆",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1664/N1732/after",
+      "file": "after-9b7b7de9.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "9b7b7de9811e065fae86be1dd99545015db1620fe8bdda62078a31556cb4a232",
+      "at": "2026-12-31T09:22:34"
+    }
+  ]
+}

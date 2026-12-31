@@ -1,0 +1,39 @@
+{
+  "id": "N1763",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 悬停分层内部核心透剖",
+      "alt": "基准态：严密闭合哑光黑金属机身。 完全隐藏于黑金属外壳之内。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Exploded Hardware Layer View (悬停分层内部核心透剖): 同一无反相机四分之三斜视锁死对照：外壳严密闭合黑金属机身 → 前后盖沿轴浮起显露内部精密电路与镜片组",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1715/N1763/before",
+      "file": "before-bdc31190.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "bdc3119063cd74f98ddf4984708e1630513e7a2ce5c024e18b5a62f029081b75",
+      "at": "2026-12-31T10:13:48"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 悬停分层内部核心透剖",
+      "alt": "终渲态：沿中心轴线等距轻微浮起，轮廓仍紧密呼应。 清晰显现多层电路板、镜片组与黄铜传感器。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Exploded Hardware Layer View (悬停分层内部核心透剖): 同一无反相机四分之三斜视锁死对照：外壳严密闭合黑金属机身 → 前后盖沿轴浮起显露内部精密电路与镜片组",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1715/N1763/after",
+      "file": "after-c3d25bb9.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "c3d25bb9ed7a9bbdd5eda4f1d7e93648c4f05e345febeaa398b087cae09ad0a9",
+      "at": "2026-12-31T10:13:48"
+    }
+  ]
+}

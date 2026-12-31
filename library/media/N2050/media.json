@@ -1,0 +1,39 @@
+{
+  "id": "N2050",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "梳状滤波抑制与多麦相位治理",
+      "alt": "AB 对照：主副双麦差 2.8ms 等电平全开现金属梳状凹陷条纹 vs 自动压低闲置麦 14dB 瞬间复原",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Comb Filtering & Auto-Mix (梳状滤波抑制与多麦相位治理): AB 对照：主副双麦差 2.8ms 等电平全开现金属梳状凹陷条纹 vs 自动压低闲置麦 14dB 瞬间复原 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2178/N2050/audio",
+      "file": "audio-718a0647.wav",
+      "type": "audio",
+      "seconds": 12.0,
+      "lufs": -17.6,
+      "qualityScore": 96,
+      "sha": "718a06479d9c8bdd3e288caddafe6019a47eb8c50464b2fbad845af11364a00f",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "梳状滤波抑制与多麦相位治理 · 声学频谱波形图",
+      "alt": "AB 对照：主副双麦差 2.8ms 等电平全开现金属梳状凹陷条纹 vs 自动压低闲置麦 14dB 瞬间复原（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Comb Filtering & Auto-Mix (梳状滤波抑制与多麦相位治理): AB 对照：主副双麦差 2.8ms 等电平全开现金属梳状凹陷条纹 vs 自动压低闲置麦 14dB 瞬间复原 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2178/N2050/spectrogram",
+      "file": "example-bfbc6fdf.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "bfbc6fdf7cc821734886f93836e30776de63d6626c6849b1156909e80fd7b41e",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

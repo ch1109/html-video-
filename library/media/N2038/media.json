@@ -1,0 +1,39 @@
+{
+  "id": "N2038",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "群体背景杂声铺底",
+      "alt": "三段对照：清晰干声旁白 → 叠入未避让咖啡厅群杂遮蔽 → 1–3kHz 挖槽避让展宽人声浮出",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Walla & Crowd Ambience Bed (群体背景杂声铺底): 三段对照：清晰干声旁白 → 叠入未避让咖啡厅群杂遮蔽 → 1–3kHz 挖槽避让展宽人声浮出 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2156/N2038/audio",
+      "file": "audio-d1c2542a.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -13.9,
+      "qualityScore": 96,
+      "sha": "d1c2542a00d0cc58e323bcfdb5ccbaa8ada0f4282e3306fdbd7e06e7228a4e17",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "群体背景杂声铺底 · 声学频谱波形图",
+      "alt": "三段对照：清晰干声旁白 → 叠入未避让咖啡厅群杂遮蔽 → 1–3kHz 挖槽避让展宽人声浮出（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Walla & Crowd Ambience Bed (群体背景杂声铺底): 三段对照：清晰干声旁白 → 叠入未避让咖啡厅群杂遮蔽 → 1–3kHz 挖槽避让展宽人声浮出 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2156/N2038/spectrogram",
+      "file": "example-e1fb32b5.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "e1fb32b53120784096de38a82339cc271ea96d05f5075f47ae382c3c325f497d",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

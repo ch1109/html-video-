@@ -1,0 +1,39 @@
+{
+  "id": "N1711",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 科学感知热力色谱",
+      "alt": "处理前基准：亮红与刺眼黄圈边界跳变生硬。 明黄亮青强行撕裂出虚假等高带。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Perceptually Uniform Colormap (科学感知热力色谱): 同一二维高斯地形峰热力图与色条锁死对照：Jet 彩虹伪边界撕裂等高环 → Viridis/Magma 亮度单调递增平滑连续",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1643/N1711/before",
+      "file": "before-2e0fefa9.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "2e0fefa9ecf556bfc472eb9c392ebc0fe6aa7b672087e3344cd9f02036460e56",
+      "at": "2026-12-31T09:16:12"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 科学感知热力色谱",
+      "alt": "处理后对照：自然升华至柔和暖黄亮顶，峰形圆润准确。 深蓝绿至翠绿平滑递进，忠实映射梯度斜率。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Perceptually Uniform Colormap (科学感知热力色谱): 同一二维高斯地形峰热力图与色条锁死对照：Jet 彩虹伪边界撕裂等高环 → Viridis/Magma 亮度单调递增平滑连续",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1643/N1711/after",
+      "file": "after-20f0760f.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "20f0760fbe124eba3ec3fefb3734f73b1020431648c94efe41e82e1a784caa20",
+      "at": "2026-12-31T09:16:12"
+    }
+  ]
+}

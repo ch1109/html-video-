@@ -1,0 +1,27 @@
+{
+  "id": "N1792",
+  "items": [
+    {
+      "role": "video",
+      "subject": "复古逐拍抽帧与手工肌理混合动效",
+      "alt": "暖纸纹理底（程序纸齿纤维）演示几何剪纸圆环、黑白建筑块与朱红手绘波浪笔触按 8fps/12fps 量化抽帧步进。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Stepped 8/12fps Tactile Collage (复古逐拍抽帧与手工肌理混合动效) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P1/W1768/N1792/video",
+      "file": "video-b39ecfb1.mp4",
+      "poster": "video-b39ecfb1.jpg",
+      "code": "video-b39ecfb1.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "b39ecfb16391b9a921e73424541522e5300b9115e67f7282e5386296478981f6",
+      "at": "2026-12-31T10:53:58"
+    }
+  ]
+}

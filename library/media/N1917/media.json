@@ -1,0 +1,39 @@
+{
+  "id": "N1917",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 淡灰旧单车",
+      "alt": "色相饱和度亮度精确限定调色（Before：浅灰绿色单车融于背景略显寡味。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for HSL Qualifier Selective Shift (色相饱和度亮度精确限定调色): 淡灰旧单车 vs 精准限定红.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1966/N1917/before",
+      "file": "before-cc7974e3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "1d2e4e93e177f144b02b614a1c1e8aa0d527ca23c4952b96245f01c8efc644a6",
+      "at": "2026-12-31T14:28:50"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 精准限定红",
+      "alt": "色相饱和度亮度精确限定调色（After：精准平移为浓郁典雅深绯红烤漆。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for HSL Qualifier Selective Shift (色相饱和度亮度精确限定调色): 淡灰旧单车 vs 精准限定红.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1966/N1917/after",
+      "file": "after-256295bf.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "567df577bb3ab7333da5c62a0dd69dceb8cf2fa33ad665953ba4fee450cd9c85",
+      "at": "2026-12-31T14:28:50"
+    }
+  ]
+}

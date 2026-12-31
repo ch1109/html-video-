@@ -1,0 +1,39 @@
+{
+  "id": "N2039",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "声画对位与反差隐喻",
+      "alt": "双情绪对照：同一戏剧节点配常规紧张军鼓低音脉冲 vs 反差切换轻盈 3/4 拍复古八音盒圆舞曲",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Audio-Visual Counterpoint (声画对位与反差隐喻): 双情绪对照：同一戏剧节点配常规紧张军鼓低音脉冲 vs 反差切换轻盈 3/4 拍复古八音盒圆舞曲 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2159/N2039/audio",
+      "file": "audio-5bc4262c.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -13.7,
+      "qualityScore": 96,
+      "sha": "5bc4262c32d233cd21b251f9c0be3e8987625a1b4c253a938e9a546edf545f83",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "声画对位与反差隐喻 · 声学频谱波形图",
+      "alt": "双情绪对照：同一戏剧节点配常规紧张军鼓低音脉冲 vs 反差切换轻盈 3/4 拍复古八音盒圆舞曲（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Audio-Visual Counterpoint (声画对位与反差隐喻): 双情绪对照：同一戏剧节点配常规紧张军鼓低音脉冲 vs 反差切换轻盈 3/4 拍复古八音盒圆舞曲 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2159/N2039/spectrogram",
+      "file": "example-30f17ea8.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "30f17ea839e11f700b12446d8fe384149b3db37cb832793f766da650b62d3040",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

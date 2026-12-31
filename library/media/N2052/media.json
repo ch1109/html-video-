@@ -1,0 +1,39 @@
+{
+  "id": "N2052",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "双耳音频与头相关传递函数",
+      "alt": "需耳机试听：ITD 双耳时延差 + ILD 头部频响遮蔽物理模型，声源 360° 绕头及顶置仰角移动",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Binaural 3D HRTF Panning (双耳音频与头相关传递函数): 需耳机试听：ITD 双耳时延差 + ILD 头部频响遮蔽物理模型，声源 360° 绕头及顶置仰角移动 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2182/N2052/audio",
+      "file": "audio-a965e09d.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -16.5,
+      "qualityScore": 96,
+      "sha": "a965e09d98a7c9f9dd8ba4e5e61dd63a58169125696bbd45ab85eea168f4575d",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "双耳音频与头相关传递函数 · 声学频谱波形图",
+      "alt": "需耳机试听：ITD 双耳时延差 + ILD 头部频响遮蔽物理模型，声源 360° 绕头及顶置仰角移动（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Binaural 3D HRTF Panning (双耳音频与头相关传递函数): 需耳机试听：ITD 双耳时延差 + ILD 头部频响遮蔽物理模型，声源 360° 绕头及顶置仰角移动 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2182/N2052/spectrogram",
+      "file": "example-e890004b.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "e890004b7044a2da39f49b957a8a2a2ae986e54d01c41f6eb9826643cd9ea30c",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

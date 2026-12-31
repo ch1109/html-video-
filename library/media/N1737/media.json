@@ -1,0 +1,39 @@
+{
+  "id": "N1737",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 亚克力边缘导光与荧光切边",
+      "alt": "处理前基准：无色普通亚克力边缘灰淡微光。 全透明平淡。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Fluorescent Edge-Lit Acrylic (亚克力边缘导光与荧光切边): 同一深炭灰桌面插立双厚板锁死对照：全透明无色普通亚克力 → 荧光橙与荧光翡翠绿切边全内反射自发光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1670/N1737/before",
+      "file": "before-76f05a78.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "76f05a78c13f2c4e459fad1b69be70229660bef1ffe0077a261845130b52870f",
+      "at": "2026-12-31T09:27:35"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 亚克力边缘导光与荧光切边",
+      "alt": "处理后对照：橙与翡翠绿切边如锐利灯丝般清澈自发光。 主体依旧清透晶亮，仅透出淡雅荧光色彩过滤。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Fluorescent Edge-Lit Acrylic (亚克力边缘导光与荧光切边): 同一深炭灰桌面插立双厚板锁死对照：全透明无色普通亚克力 → 荧光橙与荧光翡翠绿切边全内反射自发光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1670/N1737/after",
+      "file": "after-57856838.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "578568380b2fc2f9c80d19548eb2fe0d1fe3c70321a629786ffa99b2f21fbe17",
+      "at": "2026-12-31T09:27:35"
+    }
+  ]
+}

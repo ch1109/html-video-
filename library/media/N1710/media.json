@@ -1,0 +1,39 @@
+{
+  "id": "N1710",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 感知均匀防灰渐变插值",
+      "alt": "处理前基准：sRGB 直线穿越低饱和区，中段显混浊灰褐。 中段明显塌陷发暗，形成脏紫灰断层。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Perceptually Uniform Gradient (感知均匀防灰渐变插值): 同一深炭灰底板上下双渐变条锁死对照：线性 sRGB 插值中段脏灰死区 → OKLCH 插值全程明度均匀清透",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1642/N1710/before",
+      "file": "before-26b5e155.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "26b5e155c330c1699e475de912f4d2c90cfb59c91eafdd4ed7a71c1188a26ee6",
+      "at": "2026-12-31T09:16:12"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 感知均匀防灰渐变插值",
+      "alt": "处理后对照：OKLCH 沿高彩度弧线绕行，中段清亮青绿顺滑衔接。 全程明度稳定均匀，粉紫至亮青清透衔接。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Perceptually Uniform Gradient (感知均匀防灰渐变插值): 同一深炭灰底板上下双渐变条锁死对照：线性 sRGB 插值中段脏灰死区 → OKLCH 插值全程明度均匀清透",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1642/N1710/after",
+      "file": "after-20edcfde.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "20edcfde58d112025d17cab55add6c9e3409b0349103348cf9a6e3a7fc58bd57",
+      "at": "2026-12-31T09:16:12"
+    }
+  ]
+}

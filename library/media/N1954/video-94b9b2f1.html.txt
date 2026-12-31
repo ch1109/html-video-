@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-05 专家机构背书头衔条</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #dcd5c9;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  // Exact cubic-bezier(0.22, 1, 0.36, 1) solver
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    function sampleX(t) {
+      return ((1 - 3 * p2x + 3 * p1x) * t + (3 * p2x - 6 * p1x)) * t * t + 3 * p1x * t;
+    }
+    function sampleY(t) {
+      return ((1 - 3 * p2y + 3 * p1y) * t + (3 * p2y - 6 * p1y)) * t * t + 3 * p1y * t;
+    }
+    function sampleDX(t) {
+      return (3 * (1 - 3 * p2x + 3 * p1x) * t + 2 * (3 * p2x - 6 * p1x)) * t + 3 * p1x;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleDX(t);
+        if (Math.abs(dx) < 1e-6) break;
+        t -= (sampleX(t) - x) / dx;
+      }
+      return sampleY(clamp(t, 0, 1));
+    };
+  }
+
+  const easeOutExpo = cubicBezier(0.22, 1, 0.36, 1);
+  const easeInOut = cubicBezier(0.65, 0, 0.35, 1);
+
+  // Pre-generate deterministic subtle film grain tile
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gCtx = grainCanvas.getContext('2d');
+  const gImg = gCtx.createImageData(256, 256);
+  let seed = 133791;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 110 + Math.floor(rand() * 36);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v - 2;
+    gImg.data[i + 2] = v - 5;
+    gImg.data[i + 3] = 14;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  function drawTrackedText(text, x, y, tracking) {
+    let cursor = x;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      ctx.fillText(ch, cursor, y);
+      cursor += ctx.measureText(ch).width + tracking;
+    }
+    return cursor - x;
+  }
+
+  function drawBackground(sec) {
+    const drift = Math.sin(sec * Math.PI * 0.4) * 6;
+
+    // Warm beige-gray documentary studio base
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, '#E8E2D7');
+    bgGrad.addColorStop(0.55, '#D8D0C2');
+    bgGrad.addColorStop(1, '#C5BCAE');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Out-of-focus architectural window light shafts (right background)
+    ctx.save();
+    const shaftGrad = ctx.createRadialGradient(980 + drift, 210, 40, 960 + drift, 260, 520);
+    shaftGrad.addColorStop(0, 'rgba(255, 250, 240, 0.58)');
+    shaftGrad.addColorStop(0.5, 'rgba(247, 240, 226, 0.24)');
+    shaftGrad.addColorStop(1, 'rgba(247, 240, 226, 0)');
+    ctx.fillStyle = shaftGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft defocused architectural mullions
+    ctx.fillStyle = 'rgba(130, 120, 106, 0.08)';
+    ctx.fillRect(760 + drift * 0.6, 0, 46, H);
+    ctx.fillRect(1020 + drift * 0.6, 0, 62, H);
+    ctx.fillStyle = 'rgba(255, 252, 245, 0.22)';
+    ctx.fillRect(820 + drift * 0.6, 70, 185, 420);
+
+    // Subtle defocused studio bookcase / optical bench horizontal bands
+    ctx.fillStyle = 'rgba(116, 106, 94, 0.07)';
+    ctx.fillRect(0, 470, W, 14);
+    ctx.fillRect(0, 560, W, 160);
+
+    // Abstract soft interviewee silhouette on the left-center (shallow DOF)
+    ctx.save();
+    ctx.translate(410 + drift * 0.35, 365);
+
+    // Soft rim glow behind shoulder
+    const rimGrad = ctx.createRadialGradient(35, -75, 20, 20, -40, 290);
+    rimGrad.addColorStop(0, 'rgba(252, 246, 234, 0.48)');
+    rimGrad.addColorStop(1, 'rgba(252, 246, 234, 0)');
+    ctx.fillStyle = rimGrad;
+    ctx.beginPath();
+    ctx.arc(20, -40, 290, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Shoulders & torso abstract soft shadow silhouette
+    const bodyGrad = ctx.createLinearGradient(-190, 60, 180, 360);
+    bodyGrad.addColorStop(0, 'rgba(78, 72, 66, 0.34)');
+    bodyGrad.addColorStop(0.55, 'rgba(58, 53, 49, 0.44)');
+    bodyGrad.addColorStop(1, 'rgba(42, 38, 35, 0.56)');
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.moveTo(-250, 360);
+    ctx.bezierCurveTo(-235, 175, -145, 92, -45, 76);
+    ctx.lineTo(55, 76);
+    ctx.bezierCurveTo(155, 95, 230, 182, 245, 360);
+    ctx.closePath();
+    ctx.fill();
+
+    // Neck & head soft sculptural ellipse
+    const headGrad = ctx.createRadialGradient(22, -78, 12, 0, -68, 108);
+    headGrad.addColorStop(0, 'rgba(116, 106, 95, 0.36)');
+    headGrad.addColorStop(0.7, 'rgba(66, 60, 54, 0.46)');
+    headGrad.addColorStop(1, 'rgba(52, 47, 43, 0.52)');
+    ctx.fillStyle = headGrad;
+    ctx.beginPath();
+    ctx.ellipse(2, -72, 76, 98, 0.04, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle warm key-light crescent on right cheekbone of silhouette
+    ctx.strokeStyle = 'rgba(250, 242, 226, 0.28)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(4, -72, 74, -0.75, 0.65);
+    ctx.stroke();
+    ctx.restore();
+
+    // Gentle documentary bottom-left contrast gradient so typography reads cleanly
+    const floorVig = ctx.createLinearGradient(0, 440, 0, H);
+    floorVig.addColorStop(0, 'rgba(34, 30, 26, 0)');
+    floorVig.addColorStop(1, 'rgba(34, 30, 26, 0.20)');
+    ctx.fillStyle = floorVig;
+    ctx.fillRect(0, 440, W, H - 440);
+
+    // Film grain overlay
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function drawLowerThird(sec) {
+    // 10% safe zone: left = 128, bottom = 648
+    const safeX = 128;
+    const baseY = 508;
+
+    // Entrance timings (0.0 - 1.0s staggered), hold (1.0 - 4.0s), exit (4.0 - 5.0s staggered)
+    const pBgIn = easeOutExpo(clamp((sec - 0.04) / 0.55, 0, 1));
+    const pBgOut = easeInOut(clamp((sec - 4.28) / 0.55, 0, 1));
+    const pBg = pBgIn * (1 - pBgOut);
+
+    const pL1In = easeOutExpo(clamp((sec - 0.08) / 0.56, 0, 1));
+    const pL1Out = easeInOut(clamp((sec - 4.20) / 0.52, 0, 1));
+    const pL1 = pL1In * (1 - pL1Out);
+
+    const pL2In = easeOutExpo(clamp((sec - 0.26) / 0.58, 0, 1));
+    const pL2Out = easeInOut(clamp((sec - 4.10) / 0.50, 0, 1));
+    const pL2 = pL2In * (1 - pL2Out);
+
+    const pL3In = easeOutExpo(clamp((sec - 0.44) / 0.56, 0, 1));
+    const pL3Out = easeInOut(clamp((sec - 4.00) / 0.48, 0, 1));
+    const pL3 = pL3In * (1 - pL3Out);
+
+    if (pBg <= 0.001 && pL1 <= 0.001 && pL2 <= 0.001 && pL3 <= 0.001) return;
+
+    const panelW = 508;
+    const panelH = 140;
+
+    // Editorial warm ivory scrim behind lower-third (clean, borderless Swiss block)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(safeX, baseY, panelW * pBg, panelH);
+    ctx.clip();
+
+    ctx.fillStyle = 'rgba(247, 244, 238, 0.90)';
+    ctx.fillRect(safeX, baseY, panelW, panelH);
+
+    // Subtle hairline top rule inside scrim
+    ctx.fillStyle = 'rgba(26, 24, 22, 0.12)';
+    ctx.fillRect(safeX, baseY, panelW, 1);
+    ctx.restore();
+
+    const contentX = safeX + 26;
+
+    // --- LAYER 1: Vermilion short vertical bar + Institution Name ---
+    ctx.save();
+    const l1Y = baseY + 26;
+    const barH = 18 * pL1;
+    ctx.fillStyle = '#C83E2B';
+    ctx.fillRect(contentX, l1Y + (18 - barH) * 0.5, 4, barH);
+
+    // Clip region for institution text slide-in
+    ctx.beginPath();
+    ctx.rect(contentX + 12, l1Y - 4, 440, 28);
+    ctx.clip();
+    ctx.globalAlpha = clamp(pL1 * 1.15, 0, 1);
+    ctx.fillStyle = '#2B2724';
+    ctx.font = '500 16px ' + FONT_SANS;
+    ctx.textBaseline = 'middle';
+    const instOffsetX = (1 - pL1In) * -18 + pL1Out * -22;
+    drawTrackedText('华东影像光学研究所', contentX + 16 + instOffsetX, l1Y + 9, 2.2);
+    ctx.restore();
+
+    // Fine Swiss divider rule between Layer 1 and Layer 2
+    ctx.save();
+    const ruleW = 452 * pL1;
+    ctx.fillStyle = 'rgba(28, 25, 22, 0.16)';
+    ctx.fillRect(contentX, baseY + 53, ruleW, 1);
+    ctx.restore();
+
+    // --- LAYER 2: Bold Large Name「陈砚舟」 ---
+    ctx.save();
+    const l2Top = baseY + 60;
+    ctx.beginPath();
+    ctx.rect(contentX - 2, l2Top, 460, 48);
+    ctx.clip();
+    ctx.globalAlpha = clamp(pL2 * 1.15, 0, 1);
+    ctx.fillStyle = '#151311';
+    ctx.font = '700 38px ' + FONT_SANS;
+    ctx.textBaseline = 'alphabetic';
+    const nameOffsetY = (1 - pL2In) * 44 + pL2Out * 44;
+    drawTrackedText('陈砚舟', contentX + 0, l2Top + 37 + nameOffsetY, 3.5);
+    ctx.restore();
+
+    // --- LAYER 3: Fine Title「首席光学研究员 / 博士生导师」 ---
+    ctx.save();
+    const l3Top = baseY + 109;
+    ctx.beginPath();
+    ctx.rect(contentX - 2, l3Top, 460, 26);
+    ctx.clip();
+    ctx.globalAlpha = clamp(pL3 * 1.15, 0, 1);
+    ctx.fillStyle = '#5D564E';
+    ctx.font = '400 15.5px ' + FONT_SANS;
+    ctx.textBaseline = 'alphabetic';
+    const titleOffsetY = (1 - pL3In) * 24 + pL3Out * 24;
+    drawTrackedText('首席光学研究员  /  博士生导师', contentX + 0, l3Top + 17 + titleOffsetY, 0.8);
+    ctx.restore();
+
+    // Subtle left vertical anchor datum on panel edge
+    ctx.save();
+    ctx.fillStyle = 'rgba(200, 62, 43, 0.92)';
+    ctx.fillRect(safeX, baseY, 3, panelH * pBg);
+    ctx.restore();
+  }
+
+  function drawSafeGuide(sec) {
+    if (isExport) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(28, 25, 22, 0.08)';
+    ctx.setLineDash([4, 6]);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(128, 72, 1024, 576);
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(28, 25, 22, 0.42)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s', 128, 52);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground(t);
+    drawLowerThird(t);
+    drawSafeGuide(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

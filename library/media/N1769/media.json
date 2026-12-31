@@ -1,0 +1,39 @@
+{
+  "id": "N1769",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 地标视觉锚点与动线引导",
+      "alt": "基准态：平淡低矮无焦点山丘天际线。 前景土路虽曲折却不知通往何方。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Landmark Focal Anchor & Flow (地标视觉锚点与动线引导): 同一丘陵小镇土路视角锁死对照：远方天际线平淡无焦点 → 道路汇聚处矗立雄伟古石观星塔地标",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1723/N1769/before",
+      "file": "before-36f6e4be.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "36f6e4be4bd128e5cca3f860357b684bd6bd2de6a34cce1feeecc24bcfb01473",
+      "at": "2026-12-31T10:30:06"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 地标视觉锚点与动线引导",
+      "alt": "终渲态：矗立剪影独特的古石观星塔，清晰锁定方位。 弯曲道路自然牵引目光直达塔顶地标终点。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Landmark Focal Anchor & Flow (地标视觉锚点与动线引导): 同一丘陵小镇土路视角锁死对照：远方天际线平淡无焦点 → 道路汇聚处矗立雄伟古石观星塔地标",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1723/N1769/after",
+      "file": "after-7ba8df5a.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "7ba8df5ab875957fbdfccb3ec63cb935fe36c6be27a60d39ba75eb52a0e52e26",
+      "at": "2026-12-31T10:30:06"
+    }
+  ]
+}

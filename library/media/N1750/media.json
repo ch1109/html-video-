@@ -1,0 +1,39 @@
+{
+  "id": "N1750",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 体素稀疏体积网格雕刻",
+      "alt": "基准态：尖锐割裂死折线与半透明穿模接缝。 生硬断开的反光跳变。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for VDB Sparse Volume Fusion (体素稀疏体积网格雕刻): 同一三体穿插静物坐标锁死对照：硬边生硬割裂独立素模 → VDB 体积平滑无缝融合液态陶瓷雕塑",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1696/N1750/before",
+      "file": "before-e8a103ca.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "e8a103caab13c2e521361e90987384c49cedf1d2da784f808c4f1f5ac9e75310",
+      "at": "2026-12-31T09:52:43"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 体素稀疏体积网格雕刻",
+      "alt": "终渲态：无缝平滑融合出自然圆润的有机过渡曲面。 连续流畅的哑光骨瓷釉质微光沿融合面滑行。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for VDB Sparse Volume Fusion (体素稀疏体积网格雕刻): 同一三体穿插静物坐标锁死对照：硬边生硬割裂独立素模 → VDB 体积平滑无缝融合液态陶瓷雕塑",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1696/N1750/after",
+      "file": "after-c48d75cb.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "c48d75cbfa15685e6ac37c5f834f4d9d1a0605458af25f96bfe5f682b7ce6e06",
+      "at": "2026-12-31T09:52:43"
+    }
+  ]
+}

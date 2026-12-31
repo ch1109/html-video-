@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-03 · 版权归属与水印保护条</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #22201E;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  function easeInOut(t) {
+    return cubicBezier(0.65, 0, 0.35, 1, t);
+  }
+
+  // Subtle deterministic film grain texture
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gctx = grainCanvas.getContext('2d');
+  const gImg = gctx.createImageData(256, 256);
+  let seed = 808123;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 128 + Math.floor((rand() - 0.5) * 52);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v;
+    gImg.data[i + 3] = 12;
+  }
+  gctx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  function drawDocumentaryPlate(sec, archivalMix) {
+    // Interpolate between warm documentary dark-gray (archivalMix=0)
+    // and cool cyan-slate archival clip (archivalMix=1)
+    const rTop = Math.round(lerp(56, 36, archivalMix));
+    const gTop = Math.round(lerp(51, 50, archivalMix));
+    const bTop = Math.round(lerp(46, 56, archivalMix));
+
+    const rMid = Math.round(lerp(40, 27, archivalMix));
+    const gMid = Math.round(lerp(37, 39, archivalMix));
+    const bMid = Math.round(lerp(34, 45, archivalMix));
+
+    const rBot = Math.round(lerp(24, 17, archivalMix));
+    const gBot = Math.round(lerp(22, 25, archivalMix));
+    const bBot = Math.round(lerp(21, 30, archivalMix));
+
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+    skyGrad.addColorStop(0.0, 'rgb(' + rTop + ',' + gTop + ',' + bTop + ')');
+    skyGrad.addColorStop(0.56, 'rgb(' + rMid + ',' + gMid + ',' + bMid + ')');
+    skyGrad.addColorStop(1.0, 'rgb(' + rBot + ',' + gBot + ',' + bBot + ')');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Slow breathing documentary bokeh / atmospheric light orb
+    const breath = 0.5 + 0.5 * Math.sin((sec / DURATION) * Math.PI * 2 - Math.PI / 2);
+    const orbX = lerp(W * 0.62, W * 0.42, archivalMix) + Math.sin(sec * 0.7) * 18;
+    const orbY = lerp(H * 0.36, H * 0.32, archivalMix) + Math.cos(sec * 0.55) * 10;
+    const orbR = 340 + breath * 55;
+
+    const orbGrad = ctx.createRadialGradient(orbX, orbY, 16, orbX, orbY, orbR);
+    if (archivalMix < 0.5) {
+      const a = (0.14 + 0.05 * breath) * (1 - archivalMix * 0.4);
+      orbGrad.addColorStop(0, 'rgba(222, 196, 162, ' + a.toFixed(3) + ')');
+      orbGrad.addColorStop(0.55, 'rgba(180, 158, 132, ' + (a * 0.35).toFixed(3) + ')');
+      orbGrad.addColorStop(1, 'rgba(34, 32, 30, 0)');
+    } else {
+      const a = (0.15 + 0.05 * breath);
+      orbGrad.addColorStop(0, 'rgba(164, 204, 212, ' + a.toFixed(3) + ')');
+      orbGrad.addColorStop(0.55, 'rgba(110, 152, 164, ' + (a * 0.35).toFixed(3) + ')');
+      orbGrad.addColorStop(1, 'rgba(20, 28, 34, 0)');
+    }
+    ctx.fillStyle = orbGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle secondary bokeh spheres
+    const dots = [
+      [W * 0.34, H * 0.42, 74, 0.05],
+      [W * 0.74, H * 0.48, 52, 0.045],
+      [W * 0.51, H * 0.28, 38, 0.04]
+    ];
+    for (let i = 0; i < dots.length; i++) {
+      const [dx, dy, dr, da] = dots[i];
+      const ox = dx + Math.sin(sec * 0.6 + i * 2) * 10;
+      const oy = dy + Math.cos(sec * 0.5 + i) * 6;
+      const g = ctx.createRadialGradient(ox, oy, 2, ox, oy, dr);
+      const col = archivalMix > 0.5 ? '176, 210, 218' : '226, 206, 178';
+      g.addColorStop(0, 'rgba(' + col + ',' + (da + 0.02 * breath).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(ox, oy, dr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Horizon line & distant terrain silhouette
+    const horizonY = lerp(H * 0.60, H * 0.57, archivalMix);
+    ctx.strokeStyle = archivalMix > 0.5
+      ? 'rgba(176, 210, 218, 0.16)'
+      : 'rgba(224, 205, 180, 0.15)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 0.5);
+    ctx.lineTo(W, horizonY + 0.5);
+    ctx.stroke();
+
+    // Distant ridge silhouette below horizon
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 12);
+    ctx.bezierCurveTo(W * 0.25, horizonY - 22, W * 0.52, horizonY + 18, W * 0.78, horizonY - 12);
+    ctx.lineTo(W, horizonY + 6);
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.fillStyle = archivalMix > 0.5
+      ? 'rgba(14, 22, 27, 0.58)'
+      : 'rgba(20, 18, 17, 0.54)';
+    ctx.fill();
+
+    // Archival clip subtle 16mm matte / scanline texture when archivalMix > 0
+    if (archivalMix > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = archivalMix * 0.26;
+      ctx.strokeStyle = 'rgba(196, 224, 232, 0.22)';
+      ctx.lineWidth = 1;
+      // Subtle center archival frame brackets
+      const bx = 96, by = 52;
+      ctx.strokeRect(bx + 0.5, by + 0.5, W - bx * 2, H - by * 2);
+      ctx.restore();
+    }
+
+    // Optical vignette
+    const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, W * 0.72);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(0,0,0,0.44)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle film grain
+    ctx.save();
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function drawArchivalSourceTag(sec) {
+    // Slides in smoothly at 2.00s - 2.48s, holds until 3.80s, retracts cleanly 3.80s - 4.25s
+    const inP = easeOut(norm(sec, 2.00, 2.48));
+    const outP = easeInOut(norm(sec, 3.80, 4.22));
+    const vis = inP * (1 - outP);
+    if (vis <= 0.002) return;
+
+    const safeX = 128;
+    const safeY = 72;
+    const tagW = 312;
+    const tagH = 54;
+    const slideX = -(1 - inP) * 28 - outP * 24;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(safeX - 2, safeY - 2, tagW + 24, tagH + 10);
+    ctx.clip();
+
+    ctx.translate(safeX + slideX, safeY);
+    ctx.globalAlpha = vis;
+
+    // Restrained translucent dark slate tag body
+    ctx.fillStyle = 'rgba(18, 28, 34, 0.76)';
+    ctx.fillRect(0, 0, tagW, tagH);
+
+    // Crisp hairline border
+    ctx.strokeStyle = 'rgba(168, 206, 216, 0.32)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, 0.5, tagW - 1, tagH - 1);
+
+    // Left vertical accent rule
+    ctx.fillStyle = '#8EC0CE';
+    ctx.fillRect(0, 0, 3, tagH);
+
+    // Eyebrow label
+    ctx.font = '500 10.5px ' + MONO;
+    ctx.fillStyle = '#9BC8D4';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('ARCHIVAL FOOTAGE · 引用资料片段', 16, 10);
+
+    // Primary citation source line
+    ctx.font = '500 15px ' + SANS;
+    ctx.fillStyle = '#EEF4F6';
+    ctx.fillText('来源：东岸物候影像志（1984）', 16, 28);
+
+    ctx.restore();
+  }
+
+  function drawCopyrightWatermark(sec) {
+    // Persistent low-distraction semi-transparent copyright bar in bottom-right 10% safe area
+    const safeRight = W - 128;
+    const safeBottom = H - 72;
+
+    ctx.save();
+    // Ultra-subtle breathing opacity (0.48 - 0.54) so it stays completely unobtrusive
+    const alpha = 0.50 + 0.03 * Math.sin(sec * 1.4);
+    ctx.globalAlpha = alpha;
+
+    const text = '© 2026 物候档案 · 仅供内部审看';
+    ctx.font = '400 13px ' + SANS;
+    const tw = ctx.measureText(text).width;
+    const barW = tw + 34;
+    const barH = 28;
+    const bx = safeRight - barW;
+    const by = safeBottom - barH;
+
+    // Minimal low-profile translucent strip
+    ctx.fillStyle = 'rgba(16, 17, 19, 0.28)';
+    ctx.fillRect(bx, by, barW, barH);
+
+    // Thin top hairline accent
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.24)';
+    ctx.fillRect(bx, by, barW, 1);
+
+    // Tiny geometric register square
+    ctx.strokeStyle = 'rgba(242, 237, 228, 0.65)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx + 10.5, by + 10.5, 7, 7);
+
+    // Watermark text
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.88)';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText(text, bx + 24, by + barH / 2 + 0.5);
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    // Smoothly transition into archival clip 1.95s -> 2.25s, back to main feature 3.75s -> 4.05s
+    const archIn = easeInOut(norm(t, 1.92, 2.24));
+    const archOut = easeInOut(norm(t, 3.76, 4.08));
+    const archivalMix = archIn * (1 - archOut);
+
+    drawDocumentaryPlate(t, archivalMix);
+    drawArchivalSourceTag(t);
+    drawCopyrightWatermark(t);
+
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

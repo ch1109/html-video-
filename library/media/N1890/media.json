@@ -1,0 +1,56 @@
+{
+  "id": "N1890",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 平直正拍视图",
+      "alt": "曲线滑轨弧形推近（Before：平直正面背景窑炉几乎被完全遮挡。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Curved Dolly Arc Push-In (曲线滑轨弧形推近): 平直正拍视图 vs 弧形 45° 绕推. 35mm 曲线滑轨绕行推近 45°，在手部拉坯之外顺畅揭示窗框与陶罐纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1920/N1890/before",
+      "file": "before-f7371685.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "66b2e01eeda90db4d79c50c1590c53462ff40e32ceb644c14d07a37540b15e60",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 弧形 45° 绕推",
+      "alt": "曲线滑轨弧形推近（After：弧形 45° 揭示透光窗框与置物架陶罐。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Curved Dolly Arc Push-In (曲线滑轨弧形推近): 平直正拍视图 vs 弧形 45° 绕推. 35mm 曲线滑轨绕行推近 45°，在手部拉坯之外顺畅揭示窗框与陶罐纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1920/N1890/after",
+      "file": "after-df3e961a.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d33854ae14eed316ee63c9674891a850a2ef49bf960936593ce7ffa49b38f3f5",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 弧形 45° 绕推",
+      "alt": "曲线滑轨弧形推近（弧形 45° 揭示透光窗框与置物架陶罐。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Curved Dolly Arc Push-In (曲线滑轨弧形推近): 平直正拍视图 vs 弧形 45° 绕推. 35mm 曲线滑轨绕行推近 45°，在手部拉坯之外顺畅揭示窗框与陶罐纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1920/N1890/example",
+      "file": "after-df3e961a.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d33854ae14eed316ee63c9674891a850a2ef49bf960936593ce7ffa49b38f3f5",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

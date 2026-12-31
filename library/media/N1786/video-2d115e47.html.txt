@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1753 数据状态补间与焦点对比高亮</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F7F6F2;
+    color: #111113;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#F7F6F2"/>
+
+  <!-- Top Editorial Header -->
+  <g id="header">
+    <rect x="64" y="34" width="54" height="22" fill="#111113"/>
+    <text x="91" y="49" text-anchor="middle" fill="#F7F6F2" font-size="11" font-weight="600" letter-spacing="0.08em" class="mono">W1753</text>
+    <text x="132" y="51" fill="#111113" font-size="20" font-weight="600" letter-spacing="-0.01em">数据状态补间与焦点对比高亮</text>
+    <text x="412" y="50" fill="#6E6D68" font-size="12" letter-spacing="0.06em" class="mono">STATE TWEEN · RANK REORDER · FOCUS SPOTLIGHT</text>
+
+    <text x="1216" y="49" text-anchor="end" fill="#6E6D68" font-size="12" letter-spacing="0.04em" class="mono">
+      <tspan>CYCLE 4.00s</tspan>
+      <tspan dx="14" fill="#111113" font-weight="600" id="timeReadout">T = 0.00s</tspan>
+    </text>
+    <line x1="64" y1="74" x2="1216" y2="74" stroke="#111113" stroke-width="1.5"/>
+  </g>
+
+  <!-- State Indicator & Editorial Subhead -->
+  <g id="subhead">
+    <text x="64" y="108" fill="#6E6D68" font-size="11" font-weight="600" letter-spacing="0.08em" class="mono">SECTOR EFFICIENCY INDEX (0 – 100 PTS)</text>
+    <text id="headlineStatus" x="64" y="132" fill="#111113" font-size="16" font-weight="600">基准态 Q1：六大业务板块均衡分布，工业软件暂居第四</text>
+
+    <!-- Minimal State Switch Indicator (Q1 -> Q2) -->
+    <g transform="translate(996, 94)">
+      <text id="tabQ1" x="48" y="20" text-anchor="middle" fill="#111113" font-size="12" font-weight="700" letter-spacing="0.06em" class="mono">基准 Q1</text>
+      <text x="108" y="20" text-anchor="middle" fill="#A5A49E" font-size="12" class="mono">→</text>
+      <text id="tabQ2" x="168" y="20" text-anchor="middle" fill="#8C8B85" font-size="12" font-weight="600" letter-spacing="0.06em" class="mono">对比 Q2</text>
+      <line x1="0" y1="32" x2="220" y2="32" stroke="#D8D6CE" stroke-width="1"/>
+      <rect id="tabIndicator" x="6" y="30" width="84" height="3" fill="#111113"/>
+    </g>
+  </g>
+
+  <!-- Chart Grid & Axis (x=256..1040 corresponds to 0..100, scale = 7.84 px/pt) -->
+  <g id="chartGrid">
+    <line x1="64" y1="158" x2="1216" y2="158" stroke="#D8D6CE" stroke-width="1"/>
+
+    <g fill="#8A8983" font-size="11" class="mono">
+      <text x="256" y="178" text-anchor="middle">0</text>
+      <text x="412.8" y="178" text-anchor="middle">20</text>
+      <text x="569.6" y="178" text-anchor="middle">40</text>
+      <text x="726.4" y="178" text-anchor="middle">60</text>
+      <text x="883.2" y="178" text-anchor="middle">80</text>
+      <text x="1040" y="178" text-anchor="middle">100</text>
+      <text x="1216" y="178" text-anchor="end">SCORE / Δ</text>
+    </g>
+
+    <g stroke="#E6E4DC" stroke-width="1">
+      <line x1="256" y1="188" x2="256" y2="612" stroke="#111113" stroke-width="1.2"/>
+      <line x1="412.8" y1="188" x2="412.8" y2="612" stroke-dasharray="2 4"/>
+      <line x1="569.6" y1="188" x2="569.6" y2="612" stroke-dasharray="2 4"/>
+      <line x1="726.4" y1="188" x2="726.4" y2="612" stroke-dasharray="2 4"/>
+      <line x1="883.2" y1="188" x2="883.2" y2="612" stroke-dasharray="2 4"/>
+      <line x1="1040" y1="188" x2="1040" y2="612" stroke-dasharray="2 4"/>
+    </g>
+  </g>
+
+  <!-- Dynamic Bars Layer (populated by JS) -->
+  <g id="barsLayer"></g>
+
+  <!-- Focus Callout Annotation (fades in during spotlight phase) -->
+  <g id="championCallout" opacity="0">
+    <line x1="949" y1="224" x2="980" y2="204" stroke="#1D56C8" stroke-width="1"/>
+    <rect x="980" y="191" width="144" height="24" fill="#1D56C8"/>
+    <text x="1052" y="207" text-anchor="middle" fill="#F7F6F2" font-size="10" font-weight="600" letter-spacing="0.06em" class="mono">唯一跃升冠军 · RANK ▲3</text>
+  </g>
+
+  <!-- Footer & Phase Timeline -->
+  <g id="footer">
+    <line x1="64" y1="636" x2="1216" y2="636" stroke="#D8D6CE" stroke-width="1"/>
+
+    <g font-size="11" class="mono">
+      <text id="phaseLabel" x="64" y="662" fill="#111113" font-weight="600" letter-spacing="0.04em">PHASE 01 · Q1 BASELINE</text>
+      <text x="640" y="662" text-anchor="middle" fill="#6E6D68" letter-spacing="0.04em">0.00s Q1 基准  ·  0.65s 补间重排  ·  1.35s 焦点锁定  ·  4.00s</text>
+      <text x="1216" y="662" text-anchor="end" fill="#6E6D68" letter-spacing="0.06em">F07-P1-07 · 1280×720</text>
+    </g>
+
+    <rect x="64" y="680" width="1152" height="3" fill="#E6E4DC"/>
+    <rect id="timelineBar" x="64" y="680" width="0" height="3" fill="#1D56C8"/>
+    <!-- Phase markers on timeline -->
+    <line x1="251.2" y1="676" x2="251.2" y2="687" stroke="#111113" stroke-width="1"/>
+    <line x1="452.8" y1="676" x2="452.8" y2="687" stroke="#1D56C8" stroke-width="1"/>
+    <line x1="712" y1="676" x2="712" y2="687" stroke="#111113" stroke-width="1"/>
+  </g>
+</svg>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+  const TWEEN_START = 0.65;
+  const TWEEN_END = 2.25;
+  const FOCUS_START = 1.35;
+  const FOCUS_END = 2.45;
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const BAR_X = 256;
+  const MAX_W = 784; // 100 pts -> 784px
+  const ROW_TOP = 204;
+  const ROW_STEP = 68;
+  const BAR_H = 36;
+
+  // 6 categories: index 3 ("工业软件") is the sole breakout champion jumping from rank #4 (48.0) to #1 (88.4)
+  const items = [
+    { id: 'energy',   name: '能源系统', code: 'SEC-01', q1: 74.2, q2: 76.0, r1: 0, r2: 1, champion: false },
+    { id: 'medical',  name: '医疗影像', code: 'SEC-02', q1: 66.8, q2: 68.5, r1: 1, r2: 2, champion: false },
+    { id: 'instr',    name: '精密仪器', code: 'SEC-03', q1: 61.5, q2: 62.1, r1: 2, r2: 3, champion: false },
+    { id: 'software', name: '工业软件', code: 'SEC-04', q1: 48.0, q2: 88.4, r1: 3, r2: 0, champion: true  },
+    { id: 'optics',   name: '光学器件', code: 'SEC-05', q1: 43.6, q2: 46.2, r1: 4, r2: 4, champion: false },
+    { id: 'material', name: '材料工程', code: 'SEC-06', q1: 37.4, q2: 39.0, r1: 5, r2: 5, champion: false }
+  ];
+
+  function easeInOutCubic(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+
+  function easeOutCubic(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    return 1 - Math.pow(1 - u, 3);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function lerpColor(hexA, hexB, t) {
+    const a = parseInt(hexA.slice(1), 16);
+    const b = parseInt(hexB.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+    const bl = Math.round(lerp(a & 255, b & 255, t));
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  const barsLayer = document.getElementById('barsLayer');
+  const nodes = [];
+
+  // Render non-champions first so champion bar glides cleanly on top during rank swap
+  const renderOrder = items.filter(d => !d.champion).concat(items.filter(d => d.champion));
+
+  for (const item of renderOrder) {
+    const g = document.createElementNS(SVG_NS, 'g');
+
+    // Subtle row baseline rule
+    const rowRule = document.createElementNS(SVG_NS, 'line');
+    rowRule.setAttribute('x1', '64');
+    rowRule.setAttribute('x2', '1216');
+    rowRule.setAttribute('y1', String(BAR_H + 16));
+    rowRule.setAttribute('y2', String(BAR_H + 16));
+    rowRule.setAttribute('stroke', '#ECEAE2');
+    rowRule.setAttribute('stroke-width', '1');
+    g.appendChild(rowRule);
+
+    // Rank badge
+    const rankTxt = document.createElementNS(SVG_NS, 'text');
+    rankTxt.setAttribute('x', '64');
+    rankTxt.setAttribute('y', '23');
+    rankTxt.setAttribute('font-size', '12');
+    rankTxt.setAttribute('font-weight', '600');
+    rankTxt.setAttribute('class', 'mono');
+    g.appendChild(rankTxt);
+
+    // Category label
+    const nameTxt = document.createElementNS(SVG_NS, 'text');
+    nameTxt.setAttribute('x', '104');
+    nameTxt.setAttribute('y', '24');
+    nameTxt.setAttribute('font-size', '16');
+    nameTxt.setAttribute('font-weight', '600');
+    nameTxt.textContent = item.name;
+    g.appendChild(nameTxt);
+
+    // Sector code subtle tag
+    const codeTxt = document.createElementNS(SVG_NS, 'text');
+    codeTxt.setAttribute('x', '196');
+    codeTxt.setAttribute('y', '23');
+    codeTxt.setAttribute('font-size', '10');
+    codeTxt.setAttribute('class', 'mono');
+    codeTxt.textContent = item.code;
+    g.appendChild(codeTxt);
+
+    // Bar track ghost
+    const track = document.createElementNS(SVG_NS, 'rect');
+    track.setAttribute('x', String(BAR_X));
+    track.setAttribute('y', '0');
+    track.setAttribute('width', String(MAX_W));
+    track.setAttribute('height', String(BAR_H));
+    track.setAttribute('fill', '#EFECE4');
+    g.appendChild(track);
+
+    // Q1 ghost marker tick (shown as bar grows so delta is visible)
+    const q1Mark = document.createElementNS(SVG_NS, 'line');
+    const q1X = BAR_X + (item.q1 / 100) * MAX_W;
+    q1Mark.setAttribute('x1', q1X.toFixed(2));
+    q1Mark.setAttribute('x2', q1X.toFixed(2));
+    q1Mark.setAttribute('y1', '-4');
+    q1Mark.setAttribute('y2', String(BAR_H + 4));
+    q1Mark.setAttribute('stroke', '#111113');
+    q1Mark.setAttribute('stroke-width', '1');
+    q1Mark.setAttribute('stroke-dasharray', '2 2');
+    q1Mark.setAttribute('opacity', '0');
+    g.appendChild(q1Mark);
+
+    // Main data bar
+    const bar = document.createElementNS(SVG_NS, 'rect');
+    bar.setAttribute('x', String(BAR_X));
+    bar.setAttribute('y', '0');
+    bar.setAttribute('height', String(BAR_H));
+    g.appendChild(bar);
+
+    // Numeric value readout on right column
+    const valTxt = document.createElementNS(SVG_NS, 'text');
+    valTxt.setAttribute('x', '1118');
+    valTxt.setAttribute('y', '24');
+    valTxt.setAttribute('text-anchor', 'end');
+    valTxt.setAttribute('font-size', '18');
+    valTxt.setAttribute('font-weight', '700');
+    valTxt.setAttribute('class', 'mono');
+    g.appendChild(valTxt);
+
+    // Delta readout
+    const deltaTxt = document.createElementNS(SVG_NS, 'text');
+    deltaTxt.setAttribute('x', '1216');
+    deltaTxt.setAttribute('y', '23');
+    deltaTxt.setAttribute('text-anchor', 'end');
+    deltaTxt.setAttribute('font-size', '12');
+    deltaTxt.setAttribute('font-weight', '600');
+    deltaTxt.setAttribute('class', 'mono');
+    g.appendChild(deltaTxt);
+
+    barsLayer.appendChild(g);
+    nodes.push({ item, g, rankTxt, nameTxt, codeTxt, q1Mark, bar, valTxt, deltaTxt });
+  }
+
+  const timeReadout = document.getElementById('timeReadout');
+  const headlineStatus = document.getElementById('headlineStatus');
+  const tabQ1 = document.getElementById('tabQ1');
+  const tabQ2 = document.getElementById('tabQ2');
+  const tabIndicator = document.getElementById('tabIndicator');
+  const championCallout = document.getElementById('championCallout');
+  const phaseLabel = document.getElementById('phaseLabel');
+  const timelineBar = document.getElementById('timelineBar');
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    timeReadout.textContent = `T = ${t.toFixed(2)}s`;
+    timelineBar.setAttribute('width', ((t / DURATION) * 1152).toFixed(2));
+
+    // Data & rank tween factor
+    let uTween = 0;
+    if (t <= TWEEN_START) uTween = 0;
+    else if (t >= TWEEN_END) uTween = 1;
+    else uTween = (t - TWEEN_START) / (TWEEN_END - TWEEN_START);
+    const eTween = easeInOutCubic(uTween);
+
+    // Focus highlight factor
+    let uFocus = 0;
+    if (t <= FOCUS_START) uFocus = 0;
+    else if (t >= FOCUS_END) uFocus = 1;
+    else uFocus = (t - FOCUS_START) / (FOCUS_END - FOCUS_START);
+    const eFocus = easeOutCubic(uFocus);
+
+    // Update top state switch indicator
+    tabIndicator.setAttribute('x', lerp(6, 126, eTween).toFixed(2));
+    tabIndicator.setAttribute('fill', lerpColor('#111113', '#1D56C8', eFocus));
+    tabQ1.setAttribute('fill', lerpColor('#111113', '#9A9993', eTween));
+    tabQ2.setAttribute('fill', lerpColor('#8C8B85', '#1D56C8', eTween));
+
+    if (t < TWEEN_START) {
+      headlineStatus.textContent = '基准态 Q1：六大业务板块均衡分布，工业软件暂居第四';
+      phaseLabel.textContent = 'PHASE 01 · Q1 BASELINE';
+    } else if (t < FOCUS_START) {
+      headlineStatus.textContent = '状态补间中：数据长度与位次同步平滑重排（Q1 → Q2）';
+      phaseLabel.textContent = 'PHASE 02 · TWEEN & RANK REORDER';
+    } else if (t < FOCUS_END) {
+      headlineStatus.textContent = '焦点锁定：工业软件跃升至首位（+40.4），其余板块退灰';
+      phaseLabel.textContent = 'PHASE 03 · FOCUS SPOTLIGHT LOCKING';
+    } else {
+      headlineStatus.textContent = '对比态 Q2：工业软件以 88.4 夺冠（+84.2%），聚焦阅读对比';
+      phaseLabel.textContent = 'PHASE 04 · Q2 CHAMPION FOCUSED';
+    }
+
+    for (const n of nodes) {
+      const it = n.item;
+      const curVal = lerp(it.q1, it.q2, eTween);
+      const curRankPos = lerp(it.r1, it.r2, eTween);
+      const y = ROW_TOP + curRankPos * ROW_STEP;
+
+      n.g.setAttribute('transform', `translate(0, ${y.toFixed(2)})`);
+      n.bar.setAttribute('width', ((curVal / 100) * MAX_W).toFixed(2));
+
+      // Display rank index smoothly switching at midpoint
+      const shownRank = eTween < 0.5 ? it.r1 + 1 : it.r2 + 1;
+      n.rankTxt.textContent = `0${shownRank}`;
+      n.valTxt.textContent = curVal.toFixed(1);
+
+      const curDelta = curVal - it.q1;
+      if (uTween <= 0.01) {
+        n.deltaTxt.textContent = 'BASE';
+      } else {
+        n.deltaTxt.textContent = `+${curDelta.toFixed(1)}`;
+      }
+
+      if (it.champion) {
+        // Champion transitions from neutral charcoal #2B2C30 to cobalt #1D56C8
+        const barCol = lerpColor('#2B2C30', '#1D56C8', eFocus);
+        n.bar.setAttribute('fill', barCol);
+        n.nameTxt.setAttribute('fill', '#111113');
+        n.rankTxt.setAttribute('fill', lerpColor('#6E6D68', '#D93829', eFocus));
+        n.codeTxt.setAttribute('fill', lerpColor('#8A8983', '#1D56C8', eFocus));
+        n.valTxt.setAttribute('fill', lerpColor('#111113', '#1D56C8', eFocus));
+        n.deltaTxt.setAttribute('fill', lerpColor('#6E6D68', '#D93829', eFocus));
+        n.q1Mark.setAttribute('opacity', (eFocus * 0.55).toFixed(3));
+      } else {
+        // Non-champions gracefully recede to #D4D3CE
+        const barCol = lerpColor('#2B2C30', '#D4D3CE', eFocus);
+        n.bar.setAttribute('fill', barCol);
+        n.nameTxt.setAttribute('fill', lerpColor('#111113', '#9A9993', eFocus));
+        n.rankTxt.setAttribute('fill', lerpColor('#6E6D68', '#B4B3AD', eFocus));
+        n.codeTxt.setAttribute('fill', lerpColor('#8A8983', '#C2C1BB', eFocus));
+        n.valTxt.setAttribute('fill', lerpColor('#111113', '#9A9993', eFocus));
+        n.deltaTxt.setAttribute('fill', lerpColor('#6E6D68', '#B4B3AD', eFocus));
+        n.q1Mark.setAttribute('opacity', '0');
+      }
+    }
+
+    // Champion callout badge fades in cleanly once bar reaches top slot
+    const callU = Math.max(0, Math.min(1, (t - 2.05) / 0.35));
+    const callE = easeOutCubic(callU);
+    championCallout.setAttribute('opacity', callE.toFixed(3));
+    championCallout.setAttribute('transform', `translate(0, ${((1 - callE) * 6).toFixed(2)})`);
+  }
+
+  let autoPlay = true;
+  let rafId = null;
+  let startTs = null;
+
+  window.seekTo = function (sec) {
+    autoPlay = false;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(sec);
+  };
+
+  function tick(ts) {
+    if (!autoPlay) return;
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  render(0);
+  rafId = requestAnimationFrame(tick);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

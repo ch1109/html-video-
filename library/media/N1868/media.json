@@ -1,0 +1,39 @@
+{
+  "id": "N1868",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 平光扁平巷道",
+      "alt": "单目深度估计驱动景深与布光（Before：阴天平光下前中后亮度均匀扁平。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Monocular Depth Relighting & DOF (单目深度估计驱动景深与布光): 平光扁平巷道 vs 深度重布光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1883/N1868/before",
+      "file": "before-67aff138.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "67b8f637d21cbeb14d5fdcffe04c38d8df52b511a372c74441306da191261c16",
+      "at": "2026-12-31T12:47:55"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 深度重布光",
+      "alt": "单目深度估计驱动景深与布光（After：前景石阶自然沉入柔和暗影引导视线。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Monocular Depth Relighting & DOF (单目深度估计驱动景深与布光): 平光扁平巷道 vs 深度重布光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1883/N1868/after",
+      "file": "after-206eabf5.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "a1d6feea93d516f5e4ab1ec1c72398e87bf14d115b9e6f7c8fdbd7b1cff115d4",
+      "at": "2026-12-31T12:47:55"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "N1967",
+  "items": [
+    {
+      "role": "video",
+      "subject": "实时淘汰赛对阵晋级树",
+      "alt": "对称八强至决赛晋级树伴随胜者连线流光推进与败者灰显",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Tournament Bracket Tree (实时淘汰赛对阵晋级树) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2047/N1967/video",
+      "file": "video-abcd3aff.mp4",
+      "poster": "video-abcd3aff.jpg",
+      "code": "video-abcd3aff.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "abcd3affab15c7579e7ee3ce327d2d4f163fff863aba3b9da52fd0ee9fd052ad",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 实时淘汰赛对阵晋级树",
+      "alt": "对称八强至决赛晋级树伴随胜者连线流光推进与败者灰显",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Tournament Bracket Tree (实时淘汰赛对阵晋级树) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2047/N1967/kf1",
+      "file": "kf1-abcd3aff.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "3dc9056dc541df9831e23e55c92dc31c2df01224ff49fda8043f46e6ac171518",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 实时淘汰赛对阵晋级树",
+      "alt": "对称八强至决赛晋级树伴随胜者连线流光推进与败者灰显",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Live Tournament Bracket Tree (实时淘汰赛对阵晋级树) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2047/N1967/kf2",
+      "file": "kf2-abcd3aff.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "79a0208326da81bcf3482b122cac3789c823f0779faa729834710639072a3499",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

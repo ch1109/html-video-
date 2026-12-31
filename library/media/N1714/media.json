@@ -1,0 +1,39 @@
+{
+  "id": "N1714",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 棉纸水彩粗纹与牛皮纸",
+      "alt": "处理前基准：顶光下素白平坦，纹路隐匿。 均匀暖棕色表面，细节偏弱。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Cold-Press Cotton & Kraft Grain (棉纸水彩粗纹与牛皮纸): 同一并排冷压水彩棉纸与本色牛皮纸锁死对照：柔和顶光压平凹凸 → 15° 掠射侧光立体显影蜂巢坑谷与杂色短纤维",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1646/N1714/before",
+      "file": "before-1576cc2c.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "1576cc2c38b46566e1a70bcccf24dae34775314be39331796a88bc21c203fee9",
+      "at": "2026-12-31T09:11:59"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 棉纸水彩粗纹与牛皮纸",
+      "alt": "处理后对照：蜂巢状粗糙坑谷投射绵密小影，凹凸质感清晰。 再生植物短纤维与毛糙表皮微距纤毫毕现。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Cold-Press Cotton & Kraft Grain (棉纸水彩粗纹与牛皮纸): 同一并排冷压水彩棉纸与本色牛皮纸锁死对照：柔和顶光压平凹凸 → 15° 掠射侧光立体显影蜂巢坑谷与杂色短纤维",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1646/N1714/after",
+      "file": "after-cd938ccf.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "cd938ccf38ef8e2e1a52ac6cdf939f0cdf5aab4be7abad8d2615ee15733472e2",
+      "at": "2026-12-31T09:11:59"
+    }
+  ]
+}

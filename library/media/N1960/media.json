@@ -1,0 +1,61 @@
+{
+  "id": "N1960",
+  "items": [
+    {
+      "role": "video",
+      "subject": "问答回合与评分进度指示",
+      "alt": "顶部五回合圆点翻转亮绿勾并联动右侧等宽总分平滑递增",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Quiz Round & Score Indicator (问答回合与评分进度指示) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2033/N1960/video",
+      "file": "video-39f7c274.mp4",
+      "poster": "video-39f7c274.jpg",
+      "code": "video-39f7c274.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "39f7c2744d83b9dc08698bc86dac84ca94f77a7b7f8d414891bfefa8bc8977f5",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 问答回合与评分进度指示",
+      "alt": "顶部五回合圆点翻转亮绿勾并联动右侧等宽总分平滑递增",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Quiz Round & Score Indicator (问答回合与评分进度指示) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2033/N1960/kf1",
+      "file": "kf1-39f7c274.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "1273f87b9b6bf2492f625388c0ccacdb09d8c7bff370ed66385cb3566fcb0330",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 问答回合与评分进度指示",
+      "alt": "顶部五回合圆点翻转亮绿勾并联动右侧等宽总分平滑递增",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Quiz Round & Score Indicator (问答回合与评分进度指示) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2033/N1960/kf2",
+      "file": "kf2-39f7c274.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "b425827b7a29f99fbfd2929de71298a7352526ed8a59acec4beca805c8b4775e",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

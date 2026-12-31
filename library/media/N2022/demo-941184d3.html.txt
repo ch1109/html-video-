@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>误差扩散抖动像素化 · Error Diffusion Dithering</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #1B1C20;
+    color: #E8E7E2;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Three crisp 1-bit pixel inspection plates
+  // Internal resolution: 184 x 216, displayed at 2x exact integer scale = 368 x 432
+  const IW = 184;
+  const IH = 216;
+  const DISP_W = IW * 2; // 368
+  const DISP_H = IH * 2; // 432
+  const GAP = 32;
+  const START_X = Math.round((W - (DISP_W * 3 + GAP * 2)) * 0.5); // 56
+  const TOP_Y = 122;
+
+  function makeBuffer() {
+    const c = document.createElement('canvas');
+    c.width = IW;
+    c.height = IH;
+    const g = c.getContext('2d');
+    const img = g.createImageData(IW, IH);
+    return { c, g, img, d: img.data };
+  }
+
+  const origBuf = makeBuffer();
+  const fsBuf = makeBuffer();
+  const atkBuf = makeBuffer();
+
+  // Working luminance arrays (reused per frame, zero GC pressure)
+  const srcLum = new Float32Array(IW * IH);
+  const workFS = new Float32Array(IW * IH);
+  const workATK = new Float32Array(IW * IH);
+
+  // Classic crisp ink-and-paper 1-bit values (slightly warm ivory white & deep carbon black)
+  const W_R = 240, W_G = 239, W_B = 234;
+  const B_R = 17,  B_G = 18,  B_B = 21;
+
+  // Deterministic heightfield for rotating / orbiting low-contrast misty mountain terrain
+  function terrainHeight(wx, wz) {
+    const h1 = Math.sin(wx * 1.15 + 0.4) * Math.cos(wz * 1.05 - 0.3) * 0.52;
+    const h2 = Math.sin((wx * 2.1 - wz * 1.7) + 1.2) * 0.24;
+    const h3 = Math.cos((wx * 3.4 + wz * 2.8) - 0.7) * 0.11;
+    const ridge = (1.0 - Math.abs(Math.sin(wx * 0.9 + wz * 0.75))) * 0.36;
+    return h1 + h2 + h3 + ridge;
+  }
+
+  // Render continuous low-contrast misty alpine ridges with slow camera orbit & sun elevation sweep
+  function buildSourceScene(sec) {
+    const TWO_PI = Math.PI * 2;
+    const frac = ((sec % DURATION) + DURATION) % DURATION / DURATION;
+    const yaw = frac * TWO_PI;
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
+
+    // Sun azimuth rotates softly so ridge faces shift from shadow to misty highlight across 0.9s / 2.5s / 4.2s
+    const sunAng = -0.65 + frac * TWO_PI;
+    const sunX = Math.cos(sunAng) * 0.72;
+    const sunY = 0.55 + 0.12 * Math.sin(frac * TWO_PI);
+    const sunZ = Math.sin(sunAng) * 0.72;
+    const sLen = Math.sqrt(sunX * sunX + sunY * sunY + sunZ * sunZ);
+    const lx = sunX / sLen, ly = sunY / sLen, lz = sunZ / sLen;
+
+    // 1. Sky gradient + soft atmospheric moon/sun halo
+    const sunScreenX = 0.5 + Math.cos(sunAng) * 0.28;
+    const sunScreenY = 0.22 + 0.05 * Math.sin(frac * TWO_PI);
+
+    for (let y = 0; y < IH; y++) {
+      const ny = y / (IH - 1);
+      // Low-contrast misty sky gradient (bright soft horizon fading to slate zenith)
+      const skyBase = 0.24 + 0.64 * Math.pow(ny, 0.72);
+      for (let x = 0; x < IW; x++) {
+        const nx = x / (IW - 1);
+        const dx = (nx - sunScreenX) * (IW / IH);
+        const dy = ny - sunScreenY;
+        const d2 = dx * dx + dy * dy;
+        const halo = Math.exp(-d2 * 16.0) * 0.34 + Math.exp(-d2 * 120.0) * 0.26;
+        srcLum[y * IW + x] = Math.min(0.97, skyBase + halo);
+      }
+    }
+
+    // 2. Layered 3D-projected undulating mountain ridges (back-to-front painter's scan)
+    // Gives clean low-contrast atmospheric depth ideal for comparing Floyd-Steinberg vs Atkinson!
+    const LAYERS = 5;
+    for (let layer = 0; layer < LAYERS; layer++) {
+      const depth = 1.0 - layer / (LAYERS - 1); // 1.0 = far, 0.0 = near
+      const baseScreenY = 0.34 + layer * 0.118;
+      const ampY = 0.135 - layer * 0.012;
+      const zSlice = (layer + 1) * 1.15;
+
+      // Atmospheric mist raises far ridges toward bright gray, near ridges stay deeper charcoal
+      const fogLift = 0.10 + depth * 0.60;
+      const contrast = 0.36 - depth * 0.18;
+
+      for (let x = 0; x < IW; x++) {
+        const u = (x / (IW - 1) - 0.5) * 3.8;
+        // Rotate world coordinates by yaw around vertical axis
+        const wx = u * cosY - zSlice * sinY;
+        const wz = u * sinY + zSlice * cosY;
+
+        const h = terrainHeight(wx, wz);
+        const eps = 0.06;
+        const hx = (terrainHeight(wx + eps, wz) - terrainHeight(wx - eps, wz)) / (2 * eps);
+        const hz = (terrainHeight(wx, wz + eps) - terrainHeight(wx, wz - eps)) / (2 * eps);
+
+        // Surface normal
+        const nx = -hx;
+        const ny = 1.0;
+        const nz = -hz;
+        const nLen = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        const ndotl = Math.max(0, (nx * lx + ny * ly + nz * lz) / nLen);
+
+        const ridgeY = Math.floor((baseScreenY - h * ampY) * IH);
+        const yStart = Math.max(0, ridgeY);
+
+        for (let y = yStart; y < IH; y++) {
+          const dyFrac = Math.min(1.0, (y - ridgeY) / (IH * 0.24));
+          // Vertical valley mist + oblique ridge lighting
+          const slopeShade = 0.22 + ndotl * 0.78;
+          const val = fogLift + (slopeShade * contrast) * (1.0 - dyFrac * 0.42) - dyFrac * (0.14 * (1.0 - depth));
+          srcLum[y * IW + x] = Math.max(0.03, Math.min(0.96, val));
+        }
+      }
+    }
+  }
+
+  function renderFrame(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    buildSourceScene(t);
+
+    // Copy source into error-diffusion working buffers
+    workFS.set(srcLum);
+    workATK.set(srcLum);
+
+    // 1. Floyd-Steinberg Error Diffusion (7/16, 3/16, 5/16, 1/16 — full 100% error preserved)
+    for (let y = 0; y < IH; y++) {
+      const row = y * IW;
+      const hasNextY = y + 1 < IH;
+      for (let x = 0; x < IW; x++) {
+        const idx = row + x;
+        const oldVal = workFS[idx];
+        const newVal = oldVal >= 0.5 ? 1.0 : 0.0;
+        workFS[idx] = newVal;
+        const err = oldVal - newVal;
+
+        if (x + 1 < IW) workFS[idx + 1] += err * 0.4375; // 7/16
+        if (hasNextY) {
+          const nRow = idx + IW;
+          if (x > 0) workFS[nRow - 1] += err * 0.1875;   // 3/16
+          workFS[nRow] += err * 0.3125;                  // 5/16
+          if (x + 1 < IW) workFS[nRow + 1] += err * 0.0625; // 1/16
+        }
+      }
+    }
+
+    // 2. Atkinson Error Diffusion (6 neighbors × 1/8 = 75% error diffused -> crisp airy highlights)
+    for (let y = 0; y < IH; y++) {
+      const row = y * IW;
+      const hasY1 = y + 1 < IH;
+      const hasY2 = y + 2 < IH;
+      for (let x = 0; x < IW; x++) {
+        const idx = row + x;
+        const oldVal = workATK[idx];
+        const newVal = oldVal >= 0.5 ? 1.0 : 0.0;
+        workATK[idx] = newVal;
+        const err8 = (oldVal - newVal) * 0.125; // 1/8
+
+        if (x + 1 < IW) workATK[idx + 1] += err8;
+        if (x + 2 < IW) workATK[idx + 2] += err8;
+        if (hasY1) {
+          const r1 = idx + IW;
+          if (x > 0) workATK[r1 - 1] += err8;
+          workATK[r1] += err8;
+          if (x + 1 < IW) workATK[r1 + 1] += err8;
+        }
+        if (hasY2) {
+          workATK[idx + IW * 2] += err8;
+        }
+      }
+    }
+
+    // Write pixel buffers
+    for (let i = 0; i < IW * IH; i++) {
+      const p4 = i * 4;
+      // Continuous original
+      const lum = srcLum[i];
+      origBuf.d[p4]     = Math.round(B_R + (W_R - B_R) * lum);
+      origBuf.d[p4 + 1] = Math.round(B_G + (W_G - B_G) * lum);
+      origBuf.d[p4 + 2] = Math.round(B_B + (W_B - B_B) * lum);
+      origBuf.d[p4 + 3] = 255;
+
+      // Floyd-Steinberg 1-bit
+      if (workFS[i] > 0.5) {
+        fsBuf.d[p4] = W_R; fsBuf.d[p4 + 1] = W_G; fsBuf.d[p4 + 2] = W_B;
+      } else {
+        fsBuf.d[p4] = B_R; fsBuf.d[p4 + 1] = B_G; fsBuf.d[p4 + 2] = B_B;
+      }
+      fsBuf.d[p4 + 3] = 255;
+
+      // Atkinson 1-bit
+      if (workATK[i] > 0.5) {
+        atkBuf.d[p4] = W_R; atkBuf.d[p4 + 1] = W_G; atkBuf.d[p4 + 2] = W_B;
+      } else {
+        atkBuf.d[p4] = B_R; atkBuf.d[p4 + 1] = B_G; atkBuf.d[p4 + 2] = B_B;
+      }
+      atkBuf.d[p4 + 3] = 255;
+    }
+
+    origBuf.g.putImageData(origBuf.img, 0, 0);
+    fsBuf.g.putImageData(fsBuf.img, 0, 0);
+    atkBuf.g.putImageData(atkBuf.img, 0, 0);
+
+    // Paint deep charcoal inspection mat (#1B1C20)
+    ctx.fillStyle = '#1B1C20';
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.save();
+    ctx.fillStyle = '#ECEAE4';
+    ctx.font = '500 18px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('误差扩散抖动像素化', START_X, 50);
+
+    ctx.fillStyle = '#858892';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('ERROR DIFFUSION DITHERING  ·  1-BIT MONOCHROME PRINT INSPECTION', START_X, 71);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#9A9DA6';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('GRID ' + IW + '×' + IH + ' (2× PIXEL SCALE)   ·   t = ' + t.toFixed(2) + ' s', W - START_X, 60);
+
+    ctx.strokeStyle = 'rgba(236, 234, 228, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(START_X, 88);
+    ctx.lineTo(W - START_X, 88);
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw the three inspection plates (nearest-neighbor for 1-bit plates so every ink pixel is razor sharp)
+    const xs = [START_X, START_X + DISP_W + GAP, START_X + (DISP_W + GAP) * 2];
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(origBuf.c, xs[0], TOP_Y, DISP_W, DISP_H);
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(fsBuf.c, xs[1], TOP_Y, DISP_W, DISP_H);
+    ctx.drawImage(atkBuf.c, xs[2], TOP_Y, DISP_W, DISP_H);
+
+    // Captions & kernel specs
+    const meta = [
+      { num: '01', zh: '连续原图', en: 'CONTINUOUS GRAYSCALE SOURCE', spec: '8-BIT  256 LEVELS' },
+      { num: '02', zh: 'Floyd-Steinberg 误差扩散', en: 'FLOYD-STEINBERG DIFFUSION · SMOOTH', spec: 'KERNEL  7/16  3/16  5/16  1/16  (100%)' },
+      { num: '03', zh: 'Atkinson 单色复古抖动', en: 'ATKINSON MONOCHROME · HIGH CONTRAST', spec: 'KERNEL  6 × 1/8  (75% DIFFUSED)' }
+    ];
+
+    ctx.save();
+    for (let i = 0; i < 3; i++) {
+      const px = xs[i];
+      ctx.strokeStyle = 'rgba(236, 234, 228, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px + 0.5, TOP_Y + 0.5, DISP_W - 1, DISP_H - 1);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#858892';
+      ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText('CHANNEL ' + meta[i].num, px, TOP_Y - 10);
+
+      const capY = TOP_Y + DISP_H + 34;
+      ctx.fillStyle = '#ECEAE4';
+      ctx.font = '500 15px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+      ctx.fillText(meta[i].zh, px, capY);
+
+      ctx.fillStyle = '#8E919B';
+      ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText(meta[i].en, px, capY + 21);
+
+      ctx.fillStyle = '#6C707A';
+      ctx.font = '400 10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText(meta[i].spec, px, capY + 40);
+    }
+
+    // Minimal timeline hairline at bottom
+    ctx.fillStyle = 'rgba(236, 234, 228, 0.10)';
+    ctx.fillRect(START_X, H - 20, W - START_X * 2, 2);
+    ctx.fillStyle = 'rgba(236, 234, 228, 0.55)';
+    ctx.fillRect(START_X, H - 20, (W - START_X * 2) * (t / DURATION), 2);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    const s = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    renderFrame(s);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

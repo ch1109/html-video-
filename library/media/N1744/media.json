@@ -1,0 +1,39 @@
+{
+  "id": "N1744",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 蜂窝六边形与冲孔网格面",
+      "alt": "处理前基准：扁平实心板上仅印深灰六边形点阵。 毫无三维边沿反射。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for CNC Hex Honeycomb Perforated Metal (蜂窝六边形与冲孔网格面): 同一银灰阳极氧化铝平板俯斜拍锁死对照：平面深灰印刷点阵 → 精密 CNC 实体厚度六边形蜂窝冲孔金属网",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1677/N1744/before",
+      "file": "before-80e6e495.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "80e6e495a287a9a5b04a6608f74ea00044c3da1dfee40696262f2059fe25bede",
+      "at": "2026-12-31T09:28:21"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 蜂窝六边形与冲孔网格面",
+      "alt": "处理后对照：贯穿切割出具备真实厚度壁面的精密蜂窝孔洞。 每枚倒角切边泛克制银亮金属反光，精度极高。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for CNC Hex Honeycomb Perforated Metal (蜂窝六边形与冲孔网格面): 同一银灰阳极氧化铝平板俯斜拍锁死对照：平面深灰印刷点阵 → 精密 CNC 实体厚度六边形蜂窝冲孔金属网",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1677/N1744/after",
+      "file": "after-c6884b10.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "c6884b10640108052130fd66ff54e8f5576b93635069c387666b2b2e51c46e92",
+      "at": "2026-12-31T09:28:21"
+    }
+  ]
+}

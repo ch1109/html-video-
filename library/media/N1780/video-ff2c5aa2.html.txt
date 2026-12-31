@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>W1741 · 体积守恒动态微幅呼吸</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #F7F6F2;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  const COLOR = {
+    bg: '#F7F6F2',
+    ink: '#111113',
+    sub: '#6E6D68',
+    muted: '#9D9B93',
+    line: '#DDDBD3',
+    lineLight: '#E8E6DF',
+    red: '#D93829',
+    redSoft: 'rgba(217, 56, 41, 0.10)',
+    redMid: 'rgba(217, 56, 41, 0.28)',
+    blue: '#1D56C8',
+    blueSoft: 'rgba(29, 86, 200, 0.09)',
+    blueMid: 'rgba(29, 86, 200, 0.28)',
+    surface: '#EFECE4'
+  };
+
+  function drawCapsule(cx, cy, rx, ry, fillStyle, strokeStyle, lineWidth, isDashed) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.beginPath();
+    // Smooth superellipse-like organic pill/liquid sphere (n = 2.6)
+    const steps = 120;
+    const n = 2.45;
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      const x = Math.sign(ca) * Math.pow(Math.abs(ca), 2 / n) * rx;
+      const y = Math.sign(sa) * Math.pow(Math.abs(sa), 2 / n) * ry;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    if (isDashed) {
+      ctx.setLineDash([4, 5]);
+    }
+    if (fillStyle) {
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+    if (strokeStyle) {
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth || 1.5;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawDimensionBrackets(cx, cy, rx, ry, color, labelX, labelY) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1;
+
+    // Bottom horizontal bracket (width / scaleX)
+    const yOff = cy + Math.max(ry, 118) + 26;
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, yOff);
+    ctx.lineTo(cx + rx, yOff);
+    ctx.moveTo(cx - rx, yOff - 5);
+    ctx.lineTo(cx - rx, yOff + 5);
+    ctx.moveTo(cx + rx, yOff - 5);
+    ctx.lineTo(cx + rx, yOff + 5);
+    ctx.stroke();
+
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(labelX, cx, yOff + 8);
+
+    // Right vertical bracket (height / scaleY)
+    const xOff = cx + Math.max(rx, 118) + 26;
+    ctx.beginPath();
+    ctx.moveTo(xOff, cy - ry);
+    ctx.lineTo(xOff, cy + ry);
+    ctx.moveTo(xOff - 5, cy - ry);
+    ctx.lineTo(xOff + 5, cy - ry);
+    ctx.moveTo(xOff - 5, cy + ry);
+    ctx.lineTo(xOff + 5, cy + ry);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(labelY, xOff + 10, cy);
+
+    ctx.restore();
+  }
+
+  function drawWaveform(x, y, w, h, sec, mode) {
+    ctx.save();
+    const midY = y + h * 0.5;
+    const amp = h * 0.36;
+
+    // Baseline 1.000
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x, midY);
+    ctx.lineTo(x + w, midY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Left / right axis ticks
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(mode === 'uniform' ? 'AREA(t)  [0.71 – 1.35]' : 'AREA(t) = 1.000  ·  SCALE X / Y', x, y - 4);
+
+    ctx.textAlign = 'right';
+    ctx.fillText('1.000', x + w, midY - 4);
+
+    const N = 160;
+    const progress = sec / DURATION;
+    const curX = x + progress * w;
+
+    if (mode === 'uniform') {
+      // Shaded area deviation fill
+      ctx.beginPath();
+      ctx.moveTo(x, midY);
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const s = 1 + 0.16 * Math.sin(u * Math.PI * 2);
+        const area = s * s;
+        const px = x + u * w;
+        const py = midY - ((area - 1) / 0.36) * amp;
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(x + w, midY);
+      ctx.closePath();
+      ctx.fillStyle = COLOR.redSoft;
+      ctx.fill();
+
+      // Area curve
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const s = 1 + 0.16 * Math.sin(u * Math.PI * 2);
+        const area = s * s;
+        const px = x + u * w;
+        const py = midY - ((area - 1) / 0.36) * amp;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = COLOR.red;
+      ctx.lineWidth = 1.75;
+      ctx.stroke();
+
+      // Current point
+      const sNow = 1 + 0.16 * Math.sin(progress * Math.PI * 2);
+      const areaNow = sNow * sNow;
+      const curY = midY - ((areaNow - 1) / 0.36) * amp;
+
+      ctx.strokeStyle = COLOR.redMid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(curX, y);
+      ctx.lineTo(curX, y + h);
+      ctx.stroke();
+
+      ctx.fillStyle = COLOR.red;
+      ctx.beginPath();
+      ctx.arc(curX, curY, 4, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Faint scaleY wave
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const sy = 1 + 0.18 * Math.sin(u * Math.PI * 2);
+        const px = x + u * w;
+        const py = midY - ((sy - 1) / 0.24) * amp;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = 'rgba(29, 86, 200, 0.28)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Faint scaleX inverse wave
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const sy = 1 + 0.18 * Math.sin(u * Math.PI * 2);
+        const sx = 1 / sy;
+        const px = x + u * w;
+        const py = midY - ((sx - 1) / 0.24) * amp;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = 'rgba(17, 17, 19, 0.22)';
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Razor-flat conserved AREA = 1.000 line
+      ctx.beginPath();
+      ctx.moveTo(x, midY);
+      ctx.lineTo(x + w, midY);
+      ctx.strokeStyle = COLOR.blue;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Playhead
+      ctx.strokeStyle = COLOR.blueMid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(curX, y);
+      ctx.lineTo(curX, y + h);
+      ctx.stroke();
+
+      ctx.fillStyle = COLOR.blue;
+      ctx.beginPath();
+      ctx.arc(curX, midY, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawHeader(sec) {
+    // Top index & title
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('F07-P1-01  /  W1741', 56, 40);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 22px ${FONT_SANS}`;
+    ctx.fillText('体积守恒动态微幅呼吸', 56, 70);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText('SQUASH & STRETCH  ·  AREA INVARIANCE', 298, 70);
+
+    // Right timecode & progress hairline
+    const tStr = sec.toFixed(2).padStart(4, '0');
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(`t = ${tStr}s / 4.00s`, W - 56, 54);
+
+    const barW = 160;
+    const barX = W - 56 - barW;
+    const barY = 66;
+    ctx.fillStyle = COLOR.line;
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = COLOR.ink;
+    ctx.fillRect(barX, barY, barW * (sec / DURATION), 2);
+
+    // Header divider
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 92);
+    ctx.lineTo(W - 56, 92);
+    ctx.stroke();
+  }
+
+  function render(rawSec) {
+    const sec = ((rawSec % DURATION) + DURATION) % DURATION;
+    const phase = (sec / DURATION) * Math.PI * 2;
+    const breath = Math.sin(phase);
+
+    // Clear background
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawHeader(sec);
+
+    // Center vertical editorial divider
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 110);
+    ctx.lineTo(W / 2, H - 36);
+    ctx.stroke();
+
+    // Bottom telemetry horizontal divider
+    ctx.beginPath();
+    ctx.moveTo(56, 536);
+    ctx.lineTo(W - 56, 536);
+    ctx.stroke();
+
+    // Geometry constants
+    const baseRx = 86;
+    const baseRy = 104;
+    const cy = 322;
+    const leftCx = 332;
+    const rightCx = 948;
+
+    // --- LEFT PANEL: Uniform Scaling (Error) ---
+    const uScale = 1 + 0.16 * breath;
+    const uArea = uScale * uScale;
+    const uDelta = uArea - 1;
+
+    // Section heading
+    ctx.fillStyle = COLOR.red;
+    ctx.beginPath();
+    ctx.arc(62, 127, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = COLOR.red;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('A · UNIFORM SCALING (NON-CONSERVING)', 76, 127);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `500 15px ${FONT_SANS}`;
+    ctx.fillText('错误：均匀缩放  scaleX = scaleY（面积忽大忽小）', 56, 154);
+
+    // Subtle coordinate crosshair
+    ctx.save();
+    ctx.strokeStyle = COLOR.lineLight;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(leftCx - 160, cy);
+    ctx.lineTo(leftCx + 160, cy);
+    ctx.moveTo(leftCx, cy - 148);
+    ctx.lineTo(leftCx, cy + 148);
+    ctx.stroke();
+    ctx.restore();
+
+    // Reference base outline
+    drawCapsule(leftCx, cy, baseRx, baseRy, null, COLOR.muted, 1, true);
+
+    // Live uniform capsule
+    const lRx = baseRx * uScale;
+    const lRy = baseRy * uScale;
+    const lGrad = ctx.createRadialGradient(leftCx - lRx * 0.28, cy - lRy * 0.3, 12, leftCx, cy, Math.max(lRx, lRy) * 1.15);
+    lGrad.addColorStop(0, '#F3DFDA');
+    lGrad.addColorStop(0.58, '#E6B9AF');
+    lGrad.addColorStop(1, '#D93829');
+    drawCapsule(leftCx, cy, lRx, lRy, lGrad, COLOR.red, 1.8, false);
+
+    // Subtle inner specular ring
+    drawCapsule(leftCx, cy, lRx * 0.84, lRy * 0.84, null, 'rgba(255,255,255,0.45)', 1, false);
+
+    // Center badge inside capsule
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 13px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`AREA ${uArea.toFixed(3)}`, leftCx, cy - 7);
+    ctx.fillStyle = COLOR.red;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    const signStr = uDelta >= 0 ? '+' : '';
+    ctx.fillText(`${signStr}${(uDelta * 100).toFixed(1)}%`, leftCx, cy + 11);
+
+    drawDimensionBrackets(
+      leftCx, cy, lRx, lRy, COLOR.sub,
+      `sx = ${uScale.toFixed(3)}`,
+      `sy = ${uScale.toFixed(3)}`
+    );
+
+    // --- RIGHT PANEL: Volume-Preserving Breathing (Correct) ---
+    const vScaleY = 1 + 0.18 * breath;
+    const vScaleX = 1 / vScaleY;
+    const vArea = vScaleX * vScaleY; // identically 1.000
+
+    ctx.fillStyle = COLOR.blue;
+    ctx.beginPath();
+    ctx.arc(686, 127, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = COLOR.blue;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('B · VOLUME-PRESERVING BREATHING', 700, 127);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `500 15px ${FONT_SANS}`;
+    ctx.fillText('正确：体积守恒  scaleX = 1 / scaleY（面积恒定 1.000）', 680, 154);
+
+    // Subtle coordinate crosshair
+    ctx.save();
+    ctx.strokeStyle = COLOR.lineLight;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(rightCx - 160, cy);
+    ctx.lineTo(rightCx + 160, cy);
+    ctx.moveTo(rightCx, cy - 148);
+    ctx.lineTo(rightCx, cy + 148);
+    ctx.stroke();
+    ctx.restore();
+
+    // Reference base outline
+    drawCapsule(rightCx, cy, baseRx, baseRy, null, COLOR.muted, 1, true);
+
+    // Live volume-preserving capsule
+    const rRx = baseRx * vScaleX;
+    const rRy = baseRy * vScaleY;
+    const rGrad = ctx.createRadialGradient(rightCx - rRx * 0.28, cy - rRy * 0.3, 12, rightCx, cy, Math.max(rRx, rRy) * 1.15);
+    rGrad.addColorStop(0, '#DCE6FA');
+    rGrad.addColorStop(0.58, '#9AB7EE');
+    rGrad.addColorStop(1, '#1D56C8');
+    drawCapsule(rightCx, cy, rRx, rRy, rGrad, COLOR.blue, 1.8, false);
+
+    // Subtle inner specular ring
+    drawCapsule(rightCx, cy, rRx * 0.84, rRy * 0.84, null, 'rgba(255,255,255,0.5)', 1, false);
+
+    // Center badge inside capsule
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 13px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`AREA ${vArea.toFixed(3)}`, rightCx, cy - 7);
+    ctx.fillStyle = COLOR.blue;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillText('LOCKED 0.0%', rightCx, cy + 11);
+
+    drawDimensionBrackets(
+      rightCx, cy, rRx, rRy, COLOR.sub,
+      `sx = ${vScaleX.toFixed(3)}`,
+      `sy = ${vScaleY.toFixed(3)}`
+    );
+
+    // --- BOTTOM TELEMETRY: LEFT ---
+    const telY = 564;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('SCALE X', 56, telY);
+    ctx.fillText('SCALE Y', 196, telY);
+    ctx.fillText('MEASURED AREA', 336, telY);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 20px ${FONT_MONO}`;
+    ctx.fillText(uScale.toFixed(3), 56, telY + 26);
+    ctx.fillText(uScale.toFixed(3), 196, telY + 26);
+    ctx.fillStyle = COLOR.red;
+    ctx.fillText(uArea.toFixed(3), 336, telY + 26);
+
+    drawWaveform(56, 622, 548, 56, sec, 'uniform');
+
+    // --- BOTTOM TELEMETRY: RIGHT ---
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('SCALE X = 1/(1+s)', 680, telY);
+    ctx.fillText('SCALE Y = 1+s', 844, telY);
+    ctx.fillText('MEASURED AREA', 1004, telY);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 20px ${FONT_MONO}`;
+    ctx.fillText(vScaleX.toFixed(3), 680, telY + 26);
+    ctx.fillText(vScaleY.toFixed(3), 844, telY + 26);
+    ctx.fillStyle = COLOR.blue;
+    ctx.fillText(vArea.toFixed(3), 1004, telY + 26);
+
+    drawWaveform(680, 622, 544, 56, sec, 'conserved');
+  }
+
+  let manualMode = false;
+  let startTime = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    render(Number(sec) || 0);
+  };
+
+  function tick(ts) {
+    if (manualMode) return;
+    if (startTime === null) startTime = ts;
+    const elapsed = ((ts - startTime) / 1000) % DURATION;
+    render(elapsed);
+    requestAnimationFrame(tick);
+  }
+
+  render(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

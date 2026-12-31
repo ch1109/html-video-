@@ -1,0 +1,56 @@
+{
+  "id": "N1883",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 避镜头旁观",
+      "alt": "打破第四堵墙直视镜头（Before：侧目避开镜头，观众始终在画外旁观。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Breaking the Fourth Wall (打破第四堵墙直视镜头): 避镜头旁观 vs 直视破墙凝视. 35mm f/2.8，主角自侧目旁观骤然笔直凝视镜头中心，瞬间刺破银幕边界。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1904/N1883/before",
+      "file": "before-7249679b.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "cd96c5379faf1a262e36c4a67fea5173b32e2788dd26347ba03322fb7c9e51c3",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 直视破墙凝视",
+      "alt": "打破第四堵墙直视镜头（After：笔直锁死镜头中心瞬间刺破第四堵墙。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Breaking the Fourth Wall (打破第四堵墙直视镜头): 避镜头旁观 vs 直视破墙凝视. 35mm f/2.8，主角自侧目旁观骤然笔直凝视镜头中心，瞬间刺破银幕边界。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1904/N1883/after",
+      "file": "after-5c17c7b7.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d488db81a2b26f1aa7ce8cfd2def8c1ad3d1e7687a2159026c34d15bd6eb2cba",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 直视破墙凝视",
+      "alt": "打破第四堵墙直视镜头（笔直锁死镜头中心瞬间刺破第四堵墙。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Breaking the Fourth Wall (打破第四堵墙直视镜头): 避镜头旁观 vs 直视破墙凝视. 35mm f/2.8，主角自侧目旁观骤然笔直凝视镜头中心，瞬间刺破银幕边界。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1904/N1883/example",
+      "file": "after-5c17c7b7.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d488db81a2b26f1aa7ce8cfd2def8c1ad3d1e7687a2159026c34d15bd6eb2cba",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

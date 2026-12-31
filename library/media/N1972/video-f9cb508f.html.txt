@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-23 优惠券与限时锚点挂件</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #EAE5DC;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  // Elastic spring ease for crisp pop-in (0.8s -> 1.45s)
+  function easeOutBack(x) {
+    const c1 = 1.45;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+
+  // Deterministic warm stone-paper grain
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gCtx = grainCanvas.getContext('2d');
+  const gImg = gCtx.createImageData(256, 256);
+  let seed = 518293;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 105 + Math.floor(rand() * 45);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v - 4;
+    gImg.data[i + 2] = v - 10;
+    gImg.data[i + 3] = 15;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  function drawBackground(sec) {
+    const drift = Math.sin(sec * 0.7) * 8;
+
+    // Warm stone-paper broadcast backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#EFEAE1');
+    bg.addColorStop(0.55, '#E2DBD0');
+    bg.addColorStop(1, '#CFC6B8');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft studio key-light wash
+    const light = ctx.createRadialGradient(340 + drift, 240, 40, 360, 260, 520);
+    light.addColorStop(0, 'rgba(255, 252, 245, 0.65)');
+    light.addColorStop(1, 'rgba(255, 252, 245, 0)');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, W, H);
+
+    // Abstract minimalist ceramic / studio tabletop composition on the left
+    ctx.save();
+    ctx.fillStyle = 'rgba(138, 126, 112, 0.12)';
+    ctx.fillRect(0, 488, W, 232);
+    ctx.fillStyle = 'rgba(116, 104, 90, 0.14)';
+    ctx.fillRect(0, 486, W, 2);
+
+    // Sculptural minimalist studio arch & cylinder silhouette on left third
+    ctx.fillStyle = 'rgba(182, 170, 154, 0.45)';
+    ctx.beginPath();
+    ctx.arc(360 + drift * 0.3, 486, 145, Math.PI, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(98, 88, 76, 0.22)';
+    ctx.fillRect(280 + drift * 0.2, 370, 74, 116);
+    ctx.fillStyle = 'rgba(196, 122, 74, 0.26)';
+    ctx.beginPath();
+    ctx.arc(410 + drift * 0.25, 442, 44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle platform right-side button-zone indicator (shows why coupon avoids far-right rail)
+    if (!isExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(42, 37, 31, 0.10)';
+      ctx.setLineDash([4, 5]);
+      ctx.strokeRect(1168, 220, 64, 340);
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function traceTicketPath(x, y, w, h, stubX, notchR) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(stubX - notchR, y);
+    ctx.arc(stubX, y, notchR, Math.PI, 0, true);
+    ctx.lineTo(x + w, y);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(stubX + notchR, y + h);
+    ctx.arc(stubX, y + h, notchR, 0, Math.PI, true);
+    ctx.lineTo(x, y + h);
+    ctx.closePath();
+  }
+
+  function drawCouponWidget(sec) {
+    // Elastic pop-in starting at 0.72s (at 0.90s clearly mid-spring expansion!)
+    const rawP = clamp((sec - 0.72) / 0.56, 0, 1);
+    if (rawP <= 0.001) return;
+
+    const spring = easeOutBack(rawP);
+    const alpha = clamp(rawP * 2.2, 0, 1);
+
+    // Bottom-right safe zone avoiding right-side platform button rail (x ends at 1112)
+    const w = 392;
+    const h = 132;
+    const targetX = 720;
+    const targetY = 508;
+    const cx = targetX + w * 0.5;
+    const cy = targetY + h * 0.5;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy + (1 - spring) * 28);
+    ctx.scale(0.76 + 0.24 * spring, 0.76 + 0.24 * spring);
+    ctx.translate(-cx, -cy);
+
+    const stubW = 104;
+    const stubX = targetX + stubW;
+    const notchR = 9;
+
+    // Soft architectural drop shadow
+    ctx.save();
+    ctx.shadowColor = 'rgba(30, 24, 18, 0.18)';
+    ctx.shadowBlur = 26;
+    ctx.shadowOffsetY = 12;
+    traceTicketPath(targetX, targetY, w, h, stubX, notchR);
+    ctx.fillStyle = '#FBF8F2';
+    ctx.fill();
+    ctx.restore();
+
+    // Clip to ticket body for internal fills & perforated left edge
+    ctx.save();
+    traceTicketPath(targetX, targetY, w, h, stubX, notchR);
+    ctx.clip();
+
+    // Left warm terracotta-vermilion stub fill
+    ctx.fillStyle = '#B8422E';
+    ctx.fillRect(targetX, targetY, stubW, h);
+
+    // Right warm ivory paper body
+    ctx.fillStyle = '#FBF8F2';
+    ctx.fillRect(stubX, targetY, w - stubW, h);
+
+    // Leftmost subtle scalloped/perforated micro-notches along left outer edge
+    ctx.fillStyle = '#E2DBD0';
+    for (let py = targetY + 14; py < targetY + h - 8; py += 16) {
+      ctx.beginPath();
+      ctx.arc(targetX, py, 3.2, -Math.PI * 0.5, Math.PI * 0.5);
+      ctx.fill();
+    }
+
+    // Bottom countdown progress sweep bar inside right body
+    const sweepProg = clamp((sec - 0.8) / 4.2, 0, 1);
+    ctx.fillStyle = 'rgba(184, 66, 46, 0.12)';
+    ctx.fillRect(stubX, targetY + h - 4, w - stubW, 4);
+    ctx.fillStyle = '#B8422E';
+    ctx.fillRect(stubX, targetY + h - 4, (w - stubW) * (1 - sweepProg * 0.35), 4);
+    ctx.restore();
+
+    // Crisp 1px ticket outer border
+    traceTicketPath(targetX, targetY, w, h, stubX, notchR);
+    ctx.strokeStyle = 'rgba(34, 28, 22, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Dashed perforation tear-line at stubX
+    ctx.save();
+    ctx.strokeStyle = 'rgba(34, 28, 22, 0.24)';
+    ctx.lineWidth = 1.25;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(stubX, targetY + notchR + 4);
+    ctx.lineTo(stubX, targetY + h - notchR - 4);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // --- Left Stub Typography: 限时礼遇 ---
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 248, 238, 0.72)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('VOUCHER', targetX + stubW * 0.5, targetY + 34);
+
+    ctx.fillStyle = '#FFFDF9';
+    ctx.font = '600 17px ' + FONT_SANS;
+    ctx.fillText('限时礼遇', targetX + stubW * 0.5, targetY + 66);
+
+    // Small tag pill on stub
+    ctx.strokeStyle = 'rgba(255, 248, 238, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(targetX + 22, targetY + 88, stubW - 44, 22);
+    ctx.fillStyle = '#FFF8EE';
+    ctx.font = '500 11.5px ' + FONT_SANS;
+    ctx.fillText('仅限本场', targetX + stubW * 0.5, targetY + 99.5);
+    ctx.restore();
+
+    // --- Right Body Typography: 立减 ¥40 + Live Countdown (02:59 -> 02:54) ---
+    const bodyX = stubX + 24;
+    ctx.save();
+    ctx.fillStyle = '#1C1916';
+    ctx.font = '700 32px ' + FONT_SANS;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('立减 ¥40', bodyX, targetY + 56);
+
+    ctx.fillStyle = '#6E665C';
+    ctx.font = '400 13.5px ' + FONT_SANS;
+    ctx.fillText('全店手作器物满额立享 · 自动核销', bodyX, targetY + 81);
+
+    // Live decrementing monospaced countdown: 02:59 -> 02:54 across 5.0s
+    const secsRemaining = Math.max(174, 179 - Math.floor(sec * 1.15));
+    const mm = String(Math.floor(secsRemaining / 60)).padStart(2, '0');
+    const ss = String(secsRemaining % 60).padStart(2, '0');
+    const cdText = mm + ':' + ss;
+
+    // Countdown row
+    const cdY = targetY + 107;
+    ctx.fillStyle = '#8B8175';
+    ctx.font = '500 12px ' + FONT_SANS;
+    ctx.textBaseline = 'middle';
+    ctx.fillText('距结束', bodyX, cdY);
+
+    // Crisp dark monospaced timer badge
+    const badgeX = bodyX + 46;
+    ctx.fillStyle = '#1E1B18';
+    ctx.fillRect(badgeX, cdY - 11, 62, 22);
+    ctx.fillStyle = '#F7F3EA';
+    ctx.font = '600 13.5px ' + FONT_MONO;
+    ctx.textAlign = 'center';
+    ctx.fillText(cdText, badgeX + 31, cdY + 0.5);
+
+    // Subtle live pulsing dot next to timer
+    const pulse = 0.45 + 0.55 * Math.abs(Math.sin(sec * Math.PI * 2));
+    ctx.fillStyle = 'rgba(184, 66, 46,' + pulse.toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.arc(badgeX + 74, cdY, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawGuide(sec) {
+    if (isExport) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(42, 37, 31, 0.42)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s', 128, 656);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground(t);
+    drawCouponWidget(t);
+    drawGuide(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

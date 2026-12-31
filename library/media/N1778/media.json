@@ -1,0 +1,39 @@
+{
+  "id": "N1778",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 展陈装置与立体导视空间搭建",
+      "alt": "基准态：素白空旷灰模缺少方向提示。 平缓均质无主次。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Exhibition & Wayfinding Space (展陈装置与立体导视空间搭建): 同一极简白色美术馆展厅斜俯视锁死对照：空旷素白灰模无分区 → 地面细线动线+聚焦暖轨射灯+金属原木展台",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1732/N1778/before",
+      "file": "before-282a6f40.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "282a6f40232d8919c11df5dcbe89a6406c51cc9cda572d46dd79df46b9807cee",
+      "at": "2026-12-31T10:31:38"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 展陈装置与立体导视空间搭建",
+      "alt": "终渲态：增加清晰地面细线动线串联入口与分区展台。 暖轨射灯精准聚焦中央红色主装置立住视觉核心。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Exhibition & Wayfinding Space (展陈装置与立体导视空间搭建): 同一极简白色美术馆展厅斜俯视锁死对照：空旷素白灰模无分区 → 地面细线动线+聚焦暖轨射灯+金属原木展台",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1732/N1778/after",
+      "file": "after-3df316d6.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3df316d63b5af9004ba6ba3bddc162eef72456df217f4e4313688d7c8df2b590",
+      "at": "2026-12-31T10:31:38"
+    }
+  ]
+}

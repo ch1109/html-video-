@@ -1,0 +1,39 @@
+{
+  "id": "N1766",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 视距分层与虚拟微多边形几何",
+      "alt": "基准态：致密光滑实体石雕。 与左侧完全相同外观。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for LOD0–LOD3 Mesh Decimation (视距分层与虚拟微多边形几何): 同一横排 4 尊石雕花瓶锁死对照：四尊同精度致密白模 → LOD0→LOD3 逐级减面线框大轮廓严密锁死",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1720/N1766/before",
+      "file": "before-88ef2c0a.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "88ef2c0abe83a6b9ba5bf9fa2f409641f10fdda7974bc7c146aa4d261edd94cb",
+      "at": "2026-12-31T10:13:48"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 视距分层与虚拟微多边形几何",
+      "alt": "终渲态：叠加极高密度微多边形线框精准保真每处微雕。 大幅精简为轻量简洁低面网格，仍稳住大剪影。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for LOD0–LOD3 Mesh Decimation (视距分层与虚拟微多边形几何): 同一横排 4 尊石雕花瓶锁死对照：四尊同精度致密白模 → LOD0→LOD3 逐级减面线框大轮廓严密锁死",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1720/N1766/after",
+      "file": "after-5bb79b41.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "5bb79b415abfde80b893d7c9d89f21ac9e0a178505d71e923f8bb3769c201ef0",
+      "at": "2026-12-31T10:13:48"
+    }
+  ]
+}

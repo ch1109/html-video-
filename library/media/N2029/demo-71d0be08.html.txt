@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>向量场微积分动态演示 — Vector Field Divergence &amp; Curl</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F5F2EB;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const FPS = 60;
+  const TOTAL_FRAMES = Math.round(DURATION * FPS); // 300 steps -> 301 frames
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  // Color system (70/20/10 archival drafting palette)
+  const C = {
+    paper: '#F5F2EB',
+    paperInset: '#EFECE3',
+    grid: '#E2DDD1',
+    gridMajor: '#D3CCB9',
+    ink: '#1D2228',
+    inkSoft: '#4A5058',
+    inkMuted: '#7E7A70',
+    vermilion: '#C2462D',
+    vermilionSoft: 'rgba(194, 70, 45, 0.14)',
+    teal: '#27596B',
+    tealSoft: 'rgba(39, 89, 107, 0.14)',
+    amber: '#B57E24',
+    amberSoft: 'rgba(181, 126, 36, 0.16)',
+    sage: '#3D6A52'
+  };
+
+  // Deterministic Mulberry32 PRNG
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Panel geometries
+  const L = { x: 36, y: 82, w: 584, h: 562 };
+  const R = { x: 660, y: 82, w: 584, h: 562 };
+
+  // Coordinate helpers: normalized [-1, 1] x [-1, 1] -> panel px
+  function toPx(panel, nx, ny) {
+    return {
+      x: panel.x + (nx * 0.5 + 0.5) * panel.w,
+      y: panel.y + (-ny * 0.5 + 0.5) * panel.h
+    };
+  }
+
+  // --- LEFT FIELD: Divergence (Source + Sink dipole) ---
+  const SRC = { x: -0.44, y: 0.08 };
+  const SNK = { x: 0.48, y: -0.10 };
+
+  function divField(x, y, t) {
+    const pulse = 1.0 + 0.24 * Math.sin(t * Math.PI * 0.8 - 0.4);
+    const qSrc = 0.52 * pulse;
+    const qSnk = -0.46 * (1.0 + 0.16 * Math.cos(t * Math.PI * 0.6));
+
+    const dx1 = x - SRC.x;
+    const dy1 = y - SRC.y;
+    const r21 = dx1 * dx1 + dy1 * dy1 + 0.022;
+
+    const dx2 = x - SNK.x;
+    const dy2 = y - SNK.y;
+    const r22 = dx2 * dx2 + dy2 * dy2 + 0.022;
+
+    const vx = qSrc * dx1 / r21 + qSnk * dx2 / r22;
+    const vy = qSrc * dy1 / r21 + qSnk * dy2 / r22;
+    return { vx, vy };
+  }
+
+  // --- RIGHT FIELD: Curl (Vortices + Shear) ---
+  const VORT1 = { x: -0.26, y: 0.06 };  // Strong CCW (+curl)
+  const VORT2 = { x: 0.44, y: -0.26 };  // Moderate CW (-curl)
+
+  function curlField(x, y, t) {
+    // Time-varying swirl intensity for clear evolution across 0.9s, 2.5s, 4.2s
+    const ramp = 0.72 + 0.55 * (0.5 - 0.5 * Math.cos((t / DURATION) * Math.PI * 2));
+    const g1 = 1.15 * ramp;
+    const g2 = -0.78 * (0.85 + 0.35 * Math.sin(t * 1.1));
+
+    const dx1 = x - VORT1.x;
+    const dy1 = y - VORT1.y;
+    const r21 = dx1 * dx1 + dy1 * dy1 + 0.065;
+    // CCW tangential (-dy, dx)
+    const vx1 = -g1 * dy1 / Math.pow(r21, 0.85);
+    const vy1 = g1 * dx1 / Math.pow(r21, 0.85);
+
+    const dx2 = x - VORT2.x;
+    const dy2 = y - VORT2.y;
+    const r22 = dx2 * dx2 + dy2 * dy2 + 0.075;
+    const vx2 = -g2 * dy2 / Math.pow(r22, 0.85);
+    const vy2 = g2 * dx2 / Math.pow(r22, 0.85);
+
+    // Gentle shear flow in upper-right region
+    const shearX = 0.28 * (y + 0.15) * (0.8 + 0.25 * Math.sin(t * 0.9));
+    const shearY = 0.06 * Math.cos(x * 1.4);
+
+    return {
+      vx: vx1 + vx2 + shearX,
+      vy: vy1 + vy2 + shearY
+    };
+  }
+
+  function localCurl(x, y, t) {
+    const eps = 0.015;
+    const fpx = curlField(x + eps, y, t);
+    const fmx = curlField(x - eps, y, t);
+    const fpy = curlField(x, y + eps, t);
+    const fmy = curlField(x, y - eps, t);
+    const dQdx = (fpx.vy - fmx.vy) / (2 * eps);
+    const dPdy = (fpy.vx - fmy.vx) / (2 * eps);
+    return dQdx - dPdy;
+  }
+
+  // Three embedded micro-paddlewheels in the Curl panel
+  const WHEELS = [
+    { x: -0.26, y: 0.06, label: 'ω₁', sub: '∇×F > 0', color: C.amber, r: 24 },
+    { x: 0.34, y: 0.44, label: 'ω₂', sub: '剪切旋度', color: C.vermilion, r: 20 },
+    { x: 0.44, y: -0.26, label: 'ω₃', sub: '∇×F < 0', color: C.teal, r: 22 }
+  ];
+
+  // --- PRECOMPUTE DETERMINISTIC TRAJECTORIES ---
+  const N_DIV = 165;
+  const N_CURL = 165;
+  const TRAIL_LEN = 12;
+
+  const divFrames = new Array(TOTAL_FRAMES + 1);
+  const curlFrames = new Array(TOTAL_FRAMES + 1);
+  const wheelAngles = new Array(TOTAL_FRAMES + 1);
+
+  function precompute() {
+    const randDiv = mulberry32(214501);
+    const randCurl = mulberry32(214502);
+
+    // Initialize divergence particles: staggered around source and across field
+    const divP = [];
+    for (let i = 0; i < N_DIV; i++) {
+      const ang = (i / N_DIV) * Math.PI * 2 + randDiv() * 0.25;
+      const rad = 0.04 + randDiv() * 0.52;
+      const x = SRC.x + Math.cos(ang) * rad;
+      const y = SRC.y + Math.sin(ang) * rad;
+      divP.push({
+        x, y,
+        age: Math.floor(randDiv() * 90),
+        maxAge: 75 + Math.floor(randDiv() * 65),
+        trail: [{ x, y }],
+        seedAng: ang
+      });
+    }
+
+    // Initialize curl particles across [-0.95, 0.95]^2
+    const curlP = [];
+    for (let i = 0; i < N_CURL; i++) {
+      const x = (randCurl() * 2 - 1) * 0.92;
+      const y = (randCurl() * 2 - 1) * 0.92;
+      curlP.push({
+        x, y,
+        age: Math.floor(randCurl() * 110),
+        maxAge: 95 + Math.floor(randCurl() * 75),
+        trail: [{ x, y }]
+      });
+    }
+
+    const wAng = [0.25, -0.4, 0.8];
+    const dt = 1 / FPS;
+
+    // Warm up 25 frames so t=0 already has rich trails (no blank/dotty start)
+    for (let warm = 0; warm < 28; warm++) {
+      stepDiv(divP, 0, dt, randDiv);
+      stepCurl(curlP, 0, dt, randCurl);
+    }
+
+    for (let f = 0; f <= TOTAL_FRAMES; f++) {
+      const t = f * dt;
+      // Snapshot current state
+      divFrames[f] = divP.map(p => ({
+        trail: p.trail.map(pt => [pt.x, pt.y]),
+        ageFrac: p.age / p.maxAge
+      }));
+      curlFrames[f] = curlP.map(p => ({
+        trail: p.trail.map(pt => [pt.x, pt.y]),
+        ageFrac: p.age / p.maxAge
+      }));
+      wheelAngles[f] = [wAng[0], wAng[1], wAng[2]];
+
+      if (f < TOTAL_FRAMES) {
+        stepDiv(divP, t, dt, randDiv);
+        stepCurl(curlP, t, dt, randCurl);
+        for (let k = 0; k < WHEELS.length; k++) {
+          const cVal = localCurl(WHEELS[k].x, WHEELS[k].y, t);
+          // Angular velocity of a tiny paddlewheel is 0.5 * curl
+          wAng[k] += 0.42 * cVal * dt;
+        }
+      }
+    }
+  }
+
+  function stepDiv(particles, t, dt, rng) {
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const f1 = divField(p.x, p.y, t);
+      // RK2 midpoint
+      const spd = Math.hypot(f1.vx, f1.vy);
+      const scale = Math.min(spd, 2.2) / (spd + 1e-6);
+      const mx = p.x + f1.vx * scale * dt * 0.24;
+      const my = p.y + f1.vy * scale * dt * 0.24;
+      const f2 = divField(mx, my, t);
+      const spd2 = Math.hypot(f2.vx, f2.vy);
+      const scale2 = Math.min(spd2, 2.2) / (spd2 + 1e-6);
+
+      p.x += f2.vx * scale2 * dt * 0.46;
+      p.y += f2.vy * scale2 * dt * 0.46;
+      p.age++;
+
+      const distSink = Math.hypot(p.x - SNK.x, p.y - SNK.y);
+      const out = Math.abs(p.x) > 0.98 || Math.abs(p.y) > 0.98;
+
+      if (p.age > p.maxAge || distSink < 0.055 || out) {
+        const ang = rng() * Math.PI * 2;
+        const rad = 0.025 + rng() * 0.045;
+        p.x = SRC.x + Math.cos(ang) * rad;
+        p.y = SRC.y + Math.sin(ang) * rad;
+        p.age = 0;
+        p.trail = [{ x: p.x, y: p.y }];
+      } else {
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > TRAIL_LEN) p.trail.shift();
+      }
+    }
+  }
+
+  function stepCurl(particles, t, dt, rng) {
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const f1 = curlField(p.x, p.y, t);
+      const spd = Math.hypot(f1.vx, f1.vy);
+      const cap = Math.min(spd, 2.6) / (spd + 1e-6);
+      const mx = p.x + f1.vx * cap * dt * 0.16;
+      const my = p.y + f1.vy * cap * dt * 0.16;
+      const f2 = curlField(mx, my, t);
+      const spd2 = Math.hypot(f2.vx, f2.vy);
+      const cap2 = Math.min(spd2, 2.6) / (spd2 + 1e-6);
+
+      p.x += f2.vx * cap2 * dt * 0.34;
+      p.y += f2.vy * cap2 * dt * 0.34;
+      p.age++;
+
+      const out = Math.abs(p.x) > 0.97 || Math.abs(p.y) > 0.97;
+      if (p.age > p.maxAge || out) {
+        p.x = (rng() * 2 - 1) * 0.90;
+        p.y = (rng() * 2 - 1) * 0.90;
+        p.age = 0;
+        p.trail = [{ x: p.x, y: p.y }];
+      } else {
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > TRAIL_LEN) p.trail.shift();
+      }
+    }
+  }
+
+  // --- DRAWING HELPERS ---
+  function drawPaperGrid(panel) {
+    ctx.save();
+    ctx.fillStyle = C.paperInset;
+    ctx.fillRect(panel.x, panel.y, panel.w, panel.h);
+
+    ctx.beginPath();
+    ctx.rect(panel.x, panel.y, panel.w, panel.h);
+    ctx.clip();
+
+    const step = 36.5;
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    for (let x = panel.x; x <= panel.x + panel.w + 1; x += step) {
+      ctx.moveTo(x, panel.y);
+      ctx.lineTo(x, panel.y + panel.h);
+    }
+    for (let y = panel.y; y <= panel.y + panel.h + 1; y += step) {
+      ctx.moveTo(panel.x, y);
+      ctx.lineTo(panel.x + panel.w, y);
+    }
+    ctx.stroke();
+
+    // Subtle center axes
+    const cx = panel.x + panel.w * 0.5;
+    const cy = panel.y + panel.h * 0.5;
+    ctx.strokeStyle = C.gridMajor;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(panel.x, cy);
+    ctx.lineTo(panel.x + panel.w, cy);
+    ctx.moveTo(cx, panel.y);
+    ctx.lineTo(cx, panel.y + panel.h);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Outer frame hairline + ruler ticks
+    ctx.strokeStyle = '#C8C2B4';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(panel.x + 0.5, panel.y + 0.5, panel.w - 1, panel.h - 1);
+
+    ctx.strokeStyle = '#A9A293';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let i = 1; i < 8; i++) {
+      const tx = panel.x + (panel.w * i) / 8;
+      ctx.moveTo(tx, panel.y);
+      ctx.lineTo(tx, panel.y + (i === 4 ? 7 : 4));
+      ctx.moveTo(tx, panel.y + panel.h);
+      ctx.lineTo(tx, panel.y + panel.h - (i === 4 ? 7 : 4));
+    }
+    for (let j = 1; j < 8; j++) {
+      const ty = panel.y + (panel.h * j) / 8;
+      ctx.moveTo(panel.x, ty);
+      ctx.lineTo(panel.x + (j === 4 ? 7 : 4), ty);
+      ctx.moveTo(panel.x + panel.w, ty);
+      ctx.lineTo(panel.x + panel.w - (j === 4 ? 7 : 4), ty);
+    }
+    ctx.stroke();
+  }
+
+  function drawArrow(x, y, vx, vy, len, color, alpha) {
+    const mag = Math.hypot(vx, vy);
+    if (mag < 1e-4) return;
+    const ux = vx / mag;
+    const uy = -vy / mag; // canvas y inverted
+    const x0 = x - ux * len * 0.45;
+    const y0 = y - uy * len * 0.45;
+    const x1 = x + ux * len * 0.55;
+    const y1 = y + uy * len * 0.55;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.15;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+
+    const hl = 4.8;
+    const hw = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - ux * hl - uy * hw, y1 - uy * hl + ux * hw);
+    ctx.lineTo(x1 - ux * hl + uy * hw, y1 - uy * hl - ux * hw);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDivergencePanel(t, frameIdx) {
+    drawPaperGrid(L);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(L.x + 1, L.y + 1, L.w - 2, L.h - 2);
+    ctx.clip();
+
+    const pSrc = toPx(L, SRC.x, SRC.y);
+    const pSnk = toPx(L, SNK.x, SNK.y);
+
+    // Subtle radial scalar potential aura
+    const gSrc = ctx.createRadialGradient(pSrc.x, pSrc.y, 4, pSrc.x, pSrc.y, 175);
+    gSrc.addColorStop(0, 'rgba(194, 70, 45, 0.22)');
+    gSrc.addColorStop(0.55, 'rgba(194, 70, 45, 0.06)');
+    gSrc.addColorStop(1, 'rgba(194, 70, 45, 0)');
+    ctx.fillStyle = gSrc;
+    ctx.fillRect(L.x, L.y, L.w, L.h);
+
+    const gSnk = ctx.createRadialGradient(pSnk.x, pSnk.y, 4, pSnk.x, pSnk.y, 165);
+    gSnk.addColorStop(0, 'rgba(39, 89, 107, 0.22)');
+    gSnk.addColorStop(0.55, 'rgba(39, 89, 107, 0.06)');
+    gSnk.addColorStop(1, 'rgba(39, 89, 107, 0)');
+    ctx.fillStyle = gSnk;
+    ctx.fillRect(L.x, L.y, L.w, L.h);
+
+    // Expanding flux rings radiating from positive source (clear temporal progression)
+    for (let k = 0; k < 3; k++) {
+      const phase = ((t * 0.42 + k / 3) % 1);
+      const rad = 18 + phase * 145;
+      const alpha = (1 - phase) * 0.42;
+      ctx.strokeStyle = C.vermilion;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(pSrc.x, pSrc.y, rad, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    // Contracting rings into negative sink
+    for (let k = 0; k < 2; k++) {
+      const phase = 1 - ((t * 0.38 + k * 0.5) % 1);
+      const rad = 16 + phase * 115;
+      const alpha = Math.sin(phase * Math.PI) * 0.34;
+      ctx.strokeStyle = C.teal;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.arc(pSnk.x, pSnk.y, rad, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    // Background vector arrow grid (13 x 11)
+    const cols = 13;
+    const rows = 11;
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const nx = -0.88 + (i / (cols - 1)) * 1.76;
+        const ny = -0.86 + (j / (rows - 1)) * 1.72;
+        // Skip right on top of poles
+        if (Math.hypot(nx - SRC.x, ny - SRC.y) < 0.14) continue;
+        if (Math.hypot(nx - SNK.x, ny - SNK.y) < 0.14) continue;
+        const f = divField(nx, ny, t);
+        const mag = Math.hypot(f.vx, f.vy);
+        const len = 10 + Math.min(mag * 9, 17);
+        const p = toPx(L, nx, ny);
+        const nearSrc = Math.hypot(nx - SRC.x, ny - SRC.y) < Math.hypot(nx - SNK.x, ny - SNK.y);
+        const col = nearSrc ? '#9B5647' : '#3C6473';
+        drawArrow(p.x, p.y, f.vx, f.vy, len, col, 0.34 + Math.min(mag * 0.16, 0.32));
+      }
+    }
+
+    // Dynamic Gaussian flux test circle around source (oscillating radius)
+    const fluxR = 64 + 14 * Math.sin(t * Math.PI * 0.8 - 0.4);
+    ctx.strokeStyle = C.vermilion;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(pSrc.x, pSrc.y, fluxR, 0, Math.PI * 2);
+    ctx.stroke();
+    // Outward normal flux ticks around test circle
+    for (let a = 0; a < 12; a++) {
+      const th = (a / 12) * Math.PI * 2 + t * 0.18;
+      const bx = pSrc.x + Math.cos(th) * fluxR;
+      const by = pSrc.y + Math.sin(th) * fluxR;
+      drawArrow(bx + Math.cos(th) * 8, by + Math.sin(th) * 8, Math.cos(th), -Math.sin(th), 14, C.vermilion, 0.82);
+    }
+
+    // Particle trails
+    const pts = divFrames[frameIdx];
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < pts.length; i++) {
+      const tr = pts[i].trail;
+      if (tr.length < 2) continue;
+      const head = tr[tr.length - 1];
+      const dSrc = Math.hypot(head[0] - SRC.x, head[1] - SRC.y);
+      const dSnk = Math.hypot(head[0] - SNK.x, head[1] - SNK.y);
+      const ratio = dSrc / (dSrc + dSnk + 1e-5);
+      // Blend vermilion -> ink -> teal
+      const rCol = Math.round(194 * (1 - ratio) + 39 * ratio);
+      const gCol = Math.round(70 * (1 - ratio) + 89 * ratio);
+      const bCol = Math.round(45 * (1 - ratio) + 107 * ratio);
+
+      ctx.strokeStyle = `rgba(${rCol},${gCol},${bCol},0.78)`;
+      ctx.lineWidth = 1.75;
+      ctx.beginPath();
+      const p0 = toPx(L, tr[0][0], tr[0][1]);
+      ctx.moveTo(p0.x, p0.y);
+      for (let k = 1; k < tr.length; k++) {
+        const pk = toPx(L, tr[k][0], tr[k][1]);
+        ctx.lineTo(pk.x, pk.y);
+      }
+      ctx.stroke();
+
+      const pHead = toPx(L, head[0], head[1]);
+      ctx.fillStyle = `rgb(${rCol},${gCol},${bCol})`;
+      ctx.beginPath();
+      ctx.arc(pHead.x, pHead.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Source node (+)
+    ctx.fillStyle = C.paper;
+    ctx.strokeStyle = C.vermilion;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(pSrc.x, pSrc.y, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pSrc.x - 5.5, pSrc.y);
+    ctx.lineTo(pSrc.x + 5.5, pSrc.y);
+    ctx.moveTo(pSrc.x, pSrc.y - 5.5);
+    ctx.lineTo(pSrc.x, pSrc.y + 5.5);
+    ctx.stroke();
+
+    // Sink node (-)
+    ctx.fillStyle = C.paper;
+    ctx.strokeStyle = C.teal;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(pSnk.x, pSnk.y, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pSnk.x - 5.5, pSnk.y);
+    ctx.lineTo(pSnk.x + 5.5, pSnk.y);
+    ctx.stroke();
+
+    // Clean callout badges inside panel (well-spaced, zero overlap)
+    drawCalloutTag(pSrc.x, pSrc.y - fluxR - 26, '∇·F > 0', '正源 · 向外喷涌', C.vermilion);
+    drawCalloutTag(pSnk.x, pSnk.y + 42, '∇·F < 0', '负汇 · 向内收敛', C.teal);
+
+    ctx.restore();
+
+    // Panel top-left label overlay
+    drawPanelHeader(L, '01', '散度 DIVERGENCE', '∇·F = ∂P/∂x + ∂Q/∂y', C.vermilion);
+  }
+
+  function drawCurlPanel(t, frameIdx) {
+    drawPaperGrid(R);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(R.x + 1, R.y + 1, R.w - 2, R.h - 2);
+    ctx.clip();
+
+    const pV1 = toPx(R, VORT1.x, VORT1.y);
+    const pV2 = toPx(R, VORT2.x, VORT2.y);
+
+    // Subtle vorticity tint
+    const gV1 = ctx.createRadialGradient(pV1.x, pV1.y, 6, pV1.x, pV1.y, 195);
+    gV1.addColorStop(0, 'rgba(181, 126, 36, 0.20)');
+    gV1.addColorStop(0.6, 'rgba(181, 126, 36, 0.05)');
+    gV1.addColorStop(1, 'rgba(181, 126, 36, 0)');
+    ctx.fillStyle = gV1;
+    ctx.fillRect(R.x, R.y, R.w, R.h);
+
+    const gV2 = ctx.createRadialGradient(pV2.x, pV2.y, 6, pV2.x, pV2.y, 145);
+    gV2.addColorStop(0, 'rgba(39, 89, 107, 0.18)');
+    gV2.addColorStop(0.6, 'rgba(39, 89, 107, 0.04)');
+    gV2.addColorStop(1, 'rgba(39, 89, 107, 0)');
+    ctx.fillStyle = gV2;
+    ctx.fillRect(R.x, R.y, R.w, R.h);
+
+    // Vector arrow grid (13 x 11)
+    const cols = 13;
+    const rows = 11;
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const nx = -0.88 + (i / (cols - 1)) * 1.76;
+        const ny = -0.86 + (j / (rows - 1)) * 1.72;
+        const f = curlField(nx, ny, t);
+        const mag = Math.hypot(f.vx, f.vy);
+        const len = 10 + Math.min(mag * 7.5, 18);
+        const p = toPx(R, nx, ny);
+        const cVal = localCurl(nx, ny, t);
+        const col = cVal >= 0 ? '#8E6B2C' : '#335E6E';
+        drawArrow(p.x, p.y, f.vx, f.vy, len, col, 0.30 + Math.min(mag * 0.14, 0.30));
+      }
+    }
+
+    // Streamline particle trails
+    const pts = curlFrames[frameIdx];
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < pts.length; i++) {
+      const tr = pts[i].trail;
+      if (tr.length < 2) continue;
+      const head = tr[tr.length - 1];
+      const cVal = localCurl(head[0], head[1], t);
+      const col = cVal >= 0 ? 'rgba(155, 102, 24, 0.72)' : 'rgba(39, 89, 107, 0.72)';
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      const p0 = toPx(R, tr[0][0], tr[0][1]);
+      ctx.moveTo(p0.x, p0.y);
+      for (let k = 1; k < tr.length; k++) {
+        const pk = toPx(R, tr[k][0], tr[k][1]);
+        ctx.lineTo(pk.x, pk.y);
+      }
+      ctx.stroke();
+
+      const pHead = toPx(R, head[0], head[1]);
+      ctx.fillStyle = cVal >= 0 ? C.amber : C.teal;
+      ctx.beginPath();
+      ctx.arc(pHead.x, pHead.y, 2.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3 Embedded Cross-Shaped Micro-Paddlewheels
+    const angles = wheelAngles[frameIdx];
+    for (let k = 0; k < WHEELS.length; k++) {
+      const w = WHEELS[k];
+      const pw = toPx(R, w.x, w.y);
+      const ang = angles[k];
+      const cVal = localCurl(w.x, w.y, t);
+      drawPaddlewheel(pw.x, pw.y, w.r, ang, cVal, w.color, w.label, w.sub);
+    }
+
+    // Highlight formula badge in bottom-left of Curl panel
+    drawCalloutTag(R.x + 114, R.y + R.h - 40, '∇×F ≠ 0', '局部切向速度差驱动自转', C.amber);
+
+    ctx.restore();
+
+    drawPanelHeader(R, '02', '旋度 CURL', '∇×F = ∂Q/∂x − ∂P/∂y', C.amber);
+  }
+
+  function drawPaddlewheel(cx, cy, radius, angle, curlVal, accent, label, sub) {
+    ctx.save();
+    // Soft translucent backing disc so cross blades read crisply over trails
+    ctx.fillStyle = 'rgba(245, 242, 235, 0.86)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Outer circulation direction arc
+    const dir = curlVal >= 0 ? -1 : 1; // canvas y inverted: CCW is negative angle
+    const arcR = radius + 6;
+    const startA = -Math.PI * 0.75;
+    const endA = startA + dir * Math.PI * 1.15;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, arcR, startA, endA, dir < 0);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Small arrowhead at end of circulation arc
+    const ax = cx + Math.cos(endA) * arcR;
+    const ay = cy + Math.sin(endA) * arcR;
+    const tx = -Math.sin(endA) * dir;
+    const ty = Math.cos(endA) * dir;
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.moveTo(ax + tx * 3, ay + ty * 3);
+    ctx.lineTo(ax - tx * 5 - ty * 3.2, ay - ty * 5 + tx * 3.2);
+    ctx.lineTo(ax - tx * 5 + ty * 3.2, ay - ty * 5 - tx * 3.2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cross blades (rotated by -angle because canvas y is down)
+    ctx.translate(cx, cy);
+    ctx.rotate(-angle);
+    for (let b = 0; b < 4; b++) {
+      const ba = (b * Math.PI) / 2;
+      const bx = Math.cos(ba) * radius;
+      const by = Math.sin(ba) * radius;
+
+      ctx.strokeStyle = b === 0 ? accent : C.ink;
+      ctx.lineWidth = b === 0 ? 2.6 : 2.0;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+
+      // Tiny paddle vane perpendicular at tip
+      const px = -Math.sin(ba) * 4.5;
+      const py = Math.cos(ba) * 4.5;
+      ctx.beginPath();
+      ctx.moveTo(bx - px, by - py);
+      ctx.lineTo(bx + px, by + py);
+      ctx.stroke();
+
+      if (b === 0) {
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Center hub
+    ctx.fillStyle = C.paper;
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Label below paddlewheel
+    ctx.save();
+    ctx.font = `600 12px ${FONT_MONO}`;
+    const sign = curlVal >= 0 ? '+' : '−';
+    const txt = `${label} = ${sign}${Math.abs(curlVal).toFixed(1)}`;
+    const tw = ctx.measureText(txt).width;
+    const lx = cx;
+    const ly = cy + radius + 24;
+    ctx.fillStyle = 'rgba(245, 242, 235, 0.92)';
+    ctx.fillRect(lx - tw * 0.5 - 6, ly - 11, tw + 12, 16);
+    ctx.fillStyle = accent;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(txt, lx, ly - 3);
+
+    ctx.font = `500 11px ${FONT_SANS}`;
+    ctx.fillStyle = C.inkMuted;
+    ctx.fillText(sub, lx, ly + 12);
+    ctx.restore();
+  }
+
+  function drawCalloutTag(cx, cy, mathText, subText, accent) {
+    ctx.save();
+    ctx.font = `700 13px ${FONT_MONO}`;
+    const w1 = ctx.measureText(mathText).width;
+    ctx.font = `500 11px ${FONT_SANS}`;
+    const w2 = ctx.measureText(subText).width;
+    const bw = Math.max(w1, w2) + 22;
+    const bh = 38;
+    const bx = Math.max(L.x + 8, cx - bw * 0.5);
+    const by = cy - bh * 0.5;
+
+    ctx.fillStyle = 'rgba(245, 242, 235, 0.93)';
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeRect(bx, by, bw, bh);
+
+    // Left accent bar
+    ctx.fillStyle = accent;
+    ctx.fillRect(bx, by, 3, bh);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `700 13px ${FONT_MONO}`;
+    ctx.fillStyle = accent;
+    ctx.fillText(mathText, bx + bw * 0.5 + 1, by + 13);
+
+    ctx.font = `500 11px ${FONT_SANS}`;
+    ctx.fillStyle = C.inkSoft;
+    ctx.fillText(subText, bx + bw * 0.5 + 1, by + 28);
+    ctx.restore();
+  }
+
+  function drawPanelHeader(panel, num, title, formula, accent) {
+    ctx.save();
+    const x = panel.x + 14;
+    const y = panel.y + 14;
+    ctx.fillStyle = 'rgba(245, 242, 235, 0.94)';
+    ctx.fillRect(x, y, 250, 44);
+    ctx.strokeStyle = '#D5CFC1';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, 250, 44);
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(x, y, 3.5, 44);
+
+    ctx.font = `700 11px ${FONT_MONO}`;
+    ctx.fillStyle = accent;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(num, x + 12, y + 8);
+
+    ctx.font = `600 13px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(title, x + 34, y + 6);
+
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.inkMuted;
+    ctx.fillText(formula, x + 12, y + 25);
+    ctx.restore();
+  }
+
+  function drawChrome(t) {
+    // Top editorial header
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 20px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('向量场微积分动态演示', 36, 32);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText('VECTOR CALCULUS · DIVERGENCE (∇·F) & CURL (∇×F)', 36, 55);
+
+    // Top-right telemetry
+    ctx.textAlign = 'right';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 14px ${FONT_MONO}`;
+    ctx.fillText(`t = ${t.toFixed(2)} s`, W - 36, 32);
+
+    const pulsePct = Math.round((0.5 - 0.5 * Math.cos((t / DURATION) * Math.PI * 2)) * 100);
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(`FIELD MODULATION ${String(pulsePct).padStart(3, '0')}% · 1280×720`, W - 36, 55);
+
+    // Center divider hairline
+    ctx.strokeStyle = '#CFC9BA';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5, 82);
+    ctx.lineTo(W * 0.5, 644);
+    ctx.stroke();
+
+    // Footer bar
+    ctx.strokeStyle = '#D5CFC1';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(36, 662);
+    ctx.lineTo(W - 36, 662);
+    ctx.stroke();
+
+    // Legend left
+    ctx.textAlign = 'left';
+    ctx.font = `500 12px ${FONT_SANS}`;
+    ctx.fillStyle = C.inkSoft;
+    ctx.fillText('左：通量发散与汇聚（正源 → 负汇）   |   右：局部涡度与微风车自转（ω = ½ ∇×F）', 36, 690);
+
+    // Timeline scrub bar right
+    const barX = 880;
+    const barW = 364;
+    const barY = 690;
+    ctx.strokeStyle = '#CFC9BA';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW, barY);
+    ctx.stroke();
+
+    const prog = Math.max(0, Math.min(1, t / DURATION));
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW * prog, barY);
+    ctx.stroke();
+
+    // Keyframe ticks at 0.9s, 2.5s, 4.2s
+    [0.9, 2.5, 4.2].forEach(kt => {
+      const kx = barX + (kt / DURATION) * barW;
+      ctx.strokeStyle = '#A0998A';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(kx, barY - 5);
+      ctx.lineTo(kx, barY + 5);
+      ctx.stroke();
+    });
+
+    ctx.fillStyle = C.vermilion;
+    ctx.beginPath();
+    ctx.arc(barX + barW * prog, barY, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.inkMuted;
+    ctx.textAlign = 'right';
+    ctx.fillText('0.0s', barX - 10, barY);
+  }
+
+  function renderAt(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    const fIdx = Math.min(TOTAL_FRAMES, Math.max(0, Math.round(t * FPS)));
+
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(0, 0, W, H);
+
+    drawDivergencePanel(t, fIdx);
+    drawCurlPanel(t, fIdx);
+    drawChrome(t);
+  }
+
+  // Build deterministic simulation table
+  precompute();
+
+  // Expose deterministic export API
+  window.seekTo = function (sec) {
+    renderAt(sec);
+  };
+
+  // Render first frame synchronously & signal ready
+  renderAt(0);
+  window.__ready = true;
+
+  // Interactive loop unless ?export=1
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderAt(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

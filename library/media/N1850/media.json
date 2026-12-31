@@ -1,0 +1,62 @@
+{
+  "id": "N1850",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 神经渲染视角连续穿越转场",
+      "alt": "阳光玻璃穹顶植物园大厅 → 云海山顶石质天文台日落（自由视角连续穿穹顶）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Neural Free-Viewpoint Fly-Through (神经渲染视角连续穿越转场): 阳光玻璃穹顶植物园大厅 → 云海山顶石质天文台日落（自由视角连续穿穹顶）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1850/N1850/video",
+      "file": "video-1638f270.mp4",
+      "poster": "video-1638f270.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "1638f270c4a51cd1b20c79094f0cea0ee92b444a98f41cff3a38cdac71cd365e",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 神经渲染视角连续穿越转场",
+      "alt": "神经渲染视角连续穿越转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Neural Free-Viewpoint Fly-Through (神经渲染视角连续穿越转场): 阳光玻璃穹顶植物园大厅 → 云海山顶石质天文台日落（自由视角连续穿穹顶）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1850/N1850/a",
+      "file": "a-c852aa6e.mp4",
+      "poster": "a-c852aa6e.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "c852aa6e6be4b989f674cdaae613100f85f5524d4d9681ad1a3d2e65f1285700",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 神经渲染视角连续穿越转场",
+      "alt": "神经渲染视角连续穿越转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Neural Free-Viewpoint Fly-Through (神经渲染视角连续穿越转场): 阳光玻璃穹顶植物园大厅 → 云海山顶石质天文台日落（自由视角连续穿穹顶）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1850/N1850/b",
+      "file": "b-138821ee.mp4",
+      "poster": "b-138821ee.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "138821eefcb784c49b8f70b2b2e0490cb388a7d74d6e94d9759d0b4223e52f4c",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

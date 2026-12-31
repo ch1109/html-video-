@@ -1,0 +1,39 @@
+{
+  "id": "N1754",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 多通道分层输出与深度法线图",
+      "alt": "基准态：单张成品图无显式距离数据。 仅有光影渲染无曲面朝向分离。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Multi-Pass AOV Render Channels (多通道分层输出与深度法线图): 同一建筑静物三维成图对照：单一 Beauty 彩色成品 → 2×2 四宫格 Beauty/Z-Depth/Normal/Cryptomatte",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1703/N1754/before",
+      "file": "before-e7006450.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "e7006450c651b0831de2e9094937e7251ceb2befc94bb044eeb262dc033d7323",
+      "at": "2026-12-31T09:54:12"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 多通道分层输出与深度法线图",
+      "alt": "终渲态：右上输出近亮远暗灰阶梯度，精确编码前后距。 左下以 RGB 色彩精确记录拱门/球体法线方向。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Multi-Pass AOV Render Channels (多通道分层输出与深度法线图): 同一建筑静物三维成图对照：单一 Beauty 彩色成品 → 2×2 四宫格 Beauty/Z-Depth/Normal/Cryptomatte",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1703/N1754/after",
+      "file": "after-2a332960.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "2a3329604e579527f90ea8f7d4b2a1a560ac324164f502ffc8d763494b59e7b2",
+      "at": "2026-12-31T09:54:12"
+    }
+  ]
+}

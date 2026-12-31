@@ -1,0 +1,39 @@
+{
+  "id": "N2036",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "极端时间拉伸异化声效",
+      "alt": "对照演示：清脆原速金属冰晶碎裂瞬态声 → 4×–6× 相位拉伸下移化为低沉雪崩远山震颤",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Extreme Time-Stretch SFX (极端时间拉伸异化声效): 对照演示：清脆原速金属冰晶碎裂瞬态声 → 4×–6× 相位拉伸下移化为低沉雪崩远山震颤 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2154/N2036/audio",
+      "file": "audio-ca16fbe3.wav",
+      "type": "audio",
+      "seconds": 12.0,
+      "lufs": -17.6,
+      "qualityScore": 96,
+      "sha": "ca16fbe38187bec43c434eebcdd95377e077f46808120149a95890f1b77e1543",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "极端时间拉伸异化声效 · 声学频谱波形图",
+      "alt": "对照演示：清脆原速金属冰晶碎裂瞬态声 → 4×–6× 相位拉伸下移化为低沉雪崩远山震颤（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Extreme Time-Stretch SFX (极端时间拉伸异化声效): 对照演示：清脆原速金属冰晶碎裂瞬态声 → 4×–6× 相位拉伸下移化为低沉雪崩远山震颤 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2154/N2036/spectrogram",
+      "file": "example-f5acd3a0.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "f5acd3a08ed7afbfb8e0129d395495c93fa5e2e8aa2eee1c18156cbd8ad5d074",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

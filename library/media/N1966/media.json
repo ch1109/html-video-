@@ -1,0 +1,61 @@
+{
+  "id": "N1966",
+  "items": [
+    {
+      "role": "video",
+      "subject": "选手能力雷达与对阵卡",
+      "alt": "左右双阵营几何像夹拥中央动态展开四维能力雷达图",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Competitor Radar & Versus Card (选手能力雷达与对阵卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2046/N1966/video",
+      "file": "video-908a7274.mp4",
+      "poster": "video-908a7274.jpg",
+      "code": "video-908a7274.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "908a727462f38421f5b6820b815486a4b2e9176084b8d6ac74c2efbcf24412bd",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 选手能力雷达与对阵卡",
+      "alt": "左右双阵营几何像夹拥中央动态展开四维能力雷达图",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Competitor Radar & Versus Card (选手能力雷达与对阵卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2046/N1966/kf1",
+      "file": "kf1-908a7274.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "4d7b705a0669ea73a000a20f063176b14b20607cd881f8a304e8c05e724342de",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 选手能力雷达与对阵卡",
+      "alt": "左右双阵营几何像夹拥中央动态展开四维能力雷达图",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Competitor Radar & Versus Card (选手能力雷达与对阵卡) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2046/N1966/kf2",
+      "file": "kf2-908a7274.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "7cfb7360c2d22b4cb966194442712f81f3107f19c0c857dc7e5d060b32caf69a",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1730",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 漆皮高光与压纹鳄鱼革",
+      "alt": "处理前基准：普通哑光黑粒面柔光散射。 平整微粒无深沟起伏。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Patent Leather & Embossed Grain (漆皮高光与压纹鳄鱼革): 同一黑色双弧形皮样锁死对照：哑光粒面小牛皮 → 左镜面漆皮水银锐利高光带 + 右深压纹鳄鱼革鳞顶微光与深沟",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1662/N1730/before",
+      "file": "before-d72676c1.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "d72676c1ae38ae9984d9b7c4f15da513c45598481962fa8ef7652e7b84bd7571",
+      "at": "2026-12-31T09:22:34"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 漆皮高光与压纹鳄鱼革",
+      "alt": "处理后对照：反射如水银刀刻般的锐利弯曲条形高光带。 凸起鳞甲圆顶闪微光，深陷皮沟幽暗深邃。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Patent Leather & Embossed Grain (漆皮高光与压纹鳄鱼革): 同一黑色双弧形皮样锁死对照：哑光粒面小牛皮 → 左镜面漆皮水银锐利高光带 + 右深压纹鳄鱼革鳞顶微光与深沟",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1662/N1730/after",
+      "file": "after-b0a57748.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "b0a577489b64f3aa4e521cd813b3ac7462d42dd9c6155cd95ae6f94a23fecd96",
+      "at": "2026-12-31T09:22:34"
+    }
+  ]
+}

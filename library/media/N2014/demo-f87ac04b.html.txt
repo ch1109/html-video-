@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-11 引力星团 N 体轨道 / N-Body Gravitational Orbits</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0E1014;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = window.location.search.indexOf("export=1") !== -1;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  // Deterministic PRNG (Mulberry32)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function smoothstep(e0, e1, x) {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  // =========================================================================
+  // PHASE 1: Precompute Equal-Mass 3-Body Figure-Eight (Chenciner-Montgomery)
+  // =========================================================================
+  const F8_STEPS = 1600;
+  const F8_DT = 0.0055; // total sim time = 8.8 (~1.39 periods)
+  const f8Trails = [[], [], []];
+
+  (function precomputeFigureEight() {
+    // Classic exact initial conditions (G = 1, m1 = m2 = m3 = 1)
+    let state = [
+      -0.97000436,  0.24308753,  0.466203685,  0.43236573,
+       0.97000436, -0.24308753,  0.466203685,  0.43236573,
+       0.0,         0.0,        -0.93240737,  -0.86473146
+    ];
+
+    function deriv(s) {
+      const out = new Float64Array(12);
+      for (let i = 0; i < 3; i++) {
+        out[i * 4]     = s[i * 4 + 2];
+        out[i * 4 + 1] = s[i * 4 + 3];
+        let ax = 0, ay = 0;
+        const xi = s[i * 4], yi = s[i * 4 + 1];
+        for (let j = 0; j < 3; j++) {
+          if (i === j) continue;
+          const dx = s[j * 4] - xi;
+          const dy = s[j * 4 + 1] - yi;
+          const r2 = dx * dx + dy * dy + 1e-9;
+          const invR3 = 1.0 / (r2 * Math.sqrt(r2));
+          ax += dx * invR3;
+          ay += dy * invR3;
+        }
+        out[i * 4 + 2] = ax;
+        out[i * 4 + 3] = ay;
+      }
+      return out;
+    }
+
+    for (let step = 0; step <= F8_STEPS; step++) {
+      for (let i = 0; i < 3; i++) {
+        f8Trails[i].push({
+          x: state[i * 4],
+          y: state[i * 4 + 1],
+          vx: state[i * 4 + 2],
+          vy: state[i * 4 + 3]
+        });
+      }
+      // RK4 step
+      const k1 = deriv(state);
+      const s2 = new Float64Array(12);
+      for (let i = 0; i < 12; i++) s2[i] = state[i] + 0.5 * F8_DT * k1[i];
+      const k2 = deriv(s2);
+      const s3 = new Float64Array(12);
+      for (let i = 0; i < 12; i++) s3[i] = state[i] + 0.5 * F8_DT * k2[i];
+      const k3 = deriv(s3);
+      const s4 = new Float64Array(12);
+      for (let i = 0; i < 12; i++) s4[i] = state[i] + F8_DT * k3[i];
+      const k4 = deriv(s4);
+      const next = new Float64Array(12);
+      for (let i = 0; i < 12; i++) {
+        next[i] = state[i] + (F8_DT / 6.0) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+      }
+      state = next;
+    }
+  })();
+
+  // =========================================================================
+  // PHASE 2: Precompute Deterministic Dual-Core Galaxy Grazing Collision
+  // 320 disk star particles + 2 massive cores, Velocity Verlet integration
+  // =========================================================================
+  const N_STARS = 320;
+  const GAL_FRAMES = 220; // covers t = 2.0s .. 5.0s smoothly
+  const GAL_SUBSTEPS = 3;
+  const GAL_DT = 0.014;
+  const G_GAL = 18000.0;
+  const SOFT2 = 620.0;
+
+  const galSnapshots = [];
+  const starMeta = [];
+
+  (function precomputeGalaxyCollision() {
+    const rand = mulberry32(212107);
+
+    // Core A (warm gold, slightly heavier) & Core B (cool silver-teal)
+    const cores = [
+      { x: -235, y:  62, vx:  112, vy: -30, m: 1.15 },
+      { x:  245, y: -68, vx: -118, vy:  32, m: 0.95 }
+    ];
+
+    const sx = new Float64Array(N_STARS);
+    const sy = new Float64Array(N_STARS);
+    const svx = new Float64Array(N_STARS);
+    const svy = new Float64Array(N_STARS);
+
+    for (let i = 0; i < N_STARS; i++) {
+      const host = i < 175 ? 0 : 1;
+      const c = cores[host];
+      // Disk radial distribution (multi-ring aesthetic)
+      const u = rand();
+      const rad = 24 + Math.pow(u, 0.78) * (host === 0 ? 152 : 134);
+      const ang = rand() * Math.PI * 2;
+      const px = c.x + Math.cos(ang) * rad;
+      const py = c.y + Math.sin(ang) * rad;
+
+      // Circular orbital speed around host core (prograde so strong tidal tails form!)
+      const vCirc = Math.sqrt((G_GAL * c.m * rad * rad) / Math.pow(rad * rad + SOFT2, 1.5));
+      const dir = 1.0; // prograde counter-clockwise
+      const tx = -Math.sin(ang) * dir;
+      const ty =  Math.cos(ang) * dir;
+
+      sx[i] = px;
+      sy[i] = py;
+      svx[i] = c.vx + tx * vCirc;
+      svy[i] = c.vy + ty * vCirc;
+
+      starMeta.push({
+        host,
+        size: 1.15 + rand() * 1.45,
+        alpha: 0.48 + rand() * 0.48,
+        rNorm: rad / 155.0
+      });
+    }
+
+    function coreAccel(c0, c1) {
+      const dx = c1.x - c0.x;
+      const dy = c1.y - c0.y;
+      const r2 = dx * dx + dy * dy + SOFT2 * 2.2;
+      const f = G_GAL / (r2 * Math.sqrt(r2));
+      return [
+        { ax:  dx * f * c1.m, ay:  dy * f * c1.m },
+        { ax: -dx * f * c0.m, ay: -dy * f * c0.m }
+      ];
+    }
+
+    function starAccel(x, y, c0, c1) {
+      let ax = 0, ay = 0;
+      let dx = c0.x - x, dy = c0.y - y;
+      let r2 = dx * dx + dy * dy + SOFT2;
+      let inv = G_GAL * c0.m / (r2 * Math.sqrt(r2));
+      ax += dx * inv; ay += dy * inv;
+
+      dx = c1.x - x; dy = c1.y - y;
+      r2 = dx * dx + dy * dy + SOFT2;
+      inv = G_GAL * c1.m / (r2 * Math.sqrt(r2));
+      ax += dx * inv; ay += dy * inv;
+      return [ax, ay];
+    }
+
+    // Record initial snapshot
+    function pushSnap() {
+      galSnapshots.push({
+        c0: { x: cores[0].x, y: cores[0].y },
+        c1: { x: cores[1].x, y: cores[1].y },
+        sx: new Float32Array(sx),
+        sy: new Float32Array(sy)
+      });
+    }
+
+    pushSnap();
+
+    for (let f = 1; f <= GAL_FRAMES; f++) {
+      for (let sub = 0; sub < GAL_SUBSTEPS; sub++) {
+        // Velocity Verlet for cores
+        const a0 = coreAccel(cores[0], cores[1]);
+        const oldC0 = { x: cores[0].x, y: cores[0].y, m: cores[0].m };
+        const oldC1 = { x: cores[1].x, y: cores[1].y, m: cores[1].m };
+
+        // Compute current star accelerations before moving
+        const sax = new Float64Array(N_STARS);
+        const say = new Float64Array(N_STARS);
+        for (let i = 0; i < N_STARS; i++) {
+          const sa = starAccel(sx[i], sy[i], oldC0, oldC1);
+          sax[i] = sa[0];
+          say[i] = sa[1];
+        }
+
+        // Advance cores position
+        for (let k = 0; k < 2; k++) {
+          cores[k].x += cores[k].vx * GAL_DT + 0.5 * a0[k].ax * GAL_DT * GAL_DT;
+          cores[k].y += cores[k].vy * GAL_DT + 0.5 * a0[k].ay * GAL_DT * GAL_DT;
+        }
+        const a1 = coreAccel(cores[0], cores[1]);
+        for (let k = 0; k < 2; k++) {
+          cores[k].vx += 0.5 * (a0[k].ax + a1[k].ax) * GAL_DT;
+          cores[k].vy += 0.5 * (a0[k].ay + a1[k].ay) * GAL_DT;
+        }
+
+        // Advance stars (Velocity Verlet)
+        for (let i = 0; i < N_STARS; i++) {
+          sx[i] += svx[i] * GAL_DT + 0.5 * sax[i] * GAL_DT * GAL_DT;
+          sy[i] += svy[i] * GAL_DT + 0.5 * say[i] * GAL_DT * GAL_DT;
+          const saNew = starAccel(sx[i], sy[i], cores[0], cores[1]);
+          svx[i] += 0.5 * (sax[i] + saNew[0]) * GAL_DT;
+          svy[i] += 0.5 * (say[i] + saNew[1]) * GAL_DT;
+        }
+      }
+      pushSnap();
+    }
+  })();
+
+  // Static subtle background starfield (deterministic)
+  const bgStars = [];
+  (function initBgStars() {
+    const r = mulberry32(99123);
+    for (let i = 0; i < 110; i++) {
+      bgStars.push({
+        x: r() * W,
+        y: r() * H,
+        s: 0.6 + r() * 1.1,
+        a: 0.08 + r() * 0.16
+      });
+    }
+  })();
+
+  // =========================================================================
+  // RENDERING
+  // =========================================================================
+  function drawBackdrop(t) {
+    ctx.fillStyle = "#0E1014";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle radial slate vignette
+    const grad = ctx.createRadialGradient(W * 0.5, H * 0.5, 80, W * 0.5, H * 0.5, 760);
+    grad.addColorStop(0, "rgba(28, 33, 42, 0.35)");
+    grad.addColorStop(1, "rgba(8, 10, 14, 0.55)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle distant static stars
+    for (let i = 0; i < bgStars.length; i++) {
+      const s = bgStars[i];
+      ctx.fillStyle = "rgba(214,222,232," + s.a.toFixed(3) + ")";
+      ctx.fillRect(s.x, s.y, s.s, s.s);
+    }
+
+    // Precision museum astrometric coordinate reticle
+    ctx.save();
+    ctx.strokeStyle = "rgba(210, 218, 228, 0.045)";
+    ctx.lineWidth = 1;
+
+    // Fine Cartesian grid
+    const step = 80;
+    ctx.beginPath();
+    for (let x = 80; x < W; x += step) {
+      ctx.moveTo(x + 0.5, 52);
+      ctx.lineTo(x + 0.5, H - 52);
+    }
+    for (let y = 80; y < H; y += step) {
+      ctx.moveTo(52, y + 0.5);
+      ctx.lineTo(W - 52, y + 0.5);
+    }
+    ctx.stroke();
+
+    // Concentric astrometric rings
+    const cx = W * 0.5, cy = H * 0.51;
+    ctx.strokeStyle = "rgba(210, 218, 228, 0.06)";
+    [130, 260, 390].forEach((r) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // Edge ruler ticks
+    ctx.strokeStyle = "rgba(210, 218, 228, 0.16)";
+    ctx.beginPath();
+    for (let x = 80; x <= W - 80; x += 40) {
+      const len = x % 160 === 0 ? 8 : 4;
+      ctx.moveTo(x + 0.5, 44);
+      ctx.lineTo(x + 0.5, 44 + len);
+      ctx.moveTo(x + 0.5, H - 44);
+      ctx.lineTo(x + 0.5, H - 44 - len);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawFigureEight(t, alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    const cx = W * 0.5;
+    const cy = H * 0.51;
+    const scale = 330;
+
+    // Map t in [0, 2.5] to step index
+    const progress = clamp(t / 2.5, 0, 1);
+    const curFloat = 90 + progress * (F8_STEPS - 90);
+    const curIdx = Math.min(F8_STEPS - 1, Math.floor(curFloat));
+    const frac = curFloat - curIdx;
+
+    // Faint reference theoretical ∞ locus
+    ctx.strokeStyle = "rgba(205, 214, 224, 0.09)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    for (let i = 0; i <= 1150; i += 4) {
+      const p = f8Trails[0][i];
+      const px = cx + p.x * scale;
+      const py = cy - p.y * scale;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Mineral palette: Silver, Warm Antique Gold, Slate-Cyan-Gray
+    const palette = [
+      { rgb: "222, 228, 236", core: "#EEF2F7" },
+      { rgb: "218, 178, 112", core: "#F2D49B" },
+      { rgb: "132, 174, 190", core: "#B7D9E6" }
+    ];
+
+    const trailLen = 360;
+    const startIdx = Math.max(0, curIdx - trailLen);
+
+    // Draw tapered trails
+    for (let b = 0; b < 3; b++) {
+      const tr = f8Trails[b];
+      const col = palette[b];
+      const segs = 28;
+      const total = curIdx - startIdx;
+      if (total > 2) {
+        for (let s = 0; s < segs; s++) {
+          const i0 = startIdx + Math.floor((s / segs) * total);
+          const i1 = startIdx + Math.floor(((s + 1) / segs) * total);
+          const u = (s + 1) / segs;
+          ctx.strokeStyle = "rgba(" + col.rgb + "," + (0.04 + 0.72 * u * u).toFixed(3) + ")";
+          ctx.lineWidth = 0.8 + 2.4 * u;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          for (let i = i0; i <= i1; i++) {
+            const px = cx + tr[i].x * scale;
+            const py = cy - tr[i].y * scale;
+            if (i === i0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw 3 bodies + gravitational force triangle
+    const pos = [];
+    for (let b = 0; b < 3; b++) {
+      const p0 = f8Trails[b][curIdx];
+      const p1 = f8Trails[b][curIdx + 1];
+      pos.push({
+        x: cx + (p0.x + (p1.x - p0.x) * frac) * scale,
+        y: cy - (p0.y + (p1.y - p0.y) * frac) * scale,
+        vx: p0.vx + (p1.vx - p0.vx) * frac,
+        vy: p0.vy + (p1.vy - p0.vy) * frac
+      });
+    }
+
+    // Subtle mutual gravity chord lines
+    ctx.strokeStyle = "rgba(210, 218, 228, 0.14)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pos[0].x, pos[0].y);
+    ctx.lineTo(pos[1].x, pos[1].y);
+    ctx.lineTo(pos[2].x, pos[2].y);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Bodies + velocity vector ticks
+    for (let b = 0; b < 3; b++) {
+      const p = pos[b];
+      const col = palette[b];
+
+      // Subtle velocity vector
+      ctx.strokeStyle = "rgba(" + col.rgb + ", 0.45)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + p.vx * 42, p.y - p.vy * 42);
+      ctx.stroke();
+
+      // Soft restrained halo (no neon)
+      const hg = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, 22);
+      hg.addColorStop(0, "rgba(" + col.rgb + ", 0.36)");
+      hg.addColorStop(1, "rgba(" + col.rgb + ", 0)");
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Precision core
+      ctx.fillStyle = col.core;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer caliper ring
+      ctx.strokeStyle = "rgba(" + col.rgb + ", 0.55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 11.5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawGalaxyCollision(t, alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    const cx = W * 0.5;
+    const cy = H * 0.51;
+    const scale = 1.05;
+
+    // Map t in [2.15, 5.0] to snapshot index
+    const u = clamp((t - 2.15) / (5.0 - 2.15), 0, 1);
+    const fFloat = u * (GAL_FRAMES - 1);
+    const f0 = Math.floor(fFloat);
+    const f1 = Math.min(GAL_FRAMES, f0 + 1);
+    const frac = fFloat - f0;
+
+    const s0 = galSnapshots[f0];
+    const s1 = galSnapshots[f1];
+
+    // Draw core orbital path traces
+    const coreCols = ["218, 178, 112", "138, 178, 194"];
+    for (let c = 0; c < 2; c++) {
+      ctx.strokeStyle = "rgba(" + coreCols[c] + ", 0.22)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      for (let k = 0; k <= f0; k++) {
+        const pt = c === 0 ? galSnapshots[k].c0 : galSnapshots[k].c1;
+        const px = cx + pt.x * scale;
+        const py = cy + pt.y * scale;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    // Short tidal motion streaks (from 5 frames prior)
+    const fPrev = Math.max(0, f0 - 5);
+    const sPrev = galSnapshots[fPrev];
+
+    for (let i = 0; i < N_STARS; i++) {
+      const m = starMeta[i];
+      const px = cx + (s0.sx[i] + (s1.sx[i] - s0.sx[i]) * frac) * scale;
+      const py = cy + (s0.sy[i] + (s1.sy[i] - s0.sy[i]) * frac) * scale;
+      const ox = cx + sPrev.sx[i] * scale;
+      const oy = cy + sPrev.sy[i] * scale;
+
+      const rgb = m.host === 0
+        ? (m.rNorm < 0.45 ? "236, 206, 152" : "212, 184, 140")
+        : (m.rNorm < 0.45 ? "186, 214, 226" : "152, 178, 194");
+
+      // Subtle tidal streak
+      ctx.strokeStyle = "rgba(" + rgb + "," + (m.alpha * 0.26).toFixed(3) + ")";
+      ctx.lineWidth = m.size * 0.7;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      // Star dot
+      ctx.fillStyle = "rgba(" + rgb + "," + m.alpha.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(px, py, m.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw 2 galactic cores
+    const cPos = [
+      {
+        x: cx + (s0.c0.x + (s1.c0.x - s0.c0.x) * frac) * scale,
+        y: cy + (s0.c0.y + (s1.c0.y - s0.c0.y) * frac) * scale,
+        rgb: "234, 200, 138",
+        core: "#FFF6E3"
+      },
+      {
+        x: cx + (s0.c1.x + (s1.c1.x - s0.c1.x) * frac) * scale,
+        y: cy + (s0.c1.y + (s1.c1.y - s0.c1.y) * frac) * scale,
+        rgb: "168, 206, 222",
+        core: "#EDF7FB"
+      }
+    ];
+
+    for (let k = 0; k < 2; k++) {
+      const cp = cPos[k];
+      const rg = ctx.createRadialGradient(cp.x, cp.y, 2, cp.x, cp.y, 38);
+      rg.addColorStop(0, "rgba(" + cp.rgb + ", 0.55)");
+      rg.addColorStop(0.45, "rgba(" + cp.rgb + ", 0.14)");
+      rg.addColorStop(1, "rgba(" + cp.rgb + ", 0)");
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.arc(cp.x, cp.y, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = cp.core;
+      ctx.beginPath();
+      ctx.arc(cp.x, cp.y, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(" + cp.rgb + ", 0.55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cp.x, cp.y, 13, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawHUD(t) {
+    const isPhase2 = t >= 2.4;
+
+    // Top-left minimal museum header
+    ctx.fillStyle = "#E6E9EE";
+    ctx.font = "500 18px " + SANS;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("引力星团 N 体轨道", 52, 34);
+
+    ctx.fillStyle = "rgba(180, 190, 204, 0.58)";
+    ctx.font = "400 11px " + MONO;
+    ctx.fillText("F16-P1-11  /  N-BODY GRAVITATIONAL ORBITS", 216, 33);
+
+    // Top-right telemetry
+    const phaseLabel = isPhase2
+      ? "PHASE 02 · DUAL-CORE TIDAL COLLISION  (N=320 · VERLET)"
+      : "PHASE 01 · THREE-BODY FIGURE-EIGHT  (N=3 · RK4)";
+    ctx.fillStyle = isPhase2 ? "#D9B87A" : "#9EC0CE";
+    ctx.font = "500 11px " + MONO;
+    ctx.textAlign = "right";
+    ctx.fillText(phaseLabel, W - 52, 33);
+
+    // Bottom minimal timeline progress hairline
+    const barX = 52, barY = H - 24, barW = W - 104;
+    ctx.fillStyle = "rgba(210, 218, 228, 0.10)";
+    ctx.fillRect(barX, barY, barW, 2);
+
+    // Phase split tick at 2.4s
+    const splitX = barX + (2.4 / DURATION) * barW;
+    ctx.fillStyle = "rgba(210, 218, 228, 0.45)";
+    ctx.fillRect(splitX, barY - 4, 1, 10);
+
+    // Progress fill
+    ctx.fillStyle = isPhase2 ? "#D9B87A" : "#9EC0CE";
+    ctx.fillRect(barX, barY, barW * clamp(t / DURATION, 0, 1), 2);
+
+    // Bottom-left caption & bottom-right timestamp
+    ctx.fillStyle = "rgba(180, 190, 204, 0.60)";
+    ctx.font = "400 11px " + MONO;
+    ctx.textAlign = "left";
+    ctx.fillText(
+      isPhase2 ? "02 · 双核心星系擦肩引力潮汐旋臂" : "01 · 等质量三体 ∞ 周期轨道",
+      52,
+      H - 34
+    );
+    ctx.textAlign = "right";
+    ctx.fillText("T = " + t.toFixed(2) + "s / 5.00s", W - 52, H - 34);
+  }
+
+  function renderFrame(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    drawBackdrop(t);
+
+    // Smooth crossfade around 2.20s -> 2.55s
+    const fadeOut1 = 1.0 - smoothstep(2.15, 2.50, t);
+    const fadeIn2 = smoothstep(2.22, 2.58, t);
+
+    drawFigureEight(t, fadeOut1);
+    drawGalaxyCollision(t, fadeIn2);
+    drawHUD(t);
+  }
+
+  // Deterministic export contract
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  // Render initial frame synchronously and mark ready
+  renderFrame(0);
+  window.__ready = true;
+
+  // Auto-loop in interactive browser mode
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "N1768",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 程序植被散布与生态群落分层",
+      "alt": "基准态：孤立等距、高矮均一的插秧散布。 大树直插光秃草皮无过渡。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Procedural Biome Clustering (程序植被散布与生态群落分层): 同一山坡草地石径锁死对照：孤立等距插秧式随机散树 → 母树/幼苗/灌木/野草自然生态聚落分层",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1722/N1768/before",
+      "file": "before-be69d5d2.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "be69d5d2d26039acf1c8aed3adb954ceb73f182f19ec6f42f8d8eb278ed9a704",
+      "at": "2026-12-31T10:30:06"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 程序植被散布与生态群落分层",
+      "alt": "终渲态：呈母树带动幼苗集群的自然疏密团块。 补充低矮灌木过渡带与碎石野草铺底层次。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Procedural Biome Clustering (程序植被散布与生态群落分层): 同一山坡草地石径锁死对照：孤立等距插秧式随机散树 → 母树/幼苗/灌木/野草自然生态聚落分层",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1722/N1768/after",
+      "file": "after-01c219c5.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "01c219c5ce07035a8150014432208635b885dcb1e5c0cc172bd799fa5eb1d549",
+      "at": "2026-12-31T10:30:06"
+    }
+  ]
+}

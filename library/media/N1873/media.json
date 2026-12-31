@@ -1,0 +1,39 @@
+{
+  "id": "N1873",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 干拍影棚原片",
+      "alt": "水下悬浮颗粒与光学衰减合成（Before：深灰干燥幕布下空气通透无水感。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Underwater Particulate & Attenuation (水下悬浮颗粒与光学衰减合成): 干拍影棚原片 vs 水下光学成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1891/N1873/before",
+      "file": "before-04e1906c.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "e1d868e743ea84673f3202844cb4057fb0970788648d9d6bb4195f46b1aabfc0",
+      "at": "2026-12-31T12:47:55"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 水下光学成片",
+      "alt": "水下悬浮颗粒与光学衰减合成（After：按物理衰减呈现沉静青碧深海色调。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Underwater Particulate & Attenuation (水下悬浮颗粒与光学衰减合成): 干拍影棚原片 vs 水下光学成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1891/N1873/after",
+      "file": "after-4b304a06.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d6fc2d49cc45a926df3a3bc671acef0f9aa0131a2c410cb566adf7e4d4877d2f",
+      "at": "2026-12-31T12:47:55"
+    }
+  ]
+}

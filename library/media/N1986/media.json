@@ -1,0 +1,43 @@
+{
+  "id": "N1986",
+  "items": [
+    {
+      "role": "video",
+      "subject": "超级剪辑母题汇编片",
+      "alt": "暖金清晨推开木框玻璃门切现代美术馆红大衣推开旋转门",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Supercut Motif Montage (超级剪辑母题汇编片): 1280x720 30fps 8.0s demonstrating 4-act timeline (母题立点, 同向串切, 密度跃升, 重拍收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2080/N1986/video",
+      "file": "video-0b7eae2d.mp4",
+      "poster": "video-0b7eae2d.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "0b7eae2ddd030321d3c7fa18c67a9d9042bc84a55a3944d4894fd6e171310ce6",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "超级剪辑母题汇编片 · 主幕帧",
+      "alt": "暖金清晨推开木框玻璃门切现代美术馆红大衣推开旋转门",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Supercut Motif Montage (超级剪辑母题汇编片): 1280x720 30fps 8.0s demonstrating 4-act timeline (母题立点, 同向串切, 密度跃升, 重拍收束).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2080/N1986/cover",
+      "file": "example-778adea4.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "82f9aef6d67925ce3cfd4b0fde07368bf03a353077394b82b23039f261275b0f",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

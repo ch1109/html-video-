@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>W2115 · 磁偶极与势能矢量场</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #13171D;
+    color: #E6E3DC;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const isExport = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  // Deterministic PRNG (Mulberry32)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  // Stage bounds inside museum frame
+  const PAD_L = 44;
+  const PAD_R = 44;
+  const PAD_T = 76;
+  const PAD_B = 54;
+  const FIELD_X0 = PAD_L;
+  const FIELD_Y0 = PAD_T;
+  const FIELD_W = W - PAD_L - PAD_R;
+  const FIELD_H = H - PAD_T - PAD_B;
+  const CX = FIELD_X0 + FIELD_W * 0.5;
+  const CY = FIELD_Y0 + FIELD_H * 0.5;
+
+  // Deterministic particle phase offsets along field lines
+  const rng = mulberry32(211506);
+  const LINE_COUNT_PER_DIPOLE = 18;
+  const particleSeeds = [];
+  for (let i = 0; i < LINE_COUNT_PER_DIPOLE * 2; i++) {
+    const arr = [];
+    for (let k = 0; k < 3; k++) {
+      arr.push({
+        offset: (k / 3) + rng() * 0.16,
+        speed: 0.22 + rng() * 0.10,
+        size: 1.5 + rng() * 0.9
+      });
+    }
+    particleSeeds.push(arr);
+  }
+
+  function getDipoles(sec) {
+    const u = sec / DURATION;
+    const orbitAngle = u * Math.PI * 1.15 - 0.35;
+    const sep = 185 + 24 * Math.sin(u * Math.PI * 2.0);
+    const dx = Math.cos(orbitAngle) * sep;
+    const dy = Math.sin(orbitAngle) * sep * 0.58;
+
+    // Distinct rotation frequencies create rich constructive -> twist -> opposition evolution
+    const theta1 = -0.35 + u * Math.PI * 1.35;
+    const theta2 = Math.PI * 0.72 - u * Math.PI * 1.85;
+
+    return [
+      {
+        x: CX - dx,
+        y: CY - dy,
+        mx: Math.cos(theta1),
+        my: Math.sin(theta1),
+        theta: theta1,
+        strength: 1.0
+      },
+      {
+        x: CX + dx,
+        y: CY + dy,
+        mx: Math.cos(theta2),
+        my: Math.sin(theta2),
+        theta: theta2,
+        strength: 0.95
+      }
+    ];
+  }
+
+  // Exact 2D magnetic dipole field B(x,y) and scalar potential Phi(x,y)
+  function evalField(x, y, dipoles) {
+    let bx = 0;
+    let by = 0;
+    let phi = 0;
+    for (let i = 0; i < dipoles.length; i++) {
+      const d = dipoles[i];
+      const rx = x - d.x;
+      const ry = y - d.y;
+      const r2 = rx * rx + ry * ry + 18.0;
+      const invR2 = 1.0 / r2;
+      const invR4 = invR2 * invR2;
+      const mdotr = d.mx * rx + d.my * ry;
+      // 2D dipole B = s * (2 (m.r) r / r^4 - m / r^2)
+      const s = d.strength * 14000.0;
+      bx += s * (2.0 * mdotr * rx * invR4 - d.mx * invR2);
+      by += s * (2.0 * mdotr * ry * invR4 - d.my * invR2);
+      // Scalar potential Phi = s * (m.r) / r^2  => grad(Phi) = -B
+      phi += d.strength * (mdotr * invR2) * 160.0;
+    }
+    return { bx, by, phi };
+  }
+
+  function traceFieldLine(startX, startY, dir, dipoles) {
+    const pts = [[startX, startY]];
+    let x = startX;
+    let y = startY;
+    const step = 6.5;
+    const maxSteps = 210;
+
+    for (let s = 0; s < maxSteps; s++) {
+      const f1 = evalField(x, y, dipoles);
+      const m1 = Math.hypot(f1.bx, f1.by);
+      if (m1 < 1e-5) break;
+      const vx1 = (f1.bx / m1) * dir;
+      const vy1 = (f1.by / m1) * dir;
+
+      const mx = x + vx1 * step * 0.5;
+      const my = y + vy1 * step * 0.5;
+      const f2 = evalField(mx, my, dipoles);
+      const m2 = Math.hypot(f2.bx, f2.by);
+      if (m2 < 1e-5) break;
+      const vx2 = (f2.bx / m2) * dir;
+      const vy2 = (f2.by / m2) * dir;
+
+      x += vx2 * step;
+      y += vy2 * step;
+
+      if (x < FIELD_X0 - 8 || x > FIELD_X0 + FIELD_W + 8 || y < FIELD_Y0 - 8 || y > FIELD_Y0 + FIELD_H + 8) {
+        pts.push([x, y]);
+        break;
+      }
+
+      let hitCore = false;
+      for (let i = 0; i < dipoles.length; i++) {
+        const ddx = x - dipoles[i].x;
+        const ddy = y - dipoles[i].y;
+        if (ddx * ddx + ddy * ddy < 16 * 16) {
+          hitCore = true;
+          break;
+        }
+      }
+      pts.push([x, y]);
+      if (hitCore && s > 4) break;
+    }
+    return pts;
+  }
+
+  // Marching squares for orthogonal equipotential contours Phi(x,y) = level
+  const GRID_COLS = 72;
+  const GRID_ROWS = 40;
+  const phiGrid = new Float32Array((GRID_COLS + 1) * (GRID_ROWS + 1));
+
+  function drawEquipotentials(dipoles, alpha) {
+    if (alpha <= 0.005) return;
+    const dx = FIELD_W / GRID_COLS;
+    const dy = FIELD_H / GRID_ROWS;
+
+    for (let j = 0; j <= GRID_ROWS; j++) {
+      const y = FIELD_Y0 + j * dy;
+      const rowOff = j * (GRID_COLS + 1);
+      for (let i = 0; i <= GRID_COLS; i++) {
+        const x = FIELD_X0 + i * dx;
+        phiGrid[rowOff + i] = evalField(x, y, dipoles).phi;
+      }
+    }
+
+    const levels = [-2.2, -1.5, -1.0, -0.65, -0.4, -0.22, -0.10, 0.0, 0.10, 0.22, 0.4, 0.65, 1.0, 1.5, 2.2];
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(FIELD_X0, FIELD_Y0, FIELD_W, FIELD_H);
+    ctx.clip();
+    ctx.setLineDash([3.5, 5.5]);
+    ctx.lineWidth = 0.9;
+
+    for (let l = 0; l < levels.length; l++) {
+      const lv = levels[l];
+      const isZero = Math.abs(lv) < 1e-6;
+      ctx.strokeStyle = isZero
+        ? `rgba(216, 196, 152, ${(0.34 * alpha).toFixed(3)})`
+        : lv > 0
+          ? `rgba(212, 118, 98, ${(0.24 * alpha).toFixed(3)})`
+          : `rgba(108, 174, 206, ${(0.24 * alpha).toFixed(3)})`;
+
+      ctx.beginPath();
+      for (let j = 0; j < GRID_ROWS; j++) {
+        const y0 = FIELD_Y0 + j * dy;
+        const y1 = y0 + dy;
+        const r0 = j * (GRID_COLS + 1);
+        const r1 = (j + 1) * (GRID_COLS + 1);
+
+        for (let i = 0; i < GRID_COLS; i++) {
+          const v00 = phiGrid[r0 + i] - lv;
+          const v10 = phiGrid[r0 + i + 1] - lv;
+          const v11 = phiGrid[r1 + i + 1] - lv;
+          const v01 = phiGrid[r1 + i] - lv;
+
+          // Skip cells right on top of singularities
+          if (Math.abs(v00) > 6 || Math.abs(v10) > 6 || Math.abs(v11) > 6 || Math.abs(v01) > 6) continue;
+
+          const x0 = FIELD_X0 + i * dx;
+          const x1 = x0 + dx;
+
+          const pts = [];
+          if ((v00 < 0) !== (v10 < 0)) {
+            const t = v00 / (v00 - v10);
+            pts.push([x0 + t * dx, y0]);
+          }
+          if ((v10 < 0) !== (v11 < 0)) {
+            const t = v10 / (v10 - v11);
+            pts.push([x1, y0 + t * dy]);
+          }
+          if ((v11 < 0) !== (v01 < 0)) {
+            const t = v11 / (v11 - v01);
+            pts.push([x1 - t * dx, y1]);
+          }
+          if ((v01 < 0) !== (v00 < 0)) {
+            const t = v01 / (v01 - v00);
+            pts.push([x0, y1 - t * dy]);
+          }
+
+          if (pts.length === 2) {
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            ctx.lineTo(pts[1][0], pts[1][1]);
+          } else if (pts.length === 4) {
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            ctx.lineTo(pts[1][0], pts[1][1]);
+            ctx.moveTo(pts[2][0], pts[2][1]);
+            ctx.lineTo(pts[3][0], pts[3][1]);
+          }
+        }
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPlateGrid() {
+    ctx.fillStyle = '#13171D';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle radial plate depth gradient
+    const bgGrad = ctx.createRadialGradient(CX, CY, 40, CX, CY, 680);
+    bgGrad.addColorStop(0, 'rgba(34, 43, 56, 0.42)');
+    bgGrad.addColorStop(1, 'rgba(13, 16, 21, 0.0)');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(FIELD_X0, FIELD_Y0, FIELD_W, FIELD_H);
+
+    // Subtle architectural grid
+    ctx.strokeStyle = 'rgba(154, 174, 196, 0.055)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    const step = 48;
+    for (let x = FIELD_X0; x <= FIELD_X0 + FIELD_W + 0.5; x += step) {
+      ctx.moveTo(Math.round(x) + 0.5, FIELD_Y0);
+      ctx.lineTo(Math.round(x) + 0.5, FIELD_Y0 + FIELD_H);
+    }
+    for (let y = FIELD_Y0; y <= FIELD_Y0 + FIELD_H + 0.5; y += step) {
+      ctx.moveTo(FIELD_X0, Math.round(y) + 0.5);
+      ctx.lineTo(FIELD_X0 + FIELD_W, Math.round(y) + 0.5);
+    }
+    ctx.stroke();
+
+    // Center crosshairs
+    ctx.strokeStyle = 'rgba(154, 174, 196, 0.14)';
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.moveTo(CX, FIELD_Y0);
+    ctx.lineTo(CX, FIELD_Y0 + FIELD_H);
+    ctx.moveTo(FIELD_X0, CY);
+    ctx.lineTo(FIELD_X0 + FIELD_W, CY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Outer museum hairline border + ruler ticks
+    ctx.strokeStyle = 'rgba(182, 194, 208, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(FIELD_X0 + 0.5, FIELD_Y0 + 0.5, FIELD_W, FIELD_H);
+
+    ctx.strokeStyle = 'rgba(182, 194, 208, 0.30)';
+    ctx.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const tx = FIELD_X0 + (FIELD_W * i) / 24;
+      const len = i % 4 === 0 ? 6 : 3;
+      ctx.moveTo(tx, FIELD_Y0);
+      ctx.lineTo(tx, FIELD_Y0 - len);
+      ctx.moveTo(tx, FIELD_Y0 + FIELD_H);
+      ctx.lineTo(tx, FIELD_Y0 + FIELD_H + len);
+    }
+    for (let j = 0; j <= 12; j++) {
+      const ty = FIELD_Y0 + (FIELD_H * j) / 12;
+      const len = j % 3 === 0 ? 6 : 3;
+      ctx.moveTo(FIELD_X0, ty);
+      ctx.lineTo(FIELD_X0 - len, ty);
+      ctx.moveTo(FIELD_X0 + FIELD_W, ty);
+      ctx.lineTo(FIELD_X0 + FIELD_W + len, ty);
+    }
+    ctx.stroke();
+  }
+
+  function drawDipoleAnchor(d, label) {
+    const poleOffset = 14;
+    const nx = d.x + d.mx * poleOffset;
+    const ny = d.y + d.my * poleOffset;
+    const sx = d.x - d.mx * poleOffset;
+    const sy = d.y - d.my * poleOffset;
+
+    // Subtle outer instrument ring
+    ctx.save();
+    ctx.strokeStyle = 'rgba(224, 222, 214, 0.24)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, 26, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Dipole body bridge
+    ctx.strokeStyle = 'rgba(226, 224, 216, 0.55)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(nx, ny);
+    ctx.stroke();
+
+    // S pole (Cool Cyan-Blue #4B92B8)
+    ctx.fillStyle = '#4B92B8';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#13171D';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // N pole (Vermilion #D4503B)
+    ctx.fillStyle = '#D4503B';
+    ctx.beginPath();
+    ctx.arc(nx, ny, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#13171D';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Micro N / S labels
+    ctx.font = `600 9px ${MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#F5F2EB';
+    ctx.fillText('N', nx, ny + 0.5);
+    ctx.fillText('S', sx, sy + 0.5);
+
+    // Subtle dipole tag
+    ctx.font = `500 10px ${MONO}`;
+    ctx.fillStyle = 'rgba(206, 214, 224, 0.65)';
+    ctx.fillText(label, d.x, d.y + 38);
+    ctx.restore();
+  }
+
+  function drawHeaderFooter(sec, eqAlpha) {
+    // Top-left title
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 17px ${SANS}`;
+    ctx.fillStyle = '#EAE7DF';
+    ctx.fillText('磁偶极与势能矢量场', PAD_L, 38);
+
+    ctx.font = `400 11px ${MONO}`;
+    ctx.fillStyle = 'rgba(182, 194, 208, 0.62)';
+    ctx.fillText('W2115 · MAGNETIC DIPOLE B(r) & ORTHOGONAL EQUIPOTENTIAL Φ(r)', PAD_L, 57);
+
+    // Top-right telemetry
+    const phaseLabel = sec < 2.0 ? 'PHASE I · 磁感线矢量积分' : 'PHASE II · 正交等势线 + 切向微粒流';
+    ctx.textAlign = 'right';
+    ctx.font = `500 11px ${MONO}`;
+    ctx.fillStyle = 'rgba(216, 212, 200, 0.82)';
+    ctx.fillText(`t = ${sec.toFixed(2)}s / 5.00s`, W - PAD_R, 36);
+
+    ctx.font = `400 11px ${SANS}`;
+    ctx.fillStyle = sec >= 2.0 ? '#D8C498' : 'rgba(170, 186, 204, 0.72)';
+    ctx.fillText(phaseLabel, W - PAD_R, 56);
+
+    // Bottom legend
+    const by = H - 22;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    let lx = PAD_L;
+
+    // N Pole
+    ctx.fillStyle = '#D4503B';
+    ctx.beginPath();
+    ctx.arc(lx + 5, by, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = `400 11px ${SANS}`;
+    ctx.fillStyle = 'rgba(218, 222, 228, 0.76)';
+    ctx.fillText('N 极（北极源）', lx + 15, by);
+    lx += 116;
+
+    // S Pole
+    ctx.fillStyle = '#4B92B8';
+    ctx.beginPath();
+    ctx.arc(lx + 5, by, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(218, 222, 228, 0.76)';
+    ctx.fillText('S 极（南极汇）', lx + 15, by);
+    lx += 116;
+
+    // Field line
+    ctx.strokeStyle = 'rgba(196, 210, 224, 0.72)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(lx, by);
+    ctx.lineTo(lx + 20, by);
+    ctx.stroke();
+    ctx.fillText('磁感线 B(r)', lx + 27, by);
+    lx += 108;
+
+    // Equipotential line
+    ctx.strokeStyle = `rgba(216, 196, 152, ${(0.35 + 0.5 * eqAlpha).toFixed(2)})`;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(lx, by);
+    ctx.lineTo(lx + 20, by);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillText('正交等势线 Φ(r)（2.0–5.0s）', lx + 27, by);
+
+    // Bottom right progress hairline
+    const barW = 160;
+    const barX = W - PAD_R - barW;
+    ctx.fillStyle = 'rgba(182, 194, 208, 0.16)';
+    ctx.fillRect(barX, by - 1, barW, 2);
+    ctx.fillStyle = '#D8C498';
+    ctx.fillRect(barX, by - 1, barW * (sec / DURATION), 2);
+  }
+
+  function render(sec) {
+    const t = clamp(sec, 0, DURATION);
+    const dipoles = getDipoles(t);
+    const eqAlpha = smoothstep(1.9, 2.55, t);
+    const particleAlpha = smoothstep(2.0, 2.65, t);
+
+    drawPlateGrid();
+
+    // 1. Orthogonal equipotential contours (2.0-5.0s)
+    drawEquipotentials(dipoles, eqAlpha);
+
+    // 2. High-density smooth RK2 magnetic field lines
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(FIELD_X0, FIELD_Y0, FIELD_W, FIELD_H);
+    ctx.clip();
+
+    const allCurves = [];
+    for (let di = 0; di < dipoles.length; di++) {
+      const d = dipoles[di];
+      for (let k = 0; k < LINE_COUNT_PER_DIPOLE; k++) {
+        const ang = d.theta + (k / LINE_COUNT_PER_DIPOLE) * Math.PI * 2.0 + 0.08;
+        const sx = d.x + Math.cos(ang) * 18.0;
+        const sy = d.y + Math.sin(ang) * 18.0;
+        const ptsFwd = traceFieldLine(sx, sy, 1, dipoles);
+        const ptsBwd = traceFieldLine(sx, sy, -1, dipoles);
+        ptsBwd.reverse();
+        const combined = ptsBwd.concat(ptsFwd.slice(1));
+        allCurves.push({ pts: combined, di, idx: di * LINE_COUNT_PER_DIPOLE + k });
+      }
+    }
+
+    // Draw curves with subtle layered tonal hierarchy
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let c = 0; c < allCurves.length; c++) {
+      const pts = allCurves[c].pts;
+      if (pts.length < 3) continue;
+      const isPrimary = (c % 2 === 0);
+      ctx.strokeStyle = isPrimary
+        ? 'rgba(186, 202, 218, 0.44)'
+        : 'rgba(130, 152, 174, 0.28)';
+      ctx.lineWidth = isPrimary ? 1.25 : 0.95;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let p = 1; p < pts.length; p++) {
+        ctx.lineTo(pts[p][0], pts[p][1]);
+      }
+      ctx.stroke();
+    }
+
+    // 3. Subtle tangent flow particles along field lines (2.0-5.0s)
+    if (particleAlpha > 0.01) {
+      for (let c = 0; c < allCurves.length; c++) {
+        const pts = allCurves[c].pts;
+        if (pts.length < 10) continue;
+        const seeds = particleSeeds[allCurves[c].idx];
+        for (let m = 0; m < seeds.length; m++) {
+          const sd = seeds[m];
+          const frac = (sd.offset + t * sd.speed) % 1.0;
+          const fIdx = frac * (pts.length - 2);
+          const i0 = Math.floor(fIdx);
+          const w = fIdx - i0;
+          const px = pts[i0][0] + (pts[i0 + 1][0] - pts[i0][0]) * w;
+          const py = pts[i0][1] + (pts[i0 + 1][1] - pts[i0][1]) * w;
+
+          // Fade near curve ends
+          const endFade = Math.sin(frac * Math.PI);
+          const a = particleAlpha * endFade * 0.85;
+          if (a < 0.04) continue;
+
+          // Short tangent tail
+          const tx = pts[i0 + 1][0] - pts[i0][0];
+          const ty = pts[i0 + 1][1] - pts[i0][1];
+          const tm = Math.hypot(tx, ty) || 1;
+          const ux = tx / tm;
+          const uy = ty / tm;
+
+          ctx.strokeStyle = `rgba(236, 224, 192, ${(a * 0.65).toFixed(3)})`;
+          ctx.lineWidth = sd.size * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(px - ux * 8.5, py - uy * 8.5);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(246, 240, 222, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, sd.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // 4. Draw Dipole Anchors on top
+    drawDipoleAnchor(dipoles[0], 'M₁');
+    drawDipoleAnchor(dipoles[1], 'M₂');
+    ctx.restore();
+
+    drawHeaderFooter(t, eqAlpha);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  // Initial synchronous frame
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!isExport) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      window.seekTo(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

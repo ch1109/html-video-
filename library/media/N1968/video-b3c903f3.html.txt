@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-19 · 三维地形高程剖面浮层</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #1B242E;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  // Deterministic elevation profile function u in [0, 1] -> elevation in meters (1800m .. 3150m)
+  // Steep climb segment occurs across u in [0.555, 0.844] corresponding to t in [2.5s, 3.8s] of 0..4.5s sweep
+  function elevationAt(u) {
+    const base = 1880;
+    const gentle1 = 220 * Math.sin(u * Math.PI * 1.45) * (1 - u * 0.3);
+    const valley = -110 * Math.exp(-Math.pow((u - 0.44) / 0.11, 2));
+    // Steep alpine ascent around u = 0.56 -> 0.84
+    const steep = 980 / (1 + Math.exp(-(u - 0.69) * 14.5));
+    const ridge = 75 * Math.sin(u * Math.PI * 7.2) * 0.35;
+    return base + gentle1 + valley + steep + ridge;
+  }
+
+  function slopePercentAt(u) {
+    const du = 0.004;
+    const e1 = elevationAt(clamp(u - du, 0, 1));
+    const e2 = elevationAt(clamp(u + du, 0, 1));
+    // Total horizontal distance = 12,000m (12km alpine stage)
+    const dh = e2 - e1;
+    const dx = 12000 * (2 * du);
+    return (dh / dx) * 100;
+  }
+
+  function drawMountainVista(sec) {
+    // Cool blue-gray layered alpine mountain vista
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0.0, '#2B3A4A');
+    sky.addColorStop(0.45, '#3E5062');
+    sky.addColorStop(0.75, '#596C7D');
+    sky.addColorStop(1.0, '#202A34');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle cool alpine mist glow
+    const mist = ctx.createRadialGradient(W * 0.68, H * 0.28, 30, W * 0.68, H * 0.28, 560);
+    mist.addColorStop(0, 'rgba(218, 230, 240, 0.18)');
+    mist.addColorStop(1, 'rgba(43, 58, 74, 0)');
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, 0, W, H);
+
+    const parallax = (sec / DURATION) * 24;
+
+    // Layer 1: Far misty mountain peaks
+    ctx.beginPath();
+    ctx.moveTo(0, 410);
+    const farPts = [
+      [0, 395], [160, 330], [320, 365], [510, 278], [680, 325],
+      [880, 232], [1060, 290], [1280, 255]
+    ];
+    for (const [px, py] of farPts) {
+      ctx.lineTo(px - parallax * 0.25, py);
+    }
+    ctx.lineTo(W + 40, H);
+    ctx.lineTo(-40, H);
+    ctx.closePath();
+    ctx.fillStyle = '#334454';
+    ctx.fill();
+
+    // Layer 2: Mid mountain ridge
+    ctx.beginPath();
+    ctx.moveTo(-40, 460);
+    const midPts = [
+      [0, 445], [200, 390], [390, 430], [610, 345], [820, 382],
+      [1010, 310], [1180, 355], [1320, 330]
+    ];
+    for (const [px, py] of midPts) {
+      ctx.lineTo(px - parallax * 0.6, py);
+    }
+    ctx.lineTo(W + 40, H);
+    ctx.lineTo(-40, H);
+    ctx.closePath();
+    ctx.fillStyle = '#253340';
+    ctx.fill();
+
+    // Layer 3: Foreground dark alpine slope
+    ctx.beginPath();
+    ctx.moveTo(-40, 520);
+    const nearPts = [
+      [0, 510], [260, 462], [520, 505], [760, 445], [1040, 478], [1320, 430]
+    ];
+    for (const [px, py] of nearPts) {
+      ctx.lineTo(px - parallax * 1.1, py);
+    }
+    ctx.lineTo(W + 40, H);
+    ctx.lineTo(-40, H);
+    ctx.closePath();
+    ctx.fillStyle = '#18222B';
+    ctx.fill();
+
+    // Top-left subtle stage badge inside 10% safe area
+    ctx.font = '500 11.5px ' + MONO;
+    ctx.fillStyle = 'rgba(232, 238, 244, 0.56)';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('STAGE 07  ·  ALPINE RIDGE TELEMETRY', 128, 72);
+  }
+
+  function drawElevationOverlay(sec) {
+    // Bottom 22% overlay band: height = 158px (y = 562..720), content inside 10% horizontal safe margin (128..1152)
+    const bandH = Math.round(H * 0.22); // 158px
+    const bandY = H - bandH;
+    const mx = 128;
+    const plotX = mx;
+    const plotW = W - mx * 2; // 1024px
+    const plotTop = bandY + 46;
+    const plotBot = H - 28;
+    const plotH = plotBot - plotTop;
+
+    const introP = easeOut(norm(sec, 0.0, 0.55));
+    // Cursor sweeps left-to-right across 0.0 -> 4.5s, holds at 1.0 after 4.5s
+    const uCursor = clamp(sec / 4.5, 0, 1);
+
+    const STEEP_START = 2.5 / 4.5; // 0.5556
+    const STEEP_END = 3.8 / 4.5;   // 0.8444
+    const inSteep = sec >= 2.5 && sec <= 3.8;
+
+    ctx.save();
+    ctx.globalAlpha = introP;
+
+    // Translucent dark slate bottom telemetry veil
+    const veil = ctx.createLinearGradient(0, bandY, 0, H);
+    veil.addColorStop(0, 'rgba(15, 21, 28, 0.78)');
+    veil.addColorStop(1, 'rgba(12, 17, 23, 0.92)');
+    ctx.fillStyle = veil;
+    ctx.fillRect(0, bandY, W, bandH);
+
+    // Top hairline divider of overlay
+    ctx.fillStyle = 'rgba(220, 232, 242, 0.16)';
+    ctx.fillRect(0, bandY, W, 1);
+
+    // Helper: elevation (1700..3200m) -> y coordinate
+    function elevToY(e) {
+      const n = clamp((e - 1700) / 1500, 0, 1);
+      return plotBot - n * plotH;
+    }
+
+    // Subtle elevation grid lines (2000m, 2500m, 3000m)
+    const levels = [2000, 2500, 3000];
+    ctx.font = '400 10px ' + MONO;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (const lv of levels) {
+      const gy = elevToY(lv);
+      ctx.strokeStyle = 'rgba(220, 232, 242, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(plotX, gy + 0.5);
+      ctx.lineTo(plotX + plotW, gy + 0.5);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(220, 232, 242, 0.34)';
+      ctx.fillText(lv + 'm', plotX - 10, gy);
+    }
+
+    // Sample full profile curve
+    const STEPS = 180;
+    const pts = [];
+    for (let i = 0; i <= STEPS; i++) {
+      const u = i / STEPS;
+      pts.push([plotX + u * plotW, elevToY(elevationAt(u)), u]);
+    }
+
+    // Soft area fill beneath full elevation curve
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], plotBot);
+    for (const [px, py] of pts) ctx.lineTo(px, py);
+    ctx.lineTo(pts[pts.length - 1][0], plotBot);
+    ctx.closePath();
+    const fillGrad = ctx.createLinearGradient(0, plotTop, 0, plotBot);
+    fillGrad.addColorStop(0, 'rgba(130, 174, 202, 0.22)');
+    fillGrad.addColorStop(1, 'rgba(130, 174, 202, 0.02)');
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+
+    // Base profile stroke (untraveled & traveled cool slate-white)
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]);
+      else ctx.lineTo(pts[i][0], pts[i][1]);
+    }
+    ctx.strokeStyle = 'rgba(196, 214, 228, 0.42)';
+    ctx.lineWidth = 1.75;
+    ctx.stroke();
+
+    // Traveled segment highlighted cleanly up to uCursor
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i < pts.length; i++) {
+      if (pts[i][2] > uCursor) break;
+      if (!started) {
+        ctx.moveTo(pts[i][0], pts[i][1]);
+        started = true;
+      } else {
+        ctx.lineTo(pts[i][0], pts[i][1]);
+      }
+    }
+    ctx.strokeStyle = '#E6EFF6';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    // Steep climb section (2.5s - 3.8s): light up in vivid warm amber-orange
+    const steepVisEnd = Math.min(uCursor, STEEP_END);
+    if (steepVisEnd > STEEP_START) {
+      // Subtle amber area fill under steep climb
+      ctx.beginPath();
+      let firstX = null, lastX = null;
+      for (let i = 0; i < pts.length; i++) {
+        const [px, py, u] = pts[i];
+        if (u >= STEEP_START && u <= steepVisEnd) {
+          if (firstX === null) {
+            firstX = px;
+            ctx.moveTo(px, plotBot);
+            ctx.lineTo(px, py);
+          } else {
+            ctx.lineTo(px, py);
+          }
+          lastX = px;
+        }
+      }
+      if (lastX !== null) {
+        ctx.lineTo(lastX, plotBot);
+        ctx.closePath();
+        const steepFill = ctx.createLinearGradient(0, plotTop, 0, plotBot);
+        steepFill.addColorStop(0, 'rgba(232, 134, 54, 0.34)');
+        steepFill.addColorStop(1, 'rgba(232, 134, 54, 0.03)');
+        ctx.fillStyle = steepFill;
+        ctx.fill();
+      }
+
+      // Vivid amber-orange stroke on steep climb
+      ctx.beginPath();
+      let sStart = false;
+      for (let i = 0; i < pts.length; i++) {
+        const [px, py, u] = pts[i];
+        if (u >= STEEP_START && u <= steepVisEnd) {
+          if (!sStart) { ctx.moveTo(px, py); sStart = true; }
+          else ctx.lineTo(px, py);
+        }
+      }
+      ctx.strokeStyle = '#E88636';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    // Vertical hairline cursor & tracking dot
+    const curX = plotX + uCursor * plotW;
+    const curElev = elevationAt(uCursor);
+    const curY = elevToY(curElev);
+    const curSlope = Math.round(slopePercentAt(uCursor));
+    const accent = inSteep ? '#E88636' : '#E6EFF6';
+
+    ctx.strokeStyle = inSteep ? 'rgba(232, 134, 54, 0.82)' : 'rgba(230, 239, 246, 0.65)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(curX + 0.5, plotTop - 4);
+    ctx.lineTo(curX + 0.5, plotBot);
+    ctx.stroke();
+
+    // Node dot on curve
+    ctx.beginPath();
+    ctx.arc(curX, curY, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = accent;
+    ctx.fill();
+    ctx.strokeStyle = '#0F151C';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Top bar inside overlay: title + live monospace telemetry readout
+    const headerY = bandY + 14;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.font = '500 12px ' + SANS;
+    ctx.fillStyle = 'rgba(230, 239, 246, 0.64)';
+    ctx.fillText('高程纵断面剖面 · ELEVATION PROFILE', plotX, headerY);
+
+    if (inSteep) {
+      ctx.fillStyle = '#E88636';
+      ctx.font = '600 11.5px ' + SANS;
+      ctx.fillText('▲ 陡坡爬升段', plotX + 240, headerY);
+    }
+
+    // Live monospace readout: 海拔 2,840m · 坡度 14%
+    const elevStr = Math.round(curElev).toLocaleString('en-US');
+    const slopeSign = curSlope > 0 ? '+' : '';
+    const readout = '海拔 ' + elevStr + 'm  ·  坡度 ' + slopeSign + curSlope + '%';
+    ctx.textAlign = 'right';
+    ctx.font = '600 15px ' + MONO;
+    ctx.fillStyle = accent;
+    ctx.fillText(readout, plotX + plotW, headerY - 1);
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawMountainVista(t);
+    drawElevationOverlay(t);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

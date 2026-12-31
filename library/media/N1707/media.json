@@ -1,0 +1,39 @@
+{
+  "id": "N1707",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 品牌主辅扩展色板架构",
+      "alt": "处理前基准：刺眼萤黄/紫/品红随机排列毫无体系。 混杂高饱和亮橙亮红完全缺少安静文字/底色阶。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Extended Brand Palette (50–950) (品牌主辅扩展色板架构): 同一象牙白展板 4×6 圆角矩阵坐标锁死对照：杂乱无序高饱和随意色块 → 靛青主色/陶赭辅色/冷灰中性/语义功能四轨色阶",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1639/N1707/before",
+      "file": "before-3c0ada82.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3c0ada821711d02dafeba134c0581f21aaaf4015044c9154a926dab99bae71e0",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 品牌主辅扩展色板架构",
+      "alt": "处理后对照：规整收敛为靛青与陶赭两条从浅至深等距色阶。 建立由浅冷灰过渡至深石板炭灰的稳定界面骨架。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Extended Brand Palette (50–950) (品牌主辅扩展色板架构): 同一象牙白展板 4×6 圆角矩阵坐标锁死对照：杂乱无序高饱和随意色块 → 靛青主色/陶赭辅色/冷灰中性/语义功能四轨色阶",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1639/N1707/after",
+      "file": "after-2320498f.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "2320498f8708ca05b9caece8f3b3e1171d16e5c9e5499270e470698d23d42fc1",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

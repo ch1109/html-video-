@@ -1,0 +1,39 @@
+{
+  "id": "N2043",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "呼吸气口削减与自然留存",
+      "alt": "三方案对照：刺耳未处理大口吸气 → 硬剪静音造成真空断层 → 柔压 9dB 留底噪自然松弛",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Breath Reduction & Naturalness (呼吸气口削减与自然留存): 三方案对照：刺耳未处理大口吸气 → 硬剪静音造成真空断层 → 柔压 9dB 留底噪自然松弛 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2168/N2043/audio",
+      "file": "audio-1ab06a1d.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -10.7,
+      "qualityScore": 96,
+      "sha": "1ab06a1d9e8641e57904fec8270c94abd695c224ff7d3081e220617d30d1438a",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "呼吸气口削减与自然留存 · 声学频谱波形图",
+      "alt": "三方案对照：刺耳未处理大口吸气 → 硬剪静音造成真空断层 → 柔压 9dB 留底噪自然松弛（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Breath Reduction & Naturalness (呼吸气口削减与自然留存): 三方案对照：刺耳未处理大口吸气 → 硬剪静音造成真空断层 → 柔压 9dB 留底噪自然松弛 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2168/N2043/spectrogram",
+      "file": "example-8c398743.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "8c3987435c1196a303acdf2018a434de0e605dd69ff91ff9d92399dca1b2d49e",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

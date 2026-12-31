@@ -1,0 +1,39 @@
+{
+  "id": "N1866",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 帧混合重影",
+      "alt": "光流补帧与无级变速重定时（Before：普通混合重影叠出两三道半透明残拍。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Optical Flow Retiming & Slow-Mo (光流补帧与无级变速重定时): 帧混合重影 vs 光流丝滑慢放.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1880/N1866/before",
+      "file": "before-75c9fef0.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "9c1aa5fa22f94a5fd8c5b341f8c79f819086646788260da9967a40f64a16c24e",
+      "at": "2026-12-31T12:31:21"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 光流丝滑慢放",
+      "alt": "光流补帧与无级变速重定时（After：重构为单一清晰锐利的物理慢动作瞬态。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Optical Flow Retiming & Slow-Mo (光流补帧与无级变速重定时): 帧混合重影 vs 光流丝滑慢放.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1880/N1866/after",
+      "file": "after-f38cda55.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "553c2b3435aa93dbb5eb055a88203d58bae03bb9273ffb21f5bbfd002e6b8837",
+      "at": "2026-12-31T12:31:21"
+    }
+  ]
+}

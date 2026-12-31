@@ -1,0 +1,56 @@
+{
+  "id": "N1898",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 外部静止远拍",
+      "alt": "虚拟无人机无界穿梭（Before：外部静止远景受物理墙体阻隔。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Virtual FPV Unbounded Fly-Through (虚拟无人机无界穿梭): 外部静止远拍 vs 无界穿窗飞出. 14mm 超广角无界穿梭贴近玫瑰花窗飞出，石柱与彩光拉出放射纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1930/N1898/before",
+      "file": "before-80da7860.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "5cd0fa5d087337e275c34eb9f4863f3b26538196f7d9ff472f0641a47baa9d02",
+      "at": "2026-12-31T14:18:04"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 无界穿窗飞出",
+      "alt": "虚拟无人机无界穿梭（After：自室内穹顶直穿玫瑰花窗无界飞出。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Virtual FPV Unbounded Fly-Through (虚拟无人机无界穿梭): 外部静止远拍 vs 无界穿窗飞出. 14mm 超广角无界穿梭贴近玫瑰花窗飞出，石柱与彩光拉出放射纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1930/N1898/after",
+      "file": "after-f9956960.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "e135fefd81a6fc22e980cea4b1793915b01f326cc5bd15da13da4933f99d78fc",
+      "at": "2026-12-31T14:18:04"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 无界穿窗飞出",
+      "alt": "虚拟无人机无界穿梭（自室内穹顶直穿玫瑰花窗无界飞出。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Virtual FPV Unbounded Fly-Through (虚拟无人机无界穿梭): 外部静止远拍 vs 无界穿窗飞出. 14mm 超广角无界穿梭贴近玫瑰花窗飞出，石柱与彩光拉出放射纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1930/N1898/example",
+      "file": "after-f9956960.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "e135fefd81a6fc22e980cea4b1793915b01f326cc5bd15da13da4933f99d78fc",
+      "at": "2026-12-31T14:18:04"
+    }
+  ]
+}

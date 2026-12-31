@@ -1,0 +1,39 @@
+{
+  "id": "N1722",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 哑光窑变釉与素烧白瓷",
+      "alt": "处理前基准：平光下与另两杯差异微弱。 柔和素白外观近似。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Gloss vs Satin vs Bisque Porcelain (哑光窑变釉与素烧白瓷): 同一三只白瓷圆杯锁死对照：正面均匀平光光泽相近 → 条形软箱侧高光区分高光亮釉/丝缎哑光窑变/全哑素烧",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1654/N1722/before",
+      "file": "before-9756f7a4.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "9756f7a415e5fdb02a148ca5fd68de824371bdabefa6715ca0c6e2990d6d4f48",
+      "at": "2026-12-31T09:16:49"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 哑光窑变釉与素烧白瓷",
+      "alt": "处理后对照：呈现锐利清晰镜面亮白高光条，清脆洁净。 宽幅柔润丝缎光带泛极淡灰蓝窑变微晕。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Gloss vs Satin vs Bisque Porcelain (哑光窑变釉与素烧白瓷): 同一三只白瓷圆杯锁死对照：正面均匀平光光泽相近 → 条形软箱侧高光区分高光亮釉/丝缎哑光窑变/全哑素烧",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1654/N1722/after",
+      "file": "after-f16c0462.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "f16c0462afb17bec707f6e329ed2633148cbef7fe7c476d8908ef5e686c8d9ca",
+      "at": "2026-12-31T09:16:49"
+    }
+  ]
+}

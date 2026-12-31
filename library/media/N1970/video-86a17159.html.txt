@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-21 · 直播间观众提问队列条</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #1D1C1B;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  function easeInOut(t) {
+    return cubicBezier(0.65, 0, 0.35, 1, t);
+  }
+
+  const EMERALD = '#4DB380';
+  const AMBER = '#D8AE6C';
+
+  function drawBackdrop(sec) {
+    // Clean deep warm-gray livestream studio backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0.0, '#262523');
+    bg.addColorStop(0.55, '#1D1C1B');
+    bg.addColorStop(1.0, '#161514');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm key light on right (host speaking space)
+    const breath = 0.5 + 0.5 * Math.sin((sec / DURATION) * Math.PI * 2);
+    const key = ctx.createRadialGradient(W * 0.72, H * 0.38, 20, W * 0.72, H * 0.38, 500);
+    key.addColorStop(0.0, 'rgba(222, 206, 184, ' + (0.11 + 0.025 * breath).toFixed(3) + ')');
+    key.addColorStop(1.0, 'rgba(22, 21, 20, 0)');
+    ctx.fillStyle = key;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Swiss safe-area top bar
+    ctx.strokeStyle = 'rgba(242, 238, 230, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(128, 72.5);
+    ctx.lineTo(W - 128, 72.5);
+    ctx.stroke();
+
+    ctx.font = '500 11.5px ' + MONO;
+    ctx.fillStyle = 'rgba(242, 238, 230, 0.46)';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('LIVE Q&A SESSION  ·  实时观众答疑队列', 128, 86);
+  }
+
+  function drawRow(x, y, w, h, code, question, activeMix, doneMix, alpha) {
+    if (alpha <= 0.005 || h <= 1) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Interpolate background & border smoothly between queued (0) and active (1)
+    const bgAlpha = lerp(0.46, 0.84, activeMix);
+    ctx.fillStyle = 'rgba(22, 21, 20, ' + bgAlpha.toFixed(3) + ')';
+    ctx.fillRect(x, y, w, h);
+
+    // Crisp hairline border
+    ctx.strokeStyle = doneMix > 0.1
+      ? 'rgba(77, 179, 128, ' + (0.25 + 0.45 * doneMix).toFixed(3) + ')'
+      : 'rgba(242, 238, 230, ' + lerp(0.10, 0.28, activeMix).toFixed(3) + ')';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+
+    // Left vertical status accent bar
+    if (doneMix > 0.1) {
+      ctx.fillStyle = EMERALD;
+      ctx.fillRect(x, y, 3.5, h);
+    } else if (activeMix > 0.05) {
+      ctx.fillStyle = AMBER;
+      ctx.fillRect(x, y, 3.5 * activeMix, h);
+    }
+
+    const cy = y + h / 2;
+
+    // Left badge: Q1 / Q2 / Q3 or emerald checkmark when done
+    ctx.textBaseline = 'middle';
+    if (doneMix > 0.25) {
+      // Emerald circle + crisp checkmark
+      const cx = x + 26;
+      ctx.save();
+      ctx.globalAlpha = alpha * doneMix;
+      ctx.fillStyle = 'rgba(77, 179, 128, 0.18)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = EMERALD;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 4.5, cy + 0.5);
+      ctx.lineTo(cx - 1.2, cy + 3.8);
+      ctx.lineTo(cx + 5.2, cy - 3.6);
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      ctx.font = '600 13px ' + MONO;
+      ctx.fillStyle = activeMix > 0.5 ? AMBER : 'rgba(242, 238, 230, 0.44)';
+      ctx.textAlign = 'left';
+      ctx.fillText(code, x + 18, cy + 0.5);
+    }
+
+    // Question copy
+    const textX = x + 52;
+    ctx.textAlign = 'left';
+    ctx.font = (activeMix > 0.5 ? '600 ' : '400 ') + Math.round(lerp(15, 17, activeMix)) + 'px ' + SANS;
+    ctx.fillStyle = doneMix > 0.3
+      ? 'rgba(242, 238, 230, 0.62)'
+      : 'rgba(244, 240, 232, ' + lerp(0.56, 0.96, activeMix).toFixed(3) + ')';
+    ctx.fillText(question, textX, cy + 0.5);
+
+    // Right status pill
+    ctx.textAlign = 'right';
+    ctx.font = '500 11px ' + SANS;
+    if (doneMix > 0.25) {
+      ctx.fillStyle = EMERALD;
+      ctx.fillText('已解答', x + w - 16, cy + 0.5);
+    } else if (activeMix > 0.5) {
+      ctx.fillStyle = AMBER;
+      ctx.fillText('当前答疑', x + w - 16, cy + 0.5);
+    } else {
+      ctx.fillStyle = 'rgba(242, 238, 230, 0.32)';
+      ctx.fillText('排队中', x + w - 16, cy + 0.5);
+    }
+
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    drawBackdrop(t);
+
+    // Lower-left floating Q&A queue inside 10% safe area (x = 128, bottom <= 648)
+    const qx = 128;
+    const baseTop = 438;
+    const rowW = 468;
+    const rowHActive = 60;
+    const rowHQueue = 50;
+    const gap = 10;
+
+    // Timeline:
+    // 0.00 - 0.85s: 3 rows stagger in cleanly
+    // 0.85 - 2.20s: Q1 active highlight, Q2 & Q3 queued
+    // 2.20 - 2.65s: Q1 lights emerald checkmark
+    // 2.65 - 3.35s: Q1 collapses & slides upward out; Q2 smoothly slides up into top active slot; Q3 shifts up
+    // 3.35 - 5.00s: Q2 firmly highlighted at top, Q3 second in queue
+    const in1 = easeOut(norm(t, 0.05, 0.58));
+    const in2 = easeOut(norm(t, 0.16, 0.68));
+    const in3 = easeOut(norm(t, 0.28, 0.80));
+
+    const q1Check = easeOut(norm(t, 2.20, 2.58));
+    const shiftP = easeInOut(norm(t, 2.62, 3.36));
+
+    // Subtle header above queue
+    ctx.save();
+    ctx.globalAlpha = in1;
+    ctx.font = '500 11px ' + MONO;
+    ctx.fillStyle = 'rgba(242, 238, 230, 0.44)';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('AUDIENCE QUEUE · 观众提问', qx, baseTop - 24);
+    ctx.restore();
+
+    // Row 1: Q1
+    const y1 = baseTop - shiftP * 26;
+    const a1 = in1 * (1 - easeInOut(norm(t, 2.68, 3.20)));
+    drawRow(
+      qx - (1 - in1) * 16,
+      y1,
+      rowW,
+      rowHActive,
+      'Q1',
+      '如何避免暗部发灰？',
+      1 - q1Check * 0.5,
+      q1Check,
+      a1
+    );
+
+    // Row 2: Q2 (slides smoothly from slot 2 -> slot 1, morphing height & active highlight!)
+    const y2Start = baseTop + rowHActive + gap;
+    const y2End = baseTop;
+    const y2 = lerp(y2Start, y2End, shiftP);
+    const h2 = lerp(rowHQueue, rowHActive, shiftP);
+    drawRow(
+      qx - (1 - in2) * 16,
+      y2,
+      rowW,
+      h2,
+      'Q2',
+      '焦段压缩感怎么拍？',
+      shiftP,
+      0,
+      in2
+    );
+
+    // Row 3: Q3 (slides smoothly from slot 3 -> slot 2)
+    const y3Start = y2Start + rowHQueue + gap;
+    const y3End = baseTop + rowHActive + gap;
+    const y3 = lerp(y3Start, y3End, shiftP);
+    drawRow(
+      qx - (1 - in3) * 16,
+      y3,
+      rowW,
+      rowHQueue,
+      'Q3',
+      '字幕安全边距留多少？',
+      0,
+      0,
+      in3
+    );
+
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

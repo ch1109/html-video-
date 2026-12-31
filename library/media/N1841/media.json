@@ -1,0 +1,63 @@
+{
+  "id": "N1841",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 乐句重拍与鼓点卡点硬切",
+      "alt": "暖琥珀排练室鼓槌悬停即将击镲 → 明亮冷光楼梯黑衣疾步跨下（120BPM 踩点硬切）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Beat-Matched Musical Hard Cut (乐句重拍与鼓点卡点硬切): 暖琥珀排练室鼓槌悬停即将击镲 → 明亮冷光楼梯黑衣疾步跨下（120BPM 踩点硬切）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1841/N1841/video",
+      "file": "video-b7d519be.mp4",
+      "poster": "video-b7d519be.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "b7d519becd9a58ddd8ef7930e6c5268e8bf7370ca4eb75ea2cea744e27cda1af",
+      "at": "2026-12-31T12:05:01",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 乐句重拍与鼓点卡点硬切",
+      "alt": "乐句重拍与鼓点卡点硬切前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Beat-Matched Musical Hard Cut (乐句重拍与鼓点卡点硬切): 暖琥珀排练室鼓槌悬停即将击镲 → 明亮冷光楼梯黑衣疾步跨下（120BPM 踩点硬切）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1841/N1841/a",
+      "file": "a-92da9904.mp4",
+      "poster": "a-92da9904.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "92da9904b842d4087ffa7fa4016a3b6842fe27884d6e7e0a5a682dd2ef842f13",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 乐句重拍与鼓点卡点硬切",
+      "alt": "乐句重拍与鼓点卡点硬切后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Beat-Matched Musical Hard Cut (乐句重拍与鼓点卡点硬切): 暖琥珀排练室鼓槌悬停即将击镲 → 明亮冷光楼梯黑衣疾步跨下（120BPM 踩点硬切）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1841/N1841/b",
+      "file": "b-91113211.mp4",
+      "poster": "b-91113211.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "91113211cf1d448de4ae43d6157b9a5de9636883efa7db4ff97c3a3eef134fd6",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

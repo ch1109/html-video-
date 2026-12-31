@@ -1,0 +1,56 @@
+{
+  "id": "N1880",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 扁平双人侧景",
+      "alt": "反过肩反打视角（Before：两人如平面剪影各自孤立无交流。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Reverse Over-the-Shoulder (OTS) (反过肩反打视角): 扁平双人侧景 vs 过肩反打视角. 50mm f/2.0，前景左侧虚化倾听者肩颈占据 1/3，锐利对焦对面诉说者眼睛。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1901/N1880/before",
+      "file": "before-f507baf7.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "ba5bcc81e7f7728598e28fc450d1e58b5db2b54a760cff0bc44cf3db9eb73a66",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 过肩反打视角",
+      "alt": "反过肩反打视角（After：虚化肩线占据左侧自然托出对话纵深。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Reverse Over-the-Shoulder (OTS) (反过肩反打视角): 扁平双人侧景 vs 过肩反打视角. 50mm f/2.0，前景左侧虚化倾听者肩颈占据 1/3，锐利对焦对面诉说者眼睛。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1901/N1880/after",
+      "file": "after-16e37aa3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d0fee8dd5b3ce769cbf6c40f7d3a1a23d04e24203d00124a902aa101182e44f4",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 过肩反打视角",
+      "alt": "反过肩反打视角（虚化肩线占据左侧自然托出对话纵深。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Reverse Over-the-Shoulder (OTS) (反过肩反打视角): 扁平双人侧景 vs 过肩反打视角. 50mm f/2.0，前景左侧虚化倾听者肩颈占据 1/3，锐利对焦对面诉说者眼睛。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1901/N1880/example",
+      "file": "after-16e37aa3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d0fee8dd5b3ce769cbf6c40f7d3a1a23d04e24203d00124a902aa101182e44f4",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

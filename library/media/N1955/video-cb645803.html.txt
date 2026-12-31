@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-06 历史年代与纪年锚点条</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F3EFE6;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    function sampleX(t) {
+      return ((1 - 3 * p2x + 3 * p1x) * t + (3 * p2x - 6 * p1x)) * t * t + 3 * p1x * t;
+    }
+    function sampleY(t) {
+      return ((1 - 3 * p2y + 3 * p1y) * t + (3 * p2y - 6 * p1y)) * t * t + 3 * p1y * t;
+    }
+    function sampleDX(t) {
+      return (3 * (1 - 3 * p2x + 3 * p1x) * t + 2 * (3 * p2x - 6 * p1x)) * t + 3 * p1x;
+    }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleDX(t);
+        if (Math.abs(dx) < 1e-6) break;
+        t -= (sampleX(t) - x) / dx;
+      }
+      return sampleY(clamp(t, 0, 1));
+    };
+  }
+
+  const easeOut = cubicBezier(0.22, 1, 0.36, 1);
+  const easeGlide = cubicBezier(0.16, 0.92, 0.28, 1);
+
+  // Deterministic archival paper & film micro-grain pattern
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gCtx = grainCanvas.getContext('2d');
+  const gImg = gCtx.createImageData(256, 256);
+  let seed = 429183;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 90 + Math.floor(rand() * 55);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v - 6;
+    gImg.data[i + 2] = v - 14;
+    gImg.data[i + 3] = 16;
+  }
+  gCtx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  function drawTrackedText(text, x, y, tracking, align) {
+    let totalW = 0;
+    for (let i = 0; i < text.length; i++) {
+      totalW += ctx.measureText(text[i]).width + (i < text.length - 1 ? tracking : 0);
+    }
+    let cursor = align === 'center' ? x - totalW * 0.5 : x;
+    for (let i = 0; i < text.length; i++) {
+      ctx.fillText(text[i], cursor, y);
+      cursor += ctx.measureText(text[i]).width + tracking;
+    }
+    return totalW;
+  }
+
+  function drawBackground(sec) {
+    // Archival warm paper #F3EFE6
+    ctx.fillStyle = '#F3EFE6';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm paper edge vignette
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 220, W * 0.5, H * 0.5, 760);
+    vig.addColorStop(0, 'rgba(255, 252, 246, 0.35)');
+    vig.addColorStop(0.75, 'rgba(222, 213, 196, 0.14)');
+    vig.addColorStop(1, 'rgba(182, 170, 150, 0.28)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Quiet Swiss archival margin grid rules (10% safe frame)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(42, 37, 31, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(128, 108);
+    ctx.lineTo(1152, 108);
+    ctx.moveTo(128, 636);
+    ctx.lineTo(1152, 636);
+    ctx.stroke();
+
+    // Top archival metadata micro-labels
+    ctx.fillStyle = 'rgba(54, 48, 41, 0.52)';
+    ctx.font = '500 12px ' + FONT_MONO;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillText('CHRONICLE ANCHOR  //  1920 — 2000', 128, 96);
+    ctx.textAlign = 'right';
+    ctx.fillText('ARCHIVE PLATE  06', 1152, 96);
+    ctx.textAlign = 'left';
+
+    // Subtle film micro-grain
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+
+    // Tiny subtle film dust speck (deterministic, minimal)
+    const dustPhase = Math.floor(sec * 8);
+    ctx.fillStyle = 'rgba(80, 72, 62, 0.08)';
+    ctx.fillRect(210 + ((dustPhase * 97) % 860), 140 + ((dustPhase * 53) % 160), 2, 2);
+    ctx.restore();
+  }
+
+  function drawTimelineAndYear(sec) {
+    const startYear = 1928;
+    const targetYear = 1974;
+    const minYear = 1920;
+    const maxYear = 2000;
+
+    // 0.0 - 2.2s glide from 1928 to 1974
+    const pMove = easeGlide(clamp(sec / 2.2, 0, 1));
+    const currentYearFloat = startYear + (targetYear - startYear) * pMove;
+    const currentYearInt = Math.round(currentYearFloat);
+    const isLocked = sec >= 2.2;
+
+    // Lock pulse right after 2.2s
+    const pLock = easeOut(clamp((sec - 2.2) / 0.55, 0, 1));
+    // Subtitle reveal 2.2 - 3.1s, hold through 4.5s+
+    const pSub = easeOut(clamp((sec - 2.28) / 0.72, 0, 1));
+
+    // Timeline geometry (lower-middle)
+    const tlLeft = 160;
+    const tlRight = 1120;
+    const tlW = tlRight - tlLeft;
+    const tlY = 516;
+
+    function yearToX(yr) {
+      return tlLeft + ((yr - minYear) / (maxYear - minYear)) * tlW;
+    }
+
+    const cursorX = yearToX(currentYearFloat);
+    const targetX = yearToX(targetYear);
+
+    // --- Large Year Display (centered above timeline) ---
+    const yearCenterX = W * 0.5;
+    const yearBaselineY = 338;
+
+    // Subtle horizontal tracking indicator bar above the numeral
+    ctx.save();
+    ctx.fillStyle = '#C83728';
+    const topBarW = 36 + 24 * pLock;
+    ctx.fillRect(yearCenterX - topBarW * 0.5, 206, topBarW, 3);
+
+    // Monospace status eyebrow
+    ctx.fillStyle = isLocked ? '#C83728' : '#766E64';
+    ctx.font = '500 13px ' + FONT_MONO;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(isLocked ? 'YEAR LOCKED' : 'SEEKING TIMELINE', yearCenterX, 192);
+    ctx.restore();
+
+    // Rolling odometer-style 4-digit year numeral
+    ctx.save();
+    const numStr = String(Math.floor(currentYearFloat)).padStart(4, '0');
+    const nextStr = String(Math.min(targetYear, Math.floor(currentYearFloat) + 1)).padStart(4, '0');
+    const frac = currentYearFloat - Math.floor(currentYearFloat);
+
+    const digitW = 78;
+    const totalNumW = digitW * 4;
+    const startNumX = yearCenterX - totalNumW * 0.5;
+    const clipTop = 224;
+    const clipH = 132;
+
+    ctx.beginPath();
+    ctx.rect(startNumX - 16, clipTop, totalNumW + 32, clipH);
+    ctx.clip();
+
+    ctx.font = '800 124px ' + FONT_SANS;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#181614';
+
+    for (let i = 0; i < 4; i++) {
+      const cx = startNumX + i * digitW + digitW * 0.5;
+      const dCurr = numStr[i];
+      const dNext = nextStr[i];
+      if (dCurr === dNext || isLocked) {
+        ctx.fillText(isLocked ? String(targetYear)[i] : dCurr, cx, yearBaselineY);
+      } else {
+        const shift = easeOut(frac) * 126;
+        ctx.globalAlpha = 1 - frac * 0.65;
+        ctx.fillText(dCurr, cx, yearBaselineY - shift);
+        ctx.globalAlpha = clamp(frac * 1.2, 0, 1);
+        ctx.fillText(dNext, cx, yearBaselineY + 126 - shift);
+        ctx.globalAlpha = 1;
+      }
+    }
+    ctx.restore();
+
+    // --- Era Subtitle (2.2 - 4.5s+ reveal) ---
+    ctx.save();
+    const subY = 398;
+    if (pSub > 0.001) {
+      ctx.beginPath();
+      ctx.rect(240, subY - 30, 800, 56);
+      ctx.clip();
+
+      ctx.globalAlpha = pSub;
+      ctx.fillStyle = '#2B2621';
+      ctx.font = '500 24px ' + FONT_SANS;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      const slideY = (1 - pSub) * 26;
+      drawTrackedText('银盐胶片普及与彩色纪实转折', yearCenterX, subY + 4 + slideY, 4.0, 'center');
+
+      // Subtle flanking vermilion dots
+      ctx.fillStyle = '#C83728';
+      const halfSpan = 212 * pSub;
+      ctx.beginPath();
+      ctx.arc(yearCenterX - halfSpan, subY - 4 + slideY, 3, 0, Math.PI * 2);
+      ctx.arc(yearCenterX + halfSpan, subY - 4 + slideY, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // --- Horizontal Micro-Timeline (1920—1940—1960—1980—2000) ---
+    ctx.save();
+    // Base horizontal hairline
+    ctx.strokeStyle = 'rgba(28, 24, 20, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(tlLeft, tlY);
+    ctx.lineTo(tlRight, tlY);
+    ctx.stroke();
+
+    // Traversed range highlight from 1928 to cursorX
+    const x1928 = yearToX(1928);
+    ctx.strokeStyle = 'rgba(200, 55, 40, 0.75)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x1928, tlY);
+    ctx.lineTo(cursorX, tlY);
+    ctx.stroke();
+
+    // Ticks every 2 years
+    for (let yr = minYear; yr <= maxYear; yr += 2) {
+      const tx = yearToX(yr);
+      const isMajor = (yr % 20 === 0);
+      const isMid = (!isMajor && yr % 10 === 0);
+      const tickH = isMajor ? 22 : (isMid ? 13 : 7);
+
+      ctx.strokeStyle = isMajor ? 'rgba(24, 21, 18, 0.72)' : 'rgba(24, 21, 18, 0.26)';
+      ctx.lineWidth = isMajor ? 1.5 : 1;
+      ctx.beginPath();
+      ctx.moveTo(tx, tlY - tickH * 0.5);
+      ctx.lineTo(tx, tlY + tickH * 0.5);
+      ctx.stroke();
+
+      if (isMajor) {
+        ctx.fillStyle = '#4B443C';
+        ctx.font = '500 14px ' + FONT_MONO;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(String(yr), tx, tlY + 20);
+      }
+    }
+
+    // Subtle start anchor dot at 1928
+    ctx.fillStyle = 'rgba(200, 55, 40, 0.45)';
+    ctx.beginPath();
+    ctx.arc(x1928, tlY, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Lock bracket & subtle expanding pulse at 1974 once locked
+    if (isLocked) {
+      const pulse = clamp((sec - 2.2) / 0.65, 0, 1);
+      if (pulse < 1) {
+        ctx.strokeStyle = 'rgba(200, 55, 40,' + (0.55 * (1 - pulse)).toFixed(3) + ')';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(targetX, tlY, 6 + pulse * 24, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // Red sliding vernier cursor needle
+    ctx.strokeStyle = '#C83728';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cursorX, tlY - 34);
+    ctx.lineTo(cursorX, tlY + 18);
+    ctx.stroke();
+
+    // Small downward triangle pointer above cursor
+    ctx.fillStyle = '#C83728';
+    ctx.beginPath();
+    ctx.moveTo(cursorX, tlY - 30);
+    ctx.lineTo(cursorX - 6, tlY - 40);
+    ctx.lineTo(cursorX + 6, tlY - 40);
+    ctx.closePath();
+    ctx.fill();
+
+    // Active cursor center node
+    ctx.fillStyle = '#F3EFE6';
+    ctx.beginPath();
+    ctx.arc(cursorX, tlY, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#C83728';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Floating micro year tag above cursor
+    ctx.fillStyle = '#C83728';
+    ctx.font = '600 13px ' + FONT_MONO;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(String(currentYearInt), cursorX, tlY - 46);
+
+    ctx.restore();
+  }
+
+  function drawSafeGuide(sec) {
+    if (isExport) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(42, 37, 31, 0.42)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s', 128, 650);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground(t);
+    drawTimelineAndYear(t);
+    drawSafeGuide(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

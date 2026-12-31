@@ -1,0 +1,39 @@
+{
+  "id": "N1872",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 幕布花絮原片",
+      "alt": "实拍背景投影幕与前景透视融合（Before：车窗外露僵硬灰边与棚灯干扰。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Rear-Projection & Foreground Fusion (实拍背景投影幕与前景透视融合): 幕布花絮原片 vs 透视融合车景.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1889/N1872/before",
+      "file": "before-82f02d30.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "e3b272637eaf075585909999ff261ac06b24c21e73ab5816952fc39ca814529b",
+      "at": "2026-12-31T12:43:48"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 透视融合车景",
+      "alt": "实拍背景投影幕与前景透视融合（After：无缝化作流动暮色海岸公路晚霞。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Rear-Projection & Foreground Fusion (实拍背景投影幕与前景透视融合): 幕布花絮原片 vs 透视融合车景.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1889/N1872/after",
+      "file": "after-accf89a1.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "cefc3c114cbfe81611bb62491f282e6a93a0fd11c3ff983d396d96dfabb0100c",
+      "at": "2026-12-31T12:43:48"
+    }
+  ]
+}

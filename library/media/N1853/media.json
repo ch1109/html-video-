@@ -1,0 +1,39 @@
+{
+  "id": "N1853",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 绿幕棚拍原片",
+      "alt": "垃圾遮罩与核心边缘双层合成（Before：两侧暴露灯架、电线与绿幕边缘。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Garbage Matte & Core/Edge Keying (垃圾遮罩与核心边缘双层合成): 绿幕棚拍原片 vs 双层遮罩成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1857/N1853/before",
+      "file": "before-cae950cb.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "fbec4557d4e2fc951faf7afadead43def6dfeed9293701497758e1393036cd7b",
+      "at": "2026-12-31T12:29:53"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 双层遮罩成片",
+      "alt": "垃圾遮罩与核心边缘双层合成（After：干净剔除杂物无缝切入暖黄雨夜窗前。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Garbage Matte & Core/Edge Keying (垃圾遮罩与核心边缘双层合成): 绿幕棚拍原片 vs 双层遮罩成片.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1857/N1853/after",
+      "file": "after-3e6f0328.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "3b7f4dd4096194901ceec27503cf1e46cbe6ab6926f2717b3563daaa102121d4",
+      "at": "2026-12-31T12:29:53"
+    }
+  ]
+}

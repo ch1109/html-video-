@@ -1,0 +1,39 @@
+{
+  "id": "N1870",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 稀疏点云采集",
+      "alt": "神经辐射场视角补全与虚拟重拍（Before：半透明稀疏点云颗粒伴明显缺口。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for NeRF View Completion & Reshoot (神经辐射场视角补全与虚拟重拍): 稀疏点云采集 vs 辐射场完整态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1887/N1870/before",
+      "file": "before-be1206a3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f152f5a81d91b529222718d56687fb0545c550fdf730a3e3e457e60a8b2ea1da",
+      "at": "2026-12-31T12:43:48"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 辐射场完整态",
+      "alt": "神经辐射场视角补全与虚拟重拍（After：雕塑石纹与喷泉结构连续完整无破洞。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for NeRF View Completion & Reshoot (神经辐射场视角补全与虚拟重拍): 稀疏点云采集 vs 辐射场完整态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1887/N1870/after",
+      "file": "after-8a603582.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f969fd579cbc895f9e088a4ac43bc79779a2cb95d1335ccac190ab5509fc6031",
+      "at": "2026-12-31T12:43:48"
+    }
+  ]
+}

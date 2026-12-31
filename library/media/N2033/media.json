@@ -1,0 +1,39 @@
+{
+  "id": "N2033",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "音画同步点奏配乐",
+      "alt": "12s 四步动作同步：轻巧踮脚跳音 → 骤停定音鼓轻叩 → 急促拨弦跑动 → 向下滑音跌落缓冲",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Mickey-Mousing Sync Scoring (音画同步点奏配乐): 12s 四步动作同步：轻巧踮脚跳音 → 骤停定音鼓轻叩 → 急促拨弦跑动 → 向下滑音跌落缓冲 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2150/N2033/audio",
+      "file": "audio-54a649ec.wav",
+      "type": "audio",
+      "seconds": 12.0,
+      "lufs": -14.0,
+      "qualityScore": 96,
+      "sha": "54a649ec1ee44858585db49ca3b587da5a6ba5edd0aadfba6e28e579d43a1f6d",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "音画同步点奏配乐 · 声学频谱波形图",
+      "alt": "12s 四步动作同步：轻巧踮脚跳音 → 骤停定音鼓轻叩 → 急促拨弦跑动 → 向下滑音跌落缓冲（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Mickey-Mousing Sync Scoring (音画同步点奏配乐): 12s 四步动作同步：轻巧踮脚跳音 → 骤停定音鼓轻叩 → 急促拨弦跑动 → 向下滑音跌落缓冲 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2150/N2033/spectrogram",
+      "file": "example-802e34c4.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "802e34c447a048891d7be67c152564454b635742e667814285c32449cffb676c",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

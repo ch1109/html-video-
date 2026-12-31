@@ -1,0 +1,39 @@
+{
+  "id": "N1738",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 二向色炫彩玻璃与变色龙涂层",
+      "alt": "处理前基准：淡灰茶色微弱环境反光。 中性灰淡矩形影子。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Dichroic Glass & Complementary Shadow (二向色炫彩玻璃与变色龙涂层): 同一阳光斜射白色实验台玻璃锁死对照：普通淡灰茶色平板玻璃与灰影 → 反射冷青紫干涉光 + 透射金琥珀互补投影",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1671/N1738/before",
+      "file": "before-0b3abac0.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "0b3abac021193f858b99bb1afa1d496b5f768aad42703e43639d3ff7f11c4da0",
+      "at": "2026-12-31T09:27:35"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 二向色炫彩玻璃与变色龙涂层",
+      "alt": "处理后对照：闪烁通透清冽的冷青紫与钴蓝干涉膜光泽。 精准投出清亮通透的互补金琥珀暖光矩形。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Dichroic Glass & Complementary Shadow (二向色炫彩玻璃与变色龙涂层): 同一阳光斜射白色实验台玻璃锁死对照：普通淡灰茶色平板玻璃与灰影 → 反射冷青紫干涉光 + 透射金琥珀互补投影",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1671/N1738/after",
+      "file": "after-699b3ef9.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "699b3ef9d41338390caf9600df0dff07530f4c0a5081225e5b031bb6ae458827",
+      "at": "2026-12-31T09:27:35"
+    }
+  ]
+}

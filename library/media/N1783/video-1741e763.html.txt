@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>W1747 · 柏林噪声与有机漂移驱动</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #121316;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  const COLOR = {
+    bg: '#121316',
+    ink: '#F4F5F7',
+    sub: '#8E929E',
+    muted: '#505461',
+    grid: '#1B1D24',
+    line: '#262932',
+    red: '#D93829',
+    blue: '#4B82F0',
+    sineStroke: '#7B8191'
+  };
+
+  // Deterministic PRNG (Mulberry32) with fixed seed = 42 for Perlin permutation table
+  function createPerm(seed) {
+    let a = seed >>> 0;
+    function rand() {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    const p = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) p[i] = i;
+    for (let i = 255; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = p[i];
+      p[i] = p[j];
+      p[j] = tmp;
+    }
+    const perm = new Uint8Array(512);
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+    return perm;
+  }
+
+  const PERM = createPerm(42);
+  const GRADS = [
+    [1, 1], [-1, 1], [1, -1], [-1, -1],
+    [1, 0], [-1, 0], [0, 1], [0, -1]
+  ];
+
+  function fade(t) {
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  }
+
+  function lerp(a, b, t) {
+    return a + t * (b - a);
+  }
+
+  function gradDot(hash, x, y) {
+    const g = GRADS[hash & 7];
+    return g[0] * x + g[1] * y;
+  }
+
+  function perlin2(x, y) {
+    const xi = Math.floor(x);
+    const yi = Math.floor(y);
+    const xf = x - xi;
+    const yf = y - yi;
+    const X = xi & 255;
+    const Y = yi & 255;
+
+    const u = fade(xf);
+    const v = fade(yf);
+
+    const aa = PERM[PERM[X] + Y];
+    const ab = PERM[PERM[X] + Y + 1];
+    const ba = PERM[PERM[X + 1] + Y];
+    const bb = PERM[PERM[X + 1] + Y + 1];
+
+    const x1 = lerp(gradDot(aa, xf, yf), gradDot(ba, xf - 1, yf), u);
+    const x2 = lerp(gradDot(ab, xf, yf - 1), gradDot(bb, xf - 1, yf - 1), u);
+    return lerp(x1, x2, v);
+  }
+
+  // Two-layer continuous periodic fBm noise sampled along a closed loop in 2D noise space
+  function rawNoisePair(u) {
+    const theta = u * Math.PI * 2;
+    const c = Math.cos(theta);
+    const s = Math.sin(theta);
+
+    // Layer 1 (low-frequency drift) + Layer 2 (organic secondary detail)
+    const r1 = 1.15;
+    const r2 = 2.35;
+    const c2 = Math.cos(theta + 0.65);
+    const s2 = Math.sin(theta + 0.65);
+
+    const nx =
+      0.72 * perlin2(3.1 + r1 * c, 4.7 + r1 * s) +
+      0.28 * perlin2(19.4 + r2 * c2, 8.2 + r2 * s2);
+
+    const ny =
+      0.72 * perlin2(11.6 + r1 * c, 2.9 + r1 * s) +
+      0.28 * perlin2(27.8 + r2 * c2, 15.1 + r2 * s2);
+
+    return { nx, ny };
+  }
+
+  // Precompute zero-mean & normalized scale so the organic loop is perfectly centered in frame
+  let meanX = 0, meanY = 0, scaleNoise = 1;
+  (function calibrateNoiseLoop() {
+    const N = 360;
+    for (let i = 0; i < N; i++) {
+      const p = rawNoisePair(i / N);
+      meanX += p.nx;
+      meanY += p.ny;
+    }
+    meanX /= N;
+    meanY /= N;
+    let maxMag = 0.001;
+    for (let i = 0; i < N; i++) {
+      const p = rawNoisePair(i / N);
+      const dx = p.nx - meanX;
+      const dy = p.ny - meanY;
+      maxMag = Math.max(maxMag, Math.abs(dx), Math.abs(dy));
+    }
+    scaleNoise = 136 / maxMag;
+  })();
+
+  function evalSinePos(u) {
+    const theta = u * Math.PI * 2;
+    return {
+      x: 136 * Math.sin(theta),
+      y: 94 * Math.sin(theta * 2)
+    };
+  }
+
+  function evalNoisePos(u) {
+    const p = rawNoisePair(((u % 1) + 1) % 1);
+    return {
+      x: (p.nx - meanX) * scaleNoise,
+      y: (p.ny - meanY) * scaleNoise * 0.88
+    };
+  }
+
+  function drawHeader(sec) {
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('F07-P1-04  /  W1747', 56, 40);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 22px ${FONT_SANS}`;
+    ctx.fillText('柏林噪声与有机漂移驱动', 56, 70);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText('2-OCTAVE PERLIN NOISE  ·  DETERMINISTIC LOOP', 322, 70);
+
+    const tStr = sec.toFixed(2).padStart(4, '0');
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(`t = ${tStr}s / 4.00s`, W - 56, 54);
+
+    const barW = 160;
+    const barX = W - 56 - barW;
+    const barY = 66;
+    ctx.fillStyle = COLOR.line;
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = COLOR.red;
+    ctx.fillRect(barX, barY, barW * (sec / DURATION), 2);
+
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 92);
+    ctx.lineTo(W - 56, 92);
+    ctx.stroke();
+  }
+
+  function drawStageFrame(cx, cy, halfW, halfH, isNoiseField, sec) {
+    ctx.save();
+
+    // Subtle concentric rings
+    ctx.strokeStyle = COLOR.grid;
+    ctx.lineWidth = 1;
+    for (const r of [52, 104, 152]) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Center crosshair axes
+    ctx.strokeStyle = '#20232C';
+    ctx.beginPath();
+    ctx.moveTo(cx - halfW, cy);
+    ctx.lineTo(cx + halfW, cy);
+    ctx.moveTo(cx, cy - halfH);
+    ctx.lineTo(cx, cy + halfH);
+    ctx.stroke();
+
+    // Subtle 2D Perlin vector field ticks on right panel
+    if (isNoiseField) {
+      const cols = 11;
+      const rows = 7;
+      const phaseShift = (sec / DURATION) * Math.PI * 2;
+      const zOff = 0.25 * Math.sin(phaseShift);
+      ctx.strokeStyle = 'rgba(142, 146, 158, 0.16)';
+      ctx.lineWidth = 1;
+      for (let ix = -5; ix <= 5; ix++) {
+        for (let iy = -3; iy <= 3; iy++) {
+          const px = cx + ix * 44;
+          const py = cy + iy * 44;
+          const nVal = perlin2(ix * 0.35 + 6.2 + zOff, iy * 0.35 + 3.8);
+          const ang = nVal * Math.PI * 2.2;
+          const len = 7;
+          ctx.beginPath();
+          ctx.moveTo(px - Math.cos(ang) * len * 0.5, py - Math.sin(ang) * len * 0.5);
+          ctx.lineTo(px + Math.cos(ang) * len * 0.5, py + Math.sin(ang) * len * 0.5);
+          ctx.stroke();
+        }
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawSparkline(x, y, w, h, sec, evalFn, accentColor) {
+    ctx.save();
+    const midY = y + h * 0.5;
+    const amp = h * 0.38;
+    const N = 160;
+    const progress = sec / DURATION;
+    const curX = x + progress * w;
+
+    // Baseline
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath();
+    ctx.moveTo(x, midY);
+    ctx.lineTo(x + w, midY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Y(t) subtle dashed curve
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const p = evalFn(u);
+      const px = x + u * w;
+      const py = midY - (p.y / 140) * amp;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(142, 146, 158, 0.42)';
+    ctx.lineWidth = 1.1;
+    ctx.setLineDash([3, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // X(t) primary curve
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const p = evalFn(u);
+      const px = x + u * w;
+      const py = midY - (p.x / 140) * amp;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = accentColor;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Playhead
+    const nowP = evalFn(progress);
+    const curYx = midY - (nowP.x / 140) * amp;
+    ctx.strokeStyle = 'rgba(244, 245, 247, 0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(curX, y);
+    ctx.lineTo(curX, y + h);
+    ctx.stroke();
+
+    ctx.fillStyle = accentColor;
+    ctx.beginPath();
+    ctx.arc(curX, curYx, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function fmtCoord(v) {
+    const sign = v >= 0 ? '+' : '';
+    return `${sign}${v.toFixed(1)}`;
+  }
+
+  function render(rawSec) {
+    const sec = ((rawSec % DURATION) + DURATION) % DURATION;
+    const progress = sec / DURATION;
+
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawHeader(sec);
+
+    // Center vertical divider & bottom telemetry divider
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 110);
+    ctx.lineTo(W / 2, H - 36);
+    ctx.moveTo(56, 558);
+    ctx.lineTo(W - 56, 558);
+    ctx.stroke();
+
+    const cy = 352;
+    const leftCx = 338;
+    const rightCx = 942;
+    const halfW = 240;
+    const halfH = 158;
+
+    // --- LEFT PANEL: SINE ---
+    ctx.fillStyle = COLOR.sineStroke;
+    ctx.beginPath();
+    ctx.arc(62, 127, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('A · SINE  (RIGID PERIODIC OSCILLATION)', 76, 127);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `500 15px ${FONT_SANS}`;
+    ctx.fillText('僵硬规则正弦周期晃动  x = A·sin(ωt), y = B·sin(2ωt)', 56, 154);
+
+    drawStageFrame(leftCx, cy, halfW, halfH, false, sec);
+
+    // Full closed sine loop reference
+    ctx.beginPath();
+    for (let i = 0; i <= 240; i++) {
+      const p = evalSinePos(i / 240);
+      if (i === 0) ctx.moveTo(leftCx + p.x, cy + p.y);
+      else ctx.lineTo(leftCx + p.x, cy + p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(142, 146, 158, 0.14)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Fading trail for sine
+    const trailN = 72;
+    const trailSpan = 0.28;
+    for (let i = 0; i < trailN; i++) {
+      const f0 = i / trailN;
+      const f1 = (i + 1) / trailN;
+      const p0 = evalSinePos(progress - trailSpan * (1 - f0));
+      const p1 = evalSinePos(progress - trailSpan * (1 - f1));
+      ctx.beginPath();
+      ctx.moveTo(leftCx + p0.x, cy + p0.y);
+      ctx.lineTo(leftCx + p1.x, cy + p1.y);
+      ctx.strokeStyle = `rgba(154, 160, 176, ${(f1 * f1 * 0.72).toFixed(3)})`;
+      ctx.lineWidth = 1 + f1 * 1.6;
+      ctx.stroke();
+    }
+
+    const sPos = evalSinePos(progress);
+    const sx = leftCx + sPos.x;
+    const sy = cy + sPos.y;
+
+    // Axis projection ticks
+    ctx.strokeStyle = 'rgba(142, 146, 158, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(sx, cy);
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(leftCx, sy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Rigid geometric orb
+    ctx.fillStyle = '#B8BDC9';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#121316';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`(${fmtCoord(sPos.x)}, ${fmtCoord(sPos.y)})`, sx + 14, sy);
+
+    // --- RIGHT PANEL: NOISE FIELD ---
+    ctx.fillStyle = COLOR.red;
+    ctx.beginPath();
+    ctx.arc(686, 127, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = COLOR.red;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('B · NOISE FIELD  (2-OCTAVE PERLIN DRIFT)', 700, 127);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `500 15px ${FONT_SANS}`;
+    ctx.fillText('双层连续 Perlin 噪声二维有机漂移（确定性闭环轨迹）', 680, 154);
+
+    drawStageFrame(rightCx, cy, halfW, halfH, true, sec);
+
+    // Full closed organic path hint
+    ctx.beginPath();
+    for (let i = 0; i <= 300; i++) {
+      const p = evalNoisePos(i / 300);
+      if (i === 0) ctx.moveTo(rightCx + p.x, cy + p.y);
+      else ctx.lineTo(rightCx + p.x, cy + p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(244, 245, 247, 0.09)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Rich organic tapered trail
+    const nTrailN = 100;
+    const nTrailSpan = 0.42;
+    for (let i = 0; i < nTrailN; i++) {
+      const f0 = i / nTrailN;
+      const f1 = (i + 1) / nTrailN;
+      const p0 = evalNoisePos(progress - nTrailSpan * (1 - f0));
+      const p1 = evalNoisePos(progress - nTrailSpan * (1 - f1));
+      ctx.beginPath();
+      ctx.moveTo(rightCx + p0.x, cy + p0.y);
+      ctx.lineTo(rightCx + p1.x, cy + p1.y);
+      const alpha = f1 * f1 * 0.92;
+      ctx.strokeStyle = `rgba(217, 56, 41, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.0 + f1 * 2.4;
+      ctx.stroke();
+    }
+
+    const nPos = evalNoisePos(progress);
+    const nNext = evalNoisePos(progress + 0.002);
+    const nx = rightCx + nPos.x;
+    const ny = cy + nPos.y;
+
+    // Velocity tangent micro-vector
+    const vdx = nNext.x - nPos.x;
+    const vdy = nNext.y - nPos.y;
+    const vmag = Math.hypot(vdx, vdy) || 1;
+    ctx.strokeStyle = 'rgba(244, 245, 247, 0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(nx, ny);
+    ctx.lineTo(nx + (vdx / vmag) * 28, ny + (vdy / vmag) * 28);
+    ctx.stroke();
+
+    // Axis projection lines
+    ctx.strokeStyle = 'rgba(217, 56, 41, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath();
+    ctx.moveTo(nx, ny);
+    ctx.lineTo(nx, cy);
+    ctx.moveTo(nx, ny);
+    ctx.lineTo(rightCx, ny);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Outer crisp halo ring + white core orb
+    ctx.strokeStyle = COLOR.red;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(nx, ny, 14, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(nx, ny, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`(${fmtCoord(nPos.x)}, ${fmtCoord(nPos.y)})`, nx + 18, ny);
+
+    // --- BOTTOM TELEMETRY: LEFT ---
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('SINE POSITION  (ΔX, ΔY)', 56, 586);
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 19px ${FONT_MONO}`;
+    ctx.fillText(`X ${fmtCoord(sPos.x)}   Y ${fmtCoord(sPos.y)}`, 56, 612);
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.fillText('UNIFORM HARMONIC WAVE', 604, 586);
+
+    drawSparkline(56, 628, 548, 52, sec, evalSinePos, COLOR.sineStroke);
+
+    // --- BOTTOM TELEMETRY: RIGHT ---
+    ctx.textAlign = 'left';
+    ctx.fillStyle = COLOR.red;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('NOISE FIELD POSITION  (OCT=2 · SEED=42)', 680, 586);
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 19px ${FONT_MONO}`;
+    ctx.fillText(`X ${fmtCoord(nPos.x)}   Y ${fmtCoord(nPos.y)}`, 680, 612);
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.fillText('NON-UNIFORM ORGANIC fBm', W - 56, 586);
+
+    drawSparkline(680, 628, 544, 52, sec, evalNoisePos, COLOR.red);
+  }
+
+  let manualMode = false;
+  let startTime = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    render(Number(sec) || 0);
+  };
+
+  function tick(ts) {
+    if (manualMode) return;
+    if (startTime === null) startTime = ts;
+    const elapsed = ((ts - startTime) / 1000) % DURATION;
+    render(elapsed);
+    requestAnimationFrame(tick);
+  }
+
+  render(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

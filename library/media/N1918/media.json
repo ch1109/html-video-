@@ -1,0 +1,39 @@
+{
+  "id": "N1918",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 青黄反光脸",
+      "alt": "局部肤色均匀化与红润质感精修（Before：树荫绿反光污染双颊偏青黄暗淡。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Skin-Tone Vector & Evening (局部肤色均匀化与红润质感精修): 青黄反光脸 vs 红润匀肤色.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1967/N1918/before",
+      "file": "before-7a8e772f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "abd6ef957b8cd9e5b32a8c67a8828a91587144e5159acf4f4a378db52191cf77",
+      "at": "2026-12-31T14:28:50"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 红润匀肤色",
+      "alt": "局部肤色均匀化与红润质感精修（After：回归健康通透的自然红润肤色。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Skin-Tone Vector & Evening (局部肤色均匀化与红润质感精修): 青黄反光脸 vs 红润匀肤色.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1967/N1918/after",
+      "file": "after-c81ae640.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "87496d15a87655fb39624687fa8a6be8ee06ddaee1d0c3819c492253eda9f7c7",
+      "at": "2026-12-31T14:28:50"
+    }
+  ]
+}

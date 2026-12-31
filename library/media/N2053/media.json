@@ -1,0 +1,39 @@
+{
+  "id": "N2053",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "全景声声场编码与三维定位",
+      "alt": "一阶 Ambisonics（W/X/Y/Z）矩阵旋转解码：3 处固定空间声源随虚拟听者水平 360° 匀速联动",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Ambisonic Soundfield Rotation (全景声声场编码与三维定位): 一阶 Ambisonics（W/X/Y/Z）矩阵旋转解码：3 处固定空间声源随虚拟听者水平 360° 匀速联动 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2183/N2053/audio",
+      "file": "audio-a2cf72f6.wav",
+      "type": "audio",
+      "seconds": 14.0,
+      "lufs": -13.5,
+      "qualityScore": 96,
+      "sha": "a2cf72f6055d6784be36256eaa83b724a43ddc40dd0e3b1c418c790d62113d07",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "全景声声场编码与三维定位 · 声学频谱波形图",
+      "alt": "一阶 Ambisonics（W/X/Y/Z）矩阵旋转解码：3 处固定空间声源随虚拟听者水平 360° 匀速联动（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Ambisonic Soundfield Rotation (全景声声场编码与三维定位): 一阶 Ambisonics（W/X/Y/Z）矩阵旋转解码：3 处固定空间声源随虚拟听者水平 360° 匀速联动 with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2183/N2053/spectrogram",
+      "file": "example-e16cc74c.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "e16cc74c954a2d9b3fbbe6582f6ef573141ad875ffa06cf6369bda621b77c734",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

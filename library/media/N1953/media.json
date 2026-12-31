@@ -1,0 +1,61 @@
+{
+  "id": "N1953",
+  "items": [
+    {
+      "role": "video",
+      "subject": "播控暂离与待机垫屏",
+      "alt": "低饱和广播待机垫屏配微动弧线与实时递减倒计时",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Be-Right-Back Standby Slate (播控暂离与待机垫屏) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2021/N1953/video",
+      "file": "video-997c842e.mp4",
+      "poster": "video-997c842e.jpg",
+      "code": "video-997c842e.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "997c842e74962963b92c5ea96b3e42c48be120a75ba097ccf979a020cd5df722",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 播控暂离与待机垫屏",
+      "alt": "低饱和广播待机垫屏配微动弧线与实时递减倒计时",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Be-Right-Back Standby Slate (播控暂离与待机垫屏) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2021/N1953/kf1",
+      "file": "kf1-997c842e.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "b15fa032c05571d96bfafbd8f21e5f58dfc4df8682465acb61806f5ea41f2551",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 播控暂离与待机垫屏",
+      "alt": "低饱和广播待机垫屏配微动弧线与实时递减倒计时",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Be-Right-Back Standby Slate (播控暂离与待机垫屏) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2021/N1953/kf2",
+      "file": "kf2-997c842e.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "45e4130174e6030b6ce49ba2b435e6dedeaa493ea32c627789de705a544fd76f",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1758 — 视口进度触发与吸顶固定叙事</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F7F6F2;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+
+  const C = {
+    bg: '#F7F6F2',
+    paper: '#FDFCF9',
+    ink: '#111113',
+    sub: '#64625C',
+    muted: '#A3A097',
+    rule: '#D8D5CC',
+    hairline: '#E6E3DB',
+    vermilion: '#D93829',
+    cobalt: '#1D56C8',
+    glassFill: 'rgba(29, 86, 200, 0.08)',
+    glassStroke: 'rgba(29, 86, 200, 0.55)'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(a, b, x) {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function easeInOutCubic(t) {
+    t = clamp(t, 0, 1);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOutQuint(t) {
+    t = clamp(t, 0, 1);
+    return 1 - Math.pow(1 - t, 5);
+  }
+
+  // Map 0..4.0s to scroll progress p in [0, 1] seamlessly looping back to 0 at 4.0s
+  // 0.00 -> 3.15s: forward editorial scroll with gentle micro-dwells at Act I/II/III
+  // 3.15 -> 3.40s: brief hold at 100%
+  // 3.40 -> 4.00s: smooth rewind to 0%
+  function computeScrollProgress(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    if (t <= 3.15) {
+      const u = t / 3.15;
+      // Add subtle rhythmic easing around 0.33 and 0.67 so each act breathes
+      const base = easeInOutCubic(u);
+      const wave = Math.sin(base * Math.PI * 6) * 0.012;
+      return clamp(base - wave * (1 - Math.abs(base - 0.5) * 2), 0, 1);
+    } else if (t <= 3.40) {
+      return 1.0;
+    } else {
+      const u = (t - 3.40) / 0.60;
+      return 1.0 - easeInOutCubic(u);
+    }
+  }
+
+  function drawRoundedRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // Draw isometric-tilted ellipse ring for lens element
+  function drawLensRing(cx, cy, rx, ry, strokeStyle, lineWidth, fillStyle) {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    if (fillStyle) {
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+    if (strokeStyle) {
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  // Draw a cylindrical lens barrel segment centered at (cx, cy) with height h
+  function drawCylinderSlice(cx, cy, rx, ry, h, fillBody, fillTop, strokeColor, lw) {
+    // Bottom half ellipse + sides
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + h / 2, rx, ry, 0, 0, Math.PI);
+    ctx.lineTo(cx - rx, cy - h / 2);
+    ctx.ellipse(cx, cy - h / 2, rx, ry, 0, Math.PI, 0, true);
+    ctx.closePath();
+    ctx.fillStyle = fillBody;
+    ctx.fill();
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+
+    // Top face
+    drawLensRing(cx, cy - h / 2, rx, ry, strokeColor, lw, fillTop);
+  }
+
+  function drawCallout(ax, ay, bx, by, tx, ty, align, code, title, spec, alpha, accent) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Anchor dot
+    ctx.beginPath();
+    ctx.arc(ax, ay, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = accent;
+    ctx.fill();
+
+    // Hairline leader
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(bx, by);
+    ctx.lineTo(tx, ty);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Text block
+    const padX = align === 'left' ? 8 : -8;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'bottom';
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillStyle = accent;
+    ctx.fillText(code, tx + padX, ty - 3);
+
+    ctx.textBaseline = 'top';
+    ctx.font = `600 12px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(title, tx + padX, ty + 3);
+
+    ctx.font = `400 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(spec, tx + padX, ty + 20);
+
+    ctx.restore();
+  }
+
+  function drawStickyLensStage(p) {
+    const sx = 48, sy = 84, sw = 612, sh = 588;
+
+    // Crisp editorial frame
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(sx, sy, sw, sh);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(sx + 0.5, sy + 0.5, sw - 1, sh - 1);
+
+    // Subtle registration grid inside sticky stage
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(sx + 1, sy + 1, sw - 2, sh - 2);
+    ctx.clip();
+
+    ctx.strokeStyle = C.hairline;
+    ctx.lineWidth = 0.75;
+    for (let x = sx + 51; x < sx + sw; x += 51) {
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, sy);
+      ctx.lineTo(x + 0.5, sy + sh);
+      ctx.stroke();
+    }
+    for (let y = sy + 49; y < sy + sh; y += 49) {
+      ctx.beginPath();
+      ctx.moveTo(sx, y + 0.5);
+      ctx.lineTo(sx + sw, y + 0.5);
+      ctx.stroke();
+    }
+
+    // Sticky stage header metadata
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('STICKY VIEWPORT · POSITION: FIXED', sx + 22, sy + 20);
+
+    // Pin indicator dot
+    ctx.beginPath();
+    ctx.arc(sx + sw - 26, sy + 25, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = C.vermilion;
+    ctx.fill();
+
+    // Optical axis center
+    const cx = sx + sw * 0.5;
+    const cy = sy + sh * 0.52;
+
+    // Act weights
+    const explode = smoothstep(0.05, 0.78, p);
+    const act1 = smoothstep(0.04, 0.22, p);
+    const act2 = smoothstep(0.32, 0.54, p);
+    const act3 = smoothstep(0.66, 0.86, p);
+
+    // Central optical axis vertical guide
+    ctx.save();
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = C.muted;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx, sy + 64);
+    ctx.lineTo(cx, sy + sh - 54);
+    ctx.stroke();
+    ctx.restore();
+
+    // Layer vertical offsets (bottom to top: Sensor Mount -> Rear Group -> Iris Diaphragm -> Front Aspheric -> Lens Hood)
+    const spread = explode * 155;
+    const ySensor = cy + 28 + spread * 0.92;
+    const yRear   = cy + 14 + spread * 0.46;
+    const yIris   = cy + 0;
+    const yFront  = cy - 16 - spread * 0.48;
+    const yHood   = cy - 32 - spread * 0.95;
+
+    // Subtle alignment guide rails on left & right of barrel
+    if (explode > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = explode * 0.35;
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 0.75;
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx - 102, yHood);
+      ctx.lineTo(cx - 102, ySensor);
+      ctx.moveTo(cx + 102, yHood);
+      ctx.lineTo(cx + 102, ySensor);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // --- LAYER 5 (Bottom): Focal Plane Sensor Mount ---
+    drawCylinderSlice(cx, ySensor, 96, 32, 16, '#E9E6DD', '#F4F2EB', C.ink, 1.25);
+    // Sensor active rectangle in isometric projection
+    ctx.save();
+    ctx.translate(cx, ySensor - 8);
+    ctx.scale(1, 0.34);
+    ctx.fillStyle = act3 > 0.1 ? `rgba(217, 56, 41, ${0.12 + 0.18 * act3})` : '#EAE7DF';
+    ctx.strokeStyle = act3 > 0.2 ? C.vermilion : C.ink;
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(-44, -30, 88, 60);
+    ctx.strokeRect(-44, -30, 88, 60);
+    // Sensor crosshairs
+    ctx.beginPath();
+    ctx.moveTo(-44, 0); ctx.lineTo(44, 0);
+    ctx.moveTo(0, -30); ctx.lineTo(0, 30);
+    ctx.strokeStyle = act3 > 0.2 ? C.vermilion : C.muted;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // --- ACT 3: Focal light cone rays (behind upper layers) ---
+    if (act3 > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = act3 * 0.75;
+      ctx.strokeStyle = C.cobalt;
+      ctx.lineWidth = 1.1;
+      const rayOffsets = [-56, -28, 0, 28, 56];
+      for (const ro of rayOffsets) {
+        ctx.beginPath();
+        ctx.moveTo(cx + ro * 1.15, yHood - 32);
+        ctx.lineTo(cx + ro, yFront);
+        ctx.lineTo(cx + ro * 0.52, yIris);
+        ctx.lineTo(cx + ro * 0.28, yRear);
+        ctx.lineTo(cx, ySensor - 8);
+        ctx.stroke();
+      }
+      // Focal point glow ring (crisp geometric, no blur)
+      drawLensRing(cx, ySensor - 8, 12 + 10 * act3, (12 + 10 * act3) * 0.34, C.vermilion, 1.4, null);
+      ctx.restore();
+    }
+
+    // --- LAYER 4: Rear Telecentric Glass Group ---
+    drawCylinderSlice(cx, yRear, 84, 28, 10, '#EBE9E2', 'rgba(29, 86, 200, 0.10)', C.ink, 1.15);
+    drawLensRing(cx, yRear - 5, 62, 20.5, C.cobalt, 1.1, C.glassFill);
+
+    // --- LAYER 3: 9-Blade Iris Diaphragm ---
+    drawCylinderSlice(cx, yIris, 92, 31, 12, '#1A1B1E', '#242529', C.ink, 1.25);
+    // Animated geometric iris blades inside
+    ctx.save();
+    ctx.translate(cx, yIris - 6);
+    ctx.scale(1, 0.34);
+    const bladeCount = 9;
+    const irisRot = p * Math.PI * 0.55;
+    const irisOpen = lerp(26, 46, Math.sin(act2 * Math.PI * 0.5));
+    ctx.strokeStyle = '#F7F6F2';
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < bladeCount; i++) {
+      const a1 = irisRot + (i / bladeCount) * Math.PI * 2;
+      const a2 = a1 + 0.92;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a1) * 78, Math.sin(a1) * 78);
+      ctx.lineTo(Math.cos(a2) * irisOpen, Math.sin(a2) * irisOpen);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, irisOpen * 0.92, 0, Math.PI * 2);
+    ctx.strokeStyle = act2 > 0.15 ? C.vermilion : '#D8D5CC';
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+    ctx.restore();
+
+    // Act II highlight halo around iris
+    if (act2 > 0.01) {
+      const haloR = 108 + 12 * Math.sin(act2 * Math.PI);
+      ctx.save();
+      ctx.globalAlpha = act2 * (1 - act3 * 0.45);
+      ctx.setLineDash([6, 4]);
+      drawLensRing(cx, yIris - 6, haloR, haloR * 0.34, C.vermilion, 1.5, null);
+      ctx.restore();
+    }
+
+    // --- LAYER 2: Front Aspheric Element ---
+    drawCylinderSlice(cx, yFront, 98, 33, 12, '#F0EEE7', '#FAF9F5', C.ink, 1.25);
+    drawLensRing(cx, yFront - 6, 78, 26, C.cobalt, 1.4, 'rgba(29, 86, 200, 0.13)');
+    // Curved optical meniscus highlight arc
+    ctx.beginPath();
+    ctx.ellipse(cx, yFront - 6, 60, 19, 0, Math.PI * 1.12, Math.PI * 1.65);
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    // Act I highlight halo around front element
+    if (act1 > 0.01) {
+      const haloR1 = 114 + 8 * act1;
+      ctx.save();
+      ctx.globalAlpha = act1 * (1 - act2 * 0.5);
+      drawLensRing(cx, yFront - 6, haloR1, haloR1 * 0.34, C.cobalt, 1.4, null);
+      ctx.restore();
+    }
+
+    // --- LAYER 1 (Top): Precision Aperture Ring & Lens Hood ---
+    drawCylinderSlice(cx, yHood, 102, 34, 18, '#16171A', '#F7F6F2', C.ink, 1.3);
+    drawLensRing(cx, yHood - 9, 86, 28.5, C.ink, 1.0, 'rgba(247, 246, 242, 0.85)');
+    // Knurled index marks on hood rim
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI;
+      const x1 = cx + Math.cos(a) * 102;
+      const y1 = yHood - 6 + Math.sin(a) * 34;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1, y1 + 10);
+      ctx.strokeStyle = i === 8 ? C.vermilion : 'rgba(247,246,242,0.5)';
+      ctx.lineWidth = i === 8 ? 2 : 1;
+      ctx.stroke();
+    }
+
+    // --- Parameter Callouts (carefully spaced so zero overlap) ---
+    drawCallout(
+      cx - 86, yFront - 6,
+      cx - 132, yFront - 28,
+      sx + 150, yFront - 28,
+      'right',
+      'ACT 01 / FRONT',
+      '非球面镜组',
+      'f/1.4 · ED GLASS',
+      act1,
+      C.cobalt
+    );
+
+    drawCallout(
+      cx + 96, yIris - 6,
+      cx + 140, yIris - 6,
+      sx + sw - 154, yIris - 6,
+      'left',
+      'ACT 02 / IRIS',
+      '九叶片光圈',
+      'Ø 35.0mm · T1.45',
+      act2,
+      C.vermilion
+    );
+
+    drawCallout(
+      cx - 72, ySensor - 8,
+      cx - 126, ySensor - 8,
+      sx + 150, ySensor - 8,
+      'right',
+      'ACT 03 / FOCAL',
+      '焦平面感光阵列',
+      'FLANGE 18.0mm',
+      act3,
+      C.vermilion
+    );
+
+    // Bottom stage footer bar inside sticky frame
+    ctx.strokeStyle = C.hairline;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy + sh - 40);
+    ctx.lineTo(sx + sw, sy + sh - 40);
+    ctx.stroke();
+
+    ctx.font = `500 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`EXPLODE FACTOR: ${(explode * 100).toFixed(0).padStart(3, '0')}%`, sx + 22, sy + sh - 20);
+
+    ctx.textAlign = 'right';
+    ctx.fillText(`ELEMENTS: 05 · AXIS: Z-LOCKED`, sx + sw - 22, sy + sh - 20);
+
+    ctx.restore();
+  }
+
+  function drawScrollingNarrativeColumn(p) {
+    const vx = 684, vy = 84, vw = 472, vh = 588;
+
+    // Frame
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(vx, vy, vw, vh);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(vx + 0.5, vy + 0.5, vw - 1, vh - 1);
+
+    // Clipped scrolling narrative container
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(vx + 1, vy + 1, vw - 2, vh - 2);
+    ctx.clip();
+
+    const chapters = [
+      {
+        num: '01',
+        tag: 'SCROLL 00% — 35%',
+        title: '第一幕：光学前组解构',
+        en: 'FRONT ASPHERIC SEPARATION',
+        body1: '页面进入视口触发区间，左侧镜头模组保持吸顶固定，',
+        body2: '镜筒随滚动进度线性展开，高亮钴蓝光环标定前组镜片。',
+        metrics: [['REFRACTIVE INDEX', '1.883'], ['DISPERSION', '40.8 Vd']],
+        centerP: 0.16
+      },
+      {
+        num: '02',
+        tag: 'SCROLL 35% — 70%',
+        title: '第二幕：光圈机构展开',
+        en: 'NINE-BLADE IRIS ARTICULATION',
+        body1: '中段叙事滚动过半，五组光学结构沿轴线完整爆炸分层，',
+        body2: '九叶片机械光圈同步旋转开合，朱红标注框锁定核心模组。',
+        metrics: [['APERTURE RANGE', 'f/1.4–f/16'], ['ROTATION', '270°']],
+        centerP: 0.50
+      },
+      {
+        num: '03',
+        tag: 'SCROLL 70% — 100%',
+        title: '第三幕：焦平面光路汇聚',
+        en: 'FOCAL PLANE CONVERGENCE',
+        body1: '终幕叙事抵达底端刻度，平行入射光路穿透全镜组，',
+        body2: '精准收敛于底端焦平面感光阵列，完成连续无跳变叙事。',
+        metrics: [['FLANGE DEPTH', '18.0 mm'], ['CIRCLE', 'Ø 43.3 mm']],
+        centerP: 0.85
+      }
+    ];
+
+    const cardH = 320;
+    const gap = 36;
+    const totalScrollable = (cardH + gap) * 2;
+    const startY = vy + 128;
+    const scrollOffset = p * totalScrollable;
+
+    for (let i = 0; i < chapters.length; i++) {
+      const ch = chapters[i];
+      const cy = startY + i * (cardH + gap) - scrollOffset;
+
+      // Focus weight based on distance to viewport center
+      const dist = Math.abs(p - ch.centerP);
+      const focus = clamp(1 - dist * 2.6, 0.25, 1);
+
+      ctx.save();
+      ctx.globalAlpha = lerp(0.32, 1.0, focus);
+
+      // Left vertical accent rule
+      ctx.fillStyle = focus > 0.72 ? C.vermilion : C.rule;
+      ctx.fillRect(vx + 28, cy + 6, 3, 210);
+
+      // Chapter number & range tag
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `700 11px ${FONT_MONO}`;
+      ctx.fillStyle = focus > 0.72 ? C.vermilion : C.muted;
+      ctx.fillText(`ACT ${ch.num}`, vx + 46, cy + 4);
+
+      ctx.font = `400 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = C.muted;
+      ctx.fillText(ch.tag, vx + 106, cy + 4);
+
+      // Main Chinese editorial heading
+      ctx.font = `700 24px ${FONT_SANS}`;
+      ctx.fillStyle = C.ink;
+      ctx.fillText(ch.title, vx + 46, cy + 28);
+
+      // English uppercase subtitle
+      ctx.font = `500 11px ${FONT_MONO}`;
+      ctx.fillStyle = C.cobalt;
+      ctx.fillText(ch.en, vx + 46, cy + 62);
+
+      // Body copy (2 clean lines)
+      ctx.font = `400 14px ${FONT_SANS}`;
+      ctx.fillStyle = C.sub;
+      ctx.fillText(ch.body1, vx + 46, cy + 92);
+      ctx.fillText(ch.body2, vx + 46, cy + 116);
+
+      // Divider rule
+      ctx.strokeStyle = C.rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(vx + 46, cy + 152);
+      ctx.lineTo(vx + vw - 32, cy + 152);
+      ctx.stroke();
+
+      // Metric pair
+      for (let m = 0; m < ch.metrics.length; m++) {
+        const mx = vx + 46 + m * 195;
+        ctx.font = `500 9.5px ${FONT_MONO}`;
+        ctx.fillStyle = C.muted;
+        ctx.fillText(ch.metrics[m][0], mx, cy + 166);
+        ctx.font = `600 18px ${FONT_MONO}`;
+        ctx.fillStyle = C.ink;
+        ctx.fillText(ch.metrics[m][1], mx, cy + 184);
+      }
+
+      ctx.restore();
+    }
+
+    // Subtle top & bottom paper fade masks inside scrolling viewport
+    const topGrad = ctx.createLinearGradient(0, vy, 0, vy + 58);
+    topGrad.addColorStop(0, '#F7F6F2');
+    topGrad.addColorStop(1, 'rgba(247, 246, 242, 0)');
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(vx + 1, vy + 1, vw - 2, 58);
+
+    const botGrad = ctx.createLinearGradient(0, vy + vh - 64, 0, vy + vh);
+    botGrad.addColorStop(0, 'rgba(247, 246, 242, 0)');
+    botGrad.addColorStop(1, '#F7F6F2');
+    ctx.fillStyle = botGrad;
+    ctx.fillRect(vx + 1, vy + vh - 64, vw - 2, 64);
+
+    // Top-right label inside scroll column
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('SCROLLING NARRATIVE STREAM', vx + 28, vy + 20);
+
+    ctx.restore();
+  }
+
+  function drawProgressRuler(p) {
+    const rx = 1178, ry = 84, rw = 54, rh = 588;
+    const trackX = rx + 14;
+    const topY = ry + 24;
+    const botY = ry + rh - 24;
+    const trackH = botY - topY;
+
+    // Base rail
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(trackX, topY);
+    ctx.lineTo(trackX, botY);
+    ctx.stroke();
+
+    // Filled progress rail
+    const curY = topY + p * trackH;
+    ctx.strokeStyle = C.vermilion;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(trackX, topY);
+    ctx.lineTo(trackX, curY);
+    ctx.stroke();
+
+    // Fine graduation ticks (0..100 every 5%)
+    for (let i = 0; i <= 20; i++) {
+      const ty = topY + (i / 20) * trackH;
+      const major = i % 5 === 0;
+      ctx.beginPath();
+      ctx.moveTo(trackX + 4, ty + 0.5);
+      ctx.lineTo(trackX + (major ? 14 : 9), ty + 0.5);
+      ctx.strokeStyle = major ? C.ink : C.muted;
+      ctx.lineWidth = major ? 1.2 : 0.8;
+      ctx.stroke();
+
+      if (major) {
+        ctx.font = `500 9.5px ${FONT_MONO}`;
+        ctx.fillStyle = C.sub;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${i * 5}%`, trackX + 18, ty);
+      }
+    }
+
+    // Current position pointer needle & readout badge
+    ctx.fillStyle = C.vermilion;
+    ctx.beginPath();
+    ctx.moveTo(trackX - 8, curY - 4);
+    ctx.lineTo(trackX - 1, curY);
+    ctx.lineTo(trackX - 8, curY + 4);
+    ctx.closePath();
+    ctx.fill();
+
+    // Crisp readout pill at top of ruler
+    const pctStr = `${Math.round(p * 100).toString().padStart(3, '0')}%`;
+    ctx.font = `700 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(pctStr, rx + 4, ry);
+  }
+
+  function drawHeaderFooter(p, sec) {
+    // Top editorial header
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(48, 64);
+    ctx.lineTo(1232, 64);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `700 13px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.fillText('W1758', 48, 46);
+
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('视口进度触发与吸顶固定叙事', 112, 46);
+
+    ctx.font = `400 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText('SCROLL-LINKED STICKY MONOGRAPH', 340, 46);
+
+    const activeAct = p < 0.35 ? 'ACT 01 / 03' : (p < 0.70 ? 'ACT 02 / 03' : 'ACT 03 / 03');
+    ctx.textAlign = 'right';
+    ctx.font = `600 11.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(`${activeAct}   ·   SCROLL ${Math.round(p * 100)}%   ·   t=${sec.toFixed(2)}s`, 1232, 46);
+
+    // Bottom subtle folio line
+    ctx.font = `400 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.textAlign = 'left';
+    ctx.fillText('FIG. 09 — CONTINUOUS VIEWPORT PROGRESS BINDING (1280×720 · 4.0s LOOP)', 48, 698);
+    ctx.textAlign = 'right';
+    ctx.fillText('SWISS MOTION ARCHIVE / F07-P1-09', 1232, 698);
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const p = computeScrollProgress(t);
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawHeaderFooter(p, t);
+    drawStickyLensStage(p);
+    drawScrollingNarrativeColumn(p);
+    drawProgressRuler(p);
+  }
+
+  let manualMode = false;
+  let rafId = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(Number(sec) || 0);
+  };
+
+  // Initial synchronous frame
+  render(0);
+
+  // Auto-loop playback
+  const startTime = performance.now();
+  function loop(now) {
+    if (manualMode) return;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(loop);
+  }
+  rafId = requestAnimationFrame(loop);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

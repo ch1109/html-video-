@@ -1,0 +1,61 @@
+{
+  "id": "N1973",
+  "items": [
+    {
+      "role": "video",
+      "subject": "商品讲解号与购物车弹标",
+      "alt": "左下商品卡随换品从 04 号平滑翻转切至 05 号并刷新图文价",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Product Number & Cart Card (商品讲解号与购物车弹标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2055/N1973/video",
+      "file": "video-c08ccad8.mp4",
+      "poster": "video-c08ccad8.jpg",
+      "code": "video-c08ccad8.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "c08ccad8e91bd69784bffb12628ad3c8e42233d32d87e5b81a021aa2475aa5a4",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 商品讲解号与购物车弹标",
+      "alt": "左下商品卡随换品从 04 号平滑翻转切至 05 号并刷新图文价",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Product Number & Cart Card (商品讲解号与购物车弹标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2055/N1973/kf1",
+      "file": "kf1-c08ccad8.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "b85ba23040d5bf06d995fd35198d86c0efc968c36a2d2e2f99c6a36500653626",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 商品讲解号与购物车弹标",
+      "alt": "左下商品卡随换品从 04 号平滑翻转切至 05 号并刷新图文价",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Product Number & Cart Card (商品讲解号与购物车弹标) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2055/N1973/kf2",
+      "file": "kf2-c08ccad8.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "e60ad0083a0110e34069be7c5d3bdc5d6ffa49c593846b77c3ed7d5261e7f11e",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

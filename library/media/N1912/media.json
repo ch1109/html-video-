@@ -1,0 +1,39 @@
+{
+  "id": "N1912",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 溢色发灰黑",
+      "alt": "色彩密度与暗部纯净度平衡（Before：红色刺眼溢出略带荧光塑料感。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Color Density & Clean Blacks (色彩密度与暗部纯净度平衡): 溢色发灰黑 vs 深密纯净黑.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1957/N1912/before",
+      "file": "before-22a1b9b3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "52359e96620311dcc26af54e224214d9b360fa0f1b801df1dbedf1fc754865f0",
+      "at": "2026-12-31T14:22:00"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 深密纯净黑",
+      "alt": "色彩密度与暗部纯净度平衡（After：浓郁深沉丝绒红厚重醇厚不炸色。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Color Density & Clean Blacks (色彩密度与暗部纯净度平衡): 溢色发灰黑 vs 深密纯净黑.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1957/N1912/after",
+      "file": "after-0efdb399.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "be9b63f9182d63e881b5b3b5c312bfa68f5334a839feca2b071e295f06b01103",
+      "at": "2026-12-31T14:22:00"
+    }
+  ]
+}

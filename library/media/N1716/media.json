@@ -1,0 +1,39 @@
+{
+  "id": "N1716",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 烧杉炭化黑木肌理",
+      "alt": "处理前基准：温暖浅褐原色杉木直纹。 柔和原生年轮浅褐凹凸。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Shou Sugi Ban Charred Cedar (烧杉炭化黑木肌理): 同一垂直杉木板墙锁死对照：未炭化原色浅褐直年轮 → 左重炭焦黑鳄皮龟裂 + 右轻刷浮雕年轮银灰微光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1648/N1716/before",
+      "file": "before-e752b6b6.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "e752b6b664f4634891a8a622f03b65c754661c40cf9660d6837937ea643f4c8e",
+      "at": "2026-12-31T09:11:59"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 烧杉炭化黑木肌理",
+      "alt": "处理后对照：形成厚重焦黑鳄皮状龟裂方块，吸光沉稳粗犷。 刷去浮炭露出深邃硬木年轮，斜光泛克制银灰。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Shou Sugi Ban Charred Cedar (烧杉炭化黑木肌理): 同一垂直杉木板墙锁死对照：未炭化原色浅褐直年轮 → 左重炭焦黑鳄皮龟裂 + 右轻刷浮雕年轮银灰微光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1648/N1716/after",
+      "file": "after-02e25852.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "02e258522f5cf8f5520e4c1855106f39ae8935242228ff13b2a60209c7e2687e",
+      "at": "2026-12-31T09:11:59"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1914",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 晴朗白昼景",
+      "alt": "日拍夜调色与月夜模拟（Before：明亮暖白白昼石墙与澄蓝天空。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Day-for-Night Moonlight Grade (日拍夜调色与月夜模拟): 晴朗白昼景 vs 银蓝日拍夜.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1959/N1914/before",
+      "file": "before-c7534908.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f605e3b0f778e67040388b22840d74c0674b82b7200a72ed745b437af4247039",
+      "at": "2026-12-31T14:28:03"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 银蓝日拍夜",
+      "alt": "日拍夜调色与月夜模拟（After：压低两档偏转清冽银蓝深靛月夜。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Day-for-Night Moonlight Grade (日拍夜调色与月夜模拟): 晴朗白昼景 vs 银蓝日拍夜.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1959/N1914/after",
+      "file": "after-0b191c52.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "658d2d3681c316c8b5261403c3744d0bced588b420e94a28fb5d40eefb09c11a",
+      "at": "2026-12-31T14:28:03"
+    }
+  ]
+}

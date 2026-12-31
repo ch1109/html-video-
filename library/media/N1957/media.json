@@ -1,0 +1,61 @@
+{
+  "id": "N1957",
+  "items": [
+    {
+      "role": "video",
+      "subject": "画中画反应联动框",
+      "alt": "原片播放态右上小窗陪伴与暂停拆解态顺滑放大切换状态签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for PiP Reaction Linked Frame (画中画反应联动框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2026/N1957/video",
+      "file": "video-acac8cf1.mp4",
+      "poster": "video-acac8cf1.jpg",
+      "code": "video-acac8cf1.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "acac8cf130dc1147b7b34569d6d1695bdce39e964f9049e4e605af6e5dd0bfe7",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 画中画反应联动框",
+      "alt": "原片播放态右上小窗陪伴与暂停拆解态顺滑放大切换状态签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for PiP Reaction Linked Frame (画中画反应联动框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2026/N1957/kf1",
+      "file": "kf1-acac8cf1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "c2bd52497a8ae68ede97816331ae7403dcbe57d3c5698e596c263bc305168299",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 画中画反应联动框",
+      "alt": "原片播放态右上小窗陪伴与暂停拆解态顺滑放大切换状态签",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for PiP Reaction Linked Frame (画中画反应联动框) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2026/N1957/kf2",
+      "file": "kf2-acac8cf1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "c7eb5b1e8deb6d0572b8b7d08a3282a17d12c2a5fd38c4b5cc62ef8d2b5410f4",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

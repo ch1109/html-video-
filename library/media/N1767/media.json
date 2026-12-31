@@ -1,0 +1,39 @@
+{
+  "id": "N1767",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 高度场程序地形与侵蚀地貌",
+      "alt": "基准态：平滑圆钝基础噪声起伏。 纯灰无纹理高度场素模。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Hydraulic Erosion Terrain (高度场程序地形与侵蚀地貌): 同一高山峡谷地形白模锁死对照：平滑圆钝噪声起伏 → 树枝状水力冲沟冲积扇与冷岩雪线终渲",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1721/N1767/before",
+      "file": "before-c0b3449d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "c0b3449d43c9670a010da818a3033b068df6b368b9530cb484324de8eaed37bb",
+      "at": "2026-12-31T10:13:48"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 高度场程序地形与侵蚀地貌",
+      "alt": "终渲态：刻画出锐利山脊与真实树枝状冲沟冲积扇。 按坡度与海拔自然覆以冷灰裸岩、雪线与草甸。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Hydraulic Erosion Terrain (高度场程序地形与侵蚀地貌): 同一高山峡谷地形白模锁死对照：平滑圆钝噪声起伏 → 树枝状水力冲沟冲积扇与冷岩雪线终渲",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1721/N1767/after",
+      "file": "after-c6fb91c1.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "c6fb91c1497f1d22ac98d14f32b80face60c3eeaf9a39ac25c0cafbf32e8fc6d",
+      "at": "2026-12-31T10:13:48"
+    }
+  ]
+}

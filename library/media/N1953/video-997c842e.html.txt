@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-04 · 播控暂离与待机垫屏</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #172330;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  function drawBackdrop(sec) {
+    // Low-saturation refined ink-blue & warm-paper editorial broadcast slate
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0.0, '#1B2836');
+    bgGrad.addColorStop(0.55, '#15202C');
+    bgGrad.addColorStop(1.0, '#101822');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm paper-tinted radial breathing glow behind the center clock
+    const breath = 0.5 + 0.5 * Math.sin((sec / DURATION) * Math.PI * 2);
+    const centerGlow = ctx.createRadialGradient(
+      W / 2, H * 0.45, 20,
+      W / 2, H * 0.45, 420 + breath * 26
+    );
+    centerGlow.addColorStop(0.0, 'rgba(240, 232, 218, ' + (0.08 + 0.025 * breath).toFixed(3) + ')');
+    centerGlow.addColorStop(0.55, 'rgba(138, 166, 192, 0.04)');
+    centerGlow.addColorStop(1.0, 'rgba(16, 24, 34, 0)');
+    ctx.fillStyle = centerGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Swiss 10% safe-area framing hairlines
+    const mx = 128;
+    const my = 72;
+    ctx.strokeStyle = 'rgba(240, 233, 220, 0.10)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(mx, my + 0.5);
+    ctx.lineTo(W - mx, my + 0.5);
+    ctx.moveTo(mx, H - my - 0.5);
+    ctx.lineTo(W - mx, H - my - 0.5);
+    ctx.stroke();
+
+    // Top status header inside safe margin
+    ctx.font = '500 11.5px ' + MONO;
+    ctx.fillStyle = 'rgba(240, 233, 220, 0.54)';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('STANDBY SLATE  ·  播控暂离垫屏', mx, my + 16);
+
+    // Calm breathing indicator dot on top-right
+    const dotAlpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(sec * Math.PI * 1.2));
+    ctx.fillStyle = 'rgba(216, 189, 146, ' + dotAlpha.toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.arc(W - mx - 92, my + 22, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(240, 233, 220, 0.54)';
+    ctx.fillText('SIGNAL HOLD', W - mx, my + 16);
+  }
+
+  function drawConcentricArcs(sec) {
+    const cx = W / 2;
+    const cy = H * 0.445;
+    const breath = Math.sin((sec / DURATION) * Math.PI * 2) * 3.5;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Ring 1: Outer ultra-thin precision dashed circle slowly rotating clockwise
+    ctx.save();
+    ctx.rotate(sec * 0.14);
+    ctx.strokeStyle = 'rgba(240, 233, 220, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 9]);
+    ctx.beginPath();
+    ctx.arc(0, 0, 212 + breath * 0.5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Ring 2: Dual opposing warm-paper arcs rotating smoothly
+    ctx.save();
+    ctx.rotate(-sec * 0.28 + 0.4);
+    ctx.strokeStyle = 'rgba(216, 189, 146, 0.42)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, 182 + breath, -0.55, 1.15);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 182 + breath, Math.PI - 0.55, Math.PI + 1.15);
+    ctx.stroke();
+    ctx.restore();
+
+    // Ring 3: Inner slate-paper arc with subtle tick markers
+    ctx.save();
+    ctx.rotate(sec * 0.22);
+    ctx.strokeStyle = 'rgba(240, 233, 220, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, 0, 152 - breath * 0.4, 0.2, Math.PI * 1.45);
+    ctx.stroke();
+
+    // 12 minimalist radial ticks around r=164
+    ctx.strokeStyle = 'rgba(240, 233, 220, 0.20)';
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const r0 = i % 3 === 0 ? 158 : 162;
+      const r1 = 167;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+      ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Ring 4: Fine 1-second sweep indicator arc (shows exact deterministic progress)
+    const sweepAngle = -Math.PI / 2 + (sec / DURATION) * Math.PI * 2;
+    ctx.strokeStyle = 'rgba(240, 233, 220, 0.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 198, -Math.PI / 2, sweepAngle);
+    ctx.stroke();
+
+    // Small warm-paper node at sweep tip
+    ctx.fillStyle = '#E5CFA8';
+    ctx.beginPath();
+    ctx.arc(Math.cos(sweepAngle) * 198, Math.sin(sweepAngle) * 198, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawCountdown(sec) {
+    const cx = W / 2;
+    const cy = H * 0.445;
+
+    // 0.0 -> 5.0s smoothly decrements 04:59 -> 04:54 (step every 1.0s with crisp ease transition)
+    const stepIndex = Math.min(5, Math.floor(sec));
+    const frac = sec - Math.floor(sec);
+    const totalSec = 299 - stepIndex; // 299 = 04:59, 298 = 04:58, ..., 294 = 04:54
+    const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const ss = String(totalSec % 60).padStart(2, '0');
+    const timeStr = mm + ':' + ss;
+
+    // Crisp micro-settle animation on the first 0.24s of each second tick
+    const tickEase = easeOut(clamp(frac / 0.24, 0, 1));
+    const microY = (1 - tickEase) * 5;
+
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Eyebrow above clock
+    ctx.font = '500 13px ' + SANS;
+    ctx.fillStyle = '#D8BD92';
+    ctx.fillText('稍 后 回 来', cx, cy - 58);
+
+    // Large editorial monospace countdown
+    ctx.font = '600 84px ' + MONO;
+    ctx.fillStyle = '#F4EFE6';
+    ctx.fillText(timeStr, cx, cy + 4 + microY);
+
+    // Subtle sub-label below clock
+    ctx.font = '400 12px ' + MONO;
+    ctx.fillStyle = 'rgba(244, 239, 230, 0.46)';
+    ctx.fillText('ESTIMATED RESUME · BE RIGHT BACK', cx, cy + 62);
+
+    ctx.restore();
+  }
+
+  function drawTickerBar(sec) {
+    const mx = 128;
+    const barW = W - mx * 2;
+    const barH = 44;
+    const barY = H - 72 - barH - 12;
+
+    ctx.save();
+    // Warm-paper-accented subtle dark strip inside 10% safe area
+    ctx.fillStyle = 'rgba(244, 239, 230, 0.06)';
+    ctx.fillRect(mx, barY, barW, barH);
+
+    ctx.strokeStyle = 'rgba(244, 239, 230, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(mx + 0.5, barY + 0.5, barW - 1, barH - 1);
+
+    // Left fixed pill tag ("下节预告")
+    const pillW = 96;
+    ctx.fillStyle = '#F0E9DC';
+    ctx.fillRect(mx, barY, pillW, barH);
+
+    ctx.font = '600 13px ' + SANS;
+    ctx.fillStyle = '#15202C';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('下节预告', mx + pillW / 2, barY + barH / 2 + 0.5);
+
+    // Scrolling restrained ticker text clipped to remaining bar width
+    const clipX = mx + pillW + 16;
+    const clipW = barW - pillW - 32;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(clipX, barY, clipW, barH);
+    ctx.clip();
+
+    const unitText = '稍后回来 · 下节议题：光学材质与影调     /     STANDBY · NEXT SESSION: OPTICAL MATERIALS & TONALITY     /     ';
+    ctx.font = '400 15px ' + SANS;
+    ctx.fillStyle = 'rgba(244, 239, 230, 0.86)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    const unitW = ctx.measureText(unitText).width;
+    // Smooth deterministic scroll speed (72 px/sec)
+    const offset = (sec * 72) % unitW;
+    for (let x = clipX - offset; x < clipX + clipW + unitW; x += unitW) {
+      ctx.fillText(unitText, x, barY + barH / 2 + 0.5);
+    }
+
+    // Soft left & right edge fade masks
+    const leftFade = ctx.createLinearGradient(clipX, 0, clipX + 28, 0);
+    leftFade.addColorStop(0, '#16212E');
+    leftFade.addColorStop(1, 'rgba(22, 33, 46, 0)');
+    ctx.fillStyle = leftFade;
+    ctx.fillRect(clipX, barY + 1, 28, barH - 2);
+
+    const rightFade = ctx.createLinearGradient(clipX + clipW - 36, 0, clipX + clipW, 0);
+    rightFade.addColorStop(0, 'rgba(22, 33, 46, 0)');
+    rightFade.addColorStop(1, '#15202C');
+    ctx.fillStyle = rightFade;
+    ctx.fillRect(clipX + clipW - 36, barY + 1, 36, barH - 2);
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawBackdrop(t);
+    drawConcentricArcs(t);
+    drawCountdown(t);
+    drawTickerBar(t);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "N1863",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 无噪光滑贴图",
+      "alt": "实拍噪点采样提取与重新加噪（Before：过度光滑发塑料感一眼浮出画面。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Noise Profiling & Matched Re-Grain (实拍噪点采样提取与重新加噪): 无噪光滑贴图 vs 统一颗粒融合.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1877/N1863/before",
+      "file": "before-044b1f15.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "6c8914d940b34b51f35c33778f8193fb31b2543104a9b01d4ef9269c6ebc4fd9",
+      "at": "2026-12-31T12:31:21"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 统一颗粒融合",
+      "alt": "实拍噪点采样提取与重新加噪（After：匹配均匀细密的夜景胶片有机颗粒。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Noise Profiling & Matched Re-Grain (实拍噪点采样提取与重新加噪): 无噪光滑贴图 vs 统一颗粒融合.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1877/N1863/after",
+      "file": "after-827f55c7.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "70b0bb78cb254c4b528e2ca9766294d0896080e2af6d36569794f03a0537efad",
+      "at": "2026-12-31T12:31:21"
+    }
+  ]
+}

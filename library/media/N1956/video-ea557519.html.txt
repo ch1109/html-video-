@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-07 资料来源与档案日期标</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #d8cebe;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const isExport = window.location.search.indexOf('export=1') !== -1;
+
+  const FONT_SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const FONT_MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  // Deterministic grain tiles: one fine warm grain, one heavier B&W silver-halide archive grain
+  function makeGrain(alpha, contrast, warmTint) {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 256;
+    const g = c.getContext('2d');
+    const img = g.createImageData(256, 256);
+    let s = warmTint ? 77123 : 99341;
+    function r() {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    }
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.floor(128 + (r() - 0.5) * contrast);
+      img.data[i] = clamp(v + (warmTint ? 4 : 0), 0, 255);
+      img.data[i + 1] = clamp(v, 0, 255);
+      img.data[i + 2] = clamp(v - (warmTint ? 6 : 0), 0, 255);
+      img.data[i + 3] = alpha;
+    }
+    g.putImageData(img, 0, 0);
+    return ctx.createPattern(c, 'repeat');
+  }
+
+  const warmGrain = makeGrain(13, 60, true);
+  const bwGrain = makeGrain(34, 155, false);
+
+  function drawModernInterview(sec) {
+    const shift = Math.sin(sec * 0.9) * 8;
+
+    // Warm modern interview abstract studio backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#E3D7C4');
+    bg.addColorStop(0.5, '#CEBEA6');
+    bg.addColorStop(1, '#B3A189');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Warm golden sunlit architectural light patches
+    const sun1 = ctx.createRadialGradient(280 + shift, 190, 30, 300 + shift, 220, 480);
+    sun1.addColorStop(0, 'rgba(255, 244, 220, 0.62)');
+    sun1.addColorStop(0.55, 'rgba(246, 228, 195, 0.22)');
+    sun1.addColorStop(1, 'rgba(246, 228, 195, 0)');
+    ctx.fillStyle = sun1;
+    ctx.fillRect(0, 0, W, H);
+
+    const sun2 = ctx.createRadialGradient(1040 - shift * 0.5, 520, 20, 1020, 500, 360);
+    sun2.addColorStop(0, 'rgba(214, 168, 118, 0.28)');
+    sun2.addColorStop(1, 'rgba(214, 168, 118, 0)');
+    ctx.fillStyle = sun2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft defocused modern studio slatted wood / wall geometry
+    ctx.fillStyle = 'rgba(122, 102, 82, 0.08)';
+    for (let i = 0; i < 6; i++) {
+      ctx.fillRect(720 + i * 74 + shift * 0.4, 0, 26, H);
+    }
+
+    // Abstract soft interviewee figure on left third
+    ctx.save();
+    ctx.translate(390 + shift * 0.3, 390);
+    ctx.fillStyle = 'rgba(72, 58, 46, 0.36)';
+    ctx.beginPath();
+    ctx.moveTo(-240, 340);
+    ctx.bezierCurveTo(-220, 155, -135, 82, -35, 68);
+    ctx.lineTo(50, 68);
+    ctx.bezierCurveTo(155, 86, 220, 165, 235, 340);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(84, 68, 55, 0.42)';
+    ctx.beginPath();
+    ctx.ellipse(6, -74, 72, 92, -0.05, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle warm backlight halo
+    ctx.strokeStyle = 'rgba(255, 245, 224, 0.35)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(6, -74, 72, 2.3, 3.85);
+    ctx.stroke();
+    ctx.restore();
+
+    // Subtle lower studio tabletop line
+    ctx.fillStyle = 'rgba(66, 54, 44, 0.14)';
+    ctx.fillRect(0, 608, W, 112);
+
+    ctx.fillStyle = warmGrain;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawArchiveFootage(sec) {
+    // 1.6s to 3.8s: Black & white grainy archival film scan with composition grid
+    const localT = sec - 1.6;
+    const frameIdx = Math.floor(localT * 18);
+    // Subtle authentic film gate weave (micro pixel jitter)
+    const weaveX = ((frameIdx * 37) % 5 - 2) * 0.45;
+    const weaveY = ((frameIdx * 53) % 5 - 2) * 0.45;
+
+    ctx.save();
+    ctx.translate(weaveX, weaveY);
+
+    // Silver-gelatin monochrome sky & horizon gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#5E5E5A');
+    sky.addColorStop(0.46, '#9B9A93');
+    sky.addColorStop(0.54, '#7E7D77');
+    sky.addColorStop(1, '#2D2D2A');
+    ctx.fillStyle = sky;
+    ctx.fillRect(-10, -10, W + 20, H + 20);
+
+    // Abstract monochrome historical architectural archive scene (industrial bridge & plaza)
+    // Distant silhouetted skyline
+    ctx.fillStyle = '#4B4B47';
+    ctx.fillRect(0, 320, W, 110);
+    ctx.fillStyle = '#565652';
+    ctx.fillRect(140, 260, 120, 170);
+    ctx.fillRect(290, 285, 85, 145);
+    ctx.fillRect(880, 250, 150, 180);
+    ctx.fillRect(1055, 290, 95, 140);
+
+    // Classic steel arch bridge silhouette across mid-ground
+    ctx.strokeStyle = '#2A2A27';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(80, 415);
+    ctx.quadraticCurveTo(460, 195, 840, 415);
+    ctx.stroke();
+
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 405);
+    ctx.lineTo(W, 405);
+    ctx.stroke();
+
+    // Bridge vertical truss struts
+    ctx.lineWidth = 2.5;
+    for (let x = 150; x <= 770; x += 48) {
+      const u = (x - 80) / 760;
+      const archY = (1 - u) * (1 - u) * 415 + 2 * (1 - u) * u * 195 + u * u * 415;
+      ctx.beginPath();
+      ctx.moveTo(x, archY);
+      ctx.lineTo(x, 405);
+      ctx.stroke();
+    }
+
+    // Foreground monochrome cobblestone / river reflection tonal bands
+    const fgGrad = ctx.createLinearGradient(0, 415, 0, H);
+    fgGrad.addColorStop(0, '#3C3C39');
+    fgGrad.addColorStop(0.5, '#2A2A28');
+    fgGrad.addColorStop(1, '#1C1C1A');
+    ctx.fillStyle = fgGrad;
+    ctx.fillRect(0, 415, W, H - 415);
+
+    // Subtle monochrome water/street highlights
+    ctx.fillStyle = 'rgba(215, 214, 206, 0.14)';
+    ctx.fillRect(180, 445, 310, 8);
+    ctx.fillRect(420, 495, 420, 10);
+    ctx.fillRect(260, 560, 540, 12);
+
+    // Composition grid lines (构图方格纹) subtle optical glass reticle
+    ctx.strokeStyle = 'rgba(236, 234, 226, 0.13)';
+    ctx.lineWidth = 1;
+    const gridStep = 80;
+    for (let gx = gridStep; gx < W; gx += gridStep) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, H);
+      ctx.stroke();
+    }
+    for (let gy = gridStep; gy < H; gy += gridStep) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    }
+
+    // Fine optical center registration cross
+    ctx.strokeStyle = 'rgba(240, 238, 230, 0.28)';
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 - 16, H * 0.5);
+    ctx.lineTo(W * 0.5 + 16, H * 0.5);
+    ctx.moveTo(W * 0.5, H * 0.5 - 16);
+    ctx.lineTo(W * 0.5, H * 0.5 + 16);
+    ctx.stroke();
+
+    // Subtle film vertical scratch line (deterministic)
+    const scratchX = 310 + ((frameIdx * 19) % 3) * 1.5;
+    ctx.strokeStyle = 'rgba(240, 238, 230, 0.10)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(scratchX, 0);
+    ctx.lineTo(scratchX, H);
+    ctx.stroke();
+
+    // Heavy B&W silver-halide film grain
+    ctx.save();
+    ctx.translate((frameIdx * 41) % 128, (frameIdx * 29) % 128);
+    ctx.fillStyle = bwGrain;
+    ctx.fillRect(-140, -140, W + 280, H + 280);
+    ctx.restore();
+
+    // Vintage lens corner vignette
+    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, 280, W * 0.5, H * 0.5, 760);
+    vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    vig.addColorStop(1, 'rgba(10, 10, 9, 0.46)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(-10, -10, W + 20, H + 20);
+    ctx.restore();
+  }
+
+  function drawArchiveStamp(sec) {
+    // Strictly synced to archive cut: 1.60s <= sec < 3.80s
+    if (sec < 1.6 || sec >= 3.8) return;
+
+    // Crisp 60ms broadcast tally snap-in on cut
+    const snap = clamp((sec - 1.6) / 0.06, 0, 1);
+
+    const rightEdge = 1152; // 10% safe margin
+    const topEdge = 72;     // 10% safe margin
+    const label = '资料档案 · 1968 年春 · 胶片扫描';
+
+    ctx.save();
+    ctx.font = '600 16px ' + FONT_MONO + ',' + FONT_SANS;
+    const textW = ctx.measureText(label).width;
+    const padX = 18;
+    const dotArea = 18;
+    const boxW = textW + padX * 2 + dotArea;
+    const boxH = 38;
+    const boxX = rightEdge - boxW;
+    const boxY = topEdge;
+
+    ctx.globalAlpha = snap;
+
+    // High-contrast obsidian archival stamp plate
+    ctx.fillStyle = 'rgba(16, 16, 15, 0.92)';
+    ctx.fillRect(boxX, boxY, boxW, boxH);
+
+    // Crisp 1px ivory hairline frame
+    ctx.strokeStyle = 'rgba(244, 241, 234, 0.85)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1);
+
+    // Small vermilion archival tally square
+    ctx.fillStyle = '#D13B2C';
+    ctx.fillRect(boxX + 14, boxY + 14, 10, 10);
+
+    // High-contrast crisp monospaced label
+    ctx.fillStyle = '#F6F4EE';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, boxX + 34, boxY + boxH * 0.5 + 0.5);
+
+    ctx.restore();
+  }
+
+  function drawCutIndicator(sec) {
+    if (isExport) return;
+    const isArch = sec >= 1.6 && sec < 3.8;
+    ctx.save();
+    ctx.fillStyle = isArch ? 'rgba(244, 241, 234, 0.55)' : 'rgba(42, 37, 31, 0.45)';
+    ctx.font = '500 11px ' + FONT_MONO;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('TC ' + sec.toFixed(2) + 's / 5.00s  [' + (isArch ? 'ARCHIVE CUT' : 'MODERN INTERVIEW') + ']', 128, 654);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.clearRect(0, 0, W, H);
+    if (t >= 1.6 && t < 3.8) {
+      drawArchiveFootage(t);
+      drawArchiveStamp(t);
+    } else {
+      drawModernInterview(t);
+    }
+    drawCutIndicator(t);
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

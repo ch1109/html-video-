@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>算法排序与寻路过程可视化 — Sorting &amp; Pathfinding Visual</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #16181B;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  // Deep charcoal Swiss grid palette (70/20/10)
+  const C = {
+    bg: '#16181B',
+    well: '#1B1E23',
+    rule: '#2A2F37',
+    ink: '#E6E9EE',
+    inkSoft: '#AEB6C2',
+    inkMuted: '#767E8A',
+    teal: '#4BA4B5',
+    tealSoft: 'rgba(75, 164, 181, 0.25)',
+    coral: '#D4624B',
+    coralSoft: 'rgba(212, 98, 75, 0.26)',
+    gold: '#E2A93B',
+    sage: '#5AB486',
+    steel: '#5A7B99',
+    barBase: '#505966',
+    barDone: '#8FA3B5',
+    wall: '#2D333C',
+    wallEdge: '#3C4450'
+  };
+
+  // Deterministic Mulberry32 PRNG
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // =========================================================================
+  // LEFT ARENA: 36-BAR DETERMINISTIC SORTING RACE (QUICKSORT vs BUBBLESORT)
+  // =========================================================================
+  const N_BARS = 36;
+  const baseArr = [];
+  for (let i = 1; i <= N_BARS; i++) baseArr.push(i);
+  {
+    const rng = mulberry32(214836);
+    for (let i = N_BARS - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = baseArr[i];
+      baseArr[i] = baseArr[j];
+      baseArr[j] = tmp;
+    }
+  }
+
+  function recordQuickSort(input) {
+    const a = input.slice();
+    const fixed = new Array(N_BARS).fill(false);
+    const steps = [{ arr: a.slice(), fixed: fixed.slice(), cmp: 0, swp: 0, p: -1, i: -1, j: -1, done: false }];
+    let cmp = 0;
+    let swp = 0;
+
+    function qs(lo, hi) {
+      if (lo > hi) return;
+      if (lo === hi) {
+        fixed[lo] = true;
+        steps.push({ arr: a.slice(), fixed: fixed.slice(), cmp, swp, p: lo, i: -1, j: -1, done: false });
+        return;
+      }
+      const pivotVal = a[hi];
+      let i = lo;
+      for (let j = lo; j < hi; j++) {
+        cmp++;
+        steps.push({ arr: a.slice(), fixed: fixed.slice(), cmp, swp, p: hi, i, j, done: false });
+        if (a[j] < pivotVal) {
+          if (i !== j) {
+            const t = a[i]; a[i] = a[j]; a[j] = t;
+            swp++;
+            steps.push({ arr: a.slice(), fixed: fixed.slice(), cmp, swp, p: hi, i, j, done: false });
+          }
+          i++;
+        }
+      }
+      if (i !== hi) {
+        const t = a[i]; a[i] = a[hi]; a[hi] = t;
+        swp++;
+      }
+      fixed[i] = true;
+      steps.push({ arr: a.slice(), fixed: fixed.slice(), cmp, swp, p: i, i: -1, j: -1, done: false });
+      qs(lo, i - 1);
+      qs(i + 1, hi);
+    }
+
+    qs(0, N_BARS - 1);
+    fixed.fill(true);
+    steps.push({ arr: a.slice(), fixed: fixed.slice(), cmp, swp, p: -1, i: -1, j: -1, done: true });
+    return steps;
+  }
+
+  function recordBubbleSort(input) {
+    const a = input.slice();
+    const fixed = new Array(N_BARS).fill(false);
+    const steps = [{ arr: a.slice(), fixed: fixed.slice(), cmp: 0, swp: 0, i: -1, j: -1, done: false }];
+    let cmp = 0;
+    let swp = 0;
+
+    for (let end = N_BARS - 1; end > 0; end--) {
+      let swapped = false;
+      for (let j = 0; j < end; j++) {
+        cmp++;
+        if (a[j] > a[j + 1]) {
+          const t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+          swp++;
+          swapped = true;
+        }
+        steps.push({ arr: a.slice(), fixed: fixed.slice(), cmp, swp, i: j, j: j + 1, done: false });
+      }
+      fixed[end] = true;
+      if (!swapped) {
+        for (let k = 0; k <= end; k++) fixed[k] = true;
+        break;
+      }
+    }
+    fixed.fill(true);
+    steps.push({ arr: a.slice(), fixed: fixed.slice(), cmp, swp, i: -1, j: -1, done: true });
+    return steps;
+  }
+
+  const quickSteps = recordQuickSort(baseArr);
+  const bubbleSteps = recordBubbleSort(baseArr);
+  // Shared operation clock so both run at identical step speed (Bubble finishes at ~4.80s, Quick finishes much earlier!)
+  const SORT_OPS_PER_SEC = (bubbleSteps.length - 1) / 4.82;
+
+  // =========================================================================
+  // RIGHT ARENA: SAME MAZE PATHFINDING RACE (DIJKSTRA vs A*)
+  // =========================================================================
+  // 21 cols x 11 rows architectural maze with open chambers + strategic walls
+  // '#' = wall, '.' = open
+  const MAZE_STR = [
+    '.....................',
+    '.###.#####...####.##.',
+    '.....#...#.....#.....',
+    '.###.#.#.#####.#.###.',
+    '...#...#.......#.....',
+    '.#.#.#####.###.###.#.',
+    '.#.......#.#.......#.',
+    '.#.#####.#.#.#####.#.',
+    '...#.....#...#.....#.',
+    '.###.#####.###.###...',
+    '.....................'
+  ];
+  const ROWS = MAZE_STR.length;
+  const COLS = MAZE_STR[0].length;
+  const START = { r: 9, c: 0 };
+  const GOAL = { r: 1, c: 20 };
+
+  function isWall(r, c) {
+    return r < 0 || r >= ROWS || c < 0 || c >= COLS || MAZE_STR[r][c] === '#';
+  }
+
+  function runPathfinder(useHeuristic) {
+    const key = (r, c) => r * COLS + c;
+    const dist = new Int32Array(ROWS * COLS).fill(99999);
+    const parent = new Int32Array(ROWS * COLS).fill(-1);
+    const closed = new Uint8Array(ROWS * COLS);
+
+    const startK = key(START.r, START.c);
+    const goalK = key(GOAL.r, GOAL.c);
+    dist[startK] = 0;
+
+    // Open list as array (small grid = 231 cells, exact deterministic tie-breaking)
+    const open = [{ r: START.r, c: START.c, g: 0, f: 0, order: 0 }];
+    const visitedOrder = [];
+    let seq = 1;
+    const dirs = [[0, 1], [-1, 0], [1, 0], [0, -1]];
+
+    while (open.length > 0) {
+      // Pick minimum f (tie-break by smaller h, then insertion order)
+      let bestIdx = 0;
+      for (let i = 1; i < open.length; i++) {
+        const a = open[i];
+        const b = open[bestIdx];
+        if (a.f < b.f || (a.f === b.f && a.g > b.g) || (a.f === b.f && a.g === b.g && a.order < b.order)) {
+          bestIdx = i;
+        }
+      }
+      const cur = open.splice(bestIdx, 1)[0];
+      const ck = key(cur.r, cur.c);
+      if (closed[ck]) continue;
+      closed[ck] = 1;
+      visitedOrder.push({ r: cur.r, c: cur.c, g: cur.g });
+
+      if (ck === goalK) break;
+
+      for (let d = 0; d < 4; d++) {
+        const nr = cur.r + dirs[d][0];
+        const nc = cur.c + dirs[d][1];
+        if (isWall(nr, nc)) continue;
+        const nk = key(nr, nc);
+        if (closed[nk]) continue;
+        const ng = cur.g + 1;
+        if (ng < dist[nk]) {
+          dist[nk] = ng;
+          parent[nk] = ck;
+          const h = useHeuristic ? (Math.abs(nr - GOAL.r) + Math.abs(nc - GOAL.c)) * 1.15 : 0;
+          open.push({ r: nr, c: nc, g: ng, f: ng + h, order: seq++ });
+        }
+      }
+    }
+
+    // Reconstruct shortest path
+    const path = [];
+    let curK = goalK;
+    while (curK !== -1) {
+      path.push({ r: Math.floor(curK / COLS), c: curK % COLS });
+      curK = parent[curK];
+    }
+    path.reverse();
+
+    return { visitedOrder, path, maxG: visitedOrder.reduce((m, v) => Math.max(m, v.g), 1) };
+  }
+
+  const dijkstraRes = runPathfinder(false);
+  const astarRes = runPathfinder(true);
+  // Shared expansion clock: Dijkstra reaches goal at ~4.15s, A* reaches goal much earlier!
+  const MAZE_CELLS_PER_SEC = dijkstraRes.visitedOrder.length / 4.15;
+
+  // =========================================================================
+  // DRAWING FUNCTIONS
+  // =========================================================================
+  function drawSortTrack(box, title, complexity, step, accent, isQuick) {
+    ctx.save();
+    ctx.fillStyle = C.well;
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1);
+
+    // Track header strip
+    const hx = box.x + 16;
+    const hy = box.y + 22;
+    ctx.fillStyle = accent;
+    ctx.fillRect(box.x, box.y, 3.5, box.h);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 14px ${FONT_SANS}`;
+    ctx.fillText(title, hx, hy);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(complexity, hx + 148, hy + 0.5);
+
+    // Telemetry counters right
+    ctx.textAlign = 'right';
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.fillStyle = step.done ? C.sage : accent;
+    ctx.fillText(step.done ? 'SORTED ✓' : 'RUNNING', box.x + box.w - 16, hy);
+
+    ctx.fillStyle = C.inkSoft;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(
+      `CMP ${String(step.cmp).padStart(3, '0')}   SWP ${String(step.swp).padStart(3, '0')}`,
+      box.x + box.w - 92,
+      hy
+    );
+
+    // Hairline under header
+    ctx.strokeStyle = C.rule;
+    ctx.beginPath();
+    ctx.moveTo(box.x + 12, box.y + 40);
+    ctx.lineTo(box.x + box.w - 12, box.y + 40);
+    ctx.stroke();
+
+    // 36 Bars
+    const padX = 18;
+    const barAreaX = box.x + padX;
+    const barAreaW = box.w - padX * 2;
+    const barBaseY = box.y + box.h - 22;
+    const maxBarH = box.h - 78;
+    const slotW = barAreaW / N_BARS;
+    const barW = Math.max(6, slotW - 3.5);
+
+    // Subtle horizontal measurement ticks
+    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= 3; k++) {
+      const ly = barBaseY - (maxBarH * k) / 3;
+      ctx.beginPath();
+      ctx.moveTo(barAreaX, ly);
+      ctx.lineTo(barAreaX + barAreaW, ly);
+      ctx.stroke();
+    }
+
+    for (let idx = 0; idx < N_BARS; idx++) {
+      const val = step.arr[idx];
+      const bh = (val / N_BARS) * maxBarH;
+      const bx = barAreaX + idx * slotW + (slotW - barW) * 0.5;
+      const by = barBaseY - bh;
+
+      let col = step.fixed[idx] ? (step.done ? accent : C.barDone) : C.barBase;
+      if (!step.done) {
+        if (isQuick && idx === step.p) col = C.gold;
+        else if (idx === step.i || idx === step.j) col = accent;
+      }
+
+      ctx.fillStyle = col;
+      ctx.fillRect(bx, by, barW, bh);
+    }
+
+    // Baseline hairline
+    ctx.strokeStyle = '#38404B';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(barAreaX, barBaseY + 0.5);
+    ctx.lineTo(barAreaX + barAreaW, barBaseY + 0.5);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawMazeTrack(box, title, subtitle, res, t, accent, isAstar) {
+    ctx.save();
+    ctx.fillStyle = C.well;
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1);
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(box.x, box.y, 3.5, box.h);
+
+    const totalVis = res.visitedOrder.length;
+    const rawCount = Math.floor(t * MAZE_CELLS_PER_SEC);
+    const visCount = Math.min(totalVis, Math.max(1, rawCount));
+    const reached = rawCount >= totalVis;
+    const reachTime = totalVis / MAZE_CELLS_PER_SEC;
+    const pathProg = reached ? Math.min(1, (t - reachTime) / 0.45) : 0;
+
+    // Header strip
+    const hx = box.x + 16;
+    const hy = box.y + 22;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 14px ${FONT_SANS}`;
+    ctx.fillText(title, hx, hy);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(subtitle, hx + 162, hy + 0.5);
+
+    ctx.textAlign = 'right';
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.fillStyle = reached ? C.gold : accent;
+    ctx.fillText(reached ? `PATH ${res.path.length - 1} ✓` : 'SCANNING', box.x + box.w - 16, hy);
+
+    ctx.fillStyle = C.inkSoft;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText(`VISITED ${String(visCount).padStart(3, '0')}`, box.x + box.w - 102, hy);
+
+    ctx.strokeStyle = C.rule;
+    ctx.beginPath();
+    ctx.moveTo(box.x + 12, box.y + 40);
+    ctx.lineTo(box.x + box.w - 12, box.y + 40);
+    ctx.stroke();
+
+    // Maze grid geometry
+    const padX = 20;
+    const padTop = 52;
+    const padBot = 16;
+    const cellW = Math.floor((box.w - padX * 2) / COLS);
+    const cellH = Math.floor((box.h - padTop - padBot) / ROWS);
+    const cell = Math.min(cellW, cellH);
+    const gridW = cell * COLS;
+    const gridH = cell * ROWS;
+    const gx0 = box.x + Math.floor((box.w - gridW) * 0.5);
+    const gy0 = box.y + padTop + Math.floor((box.h - padTop - padBot - gridH) * 0.5);
+
+    // Draw open floor & walls
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cx = gx0 + c * cell;
+        const cy = gy0 + r * cell;
+        if (MAZE_STR[r][c] === '#') {
+          ctx.fillStyle = C.wall;
+          ctx.fillRect(cx + 1, cy + 1, cell - 2, cell - 2);
+          ctx.fillStyle = C.wallEdge;
+          ctx.fillRect(cx + 1, cy + 1, cell - 2, 2);
+        } else {
+          ctx.fillStyle = '#14171A';
+          ctx.fillRect(cx + 1, cy + 1, cell - 2, cell - 2);
+        }
+      }
+    }
+
+    // Draw visited wavefront cells
+    for (let i = 0; i < visCount; i++) {
+      const v = res.visitedOrder[i];
+      const cx = gx0 + v.c * cell;
+      const cy = gy0 + v.r * cell;
+      const recency = (visCount - i) <= 8 && !reached ? 1 : 0;
+      const depthFrac = v.g / res.maxG;
+
+      if (recency) {
+        ctx.fillStyle = isAstar ? 'rgba(75, 164, 181, 0.78)' : 'rgba(212, 98, 75, 0.72)';
+      } else {
+        if (isAstar) {
+          ctx.fillStyle = `rgba(75, 164, 181, ${(0.16 + depthFrac * 0.24).toFixed(2)})`;
+        } else {
+          ctx.fillStyle = `rgba(90, 123, 153, ${(0.16 + depthFrac * 0.28).toFixed(2)})`;
+        }
+      }
+      ctx.fillRect(cx + 1.5, cy + 1.5, cell - 3, cell - 3);
+    }
+
+    // Draw final shortest path polyline once reached
+    if (pathProg > 0) {
+      const pts = res.path;
+      const maxSeg = (pts.length - 1) * pathProg;
+      ctx.save();
+      ctx.strokeStyle = C.gold;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const px = gx0 + (pts[i].c + 0.5) * cell;
+        const py = gy0 + (pts[i].r + 0.5) * cell;
+        if (i === 0) {
+          ctx.moveTo(px, py);
+        } else if (i <= maxSeg) {
+          ctx.lineTo(px, py);
+        } else {
+          const prev = pts[i - 1];
+          const frac = maxSeg - (i - 1);
+          if (frac > 0) {
+            const ppx = gx0 + (prev.c + 0.5) * cell;
+            const ppy = gy0 + (prev.r + 0.5) * cell;
+            ctx.lineTo(ppx + (px - ppx) * frac, ppy + (py - ppy) * frac);
+          }
+          break;
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Start (S) & Goal (G) markers
+    drawCellPin(gx0, gy0, cell, START.r, START.c, C.sage, 'S');
+    drawCellPin(gx0, gy0, cell, GOAL.r, GOAL.c, C.gold, 'G');
+
+    ctx.restore();
+  }
+
+  function drawCellPin(gx0, gy0, cell, r, c, color, label) {
+    const cx = gx0 + (c + 0.5) * cell;
+    const cy = gy0 + (r + 0.5) * cell;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, cy, cell * 0.34, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#121417';
+    ctx.font = `700 10px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx, cy + 0.5);
+  }
+
+  function drawChrome(t) {
+    // Top Swiss Header
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 20px ${FONT_SANS}`;
+    ctx.fillText('算法排序与寻路过程可视化', 36, 30);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText('SWISS BENCHMARK ARENA · QUICKSORT vs BUBBLESORT · DIJKSTRA vs A*', 36, 54);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 14px ${FONT_MONO}`;
+    ctx.fillText(`t = ${t.toFixed(2)}s / 5.00s`, W - 36, 30);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText('36-BAR ARRAY · 21×11 MAZE · LOCKED CLOCK', W - 36, 54);
+
+    // Arena section labels
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.fillText('01 / SORTING RACE · 同速操作序列竞速', 36, 86);
+    ctx.fillText('02 / PATHFINDING RACE · 同迷宫波前扩散对比', 660, 86);
+
+    // Center Swiss divider
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5, 78);
+    ctx.lineTo(W * 0.5, 650);
+    ctx.stroke();
+
+    // Bottom timeline ruler
+    const barX = 36;
+    const barW = 1208;
+    const barY = 678;
+
+    ctx.strokeStyle = '#282D35';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW, barY);
+    ctx.stroke();
+
+    const prog = Math.max(0, Math.min(1, t / DURATION));
+    ctx.strokeStyle = C.teal;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW * prog, barY);
+    ctx.stroke();
+
+    [0.9, 2.5, 4.2].forEach(kt => {
+      const kx = barX + (kt / DURATION) * barW;
+      ctx.strokeStyle = '#4B5360';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(kx, barY - 5);
+      ctx.lineTo(kx, barY + 5);
+      ctx.stroke();
+    });
+
+    ctx.fillStyle = C.gold;
+    ctx.beginPath();
+    ctx.arc(barX + barW * prog, barY, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.fillText('0.0s 起跑', barX, barY + 18);
+    ctx.textAlign = 'center';
+    ctx.fillText('2.5s 快速排序 & A* 率先收敛', barX + barW * 0.5, barY + 18);
+    ctx.textAlign = 'right';
+    ctx.fillText('5.0s 全员完赛', barX + barW, barY + 18);
+  }
+
+  function renderAt(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Step indices from shared operation clock
+    const ops = Math.floor(t * SORT_OPS_PER_SEC);
+    const qStep = quickSteps[Math.min(quickSteps.length - 1, ops)];
+    const bStep = bubbleSteps[Math.min(bubbleSteps.length - 1, ops)];
+
+    // Left Arena Boxes (Sorting)
+    drawSortTrack({ x: 36, y: 102, w: 584, h: 264 }, '快速排序 QUICKSORT', 'O(n log n)', qStep, C.teal, true);
+    drawSortTrack({ x: 36, y: 384, w: 584, h: 264 }, '冒泡排序 BUBBLESORT', 'O(n²)', bStep, C.coral, false);
+
+    // Right Arena Boxes (Pathfinding)
+    drawMazeTrack({ x: 660, y: 102, w: 584, h: 264 }, 'DIJKSTRA 均匀波前', 'UNIFORM BFS/COST', dijkstraRes, t, C.coral, false);
+    drawMazeTrack({ x: 660, y: 384, w: 584, h: 264 }, 'A* 启发式定向波前', 'MANHATTAN HEURISTIC', astarRes, t, C.teal, true);
+
+    drawChrome(t);
+  }
+
+  window.seekTo = function (sec) {
+    renderAt(sec);
+  };
+
+  renderAt(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderAt(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

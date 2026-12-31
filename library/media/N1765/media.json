@@ -1,0 +1,39 @@
+{
+  "id": "N1765",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 通用饰条贴图与建筑复用",
+      "alt": "基准态：空白哑光石膏素板。 光秃未雕花古典白模。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Trim Sheet Architectural Reuse (通用饰条贴图与建筑复用): 同一左母版右门廊对照：素白石膏板 + 光秃门廊白模 → 6 条通用雕花饰条母版 + 精致复用古典檐口",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1719/N1765/before",
+      "file": "before-3d85d3e5.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "3d85d3e5a4ab8193ada5bb5aa120dfd0c6bd2cab9615de1f8908511e53732b96",
+      "at": "2026-12-31T10:13:48"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 通用饰条贴图与建筑复用",
+      "alt": "终渲态：规整切分为 6 条雕花槽纹、线脚与铜边带。 精准映射母版统一线脚，瞬间厚重精致。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Trim Sheet Architectural Reuse (通用饰条贴图与建筑复用): 同一左母版右门廊对照：素白石膏板 + 光秃门廊白模 → 6 条通用雕花饰条母版 + 精致复用古典檐口",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1719/N1765/after",
+      "file": "after-cc21618d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "cc21618d2590a749e3d273270cbf886d7fd2ebb64fdced6628029774e0f93726",
+      "at": "2026-12-31T10:13:48"
+    }
+  ]
+}

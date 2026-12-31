@@ -1,0 +1,39 @@
+{
+  "id": "N1748",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 参数化建筑表皮与泰森网格",
+      "alt": "基准态：平滑无缝纯白弧形壳体素模。 无透射投影的平缓灰影。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Parametric Voronoi Facade (参数化建筑表皮与泰森网格): 同一曲面中庭壳体锁死对照：纯白均质平滑素模 → 泰森多边形渐开开孔表皮投射蜂巢阳光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1692/N1748/before",
+      "file": "before-d6a60cb4.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "d6a60cb47ddf32a1de091ba8b7c27ab831c7e3180d3918be5e7b9b1552a13f51",
+      "at": "2026-12-31T09:52:43"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 参数化建筑表皮与泰森网格",
+      "alt": "终渲态：开孔率沿左上吸引点连续渐变，结构层次丰富。 温暖斜阳穿透表皮，洒出流动蜂巢光影。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Parametric Voronoi Facade (参数化建筑表皮与泰森网格): 同一曲面中庭壳体锁死对照：纯白均质平滑素模 → 泰森多边形渐开开孔表皮投射蜂巢阳光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1692/N1748/after",
+      "file": "after-c32d657e.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "c32d657ee2aed237fd09250ffd69d69cc18746b93c6729a13f80d4c752939543",
+      "at": "2026-12-31T09:52:43"
+    }
+  ]
+}

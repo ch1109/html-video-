@@ -1,0 +1,39 @@
+{
+  "id": "N2046",
+  "items": [
+    {
+      "role": "audio",
+      "subject": "算法混响与风格化尾音塑形",
+      "alt": "四段对照：纯干钢琴琶音 → 明亮板式 (1.2s) → 深邃大厅 (2.4s) → 超长空灵扩散 (4.5s)",
+      "tool": "Gemini App 离线 DSP Python (48kHz 16-bit 立体声)",
+      "prompt": "48kHz stereo acoustic DSP study for Algorithmic Reverb Tail Shaping (算法混响与风格化尾音塑形): 四段对照：纯干钢琴琶音 → 明亮板式 (1.2s) → 深邃大厅 (2.4s) → 超长空灵扩散 (4.5s) with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2174/N2046/audio",
+      "file": "audio-d6d9e002.wav",
+      "type": "audio",
+      "seconds": 15.0,
+      "lufs": -12.7,
+      "qualityScore": 96,
+      "sha": "d6d9e002e8ea6ff249a6c38ad8e7e34ec81a81094b5b47497a42d827a85aa7e5",
+      "at": "2026-12-31T18:21:19"
+    },
+    {
+      "role": "example",
+      "subject": "算法混响与风格化尾音塑形 · 声学频谱波形图",
+      "alt": "四段对照：纯干钢琴琶音 → 明亮板式 (1.2s) → 深邃大厅 (2.4s) → 超长空灵扩散 (4.5s)（1600×900 STFT 频谱图）",
+      "tool": "Gemini App 离线 DSP Python (PIL)",
+      "prompt": "48kHz stereo acoustic DSP study for Algorithmic Reverb Tail Shaping (算法混响与风格化尾音塑形): 四段对照：纯干钢琴琶音 → 明亮板式 (1.2s) → 深邃大厅 (2.4s) → 超长空灵扩散 (4.5s) with synchronized 1600x900 dark slate spectrogram.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F17-P1/W2174/N2046/spectrogram",
+      "file": "example-77c9b3d1.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "qualityScore": 96,
+      "sha": "77c9b3d1e1cf54462ac45ab629db9ba9790474b9a5cb3fcf6d89eeb57513592f",
+      "at": "2026-12-31T18:21:19"
+    }
+  ]
+}

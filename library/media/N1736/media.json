@@ -1,0 +1,39 @@
+{
+  "id": "N1736",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 冰裂与锤纹压花玻璃",
+      "alt": "处理前基准：清晰锐利穿透背景枝叶。 无竖向光学折射纹理。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Frosted, Fluted & Hammered Glass (冰裂与锤纹压花玻璃): 同一三片透明玻璃与背后植物窗框锁死对照：普通清晰平板玻璃 → 左丝滑磨砂/中纵向长虹/右锤纹冰裂压花折射",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1668/N1736/before",
+      "file": "before-626069b9.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "626069b9ec1d479e2482e4a7ed2495ca9084dcc7042f442835fade5e5782fb82",
+      "at": "2026-12-31T09:26:15"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 冰裂与锤纹压花玻璃",
+      "alt": "处理后对照：呈现柔和均匀雾化剪影，透光而不透形。 植物化作规整竖向拉伸的半透明彩色波纹。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Frosted, Fluted & Hammered Glass (冰裂与锤纹压花玻璃): 同一三片透明玻璃与背后植物窗框锁死对照：普通清晰平板玻璃 → 左丝滑磨砂/中纵向长虹/右锤纹冰裂压花折射",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1668/N1736/after",
+      "file": "after-01a18a89.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "01a18a8984723ba8668490714977daf78eece1acfd0870d2eefb9ff6818f7895",
+      "at": "2026-12-31T09:26:15"
+    }
+  ]
+}

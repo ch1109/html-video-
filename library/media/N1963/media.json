@@ -1,0 +1,61 @@
+{
+  "id": "N1963",
+  "items": [
+    {
+      "role": "video",
+      "subject": "站内信息卡与外链引导贴",
+      "alt": "右上安全区滑入克制双行胶囊引导贴指引往期关联内容",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Info Card & Next-Watch Pill (站内信息卡与外链引导贴) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2037/N1963/video",
+      "file": "video-6e54a39f.mp4",
+      "poster": "video-6e54a39f.jpg",
+      "code": "video-6e54a39f.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "6e54a39fb112097f71d4ee1276c4a10e6b36ac64db689c60fa99dfa3ac30d502",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 站内信息卡与外链引导贴",
+      "alt": "右上安全区滑入克制双行胶囊引导贴指引往期关联内容",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Info Card & Next-Watch Pill (站内信息卡与外链引导贴) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2037/N1963/kf1",
+      "file": "kf1-6e54a39f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "f0003345c72a2793443bd8a5e6c0b5efc48146cd30e3ed14823b1f8aaf6d88a5",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 站内信息卡与外链引导贴",
+      "alt": "右上安全区滑入克制双行胶囊引导贴指引往期关联内容",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Info Card & Next-Watch Pill (站内信息卡与外链引导贴) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2037/N1963/kf2",
+      "file": "kf2-6e54a39f.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "8fe8541f08da610e770abb90244495937d015e4fb11294fb334313b63bd6be00",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

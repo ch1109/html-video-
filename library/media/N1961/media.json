@@ -1,0 +1,61 @@
+{
+  "id": "N1961",
+  "items": [
+    {
+      "role": "video",
+      "subject": "章节书签与跳转提示签",
+      "alt": "右上角轻巧弹出带等宽时间码的章节跳转胶囊书签签条",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Chapter Bookmark & Jump Tag (章节书签与跳转提示签) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2034/N1961/video",
+      "file": "video-e06bdf99.mp4",
+      "poster": "video-e06bdf99.jpg",
+      "code": "video-e06bdf99.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "e06bdf99160934184c1b949153dc184dd00e5490cacb97beabcc656b8754c143",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 章节书签与跳转提示签",
+      "alt": "右上角轻巧弹出带等宽时间码的章节跳转胶囊书签签条",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Chapter Bookmark & Jump Tag (章节书签与跳转提示签) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2034/N1961/kf1",
+      "file": "kf1-e06bdf99.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "7866a20235298a5a50ac86354d8fcef2bc630fc19f65f69f9e986c851494faa8",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 章节书签与跳转提示签",
+      "alt": "右上角轻巧弹出带等宽时间码的章节跳转胶囊书签签条",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Chapter Bookmark & Jump Tag (章节书签与跳转提示签) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2034/N1961/kf2",
+      "file": "kf2-e06bdf99.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "1ff6c85cc013947db6f9e4519e713ef19f12f0592ac4b6c9f6c54693787668de",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

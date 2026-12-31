@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1754 网格径向波纹错峰展开</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F7F6F2;
+    color: #111113;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="leftGridClip">
+      <rect x="64" y="168" width="546" height="394"/>
+    </clipPath>
+    <clipPath id="rightGridClip">
+      <rect x="670" y="168" width="546" height="394"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#F7F6F2"/>
+
+  <!-- Top Editorial Header -->
+  <g id="header">
+    <rect x="64" y="34" width="54" height="22" fill="#111113"/>
+    <text x="91" y="49" text-anchor="middle" fill="#F7F6F2" font-size="11" font-weight="600" letter-spacing="0.08em" class="mono">W1754</text>
+    <text x="132" y="51" fill="#111113" font-size="20" font-weight="600" letter-spacing="-0.01em">网格径向波纹错峰展开</text>
+    <text x="360" y="50" fill="#6E6D68" font-size="12" letter-spacing="0.06em" class="mono">4×6 STAGGERED WAVEFRONT · DIAGONAL VS RADIAL</text>
+
+    <text x="1216" y="49" text-anchor="end" fill="#6E6D68" font-size="12" letter-spacing="0.04em" class="mono">
+      <tspan>CYCLE 4.00s</tspan>
+      <tspan dx="14" fill="#111113" font-weight="600" id="timeReadout">T = 0.00s</tspan>
+    </text>
+    <line x1="64" y1="74" x2="1216" y2="74" stroke="#111113" stroke-width="1.5"/>
+  </g>
+
+  <!-- Left Matrix Header -->
+  <g id="leftHeader">
+    <rect x="64" y="102" width="10" height="10" fill="#1D56C8"/>
+    <text x="82" y="111" fill="#1D56C8" font-size="11" font-weight="600" letter-spacing="0.08em" class="mono">A · 左上角对角线波纹延迟展开</text>
+    <text x="610" y="111" text-anchor="end" fill="#6E6D68" font-size="11" class="mono">d(r,c) = r + c</text>
+    <text x="64" y="138" fill="#111113" font-size="15" font-weight="600">曼哈顿对角线波前 · 线性扫描感</text>
+    <text id="leftActiveCount" x="610" y="138" text-anchor="end" fill="#1D56C8" font-size="12" font-weight="600" class="mono">ACTIVE 00 / 24</text>
+    <line x1="64" y1="152" x2="610" y2="152" stroke="#D8D6CE" stroke-width="1"/>
+  </g>
+
+  <!-- Vertical Center Divider -->
+  <line x1="640" y1="96" x2="640" y2="574" stroke="#D8D6CE" stroke-width="1"/>
+
+  <!-- Right Matrix Header -->
+  <g id="rightHeader">
+    <circle cx="675" cy="107" r="5" fill="#D93829"/>
+    <text x="688" y="111" fill="#D93829" font-size="11" font-weight="600" letter-spacing="0.08em" class="mono">B · 中心点径向欧氏距离波纹展开</text>
+    <text x="1216" y="111" text-anchor="end" fill="#6E6D68" font-size="11" class="mono">d(r,c) = √((r−1.5)² + (c−2.5)²)</text>
+    <text x="670" y="138" fill="#111113" font-size="15" font-weight="600">中心径向同心波前 · 聚焦扩散感</text>
+    <text id="rightActiveCount" x="1216" y="138" text-anchor="end" fill="#D93829" font-size="12" font-weight="600" class="mono">ACTIVE 00 / 24</text>
+    <line x1="670" y1="152" x2="1216" y2="152" stroke="#D8D6CE" stroke-width="1"/>
+  </g>
+
+  <!-- Left 4x6 Grid Container -->
+  <g id="leftGrid"></g>
+  <!-- Left Diagonal Wavefront Overlay -->
+  <g clip-path="url(#leftGridClip)" pointer-events="none">
+    <line id="diagWaveLine" x1="64" y1="168" x2="64" y2="168" stroke="#1D56C8" stroke-width="1.5" stroke-dasharray="5 4" opacity="0"/>
+    <!-- Origin Crosshair at top-left tile center -->
+    <g id="leftOriginMarker" transform="translate(105, 211)">
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#1D56C8" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Right 4x6 Grid Container -->
+  <g id="rightGrid"></g>
+  <!-- Right Radial Wavefront Overlay -->
+  <g clip-path="url(#rightGridClip)" pointer-events="none">
+    <circle id="radialWaveCircle" cx="943" cy="365" r="0" fill="none" stroke="#D93829" stroke-width="1.5" stroke-dasharray="5 4" opacity="0"/>
+    <!-- Center Origin Crosshair -->
+    <g id="rightOriginMarker" transform="translate(943, 365)">
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#D93829" stroke-width="1.2"/>
+      <line x1="0" y1="-10" x2="0" y2="10" stroke="#D93829" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="4" fill="#F7F6F2" stroke="#D93829" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Bottom Wavefront Phase Indicator -->
+  <g id="footer">
+    <line x1="64" y1="594" x2="1216" y2="594" stroke="#D8D6CE" stroke-width="1"/>
+
+    <text x="64" y="622" fill="#6E6D68" font-size="11" font-weight="600" letter-spacing="0.08em" class="mono">WAVEFRONT PHASE INDICATOR · 波前相位进度</text>
+    <text id="phaseReadout" x="1216" y="622" text-anchor="end" fill="#111113" font-size="12" font-weight="700" class="mono">φ = 0.00 · STANDBY</text>
+
+    <!-- Thin precision phase track -->
+    <rect x="64" y="638" width="1152" height="4" fill="#E6E4DC"/>
+    <rect id="phaseBarLeft" x="64" y="638" width="0" height="2" fill="#1D56C8"/>
+    <rect id="phaseBarRight" x="64" y="640" width="0" height="2" fill="#D93829"/>
+    <circle id="phaseThumb" cx="64" cy="640" r="4.5" fill="#111113" stroke="#F7F6F2" stroke-width="1.5"/>
+
+    <!-- Phase axis ticks -->
+    <g fill="#8A8983" font-size="10" class="mono">
+      <text x="64" y="662">φ = 0.00 (ORIGIN)</text>
+      <text x="352" y="662" text-anchor="middle">φ = 0.25</text>
+      <text x="640" y="662" text-anchor="middle">φ = 0.50</text>
+      <text x="928" y="662" text-anchor="middle">φ = 0.75</text>
+      <text x="1216" y="662" text-anchor="end">φ = 1.00 (FULL MATRIX)</text>
+    </g>
+
+    <text x="64" y="694" fill="#8A8983" font-size="10" letter-spacing="0.06em" class="mono">SWISS GRID CHOREOGRAPHY · 24 TILES × 2 · DETERMINISTIC SEEK</text>
+    <text x="1216" y="694" text-anchor="end" fill="#8A8983" font-size="10" letter-spacing="0.06em" class="mono">F07-P1-08 · 1280×720</text>
+  </g>
+</svg>
+
+<script>
+(function () {
+  const DURATION = 4.0;
+  const WAVE_START = 0.25;
+  const WAVE_SPREAD = 2.05; // Time for wavefront to travel from d=0 to d=1
+  const TILE_ANIM_DUR = 0.55; // Individual tile unfold duration
+
+  const ROWS = 4;
+  const COLS = 6;
+  const TILE_W = 82;
+  const TILE_H = 86;
+  const GAP_X = 10;
+  const GAP_Y = 12;
+
+  const LEFT_X0 = 64;
+  const RIGHT_X0 = 670;
+  const GRID_Y0 = 174;
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function easeOutCubic(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    return 1 - Math.pow(1 - u, 3);
+  }
+
+  function easeOutBack(u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    const c1 = 1.25;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function lerpColor(hexA, hexB, t) {
+    const a = parseInt(hexA.slice(1), 16);
+    const b = parseInt(hexB.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+    const bl = Math.round(lerp(a & 255, b & 255, t));
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  const maxDiag = (ROWS - 1) + (COLS - 1); // 8
+  const maxRadial = Math.hypot(1.5, 2.5);  // ~2.915476
+
+  function buildGrid(containerId, x0, mode, accentHex) {
+    const container = document.getElementById(containerId);
+    const tiles = [];
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const idx = r * COLS + c + 1;
+        const label = idx < 10 ? `0${idx}` : `${idx}`;
+        const x = x0 + c * (TILE_W + GAP_X);
+        const y = GRID_Y0 + r * (TILE_H + GAP_Y);
+        const cx = x + TILE_W / 2;
+        const cy = y + TILE_H / 2;
+
+        const dNorm = mode === 'diag'
+          ? (r + c) / maxDiag
+          : Math.hypot(r - 1.5, c - 2.5) / maxRadial;
+
+        const delaySec = dNorm * WAVE_SPREAD;
+
+        // Static ghost slot frame
+        const ghost = document.createElementNS(SVG_NS, 'rect');
+        ghost.setAttribute('x', x.toFixed(1));
+        ghost.setAttribute('y', y.toFixed(1));
+        ghost.setAttribute('width', String(TILE_W));
+        ghost.setAttribute('height', String(TILE_H));
+        ghost.setAttribute('fill', 'none');
+        ghost.setAttribute('stroke', '#E2E0D8');
+        ghost.setAttribute('stroke-width', '1');
+        container.appendChild(ghost);
+
+        // Animated tile group centered at (cx, cy)
+        const g = document.createElementNS(SVG_NS, 'g');
+        const rect = document.createElementNS(SVG_NS, 'rect');
+        rect.setAttribute('x', (-TILE_W / 2).toFixed(1));
+        rect.setAttribute('y', (-TILE_H / 2).toFixed(1));
+        rect.setAttribute('width', String(TILE_W));
+        rect.setAttribute('height', String(TILE_H));
+        g.appendChild(rect);
+
+        // Corner accent tick inside tile
+        const corner = document.createElementNS(SVG_NS, 'rect');
+        corner.setAttribute('x', (-TILE_W / 2 + 8).toFixed(1));
+        corner.setAttribute('y', (-TILE_H / 2 + 8).toFixed(1));
+        corner.setAttribute('width', '6');
+        corner.setAttribute('height', '2');
+        g.appendChild(corner);
+
+        // Tile index number
+        const num = document.createElementNS(SVG_NS, 'text');
+        num.setAttribute('x', '0');
+        num.setAttribute('y', '4');
+        num.setAttribute('text-anchor', 'middle');
+        num.setAttribute('font-size', '22');
+        num.setAttribute('font-weight', '700');
+        num.setAttribute('class', 'mono');
+        num.textContent = label;
+        g.appendChild(num);
+
+        // Tiny delay readout
+        const dTxt = document.createElementNS(SVG_NS, 'text');
+        dTxt.setAttribute('x', '0');
+        dTxt.setAttribute('y', '26');
+        dTxt.setAttribute('text-anchor', 'middle');
+        dTxt.setAttribute('font-size', '9');
+        dTxt.setAttribute('class', 'mono');
+        dTxt.textContent = `+${delaySec.toFixed(2)}s`;
+        g.appendChild(dTxt);
+
+        container.appendChild(g);
+        tiles.push({ r, c, cx, cy, dNorm, delaySec, accentHex, g, rect, corner, num, dTxt });
+      }
+    }
+    return tiles;
+  }
+
+  const leftTiles = buildGrid('leftGrid', LEFT_X0, 'diag', '#1D56C8');
+  const rightTiles = buildGrid('rightGrid', RIGHT_X0, 'radial', '#D93829');
+
+  const timeReadout = document.getElementById('timeReadout');
+  const leftActiveCount = document.getElementById('leftActiveCount');
+  const rightActiveCount = document.getElementById('rightActiveCount');
+  const diagWaveLine = document.getElementById('diagWaveLine');
+  const radialWaveCircle = document.getElementById('radialWaveCircle');
+  const phaseReadout = document.getElementById('phaseReadout');
+  const phaseBarLeft = document.getElementById('phaseBarLeft');
+  const phaseBarRight = document.getElementById('phaseBarRight');
+  const phaseThumb = document.getElementById('phaseThumb');
+
+  function updateTile(tile, t) {
+    const tStart = WAVE_START + tile.delaySec;
+    const rawU = (t - tStart) / TILE_ANIM_DUR;
+
+    if (rawU <= 0) {
+      tile.g.setAttribute('transform', `translate(${tile.cx.toFixed(1)}, ${tile.cy.toFixed(1)}) scale(0.72)`);
+      tile.g.setAttribute('opacity', '0.26');
+      tile.rect.setAttribute('fill', '#ECEAE2');
+      tile.corner.setAttribute('fill', '#C7C5BD');
+      tile.num.setAttribute('fill', '#9A9993');
+      tile.dTxt.setAttribute('fill', '#AEADA7');
+      return false;
+    }
+
+    const u = Math.min(1, rawU);
+    const scale = lerp(0.72, 1.0, easeOutBack(u));
+    const opacity = lerp(0.26, 1.0, easeOutCubic(Math.min(1, u * 1.4)));
+    tile.g.setAttribute('transform', `translate(${tile.cx.toFixed(1)}, ${tile.cy.toFixed(1)}) scale(${scale.toFixed(4)})`);
+    tile.g.setAttribute('opacity', opacity.toFixed(3));
+
+    // Leading-edge accent flash that settles cleanly into Swiss carbon #111113
+    const settle = easeOutCubic(Math.max(0, (u - 0.18) / 0.82));
+    tile.rect.setAttribute('fill', lerpColor(tile.accentHex, '#111113', settle));
+    tile.corner.setAttribute('fill', tile.accentHex);
+    tile.num.setAttribute('fill', '#F7F6F2');
+    tile.dTxt.setAttribute('fill', lerpColor('#F7F6F2', '#8B8E96', settle));
+    return true;
+  }
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    timeReadout.textContent = `T = ${t.toFixed(2)}s`;
+
+    // Update all tiles
+    let leftCount = 0;
+    for (let i = 0; i < leftTiles.length; i++) {
+      if (updateTile(leftTiles[i], t)) leftCount++;
+    }
+    let rightCount = 0;
+    for (let i = 0; i < rightTiles.length; i++) {
+      if (updateTile(rightTiles[i], t)) rightCount++;
+    }
+
+    leftActiveCount.textContent = `ACTIVE ${String(leftCount).padStart(2, '0')} / 24`;
+    rightActiveCount.textContent = `ACTIVE ${String(rightCount).padStart(2, '0')} / 24`;
+
+    // Wavefront phase phi in [0, 1]
+    const rawPhi = (t - WAVE_START) / WAVE_SPREAD;
+    const phi = Math.max(0, Math.min(1, rawPhi));
+
+    // Bottom phase bar
+    const barW = phi * 1152;
+    phaseBarLeft.setAttribute('width', barW.toFixed(2));
+    phaseBarRight.setAttribute('width', barW.toFixed(2));
+    phaseThumb.setAttribute('cx', (64 + barW).toFixed(2));
+
+    if (t < WAVE_START) {
+      phaseReadout.textContent = 'φ = 0.00 · STANDBY';
+    } else if (rawPhi < 1) {
+      phaseReadout.textContent = `φ = ${phi.toFixed(2)} · PROPAGATING`;
+    } else {
+      phaseReadout.textContent = 'φ = 1.00 · MATRIX COMPLETE';
+    }
+
+    // Visual wavefront guide overlays (fade out smoothly after phi = 1)
+    const waveOpacity = rawPhi <= 0 ? 0 : (rawPhi < 1 ? 0.72 : Math.max(0, 0.72 * (1 - (t - (WAVE_START + WAVE_SPREAD)) / 0.45)));
+
+    // Left diagonal wavefront line: passes through (x0 + c*dx, y0 + r*dy) with r+c = phi*8
+    // Center of tile (0,0) is (105, 217); tile (3,5) is (565, 511)
+    const dSpan = phi * 8;
+    const sx = 92;  // TILE_W + GAP_X
+    const sy = 98;  // TILE_H + GAP_Y
+    // Line equation: (x - 105)/sx + (y - 217)/sy = dSpan
+    const xAtTop = 105 + (dSpan - (168 - 217) / sy) * sx;
+    const xAtBot = 105 + (dSpan - (562 - 217) / sy) * sx;
+    diagWaveLine.setAttribute('x1', xAtTop.toFixed(1));
+    diagWaveLine.setAttribute('y1', '168');
+    diagWaveLine.setAttribute('x2', xAtBot.toFixed(1));
+    diagWaveLine.setAttribute('y2', '562');
+    diagWaveLine.setAttribute('opacity', waveOpacity.toFixed(3));
+
+    // Right radial wavefront circle: centered at (943, 365), max radius ~ 274px
+    const radR = phi * 278;
+    radialWaveCircle.setAttribute('r', radR.toFixed(2));
+    radialWaveCircle.setAttribute('opacity', waveOpacity.toFixed(3));
+  }
+
+  let autoPlay = true;
+  let rafId = null;
+  let startTs = null;
+
+  window.seekTo = function (sec) {
+    autoPlay = false;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(sec);
+  };
+
+  function tick(ts) {
+    if (!autoPlay) return;
+    if (startTs === null) startTs = ts;
+    const elapsed = ((ts - startTs) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  render(0);
+  rafId = requestAnimationFrame(tick);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

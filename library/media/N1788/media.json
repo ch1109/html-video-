@@ -1,0 +1,27 @@
+{
+  "id": "N1788",
+  "items": [
+    {
+      "role": "video",
+      "subject": "视口进度触发与吸顶固定叙事",
+      "alt": "纯白画册底模拟产品长页视口滚动框架，右侧细刻度显示 0%→100% 滚动进度，左侧镜头模组吸顶固定并随进度分三幕展开层。",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Deterministic 4.0s 1280x720 60fps zero-external-link Swiss kinetic HTML/Canvas animation for Scroll-Linked Sticky Storytelling (视口进度触发与吸顶固定叙事) with window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F07-P1/W1758/N1788/video",
+      "file": "video-c38b53fa.mp4",
+      "poster": "video-c38b53fa.jpg",
+      "code": "video-c38b53fa.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 4.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "c38b53fa7df0b848548ceaec65fa58f8871dc028ccb5c9f7b421e055383d4342",
+      "at": "2026-12-31T10:53:58"
+    }
+  ]
+}

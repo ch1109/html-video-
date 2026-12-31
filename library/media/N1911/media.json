@@ -1,0 +1,39 @@
+{
+  "id": "N1911",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 正面闷浊瓶",
+      "alt": "透明玻璃透射背打光（Before：正面平光导致玻璃发暗浑浊。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Transmitted Glass Backlighting (透明玻璃透射背打光): 正面闷浊瓶 vs 透射背打光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1950/N1911/before",
+      "file": "before-42e8f2b6.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "3b22616e0267f365073824e323feedeab501a84e3f6d04e26f5107a2866b130d",
+      "at": "2026-12-31T14:22:00"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 透射背打光",
+      "alt": "透明玻璃透射背打光（After：背光穿透燃起璀璨琥珀金透光。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Transmitted Glass Backlighting (透明玻璃透射背打光): 正面闷浊瓶 vs 透射背打光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1950/N1911/after",
+      "file": "after-15decbb6.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "bd5ca121e8f9f99f7c4f2296f18b64a319c783daa44cfa9933bba7a0a65903fb",
+      "at": "2026-12-31T14:22:00"
+    }
+  ]
+}

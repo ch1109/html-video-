@@ -1,0 +1,39 @@
+{
+  "id": "N1742",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 条纹韵律与细条纹肌理",
+      "alt": "处理前基准：呆板笨重等宽黑白宽条。 线条粗硬缺乏柔和平衡感。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Pinstripe, Breton & Rhythmic Stripe (条纹韵律与细条纹肌理): 同一暖白三列展板锁死对照：三列刻板等宽黑白宽条纹 → 左细针条纹 / 中经典航海等宽 / 右宽窄韵律条纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1675/N1742/before",
+      "file": "before-a6ef23b7.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "a6ef23b77d39369d9ec7558efe4a561d86b367a0e268e2c6ec6206fdb8374f8f",
+      "at": "2026-12-31T09:28:21"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 条纹韵律与细条纹肌理",
+      "alt": "处理后对照：收细为疏朗纤巧藏青细线，克制而富于书卷气。 重构为等宽等距经典藏青象牙白韵律，稳重均衡。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Pinstripe, Breton & Rhythmic Stripe (条纹韵律与细条纹肌理): 同一暖白三列展板锁死对照：三列刻板等宽黑白宽条纹 → 左细针条纹 / 中经典航海等宽 / 右宽窄韵律条纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1675/N1742/after",
+      "file": "after-83dad795.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "83dad795405cc46d954a81af2d232a41a5e1b0e3b3c1d813a9614afa9eb2104b",
+      "at": "2026-12-31T09:28:21"
+    }
+  ]
+}

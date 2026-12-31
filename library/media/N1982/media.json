@@ -1,0 +1,43 @@
+{
+  "id": "N1982",
+  "items": [
+    {
+      "role": "video",
+      "subject": "表演式自传纪实",
+      "alt": "阳光青苔老宅天井坐门槛回望切泛黄空白相纸与老磁带静物",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Performative Autobiographical Doc (表演式自传纪实): 1280x720 30fps 8.0s demonstrating 4-act timeline (故地回望, 旧物引线, 今昔对照, 独白落幕).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2074/N1982/video",
+      "file": "video-9ea4f3c0.mp4",
+      "poster": "video-9ea4f3c0.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "9ea4f3c0132e0b2c69a396d62e99c834e10195c0557d6a7f5c4c722083c925c1",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "表演式自传纪实 · 主幕帧",
+      "alt": "阳光青苔老宅天井坐门槛回望切泛黄空白相纸与老磁带静物",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Performative Autobiographical Doc (表演式自传纪实): 1280x720 30fps 8.0s demonstrating 4-act timeline (故地回望, 旧物引线, 今昔对照, 独白落幕).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2074/N1982/cover",
+      "file": "example-54c19288.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "4fc257eb0ca4a4d2998be8a2d9fabbdceb69eedbdcfd9c19d4a2f065755152d7",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

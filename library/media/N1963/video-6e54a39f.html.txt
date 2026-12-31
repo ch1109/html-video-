@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-14 · 站内信息卡与外链引导贴</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #D4CFC6;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+  const isExport = new URLSearchParams(location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function norm(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+
+  function bezier(x, x1, y1, x2, y2) {
+    x = clamp(x, 0, 1);
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const u = 1 - t;
+      const bx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t;
+      const dbx = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dbx) < 1e-6) break;
+      t = clamp(t - (bx - x) / dbx, 0, 1);
+    }
+    const u = 1 - t;
+    return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+  }
+  const easeOut = x => bezier(x, 0.22, 1, 0.36, 1);
+  const easeIn = x => bezier(x, 0.64, 0, 0.78, 0);
+
+  function roundRectPath(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function drawTutorialFeatureBackdrop(sec) {
+    // Warm-gray studio cinematography tutorial feature backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#DCD7CE');
+    bg.addColorStop(0.55, '#CFC9BE');
+    bg.addColorStop(1, '#C2BBB0');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft daylight gradient pool in center
+    const pool = ctx.createRadialGradient(540, 390, 40, 540, 390, 480);
+    pool.addColorStop(0, 'rgba(255, 252, 246, 0.45)');
+    pool.addColorStop(1, 'rgba(255, 252, 246, 0)');
+    ctx.fillStyle = pool;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle unobstructed center tutorial subject: overhead 180-degree blocking schematic
+    ctx.save();
+    const cx = 560, cy = 410, R = 175;
+
+    // 180-degree safe semicircle arc
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI, false);
+    ctx.fillStyle = 'rgba(42, 54, 66, 0.05)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(42, 54, 66, 0.22)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Dashed axis-of-action line
+    ctx.save();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = 'rgba(198, 69, 48, 0.42)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - R - 50, cy);
+    ctx.lineTo(cx + R + 50, cy);
+    ctx.stroke();
+    ctx.restore();
+
+    // Two subject markers A and B on the axis
+    [cx - 95, cx + 95].forEach((sx, idx) => {
+      ctx.beginPath();
+      ctx.arc(sx, cy, 18, 0, Math.PI * 2);
+      ctx.fillStyle = '#2B323B';
+      ctx.fill();
+      ctx.fillStyle = '#F6F3EC';
+      ctx.font = `600 13px ${MONO}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(idx === 0 ? 'A' : 'B', sx, cy + 0.5);
+    });
+
+    // Camera position gliding gently along lower 180-degree safe arc
+    const camAngle = Math.PI * 0.34 + Math.sin(sec * 0.85) * 0.28;
+    const camX = cx + Math.cos(camAngle) * R;
+    const camY = cy + Math.sin(camAngle) * R;
+
+    // Subtle field-of-view cone toward center
+    ctx.beginPath();
+    ctx.moveTo(camX, camY);
+    ctx.lineTo(cx - 72, cy + 6);
+    ctx.lineTo(cx + 72, cy + 6);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(198, 69, 48, 0.07)';
+    ctx.fill();
+
+    // Camera dot
+    ctx.beginPath();
+    ctx.arc(camX, camY, 8, 0, Math.PI * 2);
+    ctx.fillStyle = '#C64530';
+    ctx.fill();
+
+    // Understated lower-left lesson caption
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(38, 42, 48, 0.45)';
+    ctx.font = `500 12px ${MONO}`;
+    ctx.fillText('LESSON 04 // CAMERA BLOCKING & EYELINE MATCH', 128, H - 78);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    sec = clamp(sec, 0, DURATION);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawTutorialFeatureBackdrop(sec);
+
+    // Upper-right safe area Info Card & Next-Watch Pill:
+    // 0.78 - 1.48s: Graceful X-axis slide-in (~0.90s visibly sliding in)
+    // 1.48 - 4.00s: Restrained gentle breathing hold (~2.50s settled)
+    // 4.00 - 4.95s: Clean X-axis retraction to right (~4.20s clearly exiting)
+    const enterT = easeOut(norm(sec, 0.78, 1.48));
+    const exitT = easeIn(norm(sec, 4.00, 4.92));
+    const holdP = norm(sec, 1.48, 4.00);
+    const vis = enterT * (1 - exitT);
+
+    if (vis > 0.004) {
+      const pillW = 432, pillH = 84;
+      const baseX = W - 128 - pillW; // 10% right safe margin
+      const baseY = 76;
+
+      const offsetX = lerp(96, 0, enterT) + lerp(0, 128, exitT);
+      const breathe = holdP > 0 && holdP < 1 ? 1 + Math.sin(holdP * Math.PI * 3) * 0.005 : 1;
+      const alpha = clamp(enterT * 1.25, 0, 1) * (1 - exitT);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(baseX + offsetX + pillW / 2, baseY + pillH / 2);
+      ctx.scale(breathe, breathe);
+      ctx.translate(-pillW / 2, -pillH / 2);
+
+      // Soft warm shadow
+      ctx.shadowColor = 'rgba(34, 30, 24, 0.14)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      roundRectPath(ctx, 0, 0, pillW, pillH, 16);
+      ctx.fillStyle = '#FAF8F4';
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // Crisp 1px perimeter hairline
+      roundRectPath(ctx, 0, 0, pillW, pillH, 16);
+      ctx.strokeStyle = 'rgba(28, 32, 38, 0.10)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Left miniature geometric thumbnail box (76 x 56)
+      const tx = 14, ty = 14, tw = 76, th = 56;
+      ctx.save();
+      roundRectPath(ctx, tx, ty, tw, th, 9);
+      ctx.fillStyle = '#1D242C';
+      ctx.fill();
+      ctx.clip();
+
+      // Inside miniature thumbnail: crisp 180° arc & axis diagram
+      ctx.strokeStyle = 'rgba(246, 243, 236, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(tx + tw / 2, ty + th * 0.44, 21, 0, Math.PI, false);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#D95D43';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(tx + 10, ty + th * 0.44);
+      ctx.lineTo(tx + tw - 10, ty + th * 0.44);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F6F3EC';
+      ctx.beginPath();
+      ctx.arc(tx + 24, ty + th * 0.44, 3.5, 0, Math.PI * 2);
+      ctx.arc(tx + tw - 24, ty + th * 0.44, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Delicate bottom progress bar inside thumbnail during hold
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.fillRect(tx, ty + th - 3, tw, 3);
+      ctx.fillStyle = '#D95D43';
+      ctx.fillRect(tx, ty + th - 3, tw * holdP, 3);
+      ctx.restore();
+
+      // Two-line concise typography
+      const textX = 106;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+
+      // Line 1: "相关推荐 ↗"
+      ctx.fillStyle = '#C64530';
+      ctx.font = `600 13px ${SANS}`;
+      ctx.fillText('相关推荐 ↗', textX, 29);
+
+      // Line 2: "深入理解 180° 轴线法则 · 06:42"
+      ctx.fillStyle = '#181C20';
+      ctx.font = `600 16px ${SANS}`;
+      ctx.fillText('深入理解 180° 轴线法则', textX, 55);
+
+      ctx.fillStyle = '#7A7E84';
+      ctx.font = `500 14px ${MONO}`;
+      ctx.fillText('· 06:42', textX + 190, 55.5);
+
+      ctx.restore();
+    }
+
+    if (!isExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(28, 32, 38, 0.12)';
+      ctx.lineWidth = 1;
+      const sx = 128, sy = 72, sw = W - 256, sh = H - 144, L = 12;
+      [[sx, sy, 1, 1], [sx + sw, sy, -1, 1], [sx, sy + sh, 1, -1], [sx + sw, sy + sh, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x + dx * L, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + dy * L);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const sec = ((now - start) / 1000) % DURATION;
+      render(sec);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

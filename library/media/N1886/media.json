@@ -1,0 +1,56 @@
+{
+  "id": "N1886",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 失焦跑焦反例",
+      "alt": "动态跟焦锁定（Before：焦点误落背景，主角面部模糊柔糊。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Follow Focus Eye-Lock (动态跟焦锁定): 失焦跑焦反例 vs 动态精准锁眼. 85mm f/1.4 跟焦锁定移动主角双眼，背景树影与行人柔和奶油化退散。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1914/N1886/before",
+      "file": "before-c1f41af8.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "9d2c6742148f0fe67631f9dd46f270313ae719d06231b982593c7591d367e3d1",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 动态精准锁眼",
+      "alt": "动态跟焦锁定（After：精准锁定双眼睫毛发丝刀锋锐利。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Follow Focus Eye-Lock (动态跟焦锁定): 失焦跑焦反例 vs 动态精准锁眼. 85mm f/1.4 跟焦锁定移动主角双眼，背景树影与行人柔和奶油化退散。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1914/N1886/after",
+      "file": "after-97637b8e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f26bc263ac10e61986fd8bca4994fbf62374202989c87616fba3f52b604e235e",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 动态精准锁眼",
+      "alt": "动态跟焦锁定（精准锁定双眼睫毛发丝刀锋锐利。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Follow Focus Eye-Lock (动态跟焦锁定): 失焦跑焦反例 vs 动态精准锁眼. 85mm f/1.4 跟焦锁定移动主角双眼，背景树影与行人柔和奶油化退散。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1914/N1886/example",
+      "file": "after-97637b8e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f26bc263ac10e61986fd8bca4994fbf62374202989c87616fba3f52b604e235e",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

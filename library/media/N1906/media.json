@@ -1,0 +1,39 @@
+{
+  "id": "N1906",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 冷白假棚光",
+      "alt": "烛火与动态闪烁光源（Before：冷白均匀假光脱离桌面烛火。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Candlelight Practical Falloff (烛火与动态闪烁光源): 冷白假棚光 vs 真实烛火光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1945/N1906/before",
+      "file": "before-c3af2185.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "d7d9ca3fe7e7ad872974c26583aa97c96cf649d8cf1c8a51a7856d2e543db945",
+      "at": "2026-12-31T14:21:12"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 真实烛火光",
+      "alt": "烛火与动态闪烁光源（After：1900K 金红火光近亮远暗快速衰落。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Candlelight Practical Falloff (烛火与动态闪烁光源): 冷白假棚光 vs 真实烛火光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1945/N1906/after",
+      "file": "after-1980c0dd.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "b884d9172f45397253f802631a98c68c30a5b3e3803d3d1d8323f9c66bdd0989",
+      "at": "2026-12-31T14:21:12"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1718",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 藤编镂空与草席自然肌理",
+      "alt": "处理前基准：均匀柔和浅暖散射。 素白空白无任何影子。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Woven Cane & Light Pattern (藤编镂空与草席自然肌理): 同一八角孔手工藤编屏风与浅白墙锁死对照：阴天散射无投影 → 35° 斜射暖阳镀上琥珀亮边与锐利几何八角光栅影",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1650/N1718/before",
+      "file": "before-ea8d3b0b.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "ea8d3b0bd4bcd5109802c6f2bafbf6705c2aa680975f41eb63dbd40cbb4c7d61",
+      "at": "2026-12-31T09:12:24"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 藤编镂空与草席自然肌理",
+      "alt": "处理后对照：受光边缘镀上温暖琥珀高光，立体交织清晰。 投射出清晰锐利的八角孔几何透光光栅影。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Woven Cane & Light Pattern (藤编镂空与草席自然肌理): 同一八角孔手工藤编屏风与浅白墙锁死对照：阴天散射无投影 → 35° 斜射暖阳镀上琥珀亮边与锐利几何八角光栅影",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1650/N1718/after",
+      "file": "after-718ac065.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "718ac06594be5f42cab099f6e3bc99a0620f2a1da9724292c48e921abdb6c34c",
+      "at": "2026-12-31T09:12:24"
+    }
+  ]
+}

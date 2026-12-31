@@ -1,0 +1,39 @@
+{
+  "id": "N1715",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 涂布铜版与哑粉印刷纸",
+      "alt": "处理前基准：深钴蓝平光近似其余两者。 光泽过渡微弱难辨。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Uncoated vs Matte vs Gloss Paper (涂布铜版与哑粉印刷纸): 同一三张弯折深钴蓝纸样锁死对照：正面平光反光近似 → 斜上方条形软箱高光区分粗纹全哑/哑粉丝缎/铜版镜面",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1647/N1715/before",
+      "file": "before-079fc585.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "079fc585a1ebed33c3c319dfaec613194c1d77f8a5024a75145dc3a21da97586",
+      "at": "2026-12-31T09:11:59"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 涂布铜版与哑粉印刷纸",
+      "alt": "处理后对照：全哑漫射无亮带，油墨下沉呈沉静粉质灰蓝。 拉出柔和宽幅丝缎光带，兼顾防反光与深邃色彩。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Uncoated vs Matte vs Gloss Paper (涂布铜版与哑粉印刷纸): 同一三张弯折深钴蓝纸样锁死对照：正面平光反光近似 → 斜上方条形软箱高光区分粗纹全哑/哑粉丝缎/铜版镜面",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1647/N1715/after",
+      "file": "after-9296a0d8.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "9296a0d83c96d75d0e70573329e10c57e2ddb8a72ab93c4cf4cf03ab4726b91c",
+      "at": "2026-12-31T09:11:59"
+    }
+  ]
+}

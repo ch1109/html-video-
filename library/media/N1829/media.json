@@ -1,0 +1,62 @@
+{
+  "id": "N1829",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 多层视差错速推拉转场",
+      "alt": "三层风景（松树/草径/雪山） → 城市高架桥夜景三层纵深（错速横移切片）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Multi-Layer Parallax Slide Transition (多层视差错速推拉转场): 三层风景（松树/草径/雪山） → 城市高架桥夜景三层纵深（错速横移切片）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1829/N1829/video",
+      "file": "video-d7b8eed7.mp4",
+      "poster": "video-d7b8eed7.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "d7b8eed74ec90662f3e9b5d42b449e618a2de50e906c8cff5edb9dc9076261ad",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 多层视差错速推拉转场",
+      "alt": "多层视差错速推拉转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Multi-Layer Parallax Slide Transition (多层视差错速推拉转场): 三层风景（松树/草径/雪山） → 城市高架桥夜景三层纵深（错速横移切片）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1829/N1829/a",
+      "file": "a-dc13c8ff.mp4",
+      "poster": "a-dc13c8ff.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "dc13c8ff5f16d16b0fe737f98994c3b75acb28f04f6c64e46800c8006877e5ac",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 多层视差错速推拉转场",
+      "alt": "多层视差错速推拉转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Multi-Layer Parallax Slide Transition (多层视差错速推拉转场): 三层风景（松树/草径/雪山） → 城市高架桥夜景三层纵深（错速横移切片）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1829/N1829/b",
+      "file": "b-8502f37c.mp4",
+      "poster": "b-8502f37c.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "8502f37cf0161536b696cabe607d14d3f08492dc1ee5bf8ce6288b13974bdd7b",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "N1983",
+  "items": [
+    {
+      "role": "video",
+      "subject": "混合虚实纪实电影",
+      "alt": "阴天渔村石阶两位老人自然交谈切暮色防波堤航标灯远景",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Hybrid Docu-Fiction Film (混合虚实纪实电影): 1280x720 30fps 8.0s demonstrating 4-act timeline (日常流淌, 微澜起势, 群像对置, 海岸余韵).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2075/N1983/video",
+      "file": "video-2a948bbc.mp4",
+      "poster": "video-2a948bbc.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "2a948bbcef1c51f303aa2db523331683d09a9a4c0d64159cdd4f585add5c4ed0",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "混合虚实纪实电影 · 主幕帧",
+      "alt": "阴天渔村石阶两位老人自然交谈切暮色防波堤航标灯远景",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Hybrid Docu-Fiction Film (混合虚实纪实电影): 1280x720 30fps 8.0s demonstrating 4-act timeline (日常流淌, 微澜起势, 群像对置, 海岸余韵).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2075/N1983/cover",
+      "file": "example-8fc3dd1f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "29157592315aa9e7d177263847cb80c9805770104c306b1f2f4bd117139cfeb2",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

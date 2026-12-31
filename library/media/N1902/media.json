@@ -1,0 +1,39 @@
+{
+  "id": "N1902",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 瞳孔无眼神",
+      "alt": "眼神光与眼部塑形（Before：双眼深黑沉闷缺乏生命力。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Catchlight & Eye Shaping (眼神光与眼部塑形): 瞳孔无眼神 vs 方窗眼神光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1938/N1902/before",
+      "file": "before-0e4e5b7f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "5b6c8f36b5c1484ca3d5c072527e68e63044334de6f27f1b74613b9eca3f2c92",
+      "at": "2026-12-31T14:34:12"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 方窗眼神光",
+      "alt": "眼神光与眼部塑形（After：10 点钟柔窗眼神光让目光鲜活通透。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Catchlight & Eye Shaping (眼神光与眼部塑形): 瞳孔无眼神 vs 方窗眼神光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1938/N1902/after",
+      "file": "after-5b2d78bb.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "7af95c60163b998cb70582250ca50fb18fd1e799053c5be75988ffb78acef4f2",
+      "at": "2026-12-31T14:34:12"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "N1747",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 局部光油与哑膜对比工艺",
+      "alt": "处理前基准：单一深黑哑膜覆盖全表面，零对比。 柔和均匀吸光无界面。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Spot UV vs Matte Velvet Film (局部光油与哑膜对比工艺): 同一深墨黑丝绒哑膜封面斜拍锁死对照：全表面单一哑膜漫射 → 叠加同色透明局部 UV 亮油斜光黑曜石镜面暗纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1680/N1747/before",
+      "file": "before-fa8fe43d.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "fa8fe43dc9dfa3f797b7bf6ea73f7983162322ca2a7714cde01113eedf7aad09",
+      "at": "2026-12-31T09:52:39"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 局部光油与哑膜对比工艺",
+      "alt": "处理后对照：同色透明局部 UV 亮油在斜光转角处锐利显影。 丝绒全哑与黑曜石镜面形成刀刻般清晰反差。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Spot UV vs Matte Velvet Film (局部光油与哑膜对比工艺): 同一深墨黑丝绒哑膜封面斜拍锁死对照：全表面单一哑膜漫射 → 叠加同色透明局部 UV 亮油斜光黑曜石镜面暗纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1680/N1747/after",
+      "file": "after-eefd5d5a.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "eefd5d5ad7a03e9ccd5f39c7bd0926ca8230bcc5b6f33645e235ae8a30664627",
+      "at": "2026-12-31T09:52:39"
+    }
+  ]
+}

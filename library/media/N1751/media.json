@@ -1,0 +1,39 @@
+{
+  "id": "N1751",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 平直着色棱面雕塑",
+      "alt": "基准态：平滑插值连续柔顺无明显棱角。 经典现代胸像与底座轮廓。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Flat-Shaded Faceted Sculpture (平直着色棱面雕塑): 同一现代半身胸像锁死对照：连续圆滑平滑着色 → 刀切锐利平直三角面明暗跳变",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1698/N1751/before",
+      "file": "before-4f58636a.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "4f58636afd2b0578bc7b224d0c06f0a66f8c8853bbd3d5932152eec25685f760",
+      "at": "2026-12-31T09:52:43"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 平直着色棱面雕塑",
+      "alt": "终渲态：每枚三角面片呈刀切般锐利独立明暗跳变。 剪影、底座与主光角度完全锁死不变。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Flat-Shaded Faceted Sculpture (平直着色棱面雕塑): 同一现代半身胸像锁死对照：连续圆滑平滑着色 → 刀切锐利平直三角面明暗跳变",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1698/N1751/after",
+      "file": "after-69967129.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "69967129ef72c696c424e2fe673cb62e3c5442bfedbcf49d36ab193db3d873fd",
+      "at": "2026-12-31T09:52:43"
+    }
+  ]
+}

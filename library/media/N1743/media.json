@@ -1,0 +1,39 @@
+{
+  "id": "N1743",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 人字拼与鱼骨纹镶嵌结构",
+      "alt": "处理前基准：普通通长直铺平行缝隙单调。 缺少锋利对称中轴动势。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Herringbone vs Chevron Parquet (人字拼与鱼骨纹镶嵌结构): 同一暖白橡木地板正俯拍锁死对照：普通通长直铺平行缝隙 → 左 90° 错缝人字拼 + 右 45° 对缝鱼骨纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1676/N1743/before",
+      "file": "before-30445d28.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "30445d28fd90cb0d40b0ba9ec5b49c2450acac2451767a4adaa999a2b538b0a4",
+      "at": "2026-12-31T09:28:21"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 人字拼与鱼骨纹镶嵌结构",
+      "alt": "处理后对照：重组为矩形木条 90° 错缝交叉咬合的编织结构。 重组为 45° 斜切锐利对缝尖峰，极具导向动感。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Herringbone vs Chevron Parquet (人字拼与鱼骨纹镶嵌结构): 同一暖白橡木地板正俯拍锁死对照：普通通长直铺平行缝隙 → 左 90° 错缝人字拼 + 右 45° 对缝鱼骨纹",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1676/N1743/after",
+      "file": "after-8b0a6145.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "8b0a614590a9f3a6426bddcc094333689b3d16e2a5348a00a2c43cf924959e05",
+      "at": "2026-12-31T09:28:21"
+    }
+  ]
+}

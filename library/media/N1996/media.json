@@ -1,0 +1,43 @@
+{
+  "id": "N1996",
+  "items": [
+    {
+      "role": "video",
+      "subject": "动态漫画有声漫剧",
+      "alt": "水墨黑白檐角剑客朱红围巾回眸切雨夜油纸伞少女街巷转角",
+      "tool": "Gemini App 2K 分幕底板 + 四幕拉片时间轴合成",
+      "prompt": "Multi-act format study for Motion Comic Drama (动态漫画有声漫剧): 1280x720 30fps 8.0s demonstrating 4-act timeline (檐角立势, 墨线推进, 雨巷对望, 朱红落点).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2092/N1996/video",
+      "file": "video-6e81665d.mp4",
+      "poster": "video-6e81665d.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": true,
+      "qualityScore": 100,
+      "sha": "6e81665dcf042cf216044160b66c8465b8a25a013463a64b92b9f780fec8a4e5",
+      "at": "2026-12-31T17:15:50"
+    },
+    {
+      "role": "example",
+      "subject": "动态漫画有声漫剧 · 主幕帧",
+      "alt": "水墨黑白檐角剑客朱红围巾回眸切雨夜油纸伞少女街巷转角",
+      "tool": "Gemini App 2K",
+      "prompt": "Multi-act format study for Motion Comic Drama (动态漫画有声漫剧): 1280x720 30fps 8.0s demonstrating 4-act timeline (檐角立势, 墨线推进, 雨巷对望, 朱红落点).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F15-P1/W2092/N1996/cover",
+      "file": "example-d1d667b1.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 100,
+      "sha": "b53914591e2493d697fcb666daa5b85d75eef32b7c82af633ce41e1229674a13",
+      "at": "2026-12-31T17:15:50"
+    }
+  ]
+}

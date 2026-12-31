@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-09 · 演播室肩上大屏插窗 (OTS)</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #111824;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+  const isExport = new URLSearchParams(location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function norm(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+
+  // cubic-bezier(0.22, 1, 0.36, 1) approximation via Newton-Raphson
+  function bezier(x, x1, y1, x2, y2) {
+    x = clamp(x, 0, 1);
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const u = 1 - t;
+      const bx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t;
+      const dbx = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dbx) < 1e-6) break;
+      t = clamp(t - (bx - x) / dbx, 0, 1);
+    }
+    const u = 1 - t;
+    return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+  }
+  const easeOut = x => bezier(x, 0.22, 1, 0.36, 1);
+  const easeInOut = x => bezier(x, 0.65, 0, 0.35, 1);
+
+  function roundRectPath(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function drawStudioBackground(sec) {
+    // Deep indigo-slate studio gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#101722');
+    bg.addColorStop(0.52, '#1A2638');
+    bg.addColorStop(1, '#121B28');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle studio architectural vertical light columns
+    const drift = Math.sin(sec * 0.6) * 14;
+    const cols = [
+      { x: 460 + drift * 0.3, w: 120, a: 0.045 },
+      { x: 760 - drift * 0.2, w: 180, a: 0.035 },
+      { x: 1060 + drift * 0.15, w: 110, a: 0.05 }
+    ];
+    cols.forEach(col => {
+      const g = ctx.createLinearGradient(col.x, 0, col.x + col.w, 0);
+      g.addColorStop(0, 'rgba(180, 205, 235, 0)');
+      g.addColorStop(0.5, `rgba(180, 205, 235, ${col.a})`);
+      g.addColorStop(1, 'rgba(180, 205, 235, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(col.x, 0, col.w, H);
+    });
+
+    // Subtle studio desk/horizon reflection line
+    const floorGrad = ctx.createLinearGradient(0, 560, 0, H);
+    floorGrad.addColorStop(0, 'rgba(15, 22, 34, 0)');
+    floorGrad.addColorStop(0.4, 'rgba(12, 18, 28, 0.55)');
+    floorGrad.addColorStop(1, 'rgba(8, 12, 20, 0.92)');
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, 560, W, H - 560);
+
+    // Minimalist Swiss architectural hairlines
+    ctx.strokeStyle = 'rgba(210, 225, 245, 0.07)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, 576);
+    ctx.lineTo(W, 576);
+    ctx.moveTo(436, 72);
+    ctx.lineTo(436, 648);
+    ctx.stroke();
+
+    // Soft studio key glow behind anchor's right shoulder
+    const rad = ctx.createRadialGradient(270, 380, 30, 270, 380, 340);
+    rad.addColorStop(0, 'rgba(116, 152, 198, 0.14)');
+    rad.addColorStop(1, 'rgba(116, 152, 198, 0)');
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, 620, H);
+  }
+
+  function drawAnchorSilhouette(sec) {
+    // Left 1/3 calm broadcast anchor soft silhouette
+    const breathe = Math.sin(sec * 1.1) * 1.6;
+    ctx.save();
+    ctx.translate(0, breathe);
+
+    // Soft rim highlight behind silhouette
+    ctx.save();
+    ctx.shadowColor = 'rgba(155, 192, 232, 0.22)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetX = 6;
+    ctx.shadowOffsetY = -2;
+
+    ctx.beginPath();
+    // Shoulders & blazer silhouette
+    ctx.moveTo(20, 740);
+    ctx.bezierCurveTo(38, 610, 88, 535, 168, 504);
+    ctx.lineTo(202, 488);
+    ctx.lineTo(208, 438);
+    // Neck & head profile
+    ctx.bezierCurveTo(182, 412, 174, 355, 184, 304);
+    ctx.bezierCurveTo(194, 246, 232, 214, 274, 218);
+    ctx.bezierCurveTo(316, 222, 344, 260, 342, 316);
+    ctx.bezierCurveTo(340, 368, 326, 416, 298, 442);
+    ctx.lineTo(302, 490);
+    ctx.lineTo(342, 508);
+    ctx.bezierCurveTo(418, 540, 456, 612, 472, 740);
+    ctx.closePath();
+
+    const silGrad = ctx.createLinearGradient(80, 220, 430, 720);
+    silGrad.addColorStop(0, '#1B2534');
+    silGrad.addColorStop(0.55, '#121925');
+    silGrad.addColorStop(1, '#0B1018');
+    ctx.fillStyle = silGrad;
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle cool studio rim stroke on right edge of silhouette
+    ctx.strokeStyle = 'rgba(182, 210, 242, 0.16)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(274, 218);
+    ctx.bezierCurveTo(316, 222, 344, 260, 342, 316);
+    ctx.bezierCurveTo(340, 368, 326, 416, 298, 442);
+    ctx.lineTo(302, 490);
+    ctx.lineTo(342, 508);
+    ctx.bezierCurveTo(418, 540, 456, 612, 472, 725);
+    ctx.stroke();
+
+    // Subtle lower-left studio desk edge
+    ctx.fillStyle = 'rgba(10, 14, 22, 0.85)';
+    ctx.fillRect(0, 668, 520, 52);
+    ctx.fillStyle = 'rgba(205, 220, 240, 0.12)';
+    ctx.fillRect(0, 668, 520, 1);
+
+    ctx.restore();
+  }
+
+  function drawCardContent(page, localP, w, h) {
+    // Warm archival Swiss ivory panel
+    roundRectPath(ctx, 0, 0, w, h, 8);
+    ctx.fillStyle = '#F5F4F0';
+    ctx.fill();
+
+    // Top thin structural bar
+    ctx.fillStyle = page === 1 ? '#C8432E' : '#26547C';
+    ctx.fillRect(0, 0, w, 6);
+
+    // Subtle inner Swiss grid hairlines
+    ctx.strokeStyle = 'rgba(24, 34, 48, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(36, 68);
+    ctx.lineTo(w - 36, 68);
+    ctx.moveTo(36, 178);
+    ctx.lineTo(w - 36, 178);
+    ctx.stroke();
+
+    // Top metadata row
+    ctx.fillStyle = page === 1 ? '#C8432E' : '#26547C';
+    ctx.font = `600 13px ${MONO}`;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(page === 1 ? 'BRIEFING // 01 OF 02' : 'BRIEFING // 02 OF 02', 36, 40);
+
+    ctx.fillStyle = '#6B7685';
+    ctx.font = `500 13px ${MONO}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(page === 1 ? 'FESTIVAL SELECTION' : 'COLOR PIPELINE SPEC', w - 36, 40);
+    ctx.textAlign = 'left';
+
+    // Headline
+    const title = page === 1
+      ? '01 · 年度影展入围片单揭晓'
+      : '02 · 新一代色彩管线标准发布';
+    const subtitle = page === 1
+      ? '主竞赛与修复单元共 73 部作品入选官方展映'
+      : '统一广色域母版交付与跨终端 HDR 映射基准';
+
+    ctx.fillStyle = '#151D28';
+    ctx.font = `700 30px ${SANS}`;
+    ctx.fillText(title, 36, 110);
+
+    ctx.fillStyle = '#526072';
+    ctx.font = `400 16px ${SANS}`;
+    ctx.fillText(subtitle, 36, 148);
+
+    // Minimalist Bar Chart Section (y: 205..385)
+    const bars = page === 1
+      ? [
+          { label: '主竞赛长片', val: 18, max: 36, unit: '部', accent: true },
+          { label: '先锋短片', val: 32, max: 36, unit: '部', accent: false },
+          { label: '纪实影像', val: 14, max: 36, unit: '部', accent: false },
+          { label: '胶片修复', val: 9,  max: 36, unit: '部', accent: false }
+        ]
+      : [
+          { label: '广色域覆盖', val: 98, max: 100, unit: '%', accent: true },
+          { label: '高动态留白', val: 86, max: 100, unit: '%', accent: false },
+          { label: '跨屏一致性', val: 94, max: 100, unit: '%', accent: false },
+          { label: '管线兼容度', val: 91, max: 100, unit: '%', accent: false }
+        ];
+
+    const chartLeft = 36, chartBottom = 352, chartTop = 216;
+    const chartH = chartBottom - chartTop;
+    const colW = (w - 72) / bars.length;
+
+    // Horizontal reference grid lines
+    ctx.strokeStyle = 'rgba(21, 29, 40, 0.08)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 3; i++) {
+      const gy = chartBottom - (chartH * i) / 3;
+      ctx.beginPath();
+      ctx.moveTo(chartLeft, gy);
+      ctx.lineTo(w - 36, gy);
+      ctx.stroke();
+    }
+
+    bars.forEach((b, idx) => {
+      const stagger = easeOut(norm(localP, idx * 0.09, 0.55 + idx * 0.09));
+      const bh = (b.val / b.max) * chartH * stagger;
+      const bx = chartLeft + idx * colW + 24;
+      const bw = colW - 48;
+      const by = chartBottom - bh;
+
+      // Bar fill
+      ctx.fillStyle = b.accent
+        ? (page === 1 ? '#C8432E' : '#26547C')
+        : '#2C3A4E';
+      ctx.fillRect(bx, by, bw, Math.max(0, bh));
+
+      // Value above bar
+      if (stagger > 0.05) {
+        ctx.globalAlpha = stagger;
+        ctx.fillStyle = b.accent ? (page === 1 ? '#C8432E' : '#26547C') : '#151D28';
+        ctx.font = `600 16px ${MONO}`;
+        ctx.textAlign = 'center';
+        const dispVal = Math.round(b.val * stagger);
+        ctx.fillText(`${dispVal}${b.unit}`, bx + bw / 2, by - 14);
+        ctx.globalAlpha = 1;
+      }
+
+      // Label below axis
+      ctx.fillStyle = '#4B5768';
+      ctx.font = `500 14px ${SANS}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(b.label, bx + bw / 2, chartBottom + 24);
+    });
+    ctx.textAlign = 'left';
+
+    // Footer status hairline
+    ctx.fillStyle = 'rgba(21, 29, 40, 0.08)';
+    ctx.fillRect(36, h - 22, w - 72, 2);
+    ctx.fillStyle = page === 1 ? '#C8432E' : '#26547C';
+    ctx.fillRect(36, h - 22, (w - 72) * clamp(localP, 0, 1), 2);
+  }
+
+  function render(sec) {
+    sec = clamp(sec, 0, DURATION);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawStudioBackground(sec);
+    drawAnchorSilhouette(sec);
+
+    // OTS Box geometry in upper-right 2/3 safe area (10% safe margin: right <= 1152, top >= 72)
+    const boxX = 512, boxY = 104, boxW = 636, boxH = 426;
+
+    // Entrance 0.0 -> 0.75s
+    const enterT = easeOut(norm(sec, 0.05, 0.75));
+    // Flip transition 2.20 -> 3.00s along horizontal centerline
+    const flipRaw = norm(sec, 2.20, 3.00);
+    const flipEase = easeInOut(flipRaw);
+    const angle = flipEase * Math.PI; // 0 -> PI
+    const cosA = Math.cos(angle);
+    const page = flipEase < 0.5 ? 1 : 2;
+    const scaleY = Math.max(0.015, Math.abs(cosA));
+
+    // Page-local content progress
+    const localP = page === 1
+      ? norm(sec, 0.35, 1.35)
+      : norm(sec, 2.85, 3.95);
+
+    ctx.save();
+    // Subtle entrance slide + perspective tilt
+    const slideX = lerp(42, 0, enterT);
+    const enterAlpha = clamp(enterT * 1.25, 0, 1);
+    ctx.globalAlpha = enterAlpha;
+
+    // Center of OTS box for horizontal-axis flip
+    const cx = boxX + boxW / 2 + slideX;
+    const cy = boxY + boxH / 2;
+
+    // Grounded architectural drop shadow behind OTS box
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, scaleY);
+    ctx.shadowColor = 'rgba(4, 8, 16, 0.45)';
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetX = -10;
+    ctx.shadowOffsetY = 18;
+    roundRectPath(ctx, -boxW / 2, -boxH / 2, boxW, boxH, 8);
+    ctx.fillStyle = '#141C28';
+    ctx.fill();
+    ctx.restore();
+
+    // Flipping OTS card
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Subtle horizontal foreshortening during mid-flip
+    const skewX = Math.sin(angle) * 0.045;
+    ctx.transform(1, 0, skewX, scaleY, 0, 0);
+    ctx.translate(-boxW / 2, -boxH / 2);
+
+    // Clip to rounded panel
+    roundRectPath(ctx, 0, 0, boxW, boxH, 8);
+    ctx.clip();
+
+    drawCardContent(page, localP, boxW, boxH);
+
+    // Realistic lighting shade during horizontal flip
+    const flipShade = Math.sin(angle) * 0.28;
+    if (flipShade > 0.005) {
+      ctx.fillStyle = `rgba(12, 18, 28, ${flipShade})`;
+      ctx.fillRect(0, 0, boxW, boxH);
+    }
+    ctx.restore();
+
+    // Crisp outer frame hairline
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.transform(1, 0, Math.sin(angle) * 0.045, scaleY, 0, 0);
+    roundRectPath(ctx, -boxW / 2, -boxH / 2, boxW, boxH, 8);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // Minimalist OTS anchor connector cue below box (top-right broadcast metadata)
+    const metaAlpha = easeOut(norm(sec, 0.25, 0.80));
+    ctx.globalAlpha = metaAlpha;
+    ctx.fillStyle = 'rgba(226, 234, 244, 0.55)';
+    ctx.font = `500 12px ${MONO}`;
+    ctx.fillText('OTS // STUDIO GRAPHIC CHANNEL', boxX + slideX, boxY + boxH + 26);
+
+    // Page indicator pills bottom-right under OTS box
+    const indX = boxX + boxW + slideX - 44;
+    const indY = boxY + boxH + 22;
+    ctx.fillStyle = page === 1 ? '#C8432E' : 'rgba(226, 234, 244, 0.25)';
+    ctx.fillRect(indX, indY, 18, 3);
+    ctx.fillStyle = page === 2 ? '#4D8EC4' : 'rgba(226, 234, 244, 0.25)';
+    ctx.fillRect(indX + 24, indY, 18, 3);
+
+    ctx.restore();
+
+    // Optional non-export subtle safe-area corner ticks
+    if (!isExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      const sx = 128, sy = 72, sw = W - 256, sh = H - 144, L = 12;
+      [[sx, sy, 1, 1], [sx + sw, sy, -1, 1], [sx, sy + sh, 1, -1], [sx + sw, sy + sh, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x + dx * L, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + dy * L);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const sec = ((now - start) / 1000) % DURATION;
+      render(sec);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

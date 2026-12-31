@@ -1,0 +1,39 @@
+{
+  "id": "N1776",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 微缩比例建筑模型渲染",
+      "alt": "基准态：平滑常规数字山坡灰泥白模。 常规白模缺乏实体触感。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Miniature Scale Model Craft (微缩比例建筑模型渲染): 同一三层现代折板山间住宅斜俯视锁死对照：常规灰泥写实建筑白模 → 白卡纸等高线+椴木薄片+干苔小树微缩沙盘",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1730/N1776/before",
+      "file": "before-65ad92d5.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "65ad92d5402419e97c1e9c5fc6e5a24d1a7f0ef82a277d26e114b47239982bfd",
+      "at": "2026-12-31T10:31:38"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 微缩比例建筑模型渲染",
+      "alt": "终渲态：替换为多层精密激光切割白卡纸等高线切片。 统一转为温暖椴木薄片、压克力窗与干苔小树。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Miniature Scale Model Craft (微缩比例建筑模型渲染): 同一三层现代折板山间住宅斜俯视锁死对照：常规灰泥写实建筑白模 → 白卡纸等高线+椴木薄片+干苔小树微缩沙盘",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1730/N1776/after",
+      "file": "after-d61e83e9.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "d61e83e9e75b4e9d3d1fb774ea6b1f9bea9d13bb1ba760d83397f7c4452179c8",
+      "at": "2026-12-31T10:31:38"
+    }
+  ]
+}

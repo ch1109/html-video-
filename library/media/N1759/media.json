@@ -1,0 +1,39 @@
+{
+  "id": "N1759",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 无限镜屋与反射迷宫空间",
+      "alt": "基准态：普通哑光灰水泥墙边界局限。 零反射仅见少量灯珠本体。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Infinity Mirror Room Recursion (无限镜屋与反射迷宫空间): 同一封闭小房间素模锁死对照：哑光不反光灰墙 → 微偏绿全反射镜面无限递归虚像通道",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1710/N1759/before",
+      "file": "before-195e8cc8.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "195e8cc82c56c75be54cca28924b0c3f1c20312cfbacc9079bfc2586ac1bac15",
+      "at": "2026-12-31T10:09:56"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 无限镜屋与反射迷宫空间",
+      "alt": "终渲态：置换为物理微偏绿全反射镜面，打破空间墙界。 随反射光程逐级变暗微泛绿，纵深绵延不绝。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Infinity Mirror Room Recursion (无限镜屋与反射迷宫空间): 同一封闭小房间素模锁死对照：哑光不反光灰墙 → 微偏绿全反射镜面无限递归虚像通道",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1710/N1759/after",
+      "file": "after-8359ca3b.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "8359ca3b457ea2a4cdb135f5c17be9ed4f5a966547b144b06ae8445f0ef6bbd8",
+      "at": "2026-12-31T10:09:56"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-17 · 选手能力雷达与对阵卡</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #14171B;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOut(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  const AXES = [
+    { name: '速度', en: 'SPEED', angle: -Math.PI / 2, a: 94, b: 84 },
+    { name: '节奏', en: 'TEMPO', angle: 0, a: 86, b: 92 },
+    { name: '精度', en: 'ACCURACY', angle: Math.PI / 2, a: 91, b: 82 },
+    { name: '耐力', en: 'STAMINA', angle: Math.PI, a: 83, b: 95 }
+  ];
+
+  const COL_A = '#D9944A'; // Warm amber
+  const COL_B = '#5FA7B8'; // Cool slate-cyan
+
+  function drawBackdrop(sec) {
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0.0, '#181C21');
+    bg.addColorStop(0.5, '#13161A');
+    bg.addColorStop(1.0, '#171A1F');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm left / cool right atmospheric balance
+    const glowL = ctx.createRadialGradient(260, 360, 20, 260, 360, 420);
+    glowL.addColorStop(0, 'rgba(217, 148, 74, 0.08)');
+    glowL.addColorStop(1, 'rgba(20, 23, 27, 0)');
+    ctx.fillStyle = glowL;
+    ctx.fillRect(0, 0, W, H);
+
+    const glowR = ctx.createRadialGradient(W - 260, 360, 20, W - 260, 360, 420);
+    glowR.addColorStop(0, 'rgba(95, 167, 184, 0.08)');
+    glowR.addColorStop(1, 'rgba(20, 23, 27, 0)');
+    ctx.fillStyle = glowR;
+    ctx.fillRect(0, 0, W, H);
+
+    // Swiss 10% safe-area framing hairlines
+    const mx = 128, my = 72;
+    ctx.strokeStyle = 'rgba(242, 237, 228, 0.09)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(mx, my + 0.5);
+    ctx.lineTo(W - mx, my + 0.5);
+    ctx.moveTo(mx, H - my - 0.5);
+    ctx.lineTo(W - mx, H - my - 0.5);
+    ctx.stroke();
+
+    // Header metadata
+    ctx.font = '500 11.5px ' + MONO;
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.52)';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('MATCHUP ANALYTICS  ·  四维能力对阵评估', mx, my + 14);
+
+    ctx.textAlign = 'right';
+    ctx.fillText('FINAL SERIES  ·  HEAD TO HEAD', W - mx, my + 14);
+  }
+
+  function drawGeometricAvatar(x, y, size, color, variant) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Outer architectural frame
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.5, 0.5, size - 1, size - 1);
+
+    // Subtle dark slate inner ground
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.04)';
+    ctx.fillRect(1, 1, size - 2, size - 2);
+
+    // Minimalist geometric sports emblem inside
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    const c = size / 2;
+    if (variant === 'A') {
+      // Mountain peak / chevron crest for 林岳
+      ctx.beginPath();
+      ctx.moveTo(c - 22, c + 16);
+      ctx.lineTo(c, c - 18);
+      ctx.lineTo(c + 22, c + 16);
+      ctx.closePath();
+      ctx.globalAlpha = 0.22;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(c - 10, c + 16);
+      ctx.lineTo(c, c - 1);
+      ctx.lineTo(c + 10, c + 16);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    } else {
+      // Geometric diamond / concentric prism crest for 苏然
+      ctx.beginPath();
+      ctx.moveTo(c, c - 20);
+      ctx.lineTo(c + 20, c);
+      ctx.lineTo(c, c + 20);
+      ctx.lineTo(c - 20, c);
+      ctx.closePath();
+      ctx.globalAlpha = 0.22;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(c, c, 7, 0, Math.PI * 2);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawCompetitorPanel(sec, side) {
+    const enterP = easeOut(norm(sec, 0.08, 0.85));
+    const metricP = easeOut(norm(sec, 0.35, 2.85));
+    const highlightP = easeOut(norm(sec, 3.0, 3.7));
+    const isLeft = side === 'A';
+    const col = isLeft ? COL_A : COL_B;
+    const xBase = isLeft ? 128 : W - 128 - 252;
+    const slideX = isLeft ? -(1 - enterP) * 20 : (1 - enterP) * 20;
+
+    ctx.save();
+    ctx.translate(xBase + slideX, 146);
+    ctx.globalAlpha = enterP;
+
+    // Avatar + Name row
+    const avSize = 72;
+    if (isLeft) {
+      drawGeometricAvatar(0, 0, avSize, col, 'A');
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '500 12px ' + MONO;
+      ctx.fillStyle = col;
+      ctx.fillText('TEAM A · 甲队', avSize + 18, 8);
+      ctx.font = '600 32px ' + SANS;
+      ctx.fillStyle = '#F2EDE4';
+      ctx.fillText('林 岳', avSize + 18, 28);
+    } else {
+      drawGeometricAvatar(252 - avSize, 0, avSize, col, 'B');
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.font = '500 12px ' + MONO;
+      ctx.fillStyle = col;
+      ctx.fillText('乙队 · TEAM B', 252 - avSize - 18, 8);
+      ctx.font = '600 32px ' + SANS;
+      ctx.fillStyle = '#F2EDE4';
+      ctx.fillText('苏 然', 252 - avSize - 18, 28);
+    }
+
+    // Horizontal hairline separator
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.14)';
+    ctx.fillRect(0, 96, 252, 1);
+    ctx.fillStyle = col;
+    ctx.fillRect(isLeft ? 0 : 252 - 56 * enterP, 95, 56 * enterP, 2);
+
+    // 4 Metric rows
+    for (let i = 0; i < AXES.length; i++) {
+      const ax = AXES[i];
+      const ry = 124 + i * 76;
+      const targetVal = isLeft ? ax.a : ax.b;
+      const oppVal = isLeft ? ax.b : ax.a;
+      const isAdv = targetVal > oppVal;
+      const curVal = Math.round(targetVal * metricP);
+
+      // Subtle advantage highlight band after 3.0s
+      if (isAdv && highlightP > 0.01) {
+        ctx.fillStyle = isLeft
+          ? 'rgba(217, 148, 74, ' + (0.11 * highlightP).toFixed(3) + ')'
+          : 'rgba(95, 167, 184, ' + (0.11 * highlightP).toFixed(3) + ')';
+        ctx.fillRect(0, ry - 8, 252, 58);
+
+        ctx.fillStyle = col;
+        ctx.fillRect(isLeft ? 0 : 249, ry - 8, 3, 58 * highlightP);
+      }
+
+      // Label & value
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.font = '500 14px ' + SANS;
+      ctx.fillStyle = isAdv && highlightP > 0.3 ? '#F4EFE6' : 'rgba(242, 237, 228, 0.72)';
+      ctx.fillText(ax.name, 12, ry);
+
+      ctx.font = '400 10.5px ' + MONO;
+      ctx.fillStyle = 'rgba(242, 237, 228, 0.38)';
+      ctx.fillText(ax.en, 50, ry + 3);
+
+      if (isAdv && highlightP > 0.15) {
+        ctx.save();
+        ctx.globalAlpha = enterP * highlightP;
+        ctx.font = '600 10.5px ' + SANS;
+        ctx.fillStyle = col;
+        ctx.fillText('优势', 118, ry + 2);
+        ctx.restore();
+      }
+
+      ctx.textAlign = 'right';
+      ctx.font = '600 22px ' + MONO;
+      ctx.fillStyle = isAdv && highlightP > 0.2 ? col : '#F2EDE4';
+      ctx.fillText(String(curVal).padStart(2, '0'), 240, ry - 4);
+
+      // Clean thin progress bar
+      const barY = ry + 30;
+      ctx.fillStyle = 'rgba(242, 237, 228, 0.10)';
+      ctx.fillRect(12, barY, 228, 3);
+      ctx.fillStyle = col;
+      ctx.fillRect(12, barY, 228 * (targetVal / 100) * metricP, 3);
+    }
+
+    ctx.restore();
+  }
+
+  function drawRadar(sec) {
+    const cx = W / 2;
+    const cy = H * 0.52;
+    const R = 164;
+
+    const gridP = easeOut(norm(sec, 0.05, 0.75));
+    const polyAP = easeOut(norm(sec, 0.35, 2.75));
+    const polyBP = easeOut(norm(sec, 0.50, 2.95));
+    const hiP = easeOut(norm(sec, 3.0, 3.85));
+    const pulse = 0.5 + 0.5 * Math.sin((sec - 3.0) * 3.8);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Concentric diamond radar rings (4 levels: 25%, 50%, 75%, 100%)
+    for (let lvl = 1; lvl <= 4; lvl++) {
+      const r = (R * lvl / 4) * gridP;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a = AXES[i].angle;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = lvl === 4 ? 'rgba(242, 237, 228, 0.24)' : 'rgba(242, 237, 228, 0.10)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Axis cross lines
+    ctx.strokeStyle = 'rgba(242, 237, 228, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-R * gridP, 0);
+    ctx.lineTo(R * gridP, 0);
+    ctx.moveTo(0, -R * gridP);
+    ctx.lineTo(0, R * gridP);
+    ctx.stroke();
+
+    // Helper to draw radar polygon
+    function drawPoly(key, progress, strokeCol, fillCol) {
+      if (progress <= 0.005) return;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a = AXES[i].angle;
+        const r = R * (AXES[i][key] / 100) * progress;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fillCol;
+      ctx.fill();
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Vertex nodes
+      for (let i = 0; i < 4; i++) {
+        const a = AXES[i].angle;
+        const r = R * (AXES[i][key] / 100) * progress;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        const isWin = (key === 'a' && AXES[i].a > AXES[i].b) || (key === 'b' && AXES[i].b > AXES[i].a);
+
+        // Advantage halo ring after 3.0s
+        if (isWin && hiP > 0.01) {
+          ctx.beginPath();
+          ctx.arc(px, py, 7 + pulse * 3 * hiP, 0, Math.PI * 2);
+          ctx.strokeStyle = strokeCol;
+          ctx.globalAlpha = 0.55 * hiP;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(px, py, isWin ? 4.2 : 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = strokeCol;
+        ctx.fill();
+      }
+    }
+
+    drawPoly('b', polyBP, COL_B, 'rgba(95, 167, 184, 0.22)');
+    drawPoly('a', polyAP, COL_A, 'rgba(217, 148, 74, 0.24)');
+
+    // Axis labels outside vertices
+    ctx.globalAlpha = gridP;
+    const labelOffsets = [
+      [0, -R - 28, 'center', 'bottom'],
+      [R + 22, 0, 'left', 'middle'],
+      [0, R + 28, 'center', 'top'],
+      [-R - 22, 0, 'right', 'middle']
+    ];
+    for (let i = 0; i < 4; i++) {
+      const [lx, ly, align, base] = labelOffsets[i];
+      const winCol = AXES[i].a > AXES[i].b ? COL_A : COL_B;
+      ctx.textAlign = align;
+      ctx.textBaseline = base;
+      ctx.font = '600 14px ' + SANS;
+      ctx.fillStyle = hiP > 0.2 ? winCol : '#F2EDE4';
+      ctx.fillText(AXES[i].name, lx, ly);
+    }
+
+    ctx.restore();
+
+    // Bottom center legend strip
+    const legY = H - 72 - 22;
+    ctx.save();
+    ctx.globalAlpha = gridP;
+    ctx.textBaseline = 'middle';
+    ctx.font = '500 12px ' + SANS;
+
+    ctx.fillStyle = COL_A;
+    ctx.fillRect(cx - 148, legY - 4, 14, 8);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.78)';
+    ctx.fillText('林岳 · 速度 / 精度占优', cx - 126, legY);
+
+    ctx.fillStyle = COL_B;
+    ctx.fillRect(cx + 26, legY - 4, 14, 8);
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.78)';
+    ctx.fillText('苏然 · 节奏 / 耐力占优', cx + 48, legY);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawBackdrop(t);
+    drawCompetitorPanel(t, 'A');
+    drawCompetitorPanel(t, 'B');
+    drawRadar(t);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

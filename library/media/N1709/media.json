@@ -1,0 +1,39 @@
+{
+  "id": "N1709",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 角向圆锥旋转渐变",
+      "alt": "处理前基准：单一哑光冷灰平涂，毫无角度色相变化。 均质深灰平面，无方向扫描感。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Conic Rotational Gradient (角向圆锥旋转渐变): 同一展板三枚圆盘坐标锁死对照：平涂哑光冷灰圆环/雷达盘/旋钮 → 无缝 360° 光谱环、雷达扫描扇光与银白旋钮折光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1641/N1709/before",
+      "file": "before-b0c72ed8.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "b0c72ed8517d2ac5612d557c72a0ce75e6e5afb0b45b42ac4550e54c954ac7e6",
+      "at": "2026-12-31T09:16:12"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 角向圆锥旋转渐变",
+      "alt": "处理后对照：展开无缝闭合的 360° 光谱圆锥色环。 呈现深靛蓝至亮青的角向衰减扇形扫光。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Conic Rotational Gradient (角向圆锥旋转渐变): 同一展板三枚圆盘坐标锁死对照：平涂哑光冷灰圆环/雷达盘/旋钮 → 无缝 360° 光谱环、雷达扫描扇光与银白旋钮折光",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1641/N1709/after",
+      "file": "after-8909b380.webp",
+      "type": "image",
+      "width": 2560,
+      "height": 1440,
+      "qualityScore": 100,
+      "sha": "8909b380a459b46323006a710473517051e05b640483199a7e010fa87cd2645f",
+      "at": "2026-12-31T09:16:12"
+    }
+  ]
+}

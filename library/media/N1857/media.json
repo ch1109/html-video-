@@ -1,0 +1,39 @@
+{
+  "id": "N1857",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 无反射灰金属",
+      "alt": "环境贴图反射与光探针匹配（Before：金属表面发灰死哑缺乏环境线索。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for HDRI Environment Probe & Reflection Match (环境贴图反射与光探针匹配): 无反射灰金属 vs 光探针匹配.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1867/N1857/before",
+      "file": "before-32e60fc8.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "bbd524642aadddf070824743999eeaf9cc3f9c4c13beec3bc4866ac2ab8d95a4",
+      "at": "2026-12-31T12:23:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 光探针匹配",
+      "alt": "环境贴图反射与光探针匹配（After：拉丝铬面清晰映射亮白采光天窗高光。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for HDRI Environment Probe & Reflection Match (环境贴图反射与光探针匹配): 无反射灰金属 vs 光探针匹配.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1867/N1857/after",
+      "file": "after-6072965f.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "8378a6c1b38fe268bfd421709752bbea265d83c7456cb3827bf1023395c9eeb6",
+      "at": "2026-12-31T12:23:29"
+    }
+  ]
+}

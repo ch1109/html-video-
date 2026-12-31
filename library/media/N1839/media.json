@@ -1,0 +1,63 @@
+{
+  "id": "N1839",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 环境底噪与声场无缝缝合",
+      "alt": "细雨深夜火车站候车室玻璃窗 → 同雨夜木咖啡馆窗边热咖啡（48kHz 连续雨声底噪缝合）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Ambient Bed & Room-Tone Stitch (环境底噪与声场无缝缝合): 细雨深夜火车站候车室玻璃窗 → 同雨夜木咖啡馆窗边热咖啡（48kHz 连续雨声底噪缝合）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1839/N1839/video",
+      "file": "video-1cf71ffa.mp4",
+      "poster": "video-1cf71ffa.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "1cf71ffadd2a4a72ea72ac548d0e410939d64c68a850ae4c3191925b683da626",
+      "at": "2026-12-31T12:05:01",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 环境底噪与声场无缝缝合",
+      "alt": "环境底噪与声场无缝缝合前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Ambient Bed & Room-Tone Stitch (环境底噪与声场无缝缝合): 细雨深夜火车站候车室玻璃窗 → 同雨夜木咖啡馆窗边热咖啡（48kHz 连续雨声底噪缝合）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1839/N1839/a",
+      "file": "a-dd8645f9.mp4",
+      "poster": "a-dd8645f9.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "dd8645f991847442b8697c652ad2a4fd4a258515982080e33225575f8e9db9f6",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 环境底噪与声场无缝缝合",
+      "alt": "环境底噪与声场无缝缝合后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Ambient Bed & Room-Tone Stitch (环境底噪与声场无缝缝合): 细雨深夜火车站候车室玻璃窗 → 同雨夜木咖啡馆窗边热咖啡（48kHz 连续雨声底噪缝合）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1839/N1839/b",
+      "file": "b-cf33166c.mp4",
+      "poster": "b-cf33166c.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "cf33166c1f57a56b1b799fac97df98f5fcba73a3fd62ed6ce98bbe2fdbd7e36e",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "N1843",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 台词语义接龙与对白跨场衔接",
+      "alt": "暖午后窗畔向左侧倾诉男子 → 暮色海边防波堤向右侧回应女子（双声部零滞后接龙）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Dialogue Semantic Relay Cut (台词语义接龙与对白跨场衔接): 暖午后窗畔向左侧倾诉男子 → 暮色海边防波堤向右侧回应女子（双声部零滞后接龙）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1843/N1843/video",
+      "file": "video-fb902d16.mp4",
+      "poster": "video-fb902d16.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "fb902d16fd53af7c462cbe563475c09a50a7d8a8c2a80c54ca723a4b347e827f",
+      "at": "2026-12-31T12:05:01",
+      "hasAudio": true
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 台词语义接龙与对白跨场衔接",
+      "alt": "台词语义接龙与对白跨场衔接前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Dialogue Semantic Relay Cut (台词语义接龙与对白跨场衔接): 暖午后窗畔向左侧倾诉男子 → 暮色海边防波堤向右侧回应女子（双声部零滞后接龙）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1843/N1843/a",
+      "file": "a-33d65dcf.mp4",
+      "poster": "a-33d65dcf.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "33d65dcf33c331411aa68223da7e37f377963199d829b837ae55aa13374b6f38",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 台词语义接龙与对白跨场衔接",
+      "alt": "台词语义接龙与对白跨场衔接后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Dialogue Semantic Relay Cut (台词语义接龙与对白跨场衔接): 暖午后窗畔向左侧倾诉男子 → 暮色海边防波堤向右侧回应女子（双声部零滞后接龙）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1843/N1843/b",
+      "file": "b-ef8c559a.mp4",
+      "poster": "b-ef8c559a.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "ef8c559a75c44d536e75b53ff6b31bbc887b9cad1e26de1fe37a2779575cdf35",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

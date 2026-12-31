@@ -1,0 +1,39 @@
+{
+  "id": "N1861",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 洁净无暗角",
+      "alt": "镜头边缘色差与暗角物理匹配（Before：四角高反差切线过度锐利无色散。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Lens Chromatic Aberration & Vignette (镜头边缘色差与暗角物理匹配): 洁净无暗角 vs 镜头特征匹配.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1875/N1861/before",
+      "file": "before-e50f5869.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "36b692a30c92193e79877c9fab871e66c81b18a86020650c99bd8fc62759f9d0",
+      "at": "2026-12-31T12:35:38"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 镜头特征匹配",
+      "alt": "镜头边缘色差与暗角物理匹配（After：水泥边缘出现微妙克制红青横向色差。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Lens Chromatic Aberration & Vignette (镜头边缘色差与暗角物理匹配): 洁净无暗角 vs 镜头特征匹配.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1875/N1861/after",
+      "file": "after-7ff28196.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "b97d66c361074ee73c08dba498c44f8c93b0f8d1ace52cd6892e0716dcdc5f2a",
+      "at": "2026-12-31T12:35:38"
+    }
+  ]
+}

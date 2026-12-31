@@ -1,0 +1,39 @@
+{
+  "id": "N1770",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 虚拟制片数字景棚与实时背景墙",
+      "alt": "基准态：纯深灰熄灭网格黑屏。 暴露冷硬影棚灯架割裂感。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for LED Volume Virtual Production (虚拟制片数字景棚与实时背景墙): 同一弧形 LED 巨幕影棚锁死对照：熄灭黑屏暴露灯架 → 实时追踪火星荒漠巨幕与前景真实砂石无缝融合",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1724/N1770/before",
+      "file": "before-ffb8971c.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "ffb8971c9811a1e2e0cc09945480631e6e147298c7ac0ae280c75367453007cf",
+      "at": "2026-12-31T10:30:06"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 虚拟制片数字景棚与实时背景墙",
+      "alt": "终渲态：点亮实时追踪火星荒漠峡谷，透视随视角准确。 真实砂石与数字地平线无缝融合，余晖包裹肩背。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for LED Volume Virtual Production (虚拟制片数字景棚与实时背景墙): 同一弧形 LED 巨幕影棚锁死对照：熄灭黑屏暴露灯架 → 实时追踪火星荒漠巨幕与前景真实砂石无缝融合",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1724/N1770/after",
+      "file": "after-07112473.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "071124735656cf0d59fe790cdca06e58631174a0c0361fa7ef3aa61bf81d9e50",
+      "at": "2026-12-31T10:30:06"
+    }
+  ]
+}

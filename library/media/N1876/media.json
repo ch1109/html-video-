@@ -1,0 +1,56 @@
+{
+  "id": "N1876",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 过远大远景",
+      "alt": "中全景（Before：主体渺小难以辨识情绪与肢体。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Medium Long Shot (MLS) (中全景): 过远大远景 vs 标准中全景. 35mm f/4，膝下至脚全貌占画幅高度约 55%，兼顾人物姿态与站台环境纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1896/N1876/before",
+      "file": "before-8090f14d.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "348a3945dcbd19141712debb6c52a8c97f37ab1c1b8121c21f25ac98837e6b72",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 标准中全景",
+      "alt": "中全景（After：约 55% 黄金占比，动作与站台兼具。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Medium Long Shot (MLS) (中全景): 过远大远景 vs 标准中全景. 35mm f/4，膝下至脚全貌占画幅高度约 55%，兼顾人物姿态与站台环境纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1896/N1876/after",
+      "file": "after-d6d34c4a.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "14e67ae9ae36c09f780190e94997c69bab402d6f4cc549806e21c0d203504b77",
+      "at": "2026-12-31T14:05:29"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 标准中全景",
+      "alt": "中全景（约 55% 黄金占比，动作与站台兼具。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Medium Long Shot (MLS) (中全景): 过远大远景 vs 标准中全景. 35mm f/4，膝下至脚全貌占画幅高度约 55%，兼顾人物姿态与站台环境纵深。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1896/N1876/example",
+      "file": "after-d6d34c4a.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "14e67ae9ae36c09f780190e94997c69bab402d6f4cc549806e21c0d203504b77",
+      "at": "2026-12-31T14:05:29"
+    }
+  ]
+}

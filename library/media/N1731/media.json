@@ -1,0 +1,39 @@
+{
+  "id": "N1731",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 手工锤纹与锻打金属面",
+      "alt": "处理前基准：机器抛光连续平滑宽幅镜面反光。 无起伏平滑过渡。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Hammered Copper Craft Texture (手工锤纹与锻打金属面): 同一红铜托盘弧面超微距锁死对照：机器抛光单一宽幅反光 → 手工锻打锤目纹碎亮玫瑰金多面折射",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1663/N1731/before",
+      "file": "before-6e4cbe13.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "6e4cbe13b0589a352be8f4eac1a03e19765709c7fc6aa30d30d8405ffb1d425c",
+      "at": "2026-12-31T09:22:34"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 手工锤纹与锻打金属面",
+      "alt": "处理后对照：打散为密集错落、跳跃闪烁的椭圆多面碎亮光。 呈现深邃温暖铜褐暗边，丰富金属体积厚度。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Hammered Copper Craft Texture (手工锤纹与锻打金属面): 同一红铜托盘弧面超微距锁死对照：机器抛光单一宽幅反光 → 手工锻打锤目纹碎亮玫瑰金多面折射",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1663/N1731/after",
+      "file": "after-659812d4.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "659812d46071c1c39ce5cb641dd6f3d4881171bda15026baa0bbbc169527ac9c",
+      "at": "2026-12-31T09:22:34"
+    }
+  ]
+}

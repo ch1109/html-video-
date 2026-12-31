@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1767 — 程序化网格波浪与动态图形生成</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #121316;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+
+  const C = {
+    bg: '#121316',
+    rule: '#262932',
+    hairline: '#1B1E25',
+    ink: '#F5F3EE',
+    sub: '#8E929C',
+    muted: '#525663',
+    vermilion: '#D93829',
+    cobalt: '#1D56C8'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  // 3-stop rational gradient: trough (deep indigo-slate) -> mid (cobalt #1D56C8) -> crest (warm white #F5F3EE)
+  function sampleWaveColor(v) {
+    v = clamp(v, 0, 1);
+    const s0 = [34, 43, 64];     // trough
+    const s1 = [29, 86, 200];    // cobalt #1D56C8
+    const s2 = [245, 243, 238];  // warm white #F5F3EE
+    let r, g, b;
+    if (v < 0.56) {
+      const u = v / 0.56;
+      r = Math.round(lerp(s0[0], s1[0], u));
+      g = Math.round(lerp(s0[1], s1[1], u));
+      b = Math.round(lerp(s0[2], s1[2], u));
+    } else {
+      const u = (v - 0.56) / 0.44;
+      const eu = u * u * (3 - 2 * u);
+      r = Math.round(lerp(s1[0], s2[0], eu));
+      g = Math.round(lerp(s1[1], s2[1], eu));
+      b = Math.round(lerp(s1[2], s2[2], eu));
+    }
+    return `rgb(${r},${g},${b})`;
+  }
+
+  const COLS = 24;
+  const ROWS = 14;
+  const GRID_X0 = 112;
+  const GRID_X1 = 1168;
+  const GRID_Y0 = 128;
+  const GRID_Y1 = 588;
+  const STEP_X = (GRID_X1 - GRID_X0) / (COLS - 1);
+  const STEP_Y = (GRID_Y1 - GRID_Y0) / (ROWS - 1);
+
+  // Exact integer angular frequencies over DURATION = 4.0s for 100% seamless loop
+  function evalField(c, r, phase) {
+    // phase in [0, 2*PI)
+    const p1 = 0.36 * c + 0.28 * r - phase * 1.0;
+    const p2 = 0.22 * c - 0.44 * r - phase * 2.0 + 0.72;
+    const w1 = Math.sin(p1);
+    const w2 = Math.sin(p2);
+    const combined = 0.64 * w1 + 0.36 * w2; // [-1, 1]
+    const norm = (combined + 1) * 0.5;      // [0, 1]
+    const dx = (0.64 * Math.cos(p1) + 0.36 * Math.cos(p2)) * 5.2;
+    const dy = -combined * 13.5;
+    return { combined, norm, dx, dy };
+  }
+
+  function drawHeader(t, phase) {
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(48, 66);
+    ctx.lineTo(1232, 66);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `700 13px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.fillText('W1767', 48, 46);
+
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('程序化网格波浪与动态图形生成', 112, 46);
+
+    ctx.font = `400 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText('PROCEDURAL 24×14 WAVE MATRIX', 344, 46);
+
+    const deg = Math.round((phase / (Math.PI * 2)) * 360) % 360;
+    ctx.textAlign = 'right';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(`PHASE ${String(deg).padStart(3, '0')}°   ·   ω₁=1cy  ω₂=2cy   ·   t=${t.toFixed(2)}s`, 1232, 46);
+  }
+
+  function drawCoordinateFrame() {
+    // Subtle corner registration marks framing the 24x14 matrix
+    const fx0 = 76, fy0 = 96, fx1 = 1204, fy1 = 620;
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    const tick = 10;
+
+    // Top-left, top-right, bottom-left, bottom-right brackets
+    const corners = [
+      [fx0, fy0, 1, 1],
+      [fx1, fy0, -1, 1],
+      [fx0, fy1, 1, -1],
+      [fx1, fy1, -1, -1]
+    ];
+    for (const [x, y, sx, sy] of corners) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + sy * tick);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + sx * tick, y);
+      ctx.stroke();
+    }
+
+    // Subtle column & row axis indices
+    ctx.font = `400 8.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    for (let c = 0; c < COLS; c += 2) {
+      ctx.fillText(String(c + 1).padStart(2, '0'), GRID_X0 + c * STEP_X, fy0 + 12);
+    }
+
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    const rowLabels = 'ABCDEFGHIJKLMN';
+    for (let r = 0; r < ROWS; r += 2) {
+      ctx.fillText(rowLabels[r], fx0 + 14, GRID_Y0 + r * STEP_Y);
+    }
+  }
+
+  function drawDotMatrix(phase) {
+    // Faint static reference lattice lines (very restrained)
+    ctx.strokeStyle = C.hairline;
+    ctx.lineWidth = 0.75;
+    for (let c = 0; c < COLS; c++) {
+      const x = GRID_X0 + c * STEP_X;
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, GRID_Y0);
+      ctx.lineTo(x + 0.5, GRID_Y1);
+      ctx.stroke();
+    }
+    for (let r = 0; r < ROWS; r++) {
+      const y = GRID_Y0 + r * STEP_Y;
+      ctx.beginPath();
+      ctx.moveTo(GRID_X0, y + 0.5);
+      ctx.lineTo(GRID_X1, y + 0.5);
+      ctx.stroke();
+    }
+
+    // Draw 24x14 procedural dots
+    for (let r = 0; r < ROWS; r++) {
+      const baseY = GRID_Y0 + r * STEP_Y;
+      for (let c = 0; c < COLS; c++) {
+        const baseX = GRID_X0 + c * STEP_X;
+        const f = evalField(c, r, phase);
+
+        const x = baseX + f.dx;
+        const y = baseY + f.dy;
+        const radius = lerp(2.1, 11.4, Math.pow(f.norm, 1.32));
+
+        // Subtle crisp outer contour ring only on peak crests (> 0.86)
+        if (f.norm > 0.86) {
+          const ringAlpha = (f.norm - 0.86) / 0.14;
+          ctx.beginPath();
+          ctx.arc(x, y, radius + 3.8, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(245, 243, 238, ${ringAlpha * 0.35})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = sampleWaveColor(f.norm);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawFooterTelemetry(t, phase) {
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(48, 650);
+    ctx.lineTo(1232, 650);
+    ctx.stroke();
+
+    // Left: Mathematical wave formula
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('z(c,r,t) = 0.64·sin(0.36c + 0.28r − ωt) + 0.36·sin(0.22c − 0.44r − 2ωt)', 48, 678);
+
+    // Center-right: Mini live 1D cross-section oscilloscope trace (row 7)
+    const ox0 = 724, ox1 = 964, oy = 678;
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ox0, oy);
+    ctx.lineTo(ox1, oy);
+    ctx.stroke();
+
+    ctx.beginPath();
+    const steps = 64;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const c = u * (COLS - 1);
+      const f = evalField(c, 6.5, phase);
+      const px = lerp(ox0, ox1, u);
+      const py = oy - f.combined * 11;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = C.cobalt;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Phase dot on trace
+    const dotU = t / DURATION;
+    const dotF = evalField(dotU * (COLS - 1), 6.5, phase);
+    ctx.beginPath();
+    ctx.arc(lerp(ox0, ox1, dotU), oy - dotF.combined * 11, 3, 0, Math.PI * 2);
+    ctx.fillStyle = C.vermilion;
+    ctx.fill();
+
+    // Right folio
+    ctx.textAlign = 'right';
+    ctx.font = `400 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText('SWISS MOTION ARCHIVE / F07-P1-12', 1232, 678);
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const phase = (t / DURATION) * Math.PI * 2;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawHeader(t, phase);
+    drawCoordinateFrame();
+    drawDotMatrix(phase);
+    drawFooterTelemetry(t, phase);
+  }
+
+  let manualMode = false;
+  let rafId = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+
+  const startTime = performance.now();
+  function loop(now) {
+    if (manualMode) return;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(loop);
+  }
+  rafId = requestAnimationFrame(loop);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

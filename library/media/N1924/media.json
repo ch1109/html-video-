@@ -1,0 +1,39 @@
+{
+  "id": "N1924",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 未对齐IBL",
+      "alt": "全景环境贴图与物理渲染照明对齐（Before：黄铜球暗沉偏冷与暖阳石桌脱节。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for IBL Panorama Lighting Alignment (全景环境贴图与物理渲染照明对齐): 未对齐IBL vs IBL光照对齐.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1974/N1924/before",
+      "file": "before-1127653e.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "f7165a0fec7c0e129176000ca1789d37468fe47f3d74fb84c9b9ed729de19480",
+      "at": "2026-12-31T14:35:43"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · IBL光照对齐",
+      "alt": "全景环境贴图与物理渲染照明对齐（After：精准映射蓝天树荫与暖金高光。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for IBL Panorama Lighting Alignment (全景环境贴图与物理渲染照明对齐): 未对齐IBL vs IBL光照对齐.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1974/N1924/after",
+      "file": "after-85d779e1.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "6f4de4c9ebf748d12479a270c38297b6200c31f822c3b4a18ee249ccd224ae0e",
+      "at": "2026-12-31T14:35:43"
+    }
+  ]
+}

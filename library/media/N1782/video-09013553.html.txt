@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>W1745 · 属性表达式与弹性摆动联动</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #F7F6F2;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  ctx.scale(DPR, DPR);
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif';
+  const FONT_MONO = 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  const COLOR = {
+    bg: '#F7F6F2',
+    ink: '#111113',
+    sub: '#6E6D68',
+    muted: '#9D9B93',
+    line: '#DDDBD3',
+    lineLight: '#E8E6DF',
+    gearFill: '#EFECE4',
+    gearFillDark: '#E6E2D8',
+    blue: '#1D56C8',
+    blueSoft: 'rgba(29, 86, 200, 0.12)',
+    red: '#D93829',
+    redSoft: 'rgba(217, 56, 41, 0.14)'
+  };
+
+  // Gear parameters (module m = 11 => R = m * Z / 2)
+  const Z1 = 24, R1 = 132;
+  const Z2 = 16, R2 = 88;
+  const Z3 = 12, R3 = 66;
+
+  const G1 = { x: 260, y: 332, r: R1, z: Z1, offset: 0 };
+  const G2 = { x: 260 + R1 + R2, y: 332, r: R2, z: Z2, offset: Math.PI / Z2 };
+  const G3 = { x: 260 + R1 + 2 * R2 + R3, y: 332, r: R3, z: Z3, offset: 0 };
+  const DIAL = { x: 1018, y: 404, r: 152 };
+
+  // Smoothstep helper
+  function smootherstep(t) {
+    const c = Math.max(0, Math.min(1, t));
+    return c * c * c * (c * (c * 6 - 15) + 10);
+  }
+
+  // Master driver angle in degrees: crisp reciprocating swing between -54 deg and +54 deg
+  const AMP_DEG = 54;
+  function driverAngleDeg(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    if (t < 0.15) return -AMP_DEG;
+    if (t < 0.85) {
+      const u = smootherstep((t - 0.15) / 0.70);
+      return -AMP_DEG + 2 * AMP_DEG * u;
+    }
+    if (t < 2.15) return AMP_DEG;
+    if (t < 2.85) {
+      const u = smootherstep((t - 2.15) / 0.70);
+      return AMP_DEG - 2 * AMP_DEG * u;
+    }
+    return -AMP_DEG;
+  }
+
+  // Exact periodic steady-state 2nd-order damped spring response via Fourier transfer function
+  // ODE: y'' + 2*zeta*wn*y' + wn^2*y = wn^2 * u(t)
+  // Stateless, exact, strictly periodic (period = 4.0s), deterministic for any seekTo(sec).
+  const ZETA = 0.24;
+  const WN = 17.5;
+  const HARMONICS = 36;
+  const OMEGA0 = (Math.PI * 2) / DURATION;
+
+  const springCos = new Float64Array(HARMONICS + 1);
+  const springSin = new Float64Array(HARMONICS + 1);
+  let springDC = 0;
+
+  (function precomputeSpringFourier() {
+    const N = 512;
+    const uVals = new Float64Array(N);
+    let dc = 0;
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * DURATION;
+      // Target dial angle = 0.45 * theta3 = 0.45 * (Z1/Z3) * theta1 = 0.90 * theta1
+      const theta3 = (Z1 / Z3) * driverAngleDeg(t);
+      const u = 0.45 * theta3;
+      uVals[i] = u;
+      dc += u;
+    }
+    springDC = dc / N;
+
+    for (let k = 1; k <= HARMONICS; k++) {
+      let ak = 0;
+      let bk = 0;
+      for (let i = 0; i < N; i++) {
+        const ang = (2 * Math.PI * k * i) / N;
+        ak += uVals[i] * Math.cos(ang);
+        bk += uVals[i] * Math.sin(ang);
+      }
+      ak = (2 * ak) / N;
+      bk = (2 * bk) / N;
+
+      // Complex input U_k = ak - i*bk; Transfer function H(w) = wn^2 / ((wn^2 - w^2) + i*(2*zeta*wn*w))
+      const w = k * OMEGA0;
+      const reD = WN * WN - w * w;
+      const imD = 2 * ZETA * WN * w;
+      const denom = reD * reD + imD * imD;
+      const hRe = (WN * WN * reD) / denom;
+      const hIm = -(WN * WN * imD) / denom;
+
+      // Y_k = H * U_k => y_ak = Re(H)*ak + Im(H)*bk, y_bk = Re(H)*bk - Im(H)*ak
+      springCos[k] = hRe * ak + hIm * bk;
+      springSin[k] = hRe * bk - hIm * ak;
+    }
+  })();
+
+  function evalSpringNeedleDeg(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    let y = springDC;
+    for (let k = 1; k <= HARMONICS; k++) {
+      const ang = k * OMEGA0 * t;
+      y += springCos[k] * Math.cos(ang) + springSin[k] * Math.sin(ang);
+    }
+    return y;
+  }
+
+  function drawGear(cx, cy, pitchR, teeth, angleRad, accentColor, labelText, ratioText) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Pitch circle (dashed architectural guide)
+    ctx.save();
+    ctx.strokeStyle = COLOR.muted;
+    ctx.lineWidth = 0.9;
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.arc(0, 0, pitchR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    ctx.save();
+    ctx.rotate(angleRad);
+
+    const addendum = 6.2;
+    const dedendum = 7.4;
+    const outerR = pitchR + addendum;
+    const rootR = pitchR - dedendum;
+    const step = (Math.PI * 2) / teeth;
+
+    ctx.beginPath();
+    for (let i = 0; i < teeth; i++) {
+      const a = i * step;
+      const a0 = a - step * 0.28;
+      const a1 = a - step * 0.14;
+      const a2 = a + step * 0.14;
+      const a3 = a + step * 0.28;
+      const a4 = a + step * 0.50;
+
+      if (i === 0) ctx.moveTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+      else ctx.lineTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+
+      ctx.lineTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR);
+      ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+      ctx.lineTo(Math.cos(a3) * rootR, Math.sin(a3) * rootR);
+      ctx.arc(0, 0, rootR, a3, a4);
+    }
+    ctx.closePath();
+
+    ctx.fillStyle = COLOR.gearFill;
+    ctx.fill();
+    ctx.strokeStyle = COLOR.ink;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Inner web ring
+    const rimR = rootR - 14;
+    if (rimR > 20) {
+      ctx.beginPath();
+      ctx.arc(0, 0, rimR, 0, Math.PI * 2);
+      ctx.strokeStyle = COLOR.line;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Precision radial spokes (4 cutouts)
+      const hubR = Math.max(15, rimR * 0.36);
+      const spokes = teeth >= 20 ? 5 : 4;
+      ctx.fillStyle = COLOR.bg;
+      for (let s = 0; s < spokes; s++) {
+        const sa = (s / spokes) * Math.PI * 2;
+        const pad = 0.19;
+        ctx.beginPath();
+        ctx.arc(0, 0, rimR - 4, sa + pad, sa + (Math.PI * 2) / spokes - pad);
+        ctx.arc(0, 0, hubR + 5, sa + (Math.PI * 2) / spokes - pad, sa + pad, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = COLOR.line;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    // Angle indicator arm (0° reference painted on gear)
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(rootR - 6, 0);
+    ctx.strokeStyle = accentColor;
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    ctx.fillStyle = accentColor;
+    ctx.beginPath();
+    ctx.arc(rootR - 12, 0, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Center hub
+    ctx.fillStyle = COLOR.bg;
+    ctx.beginPath();
+    ctx.arc(0, 0, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = COLOR.ink;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.fillStyle = accentColor;
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+
+    // Static label above gear
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(labelText, 0, -pitchR - 20);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.textBaseline = 'top';
+    ctx.fillText(ratioText, 0, pitchR + 20);
+
+    ctx.restore();
+  }
+
+  function drawVerticalDial(cx, cy, radius, targetDeg, actualDeg) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Subtle arc track from -70° to +70° (around -90° vertical)
+    const minRad = ((-90 - 70) * Math.PI) / 180;
+    const maxRad = ((-90 + 70) * Math.PI) / 180;
+
+    // Outer dial scale arc
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, minRad, maxRad);
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Inner subtle arc
+    ctx.beginPath();
+    ctx.arc(0, 0, radius - 22, minRad, maxRad);
+    ctx.strokeStyle = COLOR.lineLight;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Degree tick marks (-60 to +60 every 5 deg)
+    for (let deg = -60; deg <= 60; deg += 5) {
+      const a = ((-90 + deg) * Math.PI) / 180;
+      const isMajor = deg % 30 === 0;
+      const isMid = deg % 15 === 0;
+      const len = isMajor ? 16 : isMid ? 11 : 6;
+      const r0 = radius;
+      const r1 = radius - len;
+
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+      ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+      ctx.strokeStyle = deg === 0 ? COLOR.ink : isMajor ? COLOR.sub : COLOR.muted;
+      ctx.lineWidth = isMajor ? 1.5 : 1;
+      ctx.stroke();
+
+      if (isMajor) {
+        ctx.fillStyle = COLOR.sub;
+        ctx.font = `500 10px ${FONT_MONO}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const lr = radius + 16;
+        const lbl = deg > 0 ? `+${deg}°` : `${deg}°`;
+        ctx.fillText(lbl, Math.cos(a) * lr, Math.sin(a) * lr);
+      }
+    }
+
+    // Highlight overshoot wedge between targetDeg and actualDeg
+    const targetRad = ((-90 + targetDeg) * Math.PI) / 180;
+    const actualRad = ((-90 + actualDeg) * Math.PI) / 180;
+
+    if (Math.abs(actualDeg - targetDeg) > 0.25) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius - 22, targetRad, actualRad, actualRad < targetRad);
+      ctx.closePath();
+      ctx.fillStyle = COLOR.redSoft;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius - 22, targetRad, actualRad, actualRad < targetRad);
+      ctx.strokeStyle = COLOR.red;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    // Ghost target needle (ideal kinematic without spring)
+    ctx.save();
+    ctx.rotate((targetDeg * Math.PI) / 180);
+    ctx.strokeStyle = COLOR.blue;
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(0, 18);
+    ctx.lineTo(0, -(radius - 10));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Small blue diamond marker at target tip
+    ctx.fillStyle = COLOR.blue;
+    ctx.beginPath();
+    ctx.arc(0, -(radius - 8), 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Live damped-spring vermilion needle
+    ctx.save();
+    ctx.rotate((actualDeg * Math.PI) / 180);
+
+    // Tapered needle body
+    ctx.beginPath();
+    ctx.moveTo(0, -(radius - 6));
+    ctx.lineTo(-4.5, 0);
+    ctx.lineTo(-2.5, 34);
+    ctx.lineTo(2.5, 34);
+    ctx.lineTo(4.5, 0);
+    ctx.closePath();
+    ctx.fillStyle = COLOR.red;
+    ctx.fill();
+
+    // Counterweight ring at tail
+    ctx.beginPath();
+    ctx.arc(0, 38, 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = COLOR.bg;
+    ctx.fill();
+    ctx.strokeStyle = COLOR.red;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Center pivot cap
+    ctx.fillStyle = COLOR.ink;
+    ctx.beginPath();
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = COLOR.bg;
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dial caption
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('VERTICAL GAUGE · DAMPED SPRING', 0, 62);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.fillText('BLUE DASH = TARGET   ·   RED = SPRING', 0, 80);
+
+    ctx.restore();
+  }
+
+  function drawHeader(sec) {
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `600 11px ${FONT_MONO}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('F07-P1-03  /  W1745', 56, 40);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 22px ${FONT_SANS}`;
+    ctx.fillText('属性表达式与弹性摆动联动', 56, 70);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText('GEAR RATIO EXPRESSIONS  ·  DAMPED OVERSHOOT', 344, 70);
+
+    const tStr = sec.toFixed(2).padStart(4, '0');
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(`t = ${tStr}s / 4.00s`, W - 56, 54);
+
+    const barW = 160;
+    const barX = W - 56 - barW;
+    const barY = 66;
+    ctx.fillStyle = COLOR.line;
+    ctx.fillRect(barX, barY, barW, 2);
+    ctx.fillStyle = COLOR.ink;
+    ctx.fillRect(barX, barY, barW * (sec / DURATION), 2);
+
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 92);
+    ctx.lineTo(W - 56, 92);
+    ctx.stroke();
+  }
+
+  function fmtDeg(v) {
+    const sign = v >= 0 ? '+' : '';
+    return `${sign}${v.toFixed(1)}°`;
+  }
+
+  function render(rawSec) {
+    const sec = ((rawSec % DURATION) + DURATION) % DURATION;
+
+    ctx.fillStyle = COLOR.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawHeader(sec);
+
+    // Kinematic chain expressions
+    const theta1Deg = driverAngleDeg(sec);
+    const theta2Deg = -(Z1 / Z2) * theta1Deg;
+    const theta3Deg = -(Z2 / Z3) * theta2Deg; // = +(Z1 / Z3) * theta1Deg
+    const targetNeedleDeg = 0.45 * theta3Deg;
+    const actualNeedleDeg = evalSpringNeedleDeg(sec);
+    const overshootDeg = actualNeedleDeg - targetNeedleDeg;
+
+    const theta1Rad = (theta1Deg * Math.PI) / 180;
+    const theta2Rad = (theta2Deg * Math.PI) / 180;
+    const theta3Rad = (theta3Deg * Math.PI) / 180;
+
+    // Subtle engineering centerline across gears
+    ctx.save();
+    ctx.strokeStyle = COLOR.lineLight;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(92, G1.y);
+    ctx.lineTo(758, G1.y);
+    ctx.stroke();
+
+    // Coupling link from G3 to Dial
+    ctx.strokeStyle = COLOR.muted;
+    ctx.lineWidth = 1.1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(G3.x + G3.r + 12, G3.y);
+    ctx.lineTo(806, G3.y);
+    ctx.lineTo(806, DIAL.y);
+    ctx.lineTo(DIAL.x - 16, DIAL.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Small coupling node
+    ctx.fillStyle = COLOR.bg;
+    ctx.beginPath();
+    ctx.arc(806, G3.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = COLOR.sub;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 10px ${FONT_MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('k = 0.45 · SPRING', 806, G3.y - 10);
+    ctx.restore();
+
+    // Swing range arc on G1
+    ctx.save();
+    ctx.translate(G1.x, G1.y);
+    const limRad = (AMP_DEG * Math.PI) / 180;
+    ctx.beginPath();
+    ctx.arc(0, 0, G1.r + 14, -limRad, limRad);
+    ctx.strokeStyle = COLOR.blueSoft;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, G1.r + 14, 0, theta1Rad, theta1Rad < 0);
+    ctx.strokeStyle = COLOR.blue;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw meshing gears
+    drawGear(G1.x, G1.y, G1.r, G1.z, theta1Rad + G1.offset, COLOR.blue, 'G1 · DRIVER (24T)', 'θ1(t) = SWING');
+    drawGear(G2.x, G2.y, G2.r, G2.z, theta2Rad + G2.offset, COLOR.ink, 'G2 · DRIVEN (16T)', 'θ2 = -(24/16)·θ1');
+    drawGear(G3.x, G3.y, G3.r, G3.z, theta3Rad + G3.offset, COLOR.ink, 'G3 · OUTPUT (12T)', 'θ3 = +(24/12)·θ1');
+
+    // Vertical divider between gear train and gauge stage
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(828, 128);
+    ctx.lineTo(828, 514);
+    ctx.stroke();
+
+    // Draw precision vertical dial
+    drawVerticalDial(DIAL.x, DIAL.y, DIAL.r, targetNeedleDeg, actualNeedleDeg);
+
+    // --- BOTTOM EXPRESSION TELEMETRY STRIP ---
+    ctx.strokeStyle = COLOR.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 540);
+    ctx.lineTo(W - 56, 540);
+    ctx.stroke();
+
+    // 3 columns
+    ctx.beginPath();
+    ctx.moveTo(436, 558);
+    ctx.lineTo(436, 682);
+    ctx.moveTo(828, 558);
+    ctx.lineTo(828, 682);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    // Col 1: G1 Driver
+    ctx.fillStyle = COLOR.blue;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('01 · MASTER DRIVER  G1 (R1 = 132, 24T)', 56, 574);
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 26px ${FONT_MONO}`;
+    ctx.fillText(`θ1 = ${fmtDeg(theta1Deg)}`, 56, 616);
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText('RECIPROCATING EASE · ±54.0° RANGE', 56, 646);
+    ctx.fillStyle = COLOR.muted;
+    ctx.fillText('DRIVE PERIOD  T = 4.00s', 56, 668);
+
+    // Col 2: Gear Ratio Expressions
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('02 · KINEMATIC RATIO EXPRESSIONS', 464, 574);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText('θ2 = -(r1/r2)·θ1 = -1.50·θ1', 464, 604);
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 20px ${FONT_MONO}`;
+    ctx.fillText(fmtDeg(theta2Deg), 708, 606);
+
+    ctx.fillStyle = COLOR.sub;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText('θ3 = -(r2/r3)·θ2 = +2.00·θ1', 464, 646);
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 20px ${FONT_MONO}`;
+    ctx.fillText(fmtDeg(theta3Deg), 708, 648);
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText('ZERO SLIP · EXACT PITCH CONTACT', 464, 672);
+
+    // Col 3: Damped Spring Needle
+    ctx.fillStyle = COLOR.red;
+    ctx.font = `600 10px ${FONT_MONO}`;
+    ctx.fillText('03 · NEEDLE  SPRING(0.45·θ3, ζ=0.24, ω=17.5)', 856, 574);
+
+    ctx.fillStyle = COLOR.ink;
+    ctx.font = `600 26px ${FONT_MONO}`;
+    ctx.fillText(`θ4 = ${fmtDeg(actualNeedleDeg)}`, 856, 616);
+
+    ctx.fillStyle = COLOR.blue;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText(`TARGET  ${fmtDeg(targetNeedleDeg)}`, 856, 646);
+
+    ctx.fillStyle = Math.abs(overshootDeg) > 0.6 ? COLOR.red : COLOR.sub;
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.fillText(`Δ OVERSHOOT  ${fmtDeg(overshootDeg)}`, 1024, 646);
+
+    ctx.fillStyle = COLOR.muted;
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillText('2ND-ORDER HARMONIC TRANSFER · PERIODIC', 856, 672);
+  }
+
+  let manualMode = false;
+  let startTime = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    render(Number(sec) || 0);
+  };
+
+  function tick(ts) {
+    if (manualMode) return;
+    if (startTime === null) startTime = ts;
+    const elapsed = ((ts - startTime) / 1000) % DURATION;
+    render(elapsed);
+    requestAnimationFrame(tick);
+  }
+
+  render(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

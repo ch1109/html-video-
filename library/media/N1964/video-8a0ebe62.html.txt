@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-15 · 论文法规与原件出处卡</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #1A1B1E;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280, H = 720, DURATION = 5.0;
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+  const isExport = new URLSearchParams(location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function norm(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+
+  function bezier(x, x1, y1, x2, y2) {
+    x = clamp(x, 0, 1);
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const u = 1 - t;
+      const bx = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t;
+      const dbx = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dbx) < 1e-6) break;
+      t = clamp(t - (bx - x) / dbx, 0, 1);
+    }
+    const u = 1 - t;
+    return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t;
+  }
+  const easeOut = x => bezier(x, 0.22, 1, 0.36, 1);
+  const easeIn = x => bezier(x, 0.64, 0, 0.78, 0);
+
+  function roundRectPath(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function drawArchivalBackdrop(sec) {
+    // Refined deep warm-slate academic archival backdrop
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#1B1C20');
+    bg.addColorStop(0.55, '#23252B');
+    bg.addColorStop(1, '#16171B');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Swiss editorial manuscript column hairlines
+    ctx.strokeStyle = 'rgba(242, 238, 230, 0.05)';
+    ctx.lineWidth = 1;
+    [128, 420, 712, 1004, 1152].forEach(x => {
+      ctx.beginPath();
+      ctx.moveTo(x, 72);
+      ctx.lineTo(x, H - 72);
+      ctx.stroke();
+    });
+
+    // Subtle out-of-focus archival filmstrip / rhythm cadence visual in upper right
+    ctx.save();
+    const drift = Math.sin(sec * 0.5) * 8;
+    const baseY = 176;
+    const beats = [74, 48, 96, 60, 112, 52, 84, 44];
+    let bx = 680 + drift;
+    beats.forEach((bw, idx) => {
+      ctx.fillStyle = idx === 4 ? 'rgba(197, 61, 43, 0.16)' : 'rgba(242, 238, 230, 0.045)';
+      ctx.fillRect(bx, baseY, bw, 118);
+      ctx.strokeStyle = 'rgba(242, 238, 230, 0.08)';
+      ctx.strokeRect(bx, baseY, bw, 118);
+      bx += bw + 10;
+    });
+    ctx.fillStyle = 'rgba(242, 238, 230, 0.28)';
+    ctx.font = `500 11px ${MONO}`;
+    ctx.fillText('FIG. 03 // SHOT LENGTH & CUT CADENCE DISTRIBUTION', 680 + drift, baseY + 138);
+    ctx.restore();
+
+    // Subtle bottom safe subtitle line (card sits cleanly above this band)
+    ctx.save();
+    ctx.fillStyle = 'rgba(244, 240, 234, 0.55)';
+    ctx.font = `400 19px ${SANS}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('统计样本显示，叙事转折前的镜头时长呈现显著的阶梯式压缩。', W / 2, H - 64);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    sec = clamp(sec, 0, DURATION);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawArchivalBackdrop(sec);
+
+    // Lower-left safe area (above subtitle):
+    // 0.78 - 1.55s: Left vermilion spine draws + card unfolds cleanly (~0.90s visibly unfolding)
+    // 1.55 - 4.05s: Calm structured hold (~2.50s completely settled)
+    // 4.05 - 4.95s: Smooth fade-out & subtle descent (~4.20s clearly fading out)
+    const spineT = easeOut(norm(sec, 0.72, 1.15));
+    const unfoldT = easeOut(norm(sec, 0.86, 1.58));
+    const fadeOutT = easeIn(norm(sec, 4.05, 4.92));
+
+    const vis = spineT * (1 - fadeOutT);
+    if (vis > 0.004) {
+      const cardX = 128;
+      const cardY = 398 + lerp(0, 12, fadeOutT);
+      const cardW = 588;
+      const cardH = 186;
+      const alpha = 1 - fadeOutT;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Structured paper citation card clipped to unfold from left spine
+      if (unfoldT > 0.005) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cardX, cardY - 12, cardW * unfoldT + 12, cardH + 36);
+        ctx.clip();
+
+        // Soft elevation shadow
+        ctx.shadowColor = 'rgba(6, 8, 12, 0.36)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 10;
+        roundRectPath(ctx, cardX, cardY, cardW, cardH, 4);
+        ctx.fillStyle = '#F5F3EE';
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+
+        // Top vermilion tag badge "文献来源"
+        const tagX = cardX + 28, tagY = cardY + 24;
+        roundRectPath(ctx, tagX, tagY, 76, 24, 3);
+        ctx.fillStyle = '#C53D2B';
+        ctx.fill();
+
+        ctx.fillStyle = '#FAF8F4';
+        ctx.font = `600 13px ${SANS}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('文献来源', tagX + 38, tagY + 12.5);
+
+        // Right archival mono index
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#7E8085';
+        ctx.font = `500 12px ${MONO}`;
+        ctx.fillText('CITATION // ARCHIVE NO. 14-042', cardX + cardW - 28, tagY + 12.5);
+
+        // Large Headline
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#16181C';
+        ctx.font = `700 25px ${SANS}`;
+        ctx.fillText('视觉叙事中的剪辑节拍统计研究', cardX + 28, cardY + 80);
+
+        // Thin structural divider
+        ctx.fillStyle = 'rgba(22, 24, 28, 0.12)';
+        ctx.fillRect(cardX + 28, cardY + 108, cardW - 56, 1);
+
+        // Two monospace metadata lines
+        ctx.fillStyle = '#383B42';
+        ctx.font = `500 14px ${MONO}`;
+        ctx.fillText('作者：研究课题组 · 2025 ｜ 卷 14 · 页 42–58', cardX + 28, cardY + 134);
+
+        ctx.fillStyle = '#72757D';
+        ctx.font = `400 13px ${MONO}`;
+        ctx.fillText('JOURNAL OF VISUAL NARRATIVE & FILM EDITING STUDIES', cardX + 28, cardY + 160);
+
+        ctx.restore();
+      }
+
+      // Crisp left vermilion vertical spine bar (draws first)
+      const spineH = cardH * spineT;
+      ctx.fillStyle = '#C53D2B';
+      ctx.fillRect(cardX, cardY, 5, spineH);
+
+      ctx.restore();
+    }
+
+    if (!isExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(242, 238, 230, 0.12)';
+      ctx.lineWidth = 1;
+      const sx = 128, sy = 72, sw = W - 256, sh = H - 144, L = 12;
+      [[sx, sy, 1, 1], [sx + sw, sy, -1, 1], [sx, sy + sh, 1, -1], [sx + sw, sy + sh, -1, -1]].forEach(([x, y, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(x + dx * L, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + dy * L);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  if (isExport) {
+    render(0);
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const sec = ((now - start) / 1000) % DURATION;
+      render(sec);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

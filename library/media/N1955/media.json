@@ -1,0 +1,61 @@
+{
+  "id": "N1955",
+  "items": [
+    {
+      "role": "video",
+      "subject": "历史年代与纪年锚点条",
+      "alt": "档案暖纸微型时间轴游标平滑滑动锁定至关键纪年并亮副标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Historical Year Anchor Bar (历史年代与纪年锚点条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2024/N1955/video",
+      "file": "video-cb645803.mp4",
+      "poster": "video-cb645803.jpg",
+      "code": "video-cb645803.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "cb645803951be6398075f87071ade0d3f74a8cffe007932334ac032e6ee24b58",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 历史年代与纪年锚点条",
+      "alt": "档案暖纸微型时间轴游标平滑滑动锁定至关键纪年并亮副标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Historical Year Anchor Bar (历史年代与纪年锚点条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2024/N1955/kf1",
+      "file": "kf1-cb645803.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "c96d0ae6dedb163929e56183f0d2169def23de8ee943ca0628c1e425980c3b56",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 历史年代与纪年锚点条",
+      "alt": "档案暖纸微型时间轴游标平滑滑动锁定至关键纪年并亮副标",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Historical Year Anchor Bar (历史年代与纪年锚点条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2024/N1955/kf2",
+      "file": "kf2-cb645803.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "d8e6db2ad4098ebbf51cbfda924ff86232a0a2cc2b81fb301109e33303fd16dc",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

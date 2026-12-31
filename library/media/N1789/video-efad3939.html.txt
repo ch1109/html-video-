@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1760 — 磁吸光标与微交互按压反馈</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #121316;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="2560" height="1440"></canvas>
+<script>
+(function () {
+  const DURATION = 4.0;
+  const W = 1280;
+  const H = 720;
+  const DPR = 2;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+
+  const C = {
+    bg: '#121316',
+    surface: '#181A1F',
+    grid: '#1E2026',
+    rule: '#2A2D35',
+    ink: '#F5F3EE',
+    inkDark: '#111113',
+    sub: '#8E929C',
+    muted: '#555863',
+    vermilion: '#D93829',
+    cobalt: '#1D56C8'
+  };
+
+  const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"SF Mono", Menlo, Monaco, Consolas, monospace';
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(a, b, x) {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function easeInOutCubic(t) {
+    t = clamp(t, 0, 1);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOutCubic(t) {
+    t = clamp(t, 0, 1);
+    return 1 - Math.pow(1 - t, 3);
+  }
+  function easeOutBack(t) {
+    t = clamp(t, 0, 1);
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
+  function lerpColor(hexA, hexB, t) {
+    t = clamp(t, 0, 1);
+    const a = parseInt(hexA.slice(1), 16);
+    const b = parseInt(hexB.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+    const bl = Math.round(lerp(a & 255, b & 255, t));
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  function drawRoundedRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // Target centers
+  const BTN = { x: 430, y: 368, w: 268, h: 74, r: 37, magR: 175 };
+  const HEART = { x: 878, y: 368, r: 54, magR: 155 };
+
+  // Deterministic cursor path (closed loop at t=0 and t=4.0 -> (168, 495))
+  function getCursorState(t) {
+    const waypoints = [
+      { t: 0.00, x: 168, y: 495 },
+      { t: 0.30, x: 295, y: 405 },
+      { t: 0.58, x: 454, y: 356 }, // hover magnetic pull right-up on primary button
+      { t: 0.72, x: 440, y: 366 }, // press down
+      { t: 0.92, x: 440, y: 366 }, // release
+      { t: 1.48, x: 462, y: 374 }, // dwell after confirm
+      { t: 1.88, x: 690, y: 430 }, // transit between controls
+      { t: 2.18, x: 896, y: 354 }, // hover magnetic pull on heart
+      { t: 2.34, x: 884, y: 366 }, // press down
+      { t: 2.54, x: 884, y: 366 }, // release
+      { t: 3.12, x: 902, y: 372 }, // dwell after confirm
+      { t: 3.60, x: 560, y: 515 }, // smooth return sweep
+      { t: 4.00, x: 168, y: 495 }
+    ];
+
+    let x = waypoints[0].x;
+    let y = waypoints[0].y;
+    for (let i = 0; i < waypoints.length - 1; i++) {
+      const a = waypoints[i];
+      const b = waypoints[i + 1];
+      if (t >= a.t && t <= b.t) {
+        const u = easeInOutCubic((t - a.t) / (b.t - a.t));
+        x = lerp(a.x, b.x, u);
+        y = lerp(a.y, b.y, u);
+        break;
+      }
+    }
+
+    // Pressing states
+    const pressBtn = smoothstep(0.66, 0.74, t) * (1 - smoothstep(0.88, 0.96, t));
+    const pressHeart = smoothstep(2.28, 2.36, t) * (1 - smoothstep(2.50, 2.58, t));
+    const pressing = Math.max(pressBtn, pressHeart);
+
+    return { x, y, pressBtn, pressHeart, pressing };
+  }
+
+  // Compute deterministic magnetic offset for a control
+  function computeMagnet(cx, cy, curX, curY, radius, maxPull) {
+    const dx = curX - cx;
+    const dy = curY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist >= radius || dist < 0.0001) {
+      return { ox: 0, oy: 0, strength: 0, dist };
+    }
+    // Smooth falloff: strongest near mid-radius, smooth 0 at boundary
+    const norm = 1 - dist / radius;
+    const strength = norm * norm * (3 - 2 * norm);
+    const pull = Math.min(dist * 0.28, maxPull) * strength;
+    return {
+      ox: (dx / dist) * pull,
+      oy: (dy / dist) * pull,
+      strength,
+      dist
+    };
+  }
+
+  function drawHeartPath(x, y, size) {
+    ctx.beginPath();
+    const s = size;
+    ctx.moveTo(x, y + s * 0.36);
+    ctx.bezierCurveTo(x - s * 0.55, y - s * 0.05, x - s * 0.55, y - s * 0.55, x, y - s * 0.22);
+    ctx.bezierCurveTo(x + s * 0.55, y - s * 0.55, x + s * 0.55, y - s * 0.05, x, y + s * 0.36);
+    ctx.closePath();
+  }
+
+  function drawGridBackground() {
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Precision dark architectural grid
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    for (let x = 64; x < W; x += 64) {
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, 68);
+      ctx.lineTo(x + 0.5, H - 56);
+      ctx.stroke();
+    }
+    for (let y = 128; y < H - 56; y += 64) {
+      ctx.beginPath();
+      ctx.moveTo(48, y + 0.5);
+      ctx.lineTo(W - 48, y + 0.5);
+      ctx.stroke();
+    }
+
+    // Center divider between two interactive exhibits
+    ctx.save();
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.moveTo(682.5, 118);
+    ctx.lineTo(682.5, 588);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMagneticField(cx, cy, r, strength, accent) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.setLineDash([4, 6]);
+    ctx.strokeStyle = strength > 0.02
+      ? accent
+      : C.rule;
+    ctx.globalAlpha = lerp(0.45, 0.72, strength);
+    ctx.lineWidth = lerp(1, 1.35, strength);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Registration ticks on N/E/S/W of magnetic boundary
+    ctx.strokeStyle = C.muted;
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 1;
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    for (const [dx, dy] of dirs) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * (r - 5), cy + dy * (r - 5));
+      ctx.lineTo(cx + dx * (r + 5), cy + dy * (r + 5));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPrimaryButton(t, cur, mag) {
+    // Release burst timeline: triggers at t = 0.90s, fades out cleanly by t = 3.55s
+    const releaseU = clamp((t - 0.90) / 0.55, 0, 1);
+    const confirmedIn = smoothstep(0.90, 1.06, t);
+    const confirmedOut = 1 - smoothstep(3.45, 3.80, t);
+    const confirmed = confirmedIn * confirmedOut;
+
+    // Press scale 1.0 -> 0.95 -> elastic rebound
+    let scale = 1.0 - 0.05 * cur.pressBtn;
+    if (t >= 0.90 && t <= 1.28) {
+      const rb = (t - 0.90) / 0.38;
+      scale = lerp(0.95, 1.0, easeOutBack(rb));
+    }
+
+    // Magnetic field ring
+    drawMagneticField(BTN.x, BTN.y, BTN.magR, mag.strength, C.cobalt);
+
+    // Exhibit label above field
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.font = `600 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText('01 / PRIMARY MAGNETIC CTA · RADIUS 175px', BTN.x, 128);
+
+    // Attraction vector hairline when engaged
+    if (mag.strength > 0.02) {
+      ctx.save();
+      ctx.strokeStyle = C.cobalt;
+      ctx.globalAlpha = mag.strength * 0.65;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(BTN.x, BTN.y);
+      ctx.lineTo(BTN.x + mag.ox, BTN.y + mag.oy);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(BTN.x, BTN.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = C.sub;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const bx = BTN.x + mag.ox;
+    const by = BTN.y + mag.oy;
+
+    // Restrained confirmation expanding ring & deterministic particles on release
+    if (t >= 0.90 && t <= 1.65) {
+      const p = clamp((t - 0.90) / 0.68, 0, 1);
+      const ep = easeOutCubic(p);
+      const fade = 1 - smoothstep(0.35, 1.0, p);
+
+      ctx.save();
+      ctx.translate(bx, by);
+      // Expanding pill contour ring
+      const grow = ep * 38;
+      drawRoundedRect(-BTN.w / 2 - grow, -BTN.h / 2 - grow * 0.62, BTN.w + grow * 2, BTN.h + grow * 1.24, BTN.r + grow * 0.62);
+      ctx.strokeStyle = C.cobalt;
+      ctx.globalAlpha = fade * 0.85;
+      ctx.lineWidth = lerp(2.2, 0.75, ep);
+      ctx.stroke();
+
+      // 12 deterministic geometric micro-ticks bursting outward from pill perimeter
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + 0.26;
+        const rx = Math.cos(ang) * (BTN.w * 0.52);
+        const ry = Math.sin(ang) * (BTN.h * 0.62);
+        const push = 10 + ep * 42;
+        const px = rx + Math.cos(ang) * push;
+        const py = ry + Math.sin(ang) * push;
+        const len = lerp(7, 2, ep);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px + Math.cos(ang) * len, py + Math.sin(ang) * len);
+        ctx.strokeStyle = i % 3 === 0 ? C.ink : C.cobalt;
+        ctx.globalAlpha = fade * 0.9;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Button shell
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.scale(scale, scale);
+
+    const fillHex = lerpColor('#F5F3EE', '#1D56C8', confirmed);
+    const textHex = lerpColor('#111113', '#F5F3EE', confirmed);
+
+    drawRoundedRect(-BTN.w / 2, -BTN.h / 2, BTN.w, BTN.h, BTN.r);
+    ctx.fillStyle = fillHex;
+    ctx.fill();
+
+    // Crisp hairline border on hover/press
+    if (cur.pressBtn > 0.01 || mag.strength > 0.05) {
+      ctx.strokeStyle = confirmed > 0.5 ? '#5E8CEB' : '#FFFFFF';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+    }
+
+    // Inner label with secondary parallax pull
+    const lx = mag.ox * 0.22;
+    const ly = mag.oy * 0.22;
+    ctx.translate(lx, ly);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `600 16px ${FONT_SANS}`;
+    ctx.fillStyle = textHex;
+    const labelText = confirmed > 0.45 ? '已确认提交' : '确认提交';
+    ctx.fillText(labelText, -92, -1);
+
+    ctx.font = `500 10.5px ${FONT_MONO}`;
+    ctx.globalAlpha = 0.72;
+    ctx.fillText(confirmed > 0.45 ? 'CONFIRMED' : 'CONFIRM', -92, 16);
+    ctx.globalAlpha = 1;
+
+    // Right circular icon badge inside pill: arrow morphing into crisp checkmark
+    const ix = 92;
+    ctx.beginPath();
+    ctx.arc(ix, 0, 20, 0, Math.PI * 2);
+    ctx.fillStyle = confirmed > 0.5 ? 'rgba(245, 243, 238, 0.16)' : 'rgba(17, 17, 19, 0.08)';
+    ctx.fill();
+
+    ctx.strokeStyle = textHex;
+    ctx.lineWidth = 2.0;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const morph = smoothstep(0.90, 1.15, t) * confirmedOut;
+    if (morph < 0.5) {
+      const a = 1 - morph * 2;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.moveTo(ix - 7, 0);
+      ctx.lineTo(ix + 7, 0);
+      ctx.moveTo(ix + 2, -5);
+      ctx.lineTo(ix + 7, 0);
+      ctx.lineTo(ix + 2, 5);
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      const cProg = clamp((morph - 0.5) * 2, 0, 1);
+      ctx.beginPath();
+      // Checkmark two segments drawn progressively
+      const p1x = ix - 7, p1y = 0.5;
+      const p2x = ix - 2, p2y = 5.5;
+      const p3x = ix + 8, p3y = -5.5;
+      if (cProg <= 0.45) {
+        const u = cProg / 0.45;
+        ctx.moveTo(p1x, p1y);
+        ctx.lineTo(lerp(p1x, p2x, u), lerp(p1y, p2y, u));
+      } else {
+        const u = (cProg - 0.45) / 0.55;
+        ctx.moveTo(p1x, p1y);
+        ctx.lineTo(p2x, p2y);
+        ctx.lineTo(lerp(p2x, p3x, u), lerp(p2y, p3y, u));
+      }
+      ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Small state readout below field
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    const btnState = cur.pressBtn > 0.2 ? 'PRESS · SCALE 0.95x'
+      : (confirmed > 0.5 ? 'CONFIRMED · RING BURST'
+      : (mag.strength > 0.05 ? `MAGNETIC Δ(${mag.ox.toFixed(1)}, ${mag.oy.toFixed(1)})` : 'IDLE · REST'));
+    ctx.fillStyle = cur.pressBtn > 0.2 || confirmed > 0.5 ? C.ink : C.sub;
+    ctx.fillText(btnState, BTN.x, 566);
+  }
+
+  function drawHeartButton(t, cur, mag) {
+    const savedIn = smoothstep(2.52, 2.66, t);
+    const savedOut = 1 - smoothstep(3.50, 3.82, t);
+    const saved = savedIn * savedOut;
+
+    let scale = 1.0 - 0.05 * cur.pressHeart;
+    if (t >= 2.52 && t <= 2.90) {
+      const rb = (t - 2.52) / 0.38;
+      scale = lerp(0.95, 1.0, easeOutBack(rb));
+    }
+
+    drawMagneticField(HEART.x, HEART.y, HEART.magR, mag.strength, C.vermilion);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.font = `600 10.5px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText('02 / MAGNETIC FAVORITE RING · RADIUS 155px', HEART.x, 128);
+
+    if (mag.strength > 0.02) {
+      ctx.save();
+      ctx.strokeStyle = C.vermilion;
+      ctx.globalAlpha = mag.strength * 0.65;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(HEART.x, HEART.y);
+      ctx.lineTo(HEART.x + mag.ox, HEART.y + mag.oy);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const hx = HEART.x + mag.ox;
+    const hy = HEART.y + mag.oy;
+
+    // Release confirmation ring & symmetrical micro-particles
+    if (t >= 2.52 && t <= 3.30) {
+      const p = clamp((t - 2.52) / 0.70, 0, 1);
+      const ep = easeOutCubic(p);
+      const fade = 1 - smoothstep(0.32, 1.0, p);
+
+      ctx.save();
+      ctx.translate(hx, hy);
+
+      // Outer restrained pulse ring
+      ctx.beginPath();
+      ctx.arc(0, 0, HEART.r + ep * 46, 0, Math.PI * 2);
+      ctx.strokeStyle = C.vermilion;
+      ctx.globalAlpha = fade * 0.85;
+      ctx.lineWidth = lerp(2.2, 0.75, ep);
+      ctx.stroke();
+
+      // 10 deterministic micro-dots / ticks
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2 - Math.PI / 2;
+        const dist = HEART.r + 8 + ep * 50;
+        const px = Math.cos(ang) * dist;
+        const py = Math.sin(ang) * dist;
+        ctx.beginPath();
+        ctx.arc(px, py, lerp(3.2, 1.1, ep), 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? C.vermilion : C.ink;
+        ctx.globalAlpha = fade;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Ring button body
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.scale(scale, scale);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, HEART.r, 0, Math.PI * 2);
+    ctx.fillStyle = saved > 0.5 ? 'rgba(217, 56, 41, 0.14)' : C.surface;
+    ctx.fill();
+    ctx.strokeStyle = lerpColor('#3A3E4A', '#D93829', Math.max(saved, mag.strength * 0.5));
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // Inner heart with secondary magnetic parallax
+    ctx.translate(mag.ox * 0.25, mag.oy * 0.25);
+    const heartPop = (t >= 2.52 && t <= 2.86)
+      ? lerp(0.82, 1.0, easeOutBack((t - 2.52) / 0.34))
+      : 1.0;
+    ctx.scale(heartPop, heartPop);
+
+    drawHeartPath(0, 2, 42);
+    if (saved > 0.02) {
+      ctx.fillStyle = C.vermilion;
+      ctx.globalAlpha = saved;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = lerpColor('#F5F3EE', '#D93829', saved);
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Floating "+1 SAVED" subtle Swiss micro-tag
+    if (t >= 2.54 && t <= 3.55) {
+      const tagIn = smoothstep(2.54, 2.74, t);
+      const tagOut = 1 - smoothstep(3.25, 3.55, t);
+      ctx.save();
+      ctx.globalAlpha = tagIn * tagOut;
+      ctx.font = `600 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = C.vermilion;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SAVED · +1', hx, hy - HEART.r - 18 - tagIn * 8);
+      ctx.restore();
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    const hState = cur.pressHeart > 0.2 ? 'PRESS · SCALE 0.95x'
+      : (saved > 0.5 ? 'FAVORITED · BURST'
+      : (mag.strength > 0.05 ? `MAGNETIC Δ(${mag.ox.toFixed(1)}, ${mag.oy.toFixed(1)})` : 'IDLE · REST'));
+    ctx.fillStyle = cur.pressHeart > 0.2 || saved > 0.5 ? C.ink : C.sub;
+    ctx.fillText(hState, HEART.x, 566);
+  }
+
+  function drawCursor(cur) {
+    ctx.save();
+    ctx.translate(cur.x, cur.y);
+
+    // Subtle precision outer ring that tightens on press
+    const ringR = lerp(16, 10, cur.pressing);
+    ctx.beginPath();
+    ctx.arc(0, 0, ringR, 0, Math.PI * 2);
+    ctx.strokeStyle = cur.pressing > 0.2 ? C.vermilion : 'rgba(245, 243, 238, 0.45)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Minimalist Swiss geometric pointer arrow
+    const s = lerp(1.0, 0.88, cur.pressing);
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 20);
+    ctx.lineTo(5.5, 15.2);
+    ctx.lineTo(10.5, 22);
+    ctx.lineTo(13.2, 20.4);
+    ctx.lineTo(8.4, 13.6);
+    ctx.lineTo(15, 13.6);
+    ctx.closePath();
+    ctx.fillStyle = C.ink;
+    ctx.fill();
+    ctx.strokeStyle = C.bg;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawHeaderFooter(t, cur, magBtn, magHeart) {
+    // Top rule
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(48, 66);
+    ctx.lineTo(1232, 66);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `700 13px ${FONT_MONO}`;
+    ctx.fillStyle = C.vermilion;
+    ctx.fillText('W1760', 48, 46);
+
+    ctx.font = `600 15px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText('磁吸光标与微交互按压反馈', 112, 46);
+
+    ctx.font = `400 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText('MAGNETIC ATTRACTION & TACTILE RELEASE', 312, 46);
+
+    ctx.textAlign = 'right';
+    ctx.font = `500 11px ${FONT_MONO}`;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(`CURSOR (${Math.round(cur.x)}, ${Math.round(cur.y)})   ·   PRESS ${cur.pressing > 0.2 ? '0.95x' : '1.00x'}   ·   t=${t.toFixed(2)}s`, 1232, 46);
+
+    // Bottom rule & timeline bar
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(48, 662);
+    ctx.lineTo(1232, 662);
+    ctx.stroke();
+
+    // Subtle progress bar on bottom rule
+    ctx.strokeStyle = C.vermilion;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(48, 662);
+    ctx.lineTo(48 + (1232 - 48) * (t / DURATION), 662);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.font = `400 10px ${FONT_MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText('FIG. 10 — ELASTIC MAGNETIC PULL + 0.95x COMPRESSION + DETERMINISTIC RING BURST', 48, 692);
+    ctx.textAlign = 'right';
+    ctx.fillText('SWISS MOTION ARCHIVE / F07-P1-10', 1232, 692);
+  }
+
+  function render(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const cur = getCursorState(t);
+    const magBtn = computeMagnet(BTN.x, BTN.y, cur.x, cur.y, BTN.magR, 22);
+    const magHeart = computeMagnet(HEART.x, HEART.y, cur.x, cur.y, HEART.magR, 18);
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawGridBackground();
+    drawHeaderFooter(t, cur, magBtn, magHeart);
+    drawPrimaryButton(t, cur, magBtn);
+    drawHeartButton(t, cur, magHeart);
+    drawCursor(cur);
+  }
+
+  let manualMode = false;
+  let rafId = null;
+
+  window.seekTo = function (sec) {
+    manualMode = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    render(Number(sec) || 0);
+  };
+
+  render(0);
+
+  const startTime = performance.now();
+  function loop(now) {
+    if (manualMode) return;
+    const elapsed = ((now - startTime) / 1000) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(loop);
+  }
+  rafId = requestAnimationFrame(loop);
+})();
+</script>
+<script>window.__ready = true;</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "N1923",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 无屏光呆脸",
+      "alt": "画外屏幕与实景动态交互光布光（Before：面部死板灰暗毫无光线互动。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Interactive Off-Screen Light (画外屏幕与实景动态交互光布光): 无屏光呆脸 vs 屏幕交互光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1973/N1923/before",
+      "file": "before-57ff13fd.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "312292d23530173aa8ad9677408afcddbee19c341c0698ec3ae22aa86bc9b52b",
+      "at": "2026-12-31T14:35:43"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 屏幕交互光",
+      "alt": "画外屏幕与实景动态交互光布光（After：冷青蓝漫射光自然照亮眉弓与双手。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for Interactive Off-Screen Light (画外屏幕与实景动态交互光布光): 无屏光呆脸 vs 屏幕交互光.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1973/N1923/after",
+      "file": "after-d5fcb8b8.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "5a03cac5683f2d786bbb3280bf10fb680f214ab48a8bc2bec2e7676396f0f9d1",
+      "at": "2026-12-31T14:35:43"
+    }
+  ]
+}

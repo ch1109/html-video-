@@ -1,0 +1,39 @@
+{
+  "id": "N1702",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 矩形与四方双互补配色",
+      "alt": "处理前基准：仅占 25%，与其他三色等力撕扯毫无主体。 同样占 25% 喧宾夺主过于燥热。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Tetradic Color Weighting (矩形与四方双互补配色): 同一象牙白双互补色轮与底部色条坐标锁死对照：25/25/25/25 四色等面积竞争 → 55/22/13/10 一主三辅安定权重",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1629/N1702/before",
+      "file": "before-67979a23.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "67979a23b738ee66bad7b4b5c930d3322f1a4ccd6e6fb2be3d327f1de850f8bf",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 矩形与四方双互补配色",
+      "alt": "处理后对照：扩充至 55% 稳占主导骨架，建立冷静视觉基调。 收束至 22% 形成温暖有力但不压顶的对比回应。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Tetradic Color Weighting (矩形与四方双互补配色): 同一象牙白双互补色轮与底部色条坐标锁死对照：25/25/25/25 四色等面积竞争 → 55/22/13/10 一主三辅安定权重",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1629/N1702/after",
+      "file": "after-0f43d978.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "0f43d97825f3fb6e611faf5c6d26aa0d196f6635f5e28193f40e2d058aa3cd9e",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

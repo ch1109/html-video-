@@ -1,0 +1,39 @@
+{
+  "id": "N1871",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 阴天原始光照",
+      "alt": "可重照明三维高斯虚拟制片合成（Before：阴天平光下地面几乎无长阴影。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Relightable 3DGS Virtual Production (可重照明三维高斯虚拟制片合成): 阴天原始光照 vs 重照明夕阳态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1888/N1871/before",
+      "file": "before-5a61e541.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "97077202d958eb7c2ddebd3026fa7c9c2391e717bd93b6509e0f43dd265a1f54",
+      "at": "2026-12-31T12:43:48"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 重照明夕阳态",
+      "alt": "可重照明三维高斯虚拟制片合成（After：低角度夕阳暖金拉出方向一致修长斜影。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Relightable 3DGS Virtual Production (可重照明三维高斯虚拟制片合成): 阴天原始光照 vs 重照明夕阳态.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1888/N1871/after",
+      "file": "after-51371059.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "64443735c5105116233c48b51d44cee56c3834279bd2581ef7eb9c73698c42ac",
+      "at": "2026-12-31T12:43:48"
+    }
+  ]
+}

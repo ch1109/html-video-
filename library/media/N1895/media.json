@@ -1,0 +1,56 @@
+{
+  "id": "N1895",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 普通广角透视",
+      "alt": "等轴测固定视角摄影（Before：普通广角近大远小汇聚强烈。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Isometric Orthographic View (等轴测固定视角摄影): 普通广角透视 vs 等轴测正交. 200mm 超高空正交近似视角，平行墙线零灭点汇聚如微缩建筑图卷。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1926/N1895/before",
+      "file": "before-56909fe2.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "9205f92d469c167398a74d0108490529647e04d361c73e4fbe73b30754b18d8a",
+      "at": "2026-12-31T14:18:04"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 等轴测正交",
+      "alt": "等轴测固定视角摄影（After：超长焦正交近似，墙线平行零灭点。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Isometric Orthographic View (等轴测固定视角摄影): 普通广角透视 vs 等轴测正交. 200mm 超高空正交近似视角，平行墙线零灭点汇聚如微缩建筑图卷。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1926/N1895/after",
+      "file": "after-d7489142.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "910aed01a4fcefcc895866fc82c676474453ede2b3346eac3a2ab6adba629722",
+      "at": "2026-12-31T14:18:04"
+    },
+    {
+      "role": "example",
+      "subject": "光学成片 · 等轴测正交",
+      "alt": "等轴测固定视角摄影（超长焦正交近似，墙线平行零灭点。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema photography comparison for Isometric Orthographic View (等轴测固定视角摄影): 普通广角透视 vs 等轴测正交. 200mm 超高空正交近似视角，平行墙线零灭点汇聚如微缩建筑图卷。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F11-P1/W1926/N1895/example",
+      "file": "after-d7489142.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "910aed01a4fcefcc895866fc82c676474453ede2b3346eac3a2ab6adba629722",
+      "at": "2026-12-31T14:18:04"
+    }
+  ]
+}

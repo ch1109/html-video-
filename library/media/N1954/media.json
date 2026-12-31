@@ -1,0 +1,61 @@
+{
+  "id": "N1954",
+  "items": [
+    {
+      "role": "video",
+      "subject": "专家机构背书头衔条",
+      "alt": "左下三层瑞士网格权威专家头衔条错峰滑入并避让字幕",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Expert Authority Lower-Third (专家机构背书头衔条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2023/N1954/video",
+      "file": "video-94b9b2f1.mp4",
+      "poster": "video-94b9b2f1.jpg",
+      "code": "video-94b9b2f1.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "94b9b2f1580f9cff9d42dd561d0a5dbbe947dc8b9bdbd0d67cd2ed4a87634625",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 专家机构背书头衔条",
+      "alt": "左下三层瑞士网格权威专家头衔条错峰滑入并避让字幕",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Expert Authority Lower-Third (专家机构背书头衔条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2023/N1954/kf1",
+      "file": "kf1-94b9b2f1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "15fcd1bc227163738bfc32ada69817a2c883450a7d5b46e938acfd878e361186",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 专家机构背书头衔条",
+      "alt": "左下三层瑞士网格权威专家头衔条错峰滑入并避让字幕",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Expert Authority Lower-Third (专家机构背书头衔条) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2023/N1954/kf2",
+      "file": "kf2-94b9b2f1.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "68eb34201bc69ae563b0081f6e4584318f78ff86ae3f088554059fcfd2e6727c",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

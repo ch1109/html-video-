@@ -1,0 +1,61 @@
+{
+  "id": "N1971",
+  "items": [
+    {
+      "role": "video",
+      "subject": "抽奖中奖名单滚动浮层",
+      "alt": "深炭金典雅视窗内脱敏名单高速减速定格公示三位中奖者",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 导出",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Giveaway Winner Roll Overlay (抽奖中奖名单滚动浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2053/N1971/video",
+      "file": "video-c08b5fa3.mp4",
+      "poster": "video-c08b5fa3.jpg",
+      "code": "video-c08b5fa3.html.txt",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 5.0,
+      "fps": 30.0,
+      "sound": false,
+      "qualityScore": 100,
+      "sha": "c08b5fa3183e712cda6fa8b81c0c734a7673b6c7421948842969cfe9c4122409",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "入场帧 · 抽奖中奖名单滚动浮层",
+      "alt": "深炭金典雅视窗内脱敏名单高速减速定格公示三位中奖者",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Giveaway Winner Roll Overlay (抽奖中奖名单滚动浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2053/N1971/kf1",
+      "file": "kf1-c08b5fa3.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "5d49ed9e6090bcbef01ff56f67b592948252066ce176751fdec2acd0b89ba2c3",
+      "at": "2026-12-31T17:12:44"
+    },
+    {
+      "role": "example",
+      "subject": "落位帧 · 抽奖中奖名单滚动浮层",
+      "alt": "深炭金典雅视窗内脱敏名单高速减速定格公示三位中奖者",
+      "tool": "Gemini App 编写零外链 HTML + export_html_video 抽帧",
+      "prompt": "Broadcast-grade zero-external-link 1280x720 60fps Swiss-grid packaging animation for Giveaway Winner Roll Overlay (抽奖中奖名单滚动浮层) with deterministic window.seekTo(sec).",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F14-P1/W2053/N1971/kf2",
+      "file": "kf2-c08b5fa3.jpg",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "qualityScore": 100,
+      "sha": "840d4818776c8150d69ac400263fc43c16d53993cd95190420ac794bb0c4f49d",
+      "at": "2026-12-31T17:12:44"
+    }
+  ]
+}

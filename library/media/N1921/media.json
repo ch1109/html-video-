@@ -1,0 +1,39 @@
+{
+  "id": "N1921",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · SDR削波死黑",
+      "alt": "感知量化宽色域电影母版调色（Before：天空死白爆裂丢失全部云层纹理。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for HDR PQ Wide-Gamut Mastering (感知量化宽色域电影母版调色): SDR削波死黑 vs 宽动态HDR.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1971/N1921/before",
+      "file": "before-e2493282.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "aad4e9c4041643f4c3bd31d0c902c38d75fe2addcc71c0956833395ad61ca67d",
+      "at": "2026-12-31T14:29:38"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 宽动态HDR",
+      "alt": "感知量化宽色域电影母版调色（After：金红晚霞云纹层次纤毫毕现。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after cinema lighting & grading comparison for HDR PQ Wide-Gamut Mastering (感知量化宽色域电影母版调色): SDR削波死黑 vs 宽动态HDR.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F12-P1/W1971/N1921/after",
+      "file": "after-c6755c04.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "abc524139bb6b07b89226ea3b9638719482c294404f13794bcff8ff59bec7b87",
+      "at": "2026-12-31T14:29:38"
+    }
+  ]
+}

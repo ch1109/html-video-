@@ -1,0 +1,39 @@
+{
+  "id": "N1867",
+  "items": [
+    {
+      "role": "before",
+      "subject": "前态 · 单帧静态星空",
+      "alt": "延时星轨与多帧堆叠合成（Before：单帧仅见零散微小静止星点。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Time-Lapse Star Trail Stacking (延时星轨与多帧堆叠合成): 单帧静态星空 vs 多帧堆叠星轨.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1881/N1867/before",
+      "file": "before-10f016d3.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "88f345ecf2f20e0bc49428f3293df8298248414d20da7d8ab0410119ac3d9500",
+      "at": "2026-12-31T12:47:55"
+    },
+    {
+      "role": "after",
+      "subject": "成片 · 多帧堆叠星轨",
+      "alt": "延时星轨与多帧堆叠合成（After：绵密丝滑同心圆金色冰蓝彗尾星轨。）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Pixel-aligned before/after VFX compositing comparison for Time-Lapse Star Trail Stacking (延时星轨与多帧堆叠合成): 单帧静态星空 vs 多帧堆叠星轨.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F10-P1/W1881/N1867/after",
+      "file": "after-e9b209e0.webp",
+      "type": "image",
+      "width": 2048,
+      "height": 1152,
+      "qualityScore": 99,
+      "sha": "30d2a700bebcbbedbd0432d1c58926f70ac9a182418c2fc78fd3772473542432",
+      "at": "2026-12-31T12:47:55"
+    }
+  ]
+}

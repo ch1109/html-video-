@@ -1,0 +1,39 @@
+{
+  "id": "N1706",
+  "items": [
+    {
+      "role": "before",
+      "subject": "处理前 · 敦煌青绿与朱砂设色",
+      "alt": "处理前基准：单一未经施彩的浅黄土灰泥素胚。 浮雕轮廓起伏仅靠侧光弱显。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Dunhuang Mineral Pigments (敦煌青绿与朱砂设色): 同一敦煌藻井与飞天飘带细砂泥壁素稿坐标锁死对照：黄土灰泥底胚 → 厚重哑光石青/石绿/朱砂/土红/泥金天然矿物设色",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1636/N1706/before",
+      "file": "before-012b7cd0.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "012b7cd05d38debd14c2cbac4edea428fc1de1499a14f98c5ef20742b54d5929",
+      "at": "2026-12-31T08:13:08"
+    },
+    {
+      "role": "after",
+      "subject": "处理后 · 敦煌青绿与朱砂设色",
+      "alt": "处理后对照：施以厚重哑光石青与土红矿物色，层层庄严嵌套。 分涂石绿、朱砂与微闪泥金勾边，灵动流转。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after controlled color & material pair for Dunhuang Mineral Pigments (敦煌青绿与朱砂设色): 同一敦煌藻井与飞天飘带细砂泥壁素稿坐标锁死对照：黄土灰泥底胚 → 厚重哑光石青/石绿/朱砂/土红/泥金天然矿物设色",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F05-P1/W1636/N1706/after",
+      "file": "after-6cbbcddc.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "6cbbcddccde25ae0eb85c1f9256ab94f3d8f59cb2225590d74196920601a94a6",
+      "at": "2026-12-31T08:13:08"
+    }
+  ]
+}

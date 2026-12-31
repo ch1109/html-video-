@@ -1,0 +1,62 @@
+{
+  "id": "N1845",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 深度图视差位移转场",
+      "alt": "竹林石灯笼古径清晨逆光 → 峡谷吊桥与云海雪峰（亮度深度驱动近远视差切片）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Depth-Map Parallax Displacement (深度图视差位移转场): 竹林石灯笼古径清晨逆光 → 峡谷吊桥与云海雪峰（亮度深度驱动近远视差切片）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1845/N1845/video",
+      "file": "video-70d8f341.mp4",
+      "poster": "video-70d8f341.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "70d8f3411243702233fdc8be76d28827a6b3164410591bdb80b911633b9efaa3",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 深度图视差位移转场",
+      "alt": "深度图视差位移转场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Depth-Map Parallax Displacement (深度图视差位移转场): 竹林石灯笼古径清晨逆光 → 峡谷吊桥与云海雪峰（亮度深度驱动近远视差切片）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1845/N1845/a",
+      "file": "a-b6b40a6d.mp4",
+      "poster": "a-b6b40a6d.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "b6b40a6d8817c0d25e53ad548b19c7d5ff1f35b801d017fb525013c0717c8d40",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 深度图视差位移转场",
+      "alt": "深度图视差位移转场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Depth-Map Parallax Displacement (深度图视差位移转场): 竹林石灯笼古径清晨逆光 → 峡谷吊桥与云海雪峰（亮度深度驱动近远视差切片）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1845/N1845/b",
+      "file": "b-e2ff09c5.mp4",
+      "poster": "b-e2ff09c5.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "e2ff09c501d2f228ee46aff4f8b44d597c3b36a1b1c59635c48a44e0eab83377",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

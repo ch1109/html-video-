@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F14-P1-01 · 赞助冠名与联合出品标</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 1280px;
+    height: 720px;
+    background: #1C1E21;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+(function () {
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const DPR = 2;
+
+  const params = new URLSearchParams(window.location.search);
+  const IS_EXPORT = params.get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function norm(t, a, b) {
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  // Exact cubic-bezier(0.22, 1, 0.36, 1) solver
+  function cubicBezier(x1, y1, x2, y2, t) {
+    t = clamp(t, 0, 1);
+    let u = t;
+    for (let i = 0; i < 6; i++) {
+      const inv = 1 - u;
+      const x = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+      const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      u = clamp(u - (x - t) / dx, 0, 1);
+    }
+    const inv = 1 - u;
+    return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+  }
+
+  function easeOutQuintic(t) {
+    return cubicBezier(0.22, 1, 0.36, 1, t);
+  }
+
+  function easeInOutSmooth(t) {
+    return cubicBezier(0.65, 0, 0.35, 1, t);
+  }
+
+  // Pre-generate subtle deterministic film grain pattern
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = 256;
+  grainCanvas.height = 256;
+  const gctx = grainCanvas.getContext('2d');
+  const gImg = gctx.createImageData(256, 256);
+  let seed = 133742;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < gImg.data.length; i += 4) {
+    const v = 120 + Math.floor((rand() - 0.5) * 44);
+    gImg.data[i] = v;
+    gImg.data[i + 1] = v;
+    gImg.data[i + 2] = v - 2;
+    gImg.data[i + 3] = 11;
+  }
+  gctx.putImageData(gImg, 0, 0);
+  const grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+
+  function drawBackground(sec) {
+    const drift = Math.sin((sec / DURATION) * Math.PI * 2) * 14;
+    const panX = (sec / DURATION) * 28 - 14;
+
+    // Deep slate warm-gray photographic gradient backdrop
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0.0, '#2B2D30');
+    bgGrad.addColorStop(0.42, '#242527');
+    bgGrad.addColorStop(1.0, '#18191B');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft studio architectural warm key light glow (simulating live broadcast footage)
+    const keyLight = ctx.createRadialGradient(
+      W * 0.68 + panX, H * 0.34 + drift * 0.4, 30,
+      W * 0.68 + panX, H * 0.34 + drift * 0.4, 620
+    );
+    keyLight.addColorStop(0.0, 'rgba(214, 198, 178, 0.16)');
+    keyLight.addColorStop(0.45, 'rgba(176, 162, 146, 0.06)');
+    keyLight.addColorStop(1.0, 'rgba(24, 25, 27, 0)');
+    ctx.fillStyle = keyLight;
+    ctx.fillRect(0, 0, W, H);
+
+    // Secondary cool slate atmospheric depth on lower left
+    const rimLight = ctx.createRadialGradient(
+      W * 0.22 - panX * 0.6, H * 0.78, 20,
+      W * 0.22 - panX * 0.6, H * 0.78, 480
+    );
+    rimLight.addColorStop(0.0, 'rgba(130, 142, 152, 0.09)');
+    rimLight.addColorStop(1.0, 'rgba(24, 25, 27, 0)');
+    ctx.fillStyle = rimLight;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle out-of-focus architectural horizon planes to evoke real documentary footage
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.64);
+    ctx.bezierCurveTo(
+      W * 0.32, H * 0.59 + drift * 0.15,
+      W * 0.68, H * 0.68 - drift * 0.15,
+      W, H * 0.61
+    );
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    const ridgeGrad = ctx.createLinearGradient(0, H * 0.58, 0, H);
+    ridgeGrad.addColorStop(0, 'rgba(20, 21, 23, 0.42)');
+    ridgeGrad.addColorStop(1, 'rgba(14, 15, 17, 0.76)');
+    ctx.fillStyle = ridgeGrad;
+    ctx.fillRect(0, 0, 0, 0);
+    ctx.fill();
+
+    // Soft architectural window light shafts (subtle diagonal bokeh bands)
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 3; i++) {
+      const bx = 560 + i * 195 + panX * (0.7 + i * 0.15);
+      const bandGrad = ctx.createLinearGradient(bx, 60, bx + 110, 560);
+      bandGrad.addColorStop(0, 'rgba(225, 212, 194, 0)');
+      bandGrad.addColorStop(0.5, 'rgba(225, 212, 194, 0.035)');
+      bandGrad.addColorStop(1, 'rgba(225, 212, 194, 0)');
+      ctx.fillStyle = bandGrad;
+      ctx.beginPath();
+      ctx.moveTo(bx, 0);
+      ctx.lineTo(bx + 76, 0);
+      ctx.lineTo(bx - 64, H);
+      ctx.lineTo(bx - 140, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Gentle optical vignette
+    const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.36, W / 2, H / 2, W * 0.72);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(0,0,0,0.42)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle film grain overlay
+    ctx.save();
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function drawSponsorBug(sec) {
+    // Timeline:
+    // 0.00 - 1.00s: refined fade & slide-unfold entrance
+    // 1.00 - 3.50s: stable hold with subtle specular sheen & hairline glow
+    // 3.50 - 5.00s: graceful fade-out & hairline retraction
+    const enterP = easeOutQuintic(norm(sec, 0.08, 1.0));
+    const exitP = easeInOutSmooth(norm(sec, 3.5, 4.9));
+
+    const alpha = enterP * (1 - exitP);
+    if (alpha <= 0.002) return;
+
+    // 10% safe area anchor: x = 128, y = 72
+    const safeX = 128;
+    const safeY = 72;
+
+    const slideY = (1 - enterP) * 10 - exitP * 6;
+    const lineScale = easeOutQuintic(norm(sec, 0.22, 1.0)) * (1 - easeInOutSmooth(norm(sec, 3.55, 4.65)));
+    const textEnter = easeOutQuintic(norm(sec, 0.28, 1.0));
+    const subEnter = easeOutQuintic(norm(sec, 0.42, 1.05));
+
+    // Specular sheen sweep during stable hold (1.35s - 3.15s)
+    const sheenT = norm(sec, 1.35, 3.15);
+    const sheenActive = sec >= 1.35 && sec <= 3.15;
+    const breath = 0.5 + 0.5 * Math.sin((sec - 1.0) * 2.2);
+
+    ctx.save();
+    ctx.translate(safeX, safeY + slideY);
+    ctx.globalAlpha = alpha;
+
+    // Subtle dark translucent backing veil (restrained, borderless glass-like legibility scrim)
+    const scrimGrad = ctx.createLinearGradient(0, 0, 290, 0);
+    scrimGrad.addColorStop(0, 'rgba(18, 19, 21, 0.34)');
+    scrimGrad.addColorStop(0.75, 'rgba(18, 19, 21, 0.16)');
+    scrimGrad.addColorStop(1, 'rgba(18, 19, 21, 0)');
+    ctx.fillStyle = scrimGrad;
+    ctx.fillRect(-14, -10, 310, 74);
+
+    // Dual-layer geometric mountain-terrace emblem (36x36)
+    const ex = 0;
+    const ey = 8;
+    const es = 36;
+
+    // Outer architectural square hairline frame
+    ctx.strokeStyle = 'rgba(236, 229, 218, 0.55)';
+    ctx.lineWidth = 1.25;
+    ctx.strokeRect(ex + 0.5, ey + 0.5, es - 1, es - 1);
+
+    // Inner offset warm-sand accent layer (double-layer geometric craft)
+    ctx.strokeStyle = 'rgba(196, 173, 142, 0.45)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(ex + 4.5, ey + 4.5, es - 9, es - 9);
+
+    // Minimalist geometric ridge mark inside emblem ("山岚")
+    ctx.beginPath();
+    ctx.moveTo(ex + 8, ey + 26);
+    ctx.lineTo(ex + 16, ey + 14);
+    ctx.lineTo(ex + 21.5, ey + 21.5);
+    ctx.lineTo(ex + 25.5, ey + 16.5);
+    ctx.lineTo(ex + 29, ey + 26);
+    ctx.strokeStyle = '#F2EDE4';
+    ctx.lineWidth = 1.6;
+    ctx.lineJoin = 'miter';
+    ctx.stroke();
+
+    // Subtle peak dot
+    ctx.fillStyle = '#C9B18F';
+    ctx.beginPath();
+    ctx.arc(ex + 16, ey + 10.5, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Vertical hairline divider between emblem and typography
+    const divX = 50;
+    const divH = 38 * lineScale;
+    const divTop = ey + (36 - divH) / 2;
+    ctx.strokeStyle = 'rgba(201, 177, 143, 0.65)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(divX + 0.5, divTop);
+    ctx.lineTo(divX + 0.5, divTop + divH);
+    ctx.stroke();
+
+    // Clipped text reveal region
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(divX + 4, -8, 260, 72);
+    ctx.clip();
+
+    const tx = divX + 16 - (1 - textEnter) * 14;
+
+    // Layer 1 (top micro-label): 联合呈现
+    ctx.globalAlpha = alpha * subEnter;
+    ctx.font = '500 11px ' + SANS;
+    ctx.fillStyle = '#C9B18F';
+    ctx.textBaseline = 'top';
+    const topText = '联 合 呈 现';
+    ctx.fillText(topText, tx, ey + 1);
+
+    // Subtle horizontal separator hairline between layers
+    const hLineW = 148 * lineScale;
+    ctx.strokeStyle = 'rgba(242, 237, 228, 0.24)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(tx, ey + 18.5);
+    ctx.lineTo(tx + hLineW, ey + 18.5);
+    ctx.stroke();
+
+    // Layer 2 (primary sponsor title): 山岚工坊
+    ctx.globalAlpha = alpha * textEnter;
+    ctx.font = '600 20px ' + SANS;
+    ctx.fillStyle = '#F4F0E8';
+    ctx.fillText('山岚工坊', tx, ey + 23);
+
+    // Subtle secondary studio code right beside title
+    ctx.font = '400 10.5px ' + MONO;
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.48)';
+    ctx.fillText('SHANLAN STUDIO', tx + 92, ey + 29);
+
+    ctx.restore();
+
+    // Subtle warm micro-shimmer passing across the badge during stable hold
+    if (sheenActive) {
+      const sx = -40 + sheenT * 310;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(-2, 4, 248, 44);
+      ctx.clip();
+      const sGrad = ctx.createLinearGradient(sx - 36, 0, sx + 36, 48);
+      sGrad.addColorStop(0, 'rgba(255, 248, 235, 0)');
+      sGrad.addColorStop(0.5, 'rgba(255, 248, 235, 0.16)');
+      sGrad.addColorStop(1, 'rgba(255, 248, 235, 0)');
+      ctx.fillStyle = sGrad;
+      ctx.fillRect(sx - 44, 0, 88, 56);
+      ctx.restore();
+    }
+
+    // Gentle steady glow dot on hairline end during hold
+    if (lineScale > 0.5) {
+      ctx.save();
+      ctx.globalAlpha = alpha * (0.35 + 0.35 * breath) * lineScale;
+      ctx.fillStyle = '#D8C2A2';
+      ctx.fillRect(divX + 16 + 148 * lineScale - 1, ey + 17.5, 2, 2);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawHelperGuides() {
+    if (IS_EXPORT) return;
+
+    ctx.save();
+    // Subtle 10% broadcast title-safe corner ticks
+    const mx = 128;
+    const my = 72;
+    const tick = 14;
+    ctx.strokeStyle = 'rgba(242, 237, 228, 0.16)';
+    ctx.lineWidth = 1;
+
+    // Top-right, bottom-right ticks
+    const corners = [
+      [W - mx, my, -tick, 0, 0, tick],
+      [W - mx, H - my, -tick, 0, 0, -tick],
+      [mx, my, tick, 0, 0, tick]
+    ];
+    for (const [cx, cy, dx1, dy1, dx2, dy2] of corners) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx1, cy + dy1);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx + dx2, cy + dy2);
+      ctx.stroke();
+    }
+
+    // Bottom-left clean subtitle clearance dashed box (10% safe area)
+    const boxX = 128;
+    const boxY = H - 72 - 68;
+    const boxW = 540;
+    const boxH = 68;
+
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = 'rgba(201, 177, 143, 0.42)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(boxX + 0.5, boxY + 0.5, boxW, boxH);
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(201, 177, 143, 0.04)';
+    ctx.fillRect(boxX, boxY, boxW, boxH);
+
+    ctx.font = '400 11px ' + MONO;
+    ctx.fillStyle = 'rgba(201, 177, 143, 0.65)';
+    ctx.textBaseline = 'top';
+    ctx.fillText('SUBTITLE SAFE ZONE · 字幕避让区 (10% SAFE MARGIN)', boxX + 12, boxY + 10);
+
+    ctx.font = '400 13px ' + SANS;
+    ctx.fillStyle = 'rgba(242, 237, 228, 0.34)';
+    ctx.fillText('主字幕与人声对白预留区域 · 左上冠名标与之视觉解耦', boxX + 12, boxY + 34);
+    ctx.restore();
+  }
+
+  function render(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawBackground(t);
+    drawSponsorBug(t);
+    drawHelperGuides();
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    render(sec);
+  };
+
+  if (IS_EXPORT) {
+    render(0);
+  } else {
+    let startTime = null;
+    function loop(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      render(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

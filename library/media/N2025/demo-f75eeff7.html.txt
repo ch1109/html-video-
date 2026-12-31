@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-22 Silhouette Particle Morphing</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #111316;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280, H = 720;
+  const DURATION = 5.0;
+  const FPS = 60;
+  const DT = 1 / FPS;
+  const TOTAL_STEPS = Math.round(DURATION * FPS);
+  const SNAP_INTERVAL = 15;
+  const N = 1800;
+  const IS_EXPORT = window.location.search.indexOf('export=1') !== -1;
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic Mulberry32 PRNG
+  function createRNG(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Graceful procedural walking human figure (side-profile stride across canvas)
+  function getWalker(t) {
+    const prog = t / DURATION; // 0..1
+    const baseX = 230 + prog * 820;
+    const strideFreq = 4.6;
+    const phase = t * strideFreq;
+    const bob = Math.abs(Math.sin(phase)) * 10;
+    const groundY = 568;
+    const hipX = baseX;
+    const hipY = groundY - 178 - bob;
+    const torsoLean = 0.08 + Math.sin(phase * 2) * 0.025;
+    const shX = hipX + Math.sin(torsoLean) * 114;
+    const shY = hipY - Math.cos(torsoLean) * 114;
+    const headX = shX + 10;
+    const headY = shY - 36;
+
+    // Legs (opposite phase)
+    const lThighAng = Math.sin(phase) * 0.48;
+    const lKneeBend = Math.max(0, -Math.cos(phase)) * 0.62 + 0.08;
+    const rThighAng = Math.sin(phase + Math.PI) * 0.48;
+    const rKneeBend = Math.max(0, -Math.cos(phase + Math.PI)) * 0.62 + 0.08;
+
+    const thighL = 92, shinL = 88;
+    const lKnX = hipX + Math.sin(lThighAng) * thighL;
+    const lKnY = hipY + Math.cos(lThighAng) * thighL;
+    const lFtX = lKnX + Math.sin(lThighAng - lKneeBend) * shinL;
+    const lFtY = lKnY + Math.cos(lThighAng - lKneeBend) * shinL;
+
+    const rKnX = hipX + Math.sin(rThighAng) * thighL;
+    const rKnY = hipY + Math.cos(rThighAng) * thighL;
+    const rFtX = rKnX + Math.sin(rThighAng - rKneeBend) * shinL;
+    const rFtY = rKnY + Math.cos(rThighAng - rKneeBend) * shinL;
+
+    // Arms (counter-swing)
+    const lArmAng = Math.sin(phase + Math.PI) * 0.42;
+    const rArmAng = Math.sin(phase) * 0.42;
+    const uArmL = 66, fArmL = 60;
+
+    const lElX = shX + Math.sin(lArmAng) * uArmL;
+    const lElY = shY + Math.cos(lArmAng) * uArmL;
+    const lHaX = lElX + Math.sin(lArmAng + 0.32) * fArmL;
+    const lHaY = lElY + Math.cos(lArmAng + 0.32) * fArmL;
+
+    const rElX = shX + Math.sin(rArmAng) * uArmL;
+    const rElY = shY + Math.cos(rArmAng) * uArmL;
+    const rHaX = rElX + Math.sin(rArmAng + 0.32) * fArmL;
+    const rHaY = rElY + Math.cos(rArmAng + 0.32) * fArmL;
+
+    return {
+      baseX, groundY,
+      capsules: [
+        // Head
+        { ax: headX, ay: headY - 4, bx: headX, by: headY + 4, r0: 24, r1: 23, w: 0.08 },
+        // Torso
+        { ax: shX, ay: shY, bx: hipX, by: hipY, r0: 26, r1: 22, w: 0.24 },
+        // Legs
+        { ax: hipX, ay: hipY, bx: lKnX, by: lKnY, r0: 17, r1: 12, w: 0.12 },
+        { ax: lKnX, ay: lKnY, bx: lFtX, by: lFtY, r0: 11, r1: 8, w: 0.10 },
+        { ax: hipX, ay: hipY, bx: rKnX, by: rKnY, r0: 17, r1: 12, w: 0.12 },
+        { ax: rKnX, ay: rKnY, bx: rFtX, by: rFtY, r0: 11, r1: 8, w: 0.10 },
+        // Arms
+        { ax: shX, ay: shY + 4, bx: lElX, by: lElY, r0: 11, r1: 8.5, w: 0.06 },
+        { ax: lElX, ay: lElY, bx: lHaX, by: lHaY, r0: 8, r1: 6, w: 0.06 },
+        { ax: shX, ay: shY + 4, bx: rElX, by: rElY, r0: 11, r1: 8.5, w: 0.06 },
+        { ax: rElX, ay: rElY, bx: rHaX, by: rHaY, r0: 8, r1: 6, w: 0.06 }
+      ]
+    };
+  }
+
+  // Signed distance to union of figure capsules
+  function figureSDF(x, y, walker) {
+    let minD = 9999;
+    const caps = walker.capsules;
+    for (let i = 0; i < caps.length; i++) {
+      const c = caps[i];
+      const abx = c.bx - c.ax;
+      const aby = c.by - c.ay;
+      const len2 = abx * abx + aby * aby;
+      let u = len2 > 1e-4 ? ((x - c.ax) * abx + (y - c.ay) * aby) / len2 : 0;
+      if (u < 0) u = 0;
+      else if (u > 1) u = 1;
+      const px = c.ax + abx * u;
+      const py = c.ay + aby * u;
+      const r = c.r0 + (c.r1 - c.r0) * u;
+      const d = Math.hypot(x - px, y - py) - r;
+      if (d < minD) minD = d;
+    }
+    return minD;
+  }
+
+  // Pre-assigned deterministic per-particle attributes
+  const pCapIdx = new Uint8Array(N);
+  const pU = new Float32Array(N);
+  const pRadial = new Float32Array(N);
+  const pTheta = new Float32Array(N);
+  const pStarX = new Float32Array(N);
+  const pStarY = new Float32Array(N);
+  const pSize = new Float32Array(N);
+  const pTone = new Float32Array(N);
+  const pPhase = new Float32Array(N);
+
+  (function initParticleMetadata() {
+    const rng = createRNG(213907);
+    const weights = [0.08, 0.24, 0.12, 0.10, 0.12, 0.10, 0.06, 0.06, 0.06, 0.06];
+    const cdf = [];
+    let acc = 0;
+    for (let i = 0; i < weights.length; i++) { acc += weights[i]; cdf.push(acc); }
+
+    for (let i = 0; i < N; i++) {
+      const r = rng();
+      let idx = 0;
+      while (idx < cdf.length - 1 && r > cdf[idx]) idx++;
+      pCapIdx[i] = idx;
+      pU[i] = rng();
+      pRadial[i] = Math.sqrt(rng()); // uniform area fill
+      pTheta[i] = rng() * Math.PI * 2;
+      pStarX[i] = 28 + rng() * (W - 56);
+      pStarY[i] = 68 + rng() * (H - 150);
+      pSize[i] = 0.9 + rng() * 1.65;
+      pTone[i] = rng();
+      pPhase[i] = rng() * Math.PI * 2;
+    }
+  })();
+
+  function getTargetForParticle(i, mode, walker, t) {
+    if (mode === 0) {
+      // Solid stardust gather fill
+      const c = walker.capsules[pCapIdx[i]];
+      const px = c.ax + (c.bx - c.ax) * pU[i];
+      const py = c.ay + (c.by - c.ay) * pU[i];
+      const rad = (c.r0 + (c.r1 - c.r0) * pU[i]) * pRadial[i];
+      const drift = Math.sin(t * 2.4 + pPhase[i]) * 2.5;
+      return {
+        x: px + Math.cos(pTheta[i]) * rad + drift,
+        y: py + Math.sin(pTheta[i]) * rad + Math.cos(t * 2.1 + pPhase[i]) * 2.0
+      };
+    } else if (mode === 1) {
+      // Crisp contour outline highlight: project onto exact outer perimeter (SDF ≈ 0)
+      const c = walker.capsules[pCapIdx[i]];
+      const px = c.ax + (c.bx - c.ax) * pU[i];
+      const py = c.ay + (c.by - c.ay) * pU[i];
+      const rad = c.r0 + (c.r1 - c.r0) * pU[i];
+      let x = px + Math.cos(pTheta[i]) * rad;
+      let y = py + Math.sin(pTheta[i]) * rad;
+      // Push outward along SDF gradient so interior overlaps clear out to true silhouette rim
+      for (let iter = 0; iter < 4; iter++) {
+        const d = figureSDF(x, y, walker);
+        if (Math.abs(d) < 0.8) break;
+        const eps = 2.0;
+        const gx = (figureSDF(x + eps, y, walker) - figureSDF(x - eps, y, walker)) / (2 * eps);
+        const gy = (figureSDF(x, y + eps, walker) - figureSDF(x, y - eps, walker)) / (2 * eps);
+        const gl = Math.hypot(gx, gy) + 1e-5;
+        x -= (gx / gl) * d * 0.92;
+        y -= (gy / gl) * d * 0.92;
+      }
+      return { x, y };
+    } else {
+      // Negative space parting the background starfield
+      let x = pStarX[i] + Math.sin(t * 0.6 + pPhase[i]) * 6;
+      let y = pStarY[i] + Math.cos(t * 0.5 + pPhase[i]) * 5;
+      const d = figureSDF(x, y, walker);
+      const margin = 16;
+      if (d < margin) {
+        // Repel smoothly out to rim with a delicate compression halo
+        const eps = 3.0;
+        const gx = (figureSDF(x + eps, y, walker) - figureSDF(x - eps, y, walker)) / (2 * eps);
+        const gy = (figureSDF(x, y + eps, walker) - figureSDF(x, y - eps, walker)) / (2 * eps);
+        const gl = Math.hypot(gx, gy) + 1e-5;
+        const push = (margin - d) + 4 + (pRadial[i] * 14);
+        x += (gx / gl) * push;
+        y += (gy / gl) * push;
+      }
+      return { x, y };
+    }
+  }
+
+  function getMode(t) {
+    if (t < 1.7) return 0;
+    if (t < 3.4) return 1;
+    return 2;
+  }
+
+  function createInitialState() {
+    const px = new Float32Array(N);
+    const py = new Float32Array(N);
+    const vx = new Float32Array(N);
+    const vy = new Float32Array(N);
+    const walker = getWalker(0);
+    for (let i = 0; i < N; i++) {
+      const tg = getTargetForParticle(i, 0, walker, 0);
+      px[i] = tg.x;
+      py[i] = tg.y;
+    }
+    return { px, py, vx, vy };
+  }
+
+  function cloneState(s) {
+    return {
+      px: new Float32Array(s.px),
+      py: new Float32Array(s.py),
+      vx: new Float32Array(s.vx),
+      vy: new Float32Array(s.vy)
+    };
+  }
+
+  function stepState(s, t) {
+    const mode = getMode(t);
+    const walker = getWalker(t);
+    // Spring-damper constants tuned for silky transition between modes
+    const stiff = mode === 2 ? 42.0 : 58.0;
+    const damp = mode === 2 ? 9.5 : 11.2;
+
+    for (let i = 0; i < N; i++) {
+      const tg = getTargetForParticle(i, mode, walker, t);
+      const ax = (tg.x - s.px[i]) * stiff - s.vx[i] * damp;
+      const ay = (tg.y - s.py[i]) * stiff - s.vy[i] * damp;
+      s.vx[i] += ax * DT;
+      s.vy[i] += ay * DT;
+      s.px[i] += s.vx[i] * DT;
+      s.py[i] += s.vy[i] * DT;
+    }
+  }
+
+  // Build deterministic snapshots
+  const snapshots = [];
+  (function buildSnapshots() {
+    const s = createInitialState();
+    snapshots.push(cloneState(s));
+    for (let step = 1; step <= TOTAL_STEPS; step++) {
+      stepState(s, step * DT);
+      if (step % SNAP_INTERVAL === 0) {
+        snapshots.push(cloneState(s));
+      }
+    }
+  })();
+
+  function getStateAt(sec) {
+    const clamped = Math.max(0, Math.min(DURATION, sec));
+    const targetStep = Math.round(clamped * FPS);
+    const snapIdx = Math.min(snapshots.length - 1, Math.floor(targetStep / SNAP_INTERVAL));
+    const startStep = snapIdx * SNAP_INTERVAL;
+    const s = cloneState(snapshots[snapIdx]);
+    for (let step = startStep + 1; step <= targetStep; step++) {
+      stepState(s, step * DT);
+    }
+    return s;
+  }
+
+  const MODE_META = [
+    { code: '01', cn: '实心星尘聚拢填充', en: 'SOLID STARDUST VOLUME FILL' },
+    { code: '02', cn: '轮廓边缘高亮描边', en: 'CONTOUR RIM HIGHLIGHTING' },
+    { code: '03', cn: '负空间拨开背景星海', en: 'NEGATIVE-SPACE FIELD REPULSION' }
+  ];
+
+  function render(sec) {
+    const t = Math.max(0, Math.min(DURATION, sec));
+    const mode = getMode(t);
+    const walker = getWalker(t);
+    const state = getStateAt(t);
+
+    // Deep charcoal ink canvas
+    ctx.fillStyle = '#111316';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle ground horizon & vertical millimeter ticks
+    ctx.strokeStyle = 'rgba(218, 224, 232, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(44, walker.groundY + 12.5);
+    ctx.lineTo(W - 44, walker.groundY + 12.5);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(218, 224, 232, 0.14)';
+    ctx.beginPath();
+    for (let gx = 44; gx <= W - 44; gx += 40) {
+      const h = (gx - 44) % 200 === 0 ? 7 : 3;
+      ctx.moveTo(gx + 0.5, walker.groundY + 12.5);
+      ctx.lineTo(gx + 0.5, walker.groundY + 12.5 + h);
+    }
+    ctx.stroke();
+
+    // Subtle vertical tracking crosshair at walker X
+    ctx.strokeStyle = 'rgba(214, 174, 118, 0.14)';
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.moveTo(walker.baseX, 64);
+    ctx.lineTo(walker.baseX, walker.groundY + 12);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Top minimal header
+    ctx.textAlign = 'left';
+    ctx.font = '500 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#DDE2EA';
+    ctx.fillText('轮廓剪影粒子化映射', 44, 38);
+
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6B7482';
+    ctx.fillText('SILHOUETTE PARTICLE MORPHING  ·  N = 1,800', 180, 38);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#8C95A4';
+    ctx.fillText('X ' + Math.round(walker.baseX) + 'px   ·   T ' + t.toFixed(2) + 's', W - 44, 38);
+
+    // Draw 1,800 fine stardust particles
+    for (let i = 0; i < N; i++) {
+      const x = state.px[i];
+      const y = state.py[i];
+      const spd = Math.hypot(state.vx[i], state.vy[i]);
+      const twinkle = 0.72 + 0.28 * Math.sin(t * 3.8 + pPhase[i]);
+
+      let r, g, b, a;
+      if (mode === 0) {
+        // Warm ivory & champagne stardust
+        r = 232;
+        g = Math.round(218 - pTone[i] * 28);
+        b = Math.round(192 - pTone[i] * 48);
+        a = (0.45 + 0.5 * pTone[i]) * twinkle;
+      } else if (mode === 1) {
+        // Crisp luminous silver-ivory rim with warm gold accents
+        const warm = pTone[i] > 0.72;
+        r = warm ? 236 : 226;
+        g = warm ? 190 : 232;
+        b = warm ? 132 : 240;
+        a = Math.min(0.96, (0.58 + spd * 0.0025) * twinkle);
+      } else {
+        // Deep space starfield; particles compressed near the void rim glow subtly warmer
+        const d = figureSDF(x, y, walker);
+        const nearRim = d < 36;
+        if (nearRim) {
+          r = 234; g = 198; b = 148;
+          a = 0.88 * twinkle;
+        } else {
+          r = 186; g = 198; b = 214;
+          a = (0.28 + 0.45 * pTone[i]) * twinkle;
+        }
+      }
+
+      const rad = pSize[i] * (mode === 1 ? 0.92 : 1.0);
+      ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Restrained bottom-left mode label (museum plate style, no box card)
+    const meta = MODE_META[mode];
+    const ly = 648;
+    ctx.textAlign = 'left';
+    ctx.font = '600 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#D4A36A';
+    ctx.fillText('MODE ' + meta.code + ' / 03', 44, ly - 16);
+
+    ctx.font = '500 18px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#EEF1F6';
+    ctx.fillText(meta.cn, 44, ly + 8);
+
+    ctx.font = '10px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6E7785';
+    ctx.fillText(meta.en, 44, ly + 26);
+
+    // 3-segment hairline timeline on bottom right
+    const segW = 86;
+    const segGap = 8;
+    const startX = W - 44 - (segW * 3 + segGap * 2);
+    const barY = ly + 10;
+    const bounds = [[0, 1.7], [1.7, 3.4], [3.4, 5.0]];
+    for (let m = 0; m < 3; m++) {
+      const bx = startX + m * (segW + segGap);
+      ctx.fillStyle = '#23272F';
+      ctx.fillRect(bx, barY, segW, 3);
+      const b0 = bounds[m][0], b1 = bounds[m][1];
+      let fill = 0;
+      if (t >= b1) fill = 1;
+      else if (t > b0) fill = (t - b0) / (b1 - b0);
+      if (fill > 0) {
+        ctx.fillStyle = m === mode ? '#D4A36A' : '#5A6372';
+        ctx.fillRect(bx, barY, segW * fill, 3);
+      }
+    }
+  }
+
+  window.seekTo = function (sec) {
+    render(Number(sec) || 0);
+  };
+
+  window.seekTo(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      render(elapsed);
+      window.requestAnimationFrame(loop);
+    }
+    window.requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

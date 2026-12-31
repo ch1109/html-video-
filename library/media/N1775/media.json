@@ -1,0 +1,39 @@
+{
+  "id": "N1775",
+  "items": [
+    {
+      "role": "before",
+      "subject": "基准态 · 人因尺度标尺与环境比例锚定",
+      "alt": "基准态：空旷石阶零人物无法判断真实尺寸。 像是 3 米模型又像 80 米巨筑。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Human Scale Reference Anchor (人因尺度标尺与环境比例锚定): 同一清水混凝土巨型纪念碑拱门锁死对照：空无一人难判高矮 → 底部添置极小人体剪影与飞鸟瞬间立住 60 米体量",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1729/N1775/before",
+      "file": "before-cc050cee.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "cc050ceec3c95408419088b9ff446e181804f81c8d72b71efca2ef87f5aa4737",
+      "at": "2026-12-31T10:30:06"
+    },
+    {
+      "role": "after",
+      "subject": "终渲态 · 人因尺度标尺与环境比例锚定",
+      "alt": "终渲态：添置两枚极小清晰人体剪影与一只飞鸟锚定比例。 人因对比瞬间将 60 米宏伟体量直观“按”实。",
+      "tool": "Gemini App >=2K",
+      "prompt": "Pixel-aligned before/after 3D asset comparison for Human Scale Reference Anchor (人因尺度标尺与环境比例锚定): 同一清水混凝土巨型纪念碑拱门锁死对照：空无一人难判高矮 → 底部添置极小人体剪影与飞鸟瞬间立住 60 米体量",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F06-P1/W1729/N1775/after",
+      "file": "after-e80791be.webp",
+      "type": "image",
+      "width": 2720,
+      "height": 1530,
+      "qualityScore": 100,
+      "sha": "e80791bed23c716566f2f1eefeb1948ef333886bf86f6ec964c51bca8e6c293e",
+      "at": "2026-12-31T10:30:06"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "N1835",
+  "items": [
+    {
+      "role": "video",
+      "subject": "完整转场 · 抽帧快门拖影与帧混叠换场",
+      "alt": "雨夜交叉路口红白车灯倒影 → 暗黑剧场挥舞白绸舞者（8fps 抽帧残影混叠）",
+      "tool": "Gemini App Native + Physics/FFmpeg Transition Synth",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Step-Printed Shutter Drag Transition (抽帧快门拖影与帧混叠换场): 雨夜交叉路口红白车灯倒影 → 暗黑剧场挥舞白绸舞者（8fps 抽帧残影混叠）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1835/N1835/video",
+      "file": "video-1262ede0.mp4",
+      "poster": "video-1262ede0.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 4.0,
+      "qualityScore": 99,
+      "sha": "1262ede0e3f0db8cec8be1ba5ef64a86a2b84e4087d7985727b6540f4a4e1f17",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "a",
+      "subject": "前镜 A · 抽帧快门拖影与帧混叠换场",
+      "alt": "抽帧快门拖影与帧混叠换场前镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Step-Printed Shutter Drag Transition (抽帧快门拖影与帧混叠换场): 雨夜交叉路口红白车灯倒影 → 暗黑剧场挥舞白绸舞者（8fps 抽帧残影混叠）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1835/N1835/a",
+      "file": "a-0f1527ed.mp4",
+      "poster": "a-0f1527ed.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "0f1527edc90c8dd818f2a209a299098eb4230e9c1054caebf508bba41a9e5483",
+      "at": "2026-12-31T12:05:01"
+    },
+    {
+      "role": "b",
+      "subject": "后镜 B · 抽帧快门拖影与帧混叠换场",
+      "alt": "抽帧快门拖影与帧混叠换场后镜独立素材（2.0s）",
+      "tool": "Gemini App Native (Nano Banana 3)",
+      "prompt": "Cinema-grade A->B transition pair and 4.0s synthesis for Step-Printed Shutter Drag Transition (抽帧快门拖影与帧混叠换场): 雨夜交叉路口红白车灯倒影 → 暗黑剧场挥舞白绸舞者（8fps 抽帧残影混叠）.",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "GEMINI-F09-P1/W1835/N1835/b",
+      "file": "b-e2364036.mp4",
+      "poster": "b-e2364036.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "duration": 2.0,
+      "qualityScore": 99,
+      "sha": "e236403640edd0227b9565714096cd2fc36057260a97390f189138eb3c6c66d7",
+      "at": "2026-12-31T12:05:01"
+    }
+  ]
+}

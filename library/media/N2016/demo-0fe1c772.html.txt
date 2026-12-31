@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>F16-P1-13 进化遗传形态迭代 / Genetic Evolution Generations</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #16181C;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = window.location.search.indexOf("export=1") !== -1;
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';
+  const MONO = '"JetBrains Mono","SF Mono",Menlo,monospace';
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function smoothstep(e0, e1, x) {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  // =========================================================================
+  // UNDULATING TEST TERRAIN (0m -> 100m mapped across x = 90..1180)
+  // =========================================================================
+  const X_START = 92;
+  const X_END = 1172;
+  const METERS_MAX = 100;
+
+  function meterToX(m) {
+    return X_START + (m / METERS_MAX) * (X_END - X_START);
+  }
+
+  function terrainY(x) {
+    const u = (x - X_START) / (X_END - X_START);
+    // Gentle undulating scientific test course with 3 hills & subtle slope
+    return (
+      496
+      - 34 * Math.sin(u * Math.PI * 2.6 - 0.3)
+      - 18 * Math.sin(u * Math.PI * 6.2 + 0.8)
+      - 28 * u
+    );
+  }
+
+  function terrainSlope(x) {
+    const dx = 4;
+    return Math.atan2(terrainY(x + dx) - terrainY(x - dx), 2 * dx);
+  }
+
+  // =========================================================================
+  // FITNESS CONVERGENCE DATA (Gen 01 .. Gen 40, deterministic)
+  // =========================================================================
+  const fitnessCurve = [];
+  (function initFitnessCurve() {
+    const rand = mulberry32(212401);
+    for (let g = 1; g <= 40; g++) {
+      // Logistic-like convergence: Gen 1 ~ 18m, Gen 12 ~ 47m, Gen 40 ~ 92m
+      const u = (g - 1) / 39;
+      const base = 16 + 77 * (1 - Math.exp(-3.15 * Math.pow(u, 0.92)));
+      const jitter = (rand() - 0.5) * (g < 15 ? 4.2 : 1.8);
+      let val = base + jitter;
+      if (g === 1) val = 18;
+      if (g === 12) val = 47;
+      if (g === 40) val = 92;
+      fitnessCurve.push({ gen: g, best: clamp(val, 12, 96), avg: clamp(val * (0.68 + 0.22 * u), 10, 86) });
+    }
+  })();
+
+  // =========================================================================
+  // 3 EVOLUTION STAGES (0-1.6s Gen 01, 1.6-3.2s Gen 12, 3.2-5.0s Gen 40)
+  // =========================================================================
+  const STAGES = [
+    {
+      gen: 1,
+      t0: 0.0,
+      t1: 1.6,
+      avgMeters: 18,
+      eliteTarget: 22.5,
+      label: "Gen 01 · 盲目抽搐平均 18m",
+      sub: "RANDOM PHASE TORQUE  /  HIGH INSTABILITY",
+      accent: "#A48674",
+      freq: 5.5,
+      chaos: 1.0,
+      strideAmp: 0.32
+    },
+    {
+      gen: 12,
+      t0: 1.6,
+      t1: 3.2,
+      avgMeters: 47,
+      eliteTarget: 55.0,
+      label: "Gen 12 · 初步协同 47m",
+      sub: "PHASE-COUPLED HIPS  /  EMERGENT LOCOMOTION",
+      accent: "#7EA6B6",
+      freq: 7.2,
+      chaos: 0.36,
+      strideAmp: 0.68
+    },
+    {
+      gen: 40,
+      t0: 3.2,
+      t1: 5.0,
+      avgMeters: 92,
+      eliteTarget: 94.5,
+      label: "Gen 40 · 优胜高频步态 92m",
+      sub: "OPTIMIZED RESONANT GAIT  /  ELITE CONVERGENCE",
+      accent: "#DCA648",
+      freq: 10.6,
+      chaos: 0.04,
+      strideAmp: 1.0
+    }
+  ];
+
+  // Deterministic population genomes (6 ghosts + 1 elite per stage)
+  const popSeeds = [];
+  (function initPop() {
+    const r = mulberry32(212477);
+    for (let s = 0; s < 3; s++) {
+      const list = [];
+      for (let i = 0; i < 7; i++) {
+        const isElite = i === 6;
+        list.push({
+          isElite,
+          reachFactor: isElite ? 1.0 : (0.58 + r() * 0.36),
+          phaseOffset: r() * Math.PI * 2,
+          legScale: 0.92 + r() * 0.16,
+          jitterSeed: r() * 100
+        });
+      }
+      popSeeds.push(list);
+    }
+  })();
+
+  // =========================================================================
+  // PROCEDURAL ARTICULATED MULTI-LINK WALKER
+  // =========================================================================
+  function computeWalkerPose(stage, genome, localT, localDur) {
+    const u = clamp(localT / localDur, 0, 1);
+    const freq = stage.freq;
+    const chaos = stage.chaos;
+    const ph = localT * freq + genome.phaseOffset;
+
+    // Forward distance progression along terrain (in meters)
+    let m;
+    if (stage.gen === 1) {
+      // Gen 01: jerky, stuttering, falls back slightly after twitching
+      const raw = Math.pow(u, 0.72) * stage.eliteTarget * genome.reachFactor;
+      const stumble = Math.sin(localT * 9.5 + genome.jitterSeed) * 1.4 * u;
+      m = clamp(3.5 + raw + stumble, 2, 27);
+    } else if (stage.gen === 12) {
+      // Gen 12: steady climbing with slight bobbing on hills
+      const eased = 0.15 * u + 0.85 * Math.pow(u, 0.88);
+      m = clamp(4.0 + eased * stage.eliteTarget * genome.reachFactor, 3, 62);
+    } else {
+      // Gen 40: brisk, rhythmic high-frequency stride across the full course
+      const eased = Math.pow(u, 0.92);
+      m = clamp(4.5 + eased * stage.eliteTarget * genome.reachFactor, 4, 96.5);
+    }
+
+    const cx = meterToX(m);
+    const groundY = terrainY(cx);
+    const slope = terrainSlope(cx);
+
+    // Body height & pitch dynamics
+    const L_thigh = 28 * genome.legScale;
+    const L_shin = 27 * genome.legScale;
+    const L_spine = 44 * genome.legScale;
+
+    let bodyLift, pitch;
+    if (stage.gen === 1) {
+      // Collapsed / twitching awkwardly close to ground
+      bodyLift = 26 + 9 * Math.abs(Math.sin(ph * 1.3 + genome.jitterSeed));
+      pitch = slope - 0.18 + 0.34 * Math.sin(ph * 1.7 + genome.jitterSeed);
+    } else if (stage.gen === 12) {
+      bodyLift = 41 + 6 * Math.abs(Math.sin(ph));
+      pitch = slope - 0.06 + 0.12 * Math.sin(ph * 1.1);
+    } else {
+      // Crisp elastic high-frequency gait bounce
+      bodyLift = 46 + 7.5 * Math.abs(Math.sin(ph));
+      pitch = slope - 0.09 + 0.055 * Math.sin(ph * 2.0);
+    }
+
+    const hipX = cx - Math.cos(pitch) * (L_spine * 0.48);
+    const hipY = groundY - bodyLift - Math.sin(pitch) * (L_spine * 0.48);
+    const shoulderX = cx + Math.cos(pitch) * (L_spine * 0.52);
+    const shoulderY = groundY - bodyLift + Math.sin(pitch) * (L_spine * 0.52);
+
+    // Head sensor node
+    const headX = shoulderX + Math.cos(pitch - 0.25) * 14;
+    const headY = shoulderY + Math.sin(pitch - 0.25) * 14;
+
+    // Build 2 articulated limbs (rear leg from hip, front leg from shoulder)
+    function makeLimb(rootX, rootY, phaseShift, isFront) {
+      const p = ph + phaseShift;
+      let hipAng, kneeBend;
+      if (stage.gen === 1) {
+        hipAng = Math.PI * 0.5 + 0.65 * Math.sin(p * 1.45 + genome.jitterSeed) + 0.35 * Math.cos(p * 2.7);
+        kneeBend = 0.25 + 1.1 * Math.abs(Math.sin(p * 1.9 + 0.7));
+      } else if (stage.gen === 12) {
+        hipAng = Math.PI * 0.5 + 0.48 * Math.sin(p) + (isFront ? -0.14 : 0.12);
+        kneeBend = 0.32 + 0.62 * (0.5 + 0.5 * Math.cos(p - 0.5));
+      } else {
+        // Coordinated high-frequency trot/gallop sweep
+        hipAng = Math.PI * 0.5 + 0.58 * Math.sin(p) + (isFront ? -0.16 : 0.14);
+        kneeBend = 0.22 + 0.72 * Math.max(0, Math.cos(p - 0.45));
+      }
+
+      const kx = rootX + Math.cos(hipAng) * L_thigh;
+      const ky = rootY + Math.sin(hipAng) * L_thigh;
+      const shinAng = hipAng + (isFront ? -kneeBend * 0.55 : kneeBend * 0.72);
+      let fx = kx + Math.cos(shinAng) * L_shin;
+      let fy = ky + Math.sin(shinAng) * L_shin;
+
+      // Clamp foot cleanly to terrain surface
+      const gAtFoot = terrainY(fx);
+      const grounded = fy >= gAtFoot - 2;
+      if (fy > gAtFoot) fy = gAtFoot;
+
+      return { rx: rootX, ry: rootY, kx, ky, fx, fy, grounded };
+    }
+
+    const rearLegA  = makeLimb(hipX, hipY, 0.0, false);
+    const rearLegB  = makeLimb(hipX, hipY, Math.PI, false);
+    const frontLegA = makeLimb(shoulderX, shoulderY, Math.PI * 0.85, true);
+    const frontLegB = makeLimb(shoulderX, shoulderY, Math.PI * 1.85, true);
+
+    return {
+      m, cx,
+      hipX, hipY, shoulderX, shoulderY, headX, headY,
+      legs: [rearLegB, frontLegB, rearLegA, frontLegA]
+    };
+  }
+
+  function drawWalker(pose, isElite, accentColor, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Draw far legs first, then spine, then near legs
+    for (let li = 0; li < pose.legs.length; li++) {
+      const leg = pose.legs[li];
+      const isBack = li < 2;
+
+      ctx.strokeStyle = isElite
+        ? (isBack ? "rgba(220, 166, 72, 0.46)" : accentColor)
+        : (isBack ? "rgba(128, 138, 152, 0.25)" : "rgba(148, 158, 172, 0.42)");
+      ctx.lineWidth = isElite ? (isBack ? 2.2 : 3.2) : 1.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      ctx.beginPath();
+      ctx.moveTo(leg.rx, leg.ry);
+      ctx.lineTo(leg.kx, leg.ky);
+      ctx.lineTo(leg.fx, leg.fy);
+      ctx.stroke();
+
+      // Knee & foot joints for Elite
+      if (isElite) {
+        ctx.fillStyle = isBack ? "rgba(235, 232, 224, 0.55)" : "#F2EFE8";
+        ctx.beginPath();
+        ctx.arc(leg.kx, leg.ky, isBack ? 2.4 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ground contact tick
+        if (leg.grounded && !isBack) {
+          ctx.strokeStyle = accentColor;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(leg.fx, leg.fy, 6.5, Math.PI, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Spine chassis beam
+    ctx.strokeStyle = isElite ? "#F2EFE8" : "rgba(156, 166, 180, 0.45)";
+    ctx.lineWidth = isElite ? 4.4 : 2.2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(pose.hipX, pose.hipY);
+    ctx.lineTo(pose.shoulderX, pose.shoulderY);
+    ctx.stroke();
+
+    // Head link
+    ctx.lineWidth = isElite ? 2.6 : 1.4;
+    ctx.beginPath();
+    ctx.moveTo(pose.shoulderX, pose.shoulderY);
+    ctx.lineTo(pose.headX, pose.headY);
+    ctx.stroke();
+
+    if (isElite) {
+      // Precision joint nodes
+      [[pose.hipX, pose.hipY, 4.2], [pose.shoulderX, pose.shoulderY, 4.6], [pose.headX, pose.headY, 3.6]].forEach((pt) => {
+        ctx.fillStyle = "#16181C";
+        ctx.beginPath();
+        ctx.arc(pt[0], pt[1], pt[2] + 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = accentColor;
+        ctx.beginPath();
+        ctx.arc(pt[0], pt[1], pt[2], 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Vertical distance drop-line to terrain ruler
+      const gY = terrainY(pose.cx);
+      ctx.strokeStyle = accentColor;
+      ctx.globalAlpha = alpha * 0.48;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pose.cx, pose.shoulderY - 26);
+      ctx.lineTo(pose.cx, gY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Distance badge right above elite
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = accentColor;
+      ctx.font = "600 12px " + MONO;
+      ctx.textAlign = "center";
+      ctx.fillText(pose.m.toFixed(1) + "m", pose.cx, pose.shoulderY - 34);
+    }
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // SCENE BACKDROP, TERRAIN & FITNESS CONVERGENCE CHART
+  // =========================================================================
+  function drawLabBackdrop() {
+    ctx.fillStyle = "#16181C";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle lab grid
+    ctx.save();
+    ctx.strokeStyle = "rgba(220, 226, 234, 0.04)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 92; x <= 1172; x += 54) {
+      ctx.moveTo(x + 0.5, 62);
+      ctx.lineTo(x + 0.5, 560);
+    }
+    for (let y = 80; y <= 540; y += 54) {
+      ctx.moveTo(60, y + 0.5);
+      ctx.lineTo(W - 60, y + 0.5);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTerrain(stage) {
+    ctx.save();
+
+    // Terrain solid fill below curve
+    ctx.beginPath();
+    ctx.moveTo(60, 568);
+    for (let x = 60; x <= W - 60; x += 6) {
+      ctx.lineTo(x, terrainY(x));
+    }
+    ctx.lineTo(W - 60, 568);
+    ctx.closePath();
+    ctx.fillStyle = "#1F2228";
+    ctx.fill();
+
+    // Subtle architectural cross-hatch inside terrain
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = "rgba(220, 226, 234, 0.05)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = -200; x < W + 200; x += 18) {
+      ctx.moveTo(x, 380);
+      ctx.lineTo(x - 160, 580);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Crisp terrain surface hairline
+    ctx.strokeStyle = "rgba(226, 232, 240, 0.42)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let x = 60; x <= W - 60; x += 6) {
+      const y = terrainY(x);
+      if (x === 60) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Distance ruler along bottom of terrain (0m .. 100m)
+    ctx.strokeStyle = "rgba(220, 226, 234, 0.20)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(X_START, 568.5);
+    ctx.lineTo(X_END, 568.5);
+    ctx.stroke();
+
+    ctx.font = "400 10px " + MONO;
+    ctx.textAlign = "center";
+    for (let m = 0; m <= 100; m += 10) {
+      const mx = meterToX(m);
+      const major = m % 20 === 0;
+      ctx.strokeStyle = major ? "rgba(220,226,234,0.34)" : "rgba(220,226,234,0.16)";
+      ctx.beginPath();
+      ctx.moveTo(mx + 0.5, 568);
+      ctx.lineTo(mx + 0.5, 568 + (major ? 8 : 4));
+      ctx.stroke();
+      if (major) {
+        ctx.fillStyle = "rgba(186, 194, 206, 0.58)";
+        ctx.fillText(m + "m", mx, 588);
+      }
+    }
+
+    // Benchmark target marker for current stage average
+    const avgX = meterToX(stage.avgMeters);
+    const avgY = terrainY(avgX);
+    ctx.strokeStyle = stage.accent;
+    ctx.globalAlpha = 0.35;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(avgX + 0.5, 118);
+    ctx.lineTo(avgX + 0.5, avgY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawFitnessChart(t, stageIdx) {
+    // Compact bottom-right convergence sparkline panel (clean hairlines, no heavy card clutter)
+    const x0 = 838, y0 = 606, cw = 374, ch = 82;
+
+    ctx.save();
+    // Subtle dark recessed plot area
+    ctx.fillStyle = "rgba(24, 27, 33, 0.85)";
+    ctx.fillRect(x0, y0, cw, ch);
+    ctx.strokeStyle = "rgba(220, 226, 234, 0.14)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x0 + 0.5, y0 + 0.5, cw - 1, ch - 1);
+
+    // Title inside plot
+    ctx.fillStyle = "rgba(186, 194, 206, 0.65)";
+    ctx.font = "500 10px " + MONO;
+    ctx.textAlign = "left";
+    ctx.fillText("FITNESS CONVERGENCE (GEN 01 → 40)", x0 + 10, y0 + 16);
+
+    // Map current time to visible generation progress (1 -> 12 -> 40)
+    let curGen;
+    if (t < 1.6) curGen = 1 + (t / 1.6) * 1.5;
+    else if (t < 3.2) curGen = 2.5 + ((t - 1.6) / 1.6) * 11.5;
+    else curGen = 14 + ((t - 3.2) / 1.8) * 26;
+    curGen = clamp(curGen, 1, 40);
+
+    const px0 = x0 + 12, px1 = x0 + cw - 14;
+    const py0 = y0 + 26, py1 = y0 + ch - 12;
+
+    // Horizontal reference line at 92m
+    ctx.strokeStyle = "rgba(220, 226, 234, 0.09)";
+    ctx.beginPath();
+    ctx.moveTo(px0, py0 + 4);
+    ctx.lineTo(px1, py0 + 4);
+    ctx.moveTo(px0, py1);
+    ctx.lineTo(px1, py1);
+    ctx.stroke();
+
+    // Population average curve (muted)
+    ctx.strokeStyle = "rgba(148, 162, 178, 0.36)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let i = 0; i < fitnessCurve.length; i++) {
+      const d = fitnessCurve[i];
+      if (d.gen > curGen) break;
+      const x = px0 + ((d.gen - 1) / 39) * (px1 - px0);
+      const y = py1 - (d.avg / 100) * (py1 - py0);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Best elite convergence curve
+    const stageColor = STAGES[stageIdx].accent;
+    ctx.strokeStyle = stageColor;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    let lastX = px0, lastY = py1;
+    for (let i = 0; i < fitnessCurve.length; i++) {
+      const d = fitnessCurve[i];
+      if (d.gen > curGen) break;
+      const x = px0 + ((d.gen - 1) / 39) * (px1 - px0);
+      const y = py1 - (d.best / 100) * (py1 - py0);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      lastX = x; lastY = y;
+    }
+    ctx.stroke();
+
+    // Active endpoint dot
+    ctx.fillStyle = "#F2EFE8";
+    ctx.beginPath();
+    ctx.arc(lastX, lastY, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Current best metric text
+    ctx.fillStyle = stageColor;
+    ctx.font = "600 11px " + MONO;
+    ctx.textAlign = "right";
+    ctx.fillText(STAGES[stageIdx].avgMeters + "m AVG", x0 + cw - 10, y0 + 16);
+
+    ctx.restore();
+  }
+
+  function drawHUD(t, stageIdx) {
+    const st = STAGES[stageIdx];
+
+    // Top-left header
+    ctx.fillStyle = "#ECEFF4";
+    ctx.font = "500 18px " + SANS;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("进化遗传形态迭代", 60, 38);
+
+    ctx.fillStyle = "rgba(182, 192, 204, 0.55)";
+    ctx.font = "400 11px " + MONO;
+    ctx.fillText("F16-P1-13  /  GENETIC EVOLUTION GENERATIONS", 218, 37);
+
+    // Stage Banner (clean typographic callout, zero heavy box)
+    ctx.fillStyle = st.accent;
+    ctx.font = "600 22px " + SANS;
+    ctx.textAlign = "left";
+    ctx.fillText(st.label, 60, 92);
+
+    ctx.fillStyle = "rgba(186, 194, 206, 0.60)";
+    ctx.font = "400 11px " + MONO;
+    ctx.fillText(st.sub, 60, 112);
+
+    // Top-right 3-stage step indicator
+    const labels = ["GEN 01", "GEN 12", "GEN 40"];
+    ctx.textAlign = "right";
+    for (let i = 0; i < 3; i++) {
+      const rx = W - 60 - (2 - i) * 78;
+      const active = i === stageIdx;
+      ctx.fillStyle = active ? STAGES[i].accent : "rgba(182, 192, 204, 0.32)";
+      ctx.font = (active ? "600" : "400") + " 11px " + MONO;
+      ctx.fillText(labels[i], rx, 37);
+      if (active) {
+        ctx.fillRect(rx - 44, 43, 44, 2);
+      }
+    }
+
+    // Bottom-left timeline & status
+    const barX = 60, barY = 674, barW = 736;
+    ctx.fillStyle = "rgba(220, 226, 234, 0.12)";
+    ctx.fillRect(barX, barY, barW, 2);
+
+    // Stage markers at 1.6s and 3.2s
+    [1.6, 3.2].forEach((ts) => {
+      const sx = barX + (ts / DURATION) * barW;
+      ctx.fillStyle = "rgba(220, 226, 234, 0.42)";
+      ctx.fillRect(sx, barY - 4, 1, 10);
+    });
+
+    ctx.fillStyle = st.accent;
+    ctx.fillRect(barX, barY, barW * clamp(t / DURATION, 0, 1), 2);
+
+    ctx.fillStyle = "rgba(182, 192, 204, 0.60)";
+    ctx.font = "400 11px " + MONO;
+    ctx.textAlign = "left";
+    ctx.fillText("POPULATION: 07 CANDIDATES  /  HIGHLIGHT: ELITE GENOME", barX, 656);
+    ctx.textAlign = "right";
+    ctx.fillText("T = " + t.toFixed(2) + "s / 5.00s", barX + barW, 656);
+  }
+
+  function renderFrame(sec) {
+    const t = clamp(Number(sec) || 0, 0, DURATION);
+    const stageIdx = t < 1.6 ? 0 : (t < 3.2 ? 1 : 2);
+    const stage = STAGES[stageIdx];
+    const localT = t - stage.t0;
+    const localDur = stage.t1 - stage.t0;
+
+    drawLabBackdrop();
+    drawTerrain(stage);
+
+    // Draw elite historical center-of-mass trajectory arc up to localT
+    const pop = popSeeds[stageIdx];
+    const eliteGenome = pop[6];
+    ctx.save();
+    ctx.strokeStyle = stage.accent;
+    ctx.globalAlpha = 0.34;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const steps = 48;
+    for (let s = 0; s <= steps; s++) {
+      const st = (s / steps) * localT;
+      const p = computeWalkerPose(stage, eliteGenome, st, localDur);
+      const midX = 0.5 * (p.hipX + p.shoulderX);
+      const midY = 0.5 * (p.hipY + p.shoulderY);
+      if (s === 0) ctx.moveTo(midX, midY);
+      else ctx.lineTo(midX, midY);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw 6 ghost candidates first, then Elite on top
+    for (let i = 0; i < pop.length; i++) {
+      const g = pop[i];
+      const pose = computeWalkerPose(stage, g, localT, localDur);
+      drawWalker(pose, g.isElite, stage.accent, g.isElite ? 1.0 : 0.55);
+    }
+
+    drawFitnessChart(t, stageIdx);
+    drawHUD(t, stageIdx);
+  }
+
+  window.seekTo = function (sec) {
+    renderFrame(sec);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

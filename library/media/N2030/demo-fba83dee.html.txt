@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>力导向关系拓扑网络 — Force-Directed Graph Network</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F4F3EF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const FPS = 60;
+  const TOTAL_FRAMES = Math.round(DURATION * FPS);
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+  const FONT_MONO = '"JetBrains Mono", "SF Mono", Menlo, monospace';
+
+  // Archival info-atlas palette (70/20/10)
+  const C = {
+    bg: '#F4F3EF',
+    bgStage: '#EFECE6',
+    grid: '#DFDDD5',
+    ink: '#1E2228',
+    inkSoft: '#4E5258',
+    inkMuted: '#817E76',
+    border: '#CECBC2',
+    communities: [
+      { name: '核心系统 · 深靛', color: '#27436C', light: 'rgba(39, 67, 108, 0.14)' },
+      { name: '数据流转 · 陶土红', color: '#B84A39', light: 'rgba(184, 74, 57, 0.14)' },
+      { name: '语义节点 · 苔绿', color: '#3B6E52', light: 'rgba(59, 110, 82, 0.14)' }
+    ]
+  };
+
+  // Mulberry32 deterministic PRNG
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const rng = mulberry32(214642);
+  const N = 42;
+  const STAGE = { x: 40, y: 78, w: 1200, h: 572 };
+  const CX = STAGE.x + STAGE.w * 0.5;
+  const CY = STAGE.y + STAGE.h * 0.5 + 4;
+
+  // Build deterministic 42-node 3-community graph
+  const nodesMeta = [];
+  const edges = [];
+  const edgeSet = new Set();
+
+  function addEdge(u, v, restLen, strength) {
+    if (u === v) return;
+    const a = Math.min(u, v);
+    const b = Math.max(u, v);
+    const key = a * 100 + b;
+    if (edgeSet.has(key)) return;
+    edgeSet.add(key);
+    edges.push({ u: a, v: b, restLen, strength });
+  }
+
+  const HUBS = [0, 14, 28];
+  for (let i = 0; i < N; i++) {
+    const comm = Math.floor(i / 14);
+    const localIdx = i % 14;
+    const isHub = localIdx === 0;
+    const isSubHub = localIdx === 1 || localIdx === 2;
+    nodesMeta.push({
+      id: i,
+      comm,
+      isHub,
+      isSubHub,
+      r: isHub ? 13.5 : (isSubHub ? 8.5 : 5.6 + rng() * 2.2),
+      label: isHub ? ['H1', 'H2', 'H3'][comm] : `${i + 1}`
+    });
+  }
+
+  // Intra-community star + ring + local chord connections
+  for (let c = 0; c < 3; c++) {
+    const base = c * 14;
+    const hub = base;
+    for (let k = 1; k < 14; k++) {
+      const u = base + k;
+      // Connect first 6 directly to hub, others to sub-hubs for rich 1-hop / 2-hop structure
+      if (k <= 6) {
+        addEdge(hub, u, 88, 0.085);
+      } else if (k <= 10) {
+        addEdge(base + 1 + (k % 2), u, 72, 0.08);
+      } else {
+        addEdge(base + 3 + (k % 3), u, 68, 0.075);
+      }
+      // Local neighbor ties
+      if (k > 1 && k % 2 === 0) {
+        addEdge(u, base + k - 1, 66, 0.045);
+      }
+    }
+    addEdge(base + 1, base + 2, 92, 0.06);
+    addEdge(base + 4, base + 5, 76, 0.045);
+    addEdge(base + 8, base + 12, 82, 0.035);
+  }
+
+  // Inter-community bridge edges (connecting hubs & peripheral bridge nodes)
+  addEdge(0, 14, 215, 0.045);
+  addEdge(0, 28, 220, 0.045);
+  addEdge(14, 28, 230, 0.045);
+  addEdge(2, 16, 175, 0.032);
+  addEdge(4, 30, 175, 0.032);
+  addEdge(18, 32, 180, 0.032);
+  addEdge(6, 15, 190, 0.028);
+  addEdge(3, 29, 195, 0.028);
+
+  // Compute exact BFS hop distance from primary hub #0
+  const adj = Array.from({ length: N }, () => []);
+  edges.forEach(e => {
+    adj[e.u].push(e.v);
+    adj[e.v].push(e.u);
+  });
+  const hopDist = new Array(N).fill(99);
+  {
+    const q = [0];
+    hopDist[0] = 0;
+    while (q.length) {
+      const cur = q.shift();
+      for (const nb of adj[cur]) {
+        if (hopDist[nb] > hopDist[cur] + 1) {
+          hopDist[nb] = hopDist[cur] + 1;
+          q.push(nb);
+        }
+      }
+    }
+  }
+  const hop1Count = hopDist.filter(d => d === 1).length;
+  const hop2Count = hopDist.filter(d => d === 2).length;
+
+  // Smooth easing helper
+  function easeInOutCubic(u) {
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+
+  // Precompute deterministic 301-frame force simulation
+  const frames = new Array(TOTAL_FRAMES + 1);
+  const dragTrail = [];
+
+  function precomputeSimulation() {
+    const pos = [];
+    const vel = [];
+
+    // Initial state (t=0): tangled, overlapping central heap
+    for (let i = 0; i < N; i++) {
+      const ang = rng() * Math.PI * 2;
+      const rad = 12 + rng() * 88;
+      pos.push({
+        x: CX + Math.cos(ang) * rad,
+        y: CY + Math.sin(ang) * rad
+      });
+      vel.push({ x: 0, y: 0 });
+    }
+
+    // Gentle cluster anchor directions (triangle) to guarantee non-degenerate separation
+    const clusterDirs = [
+      { x: -0.92, y: -0.22 },
+      { x: 0.78, y: -0.52 },
+      { x: 0.42, y: 0.78 }
+    ];
+
+    let dragStartX = CX;
+    let dragStartY = CY;
+
+    for (let f = 0; f <= TOTAL_FRAMES; f++) {
+      const t = f / FPS;
+
+      // Compute total kinetic energy
+      let ke = 0;
+      for (let i = 0; i < N; i++) {
+        ke += vel[i].x * vel[i].x + vel[i].y * vel[i].y;
+      }
+
+      frames[f] = {
+        pos: pos.map(p => [p.x, p.y]),
+        ke: Math.sqrt(ke / N)
+      };
+
+      if (f === TOTAL_FRAMES) break;
+
+      // Capture hub #0 position right at start of Phase 2 (t = 1.80s)
+      if (f === Math.round(1.8 * FPS)) {
+        dragStartX = pos[0].x;
+        dragStartY = pos[0].y;
+      }
+
+      // Run 2 substeps per frame for stiff stability
+      const substeps = 2;
+      for (let s = 0; s < substeps; s++) {
+        const fx = new Float64Array(N);
+        const fy = new Float64Array(N);
+
+        // 1. Coulomb repulsion between all pairs
+        for (let i = 0; i < N; i++) {
+          for (let j = i + 1; j < N; j++) {
+            let dx = pos[i].x - pos[j].x;
+            let dy = pos[i].y - pos[j].y;
+            let d2 = dx * dx + dy * dy;
+            if (d2 < 36) {
+              dx += (i - j) * 0.05;
+              dy += (j - i) * 0.05;
+              d2 = dx * dx + dy * dy + 36;
+            }
+            const d = Math.sqrt(d2);
+            const sameComm = nodesMeta[i].comm === nodesMeta[j].comm;
+            const kRep = sameComm ? 4600 : 8800;
+            const force = kRep / d2;
+            const ux = dx / d;
+            const uy = dy / d;
+            fx[i] += ux * force;
+            fy[i] += uy * force;
+            fx[j] -= ux * force;
+            fy[j] -= uy * force;
+          }
+        }
+
+        // 2. Hooke spring attraction along edges
+        for (let e = 0; e < edges.length; e++) {
+          const edge = edges[e];
+          const dx = pos[edge.v].x - pos[edge.u].x;
+          const dy = pos[edge.v].y - pos[edge.u].y;
+          const d = Math.sqrt(dx * dx + dy * dy) + 1e-4;
+          const disp = d - edge.restLen;
+          const fSpring = edge.strength * disp;
+          const ux = dx / d;
+          const uy = dy / d;
+          fx[edge.u] += ux * fSpring;
+          fy[edge.u] += uy * fSpring;
+          fx[edge.v] -= ux * fSpring;
+          fy[edge.v] -= uy * fSpring;
+        }
+
+        // 3. Soft centering + subtle community angular bias during expansion
+        for (let i = 0; i < N; i++) {
+          const cDir = clusterDirs[nodesMeta[i].comm];
+          const targetX = CX + cDir.x * 165;
+          const targetY = CY + cDir.y * 115;
+          const bias = t < 1.8 ? 0.016 : 0.0055;
+          fx[i] += (targetX - pos[i].x) * bias;
+          fy[i] += (targetY - pos[i].y) * bias;
+        }
+
+        // Integrate velocities & positions
+        const damping = t < 1.8 ? 0.84 : 0.82;
+        for (let i = 0; i < N; i++) {
+          vel[i].x = (vel[i].x + fx[i] * 0.45) * damping;
+          vel[i].y = (vel[i].y + fy[i] * 0.45) * damping;
+          // Cap velocity
+          const sp = Math.hypot(vel[i].x, vel[i].y);
+          if (sp > 22) {
+            vel[i].x = (vel[i].x / sp) * 22;
+            vel[i].y = (vel[i].y / sp) * 22;
+          }
+          pos[i].x += vel[i].x;
+          pos[i].y += vel[i].y;
+
+          // Keep cleanly inside stage padding
+          const pad = 52;
+          if (pos[i].x < STAGE.x + pad) { pos[i].x = STAGE.x + pad; vel[i].x *= -0.3; }
+          if (pos[i].x > STAGE.x + STAGE.w - pad) { pos[i].x = STAGE.x + STAGE.w - pad; vel[i].x *= -0.3; }
+          if (pos[i].y < STAGE.y + pad) { pos[i].y = STAGE.y + pad; vel[i].y *= -0.3; }
+          if (pos[i].y > STAGE.y + STAGE.h - pad) { pos[i].y = STAGE.y + STAGE.h - pad; vel[i].y *= -0.3; }
+        }
+
+        // Phase 2 (1.8s – 3.6s): Kinesthetic drag of primary hub #0
+        if (t >= 1.8 && t <= 3.6) {
+          const u = (t - 1.8) / 1.8;
+          const e = easeInOutCubic(u);
+          // Smooth sweeping S-arc moving hub #0 toward upper-left-center then settling at center-left
+          const targetX = dragStartX + Math.sin(e * Math.PI) * 290 - e * 45;
+          const targetY = dragStartY - Math.sin(e * Math.PI * 1.15) * 155 + e * 55;
+          pos[0].x = targetX;
+          pos[0].y = targetY;
+          vel[0].x = 0;
+          vel[0].y = 0;
+        }
+      }
+
+      if (t >= 1.8 && t <= 3.6) {
+        dragTrail.push({ t, x: pos[0].x, y: pos[0].y });
+      }
+    }
+  }
+
+  function drawStageBackground() {
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = C.bgStage;
+    ctx.fillRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+
+    // Architectural crosshair dot grid
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = STAGE.x + 40; x < STAGE.x + STAGE.w; x += 40) {
+      for (let y = STAGE.y + 40; y < STAGE.y + STAGE.h; y += 40) {
+        ctx.moveTo(x - 2.5, y);
+        ctx.lineTo(x + 2.5, y);
+        ctx.moveTo(x, y - 2.5);
+        ctx.lineTo(x, y + 2.5);
+      }
+    }
+    ctx.stroke();
+
+    // Crisp outer frame
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(STAGE.x + 0.5, STAGE.y + 0.5, STAGE.w - 1, STAGE.h - 1);
+  }
+
+  function renderAt(sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    const exactF = t * FPS;
+    const f0 = Math.min(TOTAL_FRAMES, Math.floor(exactF));
+    const f1 = Math.min(TOTAL_FRAMES, f0 + 1);
+    const frac = exactF - f0;
+
+    // Interpolate node positions smoothly
+    const curPos = new Array(N);
+    for (let i = 0; i < N; i++) {
+      const p0 = frames[f0].pos[i];
+      const p1 = frames[f1].pos[i];
+      curPos[i] = [
+        p0[0] + (p1[0] - p0[0]) * frac,
+        p0[1] + (p1[1] - p0[1]) * frac
+      ];
+    }
+    const ke = frames[f0].ke * (1 - frac) + frames[f1].ke * frac;
+
+    // Phase 3 highlight blend factor (0 before 3.6s, ramps to 1 by 4.0s)
+    const hlAlpha = t < 3.6 ? 0 : easeInOutCubic(Math.min(1, (t - 3.6) / 0.42));
+
+    drawStageBackground();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(STAGE.x + 1, STAGE.y + 1, STAGE.w - 2, STAGE.h - 2);
+    ctx.clip();
+
+    // Subtle community convex-like aura rings around hubs when not dimmed
+    HUBS.forEach((hId, idx) => {
+      const hp = curPos[hId];
+      const alpha = idx === 0 ? 1 : (1 - hlAlpha * 0.72);
+      const grad = ctx.createRadialGradient(hp[0], hp[1], 12, hp[0], hp[1], 160);
+      grad.addColorStop(0, C.communities[idx].light);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.75;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(hp[0], hp[1], 160, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Draw drag trajectory trail during Phase 2 & softly retained in Phase 3
+    if (t >= 1.8) {
+      const trailAlpha = t <= 3.6 ? 0.55 : Math.max(0.14, 0.55 * (1 - hlAlpha * 0.75));
+      ctx.save();
+      ctx.strokeStyle = C.communities[0].color;
+      ctx.globalAlpha = trailAlpha;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < dragTrail.length; i++) {
+        if (dragTrail[i].t > t) break;
+        if (!started) {
+          ctx.moveTo(dragTrail[i].x, dragTrail[i].y);
+          started = true;
+        } else {
+          ctx.lineTo(dragTrail[i].x, dragTrail[i].y);
+        }
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // Draw edges
+    for (let i = 0; i < edges.length; i++) {
+      const e = edges[i];
+      const pu = curPos[e.u];
+      const pv = curPos[e.v];
+      const du = hopDist[e.u];
+      const dv = hopDist[e.v];
+      const maxH = Math.max(du, dv);
+      const is1Hop = (du === 0 && dv === 1) || (dv === 0 && du === 1);
+      const is2Hop = !is1Hop && maxH <= 2;
+
+      const sameComm = nodesMeta[e.u].comm === nodesMeta[e.v].comm;
+      let strokeCol = sameComm ? C.communities[nodesMeta[e.u].comm].color : '#7A766E';
+      let alpha = sameComm ? 0.42 : 0.30;
+      let lw = sameComm ? 1.35 : 1.1;
+
+      if (hlAlpha > 0) {
+        if (is1Hop) {
+          strokeCol = C.communities[0].color;
+          alpha = 0.42 + hlAlpha * 0.50;
+          lw = 1.35 + hlAlpha * 1.15;
+        } else if (is2Hop) {
+          strokeCol = C.communities[nodesMeta[e.v].comm].color;
+          alpha = 0.38 + hlAlpha * 0.28;
+          lw = 1.2 + hlAlpha * 0.35;
+        } else {
+          strokeCol = '#A6A299';
+          alpha = 0.32 * (1 - hlAlpha * 0.78);
+          lw = 1.0;
+        }
+      } else if (t >= 1.8 && t <= 3.6 && (e.u === 0 || e.v === 0)) {
+        // Highlight elastic spring tension on edges directly attached to dragged hub
+        const dist = Math.hypot(pv[0] - pu[0], pv[1] - pu[1]);
+        const stretch = Math.min(1, Math.max(0, (dist - e.restLen) / 110));
+        alpha = 0.48 + stretch * 0.42;
+        lw = 1.5 + stretch * 1.0;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(pu[0], pu[1]);
+      ctx.lineTo(pv[0], pv[1]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw nodes
+    for (let i = 0; i < N; i++) {
+      const m = nodesMeta[i];
+      const p = curPos[i];
+      const d = hopDist[i];
+      const commCol = C.communities[m.comm].color;
+
+      let nodeAlpha = 1.0;
+      let fillCol = commCol;
+      let ringCol = C.bg;
+      let r = m.r;
+
+      if (hlAlpha > 0) {
+        if (d === 0) {
+          r = m.r + hlAlpha * 2.5;
+        } else if (d === 1) {
+          r = m.r + hlAlpha * 1.2;
+        } else if (d === 2) {
+          nodeAlpha = 1 - hlAlpha * 0.12;
+        } else {
+          nodeAlpha = 1 - hlAlpha * 0.80;
+          fillCol = '#9D9A92';
+        }
+      }
+
+      ctx.save();
+      ctx.globalAlpha = nodeAlpha;
+
+      // Focus halo for Hop 0 in Phase 3
+      if (d === 0 && hlAlpha > 0.02) {
+        ctx.strokeStyle = commCol;
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = hlAlpha * 0.55;
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], r + 10 + 3 * Math.sin(t * 4), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = nodeAlpha;
+      }
+
+      // Subtle ring for Hop 1 in Phase 3
+      if (d === 1 && hlAlpha > 0.05) {
+        ctx.strokeStyle = commCol;
+        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = hlAlpha * 0.45;
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], r + 5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = nodeAlpha;
+      }
+
+      // Node fill + crisp paper halo stroke
+      ctx.fillStyle = fillCol;
+      ctx.strokeStyle = ringCol;
+      ctx.lineWidth = m.isHub ? 2.6 : 1.8;
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Hub label inside node
+      if (m.isHub) {
+        ctx.fillStyle = '#F7F6F2';
+        ctx.font = `700 10px ${FONT_MONO}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(m.label, p[0], p[1] + 0.5);
+      }
+      ctx.restore();
+    }
+
+    // Phase 2 precision pointer reticle on dragged hub #0
+    if (t >= 1.8 && t <= 3.6) {
+      const p0 = curPos[0];
+      ctx.save();
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(p0[0], p0[1], 22, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Crosshair ticks
+      ctx.beginPath();
+      ctx.moveTo(p0[0] - 28, p0[1]); ctx.lineTo(p0[0] - 18, p0[1]);
+      ctx.moveTo(p0[0] + 18, p0[1]); ctx.lineTo(p0[0] + 28, p0[1]);
+      ctx.moveTo(p0[0], p0[1] - 28); ctx.lineTo(p0[0], p0[1] - 18);
+      ctx.moveTo(p0[0], p0[1] + 18); ctx.lineTo(p0[0], p0[1] + 28);
+      ctx.stroke();
+
+      // Compact tag
+      ctx.fillStyle = 'rgba(244, 243, 239, 0.92)';
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1;
+      ctx.fillRect(p0[0] + 26, p0[1] - 26, 98, 22);
+      ctx.strokeRect(p0[0] + 26, p0[1] - 26, 98, 22);
+      ctx.fillStyle = C.ink;
+      ctx.font = `600 11px ${FONT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('拖拽枢纽 H1', p0[0] + 35, p0[1] - 15);
+      ctx.restore();
+    }
+
+    // Bottom-left compact community & hop legend inside stage
+    drawLegend(hlAlpha);
+
+    ctx.restore();
+
+    // Header & Footer chrome
+    drawChrome(t, ke, hlAlpha);
+  }
+
+  function drawLegend(hlAlpha) {
+    const lx = STAGE.x + 18;
+    const ly = STAGE.y + STAGE.h - 102;
+    const lw = 196;
+    const lh = 86;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(244, 243, 239, 0.93)';
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1;
+    ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeRect(lx, ly, lw, lh);
+
+    ctx.font = `600 11px ${FONT_SANS}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    C.communities.forEach((cm, idx) => {
+      const cy = ly + 19 + idx * 23;
+      ctx.fillStyle = cm.color;
+      ctx.beginPath();
+      ctx.arc(lx + 16, cy, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = C.inkSoft;
+      ctx.fillText(cm.name, lx + 29, cy);
+    });
+
+    if (hlAlpha > 0.05) {
+      const bx = lx + lw + 12;
+      ctx.globalAlpha = hlAlpha;
+      ctx.fillStyle = 'rgba(244, 243, 239, 0.94)';
+      ctx.strokeStyle = C.communities[0].color;
+      ctx.fillRect(bx, ly + 18, 228, 68);
+      ctx.strokeRect(bx, ly + 18, 228, 68);
+      ctx.fillStyle = C.communities[0].color;
+      ctx.fillRect(bx, ly + 18, 3.5, 68);
+
+      ctx.font = `700 12px ${FONT_SANS}`;
+      ctx.fillStyle = C.communities[0].color;
+      ctx.fillText('两跳关联子网 · 2-HOP SUBGRAPH', bx + 14, ly + 37);
+
+      ctx.font = `500 11px ${FONT_MONO}`;
+      ctx.fillStyle = C.inkSoft;
+      ctx.fillText(`H0: 1   H1: ${hop1Count}   H2: ${hop2Count}   DIM: ${N - 1 - hop1Count - hop2Count}`, bx + 14, ly + 62);
+    }
+    ctx.restore();
+  }
+
+  function drawChrome(t, ke, hlAlpha) {
+    // Top-left title
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 20px ${FONT_SANS}`;
+    ctx.fillText('力导向关系拓扑网络', 40, 30);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText(`FORCE-DIRECTED GRAPH · N=${N} NODES · E=${edges.length} EDGES · 3 CLUSTERS`, 40, 54);
+
+    // Phase indicator top-right
+    let phaseNum = '01';
+    let phaseName = '库仑排斥与弹簧舒展收敛';
+    let phaseCol = C.communities[2].color;
+    if (t >= 3.6) {
+      phaseNum = '03';
+      phaseName = '两跳关联子网高亮隔离';
+      phaseCol = C.communities[0].color;
+    } else if (t >= 1.8) {
+      phaseNum = '02';
+      phaseName = '枢纽拖拽与全网弹性跟随';
+      phaseCol = C.communities[1].color;
+    }
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = phaseCol;
+    ctx.font = `600 14px ${FONT_SANS}`;
+    ctx.fillText(`阶段 ${phaseNum} · ${phaseName}`, W - 40, 30);
+
+    ctx.fillStyle = C.inkMuted;
+    ctx.font = `500 12px ${FONT_MONO}`;
+    ctx.fillText(`t = ${t.toFixed(2)}s / 5.00s   |   V_rms = ${ke.toFixed(2)}`, W - 40, 54);
+
+    // Bottom timeline bar
+    const barX = 40;
+    const barW = 1200;
+    const barY = 678;
+
+    ctx.strokeStyle = '#D3D0C8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW, barY);
+    ctx.stroke();
+
+    const prog = Math.max(0, Math.min(1, t / DURATION));
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(barX, barY);
+    ctx.lineTo(barX + barW * prog, barY);
+    ctx.stroke();
+
+    // Phase divider ticks at 1.8s and 3.6s
+    const marks = [
+      { s: 0.0, txt: '0.0s 堆叠初态' },
+      { s: 1.8, txt: '1.8s 枢纽拖拽' },
+      { s: 3.6, txt: '3.6s 两跳高亮' },
+      { s: 5.0, txt: '5.0s' }
+    ];
+    ctx.font = `500 11px ${FONT_MONO}`;
+    marks.forEach((m, idx) => {
+      const mx = barX + (m.s / DURATION) * barW;
+      ctx.strokeStyle = '#9D998E';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(mx, barY - 5);
+      ctx.lineTo(mx, barY + 5);
+      ctx.stroke();
+
+      ctx.fillStyle = C.inkMuted;
+      ctx.textAlign = idx === marks.length - 1 ? 'right' : 'left';
+      ctx.fillText(m.txt, mx, barY + 18);
+    });
+
+    ctx.fillStyle = phaseCol;
+    ctx.beginPath();
+    ctx.arc(barX + barW * prog, barY, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  precomputeSimulation();
+
+  window.seekTo = function (sec) {
+    renderAt(sec);
+  };
+
+  renderAt(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTs = null;
+    function tick(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderAt(elapsed);
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

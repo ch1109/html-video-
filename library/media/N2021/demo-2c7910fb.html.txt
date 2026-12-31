@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>有序矩阵半调网点化 · Ordered Dither &amp; Halftone Grid</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #EFECE6;
+    color: #1A1B1E;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1280;
+  const H = 720;
+  const DURATION = 5.0;
+  const IS_EXPORT = new URLSearchParams(window.location.search).get('export') === '1';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Paper & Lithographic Carbon Ink palette
+  const PAPER_R = 239, PAPER_G = 236, PAPER_B = 230; // #EFECE6
+  const INK_R = 24, INK_G = 25, INK_B = 28;          // #18191C
+
+  // Three identical specimen viewports
+  const BOX_S = 356; // On-screen display size of each square proof plate
+  const GAP = 42;
+  const START_X = Math.round((W - (BOX_S * 3 + GAP * 2)) * 0.5);
+  const TOP_Y = 148;
+
+  // Offscreen buffers:
+  // 1) Continuous grayscale at full 356x356
+  const cOff = document.createElement('canvas');
+  cOff.width = BOX_S;
+  cOff.height = BOX_S;
+  const cCtx = cOff.getContext('2d');
+  const cImg = cCtx.createImageData(BOX_S, BOX_S);
+  const cData = cImg.data;
+
+  // 2) Bayer 8x8 at 178x178 (scaled 2x nearest-neighbor -> razor-sharp 2px litho pixels)
+  const B_RES = 178;
+  const bOff = document.createElement('canvas');
+  bOff.width = B_RES;
+  bOff.height = B_RES;
+  const bCtx = bOff.getContext('2d');
+  const bImg = bCtx.createImageData(B_RES, B_RES);
+  const bData = bImg.data;
+
+  // 3) 45-deg Halftone at full 356x356 (crisp anti-aliased optical screen dots)
+  const hOff = document.createElement('canvas');
+  hOff.width = BOX_S;
+  hOff.height = BOX_S;
+  const hCtx = hOff.getContext('2d');
+  const hImg = hCtx.createImageData(BOX_S, BOX_S);
+  const hData = hImg.data;
+
+  // Standard 8x8 Bayer ordered dithering threshold matrix (0..63)
+  const BAYER_8 = [
+     0, 32,  8, 40,  2, 34, 10, 42,
+    48, 16, 56, 24, 50, 18, 58, 26,
+    12, 44,  4, 36, 14, 46,  6, 38,
+    60, 28, 52, 20, 62, 30, 54, 22,
+     3, 35, 11, 43,  1, 33,  9, 41,
+    51, 19, 59, 27, 49, 17, 57, 25,
+    15, 47,  7, 39, 13, 45,  5, 37,
+    63, 31, 55, 23, 61, 29, 53, 21
+  ];
+
+  // Evaluate continuous luminance [0..1] of the rotating obliquely lit 3D sphere + cast ground shadow
+  // Coordinates u, v in [-1, 1]
+  function sampleSphereLum(u, v, lightX, lightY, lightZ, rotAngle) {
+    // Sphere center slightly elevated so cast shadow sits gracefully beneath
+    const sx = u;
+    const sy = v + 0.06;
+    const rad = 0.72;
+    const r2 = sx * sx + sy * sy;
+    const rad2 = rad * rad;
+
+    if (r2 <= rad2) {
+      const nx = sx / rad;
+      const ny = sy / rad;
+      const nz = Math.sqrt(Math.max(0, 1.0 - nx * nx - ny * ny));
+
+      // Rotate surface coordinates around Y-axis with slight axial tilt to show sphere rotation clearly
+      const ca = Math.cos(rotAngle);
+      const sa = Math.sin(rotAngle);
+      const rx = nx * ca + nz * sa;
+      const rz = -nx * sa + nz * ca;
+      const ry = ny;
+
+      // Subtle machined latitude & longitude band relief on the matte alabaster sphere
+      const lon = Math.atan2(rx, rz);
+      const lat = Math.asin(Math.max(-1, Math.min(1, ry)));
+      const bandLon = Math.cos(lon * 6.0);
+      const bandLat = Math.cos(lat * 4.0);
+      const albedo = 0.88 + 0.08 * (bandLon > 0.72 ? -1 : 0) + 0.05 * Math.sin(lat * 5.0 + lon * 2.0) * 0.5;
+      const groove = (Math.abs(bandLat) < 0.09 || Math.abs(Math.sin(lon * 3.0)) < 0.045) ? 0.86 : 1.0;
+
+      // Lambertian diffuse + subtle wrap-around studio bounce light + crisp soft specular
+      const ndotl = nx * lightX + ny * lightY + nz * lightZ;
+      const diff = Math.max(0, ndotl);
+      const rimBounce = Math.max(0, -ndotl) * 0.14 * (1.0 - nz * 0.4);
+
+      // Halfway vector for Blinn-Phong specular highlight
+      const hx = lightX;
+      const hy = lightY;
+      const hz = lightZ + 1.0;
+      const hLen = Math.sqrt(hx * hx + hy * hy + hz * hz);
+      const ndoth = Math.max(0, (nx * hx + ny * hy + nz * hz) / hLen);
+      const spec = Math.pow(ndoth, 28.0) * 0.42;
+
+      const lum = (0.07 + diff * 0.84 + rimBounce) * albedo * groove + spec;
+      return Math.max(0.03, Math.min(0.99, lum));
+    }
+
+    // Soft elliptical cast shadow on the light-gray proof backdrop
+    const shX = (u - (-lightX * 0.30)) / 0.66;
+    const shY = (v - 0.72) / 0.15;
+    const d2 = shX * shX + shY * shY;
+    const paperBase = 0.96 - 0.05 * (v * 0.5 + 0.5);
+    if (d2 < 1.6) {
+      const sh = Math.exp(-d2 * 2.4) * 0.44;
+      return Math.max(0.18, paperBase - sh);
+    }
+    return paperBase;
+  }
+
+  function renderFrame(sec) {
+    const t = ((sec % DURATION) + DURATION) % DURATION;
+    const frac = t / DURATION;
+    const TWO_PI = Math.PI * 2;
+
+    // Smooth continuous sphere rotation + gentle oblique light orbit across 0..5.0s
+    const rotAngle = frac * TWO_PI;
+    const lightAz = -0.78 + Math.sin(frac * TWO_PI) * 0.48;
+    const lightEl = -0.62 + Math.cos(frac * TWO_PI) * 0.14;
+    const lx0 = Math.sin(lightAz);
+    const ly0 = lightEl;
+    const lz0 = 0.88;
+    const lLen = Math.sqrt(lx0 * lx0 + ly0 * ly0 + lz0 * lz0);
+    const lx = lx0 / lLen;
+    const ly = ly0 / lLen;
+    const lz = lz0 / lLen;
+
+    // 1. Render Left Plate (Continuous Grayscale) & Right Plate (45-deg Rotated Dot Halftone)
+    const invS = 2.0 / BOX_S;
+    const COS45 = Math.SQRT1_2;
+    const SIN45 = Math.SQRT1_2;
+    const CELL = 7.2; // Halftone screen pitch in pixels (~45 deg classic litho screen)
+
+    for (let y = 0; y < BOX_S; y++) {
+      const v = (y + 0.5) * invS - 1.0;
+      for (let x = 0; x < BOX_S; x++) {
+        const u = (x + 0.5) * invS - 1.0;
+        const lum = sampleSphereLum(u, v, lx, ly, lz, rotAngle);
+        const idx = (y * BOX_S + x) * 4;
+
+        // Left: Continuous Tone mapped between Carbon Ink and Archival Paper
+        cData[idx]     = Math.round(INK_R + (PAPER_R - INK_R) * lum);
+        cData[idx + 1] = Math.round(INK_G + (PAPER_G - INK_G) * lum);
+        cData[idx + 2] = Math.round(INK_B + (PAPER_B - INK_B) * lum);
+        cData[idx + 3] = 255;
+
+        // Right: 45-degree rotated circular halftone dot screen
+        const rx = (x * COS45 - y * SIN45) / CELL;
+        const ry = (x * SIN45 + y * COS45) / CELL;
+        const cxCell = Math.floor(rx) + 0.5;
+        const cyCell = Math.floor(ry) + 0.5;
+        // Sample luminance at the halftone cell center for authentic optical dot formation
+        const origX = (cxCell * COS45 + cyCell * SIN45) * CELL;
+        const origY = (-cxCell * SIN45 + cyCell * COS45) * CELL;
+        const cellU = origX * invS - 1.0;
+        const cellV = origY * invS - 1.0;
+        const cellLum = sampleSphereLum(cellU, cellV, lx, ly, lz, rotAngle);
+
+        const dx = rx - cxCell;
+        const dy = ry - cyCell;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        // Dot radius proportional to sqrt(ink coverage)
+        const inkCov = Math.max(0, Math.min(1, 1.0 - cellLum));
+        const dotR = Math.sqrt(inkCov) * 0.66;
+        // Subtle 0.14px optical anti-aliasing at ink edge
+        const edge = Math.max(0, Math.min(1, (dist - dotR) / 0.12 + 0.5));
+
+        hData[idx]     = Math.round(INK_R + (PAPER_R - INK_R) * edge);
+        hData[idx + 1] = Math.round(INK_G + (PAPER_G - INK_G) * edge);
+        hData[idx + 2] = Math.round(INK_B + (PAPER_B - INK_B) * edge);
+        hData[idx + 3] = 255;
+      }
+    }
+
+    // 2. Render Middle Plate (Bayer 8x8 Ordered Dither at 178x178)
+    const invB = 2.0 / B_RES;
+    for (let y = 0; y < B_RES; y++) {
+      const v = (y + 0.5) * invB - 1.0;
+      const by = (y & 7) << 3;
+      for (let x = 0; x < B_RES; x++) {
+        const u = (x + 0.5) * invB - 1.0;
+        const lum = sampleSphereLum(u, v, lx, ly, lz, rotAngle);
+        const threshold = (BAYER_8[by + (x & 7)] + 0.5) / 64.0;
+        const isPaper = lum > threshold;
+        const idx = (y * B_RES + x) * 4;
+        if (isPaper) {
+          bData[idx] = PAPER_R;
+          bData[idx + 1] = PAPER_G;
+          bData[idx + 2] = PAPER_B;
+        } else {
+          bData[idx] = INK_R;
+          bData[idx + 1] = INK_G;
+          bData[idx + 2] = INK_B;
+        }
+        bData[idx + 3] = 255;
+      }
+    }
+
+    cCtx.putImageData(cImg, 0, 0);
+    bCtx.putImageData(bImg, 0, 0);
+    hCtx.putImageData(hImg, 0, 0);
+
+    // Paint warm print proof backdrop (#EFECE6)
+    ctx.fillStyle = '#EFECE6';
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.save();
+    ctx.fillStyle = '#18191C';
+    ctx.font = '600 18px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+    ctx.fillText('有序矩阵半调网点化', START_X, 56);
+
+    ctx.fillStyle = '#6B6A66';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('ORDERED DITHER & HALFTONE SCREEN PROOF  ·  1-BIT QUANTIZATION', START_X, 77);
+
+    ctx.textAlign = 'right';
+    const degRot = Math.round(frac * 360).toString().padStart(3, '0');
+    ctx.fillStyle = '#555450';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('θ = ' + degRot + '°   SCREEN = 45° / 8×8 BAYER   t = ' + t.toFixed(2) + ' s', W - START_X, 66);
+
+    // Top hairline rule
+    ctx.strokeStyle = 'rgba(24, 25, 28, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(START_X, 98);
+    ctx.lineTo(W - START_X, 98);
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw the three plates
+    const xs = [START_X, START_X + BOX_S + GAP, START_X + (BOX_S + GAP) * 2];
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(cOff, xs[0], TOP_Y, BOX_S, BOX_S);
+
+    // Middle plate: strictly crisp nearest-neighbor scaling for authentic 1-bit Bayer pixels
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(bOff, xs[1], TOP_Y, BOX_S, BOX_S);
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(hOff, xs[2], TOP_Y, BOX_S, BOX_S);
+
+    // Precision print registration marks & thin frames around each plate
+    const titles = [
+      { zh: '原始连续灰度', en: 'CONTINUOUS TONE · 8-BIT LUMINANCE', idx: '01' },
+      { zh: 'Bayer 8×8 有序复古网格', en: 'BAYER 8×8 ORDERED THRESHOLD MATRIX', idx: '02' },
+      { zh: '45° 旋转圆点半调网屏', en: '45° ROTATED AMPLITUDE HALFTONE', idx: '03' }
+    ];
+
+    ctx.save();
+    for (let i = 0; i < 3; i++) {
+      const px = xs[i];
+      ctx.strokeStyle = 'rgba(24, 25, 28, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px + 0.5, TOP_Y + 0.5, BOX_S - 1, BOX_S - 1);
+
+      // Fine corner print crop ticks
+      const tick = 7;
+      ctx.strokeStyle = 'rgba(24, 25, 28, 0.45)';
+      ctx.beginPath();
+      // Top-left
+      ctx.moveTo(px - tick, TOP_Y + 0.5); ctx.lineTo(px - 2, TOP_Y + 0.5);
+      ctx.moveTo(px + 0.5, TOP_Y - tick); ctx.lineTo(px + 0.5, TOP_Y - 2);
+      // Top-right
+      ctx.moveTo(px + BOX_S + 2, TOP_Y + 0.5); ctx.lineTo(px + BOX_S + tick, TOP_Y + 0.5);
+      ctx.moveTo(px + BOX_S - 0.5, TOP_Y - tick); ctx.lineTo(px + BOX_S - 0.5, TOP_Y - 2);
+      // Bottom-left
+      ctx.moveTo(px - tick, TOP_Y + BOX_S - 0.5); ctx.lineTo(px - 2, TOP_Y + BOX_S - 0.5);
+      ctx.moveTo(px + 0.5, TOP_Y + BOX_S + 2); ctx.lineTo(px + 0.5, TOP_Y + BOX_S + tick);
+      // Bottom-right
+      ctx.moveTo(px + BOX_S + 2, TOP_Y + BOX_S - 0.5); ctx.lineTo(px + BOX_S + tick, TOP_Y + BOX_S - 0.5);
+      ctx.moveTo(px + BOX_S - 0.5, TOP_Y + BOX_S + 2); ctx.lineTo(px + BOX_S - 0.5, TOP_Y + BOX_S + tick);
+      ctx.stroke();
+
+      // Index above plate
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#73716C';
+      ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText('PLATE ' + titles[i].idx, px, TOP_Y - 12);
+
+      // Caption below plate
+      const capY = TOP_Y + BOX_S + 38;
+      ctx.fillStyle = '#18191C';
+      ctx.font = '600 15px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif';
+      ctx.fillText(titles[i].zh, px, capY);
+
+      ctx.fillStyle = '#6B6A66';
+      ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+      ctx.fillText(titles[i].en, px, capY + 21);
+    }
+
+    // Bottom calibration bar (10-step grayscale wedge)
+    const barY = 656;
+    const stepW = 24;
+    for (let s = 0; s < 10; s++) {
+      const l = s / 9;
+      const r = Math.round(INK_R + (PAPER_R - INK_R) * l);
+      const g = Math.round(INK_G + (PAPER_G - INK_G) * l);
+      const b = Math.round(INK_B + (PAPER_B - INK_B) * l);
+      ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+      ctx.fillRect(START_X + s * stepW, barY, stepW, 10);
+    }
+    ctx.strokeStyle = 'rgba(24, 25, 28, 0.25)';
+    ctx.strokeRect(START_X + 0.5, barY + 0.5, stepW * 10 - 1, 9);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#73716C';
+    ctx.font = '400 11px "JetBrains Mono", "SF Mono", Menlo, monospace';
+    ctx.fillText('PROOF SCALE 1:1  ·  NO ANTI-ALIAS ON MATRIX', W - START_X, barY + 9);
+    ctx.restore();
+  }
+
+  window.seekTo = function (sec) {
+    const s = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    renderFrame(s);
+  };
+
+  renderFrame(0);
+  window.__ready = true;
+
+  if (!IS_EXPORT) {
+    let startTime = null;
+    function tick(now) {
+      if (startTime === null) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>
